@@ -6670,7 +6670,7 @@ impl ItoSessionTest {
             let __rev = false;
             let __kf = |__xlate_elem: i64| {
                 let uid = __xlate_elem;
-                s.numbers
+                (s.numbers)
                     .get(&uid)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                     .clone()
@@ -6728,7 +6728,7 @@ impl ItoSessionTest {
             let __rev = false;
             let __kf = |__xlate_elem: i64| {
                 let uid = __xlate_elem;
-                -s.numbers
+                -(s.numbers)
                     .get(&uid)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                     .clone()
@@ -6751,12 +6751,12 @@ impl ItoSessionTest {
             __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
         };
         __xlate_assert_true(
-            __XlatePyVal::Bool((s.play(__xlate_index(&order, 0 as i64)))),
+            __XlatePyVal::Bool((s.play(__xlate_index(&(order), 0 as i64)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((s.play(__xlate_index(&order, 0 as i64)))),
+            __XlatePyVal::Bool((s.play(__xlate_index(&(order), 0 as i64)))),
             self.__base.long_message,
             None,
         );

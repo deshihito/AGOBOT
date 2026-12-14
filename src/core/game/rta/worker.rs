@@ -958,7 +958,7 @@ impl WorkerMixin {
         }))
         .await;
         let (mut candidates, mut expire) = (vec![], vec![]);
-        for row in rows.data || !(vec![]).is_empty() {
+        for row in (rows.data || !(vec![]).is_empty()) {
             let mut mid = format!("{}", row["message_id"]);
             if self._done.contains(&mid) {
                 continue;
@@ -973,7 +973,7 @@ impl WorkerMixin {
         let mut newest = serde_json::Value::Object(vec![].into_iter().collect());
         for rem in candidates {
             let mut key = (rem.guild_id, rem.kind);
-            if !newest.get(&key).is_some()
+            if (!newest.get(&key).is_some()
                 || rem.due_ts
                     > (newest)
                         .get((key) as usize)
@@ -983,7 +983,7 @@ impl WorkerMixin {
                         .clone()
                         .get("due_ts")
                         .cloned()
-                        .unwrap_or(serde_json::Value::Null)
+                        .unwrap_or(serde_json::Value::Null))
             {
                 newest[key] = serde_json::to_value(&(rem)).unwrap();
             }
@@ -1012,7 +1012,7 @@ impl WorkerMixin {
     }
     pub async fn _sync_ntp_if_due(&self) {
         let mut m = __xlate_monotonic();
-        if m < self._next_ntp || (self._ntp_task.is_some() && !(self._ntp_task.done())) {
+        if (m < self._next_ntp || (self._ntp_task.is_some() && !(self._ntp_task.done()))) {
             return;
         }
         self._next_ntp = m + NTP_REFRESH_SECONDS;
@@ -1031,7 +1031,7 @@ impl WorkerMixin {
         let mut snap = self.clock.snapshot();
         // UNIMPLEMENTED: function `fmt` has unannotated parameter(s): value (core/game/rta/worker.py:133:8)
         __data_logger().info("Clock: source=%s local-minus-Discord=%s local-minus-NTP=%s gateway_samples=%s send_lead=%.3fs", snap["source"], fmt(snap["local_minus_discord"]), fmt(snap["ntp_local_minus_true"]), snap["samples"], self._send_lead());
-        if snap["local_minus_discord"].is_some() && (snap["local_minus_discord"]).abs() > 1.0 {
+        if (snap["local_minus_discord"].is_some() && (snap["local_minus_discord"]).abs() > 1.0) {
             __data_logger().warning("The host clock is off by %+.3fs relative to Discord. Reminders are unaffected (they use Discord's clock) but fix the host's time sync.", snap["local_minus_discord"]);
         }
     }

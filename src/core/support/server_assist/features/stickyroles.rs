@@ -3835,7 +3835,7 @@ pub fn _assignable_roles(guild: &Value, roles: Vec<Value>) -> Vec<Value> {
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut result: Vec<Value> = Vec::new();
     for role in roles {
-        if __xlate_value_compare("is", &role, &{
+        if (__xlate_value_compare("is", &role, &{
             let _ = (());
             serde_json::Value::Null
         }) || (role
@@ -3847,7 +3847,7 @@ pub fn _assignable_roles(guild: &Value, roles: Vec<Value>) -> Vec<Value> {
                     .get("managed")
                     .cloned()
                     .unwrap_or(serde_json::to_value(&(false)).unwrap())),
-            )
+            ))
         {
             continue;
         }

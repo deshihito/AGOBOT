@@ -283,12 +283,12 @@ pub fn __data__EXP_STRAY_FILE() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             2 as i64,
         )
         .join("data")
@@ -513,10 +513,10 @@ pub fn _write_exp_file(payload: String) {
 pub fn _exp_root() -> Value {
     if __global__EXP_DATA().lock().unwrap().clone().is_none() {
         let mut data = _read_exp_file();
-        if !((std::env::var(&"EXP_DATA_PATH").ok())
+        if (!((std::env::var(&"EXP_DATA_PATH").ok())
             .as_ref()
             .is_some_and(|__x| !__x.is_empty()))
-            && __data__EXP_STRAY_FILE().is_file()
+            && __data__EXP_STRAY_FILE().is_file())
         {
             {
                 __xlate_install_exc_hook();
@@ -593,8 +593,8 @@ pub fn _exp_root() -> Value {
                         crate::core::support::guild_settings::get_store(),
                         EXP_STORE_KEY,
                     );
-                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                        && legacy
+                    if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                        && legacy)
                     {
                         _merge_exp(&(data), legacy);
                     }
@@ -659,12 +659,13 @@ pub async fn _exp_save() -> bool {
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/exp/exp.py:188:4)
 }
 
-pub fn _merge_exp(mut dst: &Value, src: &Value) {
+pub fn _merge_exp(dst: &Value, src: &Value) {
+    let mut dst = dst.clone();
     for (gid, users) in src.as_object().unwrap().iter() {
         if !(users.is_object()) {
             continue;
         }
-        let mut dusers = __get(&dst, gid);
+        let mut dusers = (__get(&dst, gid)).clone();
         if !(dusers.is_object()) {
             let __chain_17 = serde_json::Value::Object(vec![].into_iter().collect());
             let __chain_18 = __chain_17.clone();
@@ -675,7 +676,7 @@ pub fn _merge_exp(mut dst: &Value, src: &Value) {
             if !(u.is_object()) {
                 continue;
             }
-            let mut du = __get(&dusers, uid);
+            let mut du = (__get(&dusers, uid)).clone();
             if !(du.is_object()) {
                 dusers[uid] = serde_json::to_value(&(u)).unwrap();
                 continue;
@@ -711,36 +712,59 @@ pub fn _merge_exp(mut dst: &Value, src: &Value) {
     }
 }
 
-pub fn _exp_ensure(mut data: &Value, guild_id: i64, user_id: i64) -> Value {
-    let mut g = __get(&data, &format!("{}", guild_id));
+pub fn _exp_ensure(data: &Value, guild_id: i64, user_id: i64) -> Value {
+    let mut data = data.clone();
+    let mut g = (__get(&data, &format!("{}", guild_id))).clone();
     if !(g.is_object()) {
         let __chain_19 = serde_json::Value::Object(vec![].into_iter().collect());
         let __chain_20 = __chain_19.clone();
         g = __chain_20;
         data[format!("{}", guild_id)] = serde_json::to_value(&(__chain_19)).unwrap();
     }
-    let mut u = __get(&g, &format!("{}", user_id));
+    let mut u = (__get(&g, &format!("{}", user_id))).clone();
     if !(u.is_object()) {
         let __chain_21 = serde_json::Value::Object(vec![].into_iter().collect());
         let __chain_22 = __chain_21.clone();
         u = __chain_22;
         g[format!("{}", user_id)] = serde_json::to_value(&(__chain_21)).unwrap();
     }
-    u.setdefault("chat_exp", 0);
-    u.setdefault("vc_exp", 0);
-    u.setdefault("last_chat_grant", 0.0);
-    u.setdefault("vc_accum_sec", 0.0);
-    u.setdefault("vc_last_tick", 0.0);
-    (u).clone()
+    (u).as_object_mut()
+        .unwrap()
+        .entry(("chat_exp").to_string())
+        .or_insert(serde_json::to_value(&(0)).unwrap())
+        .clone();
+    (u).as_object_mut()
+        .unwrap()
+        .entry(("vc_exp").to_string())
+        .or_insert(serde_json::to_value(&(0)).unwrap())
+        .clone();
+    (u).as_object_mut()
+        .unwrap()
+        .entry(("last_chat_grant").to_string())
+        .or_insert(serde_json::to_value(&(0.0)).unwrap())
+        .clone();
+    (u).as_object_mut()
+        .unwrap()
+        .entry(("vc_accum_sec").to_string())
+        .or_insert(serde_json::to_value(&(0.0)).unwrap())
+        .clone();
+    (u).as_object_mut()
+        .unwrap()
+        .entry(("vc_last_tick").to_string())
+        .or_insert(serde_json::to_value(&(0.0)).unwrap())
+        .clone();
+    u
 }
 
-pub fn _grant_chat_exp(mut user: &Value, now: f64) -> bool {
+pub fn _grant_chat_exp(user: &Value, now: f64) -> bool {
+    let mut user = user.clone();
     let mut last = _as_float(__get(&user, "last_chat_grant"), 0.0);
     let mut has_history = {
         let __cmp_23 = last;
         (0.0 < __cmp_23) && (__cmp_23 <= now + (HISTORY_FUTURE_TOLERANCE as f64))
     };
-    if has_history && now - last < (crate::core::general::common::__data_CHAT_EXP_INTERVAL() as f64)
+    if (has_history
+        && now - last < (crate::core::general::common::__data_CHAT_EXP_INTERVAL() as f64))
     {
         return false;
     }
@@ -750,9 +774,10 @@ pub fn _grant_chat_exp(mut user: &Value, now: f64) -> bool {
     true
 }
 
-pub fn _grant_vc_exp(mut user: &Value, now: f64) -> bool {
+pub fn _grant_vc_exp(user: &Value, now: f64) -> bool {
+    let mut user = user.clone();
     let mut last = _as_float(__get(&user, "vc_last_tick"), 0.0);
-    if last <= 0.0 || last > now + (HISTORY_FUTURE_TOLERANCE as f64) {
+    if (last <= 0.0 || last > now + (HISTORY_FUTURE_TOLERANCE as f64)) {
         user["vc_last_tick"] = serde_json::to_value(&(now)).unwrap();
         return false;
     }

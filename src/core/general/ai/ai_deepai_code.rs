@@ -2999,7 +2999,7 @@ pub fn ensure_system_message(messages: Vec<Value>) -> Vec<Value> {
                     .contains(
                         &format!(
                             "{}",
-                            __get_str(&__xlate_index(&messages, 0 as i64), "role", "")
+                            __get_str(&__xlate_index(&(messages), 0 as i64), "role", "")
                         )
                         .to_lowercase(),
                     )),
@@ -3768,7 +3768,7 @@ pub async fn _ensure_free_model(bare: String) {
         })
         .map(|model| model)
         .next();
-    if r#match.is_none() || !(__truthy(&(__get(&r#match.clone().unwrap(), "free")))) {
+    if (r#match.is_none() || !(__truthy(&(__get(&r#match.clone().unwrap(), "free"))))) {
         __xlate_raise("DeepAICodeModelNotAllowedError|DeepAICodeError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", bare)));
     }
 }
@@ -3957,14 +3957,14 @@ pub async fn chat(
         let mut content = (content
             .into_iter()
             .filter(|part| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             })
             .map(|part| part.get("text", "")))
         .collect::<Vec<_>>()
         .join("\n");
     }
-    let mut text = format!("{}", content || !("").is_empty())
+    let mut text = format!("{}", (content || !("").is_empty()))
         .trim()
         .to_string();
     if !(!(text).is_empty()) {

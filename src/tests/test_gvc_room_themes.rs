@@ -6904,12 +6904,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7239,13 +7239,13 @@ impl RoomPersistenceTest {
             __g.clear()
         };
         crate::core::vc::globalvc::rooms::_load_rooms();
-        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+        let mut room = (crate::core::vc::globalvc::rooms::__global_ROOMS()
             .lock()
             .unwrap()
-            .clone()
-            .get("常設部屋")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設部屋")))
-            .clone();
+            .clone())
+        .get("常設部屋")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設部屋")))
+        .clone();
         __xlate_assert_true(
             __XlatePyVal::Bool((room.permanent)),
             self.__base.long_message,
@@ -7578,14 +7578,14 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("auto")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("auto")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::Str(
@@ -7602,14 +7602,14 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("fixed")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "fixed")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("fixed")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "fixed")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::Str(("固定テーマ").to_string()),
@@ -7618,14 +7618,14 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("plain")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "plain")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("plain")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "plain")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::Str(("通常テーマ").to_string()),
@@ -7635,14 +7635,14 @@ impl RotateRoomThemesTest {
     }
     pub fn test_same_day_is_stable_next_day_rotates(&mut self) {
         crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY1()));
-        let mut first = crate::core::vc::globalvc::rooms::__global_ROOMS()
+        let mut first = (crate::core::vc::globalvc::rooms::__global_ROOMS()
             .lock()
             .unwrap()
-            .clone()
-            .get("auto")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
-            .clone()
-            .theme;
+            .clone())
+        .get("auto")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+        .clone()
+        .theme;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY1())))
@@ -7656,14 +7656,14 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("auto")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("auto")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::Str((first).to_string()),
@@ -7684,14 +7684,14 @@ impl RotateRoomThemesTest {
         );
         __xlate_assert_ne(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("auto")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("auto")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::Str((first).to_string()),
@@ -8083,13 +8083,13 @@ impl AdminGateTest {
             true,
         ))
         .await;
-        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+        let mut room = (crate::core::vc::globalvc::rooms::__global_ROOMS()
             .lock()
             .unwrap()
-            .clone()
-            .get("常設")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
-            .clone();
+            .clone())
+        .get("常設")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
+        .clone();
         __xlate_assert_true(
             __XlatePyVal::Bool((room.permanent)),
             self.__base.long_message,
@@ -8127,13 +8127,13 @@ impl AdminGateTest {
             false,
         ))
         .await;
-        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+        let mut room = (crate::core::vc::globalvc::rooms::__global_ROOMS()
             .lock()
             .unwrap()
-            .clone()
-            .get("通常")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
-            .clone();
+            .clone())
+        .get("通常")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
+        .clone();
         __xlate_assert_false(
             __XlatePyVal::Bool((room.permanent)),
             self.__base.long_message,
@@ -8177,13 +8177,13 @@ impl AdminGateTest {
             .mixin
             ._room_theme_impl(r, "常設".to_string(), "映画の話".to_string()))
         .await;
-        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+        let mut room = (crate::core::vc::globalvc::rooms::__global_ROOMS()
             .lock()
             .unwrap()
-            .clone()
-            .get("常設")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
-            .clone();
+            .clone())
+        .get("常設")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
+        .clone();
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Str((room.theme).to_string()),
@@ -8269,14 +8269,14 @@ impl AdminGateTest {
         .await;
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("常設")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("常設")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::Str(("元のテーマ").to_string()),
@@ -8317,14 +8317,14 @@ impl AdminGateTest {
         .await;
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("通常")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("通常")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "通常")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::Str(("").to_string()),
@@ -9389,13 +9389,13 @@ impl GvcPermCommandTest {
     }
     pub async fn test_admin_creates_permanent_room_via_command(&mut self) {
         (self.run_command(ADMIN_ID, "常設コマンド".to_string(), "".to_string())).await;
-        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+        let mut room = (crate::core::vc::globalvc::rooms::__global_ROOMS()
             .lock()
             .unwrap()
-            .clone()
-            .get("常設コマンド")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
-            .clone();
+            .clone())
+        .get("常設コマンド")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
+        .clone();
         __xlate_assert_true(
             __XlatePyVal::Bool((room.permanent)),
             self.__base.long_message,
@@ -9409,13 +9409,13 @@ impl GvcPermCommandTest {
     }
     pub async fn test_admin_creates_with_fixed_theme(&mut self) {
         (self.run_command(ADMIN_ID, "常設コマンド".to_string(), "映画の話".to_string())).await;
-        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+        let mut room = (crate::core::vc::globalvc::rooms::__global_ROOMS()
             .lock()
             .unwrap()
-            .clone()
-            .get("常設コマンド")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
-            .clone();
+            .clone())
+        .get("常設コマンド")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "常設コマンド")))
+        .clone();
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Str((room.theme).to_string()),

@@ -4798,8 +4798,7 @@ pub fn status_text(game: crate::core::game::mendou::mendou::MendouGame) -> Strin
     let mut names = labels(game);
     let mut lines: Vec<String> = Vec::new();
     for uid in game.players {
-        let mut front_total = game
-            .fronts
+        let mut front_total = (game.fronts)
             .get(&uid)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
             .clone()
@@ -4808,7 +4807,7 @@ pub fn status_text(game: crate::core::game::mendou::mendou::MendouGame) -> Strin
             .sum::<i64>();
         lines.push(format!(
             "{} <@{}>: 手札{}枚／場{}枚",
-            names
+            (names)
                 .get(&uid)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                 .clone(),
@@ -4819,37 +4818,71 @@ pub fn status_text(game: crate::core::game::mendou::mendou::MendouGame) -> Strin
     }
     if game.last_result.is_some() {
         let mut r = game.last_result;
-        let mut truth_text = if __truthy(&(r["truth"])) {
+        let mut truth_text = if __truthy(
+            &(((r).as_ref().expect("NoneType is not subscriptable"))
+                .get("truth")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "truth")))
+                .clone()),
+        ) {
             "本当"
         } else {
             "嘘"
         };
-        let mut guess_text = if __truthy(&(r["guessed_right"])) {
+        let mut guess_text = if __truthy(
+            &(((r).as_ref().expect("NoneType is not subscriptable"))
+                .get("guessed_right")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guessed_right")))
+                .clone()),
+        ) {
             "見抜きました！"
         } else {
             "騙されました…"
         };
         lines.push(format!(
             "\n直近の判定: カードは『{}』、宣言は{}でした。{}{} <@{}> が引き取りました。",
-            __str_of(&r["card"]),
+            __str_of(
+                &((r).as_ref().expect("NoneType is not subscriptable"))
+                    .get("card")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "card")))
+                    .clone()
+            ),
             truth_text,
             guess_text,
-            names
-                .get(&r["taker"])
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", r["taker"])))
+            (names)
+                .get(
+                    &((r).as_ref().expect("NoneType is not subscriptable"))
+                        .get("taker")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "taker")))
+                        .clone()
+                )
+                .unwrap_or_else(|| __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "{:?}",
+                        ((r).as_ref().expect("NoneType is not subscriptable"))
+                            .get("taker")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "taker")))
+                            .clone()
+                    )
+                ))
                 .clone(),
-            __str_of(&r["taker"])
+            __str_of(
+                &((r).as_ref().expect("NoneType is not subscriptable"))
+                    .get("taker")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "taker")))
+                    .clone()
+            )
         ));
     }
     if game.chain_active() {
         lines.push(format!(
             "\n{} <@{}> が {} <@{}> に「これは『{}』だ」と言ってカードを渡しました。",
-            names
+            (names)
                 .get(&game.passer)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.passer)))
                 .clone(),
             game.passer,
-            names
+            (names)
                 .get(&game.holder)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.holder)))
                 .clone(),
@@ -4859,7 +4892,7 @@ pub fn status_text(game: crate::core::game::mendou::mendou::MendouGame) -> Strin
     } else if !(game.finished()) {
         lines.push(format!(
             "\n次にカードを渡すのは {} <@{}> です。",
-            names
+            (names)
                 .get(&game.starter)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.starter)))
                 .clone(),
@@ -4875,8 +4908,7 @@ pub fn fronts_png(game: crate::core::game::mendou::mendou::MendouGame) -> Option
     let mut names = labels(game);
     let mut rows = vec![];
     for uid in game.players {
-        let mut kinds = game
-            .fronts
+        let mut kinds = (game.fronts)
             .get(&uid)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
             .clone()
@@ -4895,7 +4927,7 @@ pub fn fronts_png(game: crate::core::game::mendou::mendou::MendouGame) -> Option
             rows.push((
                 format!(
                     "{} の場",
-                    names
+                    (names)
                         .get(&uid)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                         .clone()
@@ -4923,8 +4955,7 @@ pub fn fronts_png(game: crate::core::game::mendou::mendou::MendouGame) -> Option
 }
 
 pub fn hand_png(game: crate::core::game::mendou::mendou::MendouGame, uid: i64) -> Vec<u8> {
-    let mut kinds = game
-        .hands
+    let mut kinds = (game.hands)
         .get(&uid)
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
         .clone()
@@ -4945,13 +4976,10 @@ pub fn hand_png(game: crate::core::game::mendou::mendou::MendouGame, uid: i64) -
     );
     render_cached(key, || {
         render_mendou_rows(
-            vec![serde_json::to_value(
-                &((
-                    serde_json::Value::String(("あなたの手札").to_string()),
-                    serde_json::to_value(&(kinds)).unwrap(),
-                )),
-            )
-            .unwrap()],
+            vec![(
+                serde_json::Value::String(("あなたの手札").to_string()),
+                serde_json::to_value(&(kinds)).unwrap(),
+            )],
             { None },
             880,
         )

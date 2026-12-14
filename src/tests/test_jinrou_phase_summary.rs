@@ -8147,7 +8147,7 @@ impl FakeChannel {
                         .filter(|item| {
                             todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                         })
-                        .map(|item| item.content || !("").is_empty()))
+                        .map(|item| (item.content || !("").is_empty())))
                     .collect::<Vec<_>>()
                     .join("\n"),
                 );
@@ -8251,7 +8251,7 @@ impl PhaseSummaryViewTest {
         let mut text = (todo!("UNIMPLEMENTED: discord UI method walk_children has no rule")
             .into_iter()
             .filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            .map(|item| item.content || !("").is_empty()))
+            .map(|item| (item.content || !("").is_empty())))
         .collect::<Vec<_>>()
         .join("\n");
         __xlate_assert_in(
@@ -8432,7 +8432,7 @@ impl ExileSummaryTest {
             self.__base.long_message,
             None,
         );
-        let mut text = __xlate_index(&channel.panel_texts(), 0 as i64);
+        let mut text = __xlate_index(&(channel.panel_texts()), 0 as i64);
         __xlate_assert_in(
             __XlatePyVal::Str(("追放結果").to_string()),
             __XlatePyVal::Str((text).to_string()),
@@ -8531,7 +8531,7 @@ impl ExileSummaryTest {
             self.__base.long_message,
             None,
         );
-        let mut description = __xlate_index(&channel.panel_texts(), 0 as i64);
+        let mut description = __xlate_index(&(channel.panel_texts()), 0 as i64);
         __xlate_assert_in(
             __XlatePyVal::Str(("肩代わりされました").to_string()),
             __XlatePyVal::Str((description).to_string()),
@@ -8661,7 +8661,7 @@ impl VictorySummaryTest {
             self.__base.long_message,
             None,
         );
-        let mut text = __xlate_index(&channel.panel_texts(), 0 as i64);
+        let mut text = __xlate_index(&(channel.panel_texts()), 0 as i64);
         __xlate_assert_in(
             __XlatePyVal::Str(("勝敗確定").to_string()),
             __XlatePyVal::Str((text).to_string()),

@@ -3305,8 +3305,8 @@ pub fn render_miq_manga_png(
     _miq_draw_name_units(
         img,
         d,
-        __xlate_index(&tag, 0 as i64) + 12,
-        __xlate_index(&tag, 1 as i64) + 8,
+        __xlate_index(&(tag), 0 as i64) + 12,
+        __xlate_index(&(tag), 1 as i64) + 8,
         shown_name,
         26,
         font_path,
@@ -3368,7 +3368,8 @@ pub fn render_miq_music_png(
     };
     let mut name_size = 46;
     let mut name_font = _miq_load_font(font_path, name_size);
-    while name_size > 22 && _miq_units_width(d, shown_name, font_path, name_size) > right_edge - rx
+    while (name_size > 22
+        && _miq_units_width(d, shown_name, font_path, name_size) > right_edge - rx)
     {
         name_size -= 2;
         name_font = _miq_load_font(font_path, name_size);
@@ -3708,22 +3709,22 @@ pub fn render_miq_xpost_png(
     let mut counts = vec![
         format!(
             "{}",
-            __xlate_pyformat_i64(__pymod(__xlate_index(&nums, 0 as i64), 1000), ",")
+            __xlate_pyformat_i64(__pymod(__xlate_index(&(nums), 0 as i64), 1000), ",")
         ),
         format!(
             "{}",
-            __xlate_pyformat_i64(__pymod(__xlate_index(&nums, 1 as i64), 5000), ",")
+            __xlate_pyformat_i64(__pymod(__xlate_index(&(nums), 1 as i64), 5000), ",")
         ),
         format!(
             "{}",
-            __xlate_pyformat_i64(__pymod(__xlate_index(&nums, 2 as i64), 20000), ",")
+            __xlate_pyformat_i64(__pymod(__xlate_index(&(nums), 2 as i64), 20000), ",")
         ),
-        if (__pymod(__xlate_index(&nums, 3 as i64), 3) != 0) {
-            format!("{}万", __pymod(__xlate_index(&nums, 3 as i64), 900) + 1)
+        if (__pymod(__xlate_index(&(nums), 3 as i64), 3) != 0) {
+            format!("{}万", __pymod(__xlate_index(&(nums), 3 as i64), 900) + 1)
         } else {
             format!(
                 "{}",
-                __xlate_pyformat_i64(__pymod(__xlate_index(&nums, 3 as i64), 100000), ",")
+                __xlate_pyformat_i64(__pymod(__xlate_index(&(nums), 3 as i64), 100000), ",")
             )
         },
     ];
@@ -4031,7 +4032,7 @@ pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
         }
     }
     for entry in entries {
-        if entry.is_file() && {
+        if (entry.is_file() && {
             let __in_lhs = entry
                 .extension()
                 .map(|__s| format!(".{}", __s.to_string_lossy()))
@@ -4039,7 +4040,7 @@ pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
                 .to_lowercase();
             let __in_t = (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string());
             __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
-        } {
+        }) {
             let mut lname = entry
                 .file_name()
                 .map(|__s| __s.to_string_lossy().into_owned())
@@ -4561,11 +4562,11 @@ pub fn render_miq_tate_png(
     _miq_heart(
         d,
         __floordiv(
-            __xlate_index(&stamp, 0 as i64) + __xlate_index(&stamp, 2 as i64),
+            __xlate_index(&(stamp), 0 as i64) + __xlate_index(&(stamp), 2 as i64),
             2,
         ),
         __floordiv(
-            __xlate_index(&stamp, 1 as i64) + __xlate_index(&stamp, 3 as i64),
+            __xlate_index(&(stamp), 1 as i64) + __xlate_index(&(stamp), 3 as i64),
             2,
         ) + 2,
         serde_json::to_value(&(40)).unwrap(),

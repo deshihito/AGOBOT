@@ -8045,9 +8045,7 @@ impl TestSpend {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -8155,9 +8153,7 @@ impl TestSpend {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -8226,9 +8222,7 @@ impl TestSpend {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -8617,9 +8611,7 @@ impl TestEarn {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -8704,9 +8696,7 @@ impl TestEarn {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -9558,9 +9548,7 @@ impl TestTransfer {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -9571,9 +9559,7 @@ impl TestTransfer {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(OTHER)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", OTHER)))
                     .clone()) as i128,
@@ -9635,9 +9621,7 @@ impl TestTransfer {
             );
             __xlate_assert_eq(
                 __XlatePyVal::Int(
-                    (self
-                        .wallet
-                        .balances
+                    ((self.wallet.balances)
                         .get(OTHER)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", OTHER)))
                         .clone()) as i128,
@@ -9748,9 +9732,7 @@ impl TestTransfer {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -10062,9 +10044,7 @@ impl TestSteal {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(OTHER)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", OTHER)))
                     .clone()) as i128,
@@ -10075,9 +10055,7 @@ impl TestSteal {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -10142,9 +10120,7 @@ impl TestSteal {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(OTHER)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", OTHER)))
                     .clone()) as i128,
@@ -10155,9 +10131,7 @@ impl TestSteal {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -10261,9 +10235,7 @@ impl TestSteal {
         (self.worker.poll_once()).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -10627,9 +10599,7 @@ impl TestGamble {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -10716,9 +10686,7 @@ impl TestGamble {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -10785,9 +10753,7 @@ impl TestGamble {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -10844,9 +10810,7 @@ impl TestGamble {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -10922,9 +10886,7 @@ impl TestGamble {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -10979,9 +10941,7 @@ impl TestGamble {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -11031,9 +10991,7 @@ impl TestGamble {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -11365,9 +11323,7 @@ impl TestGamblePrepaid {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -11447,9 +11403,7 @@ impl TestGamblePrepaid {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -11515,9 +11469,7 @@ impl TestGamblePrepaid {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -11621,9 +11573,7 @@ impl TestGamblePrepaid {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -12684,9 +12634,7 @@ impl TestAppliedLedger {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -12761,9 +12709,7 @@ impl TestAppliedLedger {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -12891,9 +12837,7 @@ impl TestAppliedLedger {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -13120,9 +13064,7 @@ impl TestAppliedLedger {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -13223,9 +13165,7 @@ impl TestAppliedLedger {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -13364,9 +13304,7 @@ impl TestAppliedLedger {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -13569,9 +13507,7 @@ impl TestAppliedLedger {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -13633,9 +13569,7 @@ impl TestAppliedLedger {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -13751,9 +13685,7 @@ impl TestAppliedLedger {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,
@@ -14834,9 +14766,7 @@ impl TestPendingFastPath {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self
-                    .wallet
-                    .balances
+                ((self.wallet.balances)
                     .get(ME)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
                     .clone()) as i128,

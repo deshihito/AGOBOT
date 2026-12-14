@@ -1503,7 +1503,7 @@ impl std::fmt::Display for RoleShopError {
 }
 
 pub fn products(section: Option<Value>) -> Vec<Value> {
-    let mut items = __get(
+    let mut items = (__get(
         &{
             let __v = (section).clone();
             if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
@@ -1513,7 +1513,8 @@ pub fn products(section: Option<Value>) -> Vec<Value> {
             }
         },
         "items",
-    );
+    ))
+    .clone();
     if !(items.is_object()) {
         return Vec::<serde_json::Value>::new();
     }
@@ -1697,7 +1698,8 @@ pub fn with_product(section: Option<Value>, role_id: i64, mut price: i64, mut da
         );
     }
     let mut current = products(section);
-    if find_product(section, role_id).is_none() && ((current).len() as i64) >= MAX_ITEMS_PER_GUILD {
+    if (find_product(section, role_id).is_none() && ((current).len() as i64) >= MAX_ITEMS_PER_GUILD)
+    {
         __xlate_raise(
             "RoleShopError|Exception|Exception",
             format!(
@@ -1800,7 +1802,7 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut grants = __get(&raw, "grants");
+    let mut grants = (__get(&raw, "grants")).clone();
     if (grants.is_object()) {
         for (gid, users) in grants.as_object().unwrap().iter() {
             if !(users.is_object()) {

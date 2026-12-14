@@ -8415,16 +8415,16 @@ impl FullGameTest {
                     rng,
                 );
                 let mut turns = 0;
-                while game.game_winner.is_none() && turns < 1000 {
+                while (game.game_winner.is_none() && turns < 1000) {
                     while !(game.round_over) {
                         game.begin_turn();
                         let mut legal = game.legal_cards();
-                        let mut rank = __xlate_index(&legal, 0 as i64);
+                        let mut rank = __xlate_index(&(legal), 0 as i64);
                         let mut targets = game.valid_targets((rank).as_i64().unwrap());
                         game.play(
                             (rank).as_i64().unwrap(),
                             if !(targets).is_empty() {
-                                Some(__xlate_index(&targets, 0 as i64))
+                                Some(__xlate_index(&(targets), 0 as i64))
                             } else {
                                 {
                                     let _ = (());

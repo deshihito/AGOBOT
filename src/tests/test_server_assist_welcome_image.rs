@@ -11432,8 +11432,8 @@ impl WelcomeChannelSelectTest {
             .iter()
             .cloned()
             .filter(|item| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && item.field == field
+                (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && item.field == field)
             })
             .map(|item| item)
             .next()

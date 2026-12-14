@@ -1904,13 +1904,13 @@ pub fn attachment_mime(attachment: &Value) -> String {
     if content_type {
         return content_type;
     }
-    mimetypes.guess_type(
+    (mimetypes.guess_type(
         attachment
             .get("filename")
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()),
     )[(0) as usize]
-        || !("application/octet-stream").is_empty()
+        || !("application/octet-stream").is_empty())
 }
 
 pub fn has_image_attachment(attachments: Vec<Value>) -> bool {
@@ -2046,12 +2046,12 @@ pub async fn build_user_content(
             } else {
                 "".to_string()
             };
-        let mut is_pdf = suffix.as_str() == ".pdf" || mime.as_str() == "application/pdf";
-        let mut is_docx = suffix.as_str() == ".docx" || mime.as_str() == DOCX_MIME;
-        if !__data_TEXT_EXTENSIONS().contains(&suffix)
+        let mut is_pdf = (suffix.as_str() == ".pdf" || mime.as_str() == "application/pdf");
+        let mut is_docx = (suffix.as_str() == ".docx" || mime.as_str() == DOCX_MIME);
+        if (!__data_TEXT_EXTENSIONS().contains(&suffix)
             && !(mime.starts_with(&"text/"))
             && !(is_pdf)
-            && !(is_docx)
+            && !(is_docx))
         {
             __xlate_raise(
                 "AttachmentInputError|ValueError|Exception",
@@ -2093,7 +2093,7 @@ pub async fn build_user_content(
                         text = (PdfReader(BytesIO(data))
                             .pages
                             .into_iter()
-                            .map(|page| page.extract_text() || !("").is_empty()))
+                            .map(|page| (page.extract_text() || !("").is_empty())))
                         .collect::<Vec<_>>()
                         .join("\n");
                         None

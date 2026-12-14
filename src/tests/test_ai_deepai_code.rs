@@ -7643,12 +7643,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7964,7 +7964,7 @@ impl DeepAICodeUnitTest {
             crate::core::general::ai::ai_deepai_code::build_headers(Some("4".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (headers
+                ((headers)
                     .get("Api-Key")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "Api-Key")))
                     .clone())
@@ -7992,7 +7992,7 @@ impl DeepAICodeUnitTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (headers
+                ((headers)
                     .get("X-DeepAI-Code-Theos")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "X-DeepAI-Code-Theos"))
@@ -8006,7 +8006,7 @@ impl DeepAICodeUnitTest {
         );
         __xlate_assert_true(
             match &(__XlatePattern::new(&"[0-9a-f]{32}").fullmatch(
-                &headers
+                &(headers)
                     .get("X-DeepAI-Code-Instance")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "X-DeepAI-Code-Instance"))
@@ -8037,7 +8037,7 @@ impl DeepAICodeUnitTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (headers
+                ((headers)
                     .get("X-DeepAI-Code-Machine")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "X-DeepAI-Code-Machine"))
@@ -8051,7 +8051,7 @@ impl DeepAICodeUnitTest {
         );
         __xlate_assert_true(
             match &(__XlatePattern::new(&"[0-9a-f]{64}").fullmatch(
-                &headers
+                &(headers)
                     .get("X-DeepAI-Code-Machine")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "X-DeepAI-Code-Machine"))
@@ -8082,7 +8082,7 @@ impl DeepAICodeUnitTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (headers
+                ((headers)
                     .get("User-Agent")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "User-Agent")))
                     .clone())
@@ -8315,7 +8315,7 @@ impl DeepAICodeUnitTest {
             self.__base.long_message,
             None,
         );
-        let mut model = __xlate_index(&models, 0 as i64);
+        let mut model = __xlate_index(&(models), 0 as i64);
         __xlate_assert_true(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(model)),
@@ -8987,7 +8987,7 @@ impl DeepAICodeAsyncTest {
             self.__base.long_message,
             None,
         );
-        let mut call = __xlate_index(&session.calls, 0 as i64);
+        let mut call = __xlate_index(&(session.calls), 0 as i64);
         __xlate_assert_false(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(call)),
@@ -9035,36 +9035,23 @@ impl DeepAICodeAsyncTest {
     }
     pub async fn test_lane_probe_skips_426_and_caches(&mut self) {
         let mut responses = vec![
-            {
-                let __t = ((
-                    426,
-                    { None },
-                    serde_json::Value::Object(vec![].into_iter().collect()),
-                ));
-                (
-                    __t.0,
-                    {
-                        let _ = (__t.1);
-                        None
-                    },
-                    __t.2,
-                )
-            },
-            {
-                let __t = ((
-                    200,
-                    Some(serde_json::Value::Object(
-                        vec![(
-                            ("data").to_string(),
-                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )),
-                    serde_json::Value::Object(vec![].into_iter().collect()),
-                ));
-                (__t.0, Some(__t.1), __t.2)
-            },
+            (
+                426,
+                { None },
+                serde_json::Value::Object(vec![].into_iter().collect()),
+            ),
+            (
+                200,
+                Some(serde_json::Value::Object(
+                    vec![(
+                        ("data").to_string(),
+                        serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+                serde_json::Value::Object(vec![].into_iter().collect()),
+            ),
         ];
         let mut request = {
             let __mock = __XlateMock::new("AsyncMock");
@@ -9251,54 +9238,41 @@ impl DeepAICodeAsyncTest {
     }
     pub async fn test_chat_reprobes_lane_on_426(&mut self) {
         let mut responses = vec![
-            {
-                let __t = ((
-                    426,
-                    { None },
-                    serde_json::Value::Object(vec![].into_iter().collect()),
-                ));
-                (
-                    __t.0,
-                    {
-                        let _ = (__t.1);
-                        None
-                    },
-                    __t.2,
-                )
-            },
-            {
-                let __t = ((
-                    200,
-                    Some(serde_json::Value::Object(
-                        vec![(
-                            ("choices").to_string(),
-                            serde_json::to_value(
-                                &(vec![serde_json::Value::Object(
-                                    vec![(
-                                        ("message").to_string(),
-                                        (serde_json::Value::Object(
-                                            vec![(
-                                                ("content").to_string(),
-                                                serde_json::to_value(&("再試行OK")).unwrap(),
-                                            )]
-                                            .into_iter()
-                                            .collect(),
-                                        ))
-                                        .clone(),
-                                    )]
-                                    .into_iter()
-                                    .collect(),
-                                )]),
-                            )
-                            .unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    )),
-                    serde_json::Value::Object(vec![].into_iter().collect()),
-                ));
-                (__t.0, Some(__t.1), __t.2)
-            },
+            (
+                426,
+                { None },
+                serde_json::Value::Object(vec![].into_iter().collect()),
+            ),
+            (
+                200,
+                Some(serde_json::Value::Object(
+                    vec![(
+                        ("choices").to_string(),
+                        serde_json::to_value(
+                            &(vec![serde_json::Value::Object(
+                                vec![(
+                                    ("message").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![(
+                                            ("content").to_string(),
+                                            serde_json::to_value(&("再試行OK")).unwrap(),
+                                        )]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                )]
+                                .into_iter()
+                                .collect(),
+                            )]),
+                        )
+                        .unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+                serde_json::Value::Object(vec![].into_iter().collect()),
+            ),
         ];
         let mut request = {
             let __mock = __XlateMock::new("AsyncMock");

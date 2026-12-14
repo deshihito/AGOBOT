@@ -1777,16 +1777,38 @@ pub fn test_poll_releases_claim_on_send_failure() {
     }
     if !(__xlate_value_compare(
         "==",
-        &crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(kv.records["m1"]))
-            ["status"],
+        &((crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+            &(((kv.records)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get("m1")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "m1")))
+            .clone()),
+        ))
+        .as_ref()
+        .expect("NoneType is not subscriptable"))
+        .get("status")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+        .clone(),
         &serde_json::to_value(&("pending")).unwrap(),
     )) {
         __xlate_raise("AssertionError", String::new());
     }
     if !(__xlate_value_compare(
         "is",
-        &crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(kv.records["m1"]))
-            ["claim"],
+        &((crate::core::general::circulation::worldbox_chat::parse_outbox_entry(
+            &(((kv.records)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get("m1")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "m1")))
+            .clone()),
+        ))
+        .as_ref()
+        .expect("NoneType is not subscriptable"))
+        .get("claim")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
+        .clone(),
         &{
             let _ = (());
             serde_json::Value::Null

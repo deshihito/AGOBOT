@@ -232,14 +232,14 @@ pub fn __py_main(spec_path: String) -> i64 {
                         serde_json::Value::Object(vec![].into_iter().collect())
                     }
                 });
-                let mut profile = cfg.profile({
+                let mut profile = (cfg.profile({
                     let __v = (__get(&spec, "profile_name")).clone();
                     if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("main").to_string())
                     }
-                }) || cfg.main;
+                }) || cfg.main);
                 let mut client = GatewayClient(
                     (spec)
                         .get("gateway_url")
@@ -369,12 +369,12 @@ pub fn main() {
         {
             let _ = 0;
             let _ = __xlate_index(
-                &std::env::current_exe()
+                &(std::env::current_exe()
                     .unwrap()
                     .ancestors()
                     .skip(1)
                     .map(|__p| __p.to_path_buf())
-                    .collect::<Vec<std::path::PathBuf>>(),
+                    .collect::<Vec<std::path::PathBuf>>()),
                 2 as i64,
             )
             .to_string_lossy()
@@ -382,7 +382,7 @@ pub fn main() {
         };
         std::process::exit(
             (__py_main(__xlate_index(
-                &std::env::args().collect::<Vec<String>>(),
+                &(std::env::args().collect::<Vec<String>>()),
                 1 as i64,
             ))) as i32,
         );

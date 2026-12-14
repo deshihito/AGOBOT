@@ -2054,12 +2054,19 @@ impl Game2048 {
                 for c in (0..SIZE).collect::<Vec<i64>>().iter() {
                     if __xlate_value_compare(
                         "==",
-                        &(self.board[(*r) as usize])
-                            .get((*c) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
+                        &(((self.board)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((*r) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone())
+                        .get((*c) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
                         &serde_json::to_value(&(0)).unwrap(),
                     ) {
                         __out.push(((*r), (*c)));
@@ -2072,8 +2079,12 @@ impl Game2048 {
             return;
         }
         let (mut r, mut c) = self.rng.choice(&empty);
-        self.board[(r) as usize][c] =
-            serde_json::to_value(&(if self.rng.random() < 0.1 { 4 } else { 2 })).unwrap();
+        ((self.board)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get((r) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()[c] = serde_json::to_value(&(if self.rng.random() < 0.1 { 4 } else { 2 })).unwrap();
     }
     pub fn max_tile(&mut self) -> i64 {
         max(self.board.into_iter().map(|row| max(row)))
@@ -2157,12 +2168,19 @@ impl Game2048 {
                 .filter_map(|__comp_item| {
                     let (r, c) = __comp_item.clone();
                     Some(
-                        (self.board[(r) as usize])
-                            .get((c) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
+                        (((self.board)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((r) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone())
+                        .get((c) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
                     )
                 })
                 .collect::<Vec<_>>();
@@ -2178,12 +2196,19 @@ impl Game2048 {
                 if __xlate_value_compare(
                     "!=",
                     &serde_json::to_value(&(value)).unwrap(),
-                    &(self.board[r])
-                        .get((c) as usize)
-                        .unwrap_or_else(|| {
-                            __xlate_raise("IndexError", "list index out of range".to_string())
-                        })
-                        .clone(),
+                    &(((self.board)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((r) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                    .get((c) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
                 ) {
                     changed = true;
                 }
@@ -2206,51 +2231,86 @@ impl Game2048 {
             for c in 0..SIZE {
                 if __xlate_value_compare(
                     "==",
-                    &(self.board[(r) as usize])
+                    &(((self.board)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((r) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                    .get((c) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+                    &serde_json::to_value(&(0)).unwrap(),
+                ) {
+                    return false;
+                }
+                if (c + 1 < SIZE
+                    && __xlate_value_compare(
+                        "==",
+                        &(((self.board)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((r) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone())
                         .get((c) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
                         .clone(),
-                    &serde_json::to_value(&(0)).unwrap(),
-                ) {
-                    return false;
-                }
-                if c + 1 < SIZE
-                    && __xlate_value_compare(
-                        "==",
-                        &(self.board[(r) as usize])
-                            .get((c) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
-                        &(self.board[(r) as usize])
-                            .get((c + 1) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
-                    )
+                        &(((self.board)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((r) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone())
+                        .get((c + 1) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                    ))
                 {
                     return false;
                 }
-                if r + 1 < SIZE
+                if (r + 1 < SIZE
                     && __xlate_value_compare(
                         "==",
-                        &(self.board[(r) as usize])
-                            .get((c) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
-                        &(self.board[(r + 1) as usize])
-                            .get((c) as usize)
-                            .unwrap_or_else(|| {
-                                __xlate_raise("IndexError", "list index out of range".to_string())
-                            })
-                            .clone(),
-                    )
+                        &(((self.board)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((r) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone())
+                        .get((c) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                        &(((self.board)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((r + 1) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone())
+                        .get((c) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                    ))
                 {
                     return false;
                 }

@@ -10344,7 +10344,7 @@ impl PartyBonusTest {
         for rarity in rarities {
             let mut char_id = {
                 let __i = 0;
-                let __len = pools
+                let __len = (pools)
                     .get(&rarity)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity)))
                     .clone()
@@ -10353,7 +10353,7 @@ impl PartyBonusTest {
                 if __pos < 0 || __pos >= __len {
                     __xlate_raise("IndexError", "pop index out of range".to_string());
                 }
-                pools
+                (pools)
                     .get(&rarity)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity)))
                     .clone()
@@ -12310,7 +12310,7 @@ impl MoneyPanelNextStepTest {
             .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (labels
+                ((labels)
                     .get("market")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "market")))
                     .clone())
@@ -12322,7 +12322,7 @@ impl MoneyPanelNextStepTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (labels
+                ((labels)
                     .get("craft")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "craft")))
                     .clone())
@@ -12534,23 +12534,20 @@ impl MoneyPanelNextStepTest {
         let mut embed = status_embed(
             &(self._status(HashMap::from([(
                 "active_effect_details".to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::Object(
-                        vec![
-                            (
-                                ("name").to_string(),
-                                serde_json::to_value(&("落盤対策")).unwrap(),
-                            ),
-                            (
-                                ("remaining").to_string(),
-                                serde_json::to_value(&(1800.0)).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )]),
-                )
-                .unwrap(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (
+                            ("name").to_string(),
+                            serde_json::to_value(&("落盤対策")).unwrap(),
+                        ),
+                        (
+                            ("remaining").to_string(),
+                            serde_json::to_value(&(1800.0)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
             )]))),
             false,
         );
@@ -12591,7 +12588,7 @@ impl MoneyPanelNextStepTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("落盤対策").to_string()),
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("発動中の効果")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果")))
                     .clone()),
@@ -12602,7 +12599,7 @@ impl MoneyPanelNextStepTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("約30分").to_string()),
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("発動中の効果")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果")))
                     .clone()),
@@ -12639,7 +12636,7 @@ impl MoneyPanelNextStepTest {
             .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("編成")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "編成")))
                     .clone()),

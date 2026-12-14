@@ -9328,7 +9328,7 @@ impl GameHubOneStepTest {
             self.__base.long_message,
             None,
         );
-        let mut values = __xlate_index(&selects, 0 as i64)
+        let mut values = __xlate_index(&(selects), 0 as i64)
             .options
             .into_iter()
             .map(|o| o.value)
@@ -9452,7 +9452,7 @@ impl GameHubOneStepTest {
             .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("人数の目安")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "人数の目安")))
                     .clone()),
@@ -9707,7 +9707,7 @@ impl GameHubPagerTest {
         let mut buttons = self.pager_buttons(view);
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (buttons
+                ((buttons)
                     .get("panel:game:page_prev")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev"))
@@ -9720,7 +9720,7 @@ impl GameHubPagerTest {
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (buttons
+                ((buttons)
                     .get("panel:game:page_next")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next"))
@@ -9733,7 +9733,7 @@ impl GameHubPagerTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (buttons
+                ((buttons)
                     .get("panel:game:page_indicator")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))
@@ -9745,7 +9745,7 @@ impl GameHubPagerTest {
             None,
         );
         __xlate_assert_eq(
-            match &(buttons
+            match &((buttons)
                 .get("panel:game:page_indicator")
                 .unwrap_or_else(|| {
                     __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))
@@ -9765,7 +9765,7 @@ impl GameHubPagerTest {
         buttons = self.pager_buttons(view);
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (buttons
+                ((buttons)
                     .get("panel:game:page_prev")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev"))
@@ -9778,7 +9778,7 @@ impl GameHubPagerTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (buttons
+                ((buttons)
                     .get("panel:game:page_next")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next"))
@@ -9790,7 +9790,7 @@ impl GameHubPagerTest {
             None,
         );
         __xlate_assert_eq(
-            match &(buttons
+            match &((buttons)
                 .get("panel:game:page_indicator")
                 .unwrap_or_else(|| {
                     __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))
@@ -9838,8 +9838,7 @@ impl GameHubPagerTest {
             self.__base.long_message,
             None,
         );
-        let mut next_button = self
-            .pager_buttons(view)
+        let mut next_button = (self.pager_buttons(view))
             .get("panel:game:page_next")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next")))
             .clone();
@@ -9908,7 +9907,7 @@ impl GameHubPagerTest {
         );
         let mut buttons = self.pager_buttons(view);
         __xlate_assert_eq(
-            match &(buttons
+            match &((buttons)
                 .get("panel:game:page_indicator")
                 .unwrap_or_else(|| {
                     __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))
@@ -9939,8 +9938,7 @@ impl GameHubPagerTest {
             { None },
             1,
         );
-        let mut prev_button = self
-            .pager_buttons(view)
+        let mut prev_button = (self.pager_buttons(view))
             .get("panel:game:page_prev")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev")))
             .clone();

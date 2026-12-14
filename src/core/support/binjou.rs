@@ -3479,7 +3479,7 @@ pub fn binjou_emoji_key(mut value: String) -> String {
             None
         }
     };
-    if parsed.is_some() && parsed.clone().unwrap().clone().get_id().is_some() {
+    if (parsed.is_some() && parsed.clone().unwrap().clone().get_id().is_some()) {
         return format!("id:{}", parsed.clone().unwrap().clone().get_id());
     }
     value

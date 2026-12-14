@@ -130,6 +130,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -7085,35 +7093,26 @@ impl RenderTest {
     pub fn test_hidden_hole_card_never_leaks(&mut self) {
         let mut base = _render(HashMap::from([(
             "dealer_hand".to_string(),
-            serde_json::to_value(
-                &(vec![
-                    serde_json::to_value(&(5)).unwrap(),
-                    serde_json::to_value(&(9)).unwrap(),
-                ]),
-            )
-            .unwrap(),
+            vec![
+                serde_json::to_value(&(5)).unwrap(),
+                serde_json::to_value(&(9)).unwrap(),
+            ],
         )]));
         let mut other_hole = _render(HashMap::from([(
             "dealer_hand".to_string(),
-            serde_json::to_value(
-                &(vec![
-                    serde_json::to_value(&(5)).unwrap(),
-                    serde_json::to_value(&(3)).unwrap(),
-                ]),
-            )
-            .unwrap(),
+            vec![
+                serde_json::to_value(&(5)).unwrap(),
+                serde_json::to_value(&(3)).unwrap(),
+            ],
         )]));
         let mut extra_cards = _render(HashMap::from([(
             "dealer_hand".to_string(),
-            serde_json::to_value(
-                &(vec![
-                    serde_json::to_value(&(5)).unwrap(),
-                    serde_json::to_value(&(3)).unwrap(),
-                    serde_json::to_value(&(10)).unwrap(),
-                    serde_json::to_value(&(10)).unwrap(),
-                ]),
-            )
-            .unwrap(),
+            vec![
+                serde_json::to_value(&(5)).unwrap(),
+                serde_json::to_value(&(3)).unwrap(),
+                serde_json::to_value(&(10)).unwrap(),
+                serde_json::to_value(&(10)).unwrap(),
+            ],
         )]));
         __xlate_assert_eq(
             __XlatePyVal::Bytes((base).clone()),
@@ -7132,13 +7131,10 @@ impl RenderTest {
         let mut hidden = _render(HashMap::from([
             (
                 "dealer_hand".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(5)).unwrap(),
-                        serde_json::to_value(&(9)).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                vec![
+                    serde_json::to_value(&(5)).unwrap(),
+                    serde_json::to_value(&(9)).unwrap(),
+                ],
             ),
             (
                 "dealer_hidden".to_string(),
@@ -7148,13 +7144,10 @@ impl RenderTest {
         let mut open_ = _render(HashMap::from([
             (
                 "dealer_hand".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(5)).unwrap(),
-                        serde_json::to_value(&(9)).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                vec![
+                    serde_json::to_value(&(5)).unwrap(),
+                    serde_json::to_value(&(9)).unwrap(),
+                ],
             ),
             (
                 "dealer_hidden".to_string(),
@@ -7206,29 +7199,23 @@ impl RenderTest {
         let mut png = _render(HashMap::from([
             (
                 "player_hand".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(2)).unwrap(),
-                        serde_json::to_value(&(2)).unwrap(),
-                        serde_json::to_value(&(3)).unwrap(),
-                        serde_json::to_value(&(2)).unwrap(),
-                        serde_json::to_value(&(4)).unwrap(),
-                        serde_json::to_value(&(2)).unwrap(),
-                        serde_json::to_value(&(1)).unwrap(),
-                        serde_json::to_value(&(3)).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                vec![
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(4)).unwrap(),
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(3)).unwrap(),
+                ],
             ),
             (
                 "dealer_hand".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(10)).unwrap(),
-                        serde_json::to_value(&(7)).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                vec![
+                    serde_json::to_value(&(10)).unwrap(),
+                    serde_json::to_value(&(7)).unwrap(),
+                ],
             ),
             (
                 "dealer_hidden".to_string(),
@@ -7415,7 +7402,14 @@ impl BlackjackViewBoardTest {
             }
         };
         __xlate_assert_eq(
-            __XlatePyVal::Str((files[(0) as usize].get_filename()).to_string()),
+            __XlatePyVal::Str(
+                (__xlate_index(
+                    &((files).as_ref().expect("NoneType is not subscriptable")),
+                    0 as i64,
+                )
+                .get_filename())
+                .to_string(),
+            ),
             __XlatePyVal::Str((crate::core::game::gambling::blackjack_image::FILENAME).to_string()),
             self.__base.long_message,
             None,

@@ -6531,12 +6531,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6671,7 +6671,7 @@ impl OthelloTest {
     }
     pub fn test_legal_moves_are_drawn_on_board(&mut self) {
         let mut board = new_board();
-        let mut r#move = __xlate_index(&legal_moves(board, BLACK), 0 as i64);
+        let mut r#move = __xlate_index(&(legal_moves(board, BLACK)), 0 as i64);
         let mut plain = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
         let mut labelled = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
         todo!(
@@ -6838,7 +6838,7 @@ impl OthelloSelectTest {
             ),
         ]);
         let mut view = OthelloMoveView::new((), game, moves, "");
-        let mut select = __xlate_index(&view.selects, 0 as i64);
+        let mut select = __xlate_index(&(view.selects), 0 as i64);
         select._values = vec!["1".to_string()];
         (select.callback(interaction)).await;
         __xlate_assert_true(
@@ -6894,7 +6894,7 @@ impl OthelloSelectTest {
             ),
         ]);
         let mut view = OthelloMoveView::new((), game, moves, "");
-        let mut select = __xlate_index(&view.selects, 0 as i64);
+        let mut select = __xlate_index(&(view.selects), 0 as i64);
         select._values = vec!["1".to_string()];
         (select.callback(interaction)).await;
         __xlate_assert_false(
@@ -6945,7 +6945,7 @@ impl OthelloSelectTest {
             ),
         ]);
         let mut view = OthelloMoveView::new((), game, moves, "");
-        let mut select = __xlate_index(&view.selects, 0 as i64);
+        let mut select = __xlate_index(&(view.selects), 0 as i64);
         select._values = vec!["1".to_string()];
         game.turn = WHITE;
         (select.callback(interaction)).await;

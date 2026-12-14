@@ -8322,7 +8322,7 @@ impl RecordRanksTest {
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &{
+            &({
                 let __v = ((db.tables)
                     .get("bump_rta_events")
                     .unwrap_or_else(|| {
@@ -8354,7 +8354,7 @@ impl RecordRanksTest {
                 )
             })
             .map(|e| e)
-            .collect::<Vec<_>>(),
+            .collect::<Vec<_>>()),
             0 as i64,
         );
         __xlate_assert_eq(
@@ -8525,7 +8525,7 @@ impl RecordRanksTest {
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &{
+            &({
                 let __v = ((db.tables)
                     .get("bump_rta_events")
                     .unwrap_or_else(|| {
@@ -8557,7 +8557,7 @@ impl RecordRanksTest {
                 )
             })
             .map(|e| e)
-            .collect::<Vec<_>>(),
+            .collect::<Vec<_>>()),
             0 as i64,
         );
         __xlate_assert_eq(
@@ -8841,7 +8841,7 @@ impl RecordRanksTest {
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &{
+            &({
                 let __v = ((db.tables)
                     .get("bump_rta_events")
                     .unwrap_or_else(|| {
@@ -8873,7 +8873,7 @@ impl RecordRanksTest {
                 )
             })
             .map(|e| e)
-            .collect::<Vec<_>>(),
+            .collect::<Vec<_>>()),
             0 as i64,
         );
         __xlate_assert_eq(
@@ -9157,7 +9157,7 @@ impl RecordRanksTest {
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &{
+            &({
                 let __v = ((db.tables)
                     .get("bump_rta_events")
                     .unwrap_or_else(|| {
@@ -9189,7 +9189,7 @@ impl RecordRanksTest {
                 )
             })
             .map(|e| e)
-            .collect::<Vec<_>>(),
+            .collect::<Vec<_>>()),
             0 as i64,
         );
         __xlate_assert_eq(
@@ -9516,7 +9516,7 @@ impl RecordRanksTest {
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 60, "c1", 321)).await;
         let mut event = __xlate_index(
-            &{
+            &({
                 let __v = ((db.tables)
                     .get("bump_rta_events")
                     .unwrap_or_else(|| {
@@ -9548,7 +9548,7 @@ impl RecordRanksTest {
                 )
             })
             .map(|e| e)
-            .collect::<Vec<_>>(),
+            .collect::<Vec<_>>()),
             0 as i64,
         );
         __xlate_assert_eq(

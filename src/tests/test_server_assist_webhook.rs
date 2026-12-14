@@ -9189,7 +9189,7 @@ impl WebhookBuilderTest {
             { None },
         ))
         .await;
-        let mut webhook = __xlate_index(&channel.created, 0 as i64);
+        let mut webhook = __xlate_index(&(channel.created), 0 as i64);
         webhook
             .get("send")
             .cloned()

@@ -312,8 +312,8 @@ impl Piece {
         }
     }
     pub fn __str__(&self) -> String {
-        if self.promoted && __data_PROMOTED().contains_key(&self.r#type) {
-            return __data_PROMOTED()
+        if (self.promoted && __data_PROMOTED().contains_key(&self.r#type)) {
+            return (__data_PROMOTED())
                 .get(&self.r#type)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.r#type)))
                 .clone();
@@ -430,7 +430,7 @@ impl ShogiGame {
         }
     }
     pub fn _generate_moves(&self, rank: i64, file: i64) -> Vec<(i64, i64)> {
-        let mut piece = __xlate_index(&__xlate_index(&self.board, rank as i64), file as i64);
+        let mut piece = __xlate_index(&(__xlate_index(&(self.board), rank as i64)), file as i64);
         if !((piece).as_ref().is_some_and(|__x| true)) {
             return Vec::<(i64, i64)>::new();
         }
@@ -447,8 +447,8 @@ impl ShogiGame {
             }) {
                 return false;
             }
-            let mut target = __xlate_index(&__xlate_index(&self.board, nr as i64), nf as i64);
-            if target.is_none() || target.clone().unwrap().color != color {
+            let mut target = __xlate_index(&(__xlate_index(&(self.board), nr as i64)), nf as i64);
+            if (target.is_none() || target.clone().unwrap().color != color) {
                 moves.push((nr, nf));
                 return target.is_none();
             }
@@ -456,9 +456,9 @@ impl ShogiGame {
         };
         let mut pt = piece.clone().unwrap().r#type;
         let mut prom = piece.clone().unwrap().promoted;
-        if pt == PieceType::PAWN && !(prom) {
+        if (pt == PieceType::PAWN && !(prom)) {
             add_if_valid(rank + fwd, file);
-        } else if pt == PieceType::LANCE && !(prom) {
+        } else if (pt == PieceType::LANCE && !(prom)) {
             let mut r = rank + fwd;
             while {
                 let __cmp_2 = r;
@@ -469,15 +469,15 @@ impl ShogiGame {
                 }
                 r += fwd;
             }
-        } else if pt == PieceType::KNIGHT && !(prom) {
+        } else if (pt == PieceType::KNIGHT && !(prom)) {
             for df in vec![-1, 1] {
                 add_if_valid(rank + 2 * fwd, file + df);
             }
-        } else if pt == PieceType::SILVER && !(prom) {
+        } else if (pt == PieceType::SILVER && !(prom)) {
             for (dr, df) in vec![(fwd, 0), (fwd, -1), (fwd, 1), (-fwd, -1), (-fwd, 1)] {
                 add_if_valid(rank + dr, file + df);
             }
-        } else if pt == PieceType::GOLD
+        } else if (pt == PieceType::GOLD
             || (prom && {
                 let __in_lhs = pt;
                 let __in_t = (
@@ -490,7 +490,7 @@ impl ShogiGame {
                     || __in_t.1 == __in_lhs
                     || __in_t.2 == __in_lhs
                     || __in_t.3 == __in_lhs
-            })
+            }))
         {
             for (dr, df) in vec![(fwd, 0), (fwd, -1), (fwd, 1), (0, -1), (0, 1), (-fwd, 0)] {
                 add_if_valid(rank + dr, file + df);
@@ -498,7 +498,7 @@ impl ShogiGame {
         } else if pt == PieceType::KING {
             for dr in vec![-1, 0, 1] {
                 for df in vec![-1, 0, 1] {
-                    if dr != 0 || df != 0 {
+                    if (dr != 0 || df != 0) {
                         add_if_valid(rank + dr, file + df);
                     }
                 }
@@ -533,7 +533,7 @@ impl ShogiGame {
         moves
     }
     pub fn can_promote(&self, piece: Piece, from_rank: i64, to_rank: i64) -> bool {
-        if !(piece.clone().unwrap().is_promotable()) || piece.clone().unwrap().promoted {
+        if (!(piece.clone().unwrap().is_promotable()) || piece.clone().unwrap().promoted) {
             return false;
         }
         let mut zone = if piece.clone().unwrap().color == Color::SENTE {
@@ -541,11 +541,11 @@ impl ShogiGame {
         } else {
             (6..9).collect::<Vec<i64>>()
         };
-        zone.contains(&(from_rank)) || zone.contains(&(to_rank))
+        (zone.contains(&(from_rank)) || zone.contains(&(to_rank)))
     }
     pub fn is_nifu(&self, color: Color, file: i64) -> bool {
         for r in 0..9 {
-            let mut p = __xlate_index(&__xlate_index(&self.board, r as i64), file as i64);
+            let mut p = __xlate_index(&(__xlate_index(&(self.board), r as i64)), file as i64);
             if {
                 let __v = (p).clone();
                 if (__v).as_ref().is_some_and(|__x| true) {
@@ -577,27 +577,29 @@ impl ShogiGame {
         let mut squares = vec![];
         for r in 0..9 {
             for f in 0..9 {
-                if __xlate_index(&__xlate_index(&self.board, r as i64), f as i64).is_some() {
+                if __xlate_index(&(__xlate_index(&(self.board), r as i64)), f as i64).is_some() {
                     continue;
                 }
                 if piece_type == PieceType::PAWN {
                     if self.is_nifu(self.turn, f) {
                         continue;
                     }
-                    if (self.turn == Color::SENTE && r == 0) || (self.turn == Color::GOTE && r == 8)
+                    if ((self.turn == Color::SENTE && r == 0)
+                        || (self.turn == Color::GOTE && r == 8))
                     {
                         continue;
                     }
                 } else if piece_type == PieceType::LANCE {
-                    if (self.turn == Color::SENTE && r == 0) || (self.turn == Color::GOTE && r == 8)
+                    if ((self.turn == Color::SENTE && r == 0)
+                        || (self.turn == Color::GOTE && r == 8))
                     {
                         continue;
                     }
                 } else if piece_type == PieceType::KNIGHT {
-                    if self.turn == Color::SENTE && r <= 1 {
+                    if (self.turn == Color::SENTE && r <= 1) {
                         continue;
                     }
-                    if self.turn == Color::GOTE && r >= 7 {
+                    if (self.turn == Color::GOTE && r >= 7) {
                         continue;
                     }
                 }
@@ -619,8 +621,7 @@ impl ShogiGame {
                 Piece::new(drop_type.clone().unwrap(), self.turn, false);
             {
                 let __v = 1;
-                let __slot = self
-                    .hands
+                let __slot = (self.hands)
                     .get(&self.turn)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
                     .clone()
@@ -630,14 +631,13 @@ impl ShogiGame {
             }
         } else {
             let (mut fr, mut ff) = (from_pos).expect("cannot unpack NoneType");
-            let mut piece = __xlate_index(&__xlate_index(&self.board, fr as i64), ff as i64);
-            let mut captured = __xlate_index(&__xlate_index(&self.board, tr as i64), tf as i64);
+            let mut piece = __xlate_index(&(__xlate_index(&(self.board), fr as i64)), ff as i64);
+            let mut captured = __xlate_index(&(__xlate_index(&(self.board), tr as i64)), tf as i64);
             if (captured).as_ref().is_some_and(|__x| true) {
                 let mut cap_type = captured.clone().unwrap().r#type;
                 {
                     let __v = 1;
-                    let __slot = self
-                        .hands
+                    let __slot = (self.hands)
                         .get(&self.turn)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
                         .clone()
@@ -649,7 +649,7 @@ impl ShogiGame {
             self.board[tr as usize][tf as usize] = piece;
             self.board[fr as usize][ff as usize] = ();
             let mut force = false;
-            if (piece)
+            if ((piece)
                 .as_ref()
                 .expect("NoneType has no attribute")
                 .r#type
@@ -658,9 +658,9 @@ impl ShogiGame {
                 && !((piece)
                     .as_ref()
                     .expect("NoneType has no attribute")
-                    .promoted)
+                    .promoted))
             {
-                if ((piece)
+                if (((piece)
                     .as_ref()
                     .expect("NoneType has no attribute")
                     .color
@@ -673,11 +673,11 @@ impl ShogiGame {
                         .color
                         .clone()
                         == Color::GOTE
-                        && tr == 8)
+                        && tr == 8))
                 {
                     force = true;
                 }
-            } else if (piece)
+            } else if ((piece)
                 .as_ref()
                 .expect("NoneType has no attribute")
                 .r#type
@@ -686,9 +686,9 @@ impl ShogiGame {
                 && !((piece)
                     .as_ref()
                     .expect("NoneType has no attribute")
-                    .promoted)
+                    .promoted))
             {
-                if ((piece)
+                if (((piece)
                     .as_ref()
                     .expect("NoneType has no attribute")
                     .color
@@ -701,11 +701,11 @@ impl ShogiGame {
                         .color
                         .clone()
                         == Color::GOTE
-                        && tr == 8)
+                        && tr == 8))
                 {
                     force = true;
                 }
-            } else if (piece)
+            } else if ((piece)
                 .as_ref()
                 .expect("NoneType has no attribute")
                 .r#type
@@ -714,30 +714,30 @@ impl ShogiGame {
                 && !((piece)
                     .as_ref()
                     .expect("NoneType has no attribute")
-                    .promoted)
+                    .promoted))
             {
-                if (piece)
+                if ((piece)
                     .as_ref()
                     .expect("NoneType has no attribute")
                     .color
                     .clone()
                     == Color::SENTE
-                    && tr <= 1
+                    && tr <= 1)
                 {
                     force = true;
                 }
-                if (piece)
+                if ((piece)
                     .as_ref()
                     .expect("NoneType has no attribute")
                     .color
                     .clone()
                     == Color::GOTE
-                    && tr >= 7
+                    && tr >= 7)
                 {
                     force = true;
                 }
             }
-            if force || (promote && self.can_promote((piece).unwrap(), fr, tr)) {
+            if (force || (promote && self.can_promote((piece).unwrap(), fr, tr))) {
                 piece.promoted = true;
             }
         }
@@ -766,27 +766,26 @@ impl ShogiGame {
             return false;
         }
         if (drop_type).as_ref().is_some_and(|__x| true) {
-            if !({
+            if (!({
                 let _ = &drop_type.clone().unwrap();
                 true
-            }) || self
-                .hands
+            }) || ((self.hands)
                 .get(&self.turn)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
-                .clone()
-                .get(&drop_type.clone().unwrap())
-                .unwrap_or_else(|| {
-                    __xlate_raise("KeyError", format!("{:?}", drop_type.clone().unwrap()))
-                })
-                .clone()
-                <= 0
+                .clone())
+            .get(&drop_type.clone().unwrap())
+            .unwrap_or_else(|| {
+                __xlate_raise("KeyError", format!("{:?}", drop_type.clone().unwrap()))
+            })
+            .clone()
+                <= 0)
             {
                 return false;
             }
-            if __xlate_index(&__xlate_index(&self.board, tr as i64), tf as i64).is_some()
+            if (__xlate_index(&(__xlate_index(&(self.board), tr as i64)), tf as i64).is_some()
                 || !self
                     .get_drop_squares(drop_type.clone().unwrap())
-                    .contains(&((tr, tf)))
+                    .contains(&((tr, tf))))
             {
                 return false;
             }
@@ -804,9 +803,9 @@ impl ShogiGame {
             }) {
                 return false;
             }
-            let mut piece = __xlate_index(&__xlate_index(&self.board, fr as i64), ff as i64);
-            let mut target = __xlate_index(&__xlate_index(&self.board, tr as i64), tf as i64);
-            if !((piece).as_ref().is_some_and(|__x| true))
+            let mut piece = __xlate_index(&(__xlate_index(&(self.board), fr as i64)), ff as i64);
+            let mut target = __xlate_index(&(__xlate_index(&(self.board), tr as i64)), tf as i64);
+            if (!((piece).as_ref().is_some_and(|__x| true))
                 || piece.clone().unwrap().color != self.turn
                 || ({
                     let __v = (target).clone();
@@ -815,14 +814,14 @@ impl ShogiGame {
                     } else {
                         __v
                     }
-                })
+                }))
             {
                 return false;
             }
             if !self._generate_moves(fr, ff).contains(&((tr, tf))) {
                 return false;
             }
-            if promote && !(self.can_promote(piece.clone().unwrap(), fr, tr)) {
+            if (promote && !(self.can_promote(piece.clone().unwrap(), fr, tr))) {
                 return false;
             }
         }
@@ -832,10 +831,10 @@ impl ShogiGame {
         if trial.is_in_check(mover) {
             return false;
         }
-        if drop_type == PieceType::PAWN
+        if (drop_type == PieceType::PAWN
             && validate_uchifuzume
             && trial.is_in_check(trial.turn)
-            && trial.is_checkmate(Some(trial.turn), false)
+            && trial.is_checkmate(Some(trial.turn), false))
         {
             return false;
         }
@@ -857,7 +856,7 @@ impl ShogiGame {
     pub fn is_square_attacked(&self, position: (i64, i64), by_color: Color) -> bool {
         for r in 0..9 {
             for f in 0..9 {
-                let mut piece = __xlate_index(&__xlate_index(&self.board, r as i64), f as i64);
+                let mut piece = __xlate_index(&(__xlate_index(&(self.board), r as i64)), f as i64);
                 if {
                     let __v = (piece).clone();
                     if (__v).as_ref().is_some_and(|__x| true) {
@@ -881,7 +880,7 @@ impl ShogiGame {
     }
     pub fn is_in_check(&self, color: Color) -> bool {
         let mut king = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().next();
-        king.is_some()
+        (king.is_some()
             && self.is_square_attacked(
                 king,
                 if color == Color::SENTE {
@@ -889,7 +888,7 @@ impl ShogiGame {
                 } else {
                     Color::SENTE
                 },
-            )
+            ))
     }
     pub fn has_legal_move(&self, mut color: Option<Color>, validate_uchifuzume: bool) -> bool {
         color = Some({
@@ -911,9 +910,9 @@ impl ShogiGame {
                     for r in 0..9 {
                         for f in 0..9 {
                             let mut piece =
-                                __xlate_index(&__xlate_index(&self.board, r as i64), f as i64);
-                            if !((piece).as_ref().is_some_and(|__x| true))
-                                || piece.clone().unwrap().color != color.clone().unwrap()
+                                __xlate_index(&(__xlate_index(&(self.board), r as i64)), f as i64);
+                            if (!((piece).as_ref().is_some_and(|__x| true))
+                                || piece.clone().unwrap().color != color.clone().unwrap())
                             {
                                 continue;
                             }
@@ -927,14 +926,14 @@ impl ShogiGame {
                                 ) {
                                     return Some(true);
                                 }
-                                if self.can_promote(piece.clone().unwrap(), r, (dest).0)
+                                if (self.can_promote(piece.clone().unwrap(), r, (dest).0)
                                     && self._move_is_legal(
                                         Some((r, f)),
                                         dest,
                                         true,
                                         { None },
                                         validate_uchifuzume,
-                                    )
+                                    ))
                                 {
                                     return Some(true);
                                 }
@@ -990,8 +989,8 @@ impl ShogiGame {
                 self.turn
             }
         });
-        self.is_in_check(color.clone().unwrap())
-            && !(self.has_legal_move(Some(color.clone().unwrap()), validate_uchifuzume))
+        (self.is_in_check(color.clone().unwrap())
+            && !(self.has_legal_move(Some(color.clone().unwrap()), validate_uchifuzume)))
     }
     pub fn legal_destinations(&self, rank: i64, file: i64) -> Vec<(i64, i64)> {
         if !({
@@ -1003,8 +1002,9 @@ impl ShogiGame {
         }) {
             return Vec::<(i64, i64)>::new();
         }
-        let mut piece = __xlate_index(&__xlate_index(&self.board, rank as i64), file as i64);
-        if !((piece).as_ref().is_some_and(|__x| true)) || piece.clone().unwrap().color != self.turn
+        let mut piece = __xlate_index(&(__xlate_index(&(self.board), rank as i64)), file as i64);
+        if (!((piece).as_ref().is_some_and(|__x| true))
+            || piece.clone().unwrap().color != self.turn)
         {
             return Vec::<(i64, i64)>::new();
         }
@@ -1012,8 +1012,8 @@ impl ShogiGame {
         for dest in self._generate_moves(rank, file) {
             if self._move_is_legal(Some((rank, file)), dest, false, { None }, true) {
                 destinations.push(dest.clone());
-            } else if self.can_promote(piece.clone().unwrap(), rank, (dest).0)
-                && self._move_is_legal(Some((rank, file)), dest, true, { None }, true)
+            } else if (self.can_promote(piece.clone().unwrap(), rank, (dest).0)
+                && self._move_is_legal(Some((rank, file)), dest, true, { None }, true))
             {
                 destinations.push(dest.clone());
             }
@@ -1024,7 +1024,7 @@ impl ShogiGame {
         let mut positions = vec![];
         for r in 0..9 {
             for f in 0..9 {
-                let mut p = __xlate_index(&__xlate_index(&self.board, r as i64), f as i64);
+                let mut p = __xlate_index(&(__xlate_index(&(self.board), r as i64)), f as i64);
                 if {
                     let __v = (p).clone();
                     if (__v).as_ref().is_some_and(|__x| true) {
@@ -1050,7 +1050,7 @@ impl ShogiGame {
         let mut positions = vec![];
         for r in 0..9 {
             for f in 0..9 {
-                let mut p = __xlate_index(&__xlate_index(&self.board, r as i64), f as i64);
+                let mut p = __xlate_index(&(__xlate_index(&(self.board), r as i64)), f as i64);
                 if {
                     let __v = (p).clone();
                     if (__v).as_ref().is_some_and(|__x| true) {
@@ -1073,7 +1073,7 @@ impl ShogiGame {
         positions
     }
     pub fn get_hand_pieces(&self) -> Vec<PieceType> {
-        self.hands
+        (self.hands)
             .get(&self.turn)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn)))
             .clone()

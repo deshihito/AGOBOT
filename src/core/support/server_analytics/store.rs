@@ -2367,8 +2367,8 @@ pub fn _clean_counter(raw: &Value) -> HashMap<String, i64> {
         .iter()
         .filter_map(|__comp_item| {
             let (key, value) = __comp_item.clone();
-            if (value.is_boolean() || value.is_i64() || value.is_u64())
-                && __xlate_value_compare(">", &value, &serde_json::to_value(&(0)).unwrap())
+            if ((value.is_boolean() || value.is_i64() || value.is_u64())
+                && __xlate_value_compare(">", &value, &serde_json::to_value(&(0)).unwrap()))
             {
                 Some((format!("{}", key), __xlate_val_to_i64(&value)))
             } else {
@@ -2383,7 +2383,7 @@ pub fn _clean_day(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return day;
     }
-    if ({
+    if (({
         let __v = &(__get(&raw, "messages"));
         (__v.is_boolean() || __v.is_i64() || __v.is_u64())
     }) && __xlate_value_compare(
@@ -2393,7 +2393,7 @@ pub fn _clean_day(raw: &Value) -> Value {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "messages")))
             .clone(),
         &serde_json::to_value(&(0)).unwrap(),
-    ) {
+    )) {
         day["messages"] = serde_json::to_value(
             &((raw)
                 .get("messages")
@@ -2402,7 +2402,7 @@ pub fn _clean_day(raw: &Value) -> Value {
         )
         .unwrap();
     }
-    if ({
+    if (({
         let __v = &(__get(&raw, "new_members"));
         (__v.is_boolean() || __v.is_i64() || __v.is_u64())
     }) && __xlate_value_compare(
@@ -2412,7 +2412,7 @@ pub fn _clean_day(raw: &Value) -> Value {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "new_members")))
             .clone(),
         &serde_json::to_value(&(0)).unwrap(),
-    ) {
+    )) {
         day["new_members"] = serde_json::to_value(
             &((raw)
                 .get("new_members")
@@ -2440,7 +2440,7 @@ pub fn _clean_day(raw: &Value) -> Value {
     } {
         day[key] = serde_json::to_value(&(_clean_counter(__get(&raw, &key)))).unwrap();
     }
-    let mut hours = __get(&raw, "hours");
+    let mut hours = (__get(&raw, "hours")).clone();
     if (hours.is_array()) {
         let mut cleaned = __xlate_slice_vec(
             &hours.as_array().unwrap().clone(),
@@ -2450,10 +2450,10 @@ pub fn _clean_day(raw: &Value) -> Value {
         )
         .iter()
         .map(|v| {
-            if ({
+            if (({
                 let __v = &(*v);
                 (__v.is_boolean() || __v.is_i64() || __v.is_u64())
-            }) && __xlate_value_compare(">", &(*v), &serde_json::to_value(&(0)).unwrap())
+            }) && __xlate_value_compare(">", &(*v), &serde_json::to_value(&(0)).unwrap()))
             {
                 __xlate_val_to_i64(&(*v))
             } else {
@@ -2491,11 +2491,11 @@ pub fn _prune_days(days: &Value, today: __XlateDate) -> Value {
 
 pub fn _clean_data(raw: &Value, today: __XlateDate) -> Value {
     let mut guilds: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    if (raw.is_object())
+    if ((raw.is_object())
         && ({
             let __v = &(__get(&raw, "guilds"));
             (__v.is_object())
-        })
+        }))
     {
         for (guild_id, entry) in (raw)
             .get("guilds")
@@ -2508,8 +2508,8 @@ pub fn _clean_data(raw: &Value, today: __XlateDate) -> Value {
             if !(entry.is_object()) {
                 continue;
             }
-            let mut started_at = __get(&entry, "started_at");
-            let mut raw_days = __get(&entry, "days");
+            let mut started_at = (__get(&entry, "started_at")).clone();
+            let mut raw_days = (__get(&entry, "days")).clone();
             let mut days = serde_json::Value::Object(vec![].into_iter().collect());
             if (raw_days.is_object()) {
                 days = serde_json::Value::Object(

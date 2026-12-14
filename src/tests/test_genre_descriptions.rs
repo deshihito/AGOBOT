@@ -6520,13 +6520,10 @@ impl GenreDescriptionPolicyTest {
     }
     pub fn test_no_genre_description_enumerates_action_labels(&mut self) {
         let mut cases = vec![
-            {
-                let __t = ((
-                    GENERAL_GENRES,
-                    serde_json::to_value(&(GENERAL_ACTIONS)).unwrap(),
-                ));
-                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-            },
+            (
+                GENERAL_GENRES,
+                serde_json::to_value(&(GENERAL_ACTIONS)).unwrap(),
+            ),
             (SUPPORT_GENRES, SUPPORT_ACTIONS_BY_GENRE),
             (
                 VOICE_GENRES,

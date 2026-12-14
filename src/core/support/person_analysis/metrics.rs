@@ -1645,7 +1645,8 @@ pub fn pagerank(
             .iter()
             .filter(|u| out_weight[(**u) as usize] == 0)
             .map(|u| {
-                rank.get(&(*u))
+                (rank)
+                    .get(&(*u))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u))))
                     .clone()
             })
@@ -1661,7 +1662,7 @@ pub fn pagerank(
             }
             let mut share = __truediv(
                 damping
-                    * rank
+                    * (rank)
                         .get(&u)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
                         .clone(),
@@ -1685,10 +1686,11 @@ pub fn pagerank(
         let mut delta = nodes
             .iter()
             .map(|v| {
-                (new.get(&(*v))
+                ((new)
+                    .get(&(*v))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v))))
                     .clone()
-                    - rank
+                    - (rank)
                         .get(&(*v))
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v))))
                         .clone())
@@ -1773,7 +1775,7 @@ pub fn betweenness(
             let mut v = (queue).popleft();
             stack.push(v);
             for w in adjacency.get(v, ()) {
-                if dist
+                if (dist)
                     .get(&w)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                     .clone()
@@ -1782,24 +1784,25 @@ pub fn betweenness(
                     queue.push(w);
                     dist.insert(
                         w,
-                        dist.get(&v)
+                        (dist)
+                            .get(&v)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
                             .clone()
                             + 1,
                     );
                 }
-                if dist
+                if (dist)
                     .get(&w)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                     .clone()
-                    == dist
+                    == (dist)
                         .get(&v)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
                         .clone()
                         + 1
                 {
                     {
-                        let __v = sigma
+                        let __v = (sigma)
                             .get(&v)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
                             .clone();
@@ -1808,7 +1811,7 @@ pub fn betweenness(
                         });
                         *__slot += __v;
                     }
-                    predecessors
+                    (predecessors)
                         .get(&w)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                         .clone()
@@ -1823,23 +1826,23 @@ pub fn betweenness(
             .collect::<std::collections::HashMap<i64, f64>>();
         while !(stack).is_empty() {
             let mut w = stack.pop().unwrap();
-            for v in predecessors
+            for v in (predecessors)
                 .get(&w)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                 .clone()
             {
                 {
                     let __v = __truediv(
-                        (sigma
+                        ((sigma)
                             .get(&v)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
                             .clone() as f64),
-                        (sigma
+                        ((sigma)
                             .get(&w)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                             .clone() as f64),
                     ) * (1.0
-                        + delta
+                        + (delta)
                             .get(&w)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                             .clone());
@@ -1851,7 +1854,7 @@ pub fn betweenness(
             }
             if w != s {
                 {
-                    let __v = delta
+                    let __v = (delta)
                         .get(&w)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                         .clone();
@@ -1905,14 +1908,14 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
                 })
                 .clone();
             {
-                undirected
+                (undirected)
                     .get(&src)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", src)))
                     .clone()
                     .insert(dst);
             };
             {
-                undirected
+                (undirected)
                     .get(&dst)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", dst)))
                     .clone()
@@ -1960,7 +1963,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
             {
                 group.insert(current);
             };
-            for neighbor in undirected
+            for neighbor in (undirected)
                 .get(&current)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", current)))
                 .clone()
@@ -2042,8 +2045,8 @@ pub fn top_partners(
             let (other, counts) = __comp_item.clone();
             Some((
                 other,
-                __xlate_index(&counts, 0 as i64),
-                __xlate_index(&counts, 1 as i64),
+                __xlate_index(&(counts), 0 as i64),
+                __xlate_index(&(counts), 1 as i64),
             ))
         })
         .collect::<Vec<_>>();

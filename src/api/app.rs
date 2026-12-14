@@ -1805,9 +1805,9 @@ pub fn _unauthorized(authorization: Option<String>) {
             "".to_string()
         }
     };
-    if !(!(expected).is_empty())
+    if (!(!(expected).is_empty())
         || !(provided.starts_with(&"Bearer "))
-        || !(__xlate_slice_str(&provided, Some(7 as i64), None, None) == expected)
+        || !(__xlate_slice_str(&provided, Some(7 as i64), None, None) == expected))
     {
         __xlate_raise("HTTPException", String::new());
     }
@@ -1840,7 +1840,7 @@ pub fn _columns(conn: Connection, table: String) -> HashMap<String, String> {
         .clone()
         .get(&table)
         .cloned();
-    if cached.is_some() && (cached.clone().unwrap()).0 > __xlate_monotonic() {
+    if (cached.is_some() && (cached.clone().unwrap()).0 > __xlate_monotonic()) {
         return (cached.clone().unwrap()).1;
     }
     // UNIMPLEMENTED: `with` context manager is unsupported (api/app.py:121:4)
@@ -1862,7 +1862,7 @@ pub fn _primary_key(conn: Connection, table: String) -> Vec<String> {
         .clone()
         .get(&table)
         .cloned();
-    if cached.is_some() && (cached.clone().unwrap()).0 > __xlate_monotonic() {
+    if (cached.is_some() && (cached.clone().unwrap()).0 > __xlate_monotonic()) {
         return (cached.clone().unwrap()).1;
     }
     // UNIMPLEMENTED: `with` context manager is unsupported (api/app.py:138:4)
@@ -1964,12 +1964,12 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
             } else {
                 __xlate_raise("HTTPException", String::new());
             }
-        } else if std::collections::HashSet::from(["eq".to_string(), "neq".to_string()])
+        } else if (std::collections::HashSet::from(["eq".to_string(), "neq".to_string()])
             .contains(&item.op)
             && __xlate_value_compare("is", &Filter::__classvar_value(), &{
                 let _ = (());
                 serde_json::Value::Null
-            })
+            }))
         {
             clauses.push(sql.SQL("{} IS {}NULL").format(
                 col,
@@ -2054,7 +2054,7 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
 }
 
 pub fn _selected_columns(value: &Value, types: HashMap<String, String>) -> Composable {
-    if __xlate_value_compare(
+    if (__xlate_value_compare(
         "==",
         &(value).clone(),
         &serde_json::to_value(&("*")).unwrap(),
@@ -2062,7 +2062,7 @@ pub fn _selected_columns(value: &Value, types: HashMap<String, String>) -> Compo
         "==",
         &(value).clone(),
         &serde_json::to_value(&(vec!["*".to_string()])).unwrap(),
-    ) {
+    )) {
         return sql.SQL("*");
     }
     let mut names = if (value.is_string()) {
@@ -2096,7 +2096,7 @@ pub fn _selected_columns(value: &Value, types: HashMap<String, String>) -> Compo
     }
     .map(|name| name.strip())
     .collect::<Vec<_>>();
-    if !(names) || names.into_iter().any(|name| !(*name)) {
+    if (!(names) || names.into_iter().any(|name| !(*name))) {
         __xlate_raise("HTTPException", String::new());
     }
     sql.SQL(", ")
@@ -2112,14 +2112,14 @@ pub fn _execute_query(conn: Connection, request: QueryRequest) -> Vec<Value> {
 }
 
 pub fn _execute_rpc(conn: Connection, request: RPCRequest) -> Value {
-    let mut allowed = __get(&__data_RPC_ARGUMENTS(), &request.name);
-    if __xlate_value_compare("is", &(allowed).clone(), &{
+    let mut allowed = (__get(&__data_RPC_ARGUMENTS(), &request.name)).clone();
+    if __xlate_value_compare("is", &allowed, &{
         let _ = (());
         serde_json::Value::Null
     }) {
         __xlate_raise("HTTPException", String::new());
     }
-    if !(__truthy(&(RPCRequest::__classvar_params())))
+    if (!(__truthy(&(RPCRequest::__classvar_params())))
         || !({
             let __v = (RPCRequest::__classvar_params());
             let mut __items: Vec<Value> = Vec::new();
@@ -2137,7 +2137,7 @@ pub fn _execute_rpc(conn: Connection, request: RPCRequest) -> Value {
         }
         .cloned()
         .collect::<std::collections::HashSet<_>>()
-        .is_subset(&allowed))
+        .is_subset(&allowed)))
     {
         __xlate_raise("HTTPException", String::new());
     }
@@ -2178,7 +2178,7 @@ pub async fn lifespan(mut app: FastAPI) {
     }
     .trim()
     .to_string();
-    if !(!(dsn).is_empty()) || !(!(api_key).is_empty()) {
+    if (!(!(dsn).is_empty()) || !(!(api_key).is_empty())) {
         __xlate_raise(
             "RuntimeError",
             format!("{}", "DATABASE_URL and BOT_API_KEY must be configured"),

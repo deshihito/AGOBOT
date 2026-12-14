@@ -4026,7 +4026,7 @@ pub async fn _pop_entry(channel_id: i64) -> Option<Value> {
 
 pub async fn _find_owned(guild_id: i64, owner_id: i64) -> Option<Value> {
     for entry in (_entries_cache()).await.as_object().unwrap().values() {
-        if __xlate_value_compare(
+        if (__xlate_value_compare(
             "==",
             &(__get(&entry, "guild_id")).clone(),
             &serde_json::to_value(&(guild_id)).unwrap(),
@@ -4034,7 +4034,7 @@ pub async fn _find_owned(guild_id: i64, owner_id: i64) -> Option<Value> {
             "==",
             &(__get(&entry, "owner_id")).clone(),
             &serde_json::to_value(&(owner_id)).unwrap(),
-        ) {
+        )) {
             return Some((entry).clone());
         }
     }
@@ -4045,11 +4045,11 @@ pub async fn _find_owned(guild_id: i64, owner_id: i64) -> Option<Value> {
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    let mut template = __get(&raw, "name_template");
-    if !(template.is_string())
-        || !(!(template.as_str().unwrap().to_string().trim().to_string()).is_empty())
+    let mut template = (__get(&raw, "name_template")).clone();
+    if (!(template.is_string())
+        || !(!(template.as_str().unwrap().to_string().trim().to_string()).is_empty()))
     {
-        template = DEFAULT_TEMPLATE;
+        template = serde_json::Value::String((DEFAULT_TEMPLATE).to_string());
     }
     let mut limit: i64 = 0i64;
     {
@@ -4382,7 +4382,7 @@ pub fn register_views(cog: &Value) {
 // UNIMPLEMENTED: function `_allowed` has unannotated parameter(s): interaction (core/support/server_assist/features/tempvoice.py:172:0)
 
 pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &Value) {
-    let mut panel_id = __get(&entry, "panel_id");
+    let mut panel_id = (__get(&entry, "panel_id")).clone();
     if !(__truthy(&(panel_id))) {
         return;
     }
@@ -4391,7 +4391,7 @@ pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &
         let mut __try_ret_26: Option<()> = None;
         let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_25 = __xlate_catch_future((async || -> Option<()> {
-            let mut panel = (channel.fetch_message(__xlate_val_to_i64(panel_id))).await;
+            let mut panel = (channel.fetch_message(__xlate_val_to_i64(&panel_id))).await;
             (panel.edit()).await;
             None
         })())
@@ -4448,7 +4448,7 @@ pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &
 }
 
 pub async fn _delete_temp(guild: &Value, channel: &Value) {
-    let mut entry = __get(
+    let mut entry = (__get(
         &(_entries_cache()).await,
         &__str_of(
             &channel
@@ -4456,8 +4456,9 @@ pub async fn _delete_temp(guild: &Value, channel: &Value) {
                 .cloned()
                 .unwrap_or(serde_json::Value::Null),
         ),
-    );
-    if __xlate_value_compare("is", &(entry).clone(), &{
+    ))
+    .clone();
+    if __xlate_value_compare("is", &entry, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -4759,7 +4760,7 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
             .as_i64()
             .unwrap(),
     );
-    if !(__truthy(
+    if (!(__truthy(
         &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
@@ -4774,7 +4775,7 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
             let _ = (());
             serde_json::Value::Null
         },
-    ) {
+    )) {
         return;
     }
     let mut cache = (_entries_cache()).await;
@@ -4782,7 +4783,7 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
         .get("channel")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is-not", &before_channel, &{
+    if (__xlate_value_compare("is-not", &before_channel, &{
         let _ = (());
         serde_json::Value::Null
     }) && __xlate_value_compare(
@@ -4797,7 +4798,7 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
         )
         .unwrap(),
         &cache,
-    ) {
+    )) {
         if !(__truthy(
             &(before_channel
                 .get("members")
@@ -4820,23 +4821,23 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
         .get("channel")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is-not", &after_channel, &{
+    if (__xlate_value_compare("is-not", &after_channel, &{
         let _ = (());
         serde_json::Value::Null
     }) && after_channel
         .get("id")
         .cloned()
         .unwrap_or(serde_json::Value::Null)
-        == join_channel.id
+        == join_channel.id)
     {
-        if __xlate_value_compare("is", &before_channel, &{
+        if (__xlate_value_compare("is", &before_channel, &{
             let _ = (());
             serde_json::Value::Null
         }) || before_channel
             .get("id")
             .cloned()
             .unwrap_or(serde_json::Value::Null)
-            != join_channel.id
+            != join_channel.id)
         {
             (_create_temp(cog, &(guild), member, join_channel, &(current))).await;
         }
@@ -4844,13 +4845,13 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
 }
 
 pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: String) {
-    if __xlate_value_compare("is", &interaction.get_attr("guild"), &{
+    if (__xlate_value_compare("is", &interaction.get_attr("guild"), &{
         let _ = (());
         serde_json::Value::Null
     }) || __xlate_value_compare("is", &interaction.get_attr("channel_id"), &{
         let _ = (());
         serde_json::Value::Null
-    }) {
+    })) {
         {
             let _ = (interaction
                 .get_attr("response")
@@ -4860,8 +4861,8 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
         }
     }
     let mut key = __str_of(&interaction.get_attr("channel_id"));
-    let mut entry = __get(&(_entries_cache()).await, &key);
-    if __xlate_value_compare("is", &(entry).clone(), &{
+    let mut entry = (__get(&(_entries_cache()).await, &key)).clone();
+    if __xlate_value_compare("is", &entry, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -4873,7 +4874,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
             return;
         }
     }
-    if !(_allowed(interaction, entry)) {
+    if !(_allowed(interaction, &(entry))) {
         {
             let _ = (interaction.get_attr("response").send_message(
                 "この操作はVCの作成者か「チャンネルの管理」権限を持つ人だけが実行できます。",
@@ -4947,18 +4948,27 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
             let __try_res_42 = __xlate_catch_future((async || -> Option<()> {
                 let mut overwrite = channel.overwrites_for(default_role);
                 if action.as_str() == "lock" {
-                    entry.setdefault("lock_connect", overwrite.connect);
+                    (entry)
+                        .as_object_mut()
+                        .unwrap()
+                        .entry(("lock_connect").to_string())
+                        .or_insert(serde_json::to_value(&(overwrite.connect)).unwrap())
+                        .clone();
                     overwrite.connect = false;
                 } else {
                     overwrite.connect = __get(&entry, "lock_connect");
                 }
                 (channel.set_permissions(default_role)).await;
                 if action.as_str() == "unlock" {
-                    entry.pop("lock_connect", ());
+                    (entry)
+                        .as_object_mut()
+                        .unwrap()
+                        .shift_remove(&("lock_connect").to_string())
+                        .unwrap_or(serde_json::to_value(&(())).unwrap());
                 }
                 (_put_entry(
                     (interaction.get_attr("channel_id")).as_i64().unwrap(),
-                    entry,
+                    &(entry),
                 ))
                 .await;
                 None
@@ -5009,7 +5019,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
                 return;
             }
         }
-        (_update_panel(&(interaction.get_attr("guild")), channel, entry, cog)).await;
+        (_update_panel(&(interaction.get_attr("guild")), channel, &(entry), cog)).await;
         {
             let _ = (interaction
                 .get_attr("response")

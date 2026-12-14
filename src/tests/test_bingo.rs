@@ -8725,8 +8725,8 @@ impl CardTest {
         grid[2 as usize][2 as usize] = ();
         let mut card = BingoCard::new(serde_json::to_value(&(grid)).unwrap());
         for c in 0..5 {
-            if __xlate_index(&__xlate_index(&grid, 0 as i64), c as i64).is_some() {
-                card.mark(__xlate_index(&__xlate_index(&grid, 0 as i64), c as i64));
+            if __xlate_index(&(__xlate_index(&(grid), 0 as i64)), c as i64).is_some() {
+                card.mark(__xlate_index(&(__xlate_index(&(grid), 0 as i64)), c as i64));
             }
         }
         __xlate_assert_true(
@@ -8750,7 +8750,7 @@ impl CardTest {
         grid[2 as usize][2 as usize] = ();
         let mut card = BingoCard::new(serde_json::to_value(&(grid)).unwrap());
         for c in 0..4 {
-            card.mark(__xlate_index(&__xlate_index(&grid, 0 as i64), c as i64));
+            card.mark(__xlate_index(&(__xlate_index(&(grid), 0 as i64)), c as i64));
         }
         __xlate_assert_true(
             __XlatePyVal::Bool((card.is_reach())),
@@ -8808,7 +8808,7 @@ impl CardTest {
             None,
         );
         for c in 0..4 {
-            card.mark(__xlate_index(&__xlate_index(&grid, 0 as i64), c as i64));
+            card.mark(__xlate_index(&(__xlate_index(&(grid), 0 as i64)), c as i64));
         }
         __xlate_assert_eq(
             __XlatePyVal::Int((card.marks_needed()) as i128),
@@ -8816,7 +8816,7 @@ impl CardTest {
             self.__base.long_message,
             None,
         );
-        card.mark(__xlate_index(&__xlate_index(&grid, 0 as i64), 4 as i64));
+        card.mark(__xlate_index(&(__xlate_index(&(grid), 0 as i64)), 4 as i64));
         __xlate_assert_eq(
             __XlatePyVal::Int((card.marks_needed()) as i128),
             __XlatePyVal::Int((0) as i128),
@@ -8871,7 +8871,7 @@ impl SessionTest {
     pub fn test_game_finishes_with_winner_within_75_draws(&mut self) {
         let mut session = BingoSession::new(vec![1, 2, 3], __XlateRandom::new_seeded(11));
         let mut draws = 0;
-        while !(session.finished) && draws < 75 {
+        while (!(session.finished) && draws < 75) {
             let (mut number, mut winners, mut _reach) = session.draw_next();
             todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
             draws += 1;
@@ -8966,7 +8966,7 @@ impl FakeMessage {
         self.edits.push(kwargs.clone());
         if kwargs.contains_key("content") {
             self.content = Some(
-                kwargs
+                (kwargs)
                     .get("content")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
                     .clone(),
@@ -9125,7 +9125,7 @@ impl DrawCycleTest {
             None,
         );
         let (mut msg, mut send_kwargs) = {
-            let __seq = &(__xlate_index(&channel.sent, 0 as i64));
+            let __seq = &(__xlate_index(&(channel.sent), 0 as i64));
             (
                 __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
                 __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),

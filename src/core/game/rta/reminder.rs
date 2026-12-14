@@ -168,7 +168,7 @@ impl ReminderMixin {
     // UNIMPLEMENTED: function `_send_timed` has unannotated parameter(s): channel (core/game/rta/reminder.py:44:4)
     pub fn _register(&self, rem: crate::core::game::rta::types::_Reminder) -> bool {
         let mut mid = rem.message_id;
-        if self._timers.contains(&mid) || self._done.contains(&mid) {
+        if (self._timers.contains(&mid) || self._done.contains(&mid)) {
             return false;
         }
         // UNIMPLEMENTED: assignment target is unsupported (core/game/rta/reminder.py:55:8)

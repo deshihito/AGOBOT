@@ -2744,7 +2744,7 @@ pub fn summary_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
             })
             .map(|char_id| {
                 crate::core::game::gacha::gacha::character_line(
-                    &(crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()
+                    &((crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID())
                         .get(&(*char_id))
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*char_id))))
                         .clone()),
@@ -2792,7 +2792,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
             .filter(|char_id| {
                 __xlate_value_compare(
                     "==",
-                    &(crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()
+                    &((crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID())
                         .get(&char_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id)))
                         .clone())
@@ -2803,7 +2803,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
                 )
             })
             .map(|char_id| {
-                crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()
+                (crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID())
                     .get(&char_id)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id)))
                     .clone()
@@ -2823,7 +2823,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
                 format!(
                     "{} ×{}",
                     crate::core::game::gacha::gacha::character_line(&(*c)),
-                    owned
+                    (owned)
                         .get(
                             &(*c)
                                 .get("id")

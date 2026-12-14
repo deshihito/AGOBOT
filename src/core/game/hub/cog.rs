@@ -4498,7 +4498,7 @@ pub fn game_select_pages(genre: Option<String>) -> Vec<Value> {
         .iter()
         .cloned()
         .filter(|g| {
-            genre.is_none()
+            (genre.is_none()
                 || __xlate_value_compare(
                     "==",
                     &(GAME_GENRE_BY_GAME)
@@ -4506,7 +4506,7 @@ pub fn game_select_pages(genre: Option<String>) -> Vec<Value> {
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", g)))
                         .clone(),
                     &serde_json::to_value(&(genre.clone().unwrap())).unwrap(),
-                )
+                ))
         })
         .map(|g| g)
         .collect::<Vec<_>>();
@@ -4612,7 +4612,7 @@ impl GameSelect {
             }
         }
         let mut options = {
-            let __v = (__xlate_index(&pages, page as i64));
+            let __v = (__xlate_index(&(pages), page as i64));
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();

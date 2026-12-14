@@ -4818,7 +4818,7 @@ pub fn local_dsn() -> String {
         });
         dsn = format!(
             "{}",
-            dotenv_values(env_file).get("DATABASE_URL") || !("").is_empty()
+            (dotenv_values(env_file).get("DATABASE_URL") || !("").is_empty())
         )
         .trim()
         .to_string();
@@ -4830,15 +4830,15 @@ pub fn local_dsn() -> String {
         }
     }
     let mut info = conninfo_to_dict(dsn);
-    let mut database = info.get("dbname") || info.get("database");
+    let mut database = (info.get("dbname") || info.get("database"));
     let mut host = info.get("host", "");
-    if database != "botdb"
+    if (database != "botdb"
         || !std::collections::HashSet::from([
             "127.0.0.1".to_string(),
             "localhost".to_string(),
             "::1".to_string(),
         ])
-        .contains(&host)
+        .contains(&host))
     {
         {
             eprintln!(

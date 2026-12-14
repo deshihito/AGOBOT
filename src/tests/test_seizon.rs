@@ -8456,7 +8456,7 @@ impl StreakUpdateTests {
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
         (cog._record_activity_async(7, "MESSAGE".to_string(), "online".to_string(), now)).await;
         (
-            cog.users
+            (cog.users)
                 .get(&7)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 7)))
                 .clone(),
@@ -8841,7 +8841,7 @@ impl RecordActivityGateTests {
             self.__base.long_message,
             None,
         );
-        __xlate_index(&spawned, 0 as i64).close();
+        __xlate_index(&(spawned), 0 as i64).close();
     }
 }
 
@@ -8981,7 +8981,7 @@ impl StatusEmbedTests {
                 .collect::<std::collections::HashMap<_, _>>();
             __xlate_assert_eq(
                 __xlate_py_from_json(
-                    &(fields
+                    &((fields)
                         .get("判定")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "判定")))
                         .clone()),
@@ -9856,7 +9856,7 @@ impl HindoAltitudeDisplayTests {
             self.__base.long_message,
             None,
         );
-        let mut embed = __xlate_index(&replies, 0 as i64);
+        let mut embed = __xlate_index(&(replies), 0 as i64);
         __xlate_assert_eq(
             __xlate_py_attr(__XlatePyVal::Str((embed).to_string()), "title"),
             __XlatePyVal::Str(("現在の高度 - 誰か").to_string()),
@@ -10056,7 +10056,7 @@ impl RankingAltitudeTests {
             ),
         ]);
         (cog.ranking(interaction, "active".to_string())).await;
-        let (mut embed, mut file) = __xlate_index(&replies, 0 as i64);
+        let (mut embed, mut file) = __xlate_index(&(replies), 0 as i64);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -10667,7 +10667,7 @@ impl AnalysisActionTests {
             self.__base.long_message,
             None,
         );
-        let (mut embed, mut ephemeral) = __xlate_index(&replies, 0 as i64);
+        let (mut embed, mut ephemeral) = __xlate_index(&(replies), 0 as i64);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

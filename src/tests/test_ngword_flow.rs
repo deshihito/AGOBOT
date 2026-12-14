@@ -6723,7 +6723,7 @@ impl NGWordTest {
     pub async fn test_full_game_elimination_and_win(&mut self) {
         __xlate_rand_seed_u128(1u128);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ngword_flow.py:59:8)
-        let mut last = __xlate_index(&self.channel.sent, -1 as i64).text();
+        let mut last = __xlate_index(&(self.channel.sent), -1 as i64).text();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(

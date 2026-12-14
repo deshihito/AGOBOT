@@ -6383,7 +6383,7 @@ impl EconomyPanelTrimTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("あと約30分").to_string()),
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("発動中の効果")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果")))
                     .clone()),
@@ -6394,7 +6394,7 @@ impl EconomyPanelTrimTest {
         __xlate_assert_not_in(
             __XlatePyVal::Str(("時間）").to_string()),
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("発動中の効果")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果")))
                     .clone()),

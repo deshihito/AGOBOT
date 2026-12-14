@@ -2692,7 +2692,7 @@ impl OmikujiStore {
     }
     pub fn _load(&mut self) -> Value {
         let mut raw = crate::core::support::data_paths::read_json(&(self._path));
-        if (raw).as_ref().map_or(false, |__v| (__v.is_object()))
+        if ((raw).as_ref().map_or(false, |__v| (__v.is_object()))
             && ({
                 let __v = &(match &(raw) {
                     Some(__xlate_dict) => __get(&__xlate_dict, "entries"),
@@ -2702,10 +2702,13 @@ impl OmikujiStore {
                     ),
                 });
                 (__v.is_object())
-            })
+            }))
         {
             return serde_json::Value::Object(
-                raw["entries"]
+                ((raw).as_ref().expect("NoneType is not subscriptable"))
+                    .get("entries")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "entries")))
+                    .clone()
                     .as_object()
                     .unwrap()
                     .iter()
@@ -2858,15 +2861,15 @@ impl OmikujiStore {
             __l.acquire();
             __XlateRLockGuard { lock: __l }
         };
-        let mut entry = __get(&self._entries, &key);
-        if __xlate_value_compare("is-not", &(entry).clone(), &{
+        let mut entry = (__get(&self._entries, &key)).clone();
+        if (__xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) && __xlate_value_compare(
             "==",
             &(__get(&entry, "date")).clone(),
             &serde_json::to_value(&(day.clone().unwrap())).unwrap(),
-        ) {
+        )) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_6: Option<(Fortune, bool)> = None;

@@ -2069,7 +2069,7 @@ impl HoshiGame {
         __this.flipped = Vec::<(i64, String)>::new();
         __this.winner = None;
         __this.last_loser = None;
-        __this._start_round(__xlate_index(&__this.players, 0 as i64));
+        __this._start_round(__xlate_index(&(__this.players), 0 as i64));
         __this
     }
     pub fn _alive(&mut self) -> Vec<i64> {
@@ -2082,7 +2082,7 @@ impl HoshiGame {
     pub fn _start_round(&mut self, mut starter: i64) {
         let mut alive = self._alive();
         if !alive.contains(&(starter)) {
-            starter = __xlate_index(&alive, 0 as i64);
+            starter = __xlate_index(&(alive), 0 as i64);
         }
         let mut idx = {
             let __v = starter;
@@ -2116,7 +2116,7 @@ impl HoshiGame {
     pub fn current(&mut self) -> i64 {
         if self.phase.as_str() == "place" {
             return __xlate_index(
-                &self.turn_order,
+                &(self.turn_order),
                 __pymod(self.turn_pos, ((self.turn_order).len() as i64)) as i64,
             );
         }
@@ -2135,29 +2135,27 @@ impl HoshiGame {
             .sum::<i64>()
     }
     pub fn place(&mut self, user_id: i64, kind: String) -> bool {
-        if self.phase.as_str() != "place" || user_id != self.current() {
+        if (self.phase.as_str() != "place" || user_id != self.current()) {
             return false;
         }
-        if !{
+        if (!{
             let __in_lhs = kind;
             let __in_t = (FLOWER.to_string(), BOMB.to_string());
             __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
-        } || self
-            .owned
+        } || ((self.owned)
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
-            .clone()
-            .get(&kind)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
-            .clone()
-            <= 0
+            .clone())
+        .get(&kind)
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
+        .clone()
+            <= 0)
         {
             return false;
         }
         {
             let __v = 1;
-            let __slot = self
-                .owned
+            let __slot = (self.owned)
                 .get(&user_id)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                 .clone()
@@ -2165,7 +2163,7 @@ impl HoshiGame {
                 .unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string()));
             *__slot -= __v;
         }
-        self.stacks
+        (self.stacks)
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone()
@@ -2174,11 +2172,10 @@ impl HoshiGame {
         true
     }
     pub fn challenge(&mut self, user_id: i64, amount: i64) -> bool {
-        if self.phase.as_str() != "place" || user_id != self.current() {
+        if (self.phase.as_str() != "place" || user_id != self.current()) {
             return false;
         }
-        if !(!(self
-            .stacks
+        if !(!((self.stacks)
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone())
@@ -2211,12 +2208,12 @@ impl HoshiGame {
             .turn_order
             .iter()
             .filter(|uid| {
-                !self.passed.contains(&(**uid))
+                (!self.passed.contains(&(**uid))
                     && __xlate_value_compare(
                         "!=",
                         &serde_json::to_value(&(**uid)).unwrap(),
                         &serde_json::to_value(&(self.challenger)).unwrap(),
-                    )
+                    ))
             })
             .map(|uid| (*uid))
             .collect::<Vec<_>>();
@@ -2230,15 +2227,15 @@ impl HoshiGame {
         };
         for step in 1..((alive_order).len() as i64) + 1 {
             let mut uid = __xlate_index(
-                &alive_order,
+                &(alive_order),
                 __pymod(start + step, ((alive_order).len() as i64)) as i64,
             );
-            if !self.passed.contains(&uid)
+            if (!self.passed.contains(&uid)
                 && __xlate_value_compare(
                     "!=",
                     &serde_json::to_value(&(uid)).unwrap(),
                     &serde_json::to_value(&(self.challenger)).unwrap(),
-                )
+                ))
             {
                 return uid;
             }
@@ -2246,7 +2243,7 @@ impl HoshiGame {
         (self.challenger).unwrap()
     }
     pub fn raise_bid(&mut self, user_id: i64, amount: i64) -> bool {
-        if self.phase.as_str() != "bid" || user_id != self._bid_turn() {
+        if (self.phase.as_str() != "bid" || user_id != self._bid_turn()) {
             return false;
         }
         if !({
@@ -2264,7 +2261,7 @@ impl HoshiGame {
         true
     }
     pub fn pass_bid(&mut self, user_id: i64) -> bool {
-        if self.phase.as_str() != "bid" || user_id != self._bid_turn() {
+        if (self.phase.as_str() != "bid" || user_id != self._bid_turn()) {
             return false;
         }
         {
@@ -2274,12 +2271,12 @@ impl HoshiGame {
             .turn_order
             .iter()
             .filter(|uid| {
-                !self.passed.contains(&(**uid))
+                (!self.passed.contains(&(**uid))
                     && __xlate_value_compare(
                         "!=",
                         &serde_json::to_value(&(**uid)).unwrap(),
                         &serde_json::to_value(&(self.challenger)).unwrap(),
-                    )
+                    ))
             })
             .map(|uid| (*uid))
             .collect::<Vec<_>>();
@@ -2289,12 +2286,12 @@ impl HoshiGame {
         true
     }
     pub fn flip(&mut self, user_id: i64, target: i64) -> Value {
-        if self.phase.as_str() != "reveal"
+        if (self.phase.as_str() != "reveal"
             || __xlate_value_compare(
                 "!=",
                 &serde_json::to_value(&(user_id)).unwrap(),
                 &serde_json::to_value(&(self.challenger)).unwrap(),
-            )
+            ))
         {
             return serde_json::Value::Object(
                 vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
@@ -2304,8 +2301,7 @@ impl HoshiGame {
         }
         if __truthy(
             &({
-                let __v = (self
-                    .stacks
+                let __v = ((self.stacks)
                     .get(&user_id)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                     .clone())
@@ -2329,13 +2325,12 @@ impl HoshiGame {
                 .collect(),
             );
         }
-        if !self.stacks.contains_key(&target)
-            || !(!(self
-                .stacks
+        if (!self.stacks.contains_key(&target)
+            || !(!((self.stacks)
                 .get(&target)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", target)))
                 .clone())
-            .is_empty())
+            .is_empty()))
         {
             return serde_json::Value::Object(
                 vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
@@ -2343,8 +2338,7 @@ impl HoshiGame {
                     .collect(),
             );
         }
-        let mut kind = self
-            .stacks
+        let mut kind = (self.stacks)
             .get(&target)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", target)))
             .clone()
@@ -2392,14 +2386,13 @@ impl HoshiGame {
         } {
             pool.extend({
                 let __seq = (vec![kind]);
-                let __n = (self
-                    .owned
+                let __n = (((self.owned)
                     .get(&user_id)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
-                    .clone()
-                    .get(&kind)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
                     .clone())
+                .get(&kind)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind)))
+                .clone())
                 .max(0) as usize;
                 __seq
                     .iter()
@@ -2412,7 +2405,7 @@ impl HoshiGame {
                 let __seq = (vec![kind]);
                 let __n = ({
                     let __v = kind;
-                    self.stacks
+                    (self.stacks)
                         .get(&user_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                         .clone()
@@ -2433,7 +2426,7 @@ impl HoshiGame {
                 let __n = (self
                     .flipped
                     .iter()
-                    .filter(|(owner, k)| owner == user_id && k == kind)
+                    .filter(|(owner, k)| (owner == user_id && k == kind))
                     .count() as i64)
                     .max(0) as usize;
                 __seq
@@ -2458,7 +2451,7 @@ impl HoshiGame {
             .cloned()
             .filter_map(|__comp_item| {
                 let (i, (owner, k)) = __comp_item.clone();
-                if owner == user_id && k == lost {
+                if (owner == user_id && k == lost) {
                     Some(i)
                 } else {
                     None
@@ -2478,8 +2471,7 @@ impl HoshiGame {
                 }
                 self.flipped.remove(__j as usize);
             }
-        } else if self
-            .stacks
+        } else if (self.stacks)
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone()
@@ -2487,8 +2479,7 @@ impl HoshiGame {
         {
             {
                 let __v = lost;
-                match self
-                    .stacks
+                match (self.stacks)
                     .get(&user_id)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                     .clone()
@@ -2496,7 +2487,7 @@ impl HoshiGame {
                     .position(|__x| __x == &__v)
                 {
                     Some(__p) => {
-                        self.stacks
+                        (self.stacks)
                             .get(&user_id)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                             .clone()
@@ -2510,8 +2501,7 @@ impl HoshiGame {
         } else {
             {
                 let __v = 1;
-                let __slot = self
-                    .owned
+                let __slot = (self.owned)
                     .get(&user_id)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                     .clone()
@@ -2527,8 +2517,7 @@ impl HoshiGame {
             for kind in stack {
                 {
                     let __v = 1;
-                    let __slot = self
-                        .owned
+                    let __slot = (self.owned)
                         .get(&uid)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                         .clone()
@@ -2542,8 +2531,7 @@ impl HoshiGame {
         for (owner, kind) in self.flipped {
             {
                 let __v = 1;
-                let __slot = self
-                    .owned
+                let __slot = (self.owned)
                     .get(&owner)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner)))
                     .clone()
@@ -2557,8 +2545,7 @@ impl HoshiGame {
     pub fn _fail(&mut self, challenger: i64) -> Value {
         let mut lost = self._discard_random(challenger);
         self._return_stacks();
-        let mut total = self
-            .owned
+        let mut total = (self.owned)
             .get(&challenger)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", challenger)))
             .clone()
@@ -2577,12 +2564,12 @@ impl HoshiGame {
         let mut alive = self._alive();
         if ((alive).len() as i64) == 1 {
             self.phase = "done".to_string();
-            self.winner = Some(__xlate_index(&alive, 0 as i64));
+            self.winner = Some(__xlate_index(&(alive), 0 as i64));
         } else {
             let mut nxt = if !self.eliminated.contains(&challenger) {
                 challenger
             } else {
-                __xlate_index(&alive, 0 as i64)
+                __xlate_index(&(alive), 0 as i64)
             };
             self._start_round(nxt);
         }
@@ -2611,8 +2598,7 @@ impl HoshiGame {
             *__slot += __v;
         }
         self._return_stacks();
-        if self
-            .wins
+        if (self.wins)
             .get(&challenger)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", challenger)))
             .clone()

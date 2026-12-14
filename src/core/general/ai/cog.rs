@@ -3319,8 +3319,8 @@ pub fn _resolve_preferred(saved: Option<String>) -> String {
     if !(!(preferred).is_empty()) {
         return crate::core::general::ai::ai_deepai_code::default_prefixed_model();
     }
-    if preferred == crate::core::general::ai::ai_provider_router::AUTO_MODEL
-        || preferred.contains("::")
+    if (preferred == crate::core::general::ai::ai_provider_router::AUTO_MODEL
+        || preferred.contains("::"))
     {
         return preferred;
     }

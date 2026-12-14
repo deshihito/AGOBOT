@@ -7424,12 +7424,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -8212,15 +8212,15 @@ impl ApiAllowlistTest {
             ast.parse(std::fs::read_to_string(&__data_ROOT().join("api").join("app.py")).unwrap());
         let mut tables = ();
         for node in ast.walk(tree) {
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                 && node.targets.into_iter().any(|t| {
-                    todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                        && (*t).id == "TABLES"
-                })
+                    (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                        && (*t).id == "TABLES")
+                }))
             {
                 let mut container = node.value;
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && container.args
+                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && container.args)
                 {
                     container = container.args[(0) as usize];
                 }
@@ -8228,10 +8228,10 @@ impl ApiAllowlistTest {
                     .elts
                     .into_iter()
                     .filter(|el| {
-                        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                        (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                             && todo!(
                                 "UNIMPLEMENTED: isinstance target/class is not statically known"
-                            )
+                            ))
                     })
                     .map(|el| el.value)
                     .collect::<std::collections::HashSet<_>>();

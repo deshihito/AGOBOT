@@ -972,7 +972,7 @@ pub fn format_post(
         .cloned()
         .filter(|key| crate::core::general::news::feeds::__data_TOPICS().contains_key(&key))
         .map(|key| {
-            (crate::core::general::news::feeds::__data_TOPICS()
+            ((crate::core::general::news::feeds::__data_TOPICS())
                 .get(&key)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
                 .clone())

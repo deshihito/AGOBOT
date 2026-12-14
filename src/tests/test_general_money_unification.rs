@@ -8846,7 +8846,7 @@ impl MoneyGenreDisplayTest {
                 __xlate_assert_eq(
                     __XlatePyVal::Str((label).to_string()),
                     __XlatePyVal::Str(
-                        (panel_labels
+                        ((panel_labels)
                             .get(category)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", category)))
                             .clone())

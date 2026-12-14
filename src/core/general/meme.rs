@@ -4412,7 +4412,7 @@ pub fn _meme_font_path() -> Option<String> {
         }
     }
     if !(fonts).is_empty() {
-        (__xlate_index(&fonts, 0 as i64)).2
+        (__xlate_index(&(fonts), 0 as i64)).2
     } else {
         {
             let _ = (());
@@ -4446,7 +4446,7 @@ pub fn render_meme_png(
     )
     .trim()
     .to_string();
-    if !(!(top).is_empty()) && !(!(bottom).is_empty()) {
+    if (!(!(top).is_empty()) && !(!(bottom).is_empty())) {
         __xlate_raise(
             "ValueError",
             format!("{}", "上テキストと下テキストのどちらかは必要です"),

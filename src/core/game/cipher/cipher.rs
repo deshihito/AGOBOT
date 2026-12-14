@@ -2208,7 +2208,7 @@ impl CipherGame {
             winner: None,
             phase: String::new(),
         };
-        if ((teams).len() as i64) != 2 || teams.iter().any(|t| ((*t).len() as i64) < 2) {
+        if (((teams).len() as i64) != 2 || teams.iter().any(|t| ((*t).len() as i64) < 2)) {
             __xlate_raise("ValueError", format!("{}", "2チーム・各2名以上が必要です"));
         }
         __this.teams = teams
@@ -2222,7 +2222,7 @@ impl CipherGame {
         .map(|i| {
             (
                 i,
-                keywords
+                (keywords)
                     .get(&i)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", i)))
                     .clone()
@@ -2241,20 +2241,8 @@ impl CipherGame {
         __this.intercept_tokens = vec![0, 0];
         __this.miscom_tokens = vec![0, 0];
         __this.history = HashMap::from([
-            (0, {
-                let __src: Vec<String> = (Vec::<serde_json::Value>::new());
-                __src
-                    .into_iter()
-                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                    .collect::<Vec<Value>>()
-            }),
-            (1, {
-                let __src: Vec<String> = (Vec::<serde_json::Value>::new());
-                __src
-                    .into_iter()
-                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                    .collect::<Vec<Value>>()
-            }),
+            (0, Vec::<serde_json::Value>::new()),
+            (1, Vec::<serde_json::Value>::new()),
         ]);
         __this.winner = None;
         __this.phase = "hints".to_string();
@@ -2281,10 +2269,10 @@ impl CipherGame {
     }
     pub fn encryptor(&mut self, team: i64) -> i64 {
         __xlate_index(
-            &__xlate_index(&self.teams, team as i64),
+            &(__xlate_index(&(self.teams), team as i64)),
             __pymod(
                 self.round_index,
-                ((__xlate_index(&self.teams, team as i64)).len() as i64),
+                ((__xlate_index(&(self.teams), team as i64)).len() as i64),
             ) as i64,
         )
     }
@@ -2323,7 +2311,7 @@ impl CipherGame {
         true
     }
     pub fn submit_hints(&mut self, team: i64, user_id: i64, hints: Vec<String>) -> bool {
-        if self.phase.as_str() != "hints" || self.hints.contains_key(&team) {
+        if (self.phase.as_str() != "hints" || self.hints.contains_key(&team)) {
             return false;
         }
         if user_id != self.encryptor(team) {
@@ -2344,7 +2332,7 @@ impl CipherGame {
                 .to_string()
             })
             .collect::<Vec<_>>();
-        if ((cleaned).len() as i64) != 3 || cleaned.iter().any(|h| !(!(*h).is_empty())) {
+        if (((cleaned).len() as i64) != 3 || cleaned.iter().any(|h| !(!(*h).is_empty()))) {
             return false;
         }
         self.hints.insert(team, cleaned);
@@ -2376,7 +2364,7 @@ impl CipherGame {
         if __len(&self.decodes) < 2 {
             return false;
         }
-        if self.round_index > 0 && __len(&self.intercepts) < 2 {
+        if (self.round_index > 0 && __len(&self.intercepts) < 2) {
             return false;
         }
         true
@@ -2391,30 +2379,55 @@ impl CipherGame {
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut opp = 1 - team;
-            let mut intercepted = self.round_index > 0
+            let mut intercepted = (self.round_index > 0
                 && __xlate_value_compare(
                     "==",
                     &(__get(&self.intercepts, opp)).clone(),
-                    &self.codes[(team) as usize],
-                );
+                    &((self.codes)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((team) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+                ));
             if intercepted {
-                __xlate_index(&self.intercept_tokens, opp as i64) += 1;
+                __xlate_index(&(self.intercept_tokens), opp as i64) += 1;
             }
             let mut decoded = __xlate_value_compare(
                 "==",
                 &(__get(&self.decodes, team)).clone(),
-                &self.codes[(team) as usize],
+                &((self.codes)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((team) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
             );
             if !(decoded) {
-                __xlate_index(&self.miscom_tokens, team as i64) += 1;
+                __xlate_index(&(self.miscom_tokens), team as i64) += 1;
             }
-            self.history
+            (self.history)
                 .get(&team)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", team)))
                 .clone()
                 .push(serde_json::Value::Object(
                     vec![
-                        (("code").to_string(), (self.codes[(team) as usize]).clone()),
+                        (
+                            ("code").to_string(),
+                            (((self.codes)
+                                .as_ref()
+                                .expect("NoneType is not subscriptable"))
+                            .get((team) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone())
+                            .clone(),
+                        ),
                         (
                             ("hints").to_string(),
                             serde_json::to_value(
@@ -2464,8 +2477,8 @@ impl CipherGame {
         events
     }
     pub fn _team_lost(&mut self, team: i64) -> bool {
-        __xlate_index(&self.miscom_tokens, team as i64) >= LOSE_TOKENS
-            || __xlate_index(&self.intercept_tokens, 1 - team as i64) >= LOSE_TOKENS
+        (__xlate_index(&(self.miscom_tokens), team as i64) >= LOSE_TOKENS
+            || __xlate_index(&(self.intercept_tokens), 1 - team as i64) >= LOSE_TOKENS)
     }
     pub fn _check_end(&mut self) {
         let mut lost = {
@@ -2474,11 +2487,11 @@ impl CipherGame {
         }
         .map(|t| self._team_lost(t))
         .collect::<Vec<_>>();
-        if __xlate_index(&lost, 0 as i64) && __xlate_index(&lost, 1 as i64) {
+        if (__xlate_index(&(lost), 0 as i64) && __xlate_index(&(lost), 1 as i64)) {
             self.winner = Some(-1);
-        } else if __xlate_index(&lost, 0 as i64) {
+        } else if __xlate_index(&(lost), 0 as i64) {
             self.winner = Some(1);
-        } else if __xlate_index(&lost, 1 as i64) {
+        } else if __xlate_index(&(lost), 1 as i64) {
             self.winner = Some(0);
         } else if self.round_index >= MAX_ROUNDS - 1 {
             self._finish_by_score();
@@ -2490,15 +2503,15 @@ impl CipherGame {
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         }
         .map(|t| {
-            __xlate_index(&self.intercept_tokens, t as i64)
-                - __xlate_index(&self.miscom_tokens, t as i64)
+            __xlate_index(&(self.intercept_tokens), t as i64)
+                - __xlate_index(&(self.miscom_tokens), t as i64)
         })
         .collect::<Vec<_>>();
-        if __xlate_index(&scores, 0 as i64) == __xlate_index(&scores, 1 as i64) {
+        if __xlate_index(&(scores), 0 as i64) == __xlate_index(&(scores), 1 as i64) {
             self.winner = Some(-1);
         } else {
             self.winner = Some(
-                if __xlate_index(&scores, 0 as i64) > __xlate_index(&scores, 1 as i64) {
+                if __xlate_index(&(scores), 0 as i64) > __xlate_index(&(scores), 1 as i64) {
                     Some(0)
                 } else {
                     Some(1)
@@ -2514,8 +2527,7 @@ impl CipherGame {
             (3, Vec::<String>::new()),
             (4, Vec::<String>::new()),
         ]);
-        for entry in self
-            .history
+        for entry in (self.history)
             .get(&team)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", team)))
             .clone()
@@ -2559,7 +2571,7 @@ impl CipherGame {
             .map(|(__a, __b)| (__a.clone(), __b.clone()))
             .collect::<Vec<_>>()
             {
-                slots
+                (slots)
                     .get(&digit)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", digit)))
                     .clone()

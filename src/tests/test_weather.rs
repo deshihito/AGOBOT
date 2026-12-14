@@ -8134,7 +8134,7 @@ impl AreasTest {
             for (code, _name) in offices {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
-                        (crate::core::general::weather::areas::__data_OFFICE_BLOCK()
+                        ((crate::core::general::weather::areas::__data_OFFICE_BLOCK())
                             .get(&code)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", code)))
                             .clone())
@@ -8410,31 +8410,31 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&days, 0 as i64).date).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(days), 0 as i64).date).to_string()),
             __XlatePyVal::Str(("2026-11-10").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&days, 1 as i64).date).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(days), 1 as i64).date).to_string()),
             __XlatePyVal::Str(("2026-11-11").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&days, 2 as i64).date).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(days), 2 as i64).date).to_string()),
             __XlatePyVal::Str(("2026-11-12").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("雨").to_string()),
-            __XlatePyVal::Str((__xlate_index(&days, 0 as i64).weather_text).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(days), 0 as i64).weather_text).to_string()),
             self.__base.long_message,
             None,
         );
         {
-            let __v = match &(__xlate_index(&days, 0 as i64).temp_min) {
+            let __v = match &(__xlate_index(&(days), 0 as i64).temp_min) {
                 Some(__pyv_45) => __XlatePyVal::Int((*(__pyv_45)) as i128),
                 None => __XlatePyVal::Null,
             };
@@ -8447,7 +8447,7 @@ impl ParseTest {
             }
         };
         __xlate_assert_eq(
-            match &(__xlate_index(&days, 0 as i64).temp_max) {
+            match &(__xlate_index(&(days), 0 as i64).temp_max) {
                 Some(__pyv_47) => __XlatePyVal::Int((*(__pyv_47)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8456,7 +8456,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&days, 1 as i64).temp_min) {
+            match &(__xlate_index(&(days), 1 as i64).temp_min) {
                 Some(__pyv_49) => __XlatePyVal::Int((*(__pyv_49)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8465,7 +8465,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&days, 1 as i64).temp_max) {
+            match &(__xlate_index(&(days), 1 as i64).temp_max) {
                 Some(__pyv_51) => __XlatePyVal::Int((*(__pyv_51)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8474,7 +8474,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&days, 0 as i64).pop) {
+            match &(__xlate_index(&(days), 0 as i64).pop) {
                 Some(__pyv_53) => __XlatePyVal::Int((*(__pyv_53)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8483,7 +8483,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&days, 1 as i64).pop) {
+            match &(__xlate_index(&(days), 1 as i64).pop) {
                 Some(__pyv_55) => __XlatePyVal::Int((*(__pyv_55)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8492,7 +8492,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&days, 2 as i64).temp_max) {
+            match &(__xlate_index(&(days), 2 as i64).temp_max) {
                 Some(__pyv_57) => __XlatePyVal::Int((*(__pyv_57)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8501,7 +8501,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&days, 2 as i64).temp_min) {
+            match &(__xlate_index(&(days), 2 as i64).temp_min) {
                 Some(__pyv_59) => __XlatePyVal::Int((*(__pyv_59)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8510,7 +8510,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&days, 2 as i64).pop) {
+            match &(__xlate_index(&(days), 2 as i64).pop) {
                 Some(__pyv_61) => __XlatePyVal::Int((*(__pyv_61)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8551,7 +8551,7 @@ impl ParseTest {
             __data_FETCHED(),
         );
         {
-            let __v = match &(__xlate_index(&parsed.days, 0 as i64).temp_min) {
+            let __v = match &(__xlate_index(&(parsed.days), 0 as i64).temp_min) {
                 Some(__pyv_63) => __XlatePyVal::Int((*(__pyv_63)) as i128),
                 None => __XlatePyVal::Null,
             };
@@ -8564,7 +8564,7 @@ impl ParseTest {
             }
         };
         __xlate_assert_eq(
-            match &(__xlate_index(&parsed.days, 0 as i64).temp_max) {
+            match &(__xlate_index(&(parsed.days), 0 as i64).temp_max) {
                 Some(__pyv_65) => __XlatePyVal::Int((*(__pyv_65)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8573,7 +8573,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&parsed.days, 1 as i64).temp_min) {
+            match &(__xlate_index(&(parsed.days), 1 as i64).temp_min) {
                 Some(__pyv_67) => __XlatePyVal::Int((*(__pyv_67)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8582,7 +8582,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&parsed.days, 1 as i64).temp_max) {
+            match &(__xlate_index(&(parsed.days), 1 as i64).temp_max) {
                 Some(__pyv_69) => __XlatePyVal::Int((*(__pyv_69)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8735,7 +8735,7 @@ impl ParseTest {
             __data_FETCHED(),
         );
         {
-            let __v = match &(__xlate_index(&parsed.days, 0 as i64).temp_min) {
+            let __v = match &(__xlate_index(&(parsed.days), 0 as i64).temp_min) {
                 Some(__pyv_71) => __XlatePyVal::Int((*(__pyv_71)) as i128),
                 None => __XlatePyVal::Null,
             };
@@ -8748,7 +8748,7 @@ impl ParseTest {
             }
         };
         __xlate_assert_eq(
-            match &(__xlate_index(&parsed.days, 0 as i64).temp_max) {
+            match &(__xlate_index(&(parsed.days), 0 as i64).temp_max) {
                 Some(__pyv_73) => __XlatePyVal::Int((*(__pyv_73)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8789,7 +8789,7 @@ impl ParseTest {
             __data_FETCHED(),
         );
         {
-            let __v = match &(__xlate_index(&parsed.days, 1 as i64).temp_min) {
+            let __v = match &(__xlate_index(&(parsed.days), 1 as i64).temp_min) {
                 Some(__pyv_75) => __XlatePyVal::Int((*(__pyv_75)) as i128),
                 None => __XlatePyVal::Null,
             };
@@ -8802,7 +8802,7 @@ impl ParseTest {
             }
         };
         __xlate_assert_eq(
-            match &(__xlate_index(&parsed.days, 1 as i64).temp_max) {
+            match &(__xlate_index(&(parsed.days), 1 as i64).temp_max) {
                 Some(__pyv_77) => __XlatePyVal::Int((*(__pyv_77)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8824,13 +8824,13 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&weekly, 0 as i64).date).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(weekly), 0 as i64).date).to_string()),
             __XlatePyVal::Str(("2026-11-11").to_string()),
             self.__base.long_message,
             None,
         );
         {
-            let __v = match &(__xlate_index(&weekly, 0 as i64).pop) {
+            let __v = match &(__xlate_index(&(weekly), 0 as i64).pop) {
                 Some(__pyv_79) => __XlatePyVal::Int((*(__pyv_79)) as i128),
                 None => __XlatePyVal::Null,
             };
@@ -8843,7 +8843,7 @@ impl ParseTest {
             }
         };
         {
-            let __v = match &(__xlate_index(&weekly, 0 as i64).temp_min) {
+            let __v = match &(__xlate_index(&(weekly), 0 as i64).temp_min) {
                 Some(__pyv_81) => __XlatePyVal::Int((*(__pyv_81)) as i128),
                 None => __XlatePyVal::Null,
             };
@@ -8856,7 +8856,7 @@ impl ParseTest {
             }
         };
         __xlate_assert_eq(
-            match &(__xlate_index(&weekly, 1 as i64).pop) {
+            match &(__xlate_index(&(weekly), 1 as i64).pop) {
                 Some(__pyv_83) => __XlatePyVal::Int((*(__pyv_83)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8865,7 +8865,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&weekly, 1 as i64).temp_min) {
+            match &(__xlate_index(&(weekly), 1 as i64).temp_min) {
                 Some(__pyv_85) => __XlatePyVal::Int((*(__pyv_85)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8874,7 +8874,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&weekly, 1 as i64).temp_max) {
+            match &(__xlate_index(&(weekly), 1 as i64).temp_max) {
                 Some(__pyv_87) => __XlatePyVal::Int((*(__pyv_87)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -8883,7 +8883,7 @@ impl ParseTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&weekly, 2 as i64).reliability).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(weekly), 2 as i64).reliability).to_string()),
             __XlatePyVal::Str(("A").to_string()),
             self.__base.long_message,
             None,

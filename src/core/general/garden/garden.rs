@@ -2551,7 +2551,7 @@ pub fn stage_of(plant: &Value, now: i64) -> String {
 
 pub fn stage_label(plant: &Value, now: i64) -> String {
     let mut stage = stage_of(plant, now);
-    if stage.as_str() == STAGE_MATURE
+    if (stage.as_str() == STAGE_MATURE
         && __xlate_value_compare(
             "==",
             &(plant)
@@ -2559,7 +2559,7 @@ pub fn stage_label(plant: &Value, now: i64) -> String {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
                 .clone(),
             &serde_json::to_value(&("bonsai")).unwrap(),
-        )
+        ))
     {
         return "成木".to_string();
     }
@@ -2571,7 +2571,8 @@ pub fn stage_label(plant: &Value, now: i64) -> String {
     )
 }
 
-pub fn settle_plant(mut plant: &Value, mut now: i64) -> bool {
+pub fn settle_plant(plant: &Value, mut now: i64) -> bool {
+    let mut plant = plant.clone();
     let mut changed = false;
     now = ((now) as i64);
     let mut old_growth = __xlate_val_to_f64(
@@ -2587,11 +2588,11 @@ pub fn settle_plant(mut plant: &Value, mut now: i64) -> bool {
             .clone(),
     );
     let mut growth = old_growth + (std::cmp::max(0, now - old_updated) as f64);
-    let mut cap = mature_seconds(plant);
-    if __xlate_value_compare("is", &(__get(&plant, "matured_at")).clone(), &{
+    let mut cap = mature_seconds(&(plant));
+    if (__xlate_value_compare("is", &(__get(&plant, "matured_at")).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) && growth >= cap
+    }) && growth >= cap)
     {
         if old_growth >= cap {
             plant["matured_at"] = serde_json::to_value(&(old_updated)).unwrap();
@@ -2600,7 +2601,7 @@ pub fn settle_plant(mut plant: &Value, mut now: i64) -> bool {
                 serde_json::to_value(&(old_updated + ((cap - old_growth) as i64))).unwrap();
         }
         changed = true;
-        if __xlate_value_compare(
+        if (__xlate_value_compare(
             "==",
             &(plant)
                 .get("species")
@@ -2610,7 +2611,7 @@ pub fn settle_plant(mut plant: &Value, mut now: i64) -> bool {
         ) && __xlate_value_compare("is", &(__get(&plant, "fruit_ready_at")).clone(), &{
             let _ = (());
             serde_json::Value::Null
-        }) {
+        })) {
             plant["fruit_ready_at"] = serde_json::to_value(
                 &((plant)
                     .get("matured_at")
@@ -2620,7 +2621,7 @@ pub fn settle_plant(mut plant: &Value, mut now: i64) -> bool {
             .unwrap();
         }
     }
-    if growth != old_growth || old_updated != now {
+    if (growth != old_growth || old_updated != now) {
         plant["growth"] = serde_json::to_value(&(growth)).unwrap();
         plant["updated_at"] = serde_json::to_value(&(now)).unwrap();
         changed = true;
@@ -2653,15 +2654,15 @@ pub fn seconds_to_next_stage(plant: &Value, now: i64) -> Option<i64> {
 }
 
 pub fn can_water(plant: &Value, now: i64) -> bool {
-    let mut last = __get(&plant, "last_watered_at");
-    if __xlate_value_compare("is-not", &(last).clone(), &{
+    let mut last = (__get(&plant, "last_watered_at")).clone();
+    if (__xlate_value_compare("is-not", &last, &{
         let _ = (());
         serde_json::Value::Null
-    }) && ((now) as i64) - __xlate_val_to_i64(last) < __data_WATER_COOLDOWN_SECONDS()
+    }) && ((now) as i64) - __xlate_val_to_i64(&last) < __data_WATER_COOLDOWN_SECONDS())
     {
         return false;
     }
-    if stage_of(plant, now).as_str() == STAGE_MATURE
+    if (stage_of(plant, now).as_str() == STAGE_MATURE
         && __xlate_value_compare(
             "!=",
             &(plant)
@@ -2669,7 +2670,7 @@ pub fn can_water(plant: &Value, now: i64) -> bool {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
                 .clone(),
             &serde_json::to_value(&("bonsai")).unwrap(),
-        )
+        ))
     {
         return false;
     }
@@ -2677,8 +2678,8 @@ pub fn can_water(plant: &Value, now: i64) -> bool {
 }
 
 pub fn water_cooldown_left(plant: &Value, now: i64) -> i64 {
-    let mut last = __get(&plant, "last_watered_at");
-    if __xlate_value_compare("is", &(last).clone(), &{
+    let mut last = (__get(&plant, "last_watered_at")).clone();
+    if __xlate_value_compare("is", &last, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -2686,16 +2687,17 @@ pub fn water_cooldown_left(plant: &Value, now: i64) -> i64 {
     }
     std::cmp::max(
         0,
-        __data_WATER_COOLDOWN_SECONDS() - (((now) as i64) - __xlate_val_to_i64(last)),
+        __data_WATER_COOLDOWN_SECONDS() - (((now) as i64) - __xlate_val_to_i64(&last)),
     )
 }
 
-pub fn apply_water(mut plant: &Value, now: i64) -> bool {
-    if !(can_water(plant, now)) {
+pub fn apply_water(plant: &Value, now: i64) -> bool {
+    let mut plant = plant.clone();
+    if !(can_water(&(plant), now)) {
         return false;
     }
-    let mut was_mature = stage_of(plant, now).as_str() == STAGE_MATURE;
-    settle_plant(plant, now);
+    let mut was_mature = stage_of(&(plant), now).as_str() == STAGE_MATURE;
+    settle_plant(&(plant), now);
     plant["growth"] = serde_json::to_value(
         &(__xlate_val_to_f64(
             &(plant)
@@ -2706,14 +2708,14 @@ pub fn apply_water(mut plant: &Value, now: i64) -> bool {
     )
     .unwrap();
     plant["last_watered_at"] = serde_json::to_value(&((now) as i64)).unwrap();
-    if __xlate_value_compare(
+    if (__xlate_value_compare(
         "==",
         &(plant)
             .get("species")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
             .clone(),
         &serde_json::to_value(&("bonsai")).unwrap(),
-    ) && was_mature
+    ) && was_mature)
     {
         plant["form"] = serde_json::to_value(
             &(__xlate_val_to_f64(
@@ -2725,7 +2727,7 @@ pub fn apply_water(mut plant: &Value, now: i64) -> bool {
         )
         .unwrap();
     }
-    settle_plant(plant, now);
+    settle_plant(&(plant), now);
     true
 }
 
@@ -2767,13 +2769,13 @@ pub fn form_band(points: f64) -> (String, Option<f64>) {
             }
             return (
                 label,
-                Some((__xlate_index(&__data_BONSAI_FORM_BANDS(), index - 1 as i64)).0 - points),
+                Some((__xlate_index(&(__data_BONSAI_FORM_BANDS()), index - 1 as i64)).0 - points),
             );
         }
     }
     (
-        (__xlate_index(&__data_BONSAI_FORM_BANDS(), -1 as i64)).1,
-        Some((__xlate_index(&__data_BONSAI_FORM_BANDS(), -2 as i64)).0 - points),
+        (__xlate_index(&(__data_BONSAI_FORM_BANDS()), -1 as i64)).1,
+        Some((__xlate_index(&(__data_BONSAI_FORM_BANDS()), -2 as i64)).0 - points),
     )
 }
 
@@ -2791,16 +2793,16 @@ pub fn can_prune(plant: &Value, now: i64) -> bool {
     if stage_of(plant, now).as_str() != STAGE_MATURE {
         return false;
     }
-    let mut last = __get(&plant, "last_prune_at");
-    __xlate_value_compare("is", &(last).clone(), &{
+    let mut last = (__get(&plant, "last_prune_at")).clone();
+    (__xlate_value_compare("is", &last, &{
         let _ = (());
         serde_json::Value::Null
-    }) || ((now) as i64) - __xlate_val_to_i64(last) >= __data_PRUNE_COOLDOWN_SECONDS()
+    }) || ((now) as i64) - __xlate_val_to_i64(&last) >= __data_PRUNE_COOLDOWN_SECONDS())
 }
 
 pub fn prune_cooldown_left(plant: &Value, now: i64) -> i64 {
-    let mut last = __get(&plant, "last_prune_at");
-    if __xlate_value_compare("is", &(last).clone(), &{
+    let mut last = (__get(&plant, "last_prune_at")).clone();
+    if __xlate_value_compare("is", &last, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -2808,15 +2810,16 @@ pub fn prune_cooldown_left(plant: &Value, now: i64) -> i64 {
     }
     std::cmp::max(
         0,
-        __data_PRUNE_COOLDOWN_SECONDS() - (((now) as i64) - __xlate_val_to_i64(last)),
+        __data_PRUNE_COOLDOWN_SECONDS() - (((now) as i64) - __xlate_val_to_i64(&last)),
     )
 }
 
-pub fn apply_prune(mut plant: &Value, now: i64) -> bool {
-    if !(can_prune(plant, now)) {
+pub fn apply_prune(plant: &Value, now: i64) -> bool {
+    let mut plant = plant.clone();
+    if !(can_prune(&(plant), now)) {
         return false;
     }
-    settle_plant(plant, now);
+    settle_plant(&(plant), now);
     plant["form"] = serde_json::to_value(
         &(__xlate_val_to_f64(
             &(plant)
@@ -2891,18 +2894,18 @@ pub fn fruit_ready(plant: &Value, now: i64) -> bool {
         return false;
     }
     let mut ready_at = _fruit_ready_at(plant, now);
-    ready_at.is_some() && ((now) as i64) >= ready_at.unwrap()
+    (ready_at.is_some() && ((now) as i64) >= ready_at.unwrap())
 }
 
 pub fn fruit_in_seconds(plant: &Value, now: i64) -> Option<i64> {
-    if __xlate_value_compare(
+    if (__xlate_value_compare(
         "!=",
         &(plant)
             .get("species")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
             .clone(),
         &serde_json::to_value(&("tree")).unwrap(),
-    ) || fruit_ready(plant, now)
+    ) || fruit_ready(plant, now))
     {
         return { None };
     }
@@ -2913,9 +2916,10 @@ pub fn fruit_in_seconds(plant: &Value, now: i64) -> Option<i64> {
     Some(std::cmp::max(0, ready_at.unwrap() - ((now) as i64)))
 }
 
-pub fn apply_pick_fruit(mut plant: &Value, now: i64) -> bool {
-    settle_plant(plant, now);
-    if !(fruit_ready(plant, now)) {
+pub fn apply_pick_fruit(plant: &Value, now: i64) -> bool {
+    let mut plant = plant.clone();
+    settle_plant(&(plant), now);
+    if !(fruit_ready(&(plant), now)) {
         return false;
     }
     let mut cycle = __xlate_val_to_i64(
@@ -3127,56 +3131,33 @@ pub fn plant_status(plant: &Value, now: i64) -> PlantStatus {
     )
 }
 
-pub fn format_duration(mut seconds: &Value) -> String {
-    seconds = __xlate_val_to_i64(seconds);
-    if __xlate_value_compare(
-        "<",
-        &(seconds).clone(),
-        &serde_json::to_value(&(60)).unwrap(),
-    ) {
+pub fn format_duration(seconds: &Value) -> String {
+    let mut seconds = seconds.clone();
+    seconds = serde_json::to_value(&(__xlate_val_to_i64(&seconds))).unwrap();
+    if __xlate_value_compare("<", &seconds, &serde_json::to_value(&(60)).unwrap()) {
         return "まもなく".to_string();
     }
-    if __xlate_value_compare(
-        "<",
-        &(seconds).clone(),
-        &serde_json::to_value(&(3600)).unwrap(),
-    ) {
+    if __xlate_value_compare("<", &seconds, &serde_json::to_value(&(3600)).unwrap()) {
         return format!(
             "約{}分",
             std::cmp::max(
                 1,
                 __xlate_round_f64(
-                    __xlate_value_binop(
-                        "/",
-                        &(seconds).clone(),
-                        &serde_json::to_value(&(60)).unwrap()
-                    ),
+                    __xlate_value_binop("/", &seconds, &serde_json::to_value(&(60)).unwrap()),
                     None
                 ) as i64
             )
         );
     }
-    if __xlate_value_compare(
-        "<",
-        &(seconds).clone(),
-        &serde_json::to_value(&(86400)).unwrap(),
-    ) {
-        let mut hours = __xlate_value_binop(
-            "/",
-            &(seconds).clone(),
-            &serde_json::to_value(&(3600)).unwrap(),
-        );
+    if __xlate_value_compare("<", &seconds, &serde_json::to_value(&(86400)).unwrap()) {
+        let mut hours = __xlate_value_binop("/", &seconds, &serde_json::to_value(&(3600)).unwrap());
         return if __xlate_value_compare(">=", &hours, &serde_json::to_value(&(2)).unwrap()) {
             format!("約{}時間", __xlate_pyformat_value(&hours, ".0f"))
         } else {
             format!("約{}時間", __xlate_pyformat_value(&hours, ".1f"))
         };
     }
-    let mut days = __xlate_value_binop(
-        "/",
-        &(seconds).clone(),
-        &serde_json::to_value(&(86400)).unwrap(),
-    );
+    let mut days = __xlate_value_binop("/", &seconds, &serde_json::to_value(&(86400)).unwrap());
     if __xlate_value_compare(">=", &days, &serde_json::to_value(&(2)).unwrap()) {
         format!("約{}日", __xlate_pyformat_value(&days, ".0f"))
     } else {
@@ -3250,8 +3231,8 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
         return { None };
     }
-    let mut species = __get(&raw, "species");
-    if __xlate_value_compare("not-in", &(species).clone(), &__data_SPECIES()) {
+    let mut species = (__get(&raw, "species")).clone();
+    if __xlate_value_compare("not-in", &species, &__data_SPECIES()) {
         return { None };
     }
     let mut plant: Value = serde_json::Value::Null;
@@ -3390,11 +3371,7 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
             return __v;
         }
     }
-    if __xlate_value_compare(
-        "==",
-        &(species).clone(),
-        &serde_json::to_value(&("bonsai")).unwrap(),
-    ) {
+    if __xlate_value_compare("==", &species, &serde_json::to_value(&("bonsai")).unwrap()) {
         plant["trait"] = serde_json::to_value(
             &(if __xlate_value_compare(
                 "in",
@@ -3403,7 +3380,7 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
             ) {
                 (__get(&raw, "trait")).clone()
             } else {
-                serde_json::to_value(&(__xlate_index(&__data_BONSAI_TRAITS(), 0 as i64))).unwrap()
+                serde_json::to_value(&(__xlate_index(&(__data_BONSAI_TRAITS()), 0 as i64))).unwrap()
             }),
         )
         .unwrap();
@@ -3498,7 +3475,7 @@ pub fn _clean_user(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return user;
     }
-    let mut pots = __get(&raw, "pots");
+    let mut pots = (__get(&raw, "pots")).clone();
     if (pots.is_array()) {
         let mut cleaned = __xlate_slice_vec(
             &pots.as_array().unwrap().clone(),
@@ -3521,7 +3498,7 @@ pub fn _clean_user(raw: &Value) -> Value {
         });
         user["pots"] = serde_json::to_value(&(cleaned)).unwrap();
     }
-    let mut records = __get(&raw, "records");
+    let mut records = (__get(&raw, "records")).clone();
     if (records.is_object()) {
         for key in {
             let __t = (_RECORD_KEYS);
@@ -3626,11 +3603,11 @@ pub fn _clean_state(raw: &Value) -> Value {
         .into_iter()
         .collect(),
     );
-    if (raw.is_object())
+    if ((raw.is_object())
         && ({
             let __v = &(__get(&raw, "users"));
             (__v.is_object())
-        })
+        }))
     {
         for (user_id, entry) in (raw)
             .get("users")

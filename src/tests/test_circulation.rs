@@ -8898,7 +8898,10 @@ impl LotteryStoreTest {
         let mut pool = crate::core::game::lottery::TICKET_PRICE * 10;
         let mut payout_total = (((pool as f64) * crate::core::game::lottery::PAYOUT_RATE) as i64);
         let mut prizes = {
-            let __v = (result["winners"]);
+            let __v = (((result).as_ref().expect("NoneType is not subscriptable"))
+                .get("winners")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winners")))
+                .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -8940,7 +8943,7 @@ impl LotteryStoreTest {
                     .collect(),
             ),
             __XlatePyVal::List(
-                (crate::core::game::lottery::__data_PRIZE_SHARES()
+                ((crate::core::game::lottery::__data_PRIZE_SHARES())
                     .get(&3)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3)))
                     .clone()
@@ -8959,7 +8962,12 @@ impl LotteryStoreTest {
                 "len",
                 vec![__XlatePyVal::Set(
                     ({
-                        let __v = (result["winners"]);
+                        let __v = (((result).as_ref().expect("NoneType is not subscriptable"))
+                            .get("winners")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "winners"))
+                            })
+                            .clone());
                         let mut __items: Vec<Value> = Vec::new();
                         if let Some(__o) = __v.as_object() {
                             __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9072,7 +9080,10 @@ impl LotteryStoreTest {
         __xlate_assert_eq(
             __XlatePyVal::List(
                 ({
-                    let __v = (result["winners"]);
+                    let __v = (((result).as_ref().expect("NoneType is not subscriptable"))
+                        .get("winners")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winners")))
+                        .clone());
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
                         __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9097,7 +9108,7 @@ impl LotteryStoreTest {
                 .collect(),
             ),
             __XlatePyVal::List(
-                (crate::core::game::lottery::__data_PRIZE_SHARES()
+                ((crate::core::game::lottery::__data_PRIZE_SHARES())
                     .get(&2)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
                     .clone()
@@ -9265,7 +9276,10 @@ impl LotteryStoreTest {
             ));
             outcomes.push(
                 {
-                    let __v = (result["winners"]);
+                    let __v = (((result).as_ref().expect("NoneType is not subscriptable"))
+                        .get("winners")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winners")))
+                        .clone());
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
                         __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9983,8 +9997,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10202,8 +10215,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10265,8 +10277,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10312,8 +10323,7 @@ impl CogFlowTest {
             crate::core::game::lottery::MAX_TICKETS_PER_USER,
             Some(__data_T0()),
         ));
-        let mut balance = wallet
-            .balances
+        let mut balance = (wallet.balances)
             .get("1")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
             .clone();
@@ -10326,8 +10336,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10379,7 +10388,10 @@ impl CogFlowTest {
         };
         let mut pool = 10 * crate::core::game::lottery::TICKET_PRICE;
         let mut paid = {
-            let __v = (result["winners"]);
+            let __v = (((result).as_ref().expect("NoneType is not subscriptable"))
+                .get("winners")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winners")))
+                .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -10394,8 +10406,7 @@ impl CogFlowTest {
             __items.into_iter()
         }
         .map(|w| {
-            wallet
-                .balances
+            (wallet.balances)
                 .get(
                     &(w).get("user_id")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
@@ -10416,7 +10427,7 @@ impl CogFlowTest {
                     )
                 })
                 .clone()
-                - before
+                - (before)
                     .get(
                         &(w).get("user_id")
                             .unwrap_or_else(|| {

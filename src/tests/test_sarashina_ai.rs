@@ -7674,7 +7674,7 @@ impl TranscribeTests {
             self.__base.long_message,
             None,
         );
-        let mut req = __xlate_index(&http.requests, 0 as i64);
+        let mut req = __xlate_index(&(http.requests), 0 as i64);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(req)),
@@ -8238,7 +8238,7 @@ impl SynthesizeTests {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut req = __xlate_index(&http.requests, 0 as i64);
+        let mut req = __xlate_index(&(http.requests), 0 as i64);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(req)),

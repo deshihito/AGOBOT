@@ -9134,7 +9134,7 @@ impl AutoRoleSettingsTest {
                 ),
                 (
                     "role_ids".to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()])).unwrap(),
+                    vec![serde_json::to_value(&(10)).unwrap()],
                 ),
             ]),
         ))
@@ -9190,7 +9190,7 @@ impl AutoRoleSettingsTest {
                 ),
                 (
                     "role_ids".to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()])).unwrap(),
+                    vec![serde_json::to_value(&(10)).unwrap()],
                 ),
             ]),
         ))
@@ -9217,7 +9217,7 @@ impl AutoRoleSettingsTest {
                 ),
                 (
                     "role_ids".to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()])).unwrap(),
+                    vec![serde_json::to_value(&(10)).unwrap()],
                 ),
                 (
                     "include_bots".to_string(),
@@ -9248,7 +9248,7 @@ impl AutoRoleSettingsTest {
                 ),
                 (
                     "role_ids".to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()])).unwrap(),
+                    vec![serde_json::to_value(&(10)).unwrap()],
                 ),
             ]),
         ))

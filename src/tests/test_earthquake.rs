@@ -10203,12 +10203,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -10930,7 +10930,9 @@ impl ParseTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (__xlate_index(
-                    &crate::core::support::earthquake::feed::parse_history(vec![REAL_DETAIL_SCALE]),
+                    &(crate::core::support::earthquake::feed::parse_history(vec![
+                        REAL_DETAIL_SCALE,
+                    ])),
                     0 as i64,
                 )
                 .key)
@@ -11361,7 +11363,7 @@ impl PlanPostsTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((__xlate_index(&posts, 0 as i64).max_scale) as i128),
+            __XlatePyVal::Int((__xlate_index(&(posts), 0 as i64).max_scale) as i128),
             __XlatePyVal::Int((20) as i128),
             self.__base.long_message,
             None,
@@ -11389,7 +11391,7 @@ impl PlanPostsTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     __xlate_py_from_json(&(state)),
-                    __XlatePyVal::Str((__xlate_index(&events, 0 as i64).key).to_string()),
+                    __XlatePyVal::Str((__xlate_index(&(events), 0 as i64).key).to_string()),
                 ),
                 __XlatePyVal::Str(("level").to_string()),
             ),
@@ -11401,7 +11403,7 @@ impl PlanPostsTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     __xlate_py_from_json(&(state)),
-                    __XlatePyVal::Str((__xlate_index(&events, 0 as i64).key).to_string()),
+                    __XlatePyVal::Str((__xlate_index(&(events), 0 as i64).key).to_string()),
                 ),
                 __XlatePyVal::Str(("posted").to_string()),
             ),
@@ -12092,7 +12094,7 @@ impl RenderTest {
             Some(vec![112u8, 110u8, 103u8]),
             { None },
         );
-        let mut container = __xlate_index(&view.clone().get_children(), 0 as i64);
+        let mut container = __xlate_index(&(view.clone().get_children()), 0 as i64);
         let mut color = crate::core::support::earthquake::feed::scale_color(20);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

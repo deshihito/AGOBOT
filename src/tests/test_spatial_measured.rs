@@ -8887,7 +8887,7 @@ impl DistanceSelectTest {
                     ((placeholders
                         .iter()
                         .cloned()
-                        .map(|p| p.contains("AGC") || p.contains("引き上げ")))
+                        .map(|p| (p.contains("AGC") || p.contains("引き上げ"))))
                     .collect::<Vec<_>>())
                     .iter()
                     .map(|__pyv_17| __XlatePyVal::Bool(*(__pyv_17)))
@@ -9012,10 +9012,12 @@ impl RotationCoherenceTest {
             let mut gaps = (0..((pts).len() as i64) - 1)
                 .collect::<Vec<i64>>()
                 .iter()
-                .map(|i| __xlate_index(&pts, (*i) + 1 as i64) - __xlate_index(&pts, (*i) as i64))
+                .map(|i| {
+                    __xlate_index(&(pts), (*i) + 1 as i64) - __xlate_index(&(pts), (*i) as i64)
+                })
                 .collect::<Vec<_>>();
             gaps.push(
-                __xlate_index(&pts, 0 as i64) + 2 * _math.pi - __xlate_index(&pts, -1 as i64),
+                __xlate_index(&(pts), 0 as i64) + 2 * _math.pi - __xlate_index(&(pts), -1 as i64),
             );
             let mut spread = 2 * _math.pi
                 - gaps
@@ -9032,7 +9034,7 @@ impl RotationCoherenceTest {
                         __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
                     });
             max_spread = (max_spread).max(spread);
-            seen.push(__xlate_index(&angles, 1 as i64));
+            seen.push(__xlate_index(&(angles), 1 as i64));
         }
         __xlate_assert_cmp(
             __XlatePyVal::Float(((max_spread as f64).to_degrees())),

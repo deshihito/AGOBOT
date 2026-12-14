@@ -9030,7 +9030,7 @@ impl ProductionTest {
         let tmp = __td_0.name();
         let mut store = _ws_store(tmp, ());
         store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
-        let mut machine = __xlate_index(&store.machines("1".to_string()), 0 as i64);
+        let mut machine = __xlate_index(&(store.machines("1".to_string())), 0 as i64);
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (store.pending_cycles(
@@ -9732,7 +9732,7 @@ impl CommissionTest {
             &serde_json::to_value(
                 &(if __xlate_value_compare(
                     "==",
-                    &(__xlate_index(&results, 0 as i64))
+                    &(__xlate_index(&(results), 0 as i64))
                         .get("item")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item")))
                         .clone(),
@@ -9744,7 +9744,7 @@ impl CommissionTest {
                 }),
             )
             .unwrap(),
-            &(__xlate_index(&results, 0 as i64))
+            &(__xlate_index(&(results), 0 as i64))
                 .get("count")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
                 .clone(),
@@ -9754,7 +9754,7 @@ impl CommissionTest {
                 (item_store.count(
                     "1".to_string(),
                     __str_of(
-                        &((__xlate_index(&results, 0 as i64))
+                        &((__xlate_index(&(results), 0 as i64))
                             .get("item")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item")))
                             .clone()),
@@ -10123,7 +10123,7 @@ impl DurabilityTest {
                 .collect(),
             )],
         );
-        let mut machine = __xlate_index(&store.machines("1".to_string()), 0 as i64);
+        let mut machine = __xlate_index(&(store.machines("1".to_string())), 0 as i64);
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (store.pending_cycles(
@@ -10887,8 +10887,7 @@ impl BuyMachineFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10953,8 +10952,7 @@ impl BuyMachineFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,

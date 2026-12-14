@@ -8592,7 +8592,10 @@ impl ExecuteCraftTest {
             ),
             __XlatePyVal::Set(
                 ({
-                    let __v = (recipe["outcomes"]);
+                    let __v = (((recipe).as_ref().expect("NoneType is not subscriptable"))
+                        .get("outcomes")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+                        .clone());
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
                         __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -8877,7 +8880,10 @@ impl ExecuteCraftTest {
             "reinforced_alloy".to_string(),
         );
         let mut allowed = {
-            let __v = (recipe["outcomes"]);
+            let __v = (((recipe).as_ref().expect("NoneType is not subscriptable"))
+                .get("outcomes")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+                .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -8991,7 +8997,14 @@ impl CommissionBoostTest {
             &(serde_json::to_value(&(recipe)).unwrap()),
             2.0,
         );
-        for (row, base_w, boosted_w) in zip(recipe["outcomes"], base, boosted) {
+        for (row, base_w, boosted_w) in zip(
+            ((recipe).as_ref().expect("NoneType is not subscriptable"))
+                .get("outcomes")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+                .clone(),
+            base,
+            boosted,
+        ) {
             if row[(3) as usize] {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             } else {
@@ -9010,7 +9023,10 @@ impl CommissionBoostTest {
                 boost,
             );
             let mut rare = {
-                let __v = (recipe["outcomes"]);
+                let __v = (((recipe).as_ref().expect("NoneType is not subscriptable"))
+                    .get("outcomes")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+                    .clone());
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
                     __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9046,17 +9062,23 @@ impl CommissionBoostTest {
             "scrap".to_string(),
             "scrap".to_string(),
         );
-        let mut first = ((recipe["outcomes"])
-            .get((0) as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        let mut first = ((((recipe).as_ref().expect("NoneType is not subscriptable"))
+            .get("outcomes")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
             .clone())
         .get((0) as usize)
         .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone())
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
         .clone();
-        let mut last = ((recipe["outcomes"])
-            .get((-1) as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        let mut last = ((((recipe).as_ref().expect("NoneType is not subscriptable"))
+            .get("outcomes")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
             .clone())
+        .get((-1) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone())
         .get((0) as usize)
         .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
         .clone();
@@ -9107,7 +9129,10 @@ impl CommissionBoostTest {
             "metal_piece".to_string(),
         );
         let mut rare_items = {
-            let __v = (recipe["outcomes"]);
+            let __v = (((recipe).as_ref().expect("NoneType is not subscriptable"))
+                .get("outcomes")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+                .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();

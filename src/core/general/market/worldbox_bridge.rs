@@ -2690,27 +2690,27 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
         return { None };
     }
-    let mut op_id = __get(&raw, "id");
-    if !(op_id.is_string())
+    let mut op_id = (__get(&raw, "id")).clone();
+    if (!(op_id.is_string())
         || !((__data_OP_ID_RE().match_(&op_id.as_str().unwrap().to_string()))
             .as_ref()
-            .is_some_and(|__x| true))
+            .is_some_and(|__x| true)))
     {
         return { None };
     }
-    let mut kind = __get(&raw, "kind");
+    let mut kind = (__get(&raw, "kind")).clone();
     if __xlate_value_compare(
         "not-in",
-        &(kind).clone(),
+        &kind,
         &serde_json::to_value(&(__data__KINDS())).unwrap(),
     ) {
         return { None };
     }
-    let mut user_id = __get(&raw, "userId");
-    if !(user_id.is_string())
+    let mut user_id = (__get(&raw, "userId")).clone();
+    if (!(user_id.is_string())
         || !((__data_DISCORD_ID_RE().match_(&user_id.as_str().unwrap().to_string()))
             .as_ref()
-            .is_some_and(|__x| true))
+            .is_some_and(|__x| true)))
     {
         return { None };
     }
@@ -2729,16 +2729,12 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
         .into_iter()
         .collect(),
     );
-    if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&(KIND_BUY)).unwrap(),
-    ) {
-        let mut amount = __get(&raw, "amountAga");
-        if (amount.is_boolean()) || !(amount.is_boolean() || amount.is_i64() || amount.is_u64()) {
+    if __xlate_value_compare("==", &kind, &serde_json::to_value(&(KIND_BUY)).unwrap()) {
+        let mut amount = (__get(&raw, "amountAga")).clone();
+        if ((amount.is_boolean()) || !(amount.is_boolean() || amount.is_i64() || amount.is_u64())) {
             return { None };
         }
-        if {
+        if ({
             let __v = &(amount);
             if let Some(__b) = __v.as_bool() {
                 __b as i64
@@ -2753,7 +2749,7 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
                 } else {
                     __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                 }
-            } > 1000000
+            } > 1000000)
         {
             return { None };
         }
@@ -2768,34 +2764,26 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
             }),
         )
         .unwrap();
-    } else if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&(KIND_SELL)).unwrap(),
-    ) {
-        let mut amount = __get(&raw, "tokenAmount");
-        if (amount.is_boolean())
-            || !((amount.is_boolean() || amount.is_i64() || amount.is_u64()) || amount.is_f64())
+    } else if __xlate_value_compare("==", &kind, &serde_json::to_value(&(KIND_SELL)).unwrap()) {
+        let mut amount = (__get(&raw, "tokenAmount")).clone();
+        if ((amount.is_boolean())
+            || !((amount.is_boolean() || amount.is_i64() || amount.is_u64()) || amount.is_f64()))
         {
             return { None };
         }
-        amount = __xlate_val_to_f64(amount);
-        if !(__xlate_value_compare(">", &(amount).clone(), &serde_json::to_value(&(0)).unwrap()))
-            || __xlate_value_compare(
-                ">",
-                &(amount).clone(),
-                &serde_json::to_value(&(1000000)).unwrap(),
-            )
+        amount = serde_json::to_value(&(__xlate_val_to_f64(&amount))).unwrap();
+        if (!(__xlate_value_compare(">", &amount, &serde_json::to_value(&(0)).unwrap()))
+            || __xlate_value_compare(">", &amount, &serde_json::to_value(&(1000000)).unwrap()))
         {
             return { None };
         }
         op["tokenAmount"] = serde_json::to_value(&(amount)).unwrap();
     } else {
-        let mut count = __get(&raw, "count");
-        if (count.is_boolean()) || !(count.is_boolean() || count.is_i64() || count.is_u64()) {
+        let mut count = (__get(&raw, "count")).clone();
+        if ((count.is_boolean()) || !(count.is_boolean() || count.is_i64() || count.is_u64())) {
             return { None };
         }
-        if {
+        if ({
             let __v = &(count);
             if let Some(__b) = __v.as_bool() {
                 __b as i64
@@ -2810,7 +2798,7 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
                 } else {
                     __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                 }
-            } > 100000
+            } > 100000)
         {
             return { None };
         }
@@ -2840,7 +2828,7 @@ pub fn build_snapshot(store: &Value, mut now: Option<__XlateDatetime>) -> Value 
     });
     let mut state = store.snapshot();
     let (mut halted, mut reason) = store.halt_status(now.clone().unwrap());
-    let mut history = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|entry| serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(format!("{}", entry.get("t") || !("").is_empty()))).unwrap()), (("rate").to_string(), serde_json::to_value(&(((entry.get("rate") || (0 != 0)) as f64))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
+    let mut history = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|entry| serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(format!("{}", (entry.get("t") || !("").is_empty())))).unwrap()), (("rate").to_string(), serde_json::to_value(&((((entry.get("rate") || (0 != 0))) as f64))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
     serde_json::Value::Object(
         vec![
             (
@@ -2866,15 +2854,15 @@ pub fn build_snapshot(store: &Value, mut now: Option<__XlateDatetime>) -> Value 
             (
                 ("balances").to_string(),
                 serde_json::to_value(
-                    &(state.get("balances")
-                        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                            .items()
-                            .into_iter()
-                            .filter_map(|__comp_item| {
-                                let (user_id, amount) = __comp_item.clone();
-                                Some((format!("{}", user_id), ((amount) as f64)))
-                            })
-                            .collect::<std::collections::HashMap<_, _>>()),
+                    &((state.get("balances")
+                        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect()))))
+                    .items()
+                    .into_iter()
+                    .filter_map(|__comp_item| {
+                        let (user_id, amount) = __comp_item.clone();
+                        Some((format!("{}", user_id), ((amount) as f64)))
+                    })
+                    .collect::<std::collections::HashMap<_, _>>()),
                 )
                 .unwrap(),
             ),
@@ -2925,8 +2913,8 @@ impl WorldBoxMarketBridge {
             if handled >= limit {
                 break;
             }
-            if key == SNAPSHOT_KEY
-                || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            if (key == SNAPSHOT_KEY
+                || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")))
             {
                 continue;
             }
@@ -2937,8 +2925,8 @@ impl WorldBoxMarketBridge {
                 }
             } else if status == "processing" {
                 let mut started = raw.get("processingAt");
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && _now_ms() - ((started) as i64) > PROCESSING_STALE_MS
+                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && _now_ms() - ((started) as i64) > PROCESSING_STALE_MS)
                 {
                     (self._kv.set(
                         key,
@@ -3007,7 +2995,7 @@ impl WorldBoxMarketBridge {
     }
     pub async fn _process_one(&self, key: String, raw: &Value) -> bool {
         let mut op = parse_market_op(raw);
-        if op.is_none()
+        if (op.is_none()
             || __xlate_value_compare(
                 "!=",
                 &(op.clone().unwrap())
@@ -3015,7 +3003,7 @@ impl WorldBoxMarketBridge {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
                     .clone(),
                 &serde_json::to_value(&(key)).unwrap(),
-            )
+            ))
         {
             (self._kv.set(key, {
                 let mut __dict_4 = serde_json::Map::new();
@@ -3114,8 +3102,8 @@ impl WorldBoxMarketBridge {
         }))
         .await;
         let mut current = (self._kv.load_one(key)).await;
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            || current.get("claim") != claim
+        if (!(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            || current.get("claim") != claim)
         {
             return false;
         }
@@ -3212,7 +3200,7 @@ impl WorldBoxMarketBridge {
                     serde_json::to_value(
                         &(format!(
                             "{}",
-                            result.get("error") || !("取引できませんでした。").is_empty()
+                            (result.get("error") || !("取引できませんでした。").is_empty())
                         )),
                     )
                     .unwrap(),

@@ -7281,7 +7281,7 @@ impl SupportRoleBulkTest {
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        (__xlate_index(&members, 1 as i64).add_roles).assert_not_awaited();
+        (__xlate_index(&(members), 1 as i64).add_roles).assert_not_awaited();
     }
     pub async fn test_removes_only_members_with_role(&mut self) {
         let mut cog = SupportCog(());
@@ -7303,7 +7303,7 @@ impl SupportRoleBulkTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        (__xlate_index(&members, 1 as i64).remove_roles).assert_not_awaited();
+        (__xlate_index(&(members), 1 as i64).remove_roles).assert_not_awaited();
     }
     pub async fn test_bots_are_excluded_by_default(&mut self) {
         let mut cog = SupportCog(());
@@ -8420,7 +8420,7 @@ impl SupportVCLogTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("<@5>").to_string()),
             __xlate_py_from_json(
-                &(__xlate_index(&sent, 0 as i64)
+                &(__xlate_index(&(sent), 0 as i64)
                     .get("description")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -8431,7 +8431,7 @@ impl SupportVCLogTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("ゲームVC").to_string()),
             __xlate_py_from_json(
-                &(__xlate_index(&sent, 1 as i64)
+                &(__xlate_index(&(sent), 1 as i64)
                     .get("description")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -8442,7 +8442,7 @@ impl SupportVCLogTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("ゲームVC** に入室しました").to_string()),
             __xlate_py_from_json(
-                &(__xlate_index(&sent, 0 as i64)
+                &(__xlate_index(&(sent), 0 as i64)
                     .get("description")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -8453,7 +8453,7 @@ impl SupportVCLogTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("ゲームVC** から退室しました").to_string()),
             __xlate_py_from_json(
-                &(__xlate_index(&sent, 1 as i64)
+                &(__xlate_index(&(sent), 1 as i64)
                     .get("description")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -8795,7 +8795,7 @@ impl SupportActivityLogTest {
                     vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
                 }
                 .map(|key| {
-                    moderation
+                    (moderation)
                         .get(&key)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
                         .clone()
@@ -8974,7 +8974,7 @@ impl SupportActivityLogTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &({
+                &(({
                     let __v = (embed
                         .get("fields")
                         .cloned()
@@ -9004,7 +9004,7 @@ impl SupportActivityLogTest {
                             .unwrap_or(serde_json::Value::Null),
                     )
                 })
-                .collect::<std::collections::HashMap<_, _>>()
+                .collect::<std::collections::HashMap<_, _>>())
                 .get("編集前")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "編集前")))
                 .clone()),
@@ -9015,7 +9015,7 @@ impl SupportActivityLogTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &({
+                &(({
                     let __v = (embed
                         .get("fields")
                         .cloned()
@@ -9045,7 +9045,7 @@ impl SupportActivityLogTest {
                             .unwrap_or(serde_json::Value::Null),
                     )
                 })
-                .collect::<std::collections::HashMap<_, _>>()
+                .collect::<std::collections::HashMap<_, _>>())
                 .get("編集後")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "編集後")))
                 .clone()),
@@ -9185,7 +9185,7 @@ impl SupportActivityLogTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("<@7>").to_string()),
             __xlate_py_from_json(
-                &(values
+                &((values)
                     .get("対処したユーザー")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "対処したユーザー"))
@@ -9198,7 +9198,7 @@ impl SupportActivityLogTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("<@5>").to_string()),
             __xlate_py_from_json(
-                &(values
+                &((values)
                     .get("適用されたユーザー")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "適用されたユーザー"))
@@ -9210,7 +9210,7 @@ impl SupportActivityLogTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(values
+                &((values)
                     .get("理由")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "理由")))
                     .clone()),
@@ -9306,7 +9306,7 @@ impl SupportActivityLogTest {
             ),
         ]);
         async fn audit_logs(kwargs: HashMap<String, Value>) {
-            let mut action = kwargs
+            let mut action = (kwargs)
                 .get("action")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "action")))
                 .clone();

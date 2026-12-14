@@ -1563,10 +1563,11 @@ pub fn build_state_lines(
     };
     let mut rank = 1;
     if (mastery.is_object()) {
-        let mut entry = __get(
+        let mut entry = (__get(
             &mastery,
             &format!("{}", __get_str(&profile.clone().unwrap(), "role", "free")),
-        );
+        ))
+        .clone();
         if (entry.is_object()) {
             let mut xp = __get_or(&entry, "xp", serde_json::to_value(&(0)).unwrap());
             rank = 1 + {
@@ -1574,8 +1575,8 @@ pub fn build_state_lines(
                 vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
             }
             .filter(|t| {
-                ((xp.is_boolean() || xp.is_i64() || xp.is_u64()) || xp.is_f64())
-                    && __xlate_value_compare(">=", &xp, &serde_json::to_value(&(**t)).unwrap())
+                (((xp.is_boolean() || xp.is_i64() || xp.is_u64()) || xp.is_f64())
+                    && __xlate_value_compare(">=", &xp, &serde_json::to_value(&(**t)).unwrap()))
             })
             .count() as i64;
         }
@@ -1599,12 +1600,12 @@ pub fn build_state_lines(
     let mut top: Vec<(String, i64)> = Vec::<(String, i64)>::new();
     if (items.is_object()) {
         for (item_id, count) in items.as_object().unwrap().iter() {
-            if ((count.is_boolean() || count.is_i64() || count.is_u64()) || count.is_f64())
+            if (((count.is_boolean() || count.is_i64() || count.is_u64()) || count.is_f64())
                 && __xlate_value_compare(
                     ">",
                     &(count).clone(),
                     &serde_json::to_value(&(0)).unwrap(),
-                )
+                ))
             {
                 total += __xlate_val_to_i64(count);
                 top.push((format!("{}", item_id), __xlate_val_to_i64(count)));

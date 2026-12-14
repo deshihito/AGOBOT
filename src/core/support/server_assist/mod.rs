@@ -1589,7 +1589,7 @@ pub fn has_manage_permission(interaction: &Value) -> bool {
 }
 
 pub fn as_int(value: &Value) -> Option<i64> {
-    if (value.is_boolean() || value.is_i64() || value.is_u64())
+    if ((value.is_boolean() || value.is_i64() || value.is_u64())
         && !({
             let _ = &{
                 let __v = &(value);
@@ -1600,7 +1600,7 @@ pub fn as_int(value: &Value) -> Option<i64> {
                 }
             };
             false
-        })
+        }))
     {
         Some({
             let __v = &(value);
@@ -2026,7 +2026,7 @@ pub fn __global__features() -> &'static std::sync::Mutex<Option<Vec<Feature>>> {
 }
 
 pub fn discover_features(refresh: bool) -> Vec<Feature> {
-    if __global__features().lock().unwrap().clone().is_some() && !(refresh) {
+    if (__global__features().lock().unwrap().clone().is_some() && !(refresh)) {
         return __global__features()
             .lock()
             .unwrap()

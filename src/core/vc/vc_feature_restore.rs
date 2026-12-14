@@ -638,7 +638,7 @@ pub fn feature_entries(feature: String) -> HashMap<i64, Value> {
     let mut suffix = format!(":{}", feature);
     let mut entries: HashMap<i64, Value> = HashMap::new();
     for (key, value) in section.as_object().unwrap().iter() {
-        if !(value.is_object()) || !(format!("{}", key).ends_with(&suffix)) {
+        if (!(value.is_object()) || !(format!("{}", key).ends_with(&suffix))) {
             continue;
         }
         let mut guild_id: i64 = 0i64;

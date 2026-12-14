@@ -1946,9 +1946,9 @@ pub fn resolve_guide(meta: &Value) -> Option<String> {
                 .clone()),
         ));
     }
-    let mut key = __get(&meta, "guide_key");
+    let mut key = (__get(&meta, "guide_key")).clone();
     if __truthy(&(key)) {
-        let mut guide = __get(
+        let mut guide = (__get(
             &{
                 let __v = (__get(&game_guides(), key)).clone();
                 if __truthy(&(__v)) {
@@ -1958,9 +1958,10 @@ pub fn resolve_guide(meta: &Value) -> Option<String> {
                 }
             },
             "guide",
-        );
+        ))
+        .clone();
         if __truthy(&(guide)) {
-            return guide;
+            return Some(__str_of(&(guide)));
         }
     }
     {

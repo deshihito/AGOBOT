@@ -9798,8 +9798,8 @@ pub fn _seed(mut env: __XlateNamespace) {
 
 pub fn _button(view: crate::cogs::general::MoneyPanelView, label: String) -> __XlateButton {
     for child in view.children {
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && child.label == label
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && child.label == label)
         {
             return child;
         }
@@ -9939,7 +9939,7 @@ impl StatusAggregationTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("12,345").to_string()),
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("AGOコイン")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "AGOコイン")))
                     .clone()),
@@ -9947,11 +9947,11 @@ impl StatusAggregationTest {
             self.__base.long_message,
             None,
         );
-        __xlate_assert_in(__XlatePyVal::Str((format!("{}", todo!("UNIMPLEMENTED: f-string format spec `,.2f` on a value whose type is not statically known is unsupported"))).to_string()), __xlate_py_from_json(&(fields.get("アゴトークン").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アゴトークン"))).clone())), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str((format!("{}", todo!("UNIMPLEMENTED: f-string format spec `,.2f` on a value whose type is not statically known is unsupported"))).to_string()), __xlate_py_from_json(&((fields).get("アゴトークン").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アゴトークン"))).clone())), self.__base.long_message, None);
         __xlate_assert_in(
             __XlatePyVal::Str(("宝箱 **2 個**").to_string()),
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("アイテム")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アイテム")))
                     .clone()),
@@ -9962,7 +9962,7 @@ impl StatusAggregationTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("1 台").to_string()),
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("工房")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "工房")))
                     .clone()),
@@ -10469,7 +10469,7 @@ impl DirectExecutionTest {
             self.__base.long_message,
             None,
         );
-        let mut sent_text = ((__xlate_index(&interaction.followup.sent, 0 as i64))
+        let mut sent_text = ((__xlate_index(&(interaction.followup.sent), 0 as i64))
             .get((0) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone())

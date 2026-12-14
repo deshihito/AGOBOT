@@ -3703,10 +3703,10 @@ pub fn __data_FEATURE() -> &'static Feature {
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     let mut role_ids: Vec<i64> = Vec::<i64>::new();
-    let mut values = __get(&raw, "role_ids");
+    let mut values = (__get(&raw, "role_ids")).clone();
     if (values.is_array()) {
         for value in values.as_array().unwrap().clone() {
-            if (value.is_boolean() || value.is_i64() || value.is_u64())
+            if ((value.is_boolean() || value.is_i64() || value.is_u64())
                 && !({
                     let _ = &{
                         let __v = &(value);
@@ -3727,7 +3727,7 @@ pub fn settings(guild_id: i64) -> Value {
                             __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                         }
                     }),
-                )
+                ))
             {
                 role_ids.push({
                     let __v = &(value);
@@ -3932,7 +3932,7 @@ pub fn _resolve_roles(guild: &Value, role_ids: Vec<i64>) -> Vec<Value> {
         .iter()
         .filter(|role_id| assignable.contains_key(&(**role_id)))
         .map(|role_id| {
-            assignable
+            (assignable)
                 .get(&(*role_id))
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*role_id))))
                 .clone()

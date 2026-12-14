@@ -2039,16 +2039,16 @@ pub fn count_recent_joins(events: &Value, now: __XlateDatetime, days: i64) -> i6
         }
         __items.into_iter()
     } {
-        if !(event.is_object())
+        if (!(event.is_object())
             || __xlate_value_compare(
                 "!=",
                 &(__get(&event, "event")).clone(),
                 &serde_json::to_value(&("joined")).unwrap(),
-            )
+            ))
         {
             continue;
         }
-        let mut at = __get(&event, "at");
+        let mut at = (__get(&event, "at")).clone();
         if !(at.is_string()) {
             continue;
         }
@@ -2095,7 +2095,7 @@ pub fn _structure(guild: &Value) -> Value {
             .get("id")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap());
-        if !(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+        if (!(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
             || ({
                 let _ = &{
                     let __v = &(channel_id);
@@ -2106,7 +2106,7 @@ pub fn _structure(guild: &Value) -> Value {
                     }
                 };
                 false
-            })
+            }))
         {
             continue;
         }
@@ -2234,7 +2234,7 @@ pub fn _structure(guild: &Value) -> Value {
             .get("id")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap());
-        if !(role_id.is_boolean() || role_id.is_i64() || role_id.is_u64())
+        if (!(role_id.is_boolean() || role_id.is_i64() || role_id.is_u64())
             || ({
                 let _ = &{
                     let __v = &(role_id);
@@ -2245,7 +2245,7 @@ pub fn _structure(guild: &Value) -> Value {
                     }
                 };
                 false
-            })
+            }))
         {
             continue;
         }
@@ -2362,7 +2362,7 @@ pub fn _structure(guild: &Value) -> Value {
         )) {
             continue;
         }
-        if !(member_id.is_boolean() || member_id.is_i64() || member_id.is_u64())
+        if (!(member_id.is_boolean() || member_id.is_i64() || member_id.is_u64())
             || ({
                 let _ = &{
                     let __v = &(member_id);
@@ -2373,7 +2373,7 @@ pub fn _structure(guild: &Value) -> Value {
                     }
                 };
                 false
-            })
+            }))
         {
             continue;
         }
@@ -2455,7 +2455,7 @@ pub fn _structure(guild: &Value) -> Value {
         }
     };
     let mut bot_info = ();
-    if (me_id).as_ref().map_or(false, |__v| {
+    if ((me_id).as_ref().map_or(false, |__v| {
         (__v.is_boolean() || __v.is_i64() || __v.is_u64())
     }) && !({
         let _ = &{
@@ -2467,7 +2467,7 @@ pub fn _structure(guild: &Value) -> Value {
             }
         };
         false
-    }) {
+    })) {
         bot_info = serde_json::Value::Object(
             vec![
                 (
@@ -3063,7 +3063,7 @@ impl GuildRegistry {
                 .get("id")
                 .cloned()
                 .unwrap_or(serde_json::to_value(&(())).unwrap());
-            if !(guild_id.is_boolean() || guild_id.is_i64() || guild_id.is_u64())
+            if (!(guild_id.is_boolean() || guild_id.is_i64() || guild_id.is_u64())
                 || ({
                     let _ = &{
                         let __v = &(guild_id);
@@ -3074,7 +3074,7 @@ impl GuildRegistry {
                         }
                     };
                     false
-                })
+                }))
             {
                 continue;
             }

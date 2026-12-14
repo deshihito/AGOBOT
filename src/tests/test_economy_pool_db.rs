@@ -8776,8 +8776,7 @@ impl EconomyPoolDbTest {
         let mut store = self._store(client);
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (store
-                    .pay_house(100)
+                ((store.pay_house(100))
                     .get("paid")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
                     .clone()) as i128,

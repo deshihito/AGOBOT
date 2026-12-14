@@ -2784,12 +2784,12 @@ pub fn legal_plays(
         let mut legal = plays
             .iter()
             .filter(|p| {
-                ((**p).len() as i64) == need
-                    && strength(rank((**p)[(0) as usize]), revolution) > top
+                (((**p).len() as i64) == need
+                    && strength(rank((**p)[(0) as usize]), revolution) > top)
             })
             .map(|p| (*p).clone())
             .collect::<Vec<_>>();
-        if spade3
+        if (spade3
             && {
                 let __v = (table.clone().unwrap());
                 let mut __items: Vec<Value> = Vec::new();
@@ -2808,7 +2808,7 @@ pub fn legal_plays(
             .collect::<Vec<_>>()
                 == (JOKER.to_string(),)
             && plays.contains(&(("S3".to_string(),)))
-            && !legal.contains(&(("S3".to_string(),)))
+            && !legal.contains(&(("S3".to_string(),))))
         {
             legal.push(("S3".to_string(),));
         }
@@ -3028,7 +3028,7 @@ impl DaifugoGame {
     }
     pub const AUTO_END_HUMAN_PASSES: i64 = 2;
     pub fn _maybe_auto_end(&mut self) {
-        if self.phase.as_str() != "playing" || self.auto_ended {
+        if (self.phase.as_str() != "playing" || self.auto_ended) {
             return;
         }
         let mut active = self.active();

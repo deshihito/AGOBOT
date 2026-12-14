@@ -5260,7 +5260,7 @@ impl JoinView {
         let mut __this = Self::__xlate_placeholder();
         // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/janken/cog.py:173:8)
         // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/janken/cog.py:173:8)
-        let mut host = __get(&game.players, game.host_id);
+        let mut host = (__get(&game.players, game.host_id)).clone();
         __this.__base = LobbyView::new(
             ("じゃんけん 参加者募集").to_string(),
             host,
@@ -5554,8 +5554,8 @@ impl Janken {
                 .unwrap()
                 ._change_balance(__str_of(&uid), -g.wager))
             .await;
-            if result == crate::core::general::wallet::cog::__data_INSUFFICIENT()
-                || result.is_none()
+            if (result == crate::core::general::wallet::cog::__data_INSUFFICIENT()
+                || result.is_none())
             {
                 for paid_uid in debited {
                     let mut refunded = (wallet
@@ -5563,8 +5563,8 @@ impl Janken {
                         .unwrap()
                         ._change_balance(__str_of(&paid_uid), g.wager))
                     .await;
-                    if refunded == crate::core::general::wallet::cog::__data_INSUFFICIENT()
-                        || refunded.is_none()
+                    if (refunded == crate::core::general::wallet::cog::__data_INSUFFICIENT()
+                        || refunded.is_none())
                     {
                         __data_logger().critical(&format!("janken: 徴収の巻き戻し返金に失敗しました。台帳に残し再起動時に返金します user={} amount={}", paid_uid, g.wager));
                         continue;
@@ -5730,7 +5730,7 @@ impl Janken {
                     let mut __try_jump_19: u8 = 0;
                     let __try_res_20 = __xlate_catch_future((async || -> Option<()> {
                         let mut result = (wallet.clone().unwrap()._change_balance(__str_of(&uid), (entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone())).await;
-                        if result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                        if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                             __data_logger().critical(&format!("janken: 未精算の預かり金の返金に失敗しました。手動対応が必要です user={} amount={}", uid, (entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()));
                             { __try_jump_19 = 2; return None; }
                         }

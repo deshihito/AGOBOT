@@ -9166,10 +9166,12 @@ impl StatsSettingsTest {
         );
         __xlate_assert_cmp(
             __XlatePyVal::Float(
-                (crate::core::support::server_assist::features::stats::_last_renames_by_channel(1)
-                    .get(&30)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 30)))
-                    .clone()),
+                ((crate::core::support::server_assist::features::stats::_last_renames_by_channel(
+                    1,
+                ))
+                .get(&30)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 30)))
+                .clone()),
             ),
             __xlate_py_binop(
                 "-",
@@ -9275,10 +9277,12 @@ impl StatsSettingsTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_server_assist_stats.py:151:8)
         __xlate_assert_cmp(
             __XlatePyVal::Float(
-                (crate::core::support::server_assist::features::stats::_last_renames_by_channel(1)
-                    .get(&30)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 30)))
-                    .clone()),
+                ((crate::core::support::server_assist::features::stats::_last_renames_by_channel(
+                    1,
+                ))
+                .get(&30)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 30)))
+                .clone()),
             ),
             __xlate_py_binop(
                 "-",
@@ -9359,7 +9363,7 @@ impl StatsSettingsTest {
         ))
         .await;
         let mut blocked_value =
-            crate::core::support::server_assist::features::stats::_last_renames_by_channel(1)
+            (crate::core::support::server_assist::features::stats::_last_renames_by_channel(1))
                 .get(&30)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 30)))
                 .clone();

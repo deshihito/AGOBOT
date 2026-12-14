@@ -2060,7 +2060,7 @@ pub fn _paren(mut text: String) -> String {
 
 pub fn _script(kind: String, mut body: String) -> String {
     body = body.trim().to_string();
-    if body.starts_with(&"{") && body.ends_with(&"}") {
+    if (body.starts_with(&"{") && body.ends_with(&"}")) {
         body = __xlate_slice_str(&body, Some(1 as i64), Some(-1 as i64), None);
     }
     let mut table = if kind.as_str() == "^" { _SUP } else { _SUB };
@@ -2081,7 +2081,7 @@ pub fn _script(kind: String, mut body: String) -> String {
         }),
     ) {
         return (body.chars().map(|__c| __c.to_string()).map(|ch| {
-            table
+            (table)
                 .get(&ch)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ch)))
                 .clone()
@@ -2214,10 +2214,10 @@ pub async fn process(answer: String) -> LatexResult {
 }
 
 pub async fn _process(answer: String) -> LatexResult {
-    if !answer.contains("$")
+    if (!answer.contains("$")
         && !answer.contains("\\[")
         && !answer.contains("\\(")
-        && !answer.contains("\\begin")
+        && !answer.contains("\\begin"))
     {
         return LatexResult::new(answer, Vec::new());
     }
@@ -2243,13 +2243,13 @@ pub async fn _process(answer: String) -> LatexResult {
                     None,
                 ));
             }
-            let mut body = m.group("d1")
+            let mut body = (m.group("d1")
                 || m.group("d2")
                 || m.group("d3")
                 || m.group("i1")
                 || m.group("i2")
-                || !("").is_empty();
-            let mut display = m.group("d1") || m.group("d2") || m.group("d3");
+                || !("").is_empty());
+            let mut display = (m.group("d1") || m.group("d2") || m.group("d3"));
             parts.push(_Formula::new(body.strip(), display, "".to_string()));
             pos = m.end();
         }
@@ -2299,8 +2299,8 @@ pub async fn _resolve(formula: _Formula, mut images: Vec<MathImage>) -> String {
 pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
     if ((images).len() as i64) == 1 {
         return (
-            __xlate_index(&images, 0 as i64).data,
-            __xlate_index(&images, 0 as i64).alt,
+            __xlate_index(&(images), 0 as i64).data,
+            __xlate_index(&(images), 0 as i64).alt,
         );
     }
     // UNIMPLEMENTED: import `matplotlib` has no Rust mapping (core/general/ai/ai_latex.py:345:4)

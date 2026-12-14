@@ -8523,7 +8523,7 @@ impl RegistrationTest {
             .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (labels
+                ((labels)
                     .get("commentgacha")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "commentgacha")))
                     .clone())
@@ -9058,7 +9058,7 @@ impl CogSettingsGateTest {
         (self.run_with(
             &(settings_dict(HashMap::from([(
                 "blocked_trigger_channel_ids".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(100)).unwrap()])).unwrap(),
+                vec![serde_json::to_value(&(100)).unwrap()],
             )]))),
             FakeMessage::new("コメントガチャ".to_string(), channel, (), ()),
         ))
@@ -9074,7 +9074,7 @@ impl CogSettingsGateTest {
         (self.run_with(
             &(settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(100)).unwrap()])).unwrap(),
+                vec![serde_json::to_value(&(100)).unwrap()],
             )]))),
             FakeMessage::new("コメントガチャ".to_string(), channel, (), ()),
         ))
@@ -9100,7 +9100,7 @@ impl CogSettingsGateTest {
         (self.run_with(
             &(settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(200)).unwrap()])).unwrap(),
+                vec![serde_json::to_value(&(200)).unwrap()],
             )]))),
             message,
         ))
@@ -9126,7 +9126,7 @@ impl CogSettingsGateTest {
         (self.run_with(
             &(settings_dict(HashMap::from([(
                 "blocked_source_channel_ids".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(999)).unwrap()])).unwrap(),
+                vec![serde_json::to_value(&(999)).unwrap()],
             )]))),
             message,
         ))
@@ -9146,7 +9146,7 @@ impl CogSettingsGateTest {
             "general",
         );
         let mut now = vec![1000.0];
-        let mut cog = self.make_cog(|| __xlate_index(&now, 0 as i64));
+        let mut cog = self.make_cog(|| __xlate_index(&(now), 0 as i64));
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha_settings.py:254:8)
     }
     pub async fn test_cooldown_zero_allows_immediate_redraw(&mut self) {

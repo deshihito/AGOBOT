@@ -4733,12 +4733,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -4759,7 +4759,7 @@ pub fn _percentile(sorted_values: Vec<i64>, pct: f64) -> i64 {
                 - 1,
         ),
     );
-    ((__xlate_index(&sorted_values, index as i64)) as i64)
+    ((__xlate_index(&(sorted_values), index as i64)) as i64)
 }
 
 pub fn compute_distribution(values: Vec<i64>) -> Value {
@@ -4840,7 +4840,7 @@ pub fn compute_distribution(values: Vec<i64>) -> Value {
                 ("max").to_string(),
                 serde_json::to_value(
                     &(if !(ordered).is_empty() {
-                        serde_json::to_value(&(__xlate_index(&ordered, -1 as i64))).unwrap()
+                        serde_json::to_value(&(__xlate_index(&(ordered), -1 as i64))).unwrap()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
                     }),
@@ -4896,7 +4896,7 @@ pub fn fetch_balances() -> Vec<i64> {
             .select("balance")
             .range(offset, offset + PAGE_SIZE - 1)
             .execute();
-        let mut rows = response.data || !(vec![]).is_empty();
+        let mut rows = (response.data || !(vec![]).is_empty());
         for row in rows {
             balances.push(((row.get("balance") || (0 != 0)) as i64));
         }
@@ -4984,8 +4984,8 @@ pub fn fetch_token_balances(market_json: &PathBuf) -> HashMap<String, f64> {
         .iter()
         .filter_map(|__comp_item| {
             let (uid, amount) = __comp_item.clone();
-            if ((amount.is_boolean() || amount.is_i64() || amount.is_u64()) || amount.is_f64())
-                && __xlate_value_compare(">", &amount, &serde_json::to_value(&(0)).unwrap())
+            if (((amount.is_boolean() || amount.is_i64() || amount.is_u64()) || amount.is_f64())
+                && __xlate_value_compare(">", &amount, &serde_json::to_value(&(0)).unwrap()))
             {
                 Some((format!("{}", uid), __xlate_val_to_f64(&amount)))
             } else {

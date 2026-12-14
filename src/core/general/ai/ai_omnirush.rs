@@ -2214,7 +2214,7 @@ pub fn cli_path() -> Option<String> {
         .to_string();
     if !(configured).is_empty() {
         let mut expanded = __xlate_abspath(&__xlate_expanduser(&configured));
-        if std::path::Path::new(&expanded).is_file() && os.access(expanded, os.X_OK) {
+        if (std::path::Path::new(&expanded).is_file() && os.access(expanded, os.X_OK)) {
             return expanded;
         }
         let mut found = {
@@ -2304,7 +2304,7 @@ pub fn cli_path() -> Option<String> {
     );
     candidates.extend(nvm_root.glob("*/bin/omnirush"));
     for candidate in candidates {
-        if candidate.is_file() && os.access(candidate, os.X_OK) {
+        if (candidate.is_file() && os.access(candidate, os.X_OK)) {
             return Some(candidate.to_string_lossy().into_owned());
         }
     }
@@ -2531,7 +2531,7 @@ pub async fn chat(
         let mut nvm_nodes = nvm_node_root
             .glob("*/bin/node")
             .into_iter()
-            .filter(|path| path.is_file() && os.access(path, os.X_OK))
+            .filter(|path| (path.is_file() && os.access(path, os.X_OK)))
             .map(|path| path)
             .collect::<Vec<_>>();
         if nvm_nodes {
@@ -2611,7 +2611,7 @@ pub async fn chat(
         {
             __xlate_raise("OmniRushError|RuntimeError|Exception", format!("{}", format!("選択したOmniRushモデルを利用できません。モデル一覧を開き直してください。詳細: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
         }
-        let mut detail = stderr_text || stdout_text || !("stderr/stdout が空です").is_empty();
+        let mut detail = (stderr_text || stdout_text || !("stderr/stdout が空です").is_empty());
         detail = __XlatePattern::new(&"\\x1b\\[[0-?]*[ -/]*[@-~]").sub(&"", &detail);
         detail = __XlatePattern::new(&"[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]").sub(&"", &detail);
         detail = __xlate_slice_str(&detail, Some(-1800 as i64), None, None);

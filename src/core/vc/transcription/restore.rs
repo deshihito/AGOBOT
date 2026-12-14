@@ -1525,7 +1525,7 @@ impl RestoreMixin {
         if guild.is_none() {
             return false;
         }
-        let mut channel_id = __get(&snapshot, "voice_channel_id");
+        let mut channel_id = (__get(&snapshot, "voice_channel_id")).clone();
         let mut channel = if __truthy(&(channel_id)) {
             guild.get_channel(channel_id)
         } else {
@@ -1545,8 +1545,8 @@ impl RestoreMixin {
             ));
             return false;
         }
-        let mut settings = __get(&snapshot, "settings");
-        if __xlate_value_compare("is", &(settings).clone(), &{
+        let mut settings = (__get(&snapshot, "settings")).clone();
+        if __xlate_value_compare("is", &settings, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -1554,14 +1554,15 @@ impl RestoreMixin {
         } else if !(settings.is_object()) {
             return false;
         }
-        let mut target_id = {
+        let mut target_id = ({
             let __v = (__get(&settings, "target_channel_id")).clone();
             if __truthy(&(__v)) {
                 __v
             } else {
                 __get(&snapshot, "text_channel_id")
             }
-        };
+        })
+        .clone();
         let mut target_channel = if __truthy(&(target_id)) {
             self.bot.get_channel(target_id)
         } else {

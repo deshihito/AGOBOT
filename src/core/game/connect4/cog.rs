@@ -2416,13 +2416,13 @@ pub async fn record_result(g: Connect4Game) -> String {
     }
     let mut win = winner(g.board);
     let (mut red_p, mut yellow_p) = (__get(&g.players, RED), __get(&g.players, YELLOW));
-    if __xlate_value_compare("is", &(red_p).clone(), &{
+    if (__xlate_value_compare("is", &(red_p).clone(), &{
         let _ = (());
         serde_json::Value::Null
     }) || __xlate_value_compare("is", &(yellow_p).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) {
+    })) {
         return "".to_string();
     }
     if win.is_none() {
@@ -2444,8 +2444,8 @@ pub async fn record_result(g: Connect4Game) -> String {
         }
         return "".to_string();
     }
-    let mut w = if win == RED { red_p } else { yellow_p };
-    let mut l = if win == RED { yellow_p } else { red_p };
+    let mut w = (if win == RED { red_p } else { yellow_p }).clone();
+    let mut l = (if win == RED { yellow_p } else { red_p }).clone();
     (crate::core::game::hub::party_ranking::shared().record_win(
         g.guild_id,
         w.get("id").cloned().unwrap_or(serde_json::Value::Null),
@@ -2577,8 +2577,8 @@ impl Connect4 {
         if g.phase.as_str() != "playing" {
             return;
         }
-        let mut red = __get(&g.players, RED);
-        let mut yellow = __get(&g.players, YELLOW);
+        let mut red = (__get(&g.players, RED)).clone();
+        let mut yellow = (__get(&g.players, YELLOW)).clone();
         let mut state = serde_json::Value::Object(
             vec![
                 (
@@ -2600,7 +2600,7 @@ impl Connect4 {
                             (
                                 ("red").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(red).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &red, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {
@@ -2617,7 +2617,7 @@ impl Connect4 {
                             (
                                 ("yellow").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(yellow).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &yellow, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {

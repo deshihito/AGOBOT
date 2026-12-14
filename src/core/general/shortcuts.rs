@@ -3550,7 +3550,7 @@ pub fn shortcut_vc_params(value: String, params: &Value) -> Value {
     }
     let mut spec = crate::core::general::action_registry::default_registry()
         .get(format!("vc:{}", value), { None });
-    if spec.is_none() || !(spec.clone().unwrap().params) {
+    if (spec.is_none() || !(spec.clone().unwrap().params)) {
         return serde_json::Value::Object(vec![].into_iter().collect());
     }
     let mut cleaned: Value = serde_json::Value::Object(vec![].into_iter().collect());

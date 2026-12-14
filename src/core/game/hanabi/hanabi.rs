@@ -1970,8 +1970,7 @@ impl HanabiGame {
             .map(|uid| {
                 (
                     (*uid),
-                    __this
-                        .hands
+                    (__this.hands)
                         .get(&(*uid))
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid))))
                         .clone()
@@ -2006,7 +2005,7 @@ impl HanabiGame {
     }
     pub fn current(&mut self) -> i64 {
         __xlate_index(
-            &self.players,
+            &(self.players),
             __pymod(self.turn, ((self.players).len() as i64)) as i64,
         )
     }
@@ -2031,12 +2030,12 @@ impl HanabiGame {
         }
         if !(self.deck).is_empty() {
             let mut card = self.deck.pop().unwrap();
-            self.hands
+            (self.hands)
                 .get(&actor)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
                 .clone()
                 .push(card);
-            self.knowledge
+            (self.knowledge)
                 .get(&actor)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
                 .clone()
@@ -2048,7 +2047,7 @@ impl HanabiGame {
                     .into_iter()
                     .collect(),
                 ));
-            if !(!(self.deck).is_empty()) && self.final_turns_left.is_none() {
+            if (!(!(self.deck).is_empty()) && self.final_turns_left.is_none()) {
                 self.final_turns_left = Some(((self.players).len() as i64));
             }
         } else if self.final_turns_left.is_some() {
@@ -2067,8 +2066,7 @@ impl HanabiGame {
     pub fn _take(&mut self, user_id: i64, index: i64) -> (String, i64) {
         let mut card = {
             let __i = index;
-            let __len = self
-                .hands
+            let __len = (self.hands)
                 .get(&user_id)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                 .clone()
@@ -2077,7 +2075,7 @@ impl HanabiGame {
             if __pos < 0 || __pos >= __len {
                 __xlate_raise("IndexError", "pop index out of range".to_string());
             }
-            self.hands
+            (self.hands)
                 .get(&user_id)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                 .clone()
@@ -2085,8 +2083,7 @@ impl HanabiGame {
         };
         {
             let __i = index;
-            let __len = self
-                .knowledge
+            let __len = (self.knowledge)
                 .get(&user_id)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                 .clone()
@@ -2095,7 +2092,7 @@ impl HanabiGame {
             if __pos < 0 || __pos >= __len {
                 __xlate_raise("IndexError", "pop index out of range".to_string());
             }
-            self.knowledge
+            (self.knowledge)
                 .get(&user_id)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                 .clone()
@@ -2104,7 +2101,7 @@ impl HanabiGame {
         card
     }
     pub fn play(&mut self, user_id: i64, index: i64) -> Value {
-        if self.finished || user_id != self.current() {
+        if (self.finished || user_id != self.current()) {
             return serde_json::Value::Object(
                 vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
                     .into_iter()
@@ -2115,8 +2112,7 @@ impl HanabiGame {
             let __cmp_1 = index;
             (0 <= __cmp_1)
                 && (__cmp_1
-                    < ((self
-                        .hands
+                    < (((self.hands)
                         .get(&user_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                         .clone())
@@ -2131,15 +2127,14 @@ impl HanabiGame {
         let mut card = self._take(user_id, index);
         let (mut color, mut num) = card;
         let mut success = num
-            == self
-                .piles
+            == (self.piles)
                 .get(&color)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", color)))
                 .clone()
                 + 1;
         if success {
             self.piles.insert(color, num);
-            if num == 5 && self.hints < MAX_HINTS {
+            if (num == 5 && self.hints < MAX_HINTS) {
                 self.hints += 1;
             }
         } else {
@@ -2161,7 +2156,7 @@ impl HanabiGame {
         )
     }
     pub fn discard(&mut self, user_id: i64, index: i64) -> Value {
-        if self.finished || user_id != self.current() {
+        if (self.finished || user_id != self.current()) {
             return serde_json::Value::Object(
                 vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())]
                     .into_iter()
@@ -2172,8 +2167,7 @@ impl HanabiGame {
             let __cmp_2 = index;
             (0 <= __cmp_2)
                 && (__cmp_2
-                    < ((self
-                        .hands
+                    < (((self.hands)
                         .get(&user_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                         .clone())

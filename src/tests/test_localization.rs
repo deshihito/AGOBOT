@@ -8229,8 +8229,7 @@ impl LocalizationTest {
             );
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (localization
-                        .FLAG_TO_LOCALE
+                    ((localization.FLAG_TO_LOCALE)
                         .get(
                             &crate::core::support::localization::localization::LOCALE_FLAGS
                                 .iter()
@@ -8267,7 +8266,7 @@ impl LocalizationTest {
     }
     pub fn test_language_view_contains_every_supported_locale(&mut self) {
         let mut view = LanguageView::new(LocalizationCog::new(()), "en".to_string(), { None });
-        let mut select = __xlate_index(&view.clone().get_children(), 0 as i64);
+        let mut select = __xlate_index(&(view.clone().get_children()), 0 as i64);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

@@ -160,12 +160,17 @@ pub fn legal_moves(board: Option<Value>) -> Vec<(i64, i64)> {
         let mut __out: Vec<_> = Vec::new();
         for r in (0..SIZE).collect::<Vec<i64>>().iter() {
             for c in (0..SIZE).collect::<Vec<i64>>().iter() {
-                if (board[(*r) as usize])
-                    .get((*c) as usize)
+                if (((board).as_ref().expect("NoneType is not subscriptable"))
+                    .get((*r) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone()
+                    .clone())
+                .get((*c) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()
                     == EMPTY
                 {
                     __out.push(((*r), (*c)));

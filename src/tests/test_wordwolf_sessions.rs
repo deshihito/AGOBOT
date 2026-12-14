@@ -3275,12 +3275,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -3506,7 +3506,7 @@ impl WordWolfSessionsTest {
         members: Vec<crate::tests::game_fakes::FakeMember>,
     ) -> crate::core::game::wordwolf::cog::WordWolfSession {
         let mut inter = FakeInteraction::new(
-            __xlate_index(&members, 0 as i64),
+            __xlate_index(&(members), 0 as i64),
             serde_json::to_value(&(channel)).unwrap(),
             {
                 let _ = (());
@@ -3540,8 +3540,7 @@ impl WordWolfSessionsTest {
             .await;
         }
         (task).await;
-        self.cog
-            .sessions
+        (self.cog.sessions)
             .get(&channel.id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", channel.id)))
             .clone()

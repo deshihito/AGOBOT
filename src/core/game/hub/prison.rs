@@ -2157,14 +2157,14 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut users = __get(&raw, "users");
+    let mut users = (__get(&raw, "users")).clone();
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
-            if (entry.is_object())
+            if ((entry.is_object())
                 && ({
                     let __v = &(__get(&entry, "until"));
                     (__v.is_string())
-                })
+                }))
             {
                 let mut cleaned = serde_json::Value::Object(
                     vec![
@@ -2219,15 +2219,15 @@ pub fn _clean_state(raw: &Value) -> Value {
                         .unwrap();
                     }
                 }
-                let mut attempts = __get(&entry, "jb_attempts");
-                if (attempts.is_boolean() || attempts.is_i64() || attempts.is_u64()) && {
+                let mut attempts = (__get(&entry, "jb_attempts")).clone();
+                if ((attempts.is_boolean() || attempts.is_i64() || attempts.is_u64()) && {
                     let __v = &(attempts);
                     if let Some(__b) = __v.as_bool() {
                         __b as i64
                     } else {
                         __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                     }
-                } > 0
+                } > 0)
                 {
                     cleaned["jb_attempts"] = serde_json::to_value(
                         &({

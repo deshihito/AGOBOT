@@ -7258,15 +7258,12 @@ impl OnMessageAutomationTest {
                 ),
                 (
                     "replies".to_string(),
-                    serde_json::to_value(
-                        &(vec![reply(
-                            "おはよう".to_string(),
-                            "contains".to_string(),
-                            Some("👋".to_string()),
-                            Some("a".to_string()),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![reply(
+                        "おはよう".to_string(),
+                        "contains".to_string(),
+                        Some("👋".to_string()),
+                        Some("a".to_string()),
+                    )],
                 ),
             ]),
         ))
@@ -7299,15 +7296,12 @@ impl OnMessageAutomationTest {
                 ),
                 (
                     "replies".to_string(),
-                    serde_json::to_value(
-                        &(vec![reply(
-                            "おはよう".to_string(),
-                            "exact".to_string(),
-                            { None },
-                            Some("a".to_string()),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![reply(
+                        "おはよう".to_string(),
+                        "exact".to_string(),
+                        { None },
+                        Some("a".to_string()),
+                    )],
                 ),
             ]),
         ))
@@ -7339,15 +7333,12 @@ impl OnMessageAutomationTest {
                 ),
                 (
                     "replies".to_string(),
-                    serde_json::to_value(
-                        &(vec![reply(
-                            "おはよう".to_string(),
-                            "exact".to_string(),
-                            Some("not-an-emoji".to_string()),
-                            Some("a".to_string()),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![reply(
+                        "おはよう".to_string(),
+                        "exact".to_string(),
+                        Some("not-an-emoji".to_string()),
+                        Some("a".to_string()),
+                    )],
                 ),
             ]),
         ))
@@ -7416,23 +7407,20 @@ impl OnMessageAutomationTest {
                 ),
                 (
                     "replies".to_string(),
-                    serde_json::to_value(
-                        &(vec![
-                            reply(
-                                "おはよう".to_string(),
-                                "exact".to_string(),
-                                { None },
-                                Some("e".to_string()),
-                            ),
-                            reply(
-                                "おはよう".to_string(),
-                                "contains".to_string(),
-                                { None },
-                                Some("c".to_string()),
-                            ),
-                        ]),
-                    )
-                    .unwrap(),
+                    vec![
+                        reply(
+                            "おはよう".to_string(),
+                            "exact".to_string(),
+                            { None },
+                            Some("e".to_string()),
+                        ),
+                        reply(
+                            "おはよう".to_string(),
+                            "contains".to_string(),
+                            { None },
+                            Some("c".to_string()),
+                        ),
+                    ],
                 ),
             ]),
         ))

@@ -9146,7 +9146,7 @@ impl PanelV2StateTest {
     pub async fn test_voice_genre_dropdown_keeps_v2_wrapper(&mut self) {
         let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
+        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children
             [(1) as usize]
             .children[(0) as usize];
         select._values = vec!["connection".to_string()];
@@ -9213,7 +9213,7 @@ impl PanelV2StateTest {
     pub async fn test_voice_genre_dropdown_wraps_legacy_owner_fallback(&mut self) {
         let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
+        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children
             [(1) as usize]
             .children[(0) as usize];
         select._view = panel;
@@ -9254,7 +9254,7 @@ impl PanelV2StateTest {
     pub async fn test_voice_action_dropdown_keeps_shortcut_builder_open(&mut self) {
         let mut panel = VoicePanelView::new((), "connection", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
+        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children
             [(2) as usize]
             .children[(0) as usize];
         select._values = vec![select.options[(0) as usize].value];
@@ -9280,7 +9280,7 @@ impl PanelV2StateTest {
     pub async fn test_support_action_dropdown_keeps_shortcut_builder_open(&mut self) {
         let mut panel = SupportPanelView::new((), "moderation", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
+        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children
             [(2) as usize]
             .children[(0) as usize];
         select._values = vec![select.options[(0) as usize].value];
@@ -9445,7 +9445,7 @@ impl PanelV2MediaAndTruncationTest {
         embed.set_image("attachment://board.png".to_string());
         embed.set_thumbnail("https://example.com/thumb.png".to_string());
         let mut wrapped = as_panel_v2(self._panel_with_embed(embed));
-        let mut container = __xlate_index(&wrapped.clone().get_children(), 0 as i64);
+        let mut container = __xlate_index(&(wrapped.clone().get_children()), 0 as i64);
         let mut galleries = container
             .children
             .into_iter()
@@ -9478,7 +9478,7 @@ impl PanelV2MediaAndTruncationTest {
         );
         embed.set_image("https://example.com/result.png".to_string());
         let mut view = as_embed_v2(Some(embed));
-        let mut container = __xlate_index(&view.clone().get_children(), 0 as i64);
+        let mut container = __xlate_index(&(view.clone().get_children()), 0 as i64);
         let mut kinds = container
             .children
             .into_iter()
@@ -9508,7 +9508,7 @@ impl PanelV2MediaAndTruncationTest {
             None,
             None,
         )));
-        let mut container = __xlate_index(&view.clone().get_children(), 0 as i64);
+        let mut container = __xlate_index(&(view.clone().get_children()), 0 as i64);
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (container

@@ -3825,7 +3825,7 @@ pub async fn _put_entry(message_id: i64, entry: &Value) {
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    let mut channel_id = __get(&raw, "channel_id");
+    let mut channel_id = (__get(&raw, "channel_id")).clone();
     serde_json::Value::Object(
         vec![
             (
@@ -3840,7 +3840,7 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+                    &(if ((channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
                         && !({
                             let _ = &{
                                 let __v = &(channel_id);
@@ -3851,7 +3851,7 @@ pub fn settings(guild_id: i64) -> Value {
                                 }
                             };
                             false
-                        })
+                        }))
                     {
                         serde_json::to_value(
                             &({
@@ -4097,9 +4097,9 @@ impl SuggestionVoteView {
             __item_upvote.clone().into_item(),
             __item_downvote.clone().into_item(),
         ]);
-        __xlate_index(&__this.clone().get_children(), 0 as i64)
+        __xlate_index(&(__this.clone().get_children()), 0 as i64)
             .set_label(Some(format!("賛成 {}", up)));
-        __xlate_index(&__this.clone().get_children(), 1 as i64)
+        __xlate_index(&(__this.clone().get_children()), 1 as i64)
             .set_label(Some(format!("反対 {}", down)));
         __this
     }
@@ -4301,7 +4301,7 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
             return;
         }
     }
-    let mut entry = __get(
+    let mut entry = (__get(
         &(_entries_cache()).await,
         &__str_of(
             &message
@@ -4309,8 +4309,9 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
                 .cloned()
                 .unwrap_or(serde_json::Value::Null),
         ),
-    );
-    if __xlate_value_compare("is", &(entry).clone(), &{
+    ))
+    .clone();
+    if __xlate_value_compare("is", &entry, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -4393,7 +4394,7 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
             serde_json::Value::Array(vec![])
         }
     });
-    if action.as_str() == "up" && !(was_up) && ((up).len() as i64) >= 500 {
+    if (action.as_str() == "up" && !(was_up) && ((up).len() as i64) >= 500) {
         {
             let _ = (interaction
                 .get_attr("response")
@@ -4402,7 +4403,7 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
             return;
         }
     }
-    if action.as_str() == "down" && !(was_down) && ((down).len() as i64) >= 500 {
+    if (action.as_str() == "down" && !(was_down) && ((down).len() as i64) >= 500) {
         {
             let _ = (interaction
                 .get_attr("response")
@@ -4411,9 +4412,9 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
             return;
         }
     }
-    if action.as_str() == "up" && !(was_up) {
+    if (action.as_str() == "up" && !(was_up)) {
         up.push(user_id.clone());
-    } else if action.as_str() == "down" && !(was_down) {
+    } else if (action.as_str() == "down" && !(was_down)) {
         down.push(user_id.clone());
     }
     entry["up"] =
@@ -4427,7 +4428,7 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
             .unwrap_or(serde_json::Value::Null))
         .as_i64()
         .unwrap(),
-        entry,
+        &(entry),
     ))
     .await;
     let _ = (interaction.get_attr("response").edit_message()).await;

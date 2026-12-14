@@ -3505,34 +3505,28 @@ pub fn lottery_panel_content(
         { None },
         "".to_string(),
     );
-    let mut sections: Vec<Value> = vec![serde_json::to_value(
-        &((
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-            serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(PanelRow::new(
-                        "あなたのチケット".to_string(),
-                        format!(
-                            "{} / {} 枚",
-                            (store)
-                                .as_mut()
-                                .expect("NoneType has no attribute")
-                                .tickets_of(format!("{}", user_id), { None }),
-                            crate::core::game::lottery::MAX_TICKETS_PER_USER
-                        ),
-                        "".to_string(),
-                        { None },
-                    )),
-                )
-                .unwrap()]),
-            )
-            .unwrap(),
-        )),
-    )
-    .unwrap()];
+    let mut sections: Vec<Value> = vec![(
+        {
+            let _ = (());
+            serde_json::Value::Null
+        },
+        vec![serde_json::to_value(
+            &(PanelRow::new(
+                "あなたのチケット".to_string(),
+                format!(
+                    "{} / {} 枚",
+                    (store)
+                        .as_mut()
+                        .expect("NoneType has no attribute")
+                        .tickets_of(format!("{}", user_id), { None }),
+                    crate::core::game::lottery::MAX_TICKETS_PER_USER
+                ),
+                "".to_string(),
+                { None },
+            )),
+        )
+        .unwrap()],
+    )];
     let mut last = (store)
         .as_mut()
         .expect("NoneType has no attribute")

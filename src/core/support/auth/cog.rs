@@ -3396,7 +3396,7 @@ impl QuestionModal {
         let mut ans2 = self.q2.clone().get_value().strip();
         let mut ans3 = self.q3.clone().get_value().strip();
         let mut ans4 = self.q4.clone().get_value().strip().to_uppercase();
-        if ((ans1).chars().count() as i64) > 5 || ((ans1).chars().count() as i64) == 0 {
+        if (((ans1).chars().count() as i64) > 5 || ((ans1).chars().count() as i64) == 0) {
             (interaction
                 .get_attr("response")
                 .send_message("あだ名は5文字以内で入力してください。"))

@@ -1407,17 +1407,18 @@ pub async fn record_safely(
     guild_id: Option<i64>,
     user_id: Option<i64>,
     action_id: String,
-    mut store: &Value,
+    store: &Value,
 ) {
+    let mut store = store.clone();
     {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-            if guild_id.is_none() || user_id.is_none() {
+            if (guild_id.is_none() || user_id.is_none()) {
                 return Some(());
             }
-            if __xlate_value_compare("is", &(store).clone(), &{
+            if __xlate_value_compare("is", &store, &{
                 let _ = (());
                 serde_json::Value::Null
             }) {

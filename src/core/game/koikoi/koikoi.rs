@@ -1880,396 +1880,156 @@ pub fn __data__CARD_TABLE() -> &'static Vec<(i64, String, String, Option<String>
         std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         vec![
-            {
-                let __t = ((
-                    1,
-                    "hikari".to_string(),
-                    "松に鶴".to_string(),
-                    Some("crane".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((
-                    1,
-                    "tanzaku".to_string(),
-                    "松の赤短".to_string(),
-                    Some("redtan".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((1, "kasu".to_string(), "松のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((1, "kasu".to_string(), "松のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((
-                    2,
-                    "tane".to_string(),
-                    "梅に鶯".to_string(),
-                    Some("bird".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((
-                    2,
-                    "tanzaku".to_string(),
-                    "梅の赤短".to_string(),
-                    Some("redtan".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((2, "kasu".to_string(), "梅のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((2, "kasu".to_string(), "梅のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((
-                    3,
-                    "hikari".to_string(),
-                    "桜に幕".to_string(),
-                    Some("curtain".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((
-                    3,
-                    "tanzaku".to_string(),
-                    "桜の赤短".to_string(),
-                    Some("redtan".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((3, "kasu".to_string(), "桜のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((3, "kasu".to_string(), "桜のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((4, "tane".to_string(), "藤に郭公".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((4, "tanzaku".to_string(), "藤の短冊".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((4, "kasu".to_string(), "藤のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((4, "kasu".to_string(), "藤のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((5, "tane".to_string(), "菖蒲に八橋".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((5, "tanzaku".to_string(), "菖蒲の短冊".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((5, "kasu".to_string(), "菖蒲のカス".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((5, "kasu".to_string(), "菖蒲のカス".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((
-                    6,
-                    "tane".to_string(),
-                    "牡丹に蝶".to_string(),
-                    Some("butterfly".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((
-                    6,
-                    "tanzaku".to_string(),
-                    "牡丹の青短".to_string(),
-                    Some("bluetan".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((6, "kasu".to_string(), "牡丹のカス".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((6, "kasu".to_string(), "牡丹のカス".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((
-                    7,
-                    "tane".to_string(),
-                    "萩に猪".to_string(),
-                    Some("boar".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((7, "tanzaku".to_string(), "萩の短冊".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((7, "kasu".to_string(), "萩のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((7, "kasu".to_string(), "萩のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((
-                    8,
-                    "hikari".to_string(),
-                    "芒に月".to_string(),
-                    Some("moon".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((8, "tane".to_string(), "芒に雁".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((8, "kasu".to_string(), "芒のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((8, "kasu".to_string(), "芒のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((
-                    9,
-                    "tane".to_string(),
-                    "菊に盃".to_string(),
-                    Some("sake".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((
-                    9,
-                    "tanzaku".to_string(),
-                    "菊の青短".to_string(),
-                    Some("bluetan".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((9, "kasu".to_string(), "菊のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((9, "kasu".to_string(), "菊のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((
-                    10,
-                    "tane".to_string(),
-                    "紅葉に鹿".to_string(),
-                    Some("deer".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((
-                    10,
-                    "tanzaku".to_string(),
-                    "紅葉の青短".to_string(),
-                    Some("bluetan".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((10, "kasu".to_string(), "紅葉のカス".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((10, "kasu".to_string(), "紅葉のカス".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((
-                    11,
-                    "hikari".to_string(),
-                    "雨（小野道風）".to_string(),
-                    Some("rain".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((11, "tane".to_string(), "柳に燕".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((11, "tanzaku".to_string(), "柳の短冊".to_string(), {
-                    None
-                }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((11, "kasu".to_string(), "柳のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((
-                    12,
-                    "hikari".to_string(),
-                    "桐に鳳凰".to_string(),
-                    Some("phoenix".to_string()),
-                ));
-                (__t.0, __t.1, __t.2, Some(__t.3))
-            },
-            {
-                let __t = ((12, "kasu".to_string(), "桐のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((12, "kasu".to_string(), "桐のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
-            {
-                let __t = ((12, "kasu".to_string(), "桐のカス".to_string(), { None }));
-                (__t.0, __t.1, __t.2, {
-                    let _ = (__t.3);
-                    None
-                })
-            },
+            (
+                1,
+                "hikari".to_string(),
+                "松に鶴".to_string(),
+                Some("crane".to_string()),
+            ),
+            (
+                1,
+                "tanzaku".to_string(),
+                "松の赤短".to_string(),
+                Some("redtan".to_string()),
+            ),
+            (1, "kasu".to_string(), "松のカス".to_string(), { None }),
+            (1, "kasu".to_string(), "松のカス".to_string(), { None }),
+            (
+                2,
+                "tane".to_string(),
+                "梅に鶯".to_string(),
+                Some("bird".to_string()),
+            ),
+            (
+                2,
+                "tanzaku".to_string(),
+                "梅の赤短".to_string(),
+                Some("redtan".to_string()),
+            ),
+            (2, "kasu".to_string(), "梅のカス".to_string(), { None }),
+            (2, "kasu".to_string(), "梅のカス".to_string(), { None }),
+            (
+                3,
+                "hikari".to_string(),
+                "桜に幕".to_string(),
+                Some("curtain".to_string()),
+            ),
+            (
+                3,
+                "tanzaku".to_string(),
+                "桜の赤短".to_string(),
+                Some("redtan".to_string()),
+            ),
+            (3, "kasu".to_string(), "桜のカス".to_string(), { None }),
+            (3, "kasu".to_string(), "桜のカス".to_string(), { None }),
+            (4, "tane".to_string(), "藤に郭公".to_string(), { None }),
+            (4, "tanzaku".to_string(), "藤の短冊".to_string(), {
+                None
+            }),
+            (4, "kasu".to_string(), "藤のカス".to_string(), { None }),
+            (4, "kasu".to_string(), "藤のカス".to_string(), { None }),
+            (5, "tane".to_string(), "菖蒲に八橋".to_string(), {
+                None
+            }),
+            (5, "tanzaku".to_string(), "菖蒲の短冊".to_string(), {
+                None
+            }),
+            (5, "kasu".to_string(), "菖蒲のカス".to_string(), {
+                None
+            }),
+            (5, "kasu".to_string(), "菖蒲のカス".to_string(), {
+                None
+            }),
+            (
+                6,
+                "tane".to_string(),
+                "牡丹に蝶".to_string(),
+                Some("butterfly".to_string()),
+            ),
+            (
+                6,
+                "tanzaku".to_string(),
+                "牡丹の青短".to_string(),
+                Some("bluetan".to_string()),
+            ),
+            (6, "kasu".to_string(), "牡丹のカス".to_string(), {
+                None
+            }),
+            (6, "kasu".to_string(), "牡丹のカス".to_string(), {
+                None
+            }),
+            (
+                7,
+                "tane".to_string(),
+                "萩に猪".to_string(),
+                Some("boar".to_string()),
+            ),
+            (7, "tanzaku".to_string(), "萩の短冊".to_string(), {
+                None
+            }),
+            (7, "kasu".to_string(), "萩のカス".to_string(), { None }),
+            (7, "kasu".to_string(), "萩のカス".to_string(), { None }),
+            (
+                8,
+                "hikari".to_string(),
+                "芒に月".to_string(),
+                Some("moon".to_string()),
+            ),
+            (8, "tane".to_string(), "芒に雁".to_string(), { None }),
+            (8, "kasu".to_string(), "芒のカス".to_string(), { None }),
+            (8, "kasu".to_string(), "芒のカス".to_string(), { None }),
+            (
+                9,
+                "tane".to_string(),
+                "菊に盃".to_string(),
+                Some("sake".to_string()),
+            ),
+            (
+                9,
+                "tanzaku".to_string(),
+                "菊の青短".to_string(),
+                Some("bluetan".to_string()),
+            ),
+            (9, "kasu".to_string(), "菊のカス".to_string(), { None }),
+            (9, "kasu".to_string(), "菊のカス".to_string(), { None }),
+            (
+                10,
+                "tane".to_string(),
+                "紅葉に鹿".to_string(),
+                Some("deer".to_string()),
+            ),
+            (
+                10,
+                "tanzaku".to_string(),
+                "紅葉の青短".to_string(),
+                Some("bluetan".to_string()),
+            ),
+            (10, "kasu".to_string(), "紅葉のカス".to_string(), {
+                None
+            }),
+            (10, "kasu".to_string(), "紅葉のカス".to_string(), {
+                None
+            }),
+            (
+                11,
+                "hikari".to_string(),
+                "雨（小野道風）".to_string(),
+                Some("rain".to_string()),
+            ),
+            (11, "tane".to_string(), "柳に燕".to_string(), { None }),
+            (11, "tanzaku".to_string(), "柳の短冊".to_string(), {
+                None
+            }),
+            (11, "kasu".to_string(), "柳のカス".to_string(), { None }),
+            (
+                12,
+                "hikari".to_string(),
+                "桐に鳳凰".to_string(),
+                Some("phoenix".to_string()),
+            ),
+            (12, "kasu".to_string(), "桐のカス".to_string(), { None }),
+            (12, "kasu".to_string(), "桐のカス".to_string(), { None }),
+            (12, "kasu".to_string(), "桐のカス".to_string(), { None }),
         ]
     })
 }
@@ -2295,7 +2055,7 @@ pub const KIND_VALUES: &[(&str, i64)] =
 pub const TOTAL_ROUNDS: i64 = 3;
 
 pub fn card_label(card_id: i64) -> String {
-    let mut c = CARDS
+    let mut c = (CARDS)
         .get(&card_id)
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", card_id)))
         .clone();
@@ -2425,7 +2185,12 @@ impl KoikoiMatch {
     }
     pub fn start_round(&mut self) {
         self.round_no += 1;
-        let mut dealer = self.players[(__pymod(self.round_no - 1, 2)) as usize];
+        let mut dealer = ((self.players)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get((__pymod(self.round_no - 1, 2)) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         self.dealer = Some(dealer);
         while true {
             let mut deck = (0..48)
@@ -2438,11 +2203,35 @@ impl KoikoiMatch {
                 &(serde_json::Value::Object(
                     vec![
                         (
-                            __str_of(&(self.players[(0) as usize])),
+                            __str_of(
+                                &(((self.players)
+                                    .as_ref()
+                                    .expect("NoneType is not subscriptable"))
+                                .get((0) as usize)
+                                .unwrap_or_else(|| {
+                                    __xlate_raise(
+                                        "IndexError",
+                                        "list index out of range".to_string(),
+                                    )
+                                })
+                                .clone()),
+                            ),
                             serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                         ),
                         (
-                            __str_of(&(self.players[(1) as usize])),
+                            __str_of(
+                                &(((self.players)
+                                    .as_ref()
+                                    .expect("NoneType is not subscriptable"))
+                                .get((1) as usize)
+                                .unwrap_or_else(|| {
+                                    __xlate_raise(
+                                        "IndexError",
+                                        "list index out of range".to_string(),
+                                    )
+                                })
+                                .clone()),
+                            ),
                             serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
                         ),
                     ]
@@ -2474,7 +2263,7 @@ impl KoikoiMatch {
             );
             let mut counts = serde_json::Value::Object(vec![].into_iter().collect());
             for c in self.field.into_iter() {
-                counts[(CARDS
+                counts[((CARDS)
                     .get(&c)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                     .clone())
@@ -2485,7 +2274,7 @@ impl KoikoiMatch {
                         "+",
                         &__get_or(
                             &counts,
-                            (CARDS
+                            ((CARDS)
                                 .get(&c)
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                                 .clone())
@@ -2565,7 +2354,7 @@ impl KoikoiMatch {
         todo!("UNIMPLEMENTED: method `opponent` has unannotated parameter `player`")
     }
     pub fn _field_matches(&mut self, card_id: i64) -> Vec<Value> {
-        let mut month = (CARDS
+        let mut month = ((CARDS)
             .get(&card_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", card_id)))
             .clone())
@@ -2577,7 +2366,7 @@ impl KoikoiMatch {
             .filter(|c| {
                 __xlate_value_compare(
                     "==",
-                    &(CARDS
+                    &((CARDS)
                         .get(&c)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                         .clone())
@@ -2617,32 +2406,164 @@ impl KoikoiMatch {
         todo!("UNIMPLEMENTED: method `decide` has unannotated parameter `player`")
     }
     pub fn _next_turn_or_finish(&mut self, event: &Value) {
-        if !(__truthy(
+        if (!(__truthy(
             &((self.hands)
-                .get((self.players[(0) as usize]).as_str().unwrap_or(""))
+                .get(
+                    (((self.players)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                    .as_str()
+                    .unwrap_or(""),
+                )
                 .unwrap_or_else(|| {
-                    __xlate_raise("KeyError", format!("'{}'", self.players[(0) as usize]))
+                    __xlate_raise(
+                        "KeyError",
+                        format!(
+                            "'{}'",
+                            ((self.players)
+                                .as_ref()
+                                .expect("NoneType is not subscriptable"))
+                            .get((0) as usize)
+                            .unwrap_or_else(|| __xlate_raise(
+                                "IndexError",
+                                "list index out of range".to_string()
+                            ))
+                            .clone()
+                        ),
+                    )
                 })
                 .clone()),
         )) && !(__truthy(
             &((self.hands)
-                .get((self.players[(1) as usize]).as_str().unwrap_or(""))
+                .get(
+                    (((self.players)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                    .as_str()
+                    .unwrap_or(""),
+                )
                 .unwrap_or_else(|| {
-                    __xlate_raise("KeyError", format!("'{}'", self.players[(1) as usize]))
+                    __xlate_raise(
+                        "KeyError",
+                        format!(
+                            "'{}'",
+                            ((self.players)
+                                .as_ref()
+                                .expect("NoneType is not subscriptable"))
+                            .get((1) as usize)
+                            .unwrap_or_else(|| __xlate_raise(
+                                "IndexError",
+                                "list index out of range".to_string()
+                            ))
+                            .clone()
+                        ),
+                    )
                 })
                 .clone()),
-        )) {
-            let (mut p0, _) = evaluate(self.captured[self.players[(0) as usize]]);
-            let (mut p1, _) = evaluate(self.captured[self.players[(1) as usize]]);
-            if p0 == 0 && p1 == 0 {
+        ))) {
+            let (mut p0, _) = evaluate(
+                ((self.captured)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get(
+                    (((self.players)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                    .as_str()
+                    .unwrap_or(""),
+                )
+                .unwrap_or_else(|| {
+                    __xlate_raise(
+                        "KeyError",
+                        format!(
+                            "'{}'",
+                            ((self.players)
+                                .as_ref()
+                                .expect("NoneType is not subscriptable"))
+                            .get((0) as usize)
+                            .unwrap_or_else(|| __xlate_raise(
+                                "IndexError",
+                                "list index out of range".to_string()
+                            ))
+                            .clone()
+                        ),
+                    )
+                })
+                .clone(),
+            );
+            let (mut p1, _) = evaluate(
+                ((self.captured)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get(
+                    (((self.players)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                    .as_str()
+                    .unwrap_or(""),
+                )
+                .unwrap_or_else(|| {
+                    __xlate_raise(
+                        "KeyError",
+                        format!(
+                            "'{}'",
+                            ((self.players)
+                                .as_ref()
+                                .expect("NoneType is not subscriptable"))
+                            .get((1) as usize)
+                            .unwrap_or_else(|| __xlate_raise(
+                                "IndexError",
+                                "list index out of range".to_string()
+                            ))
+                            .clone()
+                        ),
+                    )
+                })
+                .clone(),
+            );
+            if (p0 == 0 && p1 == 0) {
                 self._finish_round((), 0, event);
             } else if p0 == p1 {
                 self._finish_round((), 0, event);
             } else {
                 let mut winner = if p0 > p1 {
-                    self.players[(0) as usize]
+                    ((self.players)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
                 } else {
-                    self.players[(1) as usize]
+                    ((self.players)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
                 };
                 self._finish_round(winner, std::cmp::max(p0, p1), event);
             }
@@ -2650,7 +2571,8 @@ impl KoikoiMatch {
         }
         self._advance(event);
     }
-    pub fn _advance(&mut self, mut event: &Value) {
+    pub fn _advance(&mut self, event: &Value) {
+        let mut event = event.clone();
         self.current = Some(self.opponent(self.current));
         self.phase = "play".to_string();
         event["next"] = serde_json::to_value(&(self.current)).unwrap();
@@ -2694,15 +2616,30 @@ pub fn _capture_gain(
             .cloned(),
         )
         .collect::<Vec<_>>();
-    let (mut before, _) = evaluate(state.captured[player]);
-    let (mut after, _) = evaluate(state.captured[player] + gained);
+    let (mut before, _) = evaluate(
+        ((state.captured)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get((player) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone(),
+    );
+    let (mut after, _) = evaluate(
+        ((state.captured)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get((player) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()
+            + gained,
+    );
     gained
         .into_iter()
         .map(|c| {
             KIND_VALUES
                 .iter()
                 .find(|(__k, _)| {
-                    *__k == (CARDS
+                    *__k == ((CARDS)
                         .get(&c)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                         .clone())
@@ -2716,7 +2653,7 @@ pub fn _capture_gain(
                         "KeyError",
                         format!(
                             "{:?}",
-                            (CARDS
+                            ((CARDS)
                                 .get(&c)
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                                 .clone())
@@ -2788,7 +2725,7 @@ pub fn cpu_choose_capture(state: KoikoiMatch, player: Option<Value>, candidates:
                 KIND_VALUES
                     .iter()
                     .find(|(__k, _)| {
-                        *__k == (CARDS
+                        *__k == ((CARDS)
                             .get(&c)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                             .clone())
@@ -2802,7 +2739,7 @@ pub fn cpu_choose_capture(state: KoikoiMatch, player: Option<Value>, candidates:
                             "KeyError",
                             format!(
                                 "{:?}",
-                                (CARDS
+                                ((CARDS)
                                     .get(&c)
                                     .unwrap_or_else(|| __xlate_raise(
                                         "KeyError",

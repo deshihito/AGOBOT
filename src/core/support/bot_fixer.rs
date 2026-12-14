@@ -1335,7 +1335,7 @@ pub fn _message_only_specs() -> Vec<Value> {
                     Some(crate::core::general::action_registry::make_action(
                         "general".to_string(),
                         __xlate_index(
-                            &{
+                            &({
                                 let __m = 1;
                                 if __m < 0 {
                                     action_id
@@ -1348,7 +1348,7 @@ pub fn _message_only_specs() -> Vec<Value> {
                                         .map(|__s| __s.to_string())
                                         .collect::<Vec<String>>()
                                 }
-                            },
+                            }),
                             1 as i64,
                         ),
                         __str_of(&(label)),
@@ -1478,14 +1478,14 @@ pub fn _parse_rate_values(
         }
     }
     let mut window = minutes * 60;
-    if !({
+    if (!({
         let __cmp_4 = count;
         (1 <= __cmp_4) && (__cmp_4 <= crate::core::support::command_control::RATE_MAX_COUNT)
     }) || !({
         let __cmp_5 = window;
         (60 <= __cmp_5)
             && (__cmp_5 <= crate::core::support::command_control::__data_RATE_MAX_WINDOW_SECONDS())
-    }) {
+    })) {
         return (
             { None },
             Some(format!(

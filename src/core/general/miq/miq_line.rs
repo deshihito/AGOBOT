@@ -4102,7 +4102,7 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
     let mut seed_text = (items.iter().cloned().map(|e| {
         format!(
             "{}",
-            _miq_line_field(e, "text".to_string(), ()) || !("").is_empty()
+            (_miq_line_field(e, "text".to_string(), ()) || !("").is_empty())
         )
     }))
     .collect::<Vec<_>>()
@@ -4133,8 +4133,8 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
     // UNIMPLEMENTED: function `draw_bubble` has unannotated parameter(s): box, entry (core/general/miq/miq_line.py:626:4)
     if ((items).len() as i64) >= 2 {
         let (mut left, mut right) = (
-            __xlate_index(&items, 0 as i64),
-            __xlate_index(&items, 1 as i64),
+            __xlate_index(&(items), 0 as i64),
+            __xlate_index(&(items), 1 as i64),
         );
         draw_person(300, 196, 190, left);
         draw_person(900, 196, 190, right);
@@ -4143,7 +4143,7 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
         draw_bubble(vec![56, 452, 566, 586], left);
         draw_bubble(vec![634, 452, 1144, 586], right);
     } else if !(items).is_empty() {
-        let mut entry = __xlate_index(&items, 0 as i64);
+        let mut entry = __xlate_index(&(items), 0 as i64);
         draw_person(600, 190, 200, entry);
         img = draw_heart(806, 118, 118);
         d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
@@ -4183,7 +4183,7 @@ pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> 
     let mut seed_text = (items.iter().cloned().map(|e| {
         format!(
             "{}",
-            _miq_line_field(e, "text".to_string(), ()) || !("").is_empty()
+            (_miq_line_field(e, "text".to_string(), ()) || !("").is_empty())
         )
     }))
     .collect::<Vec<_>>()
@@ -4265,7 +4265,7 @@ pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> 
     // UNIMPLEMENTED: function `draw_name` has unannotated parameter(s): entry (core/general/miq/miq_line.py:722:4)
     // UNIMPLEMENTED: function `draw_bubble` has unannotated parameter(s): entry (core/general/miq/miq_line.py:735:4)
     let mut left = if !(items).is_empty() {
-        Some(__xlate_index(&items, 0 as i64))
+        Some(__xlate_index(&(items), 0 as i64))
     } else {
         {
             let _ = (());
@@ -4273,7 +4273,7 @@ pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> 
         }
     };
     let mut right = if ((items).len() as i64) >= 2 {
-        Some(__xlate_index(&items, 1 as i64))
+        Some(__xlate_index(&(items), 1 as i64))
     } else {
         {
             let _ = (());
@@ -4337,7 +4337,7 @@ pub fn _miq_line_split_segments(mut raw: String, emoji_images: &Value) -> Vec<Va
             ));
         }
         let mut eid = ((m.group(3)) as i64);
-        let mut img = __get(
+        let mut img = (__get(
             &{
                 let __v = (emoji_images).clone();
                 if __truthy(&(__v)) {
@@ -4347,7 +4347,8 @@ pub fn _miq_line_split_segments(mut raw: String, emoji_images: &Value) -> Vec<Va
                 }
             },
             eid,
-        );
+        ))
+        .clone();
         if __truthy(&(img)) {
             segments.push(serde_json::Value::Object(
                 vec![
@@ -4670,9 +4671,10 @@ impl MiqLineMixin {
     pub async fn _miq_line_segments_for(
         &self,
         msg: &Value,
-        mut emoji_cache: &Value,
+        emoji_cache: &Value,
         limit: i64,
     ) -> Vec<Value> {
+        let mut emoji_cache = emoji_cache.clone();
         let mut raw = {
             let __v = (msg
                 .get("content")
@@ -4757,7 +4759,7 @@ impl MiqLineMixin {
             if __xlate_value_compare(
                 "not-in",
                 &serde_json::to_value(&(eid)).unwrap(),
-                &(emoji_cache).clone(),
+                &emoji_cache,
             ) {
                 let mut ext = if m.group(1) { "gif" } else { "png" };
                 emoji_cache[eid] = serde_json::to_value(
@@ -4770,7 +4772,7 @@ impl MiqLineMixin {
                 .unwrap();
             }
         }
-        _miq_line_split_segments(__str_of(&(raw)), emoji_cache)
+        _miq_line_split_segments(__str_of(&(raw)), &(emoji_cache))
     }
     pub async fn _miq_line_image_bytes_for(&self, msg: &Value, limit: i64) -> Vec<Value> {
         let mut out: Vec<Value> = Vec::<serde_json::Value>::new();
@@ -4830,7 +4832,7 @@ impl MiqLineMixin {
                 continue;
             }
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/general/miq/miq_line.py:952:12)
-            if data && ((data).len() as i64) <= limit {
+            if (data && ((data).len() as i64) <= limit) {
                 out.push(data);
             }
         }
@@ -4947,10 +4949,10 @@ impl MiqLineMixin {
                     }),
                 )
             });
-            if !(!(text).is_empty())
+            if (!(!(text).is_empty())
                 && !(has_emoji_image)
                 && !(!(images).is_empty())
-                && !(!(stickers).is_empty())
+                && !(!(stickers).is_empty()))
             {
                 continue;
             }

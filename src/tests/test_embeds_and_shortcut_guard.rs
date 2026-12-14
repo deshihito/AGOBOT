@@ -6018,7 +6018,7 @@ impl SharedEmbedFactoryTest {
     pub fn test_no_local_we_definitions_remain(&mut self) {
         // import pathlib (mapped)
         let mut root = __xlate_index(
-            &pathlib
+            &(pathlib
                 .Path(std::path::PathBuf::from(file!()))
                 .canonicalize()
                 .unwrap_or_else(|_| {
@@ -6029,7 +6029,7 @@ impl SharedEmbedFactoryTest {
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         );
         for rel in {
@@ -6227,7 +6227,7 @@ impl MessageShortcutGuardTest {
     }
     pub fn test_shortcut_roots_exclude_blocked_values(&mut self) {
         let mut roots = crate::core::general::action_registry::build_shortcut_roots({ None });
-        let mut values = (roots
+        let mut values = ((roots)
             .get("general")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "general")))
             .clone())

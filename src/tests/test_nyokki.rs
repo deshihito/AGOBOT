@@ -9205,7 +9205,7 @@ impl CogMessageTest {
         .collect::<std::collections::HashMap<_, _>>();
         self.cog = Nyokki(__XlateNamespace::new(vec![]));
         self.clock = vec![0.0];
-        self.cog._now = || __xlate_index(&self.clock, 0 as i64);
+        self.cog._now = || __xlate_index(&(self.clock), 0 as i64);
         let mut session = NyokkiSession::new(
             vec![
                 serde_json::to_value(&(1)).unwrap(),
@@ -9228,7 +9228,7 @@ impl CogMessageTest {
     ) -> ReactableMessage {
         let mut message = ReactableMessage::new(
             vec![
-                self.members
+                (self.members)
                     .get(&uid)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                     .clone(),

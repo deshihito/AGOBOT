@@ -1585,10 +1585,10 @@ pub fn _as_dict(raw: &Value) -> Option<Value> {
 }
 
 pub fn is_channel_id(value: &Value) -> bool {
-    (value.is_string())
+    ((value.is_string())
         && (__data__CHANNEL_ID_RE().match_(&value.as_str().unwrap().to_string()))
             .as_ref()
-            .is_some_and(|__x| true)
+            .is_some_and(|__x| true))
 }
 
 pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
@@ -1596,35 +1596,23 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
     if data.is_none() {
         return ("none".to_string(), { None });
     }
-    let mut mode = __get(&data.clone().unwrap(), "mode");
-    if __xlate_value_compare(
-        "==",
-        &(mode).clone(),
-        &serde_json::to_value(&("global")).unwrap(),
-    ) {
+    let mut mode = (__get(&data.clone().unwrap(), "mode")).clone();
+    if __xlate_value_compare("==", &mode, &serde_json::to_value(&("global")).unwrap()) {
         return ("global".to_string(), { None });
     }
-    if __xlate_value_compare(
-        "==",
-        &(mode).clone(),
-        &serde_json::to_value(&("channel")).unwrap(),
-    ) {
-        let mut channel_id = __get(&data.clone().unwrap(), "channelId");
-        if is_channel_id(channel_id) {
-            return ("channel".to_string(), channel_id);
+    if __xlate_value_compare("==", &mode, &serde_json::to_value(&("channel")).unwrap()) {
+        let mut channel_id = (__get(&data.clone().unwrap(), "channelId")).clone();
+        if is_channel_id(&(channel_id)) {
+            return ("channel".to_string(), Some(__str_of(&(channel_id))));
         }
         return ("none".to_string(), { None });
     }
-    if __xlate_value_compare(
-        "==",
-        &(mode).clone(),
-        &serde_json::to_value(&("none")).unwrap(),
-    ) {
+    if __xlate_value_compare("==", &mode, &serde_json::to_value(&("none")).unwrap()) {
         return ("none".to_string(), { None });
     }
-    let mut legacy = __get(&data.clone().unwrap(), "chatChannelId");
-    if is_channel_id(legacy) {
-        return ("channel".to_string(), legacy);
+    let mut legacy = (__get(&data.clone().unwrap(), "chatChannelId")).clone();
+    if is_channel_id(&(legacy)) {
+        return ("channel".to_string(), Some(__str_of(&(legacy))));
     }
     ("none".to_string(), { None })
 }
@@ -1709,7 +1697,7 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
                 .collect::<HashSet<String>>()
         };
     }
-    let mut inner = __get(&data.clone().unwrap(), "nations");
+    let mut inner = (__get(&data.clone().unwrap(), "nations")).clone();
     if !(inner.is_object()) {
         return {
             let __src: HashSet<Value> = (std::collections::HashSet::new());
@@ -1735,7 +1723,7 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
             }
             __items.into_iter()
         }
-        .filter(|key| (key.is_string()) && key.isdigit())
+        .filter(|key| ((key.is_string()) && key.isdigit()))
         .map(|key| key)
         .collect::<std::collections::HashSet<_>>());
         __src

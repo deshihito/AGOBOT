@@ -409,7 +409,7 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ROOT = __xlate_index(
-            &pathlib
+            &(pathlib
                 .Path(std::path::PathBuf::from(file!()))
                 .canonicalize()
                 .unwrap_or_else(|_| {
@@ -420,7 +420,7 @@ pub fn main() {
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         );
         for folder in {
@@ -430,22 +430,22 @@ pub fn main() {
             for path in __xlate_glob(&folder, &"*.py", true) {
                 // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (tree) escape into enclosing scope (scripts/generate_l10n_catalog.py:12:8)
                 for node in ast.walk(tree) {
-                    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+                    if (!(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
                         || !(todo!(
                             "UNIMPLEMENTED: isinstance target/class is not statically known"
-                        ))
+                        )))
                     {
                         continue;
                     }
                     let mut value = node.value;
-                    if !((__XlatePattern::new(&"[ぁ-んァ-ン一-龥]").search(&value))
+                    if (!((__XlatePattern::new(&"[ぁ-んァ-ン一-龥]").search(&value))
                         .as_ref()
                         .is_some_and(|__x| true))
-                        || !(value.strip())
+                        || !(value.strip()))
                     {
                         continue;
                     }
-                    if ((value).len() as i64) > 500
+                    if (((value).len() as i64) > 500
                         || value.startswith((
                             "http://".to_string(),
                             "https://".to_string(),
@@ -454,7 +454,7 @@ pub fn main() {
                             ("UPDATE ").to_string(),
                             ("CREATE ").to_string(),
                             ("ALTER ").to_string(),
-                        ))
+                        )))
                     {
                         continue;
                     }

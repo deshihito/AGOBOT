@@ -5088,13 +5088,13 @@ pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
         if base_lineno.is_none() {
             continue;
         }
-        if line.starts_with(&"-") && !(line.starts_with(&"---")) {
+        if (line.starts_with(&"-") && !(line.starts_with(&"---"))) {
             deleted.push((
                 base_lineno,
                 __xlate_slice_str(&line, Some(1 as i64), None, None),
             ));
             base_lineno += 1;
-        } else if line.starts_with(&"+") && !(line.starts_with(&"+++")) {
+        } else if (line.starts_with(&"+") && !(line.starts_with(&"+++"))) {
             continue;
         } else if line.starts_with(&"\\") {
             continue;
@@ -5126,8 +5126,8 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
                 .split_whitespace()
                 .map(|__s| __s.to_string())
                 .collect::<Vec<String>>();
-            sha = __xlate_index(&parts, 0 as i64);
-            lineno = __xlate_parse_int(&__xlate_index(&parts, 2 as i64));
+            sha = __xlate_index(&(parts), 0 as i64);
+            lineno = __xlate_parse_int(&__xlate_index(&(parts), 2 as i64));
             info_by_sha
                 .entry(sha.to_string())
                 .or_insert(vec![
@@ -5135,8 +5135,8 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
                     serde_json::to_value(&(0)).unwrap(),
                 ])
                 .clone();
-        } else if line.starts_with(&"author ") && !(line.starts_with(&"author-")) {
-            info_by_sha
+        } else if (line.starts_with(&"author ") && !(line.starts_with(&"author-"))) {
+            (info_by_sha)
                 .get(sha)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
                 .clone()[0 as usize] = serde_json::to_value(
@@ -5155,17 +5155,17 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
                 None,
                 None,
             );
-            info_by_sha
+            (info_by_sha)
                 .get(sha)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
                 .clone()[0 as usize] = serde_json::to_value(
                 &(format!(
                     "{} {}",
                     __str_of(&__xlate_index(
-                        &info_by_sha
+                        &((info_by_sha)
                             .get(sha)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
-                            .clone(),
+                            .clone()),
                         0 as i64
                     )),
                     mail
@@ -5175,7 +5175,7 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
             )
             .unwrap();
         } else if line.starts_with(&"author-time ") {
-            info_by_sha
+            (info_by_sha)
                 .get(sha)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
                 .clone()[1 as usize] = serde_json::to_value(
@@ -5312,11 +5312,11 @@ pub fn __py_main() -> i64 {
             .split(&"\t")
             .map(|__s| __s.to_string())
             .collect::<Vec<String>>();
-        let mut status = __xlate_index(&parts, 0 as i64);
-        if status.starts_with(&"D") || status.starts_with(&"A") {
+        let mut status = __xlate_index(&(parts), 0 as i64);
+        if (status.starts_with(&"D") || status.starts_with(&"A")) {
             continue;
         }
-        let mut path = __xlate_index(&parts, -1 as i64);
+        let mut path = __xlate_index(&(parts), -1 as i64);
         if !(is_exempt(path)) {
             changed.push(path.clone());
         }
@@ -5333,10 +5333,10 @@ pub fn __py_main() -> i64 {
             .map(|__s| __s.to_string())
             .collect::<Vec<String>>();
         if ((parts).len() as i64) == 3 {
-            numstat[__xlate_index(&parts, 2 as i64)] = serde_json::to_value(
+            numstat[__xlate_index(&(parts), 2 as i64)] = serde_json::to_value(
                 &((
-                    __xlate_index(&parts, 0 as i64),
-                    __xlate_index(&parts, 1 as i64),
+                    __xlate_index(&(parts), 0 as i64),
+                    __xlate_index(&(parts), 1 as i64),
                 )),
             )
             .unwrap();
@@ -5554,7 +5554,7 @@ pub fn __py_main() -> i64 {
             if age_days <= (BULK_DAYS as f64) {
                 recent += 1;
             }
-            if age_days <= (FOREIGN_DAYS as f64) && author_foreign {
+            if (age_days <= (FOREIGN_DAYS as f64) && author_foreign) {
                 foreign.push((lineno, sha, stripped));
                 if !subjects.contains_key(&sha) {
                     {
@@ -5640,7 +5640,7 @@ pub fn __py_main() -> i64 {
             report.extend(reasons.iter().cloned().map(|r| format!("- {}", r)));
             let mut by_sha: HashMap<String, Vec<String>> = defaultdict(list);
             for (_, sha, content) in foreign {
-                by_sha
+                (by_sha)
                     .get(&sha)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
                     .clone()

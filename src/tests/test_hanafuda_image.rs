@@ -8569,14 +8569,14 @@ impl HanafudaRenderTest {
                 .iter()
                 .map(|i| {
                     (
-                        (CARDS
+                        ((CARDS)
                             .get(&(*i))
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*i))))
                             .clone())
                         .get("kind")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
                         .clone(),
-                        (CARDS
+                        ((CARDS)
                             .get(&(*i))
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*i))))
                             .clone())
@@ -8699,7 +8699,7 @@ impl HanafudaRenderTest {
             .cloned()
             .filter_map(|__comp_item| {
                 let (i, c) = __comp_item.clone();
-                if __xlate_value_compare(
+                if (__xlate_value_compare(
                     "==",
                     &(c).get("kind")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
@@ -8714,7 +8714,7 @@ impl HanafudaRenderTest {
                         let _ = (());
                         serde_json::Value::Null
                     },
-                ) {
+                )) {
                     Some(i)
                 } else {
                     None
@@ -8753,7 +8753,7 @@ impl HanafudaRenderTest {
             .cloned()
             .filter_map(|__comp_item| {
                 let (i, c) = __comp_item.clone();
-                if __xlate_value_compare(
+                if (__xlate_value_compare(
                     "==",
                     &(c).get("month")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month")))
@@ -8765,7 +8765,7 @@ impl HanafudaRenderTest {
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
                         .clone(),
                     &serde_json::to_value(&("tanzaku")).unwrap(),
-                ) {
+                )) {
                     Some(i)
                 } else {
                     None
@@ -8781,7 +8781,7 @@ impl HanafudaRenderTest {
             .cloned()
             .filter_map(|__comp_item| {
                 let (i, c) = __comp_item.clone();
-                if __xlate_value_compare(
+                if (__xlate_value_compare(
                     "==",
                     &(c).get("month")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month")))
@@ -8793,7 +8793,7 @@ impl HanafudaRenderTest {
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
                         .clone(),
                     &serde_json::to_value(&("kasu")).unwrap(),
-                ) {
+                )) {
                     Some(i)
                 } else {
                     None
@@ -8957,13 +8957,10 @@ impl HanafudaComposeTest {
                 "len",
                 vec![__XlatePyVal::Bytes(
                     (render_hanafuda_rows(
-                        vec![serde_json::to_value(
-                            &((
-                                serde_json::Value::String(("場の札").to_string()),
-                                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                            )),
-                        )
-                        .unwrap()],
+                        vec![(
+                            serde_json::Value::String(("場の札").to_string()),
+                            Vec::<serde_json::Value>::new(),
+                        )],
                         { None },
                         60,
                         1024,
@@ -8977,39 +8974,30 @@ impl HanafudaComposeTest {
             None,
         );
         let mut single = render_hanafuda_rows(
-            vec![serde_json::to_value(
-                &((
-                    serde_json::Value::String(("カス（3枚）").to_string()),
-                    serde_json::to_value(
-                        &(vec![
-                            serde_json::to_value(&(2)).unwrap(),
-                            serde_json::to_value(&(6)).unwrap(),
-                            serde_json::to_value(&(10)).unwrap(),
-                        ]),
-                    )
-                    .unwrap(),
-                )),
-            )
-            .unwrap()],
+            vec![(
+                serde_json::Value::String(("カス（3枚）").to_string()),
+                vec![
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&(6)).unwrap(),
+                    serde_json::to_value(&(10)).unwrap(),
+                ],
+            )],
             { None },
             60,
             1024,
         );
         let mut wrapped = render_hanafuda_rows(
-            vec![serde_json::to_value(
-                &((
-                    serde_json::Value::String(("カス（24枚）").to_string()),
-                    serde_json::to_value(
-                        &((20..44)
-                            .collect::<Vec<i64>>()
-                            .iter()
-                            .cloned()
-                            .collect::<Vec<_>>()),
-                    )
-                    .unwrap(),
-                )),
-            )
-            .unwrap()],
+            vec![(
+                serde_json::Value::String(("カス（24枚）").to_string()),
+                serde_json::to_value(
+                    &((20..44)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .cloned()
+                        .collect::<Vec<_>>()),
+                )
+                .unwrap(),
+            )],
             { None },
             60,
             1024,
@@ -9140,7 +9128,14 @@ impl KoikoiImageIntegrationTest {
             .copied()
             .collect::<std::collections::HashSet<_>>()
             | {
-                let __v = (r#match.captured[(111) as usize]);
+                let __v = (((r#match.captured)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((111) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone());
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
                     __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9157,7 +9152,14 @@ impl KoikoiImageIntegrationTest {
             .cloned()
             .collect::<std::collections::HashSet<_>>()
             | {
-                let __v = (r#match.captured[(222) as usize]);
+                let __v = (((r#match.captured)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((222) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone());
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
                     __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9386,7 +9388,7 @@ impl KoikoiImageIntegrationTest {
             .field
             .into_iter()
             .map(|c| {
-                (CARDS
+                ((CARDS)
                     .get(&c)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                     .clone())
@@ -9438,10 +9440,13 @@ impl KoikoiImageIntegrationTest {
             self.__base.long_message,
             None,
         );
-        let mut match_month = std::collections::HashSet::from([(CARDS
-            .get(&__xlate_index(&hand, 0 as i64))
+        let mut match_month = std::collections::HashSet::from([((CARDS)
+            .get(&__xlate_index(&(hand), 0 as i64))
             .unwrap_or_else(|| {
-                __xlate_raise("KeyError", format!("{:?}", __xlate_index(&hand, 0 as i64)))
+                __xlate_raise(
+                    "KeyError",
+                    format!("{:?}", __xlate_index(&(hand), 0 as i64)),
+                )
             })
             .clone())
         .get("month")

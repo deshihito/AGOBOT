@@ -1796,11 +1796,12 @@ impl EloStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(&self._data, &{
+        let mut entry = (__get(&self._data, &{
             let _ = &self;
             EloStore::_key(guild_id, game, user_id)
-        });
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        }))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {

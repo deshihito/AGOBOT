@@ -6610,8 +6610,7 @@ impl LiarDiceGameTest {
                 __xlate_py_builtin(
                     "len",
                     vec![__XlatePyVal::List(
-                        (game
-                            .hands
+                        ((game.hands)
                             .get(&uid)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                             .clone())
@@ -6628,8 +6627,7 @@ impl LiarDiceGameTest {
                 __xlate_py_builtin(
                     "all",
                     vec![__XlatePyVal::List(
-                        ((game
-                            .hands
+                        (((game.hands)
                             .get(&uid)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                             .clone()
@@ -6731,7 +6729,12 @@ impl LiarDiceGameTest {
                 );
             }
         };
-        let mut loser = if __truthy(&(result["bid_true"])) {
+        let mut loser = if __truthy(
+            &(((result).as_ref().expect("NoneType is not subscriptable"))
+                .get("bid_true")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bid_true")))
+                .clone()),
+        ) {
             challenger
         } else {
             bidder
@@ -6750,8 +6753,7 @@ impl LiarDiceGameTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (game
-                    .dice_count
+                ((game.dice_count)
                     .get(&loser)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
                     .clone()) as i128,
@@ -6803,8 +6805,7 @@ impl LiarDiceGameTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (game
-                    .dice_count
+                ((game.dice_count)
                     .get(&bidder)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", bidder)))
                     .clone()) as i128,

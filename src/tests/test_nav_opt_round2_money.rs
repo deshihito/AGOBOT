@@ -3238,7 +3238,7 @@ impl DiceNamingTest {
         .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (labels
+                ((labels)
                     .get("dice")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dice")))
                     .clone())

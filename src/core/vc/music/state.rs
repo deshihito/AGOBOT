@@ -1377,7 +1377,7 @@ impl StateMixin {
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
                 let mut task = state.get(task_name);
-                if task && !(task.done()) {
+                if (task && !(task.done())) {
                     task.cancel();
                 }
             }
@@ -1397,7 +1397,7 @@ impl StateMixin {
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut task = state.get(task_name);
-            if task && !(task.done()) {
+            if (task && !(task.done())) {
                 task.cancel();
             }
         }
@@ -1425,7 +1425,7 @@ impl StateMixin {
     pub fn _start_progress_task(&self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
         let mut task = state.get("progress_task");
-        if task && !(task.done()) {
+        if (task && !(task.done())) {
             return;
         }
         // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:161:8)

@@ -10607,7 +10607,7 @@ impl FlowTest {
             self.__base.long_message,
             None,
         );
-        (__xlate_index(&harness.spawned, 0 as i64)).await;
+        (__xlate_index(&(harness.spawned), 0 as i64)).await;
     }
     // UNIMPLEMENTED: return type of `_bot_returning` cannot be determined uniquely from its return statements (tests/test_fast_html.py:218:4)
     pub async fn test_success_posts_result_with_view(&mut self) {
@@ -10665,8 +10665,8 @@ impl FlowTest {
             self.__base.long_message,
             None,
         );
-        let (mut _args, mut kwargs) = __xlate_index(&message.replies, 0 as i64);
-        let mut view = kwargs
+        let (mut _args, mut kwargs) = __xlate_index(&(message.replies), 0 as i64);
+        let mut view = (kwargs)
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view")))
             .clone();
@@ -10710,7 +10710,7 @@ impl FlowTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = kwargs
+        let mut embed = (kwargs)
             .get("embed")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
             .clone();
@@ -10864,10 +10864,10 @@ impl FlowTest {
             };
             harness.spawned.clear();
             (self._run(harness, _FakeInteraction::new(42, 7))).await;
-            let (mut _args, mut kwargs) = __xlate_index(&message.replies, 0 as i64);
+            let (mut _args, mut kwargs) = __xlate_index(&(message.replies), 0 as i64);
             __xlate_assert_is_instance(
                 __xlate_py_from_json(
-                    &(kwargs
+                    &((kwargs)
                         .get("view")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view")))
                         .clone()),
@@ -11045,8 +11045,8 @@ pub fn _find_button(
                 }
             }
         };
-        if getattr(func, "__name__", ()) == name
-            || getattr(getattr(callback, "__func__", ()), "__name__", ()) == name
+        if (getattr(func, "__name__", ()) == name
+            || getattr(getattr(callback, "__func__", ()), "__name__", ()) == name)
         {
             return child;
         }
@@ -11291,10 +11291,10 @@ pub fn _ai_candidate_ids() -> HashSet<String> {
         .all()
         .iter()
         .filter(|spec| {
-            (**spec).surfaces.contains(&"aitools")
+            ((**spec).surfaces.contains(&"aitools")
                 && (**spec).risk.as_str() != "blocked"
                 && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
-                    .contains(&(**spec).id)
+                    .contains(&(**spec).id))
         })
         .map(|spec| ((*spec).id).clone())
         .collect::<std::collections::HashSet<_>>()

@@ -3702,14 +3702,14 @@ pub fn board_png(game: crate::core::game::wirecut::wirecut::WireCutGame) -> Vec<
                         serde_json::to_value(
                             &(format!(
                                 "{}（情報トークン {}）",
-                                labels
+                                (labels)
                                     .get(&(*uid))
                                     .unwrap_or_else(|| __xlate_raise(
                                         "KeyError",
                                         format!("{:?}", (*uid))
                                     ))
                                     .clone(),
-                                game.info_left
+                                (game.info_left)
                                     .get(&(*uid))
                                     .unwrap_or_else(|| __xlate_raise(
                                         "KeyError",
@@ -3797,12 +3797,12 @@ pub fn status_text(game: crate::core::game::wirecut::wirecut::WireCutGame) -> St
             .count() as i64;
         lines.push(format!(
             "{} <@{}>（情報 {}／カット済み {}枚）",
-            labels
+            (labels)
                 .get(&uid)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                 .clone(),
             uid,
-            game.info_left
+            (game.info_left)
                 .get(&uid)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                 .clone(),
@@ -3816,7 +3816,7 @@ pub fn status_text(game: crate::core::game::wirecut::wirecut::WireCutGame) -> St
     if !(game.finished()) {
         lines.push(format!(
             "\n手番は {} <@{}> です。",
-            labels
+            (labels)
                 .get(&game.current())
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.current())))
                 .clone(),
@@ -3881,7 +3881,7 @@ impl TargetView {
                 __XlateSelectOption::new(
                     format!(
                         "{}{}",
-                        labels
+                        (labels)
                             .get(&uid)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                             .clone(),

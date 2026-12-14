@@ -1437,7 +1437,7 @@ pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
     let mut result: Vec<i64> = Vec::<i64>::new();
     if (value.is_array()) {
         for item in value.as_array().unwrap().clone() {
-            if (item.is_boolean()) || !(item.is_boolean() || item.is_i64() || item.is_u64()) {
+            if ((item.is_boolean()) || !(item.is_boolean() || item.is_i64() || item.is_u64())) {
                 continue;
             }
             if !result.contains(
@@ -1467,23 +1467,24 @@ pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
     result
 }
 
-pub fn normalize_settings(mut raw: &Value) -> Value {
+pub fn normalize_settings(raw: &Value) -> Value {
+    let mut raw = raw.clone();
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
-    let mut enabled = __get(&raw, "enabled");
+    let mut enabled = (__get(&raw, "enabled")).clone();
     if !(enabled.is_boolean()) {
-        enabled = true;
+        enabled = serde_json::to_value(&(true)).unwrap();
     }
-    let mut cooldown = __get(&raw, "cooldown_seconds");
-    if (cooldown.is_boolean())
+    let mut cooldown = (__get(&raw, "cooldown_seconds")).clone();
+    if ((cooldown.is_boolean())
         || __xlate_value_compare(
             "not-in",
-            &(cooldown).clone(),
+            &cooldown,
             &serde_json::to_value(&(__data_COOLDOWN_PRESETS())).unwrap(),
-        )
+        ))
     {
-        cooldown = DEFAULT_COOLDOWN_SECONDS;
+        cooldown = serde_json::to_value(&(DEFAULT_COOLDOWN_SECONDS)).unwrap();
     }
     serde_json::Value::Object(
         vec![

@@ -10649,7 +10649,7 @@ impl CogPanelAsyncTest {
             },
             __XlatePyVal::Str(
                 (panel_text(
-                    __xlate_index(&channel.sent, 0 as i64)
+                    __xlate_index(&(channel.sent), 0 as i64)
                         .get("view")
                         .cloned()
                         .unwrap_or(serde_json::Value::Null),
@@ -10679,7 +10679,7 @@ impl CogPanelAsyncTest {
             },
             __XlatePyVal::Str(
                 (panel_text(
-                    __xlate_index(&channel.sent, 0 as i64)
+                    __xlate_index(&(channel.sent), 0 as i64)
                         .get("view")
                         .cloned()
                         .unwrap_or(serde_json::Value::Null),

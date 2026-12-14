@@ -5972,8 +5972,8 @@ pub fn _violations_in_source(src: String, label: String) -> Vec<String> {
             continue;
         }
         let mut func = node.func;
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            || !__data_SEND_EDIT_ATTRS().contains(&func.attr)
+        if (!(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            || !__data_SEND_EDIT_ATTRS().contains(&func.attr))
         {
             continue;
         }
@@ -5984,11 +5984,11 @@ pub fn _violations_in_source(src: String, label: String) -> Vec<String> {
             .map(|kw| (kw.arg, kw.value))
             .collect::<std::collections::HashMap<_, _>>();
         let mut embed_expr = kwargs.get("embed", kwargs.get("embeds"));
-        if embed_expr.is_none() || _is_none(embed_expr) {
+        if (embed_expr.is_none() || _is_none(embed_expr)) {
             continue;
         }
         let mut view_expr = kwargs.get("view");
-        if view_expr.is_some() && _builds_v2_view(view_expr) {
+        if (view_expr.is_some() && _builds_v2_view(view_expr)) {
             found.push(format!(
                 "{}:{} {}() が embed と V2 ビューを同時に渡しています (50035 になります)",
                 label, node.lineno, func.attr

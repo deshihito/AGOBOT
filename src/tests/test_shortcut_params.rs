@@ -7010,12 +7010,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7322,7 +7322,7 @@ impl ShortcutStorageV2Test {
         ))
         .await;
         let mut row = __xlate_index(
-            &crate::core::general::shortcut_settings::for_user(store, 1, 2),
+            &(crate::core::general::shortcut_settings::for_user(store, 1, 2)),
             0 as i64,
         );
         __xlate_assert_eq(
@@ -7359,7 +7359,7 @@ impl ShortcutStorageV2Test {
         ))
         .await;
         row = __xlate_index(
-            &crate::core::general::shortcut_settings::for_user(store, 1, 2),
+            &(crate::core::general::shortcut_settings::for_user(store, 1, 2)),
             0 as i64,
         );
         __xlate_assert_eq(
@@ -7396,7 +7396,7 @@ impl ShortcutStorageV2Test {
         ))
         .await;
         row = __xlate_index(
-            &crate::core::general::shortcut_settings::for_user(store, 1, 2),
+            &(crate::core::general::shortcut_settings::for_user(store, 1, 2)),
             0 as i64,
         );
         __xlate_assert_not_in(
@@ -7995,8 +7995,7 @@ impl ValidateParamsTest {
             "経済".to_string(),
             HashMap::from([(
                 "params".to_string(),
-                serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new())).unwrap(),)))
-                    .unwrap(),
+                (serde_json::to_value(&(ParamSpec::new())).unwrap(),),
             )]),
         );
         __xlate_assert_eq(

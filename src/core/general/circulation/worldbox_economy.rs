@@ -1684,7 +1684,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
             .unwrap();
         }
     }
-    let mut kind = __get(&op, "kind");
+    let mut kind = (__get(&op, "kind")).clone();
     let mut reason = __str_of(&{
         let __v = (__get(&op, "reason")).clone();
         if __truthy(&(__v)) {
@@ -1693,11 +1693,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
             serde_json::Value::String(("unknown").to_string())
         }
     });
-    if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&("earn")).unwrap(),
-    ) {
+    if __xlate_value_compare("==", &kind, &serde_json::to_value(&("earn")).unwrap()) {
         (out)
             .get("earn")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "earn")))
@@ -1716,11 +1712,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
             )),
         )
         .unwrap();
-    } else if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&("spend")).unwrap(),
-    ) {
+    } else if __xlate_value_compare("==", &kind, &serde_json::to_value(&("spend")).unwrap()) {
         (out)
             .get("spend")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "spend")))
@@ -1739,11 +1731,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
             )),
         )
         .unwrap();
-    } else if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&("gamble")).unwrap(),
-    ) {
+    } else if __xlate_value_compare("==", &kind, &serde_json::to_value(&("gamble")).unwrap()) {
         (out)
             .get("spend")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "spend")))
@@ -1903,7 +1891,7 @@ pub fn _now_ms() -> i64 {
 }
 
 pub fn _is_discord_id(value: &Value) -> bool {
-    (value.is_string())
+    ((value.is_string())
         && (!value.as_str().unwrap().to_string().is_empty()
             && value
                 .as_str()
@@ -1914,11 +1902,11 @@ pub fn _is_discord_id(value: &Value) -> bool {
         && {
             let __cmp_0 = ((value.as_str().unwrap().to_string()).chars().count() as i64);
             (5 <= __cmp_0) && (__cmp_0 <= 25)
-        }
+        })
 }
 
 pub fn parse_op(raw: &Value) -> Option<Value> {
-    let mut value = raw;
+    let mut value = (raw).clone();
     if (value.is_string()) {
         {
             __xlate_install_exc_hook();
@@ -1977,22 +1965,22 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
     if !(value.is_object()) {
         return { None };
     }
-    let mut op_id = __get(&value, "id");
-    let mut kind = __get(&value, "kind");
-    let mut discord_id = __get(&value, "discordId");
-    let mut amount = __get(&value, "amount");
-    let mut reason = __get(&value, "reason");
-    let mut created_at = __get(&value, "createdAt");
-    if !(op_id.is_string()) || !(!(op_id.as_str().unwrap().to_string()).is_empty()) {
+    let mut op_id = (__get(&value, "id")).clone();
+    let mut kind = (__get(&value, "kind")).clone();
+    let mut discord_id = (__get(&value, "discordId")).clone();
+    let mut amount = (__get(&value, "amount")).clone();
+    let mut reason = (__get(&value, "reason")).clone();
+    let mut created_at = (__get(&value, "createdAt")).clone();
+    if (!(op_id.is_string()) || !(!(op_id.as_str().unwrap().to_string()).is_empty())) {
         return { None };
     }
     if !__data_OP_KINDS().contains(&kind) {
         return { None };
     }
-    if !(_is_discord_id(discord_id)) {
+    if !(_is_discord_id(&(discord_id))) {
         return { None };
     }
-    if (amount.is_boolean()) || !(amount.is_boolean() || amount.is_i64() || amount.is_u64()) {
+    if ((amount.is_boolean()) || !(amount.is_boolean() || amount.is_i64() || amount.is_u64())) {
         return { None };
     }
     if !({
@@ -2008,19 +1996,19 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
     }) {
         return { None };
     }
-    if !(reason.is_string())
+    if (!(reason.is_string())
         || !({
             let __cmp_6 = ((reason.as_str().unwrap().to_string().trim().to_string())
                 .chars()
                 .count() as i64);
             (1 <= __cmp_6) && (__cmp_6 <= REASON_MAX)
-        })
+        }))
     {
         return { None };
     }
-    if (created_at.is_boolean())
+    if ((created_at.is_boolean())
         || !((created_at.is_boolean() || created_at.is_i64() || created_at.is_u64())
-            || created_at.is_f64())
+            || created_at.is_f64()))
     {
         return { None };
     }
@@ -2066,45 +2054,29 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
             (("status").to_string(), (__get(&value, "status")).clone()),
             (
                 ("createdAt").to_string(),
-                serde_json::to_value(&(__xlate_val_to_i64(created_at))).unwrap(),
+                serde_json::to_value(&(__xlate_val_to_i64(&created_at))).unwrap(),
             ),
         ]
         .into_iter()
         .collect(),
     );
-    if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&("transfer")).unwrap(),
-    ) {
-        let mut to_id = __get(&value, "toDiscordId");
-        if !(_is_discord_id(to_id))
-            || __xlate_value_compare("==", &(to_id).clone(), &(discord_id).clone())
-        {
+    if __xlate_value_compare("==", &kind, &serde_json::to_value(&("transfer")).unwrap()) {
+        let mut to_id = (__get(&value, "toDiscordId")).clone();
+        if (!(_is_discord_id(&(to_id))) || __xlate_value_compare("==", &to_id, &discord_id)) {
             return { None };
         }
         op["toDiscordId"] = serde_json::to_value(&(to_id)).unwrap();
     }
-    if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&("steal")).unwrap(),
-    ) {
-        let mut from_id = __get(&value, "fromDiscordId");
-        if !(_is_discord_id(from_id))
-            || __xlate_value_compare("==", &(from_id).clone(), &(discord_id).clone())
-        {
+    if __xlate_value_compare("==", &kind, &serde_json::to_value(&("steal")).unwrap()) {
+        let mut from_id = (__get(&value, "fromDiscordId")).clone();
+        if (!(_is_discord_id(&(from_id))) || __xlate_value_compare("==", &from_id, &discord_id)) {
             return { None };
         }
         op["fromDiscordId"] = serde_json::to_value(&(from_id)).unwrap();
     }
-    if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&("gamble")).unwrap(),
-    ) {
-        let mut payout = __get(&value, "payout");
-        if (payout.is_boolean()) || !(payout.is_boolean() || payout.is_i64() || payout.is_u64()) {
+    if __xlate_value_compare("==", &kind, &serde_json::to_value(&("gamble")).unwrap()) {
+        let mut payout = (__get(&value, "payout")).clone();
+        if ((payout.is_boolean()) || !(payout.is_boolean() || payout.is_i64() || payout.is_u64())) {
             return { None };
         }
         if !({
@@ -2145,7 +2117,7 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
 pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, Value)> {
     let mut candidates: Vec<(String, Value, i64)> = Vec::<(String, Value, i64)>::new();
     for (key, raw) in records.as_object().unwrap().iter() {
-        let mut value = raw;
+        let mut value = (raw).clone();
         if (value.is_string()) {
             {
                 __xlate_install_exc_hook();
@@ -2176,7 +2148,7 @@ pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, 
                                         || -> Option<Vec<(String, Value)>> {
                                             value = {
                                                 let _ = (());
-                                                &serde_json::Value::Null
+                                                serde_json::Value::Null
                                             };
                                             None
                                         },
@@ -2219,22 +2191,22 @@ pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, 
         ) {
             continue;
         }
-        let mut claim = __get(&value, "claim");
+        let mut claim = (__get(&value, "claim")).clone();
         if (claim.is_object()) {
-            let mut claimed_at = __get(&claim, "at");
-            if ((claimed_at.is_boolean() || claimed_at.is_i64() || claimed_at.is_u64())
+            let mut claimed_at = (__get(&claim, "at")).clone();
+            if (((claimed_at.is_boolean() || claimed_at.is_i64() || claimed_at.is_u64())
                 || claimed_at.is_f64())
-                && (now_ms - __xlate_val_to_i64(claimed_at) as f64) < CLAIM_STALE_SECONDS * 1000.0
+                && (now_ms - __xlate_val_to_i64(&claimed_at) as f64) < CLAIM_STALE_SECONDS * 1000.0)
             {
                 continue;
             }
         }
-        let mut created = __get(&value, "createdAt");
-        let mut sort_key = if ((created.is_boolean() || created.is_i64() || created.is_u64())
+        let mut created = (__get(&value, "createdAt")).clone();
+        let mut sort_key = if (((created.is_boolean() || created.is_i64() || created.is_u64())
             || created.is_f64())
-            && !(created.is_boolean())
+            && !(created.is_boolean()))
         {
-            __xlate_val_to_i64(created)
+            __xlate_val_to_i64(&created)
         } else {
             0
         };

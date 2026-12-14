@@ -4775,10 +4775,10 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
             } else {
                 QUEST_LANGUAGE_COUNTRIES
                     .get(&__xlate_index(
-                        &code
+                        &(code
                             .split(&"-")
                             .map(|__s| __s.to_string())
-                            .collect::<Vec<String>>(),
+                            .collect::<Vec<String>>()),
                         0 as i64,
                     ))
                     .cloned()
@@ -4836,12 +4836,12 @@ impl QuestRegion {
         }
     }
     pub fn available_in(&self, countries: HashSet<String>) -> bool {
-        if !(!(self.include).is_empty()) && !(!(self.exclude).is_empty()) && !(self.is_global) {
+        if (!(!(self.include).is_empty()) && !(!(self.exclude).is_empty()) && !(self.is_global)) {
             return true;
         }
         countries.iter().any(|c| {
-            !self.exclude.contains(&(*c))
-                && (!(!(self.include).is_empty()) || self.include.contains(&(*c)))
+            (!self.exclude.contains(&(*c))
+                && (!(!(self.include).is_empty()) || self.include.contains(&(*c))))
         })
     }
 }
@@ -4929,14 +4929,14 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
         if !(row.is_object()) {
             continue;
         }
-        let mut raw_id = __get(&row, "id");
-        if (raw_id.is_boolean())
+        let mut raw_id = (__get(&row, "id")).clone();
+        if ((raw_id.is_boolean())
             || !(raw_id.is_string() || (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64()))
-            || !(!(__str_of(&raw_id).trim().to_string()).is_empty())
+            || !(!(__str_of(&raw_id).trim().to_string()).is_empty()))
         {
             continue;
         }
-        let mut regions = __get(&row, "regions");
+        let mut regions = (__get(&row, "regions")).clone();
         if (regions.is_array()) {
             let (mut include, mut exclude) = (regions.as_array().unwrap().clone(), vec![]);
         } else if (regions.is_object()) {
@@ -5142,25 +5142,27 @@ impl QuestItem {
 }
 
 pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
-    let mut cfg = if ({
+    let mut cfg = (if ({
         let __v = &(__get(&row, "config"));
         (__v.is_object())
     }) {
         __get(&row, "config")
     } else {
         row
-    };
-    let mut raw_id = {
+    })
+    .clone();
+    let mut raw_id = ({
         let __v = (__get(&row, "id")).clone();
         if __truthy(&(__v)) {
             __v
         } else {
             __get(&cfg, "id")
         }
-    };
-    if (raw_id.is_boolean())
+    })
+    .clone();
+    if ((raw_id.is_boolean())
         || !(raw_id.is_string() || (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64()))
-        || !(!(__str_of(&raw_id).trim().to_string()).is_empty())
+        || !(!(__str_of(&raw_id).trim().to_string()).is_empty()))
     {
         return { None };
     }
@@ -5171,13 +5173,13 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
     ) {
         return { None };
     }
-    let mut features = __get(&cfg, "features");
-    if (features.is_array())
+    let mut features = (__get(&cfg, "features")).clone();
+    if ((features.is_array())
         && features
             .as_array()
             .unwrap()
             .clone()
-            .contains(&(serde_json::to_value(&(21)).unwrap()))
+            .contains(&(serde_json::to_value(&(21)).unwrap())))
     {
         return { None };
     }
@@ -5226,8 +5228,8 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
     let mut names: Vec<String> = Vec::<String>::new();
     let mut reward_type = "";
     for r in rewards {
-        let mut qty = __get(&r, "orb_quantity");
-        if __xlate_value_compare(
+        let mut qty = (__get(&r, "orb_quantity")).clone();
+        if (__xlate_value_compare(
             "==",
             &(__get(&r, "type")).clone(),
             &serde_json::to_value(&(4)).unwrap(),
@@ -5250,10 +5252,10 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
                 } else {
                     __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                 }
-            } > 0)
+            } > 0))
         {
             reward_type = "orbs";
-            if (qty.is_boolean() || qty.is_i64() || qty.is_u64())
+            if ((qty.is_boolean() || qty.is_i64() || qty.is_u64())
                 && !({
                     let _ = &{
                         let __v = &(qty);
@@ -5264,7 +5266,7 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
                         }
                     };
                     false
-                })
+                }))
             {
                 orbs = std::cmp::max(orbs, {
                     let __v = &(qty);
@@ -5275,11 +5277,11 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
                     }
                 });
             }
-        } else if !(!(reward_type).is_empty())
+        } else if (!(!(reward_type).is_empty())
             && __xlate_value_compare("is-not", &(__get(&r, "type")).clone(), &{
                 let _ = (());
                 serde_json::Value::Null
-            })
+            }))
         {
             reward_type = __str_of(&__get(&r, "type"));
         }
@@ -5488,7 +5490,7 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
             if !(row.is_object()) {
                 continue;
             }
-            if ({
+            if (({
                 let __v = &(__get(&row, "config"));
                 (__v.is_object())
             }) || __xlate_value_compare(
@@ -5498,18 +5500,18 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
             ) || ({
                 let __v = &(__get(&row, "messages"));
                 (__v.is_object())
-            }) {
+            })) {
                 let mut converted = _quest_from_discord(&(row));
                 if converted.is_some() {
                     items.push(converted.clone().unwrap().clone());
                 }
                 continue;
             }
-            let mut raw_id = __get(&row, "id");
-            if (raw_id.is_boolean())
+            let mut raw_id = (__get(&row, "id")).clone();
+            if ((raw_id.is_boolean())
                 || !(raw_id.is_string()
                     || (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64()))
-                || !(!(__str_of(&raw_id).trim().to_string()).is_empty())
+                || !(!(__str_of(&raw_id).trim().to_string()).is_empty()))
             {
                 continue;
             }
@@ -6046,7 +6048,7 @@ pub fn get_quest_settings(
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
-    let mut raw_seen = __get(&raw, "seen");
+    let mut raw_seen = (__get(&raw, "seen")).clone();
     let mut seen = if (raw_seen.is_array()) {
         __xlate_slice_vec(
             &raw_seen
@@ -6055,13 +6057,13 @@ pub fn get_quest_settings(
                 .clone()
                 .iter()
                 .filter(|s| {
-                    ({
+                    (({
                         let __v = &(**s);
                         (__v.is_string() || (__v.is_boolean() || __v.is_i64() || __v.is_u64()))
                     }) && !({
                         let __v = &(**s);
                         (__v.is_boolean())
-                    })
+                    }))
                 })
                 .map(|s| __str_of(&(*s)))
                 .collect::<Vec<_>>(),
@@ -6152,7 +6154,7 @@ impl QuestNotifyMessage {
             "### 🎯 新しい Discord Quest".to_string(),
             None,
         ));
-        let mut title = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("(タイトルなし)").is_empty();
+        let mut title = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("(タイトルなし)").is_empty());
         let mut lines = vec![format!("**{}**", title)];
         if !(item.game).is_empty() {
             lines.push(format!(
@@ -6282,7 +6284,7 @@ impl QuestSupportMixin {
     // UNIMPLEMENTED: function `quest_send_manual` has unannotated parameter(s): guild (core/support/quest.py:793:4)
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=QUEST_POLL_SECONDS)` is unsupported by default (core/support/quest.py:814:4)
     pub async fn quest_poll(&self) {
-        if self._quest.is_none() || !(!(_quest_feed_url()).is_empty()) {
+        if (self._quest.is_none() || !(!(_quest_feed_url()).is_empty())) {
             return;
         }
         let mut store: GuildSettings = GuildSettings::__xlate_placeholder();

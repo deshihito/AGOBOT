@@ -6527,7 +6527,7 @@ impl FakeContent {
         }
     }
     pub async fn read(&self, n: i64) -> Vec<u8> {
-        if n.is_none() || n < 0 {
+        if (n.is_none() || n < 0) {
             let mut chunk = __xlate_slice_vec(&self._body, Some(self._offset as i64), None, None);
             self._offset = ((self._body).len() as i64);
             return chunk;

@@ -6606,9 +6606,10 @@ impl PatternTest {
     pub fn test_pattern_shapes(&mut self) {
         for (key, entries) in PATTERNS.iter() {
             let mut n = __xlate_parse_int(&__xlate_index(
-                &key.split(&"x")
+                &(key
+                    .split(&"x")
                     .map(|__s| __s.to_string())
-                    .collect::<Vec<String>>(),
+                    .collect::<Vec<String>>()),
                 0 as i64,
             ));
             for (name, rows) in (entries).iter().cloned() {
@@ -6788,7 +6789,11 @@ impl BoardTest {
         board.set_cell(0, 1, 0);
         for r in 0..5 {
             for c in 0..5 {
-                if __xlate_index(&__xlate_index(&board.puzzle.solution, r as i64), c as i64) == 1 {
+                if __xlate_index(
+                    &(__xlate_index(&(board.puzzle.solution), r as i64)),
+                    c as i64,
+                ) == 1
+                {
                     board.set_cell(r, c, 1);
                 }
             }
@@ -6812,8 +6817,10 @@ impl BoardTest {
                 board.set_cell(
                     r,
                     c,
-                    if __xlate_index(&__xlate_index(&board.puzzle.solution, r as i64), c as i64)
-                        == 1
+                    if __xlate_index(
+                        &(__xlate_index(&(board.puzzle.solution), r as i64)),
+                        c as i64,
+                    ) == 1
                     {
                         1
                     } else {

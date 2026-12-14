@@ -4564,11 +4564,11 @@ pub fn create_bgcut_token(
 
 pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
     let mut key = _bgcut_signing_key();
-    if key.is_none()
+    if (key.is_none()
         || !({
             let _ = &token;
             true
-        })
+        }))
     {
         return { None };
     }
@@ -4576,8 +4576,8 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
         .split(&".")
         .map(|__s| __s.to_string())
         .collect::<Vec<String>>();
-    if ((parts).len() as i64) != 3
-        || __xlate_index(&parts, 0 as i64).as_str() != BG_CUTOUT_TOKEN_VERSION
+    if (((parts).len() as i64) != 3
+        || __xlate_index(&(parts), 0 as i64).as_str() != BG_CUTOUT_TOKEN_VERSION)
     {
         return { None };
     }
@@ -4587,8 +4587,8 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
         precomputed: Some(__xlate_hmac_digest("sha256", &key.clone().unwrap(), &{
             let __s = &format!(
                 "{}.{}",
-                __xlate_index(&parts, 0 as i64),
-                __xlate_index(&parts, 1 as i64)
+                __xlate_index(&(parts), 0 as i64),
+                __xlate_index(&(parts), 1 as i64)
             );
             if !__s.is_ascii() {
                 __xlate_raise(
@@ -4608,9 +4608,9 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                given = _b64url_decode(__xlate_index(&parts, 2 as i64));
+                given = _b64url_decode(__xlate_index(&(parts), 2 as i64));
                 payload = serde_json::from_str::<serde_json::Value>(&__xlate_bytes_decode(
-                    &_b64url_decode(__xlate_index(&parts, 1 as i64)),
+                    &_b64url_decode(__xlate_index(&(parts), 1 as i64)),
                 ))
                 .unwrap();
                 None
@@ -4655,14 +4655,15 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
             return __v;
         }
     }
-    if ((given).len() as i64) != ((expected).len() as i64) || !(given == expected) {
+    if (((given).len() as i64) != ((expected).len() as i64) || !(given == expected)) {
         return { None };
     }
     if !(payload.is_object()) {
         return { None };
     }
-    let mut exp = __get(&payload, "exp");
-    if !((exp.is_boolean() || exp.is_i64() || exp.is_u64()) || exp.is_f64()) || (exp.is_boolean()) {
+    let mut exp = (__get(&payload, "exp")).clone();
+    if (!((exp.is_boolean() || exp.is_i64() || exp.is_u64()) || exp.is_f64()) || (exp.is_boolean()))
+    {
         return { None };
     }
     let mut current = if now.is_none() {
@@ -4673,11 +4674,7 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
     } else {
         now.unwrap()
     };
-    if __xlate_value_compare(
-        "<=",
-        &(exp).clone(),
-        &serde_json::to_value(&(current)).unwrap(),
-    ) {
+    if __xlate_value_compare("<=", &exp, &serde_json::to_value(&(current)).unwrap()) {
         return { None };
     }
     Some(payload)
@@ -4716,7 +4713,7 @@ pub fn _result_record_ok(record: &Value) -> bool {
     ) {
         return false;
     }
-    if !({
+    if (!({
         let __v = &(__get(&record, "format"));
         (__v.is_string())
     }) || !(__truthy(
@@ -4724,10 +4721,10 @@ pub fn _result_record_ok(record: &Value) -> bool {
             .get("format")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "format")))
             .clone()),
-    )) {
+    ))) {
         return false;
     }
-    if !({
+    if (!({
         let __v = &(__get(&record, "filename"));
         (__v.is_string())
     }) || !(__truthy(
@@ -4735,10 +4732,10 @@ pub fn _result_record_ok(record: &Value) -> bool {
             .get("filename")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "filename")))
             .clone()),
-    )) {
+    ))) {
         return false;
     }
-    if !({
+    if (!({
         let __v = &(__get(&record, "data_b64"));
         (__v.is_string())
     }) || !(__truthy(
@@ -4746,12 +4743,12 @@ pub fn _result_record_ok(record: &Value) -> bool {
             .get("data_b64")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "data_b64")))
             .clone()),
-    )) {
+    ))) {
         return false;
     }
-    let mut created = __get(&record, "created_at");
-    if !((created.is_boolean() || created.is_i64() || created.is_u64()) || created.is_f64())
-        || (created.is_boolean())
+    let mut created = (__get(&record, "created_at")).clone();
+    if (!((created.is_boolean() || created.is_i64() || created.is_u64()) || created.is_f64())
+        || (created.is_boolean()))
     {
         return false;
     }
@@ -4769,9 +4766,9 @@ pub fn _result_record_ok(record: &Value) -> bool {
         ]
         .into_iter()
     } {
-        let mut value = __get(&record, field);
-        if !((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64())
-            || (value.is_boolean())
+        let mut value = (__get(&record, field)).clone();
+        if (!((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64())
+            || (value.is_boolean()))
         {
             return false;
         }

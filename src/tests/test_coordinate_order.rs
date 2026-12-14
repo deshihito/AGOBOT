@@ -6573,7 +6573,7 @@ impl MinesweeperOrderTest {
             __xlate_py_builtin(
                 "all",
                 vec![__XlatePyVal::List(
-                    ((__xlate_index(&options, 0 as i64)
+                    ((__xlate_index(&(options), 0 as i64)
                         .iter()
                         .cloned()
                         .map(|label| label.starts_with(&"X=")))
@@ -6590,7 +6590,7 @@ impl MinesweeperOrderTest {
             __xlate_py_builtin(
                 "all",
                 vec![__XlatePyVal::List(
-                    ((__xlate_index(&options, 1 as i64)
+                    ((__xlate_index(&(options), 1 as i64)
                         .iter()
                         .cloned()
                         .map(|label| label.starts_with(&"Y=")))

@@ -8755,7 +8755,7 @@ impl MoneyPanelImageTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut token_row = rows
+        let mut token_row = (rows)
             .get(&crate::core::general::market::market::TOKEN_NAME)
             .unwrap_or_else(|| {
                 __xlate_raise(
@@ -8779,7 +8779,7 @@ impl MoneyPanelImageTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("5").to_string()),
             __xlate_py_from_json(
-                &(rows
+                &((rows)
                     .get("アイテム")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アイテム")))
                     .clone()
@@ -8793,7 +8793,7 @@ impl MoneyPanelImageTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("宝箱 2 個").to_string()),
             __xlate_py_from_json(
-                &(rows
+                &((rows)
                     .get("アイテム")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アイテム")))
                     .clone()
@@ -8806,7 +8806,7 @@ impl MoneyPanelImageTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(rows
+                &((rows)
                     .get("工房")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "工房")))
                     .clone()
@@ -8821,7 +8821,7 @@ impl MoneyPanelImageTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("3 サイクル分").to_string()),
             __xlate_py_from_json(
-                &(rows
+                &((rows)
                     .get("工房")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "工房")))
                     .clone()
@@ -8835,7 +8835,7 @@ impl MoneyPanelImageTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("98,765").to_string()),
             __xlate_py_from_json(
-                &(rows
+                &((rows)
                     .get("宝くじ")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "宝くじ")))
                     .clone()
@@ -8849,7 +8849,7 @@ impl MoneyPanelImageTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("3 枚").to_string()),
             __xlate_py_from_json(
-                &(rows
+                &((rows)
                     .get("宝くじ")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "宝くじ")))
                     .clone()
@@ -8863,7 +8863,7 @@ impl MoneyPanelImageTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("4,321").to_string()),
             __xlate_py_from_json(
-                &(rows
+                &((rows)
                     .get("採掘")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "採掘")))
                     .clone()
@@ -8876,7 +8876,7 @@ impl MoneyPanelImageTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(rows
+                &((rows)
                     .get("編成")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "編成")))
                     .clone()
@@ -8915,7 +8915,7 @@ impl MoneyPanelImageTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &((__xlate_index(&effect_sections, 0 as i64))
+                &((__xlate_index(&(effect_sections), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -9068,7 +9068,7 @@ impl ItemsImageTest {
             ),
             __xlate_py_method(
                 __xlate_py_from_json(
-                    &(fields
+                    &((fields)
                         .get("所持アイテム")
                         .unwrap_or_else(|| {
                             __xlate_raise("KeyError", format!("{:?}", "所持アイテム"))
@@ -9304,7 +9304,7 @@ impl WorkshopImageTest {
                 Some((t, rs))
             })
             .collect::<std::collections::HashMap<_, _>>();
-        let mut machine_rows = by_title
+        let mut machine_rows = (by_title)
             .get("所有加工機")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "所有加工機")))
             .clone();
@@ -9314,18 +9314,18 @@ impl WorkshopImageTest {
             self.__base.long_message,
             None,
         );
-        let mut legacy_line = fields
+        let mut legacy_line = (fields)
             .get("所有加工機")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "所有加工機")))
             .clone()
             .split("\n")[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut tier_rows = by_title
+        let mut tier_rows = (by_title)
             .get("加工機（購入）")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "加工機（購入）")))
             .clone();
-        let mut legacy_tiers = fields
+        let mut legacy_tiers = (fields)
             .get("加工機（購入）")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "加工機（購入）")))
             .clone()
@@ -9580,16 +9580,16 @@ impl LotteryImageTest {
             .collect::<std::collections::HashMap<_, _>>();
         let (mut _hero, mut sections) =
             crate::core::general::circulation::cog::lottery_panel_content(cog, 1);
-        let mut result = sections
+        let mut result = (sections
             .iter()
             .filter_map(|__comp_item| {
                 let (t, rs) = __comp_item.clone();
                 Some((t, rs))
             })
-            .collect::<std::collections::HashMap<_, _>>()
-            .get("前回（第7回）の結果")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "前回（第7回）の結果")))
-            .clone();
+            .collect::<std::collections::HashMap<_, _>>())
+        .get("前回（第7回）の結果")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "前回（第7回）の結果")))
+        .clone();
         let mut legacy_line = fields["前回（第7回）の結果"].split("\n")[(0) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
@@ -9769,7 +9769,7 @@ impl RoleShopImageTest {
             None,
         );
         for row in rows {
-            let mut legacy = fields
+            let mut legacy = (fields)
                 .get(&row.label)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", row.label)))
                 .clone();

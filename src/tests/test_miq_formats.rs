@@ -11862,7 +11862,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 pub fn _font_path() -> Option<String> {
     let mut fonts = crate::core::general::miq::miq::_miq_available_fonts();
     if !(fonts).is_empty() {
-        (__xlate_index(&fonts, 0 as i64)).2
+        (__xlate_index(&(fonts), 0 as i64)).2
     } else {
         {
             let _ = (());
@@ -15259,11 +15259,11 @@ impl MiqLineChainTest {
             })
             .collect::<Vec<_>>();
         for i in 1..count {
-            __xlate_index(&msgs, i as i64).reference = Some(
+            __xlate_index(&(msgs), i as i64).reference = Some(
                 serde_json::to_value(
                     &(_FakeReference::new(
-                        serde_json::to_value(&(__xlate_index(&msgs, i - 1 as i64).id)).unwrap(),
-                        serde_json::to_value(&(__xlate_index(&msgs, i - 1 as i64))).unwrap(),
+                        serde_json::to_value(&(__xlate_index(&(msgs), i - 1 as i64).id)).unwrap(),
+                        serde_json::to_value(&(__xlate_index(&(msgs), i - 1 as i64))).unwrap(),
                         serde_json::Value::Null,
                     )),
                 )
@@ -15276,7 +15276,7 @@ impl MiqLineChainTest {
         let mut msgs = self._build_chain(6);
         let mut chain =
             __xlate_block_on(crate::core::general::miq::miq_line::miq_collect_line_chain(
-                __xlate_index(&msgs, -1 as i64),
+                __xlate_index(&(msgs), -1 as i64),
                 4,
                 (),
             ));
@@ -15348,7 +15348,7 @@ impl MiqLineChainTest {
         let mut msgs = self._build_chain(3);
         let mut chain =
             __xlate_block_on(crate::core::general::miq::miq_line::miq_collect_line_chain(
-                __xlate_index(&msgs, -1 as i64),
+                __xlate_index(&(msgs), -1 as i64),
                 4,
                 (),
             ));
@@ -15941,7 +15941,7 @@ impl MiqBundledOnlyRenderTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::general::miq::miq::_font_covers_japanese(
-                    ((__xlate_index(&fonts, 0 as i64)).2).unwrap(),
+                    ((__xlate_index(&(fonts), 0 as i64)).2).unwrap(),
                 )),
             ),
             self.__base.long_message,
@@ -15950,7 +15950,7 @@ impl MiqBundledOnlyRenderTest {
     }
     pub fn test_unit_chain_covers_japanese_text(&mut self) {
         let mut font_path = (__xlate_index(
-            &crate::core::general::miq::miq::_miq_available_fonts(),
+            &(crate::core::general::miq::miq::_miq_available_fonts()),
             0 as i64,
         ))
         .2;
@@ -15966,7 +15966,7 @@ impl MiqBundledOnlyRenderTest {
     }
     pub fn test_pop_renders_body_and_name(&mut self) {
         let mut font_path = (__xlate_index(
-            &crate::core::general::miq::miq::_miq_available_fonts(),
+            &(crate::core::general::miq::miq::_miq_available_fonts()),
             0 as i64,
         ))
         .2;
@@ -16005,7 +16005,7 @@ impl MiqBundledOnlyRenderTest {
     }
     pub fn test_quote_renders_japanese(&mut self) {
         let mut font_path = (__xlate_index(
-            &crate::core::general::miq::miq::_miq_available_fonts(),
+            &(crate::core::general::miq::miq::_miq_available_fonts()),
             0 as i64,
         ))
         .2;
@@ -16944,7 +16944,7 @@ impl MiqOutputViewTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(__xlate_index(&msg.edits, 0 as i64)
+                &((__xlate_index(&(msg.edits), 0 as i64))
                     .get("attachments")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "attachments")))
                     .clone()),
@@ -17237,13 +17237,13 @@ pub fn main() {
                 let _ = ROOT;
             };
         }
-        let mut _AGO_PRESENT = __data__AGO_DIR().is_dir()
+        let mut _AGO_PRESENT = (__data__AGO_DIR().is_dir()
             && ((__xlate_glob(&__data__AGO_DIR(), &"ago_*.png", false)
                 .iter()
                 .cloned()
                 .collect::<Vec<_>>())
             .len() as i64)
-                == 5;
+                == 5);
         let mut _needs_ago_assets = todo!("UNIMPLEMENTED: unittest.skipUnless() is unsupported");
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);

@@ -6904,12 +6904,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7815,31 +7815,25 @@ impl MetricsTest {
                                         ),
                                         (
                                             "reacted".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (20).to_string(),
-                                                        serde_json::to_value(&(4)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (20).to_string(),
+                                                    serde_json::to_value(&(4)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                         (
                                             "mentioned".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (30).to_string(),
-                                                        serde_json::to_value(&(1)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (30).to_string(),
+                                                    serde_json::to_value(&(1)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                         (
                                             "new_members".to_string(),
@@ -7847,17 +7841,14 @@ impl MetricsTest {
                                         ),
                                         (
                                             "vc_seconds".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (10).to_string(),
-                                                        serde_json::to_value(&(7200)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (10).to_string(),
+                                                    serde_json::to_value(&(7200)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                     ]),
                                 ))
@@ -7889,31 +7880,25 @@ impl MetricsTest {
                                         ),
                                         (
                                             "reacted".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (10).to_string(),
-                                                        serde_json::to_value(&(2)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (10).to_string(),
+                                                    serde_json::to_value(&(2)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                         (
                                             "mentioned".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (30).to_string(),
-                                                        serde_json::to_value(&(2)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (30).to_string(),
+                                                    serde_json::to_value(&(2)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                     ]),
                                 ))
@@ -8059,7 +8044,7 @@ impl MetricsTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_54 = (__xlate_index(&ov.daily, -1 as i64));
+                let __pyt_54 = (__xlate_index(&(ov.daily), -1 as i64));
                 __XlatePyVal::Tuple(vec![
                     {
                         let __pyo_55 = (&__pyt_54.0);

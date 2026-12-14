@@ -2057,7 +2057,7 @@ impl GameLoopMixin {
             })
             .collect::<Vec<_>>()
             .join(" ");
-        let mut is_mokumoku_active = game.alive_players.iter().any(|p| {
+        let mut is_mokumoku_active = (game.alive_players.iter().any(|p| {
             __xlate_value_compare(
                 "==",
                 &(__get(
@@ -2067,7 +2067,7 @@ impl GameLoopMixin {
                 .clone(),
                 &serde_json::to_value(&("もくもく")).unwrap(),
             )
-        }) && game.mokumoku_turns < 3;
+        }) && game.mokumoku_turns < 3);
         let mut roles_list: String = String::new();
         if is_mokumoku_active {
             roles_list = "（もくもくにより非公開）".to_string();
@@ -2219,10 +2219,11 @@ impl GameLoopMixin {
                 }
             } else if __xlate_value_compare("==", &role, &serde_json::to_value(&("貴族")).unwrap())
             {
-                let mut slave_id = __get(
+                let mut slave_id = (__get(
                     &game.kizoku_slave,
                     p.get("id").cloned().unwrap_or(serde_json::Value::Null),
-                );
+                ))
+                .clone();
                 if __truthy(&(slave_id)) {
                     let mut slave_m = channel.guild.get_member(slave_id);
                     let mut name = if slave_m {

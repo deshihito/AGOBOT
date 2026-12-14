@@ -6598,7 +6598,7 @@ impl StoreBasicsTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(entries
+                    &((entries)
                         .get(&555)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 555)))
                         .clone()),

@@ -6549,7 +6549,7 @@ impl GenerateTest {
                 );
                 for r in 0..9 {
                     for c in 0..9 {
-                        if (__xlate_index(&__xlate_index(&puzzle, r as i64), c as i64) != 0) {
+                        if (__xlate_index(&(__xlate_index(&(puzzle), r as i64)), c as i64) != 0) {
                             __xlate_assert_eq(
                                 __xlate_py_subscript(
                                     __xlate_py_subscript(
@@ -6825,7 +6825,8 @@ impl ValidityTest {
             .iter()
             .map(|row| __xlate_slice_vec(&(*row), None, None, None))
             .collect::<Vec<_>>();
-        broken[0 as usize][0 as usize] = __xlate_index(&__xlate_index(&broken, 0 as i64), 1 as i64);
+        broken[0 as usize][0 as usize] =
+            __xlate_index(&(__xlate_index(&(broken), 0 as i64)), 1 as i64);
         __xlate_assert_false(
             __XlatePyVal::Bool((is_complete_and_valid(broken))),
             self.__base.long_message,

@@ -3407,7 +3407,10 @@ impl MajorityFinalResultTest {
             self.__base.long_message,
             Some(format!("{}", "最終結果が1通送られること")),
         );
-        let mut body = format!("{}", __xlate_index(&sent, 0 as i64)["view"].to_components());
+        let mut body = format!(
+            "{}",
+            __xlate_index(&(sent), 0 as i64)["view"].to_components()
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("Alice").to_string()),
             __XlatePyVal::Str((body).to_string()),

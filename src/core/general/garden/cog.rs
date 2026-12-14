@@ -5130,36 +5130,36 @@ impl GardenView {
         let mut status = crate::core::general::garden::garden::plant_status(&(plant), now);
         if status.can_water {
             self._add_button("水やり".to_string(), self._make_water(), false, 1i64);
-        } else if __xlate_value_compare(
+        } else if (__xlate_value_compare(
             "==",
             &(plant)
                 .get("species")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
                 .clone(),
             &serde_json::to_value(&("bonsai")).unwrap(),
-        ) || status.stage != crate::core::general::garden::garden::STAGE_MATURE
+        ) || status.stage != crate::core::general::garden::garden::STAGE_MATURE)
         {
             self._add_button("水やり", self._make_water());
         }
-        if __xlate_value_compare(
+        if (__xlate_value_compare(
             "==",
             &(plant)
                 .get("species")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
                 .clone(),
             &serde_json::to_value(&("grass")).unwrap(),
-        ) && status.stage == crate::core::general::garden::garden::STAGE_MATURE
+        ) && status.stage == crate::core::general::garden::garden::STAGE_MATURE)
         {
             self._add_button("収穫する".to_string(), self._make_harvest(), false, 1i64);
         }
-        if __xlate_value_compare(
+        if (__xlate_value_compare(
             "==",
             &(plant)
                 .get("species")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
                 .clone(),
             &serde_json::to_value(&("tree")).unwrap(),
-        ) && status.stage == crate::core::general::garden::garden::STAGE_MATURE
+        ) && status.stage == crate::core::general::garden::garden::STAGE_MATURE)
         {
             self._add_button(
                 "実を取る".to_string(),
@@ -5168,14 +5168,14 @@ impl GardenView {
                 1i64,
             );
         }
-        if __xlate_value_compare(
+        if (__xlate_value_compare(
             "==",
             &(plant)
                 .get("species")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
                 .clone(),
             &serde_json::to_value(&("bonsai")).unwrap(),
-        ) && status.stage == crate::core::general::garden::garden::STAGE_MATURE
+        ) && status.stage == crate::core::general::garden::garden::STAGE_MATURE)
         {
             self._add_button(
                 "剪定".to_string(),

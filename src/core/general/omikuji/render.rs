@@ -1622,14 +1622,14 @@ pub fn _compose(base: __XlateImage, layer: __XlateImage, accent: (i64, i64, i64)
         &(overlay),
         (0),
         (0),
-        Some(&(__xlate_index(&(layer).split(), 3 as i64))),
+        Some(&(__xlate_index(&((layer).split()), 3 as i64))),
     );
     img
 }
 
 pub fn render_omikuji_png(fortune: crate::core::general::omikuji::fortunes::Fortune) -> Vec<u8> {
     let mut theme = _THEMES.get(&fortune.format).cloned().unwrap_or(
-        _THEMES
+        (_THEMES)
             .get("normal")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
             .clone(),
@@ -1649,7 +1649,7 @@ pub fn render_omikuji_png(fortune: crate::core::general::omikuji::fortunes::Fort
 
 pub fn render_omikuji_gif(fortune: crate::core::general::omikuji::fortunes::Fortune) -> Vec<u8> {
     // PIL import (subset mapped)
-    let mut theme = _THEMES
+    let mut theme = (_THEMES)
         .get("gaming")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gaming")))
         .clone();

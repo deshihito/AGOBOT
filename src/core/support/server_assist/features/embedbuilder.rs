@@ -4135,7 +4135,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
         Some(4000 as i64),
         None,
     );
-    if !(!(title).is_empty()) && !(!(description).is_empty()) {
+    if (!(!(title).is_empty()) && !(!(description).is_empty())) {
         return { None };
     }
     let mut color: Option<i64> = None;
@@ -4365,15 +4365,15 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
 }
 
 pub fn _is_http_url(value: String) -> bool {
-    (value.starts_with(&"http://") || value.starts_with(&"https://"))
-        && ((value).chars().count() as i64) > 10
+    ((value.starts_with(&"http://") || value.starts_with(&"https://"))
+        && ((value).chars().count() as i64) > 10)
 }
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    let mut channel_id = __get(&raw, "channel_id");
+    let mut channel_id = (__get(&raw, "channel_id")).clone();
     let mut templates: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    let mut raw_templates = __get(&raw, "templates");
+    let mut raw_templates = (__get(&raw, "templates")).clone();
     if (raw_templates.is_object()) {
         for (name, spec) in __xlate_slice_vec(
             &raw_templates
@@ -4419,7 +4419,7 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+                    &(if ((channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
                         && !({
                             let _ = &{
                                 let __v = &(channel_id);
@@ -4430,7 +4430,7 @@ pub fn settings(guild_id: i64) -> Value {
                                 }
                             };
                             false
-                        })
+                        }))
                     {
                         serde_json::to_value(
                             &({
@@ -4490,14 +4490,14 @@ pub fn parse_extra_lines(text: String) -> Value {
         if !(!(line).is_empty()) {
             continue;
         }
-        if line.starts_with(&"画像:") || line.starts_with(&"画像：") {
+        if (line.starts_with(&"画像:") || line.starts_with(&"画像：")) {
             extra["image_url"] = serde_json::to_value(
                 &(__xlate_slice_str(&line, Some(3 as i64), None, None)
                     .trim()
                     .to_string()),
             )
             .unwrap();
-        } else if line.starts_with(&"サムネ:") || line.starts_with(&"サムネ：") {
+        } else if (line.starts_with(&"サムネ:") || line.starts_with(&"サムネ：")) {
             extra["thumbnail_url"] = serde_json::to_value(
                 &(__xlate_slice_str(&line, Some(4 as i64), None, None)
                     .trim()
@@ -4517,9 +4517,9 @@ pub fn parse_extra_lines(text: String) -> Value {
                     let __v = (((parts).len() as i64) >= 2).clone();
                     if __v {
                         {
-                            let __v = (__xlate_index(&parts, 0 as i64)).clone();
+                            let __v = (__xlate_index(&(parts), 0 as i64)).clone();
                             if !(__v).is_empty() {
-                                serde_json::to_value(&(__xlate_index(&parts, 1 as i64))).unwrap()
+                                serde_json::to_value(&(__xlate_index(&(parts), 1 as i64))).unwrap()
                             } else {
                                 serde_json::to_value(&(__v)).unwrap()
                             }
@@ -4539,7 +4539,7 @@ pub fn parse_extra_lines(text: String) -> Value {
                                 ("name").to_string(),
                                 serde_json::to_value(
                                     &(__xlate_slice_str(
-                                        &__xlate_index(&parts, 0 as i64),
+                                        &__xlate_index(&(parts), 0 as i64),
                                         None,
                                         Some(256 as i64),
                                         None,
@@ -4551,7 +4551,7 @@ pub fn parse_extra_lines(text: String) -> Value {
                                 ("value").to_string(),
                                 serde_json::to_value(
                                     &(__xlate_slice_str(
-                                        &__xlate_index(&parts, 1 as i64),
+                                        &__xlate_index(&(parts), 1 as i64),
                                         None,
                                         Some(1024 as i64),
                                         None,
@@ -4564,7 +4564,7 @@ pub fn parse_extra_lines(text: String) -> Value {
                                 serde_json::to_value(
                                     &(((parts).len() as i64) >= 3 && {
                                         let __in_lhs =
-                                            __xlate_index(&parts, 2 as i64).to_lowercase();
+                                            __xlate_index(&(parts), 2 as i64).to_lowercase();
                                         let __in_t = ("inline".to_string(), "横並び".to_string());
                                         __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
                                     }),

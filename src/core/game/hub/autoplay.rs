@@ -2280,7 +2280,7 @@ pub fn _extract_answer(data: &Value) -> Value {
     }
     if (data.is_array()) {
         return (if !(data.as_array().unwrap().clone()).is_empty() {
-            _extract_answer(&(__xlate_index(&data.as_array().unwrap().clone(), 0 as i64)))
+            _extract_answer(&(__xlate_index(&(data.as_array().unwrap().clone()), 0 as i64)))
         } else {
             {
                 let _ = (());
@@ -2293,10 +2293,10 @@ pub fn _extract_answer(data: &Value) -> Value {
 }
 
 pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
-    if __xlate_value_compare("is", &(answer).clone(), &{
+    if (__xlate_value_compare("is", &(answer).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) || (answer.is_boolean())
+    }) || (answer.is_boolean()))
     {
         return (false, {
             let _ = (());
@@ -2322,7 +2322,7 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
             } {
                 (
                     true,
-                    __xlate_index(&legal_actions, {
+                    __xlate_index(&(legal_actions), {
                         let __v = &(answer);
                         if let Some(__b) = __v.as_bool() {
                             __b as i64
@@ -2356,7 +2356,7 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
     if labels.contains(&(text)) {
         return (
             true,
-            __xlate_index(&legal_actions, {
+            __xlate_index(&(legal_actions), {
                 let __v = text;
                 match labels.iter().position(|__x| __x == &__v) {
                     Some(__p) => __p as i64,
@@ -2365,17 +2365,17 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
             } as i64),
         );
     }
-    if (!text.is_empty() && text.chars().all(|__c| __c.is_numeric())) && {
+    if ((!text.is_empty() && text.chars().all(|__c| __c.is_numeric())) && {
         let __cmp_2 = __xlate_parse_int(&text);
         (0 <= __cmp_2) && (__cmp_2 < ((legal_actions).len() as i64))
-    } {
+    }) {
         return (
             true,
-            __xlate_index(&legal_actions, __xlate_parse_int(&text) as i64),
+            __xlate_index(&(legal_actions), __xlate_parse_int(&text) as i64),
         );
     }
     let mut head = __xlate_index(
-        &{
+        &({
             let __m = 1;
             if __m < 0 {
                 text.split(&":")
@@ -2386,18 +2386,18 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
                     .map(|__s| __s.to_string())
                     .collect::<Vec<String>>()
             }
-        },
+        }),
         0 as i64,
     )
     .trim()
     .to_string();
-    if text.contains(":") && (!head.is_empty() && head.chars().all(|__c| __c.is_numeric())) && {
+    if (text.contains(":") && (!head.is_empty() && head.chars().all(|__c| __c.is_numeric())) && {
         let __cmp_3 = __xlate_parse_int(&head);
         (0 <= __cmp_3) && (__cmp_3 < ((legal_actions).len() as i64))
-    } {
+    }) {
         return (
             true,
-            __xlate_index(&legal_actions, __xlate_parse_int(&head) as i64),
+            __xlate_index(&(legal_actions), __xlate_parse_int(&head) as i64),
         );
     }
     (false, {
@@ -2470,14 +2470,14 @@ pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
                 return __v;
             }
         }
-    } else if __xlate_value_compare("is-not", &(fallback).clone(), &{
+    } else if (__xlate_value_compare("is-not", &(fallback).clone(), &{
         let _ = (());
         serde_json::Value::Null
     }) && __xlate_value_compare(
         "in",
         &(fallback).clone(),
         &serde_json::to_value(&(legal_actions)).unwrap(),
-    ) {
+    )) {
         return (fallback).clone();
     }
     __xlate_with_global_random(|__r| __r.choice(&legal_actions.iter().cloned().collect::<Vec<_>>()))
@@ -2520,7 +2520,7 @@ pub async fn choose_action_detailed(
     }
     if ((legal).len() as i64) == 1 {
         return AutoplayResult::new(
-            &(__xlate_index(&legal, 0 as i64)),
+            &(__xlate_index(&(legal), 0 as i64)),
             SOURCE_FALLBACK.to_string(),
             "".to_string(),
         );
@@ -2554,7 +2554,7 @@ pub async fn choose_action_detailed(
                         let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<AutoplayResult> {
                                 return Some(AutoplayResult::new(
-                                    &(__xlate_index(&legal, 0 as i64)),
+                                    &(__xlate_index(&(legal), 0 as i64)),
                                     SOURCE_FALLBACK.to_string(),
                                     "".to_string(),
                                 ));

@@ -6964,7 +6964,7 @@ impl UnoFlowTest {
     ) -> crate::core::game::uno::cog::UnoGame {
         let mut game = crate::core::game::uno::cog::UnoGame::new(
             self.channel.id,
-            __xlate_index(&self.players, 0 as i64).id,
+            __xlate_index(&(self.players), 0 as i64).id,
         );
         game.players = {
             let __src: Vec<Option<Value>> = (self
@@ -7011,9 +7011,10 @@ impl UnoFlowTest {
         game.current_color = Some(
             serde_json::to_value(
                 &(__xlate_index(
-                    &top.split(&"の")
+                    &(top
+                        .split(&"の")
                         .map(|__s| __s.to_string())
-                        .collect::<Vec<String>>(),
+                        .collect::<Vec<String>>()),
                     0 as i64,
                 )),
             )
@@ -7034,8 +7035,8 @@ impl UnoFlowTest {
             .walk_children()
             .into_iter()
             .filter(|s| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && s.options.into_iter().any(|o| (*o).value == value)
+                (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && s.options.into_iter().any(|o| (*o).value == value))
             })
             .map(|s| s)
             .next()
@@ -7056,7 +7057,7 @@ impl UnoFlowTest {
         inter
     }
     pub fn current(&mut self, game: crate::core::game::uno::cog::UnoGame) -> Value {
-        __xlate_index(&game.players, game.current_player_idx as i64)
+        __xlate_index(&(game.players), game.current_player_idx as i64)
     }
     pub async fn test_wild_color_survives_draw_and_pass(&mut self) {
         let mut game = self.new_game(
@@ -7070,7 +7071,7 @@ impl UnoFlowTest {
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
         (self.select(
             game,
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             "Wild".to_string(),
         ))
         .await;
@@ -7078,7 +7079,7 @@ impl UnoFlowTest {
             game.active_view,
             "blue",
             FakeInteraction::new(
-                __xlate_index(&self.players, 0 as i64),
+                __xlate_index(&(self.players), 0 as i64),
                 serde_json::to_value(&(self.channel)).unwrap(),
                 {
                     let _ = (());
@@ -7108,7 +7109,7 @@ impl UnoFlowTest {
         );
         (self.select(
             game,
-            __xlate_index(&self.players, 1 as i64),
+            __xlate_index(&(self.players), 1 as i64),
             "DRAW_PASS".to_string(),
         ))
         .await;
@@ -7158,7 +7159,7 @@ impl UnoFlowTest {
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
         (self.select(
             game,
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             "Wild".to_string(),
         ))
         .await;
@@ -7213,7 +7214,7 @@ impl UnoFlowTest {
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             serde_json::to_value(&(self.channel)).unwrap(),
             {
                 let _ = (());
@@ -7364,7 +7365,7 @@ impl UnoFlowTest {
         );
         (self.select(
             game,
-            __xlate_index(&self.players, 2 as i64),
+            __xlate_index(&(self.players), 2 as i64),
             "赤の6".to_string(),
         ))
         .await;
@@ -7422,7 +7423,7 @@ impl UnoFlowTest {
             None,
         );
         inter = FakeInteraction::new(
-            __xlate_index(&self.players, 2 as i64),
+            __xlate_index(&(self.players), 2 as i64),
             serde_json::to_value(&(self.channel)).unwrap(),
             {
                 let _ = (());
@@ -7458,7 +7459,7 @@ impl UnoFlowTest {
         };
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         inter = FakeInteraction::new(
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             serde_json::to_value(&(self.channel)).unwrap(),
             {
                 let _ = (());
@@ -7511,7 +7512,7 @@ impl UnoFlowTest {
         );
     }
     pub async fn test_cancelled_recruit_does_not_start(&mut self) {
-        let mut host = __xlate_index(&self.players, 0 as i64);
+        let mut host = __xlate_index(&(self.players), 0 as i64);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_uno_flow.py:138:8)
     }
     pub async fn test_many_playable_cards_fit_in_selects(&mut self) {
@@ -7675,7 +7676,7 @@ impl UnoFlowTest {
         );
         (self.select(
             game,
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             "赤の1".to_string(),
         ))
         .await;
@@ -7719,7 +7720,7 @@ impl UnoFlowTest {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             serde_json::to_value(&(self.channel)).unwrap(),
             {
                 let _ = (());

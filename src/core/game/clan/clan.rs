@@ -2349,7 +2349,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn level_for(mut points: i64) -> i64 {
     points = ((points) as i64);
-    let mut level = (__xlate_index(&__data_LEVEL_TABLE(), 0 as i64)).0;
+    let mut level = (__xlate_index(&(__data_LEVEL_TABLE()), 0 as i64)).0;
     for (lv, required, _cap) in __data_LEVEL_TABLE() {
         if points >= required {
             level = lv;
@@ -2365,7 +2365,7 @@ pub fn member_cap_for(points: i64) -> i64 {
             return cap;
         }
     }
-    (__xlate_index(&__data_LEVEL_TABLE(), 0 as i64)).2
+    (__xlate_index(&(__data_LEVEL_TABLE()), 0 as i64)).2
 }
 
 pub fn next_level_requirement(points: i64) -> Option<i64> {
@@ -2463,15 +2463,15 @@ pub fn _clean_stats(raw: &Value) -> HashMap<String, i64> {
             let __t = (ACTIVITIES);
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let mut value = __get(&raw, activity);
-            if (value.is_boolean() || value.is_i64() || value.is_u64()) && {
+            let mut value = (__get(&raw, activity)).clone();
+            if ((value.is_boolean() || value.is_i64() || value.is_u64()) && {
                 let __v = &(value);
                 if let Some(__b) = __v.as_bool() {
                     __b as i64
                 } else {
                     __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                 }
-            } > 0
+            } > 0)
             {
                 stats.insert(activity.to_string(), {
                     let __v = &(value);
@@ -2492,20 +2492,20 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut clans = __get(&raw, "clans");
+    let mut clans = (__get(&raw, "clans")).clone();
     if (clans.is_object()) {
         for (clan_id, entry) in clans.as_object().unwrap().iter() {
             if !(entry.is_object()) {
                 continue;
             }
-            let mut members_raw = __get(&entry, "members");
+            let mut members_raw = (__get(&entry, "members")).clone();
             let mut members: Value = serde_json::Value::Object(vec![].into_iter().collect());
             if (members_raw.is_object()) {
                 for (uid, member) in members_raw.as_object().unwrap().iter() {
                     if !(member.is_object()) {
                         continue;
                     }
-                    let mut points = __get(&member, "points");
+                    let mut points = (__get(&member, "points")).clone();
                     members[format!("{}", uid)] = serde_json::to_value(
                         &(serde_json::Value::Object(
                             vec![
@@ -2526,7 +2526,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 (
                                     ("points").to_string(),
                                     serde_json::to_value(
-                                        &(if (points.is_boolean()
+                                        &(if ((points.is_boolean()
                                             || points.is_i64()
                                             || points.is_u64())
                                             && {
@@ -2538,7 +2538,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                         __v.as_u64().unwrap() as i64
                                                     })
                                                 }
-                                            } > 0
+                                            } > 0)
                                         {
                                             serde_json::to_value(
                                                 &(({
@@ -2583,8 +2583,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                     }
                 }),
             ) {
-                let mut total = __get(&entry, "total_points");
-                let mut announced = __get(&entry, "level_announced");
+                let mut total = (__get(&entry, "total_points")).clone();
+                let mut announced = (__get(&entry, "level_announced")).clone();
                 (state)
                     .get("clans")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clans")))
@@ -2637,7 +2637,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                             (
                                 ("total_points").to_string(),
                                 serde_json::to_value(
-                                    &(if (total.is_boolean() || total.is_i64() || total.is_u64())
+                                    &(if ((total.is_boolean() || total.is_i64() || total.is_u64())
                                         && {
                                             let __v = &(total);
                                             if let Some(__b) = __v.as_bool() {
@@ -2646,7 +2646,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                 __v.as_i64()
                                                     .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                             }
-                                        } > 0
+                                        } > 0)
                                     {
                                         (({
                                             let __v = &(total);
@@ -2699,7 +2699,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                             (
                                 ("level_announced").to_string(),
                                 serde_json::to_value(
-                                    &(if (announced.is_boolean()
+                                    &(if ((announced.is_boolean()
                                         || announced.is_i64()
                                         || announced.is_u64())
                                         && {
@@ -2710,7 +2710,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                                 __v.as_i64()
                                                     .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                             }
-                                        } > 0
+                                        } > 0)
                                     {
                                         serde_json::to_value(
                                             &(({
@@ -2741,10 +2741,10 @@ pub fn _clean_state(raw: &Value) -> Value {
             }
         }
     }
-    let mut user_clan = __get(&raw, "user_clan");
+    let mut user_clan = (__get(&raw, "user_clan")).clone();
     if (user_clan.is_object()) {
         for (uid, clan_id) in user_clan.as_object().unwrap().iter() {
-            if __xlate_value_compare(
+            if (__xlate_value_compare(
                 "in",
                 &serde_json::to_value(&(__str_of(&clan_id))).unwrap(),
                 &(state)
@@ -2766,7 +2766,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 .get("members")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "members")))
                 .clone(),
-            ) {
+            )) {
                 (state)
                     .get("user_clan")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_clan")))
@@ -2775,15 +2775,15 @@ pub fn _clean_state(raw: &Value) -> Value {
             }
         }
     }
-    let mut next_id = __get(&raw, "next_id");
-    if (next_id.is_boolean() || next_id.is_i64() || next_id.is_u64()) && {
+    let mut next_id = (__get(&raw, "next_id")).clone();
+    if ((next_id.is_boolean() || next_id.is_i64() || next_id.is_u64()) && {
         let __v = &(next_id);
         if let Some(__b) = __v.as_bool() {
             __b as i64
         } else {
             __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
         }
-    } > 0
+    } > 0)
     {
         state["next_id"] = serde_json::to_value(
             &({
@@ -2797,14 +2797,14 @@ pub fn _clean_state(raw: &Value) -> Value {
         )
         .unwrap();
     }
-    let mut cooldowns = __get(&raw, "cooldowns");
+    let mut cooldowns = (__get(&raw, "cooldowns")).clone();
     if (cooldowns.is_object()) {
         for (uid, entry) in cooldowns.as_object().unwrap().iter() {
-            if (entry.is_object())
+            if ((entry.is_object())
                 && ({
                     let __v = &(__get(&entry, "until"));
                     (__v.is_string())
-                })
+                }))
             {
                 (state)
                     .get("cooldowns")
@@ -2845,7 +2845,7 @@ pub fn _clean_state(raw: &Value) -> Value {
             }
         }
     }
-    let mut bonus_claims = __get(&raw, "bonus_claims");
+    let mut bonus_claims = (__get(&raw, "bonus_claims")).clone();
     if (bonus_claims.is_object()) {
         for (uid, day) in bonus_claims.as_object().unwrap().iter() {
             if (day.is_string()) {

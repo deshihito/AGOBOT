@@ -2272,7 +2272,7 @@ pub fn _safe_name(name: String) -> String {
     .map(|__c| __c.to_string())
     {
         let mut o = __xlate_ord(&ch);
-        if o >= 126976
+        if (o >= 126976
             || {
                 let __cmp_0 = o;
                 (8592 <= __cmp_0) && (__cmp_0 <= 11263)
@@ -2282,7 +2282,7 @@ pub fn _safe_name(name: String) -> String {
                 let __in_t = (8205, 65039, 65038);
                 __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
             }
-            || o < 32
+            || o < 32)
         {
             continue;
         }
@@ -2444,28 +2444,28 @@ pub fn _oval_layer(w: i64, h: i64, card: String, color: (i64, i64, i64)) -> __Xl
         ];
         let mut boxes = vec![
             (
-                __xlate_index(&r#box, 0 as i64),
-                __xlate_index(&r#box, 1 as i64),
+                __xlate_index(&(r#box), 0 as i64),
+                __xlate_index(&(r#box), 1 as i64),
                 cx,
                 cy,
             ),
             (
                 cx,
-                __xlate_index(&r#box, 1 as i64),
-                __xlate_index(&r#box, 2 as i64),
+                __xlate_index(&(r#box), 1 as i64),
+                __xlate_index(&(r#box), 2 as i64),
                 cy,
             ),
             (
-                __xlate_index(&r#box, 0 as i64),
+                __xlate_index(&(r#box), 0 as i64),
                 cy,
                 cx,
-                __xlate_index(&r#box, 3 as i64),
+                __xlate_index(&(r#box), 3 as i64),
             ),
             (
                 cx,
                 cy,
-                __xlate_index(&r#box, 2 as i64),
-                __xlate_index(&r#box, 3 as i64),
+                __xlate_index(&(r#box), 2 as i64),
+                __xlate_index(&(r#box), 3 as i64),
             ),
         ];
         for (quad_box, quad_color) in boxes
@@ -2505,7 +2505,7 @@ pub fn draw_card(
         _s(((h) as f64)),
     );
     let (mut color_name, mut value) = parse_card(card);
-    let mut base = if back || color_name.is_none() {
+    let mut base = if (back || color_name.is_none()) {
         WILD_BASE
     } else {
         CARD_COLORS

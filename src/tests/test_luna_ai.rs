@@ -13244,7 +13244,7 @@ impl LunaSettingsStoreTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (features
+                ((features)
                     .get("luna_ai")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "luna_ai")))
                     .clone()
@@ -13447,7 +13447,7 @@ impl LunaSettingsStoreTest {
             .iter()
             .map(|spec| (((*spec).id).clone(), (*spec)))
             .collect::<std::collections::HashMap<_, _>>();
-        let mut spec = specs
+        let mut spec = (specs)
             .get("support:assist_luna_ai")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "support:assist_luna_ai")))
             .clone();
@@ -16630,7 +16630,7 @@ impl SendSanitizeTest {
             serde_json::to_value(&(10)).unwrap(),
         )]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:867:8)
-        let mut sent = (__xlate_index(&webhook.sent, 0 as i64))
+        let mut sent = (__xlate_index(&(webhook.sent), 0 as i64))
             .get("content")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "content")))
             .clone();
@@ -17046,7 +17046,7 @@ impl LoadingPlaceholderTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((__xlate_index(&channel.messages, 0 as i64).deleted)),
+            __XlatePyVal::Bool((__xlate_index(&(channel.messages), 0 as i64).deleted)),
             self.__base.long_message,
             None,
         );
@@ -17081,7 +17081,7 @@ impl LoadingPlaceholderTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((__xlate_index(&channel.messages, 0 as i64).deleted)),
+            __XlatePyVal::Bool((__xlate_index(&(channel.messages), 0 as i64).deleted)),
             self.__base.long_message,
             None,
         );
@@ -18497,7 +18497,7 @@ impl SarashinaTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut sent = __xlate_index(&FakeSarashinaSession::__classvar_captured(), 0 as i64);
+        let mut sent = __xlate_index(&(FakeSarashinaSession::__classvar_captured()), 0 as i64);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(sent)),
@@ -18811,7 +18811,7 @@ impl SarashinaTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((__xlate_index(&channel.messages, 0 as i64).deleted)),
+            __XlatePyVal::Bool((__xlate_index(&(channel.messages), 0 as i64).deleted)),
             self.__base.long_message,
             None,
         );
@@ -19615,7 +19615,7 @@ impl DeepaiTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((__xlate_index(&channel.messages, 0 as i64).deleted)),
+            __XlatePyVal::Bool((__xlate_index(&(channel.messages), 0 as i64).deleted)),
             self.__base.long_message,
             None,
         );

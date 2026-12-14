@@ -8834,8 +8834,8 @@ pub fn entry(overrides: HashMap<String, Value>) -> Value {
                 ("votes").to_string(),
                 serde_json::to_value(
                     &(vec![
-                        serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                        serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
+                        Vec::<serde_json::Value>::new(),
+                        Vec::<serde_json::Value>::new(),
                     ]),
                 )
                 .unwrap(),
@@ -9207,19 +9207,13 @@ impl PollTest {
         let mut embed = crate::core::support::server_assist::features::polls::build_embed(
             &(entry(HashMap::from([(
                 "votes".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(
-                            &(vec![
-                                serde_json::to_value(&(1)).unwrap(),
-                                serde_json::to_value(&(2)).unwrap(),
-                            ]),
-                        )
-                        .unwrap(),
-                        serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap()])).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                vec![
+                    vec![
+                        serde_json::to_value(&(1)).unwrap(),
+                        serde_json::to_value(&(2)).unwrap(),
+                    ],
+                    vec![serde_json::to_value(&(3)).unwrap()],
+                ],
             )]))),
         );
         __xlate_assert_eq(
@@ -9234,7 +9228,7 @@ impl PollTest {
         __xlate_assert_true(
             __xlate_py_method(
                 __xlate_py_from_json(
-                    &(__xlate_index(&embed.fields, 0 as i64)
+                    &(__xlate_index(&(embed.fields), 0 as i64)
                         .get("value")
                         .cloned()
                         .unwrap_or(serde_json::Value::Null)),
@@ -9248,7 +9242,7 @@ impl PollTest {
         __xlate_assert_true(
             __xlate_py_method(
                 __xlate_py_from_json(
-                    &(__xlate_index(&embed.fields, 1 as i64)
+                    &(__xlate_index(&(embed.fields), 1 as i64)
                         .get("value")
                         .cloned()
                         .unwrap_or(serde_json::Value::Null)),
@@ -9628,25 +9622,19 @@ impl PollTest {
             &(entry(HashMap::from([
                 (
                     "options".to_string(),
-                    serde_json::to_value(
-                        &(vec![
-                            serde_json::Value::String(("A").to_string()),
-                            serde_json::Value::String(("B").to_string()),
-                            serde_json::Value::String(("C").to_string()),
-                        ]),
-                    )
-                    .unwrap(),
+                    vec![
+                        serde_json::Value::String(("A").to_string()),
+                        serde_json::Value::String(("B").to_string()),
+                        serde_json::Value::String(("C").to_string()),
+                    ],
                 ),
                 (
                     "votes".to_string(),
-                    serde_json::to_value(
-                        &(vec![
-                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                            serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                        ]),
-                    )
-                    .unwrap(),
+                    vec![
+                        Vec::<serde_json::Value>::new(),
+                        Vec::<serde_json::Value>::new(),
+                        Vec::<serde_json::Value>::new(),
+                    ],
                 ),
                 (
                     "multiple".to_string(),
@@ -10343,13 +10331,10 @@ impl PollTest {
             500,
             &(entry(HashMap::from([(
                 "votes".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(vec![serde_json::to_value(&(2)).unwrap()])).unwrap(),
-                        serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                vec![
+                    vec![serde_json::to_value(&(2)).unwrap()],
+                    Vec::<serde_json::Value>::new(),
+                ],
             )]))),
         ))
         .await;
@@ -10424,13 +10409,10 @@ impl PollTest {
             500,
             &(entry(HashMap::from([(
                 "votes".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(vec![serde_json::to_value(&(2)).unwrap()])).unwrap(),
-                        serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                vec![
+                    vec![serde_json::to_value(&(2)).unwrap()],
+                    Vec::<serde_json::Value>::new(),
+                ],
             )]))),
         ))
         .await;

@@ -5024,7 +5024,13 @@ pub fn is_kana_word(text: String) -> bool {
         .trim()
         .to_string(),
     );
-    ((t).chars().count() as i64) >= 2 && t.chars().map(|__c| __c.to_string()).all(|c| { let __cmp_1 = (*c); ("ぁ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ゖ") } || (*c).as_str() == "ー")
+    (((t).chars().count() as i64) >= 2
+        && t.chars().map(|__c| __c.to_string()).all(|c| {
+            ({
+                let __cmp_1 = (*c);
+                ("ぁ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ゖ")
+            } || (*c).as_str() == "ー")
+        }))
 }
 
 pub fn normalize(text: String) -> String {
@@ -5047,21 +5053,21 @@ pub fn normalize(text: String) -> String {
             if {
                 let __v = (out).clone();
                 if !(__v).is_empty() {
-                    VOWELS.get(&__xlate_index(&out, -1 as i64)).is_some()
+                    VOWELS.get(&__xlate_index(&(out), -1 as i64)).is_some()
                 } else {
                     __v
                 }
             } {
                 out.push(
                     (VOWELS)
-                        .get((__xlate_index(&out, -1 as i64)) as usize)
+                        .get((__xlate_index(&(out), -1 as i64)) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
                         .clone(),
                 );
             } else if !(out).is_empty() {
-                out.push(__xlate_index(&out, -1 as i64));
+                out.push(__xlate_index(&(out), -1 as i64));
             }
             continue;
         }
@@ -5204,7 +5210,7 @@ impl ShiritoriGame {
             return { None };
         }
         let mut uid = __xlate_index(
-            &alive,
+            &(alive),
             __xlate_value_binop(
                 "%",
                 &(self.turn_index).unwrap_or(serde_json::Value::Null),
@@ -5282,7 +5288,7 @@ impl JoinView {
         let mut __this = Self::__xlate_placeholder();
         // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/shiritori/cog.py:175:8)
         // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/shiritori/cog.py:175:8)
-        let mut host = __get(&game.players, game.host_id);
+        let mut host = (__get(&game.players, game.host_id)).clone();
         __this.__base = LobbyView::new(
             ("お題しりとり 参加者募集").to_string(),
             host,

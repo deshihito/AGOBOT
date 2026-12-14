@@ -8166,7 +8166,7 @@ impl ParseYoutubeLiveTest {
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((__xlate_index(&items, 0 as i64).live)),
+            __XlatePyVal::Bool((__xlate_index(&(items), 0 as i64).live)),
             self.__base.long_message,
             None,
         );
@@ -8180,7 +8180,7 @@ impl ParseYoutubeLiveTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((__xlate_index(&items, 0 as i64).live)),
+            __XlatePyVal::Bool((__xlate_index(&(items), 0 as i64).live)),
             self.__base.long_message,
             None,
         );

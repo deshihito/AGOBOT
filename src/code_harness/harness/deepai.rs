@@ -2417,9 +2417,9 @@ impl DeepAIClient {
         (status, body)
     }
     pub fn catalog(&mut self, refresh: bool) -> Vec<Value> {
-        if self._catalog.is_none() || refresh {
+        if (self._catalog.is_none() || refresh) {
             let (mut status, mut body) = self._request("/models".to_string(), { None }, { None });
-            if status != 200 || !(body.is_object()) {
+            if (status != 200 || !(body.is_object())) {
                 __xlate_raise(
                     "DeepAIError|RuntimeError|Exception",
                     format!("{}", format!("model catalog fetch failed: HTTP {}", status)),
@@ -2672,12 +2672,12 @@ impl DeepAIClient {
     ) -> Value {
         self.ensure_free(model);
         max_tokens = Some(self.resolve_max_tokens(model, messages, max_tokens));
-        if !(!(messages).is_empty())
+        if (!(!(messages).is_empty())
             || __xlate_value_compare(
                 "not-in",
-                &(__get(&__xlate_index(&messages, 0 as i64), "role")).clone(),
+                &(__get(&__xlate_index(&(messages), 0 as i64), "role")).clone(),
                 &serde_json::to_value(&(("system".to_string(), "developer".to_string()))).unwrap(),
-            )
+            ))
         {
             messages = (vec![serde_json::Value::Object(
                 vec![
@@ -2757,7 +2757,7 @@ impl DeepAIClient {
                 ),
             );
         }
-        if status != 200 || !(body.is_object()) {
+        if (status != 200 || !(body.is_object())) {
             __xlate_raise(
                 "DeepAIError|RuntimeError|Exception",
                 format!(
@@ -3089,7 +3089,7 @@ impl FakeDeepAIClient {
         self.catalog()
     }
     pub fn ensure_free(&self, model: String) {
-        if model.as_str() != "fake-1" && !(!(model).is_empty()) {
+        if (model.as_str() != "fake-1" && !(!(model).is_empty())) {
             __xlate_raise(
                 "NotFreeModelError|DeepAIError|RuntimeError|Exception",
                 format!("{}", "fake client only serves fake-1"),

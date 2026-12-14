@@ -2403,15 +2403,15 @@ pub async fn record_draw(g: ChessGame) -> String {
     if g.mode.as_str() == "cpu" {
         return "".to_string();
     }
-    let mut white = __get(&g.players, "white");
-    let mut black = __get(&g.players, "black");
-    if __xlate_value_compare("is", &(white).clone(), &{
+    let mut white = (__get(&g.players, "white")).clone();
+    let mut black = (__get(&g.players, "black")).clone();
+    if (__xlate_value_compare("is", &white, &{
         let _ = (());
         serde_json::Value::Null
-    }) || __xlate_value_compare("is", &(black).clone(), &{
+    }) || __xlate_value_compare("is", &black, &{
         let _ = (());
         serde_json::Value::Null
-    }) {
+    })) {
         return "".to_string();
     }
     let mut result = crate::core::game::hub::elo::record_draw_safely(
@@ -2447,34 +2447,22 @@ pub fn __data_DIRECTIONS() -> &'static Value {
                     ("B").to_string(),
                     serde_json::to_value(
                         &((
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(1)).unwrap(),
-                                    serde_json::to_value(&(1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(1)).unwrap(),
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                    serde_json::to_value(&(1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
+                            (
+                                serde_json::to_value(&(1)).unwrap(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(1)).unwrap(),
+                                serde_json::to_value(&(-1)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(-1)).unwrap(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(-1)).unwrap(),
+                                serde_json::to_value(&(-1)).unwrap(),
+                            ),
                         )),
                     )
                     .unwrap(),
@@ -2483,34 +2471,22 @@ pub fn __data_DIRECTIONS() -> &'static Value {
                     ("R").to_string(),
                     serde_json::to_value(
                         &((
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(1)).unwrap(),
-                                    serde_json::to_value(&(0)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                    serde_json::to_value(&(0)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(0)).unwrap(),
-                                    serde_json::to_value(&(1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(0)).unwrap(),
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
+                            (
+                                serde_json::to_value(&(1)).unwrap(),
+                                serde_json::to_value(&(0)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(-1)).unwrap(),
+                                serde_json::to_value(&(0)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(0)).unwrap(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(0)).unwrap(),
+                                serde_json::to_value(&(-1)).unwrap(),
+                            ),
                         )),
                     )
                     .unwrap(),
@@ -2519,62 +2495,38 @@ pub fn __data_DIRECTIONS() -> &'static Value {
                     ("Q").to_string(),
                     serde_json::to_value(
                         &((
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(1)).unwrap(),
-                                    serde_json::to_value(&(1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(1)).unwrap(),
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                    serde_json::to_value(&(1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(1)).unwrap(),
-                                    serde_json::to_value(&(0)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                    serde_json::to_value(&(0)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(0)).unwrap(),
-                                    serde_json::to_value(&(1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::to_value(&(0)).unwrap(),
-                                    serde_json::to_value(&(-1)).unwrap(),
-                                )),
-                            )
-                            .unwrap(),
+                            (
+                                serde_json::to_value(&(1)).unwrap(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(1)).unwrap(),
+                                serde_json::to_value(&(-1)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(-1)).unwrap(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(-1)).unwrap(),
+                                serde_json::to_value(&(-1)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(1)).unwrap(),
+                                serde_json::to_value(&(0)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(-1)).unwrap(),
+                                serde_json::to_value(&(0)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(0)).unwrap(),
+                                serde_json::to_value(&(1)).unwrap(),
+                            ),
+                            (
+                                serde_json::to_value(&(0)).unwrap(),
+                                serde_json::to_value(&(-1)).unwrap(),
+                            ),
                         )),
                     )
                     .unwrap(),
@@ -2805,8 +2757,8 @@ impl Chess {
         if g.phase.as_str() != "playing" {
             return;
         }
-        let mut white = __get(&g.players, "white");
-        let mut black = __get(&g.players, "black");
+        let mut white = (__get(&g.players, "white")).clone();
+        let mut black = (__get(&g.players, "black")).clone();
         let mut state = serde_json::Value::Object(
             vec![
                 (
@@ -2828,7 +2780,7 @@ impl Chess {
                             (
                                 ("white").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(white).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &white, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {
@@ -2845,7 +2797,7 @@ impl Chess {
                             (
                                 ("black").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(black).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &black, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {

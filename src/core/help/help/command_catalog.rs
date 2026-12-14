@@ -3347,7 +3347,8 @@ pub fn _slash_entry(command: Command) -> Value {
     let mut permissions: Vec<String> = _flag_names(root.default_permissions);
     let mut guild_only = getattr(root, "guild_only", false);
     let mut contexts = getattr(root, "allowed_contexts", ());
-    if contexts.is_some() && contexts.guild && !(contexts.dm_channel || contexts.private_channel) {
+    if (contexts.is_some() && contexts.guild && !(contexts.dm_channel || contexts.private_channel))
+    {
         guild_only = true;
     }
     let mut node = command;
@@ -3358,7 +3359,7 @@ pub fn _slash_entry(command: Command) -> Value {
                 serde_json::to_value(&(permissions)).unwrap(),
                 serde_json::to_value(&(perms)).unwrap(),
             ]);
-            guild_only = guild_only || only;
+            guild_only = (guild_only || only);
         }
         node = getattr(node, "parent", ());
     }
@@ -3415,7 +3416,7 @@ pub fn _slash_entry(command: Command) -> Value {
 
 pub fn _prefix_summary(command: Command) -> String {
     for text in (command.brief, command.short_doc, command.description) {
-        text = text || !("").is_empty().strip();
+        text = (text || !("").is_empty()).strip();
         if text {
             return text.splitlines()[(0) as usize];
         }
@@ -3434,7 +3435,7 @@ pub fn _prefix_entry(command: Command) -> Value {
                 serde_json::to_value(&(permissions)).unwrap(),
                 serde_json::to_value(&(perms)).unwrap(),
             ]);
-            guild_only = guild_only || only;
+            guild_only = (guild_only || only);
         }
         node = node.parent;
     }
@@ -3453,7 +3454,7 @@ pub fn _prefix_entry(command: Command) -> Value {
                 ),
                 (
                     ("description").to_string(),
-                    serde_json::to_value(&(parameter.description || !("").is_empty().strip()))
+                    serde_json::to_value(&((parameter.description || !("").is_empty()).strip()))
                         .unwrap(),
                 ),
             ]
@@ -3532,7 +3533,8 @@ pub fn registered_commands(bot: __XlateBot) -> Value {
     found
 }
 
-pub fn _apply_meta(mut entry: &Value, meta: &Value) -> Value {
+pub fn _apply_meta(entry: &Value, meta: &Value) -> Value {
+    let mut entry = entry.clone();
     for field in {
         let __t = (("summary".to_string(), "usage".to_string()));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
@@ -3658,7 +3660,7 @@ pub fn _apply_meta(mut entry: &Value, meta: &Value) -> Value {
     entry["guide"] =
         serde_json::to_value(&(crate::core::help::help::command_meta::resolve_guide(meta)))
             .unwrap();
-    (entry).clone()
+    entry
 }
 
 pub fn build_catalog(
@@ -3712,7 +3714,7 @@ pub fn build_catalog(
         }
         entries.push(entry.clone());
     }
-    if entries.iter().any(|e| {
+    if (entries.iter().any(|e| {
         (*e)["category"]
             == (__data_OTHER_CATEGORY())
                 .get("id")
@@ -3723,7 +3725,7 @@ pub fn build_catalog(
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
             .clone(),
-    ) {
+    )) {
         categories.push(
             serde_json::to_value(&(__data_OTHER_CATEGORY())).unwrap_or(serde_json::Value::Null),
         );
@@ -3881,7 +3883,7 @@ pub fn visible_commands(catalog: &Value, category: Option<String>) -> Vec<Value>
         __items.into_iter()
     }
     .filter(|c| {
-        !(__truthy(
+        (!(__truthy(
             &((c)
                 .get("hidden")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hidden")))
@@ -3893,7 +3895,7 @@ pub fn visible_commands(catalog: &Value, category: Option<String>) -> Vec<Value>
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category")))
                     .clone(),
                 &serde_json::to_value(&(category.clone().unwrap())).unwrap(),
-            ))
+            )))
     })
     .map(|c| c)
     .collect::<Vec<_>>()
@@ -3988,7 +3990,7 @@ pub fn find_command(catalog: &Value, mut query: String, include_hidden: bool) ->
         __items.into_iter()
     }
     .filter(|c| {
-        __xlate_value_compare(
+        (__xlate_value_compare(
             "==",
             &(c).get("name")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
@@ -4000,7 +4002,7 @@ pub fn find_command(catalog: &Value, mut query: String, include_hidden: bool) ->
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
                 .clone(),
             &kinds,
-        )
+        ))
     })
     .map(|c| c)
     .collect::<Vec<_>>();
@@ -4012,7 +4014,7 @@ pub fn find_command(catalog: &Value, mut query: String, include_hidden: bool) ->
         )
     });
     if !(matches).is_empty() {
-        Some(__xlate_index(&matches, 0 as i64))
+        Some(__xlate_index(&(matches), 0 as i64))
     } else {
         {
             let _ = (());
@@ -4194,13 +4196,13 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
             ),
         );
         expect(
-            __xlate_value_compare("is", &(__get(&category, "guide")).clone(), &{
+            (__xlate_value_compare("is", &(__get(&category, "guide")).clone(), &{
                 let _ = (());
                 serde_json::Value::Null
             }) || ({
                 let __v = &(__get(&category, "guide"));
                 (__v.is_string())
-            }),
+            })),
             format!("guide の型: {}", __str_of(&__get(&category, "id"))),
         );
         ids.push(__get(&category, "id"));
@@ -4346,7 +4348,7 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             expect(
-                ({
+                (({
                     let __v = &(__get(&command, &field));
                     (__v.is_array())
                 }) && {
@@ -4369,18 +4371,18 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
                         let __v = &(*x);
                         (__v.is_string())
                     })
-                }),
+                })),
                 format!("{}: {} が文字のリストではありません", label, field),
             );
         }
         expect(
-            __xlate_value_compare("is", &(__get(&command, "guide")).clone(), &{
+            (__xlate_value_compare("is", &(__get(&command, "guide")).clone(), &{
                 let _ = (());
                 serde_json::Value::Null
             }) || ({
                 let __v = &(__get(&command, "guide"));
                 (__v.is_string())
-            }),
+            })),
             format!("{}: guide の型", label),
         );
         for option in {
@@ -4405,7 +4407,7 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
             }
             __items.into_iter()
         } {
-            let mut ok = (option.is_object())
+            let mut ok = ((option.is_object())
                 && {
                     let __v = (option);
                     let mut __items: Vec<Value> = Vec::new();
@@ -4458,7 +4460,7 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
                         })
                         .clone());
                     (__v.is_string())
-                });
+                }));
             expect(
                 ok,
                 format!("{}: options の形式が違います: {}", label, __str_of(&option)),

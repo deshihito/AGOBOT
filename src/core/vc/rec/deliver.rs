@@ -2643,7 +2643,7 @@ impl DeliverMixin {
             });
             __v
         } {
-            let mut pcm = audio
+            let mut pcm = (audio)
                 .get(&label)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", label)))
                 .clone();
@@ -2721,7 +2721,7 @@ impl DeliverMixin {
         ];
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope (core/vc/rec/deliver.py:148:8)
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (stderr, stdout) escape into enclosing scope (core/vc/rec/deliver.py:163:8)
-        if proc.returncode != 0 || !(stdout) {
+        if (proc.returncode != 0 || !(stdout)) {
             __data_logger().warning(&format!("[REC] ffmpeg 変換失敗 (rc={}): {}", proc.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
             return { None };
         }

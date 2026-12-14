@@ -5387,8 +5387,8 @@ impl ClanCog {
             return "すでにクランに所属しています。".to_string();
         }
         name = format!("{}", name).trim().to_string();
-        if !(!(name).is_empty())
-            || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH
+        if (!(!(name).is_empty())
+            || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH)
         {
             return format!(
                 "クラン名は1〜{}文字で入力してください。",
@@ -5713,8 +5713,8 @@ impl ClanCog {
             return "改名できるのはリーダーだけです。".to_string();
         }
         name = format!("{}", name).trim().to_string();
-        if !(!(name).is_empty())
-            || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH
+        if (!(!(name).is_empty())
+            || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH)
         {
             return format!(
                 "クラン名は1〜{}文字で入力してください。",

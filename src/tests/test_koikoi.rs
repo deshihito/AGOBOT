@@ -8033,13 +8033,13 @@ impl EvaluateTest {
             .iter()
             .cloned()
             .chain(
-                (vec![
-                    if !base.contains(&(__xlate_index(&by_kind("tane".to_string(), 0), 0 as i64))) {
-                        __xlate_index(&by_kind("tane".to_string(), 0), 0 as i64)
-                    } else {
-                        __xlate_index(&by_kind("tane".to_string(), 0), 1 as i64)
-                    },
-                ])
+                (vec![if !base
+                    .contains(&(__xlate_index(&(by_kind("tane".to_string(), 0)), 0 as i64)))
+                {
+                    __xlate_index(&(by_kind("tane".to_string(), 0)), 0 as i64)
+                } else {
+                    __xlate_index(&(by_kind("tane".to_string(), 0)), 1 as i64)
+                }])
                 .iter()
                 .cloned(),
             )
@@ -8049,7 +8049,7 @@ impl EvaluateTest {
             .filter(|c| {
                 __xlate_value_compare(
                     "==",
-                    &(CARDS
+                    &((CARDS)
                         .get(&(**c))
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (**c))))
                         .clone())
@@ -8488,7 +8488,7 @@ impl MatchFlowTest {
                 __XlateRandom::new_seeded(seed),
             );
             let mut steps = 0;
-            while r#match.phase.as_str() != "match_end" && steps < 5000 {
+            while (r#match.phase.as_str() != "match_end" && steps < 5000) {
                 steps += 1;
                 if r#match.phase.as_str() == "round_end" {
                     r#match.start_round();
@@ -8671,7 +8671,7 @@ impl MatchFlowTest {
         .get((0) as usize)
         .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
         .clone();
-        let mut month = (CARDS
+        let mut month = ((CARDS)
             .get(&hand_card)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", hand_card)))
             .clone())
@@ -8686,7 +8686,7 @@ impl MatchFlowTest {
             .cloned()
             .filter_map(|__comp_item| {
                 let (i, c) = __comp_item.clone();
-                if __xlate_value_compare(
+                if (__xlate_value_compare(
                     "==",
                     &(c).get("month")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month")))
@@ -8714,7 +8714,7 @@ impl MatchFlowTest {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
                         .clone(),
-                ) {
+                )) {
                     Some(i)
                 } else {
                     None
@@ -8731,7 +8731,7 @@ impl MatchFlowTest {
             .cloned()
             .filter_map(|__comp_item| {
                 let (i, c) = __comp_item.clone();
-                if __xlate_value_compare(
+                if (__xlate_value_compare(
                     "!=",
                     &(c).get("month")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month")))
@@ -8759,7 +8759,7 @@ impl MatchFlowTest {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
                         .clone(),
-                ) {
+                )) {
                     Some(i)
                 } else {
                     None

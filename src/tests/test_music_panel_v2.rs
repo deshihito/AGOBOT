@@ -8594,7 +8594,7 @@ impl MusicPanelImplDriveTest {
         );
         __xlate_assert_is_instance(
             __xlate_py_from_json(
-                &(__xlate_index(&responder.sent, 0 as i64)
+                &((__xlate_index(&(responder.sent), 0 as i64))
                     .get("view")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view")))
                     .clone()),
@@ -8675,7 +8675,7 @@ impl MusicPanelImplDriveTest {
             self.__base.long_message,
             None,
         );
-        let mut sent_view = __xlate_index(&responder.sent, 0 as i64)
+        let mut sent_view = (__xlate_index(&(responder.sent), 0 as i64))
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view")))
             .clone();
@@ -8960,8 +8960,8 @@ impl VoiceControlViewEmojiTest {
             .into_iter()
             .filter_map(|__comp_item| {
                 let (i, child) = __comp_item.clone();
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && child.content == caption
+                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && child.content == caption)
                 {
                     Some(i)
                 } else {

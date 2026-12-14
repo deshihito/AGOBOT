@@ -1658,7 +1658,7 @@ pub fn pool_for(lang: Option<String>) -> Vec<String> {
 }
 
 pub fn theme_day(mut now: Option<__XlateDatetime>) -> __XlateDate {
-    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(__data_JST());
+    now = ((now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(__data_JST()));
     if now.tzinfo.is_none() {
         now = now.replace();
     }
@@ -1691,7 +1691,7 @@ pub fn theme_for(
         day.toordinal() + _room_offset(room_name),
         ((pool.clone().unwrap()).len() as i64),
     );
-    __xlate_index(&pool.clone().unwrap(), index as i64)
+    __xlate_index(&(pool.clone().unwrap()), index as i64)
 }
 
 fn main() {}

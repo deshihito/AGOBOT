@@ -9660,12 +9660,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -10580,7 +10580,7 @@ impl ModalSaveTest {
         let mut saved = crate::core::support::globalchat::globalchat_moderation::settings(10);
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (saved
+                ((saved)
                     .get("ng_words")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ng_words")))
                     .clone())
@@ -10597,7 +10597,7 @@ impl ModalSaveTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (saved
+                ((saved)
                     .get("blocked_users")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_users")))
                     .clone())
@@ -10611,7 +10611,7 @@ impl ModalSaveTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (saved
+                ((saved)
                     .get("blocked_guilds")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_guilds")))
                     .clone())

@@ -2015,7 +2015,7 @@ pub fn scale_label(scale: i64) -> String {
 
 pub fn scale_color(scale: i64) -> (i64, i64, i64) {
     __data_SCALE_COLORS().get(&scale).cloned().unwrap_or(
-        __data_SCALE_COLORS()
+        (__data_SCALE_COLORS())
             .get(&10)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10)))
             .clone(),
@@ -2208,12 +2208,11 @@ pub fn best_reports(events: Vec<QuakeEvent>) -> HashMap<String, QuakeEvent> {
         if event.level() > current.clone().unwrap().level() {
             best.insert(event.key, event);
         } else if event.level() == current.clone().unwrap().level() {
-            if (event.issue_time).as_ref().is_some_and(|__x| true)
-                || datetime.min.replace()
-                    >= (current.clone().unwrap().issue_time)
-                        .as_ref()
-                        .is_some_and(|__x| true)
-                || datetime.min.replace()
+            if ((event.issue_time).as_ref().is_some_and(|__x| true) || datetime.min.replace())
+                >= ((current.clone().unwrap().issue_time)
+                    .as_ref()
+                    .is_some_and(|__x| true)
+                    || datetime.min.replace())
             {
                 best.insert(event.key, event);
             }
@@ -2257,7 +2256,7 @@ pub fn plan_posts(
         let __rev = false;
         let __kf = |__xlate_elem: QuakeEvent| {
             let e = __xlate_elem;
-            (e.occurred_at).as_ref().is_some_and(|__x| true) || datetime.min.replace()
+            ((e.occurred_at).as_ref().is_some_and(|__x| true) || datetime.min.replace())
         };
         let mut __d: Vec<_> = __v
             .into_iter()
@@ -2294,8 +2293,8 @@ pub fn plan_posts(
             serde_json::to_value(&(0)).unwrap()
         };
         let mut prev_posted = __truthy(&(__get(&prev, "posted")));
-        let mut fresh = event.issue_time.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Option<__XlateDatetime>\")) is unsupported") <= fresh_window && event.issue_time <= ((now ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0)));
-        let mut should_post = !(baseline)
+        let mut fresh = (event.issue_time.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Option<__XlateDatetime>\")) is unsupported") <= fresh_window && event.issue_time <= ((now ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
+        let mut should_post = (!(baseline)
             && !(prev_posted)
             && event.level() >= POST_LEVEL
             && __xlate_value_compare(
@@ -2304,7 +2303,7 @@ pub fn plan_posts(
                 &serde_json::to_value(&(POST_LEVEL)).unwrap(),
             )
             && event.max_scale > 0
-            && fresh;
+            && fresh);
         if should_post {
             posts.push(event.clone());
             prev_posted = true;
@@ -2347,13 +2346,13 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
         if !(value.is_object()) {
             continue;
         }
-        let mut stamp = __get(&value, "issue_time");
+        let mut stamp = (__get(&value, "issue_time")).clone();
         let mut when = ();
         if __truthy(
             &({
                 let __v = (stamp.is_string()).clone();
                 if __v {
-                    (stamp.as_str().unwrap().to_string()).clone()
+                    stamp.as_str().unwrap().to_string()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
                 }
@@ -2409,7 +2408,7 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
                 }
             }
         }
-        if when.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"()\")) is unsupported") > keep {
+        if (when.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"()\")) is unsupported") > keep) {
             continue;
         }
         result[key] = serde_json::to_value(&(value)).unwrap();
@@ -2458,7 +2457,7 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
         });
         __v
     } {
-        let mut members = by_scale
+        let mut members = (by_scale)
             .get(&scale)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", scale)))
             .clone();
@@ -2472,7 +2471,7 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
         };
         for point in members {
             let mut name: String = String::new();
-            if point.is_area || scale == top_scale {
+            if (point.is_area || scale == top_scale) {
                 name = {
                     let __v = (point.addr).clone();
                     if !(__v).is_empty() {

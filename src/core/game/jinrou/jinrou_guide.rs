@@ -1547,10 +1547,7 @@ pub fn role_id(role: String, use_slug: Option<bool>) -> String {
         .as_ref()
         .is_some_and(|__x| !__x.is_empty())
         {
-            return __global_ROLE_IDS()
-                .lock()
-                .unwrap()
-                .clone()
+            return (__global_ROLE_IDS().lock().unwrap().clone())
                 .get(&role)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", role)))
                 .clone();

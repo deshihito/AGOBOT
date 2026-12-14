@@ -2053,10 +2053,9 @@ impl MendouGame {
         {
             {
                 let __k = kind;
-                if let Some(__e) = __this
-                    .hands
+                if let Some(__e) = (__this.hands)
                     .get(&__xlate_index(
-                        &__this.players,
+                        &(__this.players),
                         __pymod(i, ((__this.players).len() as i64)) as i64,
                     ))
                     .unwrap_or_else(|| {
@@ -2065,7 +2064,7 @@ impl MendouGame {
                             format!(
                                 "{:?}",
                                 __xlate_index(
-                                    &__this.players,
+                                    &(__this.players),
                                     __pymod(i, ((__this.players).len() as i64)) as i64
                                 )
                             ),
@@ -2077,10 +2076,9 @@ impl MendouGame {
                 {
                     __e.1 += 1;
                 } else {
-                    __this
-                        .hands
+                    (__this.hands)
                         .get(&__xlate_index(
-                            &__this.players,
+                            &(__this.players),
                             __pymod(i, ((__this.players).len() as i64)) as i64,
                         ))
                         .unwrap_or_else(|| {
@@ -2089,7 +2087,7 @@ impl MendouGame {
                                 format!(
                                     "{:?}",
                                     __xlate_index(
-                                        &__this.players,
+                                        &(__this.players),
                                         __pymod(i, ((__this.players).len() as i64)) as i64
                                     )
                                 ),
@@ -2110,7 +2108,7 @@ impl MendouGame {
         __this.holder = None;
         __this.declaration = None;
         __this.visited = std::collections::HashSet::new();
-        __this.starter = __xlate_index(&__this.players, 0 as i64);
+        __this.starter = __xlate_index(&(__this.players), 0 as i64);
         __this.loser = None;
         __this.last_result = None;
         __this
@@ -2138,7 +2136,7 @@ impl MendouGame {
             .collect::<Vec<_>>()
     }
     pub fn hand_size(&mut self, user_id: i64) -> i64 {
-        self.hands
+        (self.hands)
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone()
@@ -2156,19 +2154,19 @@ impl MendouGame {
         self.players
             .iter()
             .filter(|uid| {
-                (**uid) != user_id
+                ((**uid) != user_id
                     && !self.visited.contains(&(**uid))
                     && __xlate_value_compare(
                         "!=",
                         &serde_json::to_value(&(**uid)).unwrap(),
                         &serde_json::to_value(&(self.holder)).unwrap(),
-                    )
+                    ))
             })
             .map(|uid| (*uid))
             .collect::<Vec<_>>()
     }
     pub fn check_starter_can_play(&mut self) -> bool {
-        if !(self.chain_active()) && self.loser.is_none() && self.hand_size(self.starter) == 0 {
+        if (!(self.chain_active()) && self.loser.is_none() && self.hand_size(self.starter) == 0) {
             self.loser = Some(self.starter);
             return false;
         }
@@ -2181,11 +2179,10 @@ impl MendouGame {
         target_id: i64,
         declaration: String,
     ) -> bool {
-        if self.finished() || self.chain_active() || user_id != self.starter {
+        if (self.finished() || self.chain_active() || user_id != self.starter) {
             return false;
         }
-        if (self
-            .hands
+        if ((self.hands)
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone())
@@ -2197,14 +2194,13 @@ impl MendouGame {
         {
             return false;
         }
-        if target_id == user_id || !self.players.contains(&(target_id)) {
+        if (target_id == user_id || !self.players.contains(&(target_id))) {
             return false;
         }
         if !KINDS.contains(&declaration) {
             return false;
         }
-        (self
-            .hands
+        ((self.hands)
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone())
@@ -2212,8 +2208,7 @@ impl MendouGame {
         .find(|(__ck, _)| __ck.as_str() == (kind).as_str())
         .map(|(_, __cv)| *__cv)
         .unwrap_or(0) -= 1;
-        if (self
-            .hands
+        if ((self.hands)
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone())
@@ -2225,8 +2220,7 @@ impl MendouGame {
         {
             {
                 let __k = kind;
-                match self
-                    .hands
+                match (self.hands)
                     .get(&user_id)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                     .clone()
@@ -2234,7 +2228,7 @@ impl MendouGame {
                     .position(|(__ck, _)| *__ck == __k)
                 {
                     Some(__p) => {
-                        self.hands
+                        (self.hands)
                             .get(&user_id)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                             .clone()
@@ -2252,12 +2246,12 @@ impl MendouGame {
         true
     }
     pub fn peek(&mut self, user_id: i64) -> Option<String> {
-        if self.chain_active()
+        if (self.chain_active()
             && __xlate_value_compare(
                 "==",
                 &serde_json::to_value(&(user_id)).unwrap(),
                 &serde_json::to_value(&(self.holder)).unwrap(),
-            )
+            ))
         {
             return self.card.clone();
         }
@@ -2266,12 +2260,12 @@ impl MendouGame {
         }
     }
     pub fn pass_on(&mut self, user_id: i64, target_id: i64, declaration: String) -> bool {
-        if !(self.chain_active())
+        if (!(self.chain_active())
             || __xlate_value_compare(
                 "!=",
                 &serde_json::to_value(&(user_id)).unwrap(),
                 &serde_json::to_value(&(self.holder)).unwrap(),
-            )
+            ))
         {
             return false;
         }
@@ -2290,12 +2284,12 @@ impl MendouGame {
         true
     }
     pub fn accept(&mut self, user_id: i64, guess_true: bool) -> Option<Value> {
-        if !(self.chain_active())
+        if (!(self.chain_active())
             || __xlate_value_compare(
                 "!=",
                 &serde_json::to_value(&(user_id)).unwrap(),
                 &serde_json::to_value(&(self.holder)).unwrap(),
-            )
+            ))
         {
             return { None };
         }
@@ -2313,8 +2307,7 @@ impl MendouGame {
         let mut card = self.card;
         {
             let __k = card;
-            if let Some(__e) = self
-                .fronts
+            if let Some(__e) = (self.fronts)
                 .get(&taker)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", taker)))
                 .clone()
@@ -2323,7 +2316,7 @@ impl MendouGame {
             {
                 __e.1 += 1;
             } else {
-                self.fronts
+                (self.fronts)
                     .get(&taker)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", taker)))
                     .clone()
@@ -2360,8 +2353,7 @@ impl MendouGame {
         self.declaration = None;
         self.visited = std::collections::HashSet::new();
         self.starter = taker;
-        if (self
-            .fronts
+        if ((self.fronts)
             .get(&taker)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", taker)))
             .clone())

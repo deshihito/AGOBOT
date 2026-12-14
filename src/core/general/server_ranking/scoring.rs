@@ -2203,7 +2203,7 @@ pub fn aggregate_guild(snapshot: &Value, period: String, today: __XlateDate) -> 
     if (raw_days).as_ref().map_or(false, |__v| (__v.is_object())) {
         for (key, day) in raw_days.iter() {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (day_date) escape into enclosing scope (core/general/server_ranking/scoring.py:91:12)
-            if day_date < start || day_date > today {
+            if (day_date < start || day_date > today) {
                 continue;
             }
             if !(day.is_object()) {
@@ -2383,7 +2383,7 @@ pub fn build_rows(
                 continue;
             }
         }
-        if excluded.contains(&guild_id) || !(snapshot.is_object()) {
+        if (excluded.contains(&guild_id) || !(snapshot.is_object())) {
             continue;
         }
         let mut agg = aggregate_guild(snapshot, period, today);
@@ -2585,7 +2585,7 @@ pub fn rival_info(rows: Vec<Value>, guild_id: i64) -> Option<Value> {
         ));
     }
     let mut above = __xlate_index(
-        &rows,
+        &(rows),
         __xlate_value_binop("-", &rank, &serde_json::to_value(&(2)).unwrap()) as i64,
     );
     Some(serde_json::Value::Object(

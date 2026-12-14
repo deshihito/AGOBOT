@@ -2511,7 +2511,7 @@ impl InteractionCooldown {
             ((now.unwrap()) as f64)
         });
         let mut last = self._last.get(&user_id).cloned();
-        if last.is_some() && now.unwrap() - last.unwrap() < self.window {
+        if (last.is_some() && now.unwrap() - last.unwrap() < self.window) {
             return false;
         }
         self._last.insert(user_id, now.unwrap());
@@ -2757,13 +2757,13 @@ pub const SELECT_PAGE_SIZE: i64 = 24;
 
 pub fn _page_starts(total: i64) -> Vec<i64> {
     let mut starts = vec![0];
-    while total - __xlate_index(&starts, -1 as i64) > SELECT_PAGE_SIZE {
+    while total - __xlate_index(&(starts), -1 as i64) > SELECT_PAGE_SIZE {
         let mut capacity = if ((starts).len() as i64) == 1 {
             SELECT_PAGE_SIZE
         } else {
             SELECT_PAGE_SIZE - 1
         };
-        starts.push(__xlate_index(&starts, -1 as i64) + capacity);
+        starts.push(__xlate_index(&(starts), -1 as i64) + capacity);
     }
     starts
 }

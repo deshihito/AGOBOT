@@ -1410,7 +1410,7 @@ pub fn _full_solution(rng: __XlateRandom) -> Vec<Vec<i64>> {
         .collect::<Vec<_>>();
     fn fill() -> bool {
         let mut found = _find_empty_mrv(grid);
-        if found.is_none() || found[(0) as usize].is_none() {
+        if (found.is_none() || found[(0) as usize].is_none()) {
             return true;
         }
         // UNIMPLEMENTED: assignment target is unsupported (core/game/sudoku/sudoku.py:94:8)
@@ -1455,7 +1455,7 @@ pub fn generate(rng: __XlateRandom, difficulty: String) -> (Vec<Vec<i64>>, Vec<V
         if removed >= target {
             break;
         }
-        let mut backup = __xlate_index(&__xlate_index(&puzzle, r as i64), c as i64);
+        let mut backup = __xlate_index(&(__xlate_index(&(puzzle), r as i64)), c as i64);
         puzzle[r as usize][c as usize] = 0;
         if count_solutions(puzzle, 2) == 1 {
             removed += 1;

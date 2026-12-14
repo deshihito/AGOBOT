@@ -3812,7 +3812,7 @@ impl RoleSupportMixin {
             .find(|(k, _)| k == "me")
             .map(|(_, v)| v.clone())
             .unwrap_or(serde_json::to_value(&(())).unwrap());
-        if role.is_none()
+        if (role.is_none()
             || role.is_default()
             || getattr(role, "managed", false)
             || __xlate_value_compare("is", &me, &{
@@ -3831,7 +3831,7 @@ impl RoleSupportMixin {
                 >= me
                     .get("top_role")
                     .cloned()
-                    .unwrap_or(serde_json::Value::Null)
+                    .unwrap_or(serde_json::Value::Null))
         {
             let mut member_count = guild
                 .attrs
@@ -3840,7 +3840,7 @@ impl RoleSupportMixin {
                 .map(|(_, v)| v.clone())
                 .unwrap_or(serde_json::to_value(&(())).unwrap());
             let mut total =
-                if (member_count.is_boolean() || member_count.is_i64() || member_count.is_u64())
+                if ((member_count.is_boolean() || member_count.is_i64() || member_count.is_u64())
                     && {
                         let __v = &(member_count);
                         if let Some(__b) = __v.as_bool() {
@@ -3848,7 +3848,7 @@ impl RoleSupportMixin {
                         } else {
                             __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                         }
-                    } > 0
+                    } > 0)
                 {
                     {
                         let __v = &(member_count);
@@ -3895,8 +3895,8 @@ impl RoleSupportMixin {
                     .cloned()
                     .unwrap_or(serde_json::to_value(&(false)).unwrap())),
             );
-            if (target_mode.as_str() == "humans" && is_bot)
-                || (target_mode.as_str() == "bots" && !(is_bot))
+            if ((target_mode.as_str() == "humans" && is_bot)
+                || (target_mode.as_str() == "bots" && !(is_bot)))
             {
                 skipped += 1;
                 continue;
@@ -3907,7 +3907,7 @@ impl RoleSupportMixin {
                 .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())
                 .get(&role)
                 .is_some();
-            if (adding && has_role) || (!(adding) && !(has_role)) {
+            if ((adding && has_role) || (!(adding) && !(has_role))) {
                 skipped += 1;
                 continue;
             }

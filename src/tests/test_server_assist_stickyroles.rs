@@ -6808,8 +6808,8 @@ impl StickyRolesTest {
         .await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                ((crate::core::support::server_assist::features::stickyroles::_cache_data())
-                    .await
+                (((crate::core::support::server_assist::features::stickyroles::_cache_data())
+                    .await)
                     .get("1:1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:1")))
                     .clone())
@@ -6964,8 +6964,8 @@ impl StickyRolesTest {
         .await;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                ((crate::core::support::server_assist::features::stickyroles::_cache_data())
-                    .await
+                (((crate::core::support::server_assist::features::stickyroles::_cache_data())
+                    .await)
                     .get("1:1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:1")))
                     .clone())

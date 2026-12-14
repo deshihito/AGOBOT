@@ -280,16 +280,16 @@ pub fn _window_score(window: String, player: String, foe: String) -> f64 {
     if mine == 4 {
         return 100000.0;
     }
-    if mine == 3 && empty == 1 {
+    if (mine == 3 && empty == 1) {
         return 100.0;
     }
-    if mine == 2 && empty == 2 {
+    if (mine == 2 && empty == 2) {
         return 10.0;
     }
-    if theirs == 3 && empty == 1 {
+    if (theirs == 3 && empty == 1) {
         return -80.0;
     }
-    if theirs == 2 && empty == 2 {
+    if (theirs == 2 && empty == 2) {
         return -8.0;
     }
     0.0

@@ -9516,7 +9516,7 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ROOT = __xlate_index(
-            &pathlib
+            &(pathlib
                 .Path(std::path::PathBuf::from(file!()))
                 .canonicalize()
                 .unwrap_or_else(|_| {
@@ -9527,7 +9527,7 @@ pub fn main() {
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         );
         {

@@ -9396,7 +9396,10 @@ impl NewItemDefinitionTest {
             __XlatePyVal::Str(("computing_unit").to_string()),
             __XlatePyVal::List(
                 ({
-                    let __v = (recipe["outcomes"]);
+                    let __v = (((recipe).as_ref().expect("NoneType is not subscriptable"))
+                        .get("outcomes")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+                        .clone());
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
                         __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9455,7 +9458,10 @@ impl NewItemDefinitionTest {
             None,
         );
         let mut enhanced = {
-            let __v = (top["outcomes"]);
+            let __v = (((top).as_ref().expect("NoneType is not subscriptable"))
+                .get("outcomes")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+                .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9516,7 +9522,10 @@ impl NewItemDefinitionTest {
             "gold_scrap".to_string(),
         );
         let mut platinum = {
-            let __v = (gold_pair["outcomes"]);
+            let __v = (((gold_pair).as_ref().expect("NoneType is not subscriptable"))
+                .get("outcomes")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+                .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -9811,8 +9820,7 @@ impl MiningDrinkTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -9890,8 +9898,7 @@ impl MiningDrinkTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -9968,7 +9975,10 @@ impl CraftCatalystTest {
         let mut gold_index = {
             let __v = serde_json::Value::String(("gold_scrap").to_string());
             match {
-                let __v = (recipe["outcomes"]);
+                let __v = (((recipe).as_ref().expect("NoneType is not subscriptable"))
+                    .get("outcomes")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+                    .clone());
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
                     __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -10309,8 +10319,7 @@ impl StealGuardTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10325,8 +10334,7 @@ impl StealGuardTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("2")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "2")))
                     .clone()) as i128,
@@ -10373,8 +10381,7 @@ impl StealGuardTest {
         );
         __xlate_assert_cmp(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10516,8 +10523,7 @@ impl GamblingGuardAndRecycleTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10572,8 +10578,7 @@ impl GamblingGuardAndRecycleTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10713,8 +10718,7 @@ impl GamblingGuardAndRecycleTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -10783,7 +10787,7 @@ impl WorkshopHasteTest {
             60.0,
         );
         store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
-        let mut machine = __xlate_index(&store.machines("1".to_string()), 0 as i64);
+        let mut machine = __xlate_index(&(store.machines("1".to_string())), 0 as i64);
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (store.pending_cycles(

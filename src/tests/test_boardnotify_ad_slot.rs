@@ -8744,12 +8744,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -9149,7 +9149,7 @@ impl CreativeRotationTest {
     }
     pub fn test_ad_field_is_clickable_link(&mut self) {
         let mut field = crate::core::ads::ad_field(Some(__xlate_index(
-            &crate::core::ads::__data_CREATIVES(),
+            &(crate::core::ads::__data_CREATIVES()),
             0 as i64,
         )));
         __xlate_assert_eq(
@@ -9187,8 +9187,8 @@ impl CreativeRotationTest {
             __XlatePyVal::Str(
                 (format!(
                     "[{}]({})",
-                    __xlate_index(&crate::core::ads::__data_CREATIVES(), 0 as i64).text,
-                    __xlate_index(&crate::core::ads::__data_CREATIVES(), 0 as i64).url
+                    __xlate_index(&(crate::core::ads::__data_CREATIVES()), 0 as i64).text,
+                    __xlate_index(&(crate::core::ads::__data_CREATIVES()), 0 as i64).url
                 ))
                 .to_string(),
             ),

@@ -313,7 +313,7 @@ pub fn guide_for_discord(game_id: String, limit: i64) -> String {
             part
         };
         if ((candidate).len() as i64) > limit - ((more).chars().count() as i64) {
-            return (!(text).is_empty() || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")) + more;
+            return ((!(text).is_empty() || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))) + more;
         }
         text = candidate;
     }

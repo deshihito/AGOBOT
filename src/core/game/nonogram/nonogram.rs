@@ -1969,7 +1969,7 @@ impl NonogramPuzzle {
                         .iter()
                         .cloned()
                         .map(|r| {
-                            (__xlate_index(&rows, r as i64))
+                            (__xlate_index(&(rows), r as i64))
                                 .get((*c) as usize)
                                 .unwrap_or_else(|| {
                                     __xlate_raise(
@@ -2033,38 +2033,52 @@ impl NonogramBoard {
         __this
     }
     pub fn cycle(&mut self, r: i64, c: i64) -> i64 {
-        self.grid[(r) as usize][c] = serde_json::to_value(
+        ((self.grid).as_ref().expect("NoneType is not subscriptable"))
+            .get((r) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()[c] = serde_json::to_value(
             &(__xlate_value_binop(
                 "%",
                 &__xlate_value_binop(
                     "+",
-                    &(self.grid[(r) as usize])
-                        .get((c) as usize)
+                    &(((self.grid).as_ref().expect("NoneType is not subscriptable"))
+                        .get((r) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
-                        .clone(),
+                        .clone())
+                    .get((c) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
                     &serde_json::to_value(&(1)).unwrap(),
                 ),
                 &serde_json::to_value(&(3)).unwrap(),
             )),
         )
         .unwrap();
-        ((self.grid[(r) as usize])
-            .get((c) as usize)
+        ((((self.grid).as_ref().expect("NoneType is not subscriptable"))
+            .get((r) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone())
+        .get((c) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone())
         .as_i64()
         .unwrap()
     }
     pub fn set_cell(&mut self, r: i64, c: i64, value: i64) {
-        self.grid[(r) as usize][c] = serde_json::to_value(&(value)).unwrap();
+        ((self.grid).as_ref().expect("NoneType is not subscriptable"))
+            .get((r) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()[c] = serde_json::to_value(&(value)).unwrap();
     }
     pub fn wrong_filled(&mut self) -> i64 {
         todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().sum::<i64>()
     }
     pub fn cleared(&mut self) -> bool {
-        todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().all(|__x| __x) && todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().all(|__x| __x)
+        (todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().all(|__x| __x) && todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().all(|__x| __x))
     }
     pub fn text(&mut self) -> String {
         let mut n = self.n;
@@ -2110,12 +2124,12 @@ impl NonogramBoard {
             let mut head = (" ").repeat((max_row * 2 + 1).max(0) as usize);
             let mut cells: Vec<String> = Vec::new();
             for c in 0..n {
-                let mut clues = __xlate_index(&self.puzzle.col_clues, c as i64);
+                let mut clues = __xlate_index(&(self.puzzle.col_clues), c as i64);
                 let mut idx = level - (max_col - ((clues).len() as i64));
                 cells.push(if idx >= 0 {
                     format!(
                         "{}",
-                        __xlate_pyformat_value(&__xlate_index(&clues, idx as i64), ">2")
+                        __xlate_pyformat_value(&__xlate_index(&(clues), idx as i64), ">2")
                     )
                 } else {
                     ("  ").to_string()
@@ -2124,7 +2138,7 @@ impl NonogramBoard {
             lines.push(format!("{}{}", head, cells.join(" ")));
         }
         for r in 0..n {
-            let mut clues = __xlate_index(&self.puzzle.row_clues, r as i64);
+            let mut clues = __xlate_index(&(self.puzzle.row_clues), r as i64);
             let mut pad = ({
                 let __seq = (vec![0]);
                 let __n = (max_row - ((clues).len() as i64)).max(0) as usize;
@@ -2143,27 +2157,39 @@ impl NonogramBoard {
             let mut body = ((0..n).collect::<Vec<i64>>().iter().cloned().map(|c| {
                 format!(
                     " {}",
-                    marks
+                    (marks)
                         .get(
-                            &(self.grid[(r) as usize])
+                            &(((self.grid).as_ref().expect("NoneType is not subscriptable"))
+                                .get((r) as usize)
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "IndexError",
+                                    "list index out of range".to_string()
+                                ))
+                                .clone())
+                            .get((c) as usize)
+                            .unwrap_or_else(|| __xlate_raise(
+                                "IndexError",
+                                "list index out of range".to_string()
+                            ))
+                            .clone()
+                        )
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "{:?}",
+                                (((self.grid).as_ref().expect("NoneType is not subscriptable"))
+                                    .get((r) as usize)
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "IndexError",
+                                        "list index out of range".to_string()
+                                    ))
+                                    .clone())
                                 .get((c) as usize)
                                 .unwrap_or_else(|| __xlate_raise(
                                     "IndexError",
                                     "list index out of range".to_string()
                                 ))
                                 .clone()
-                        )
-                        .unwrap_or_else(|| __xlate_raise(
-                            "KeyError",
-                            format!(
-                                "{:?}",
-                                (self.grid[(r) as usize])
-                                    .get((c) as usize)
-                                    .unwrap_or_else(|| __xlate_raise(
-                                        "IndexError",
-                                        "list index out of range".to_string()
-                                    ))
-                                    .clone()
                             )
                         ))
                         .clone()

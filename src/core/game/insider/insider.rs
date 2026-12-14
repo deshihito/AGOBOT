@@ -2227,9 +2227,9 @@ impl InsiderGame {
         true
     }
     pub fn guess_topic(&mut self, user_id: i64, text: String) -> bool {
-        if self.phase.as_str() != "question"
+        if (self.phase.as_str() != "question"
             || user_id == self.master
-            || !self.players.contains(&(user_id))
+            || !self.players.contains(&(user_id)))
         {
             return false;
         }
@@ -2241,9 +2241,9 @@ impl InsiderGame {
         false
     }
     pub fn vote(&mut self, user_id: i64, suspect: i64) -> bool {
-        if self.phase.as_str() != "vote"
+        if (self.phase.as_str() != "vote"
             || !self.players.contains(&(user_id))
-            || !self.players.contains(&(suspect))
+            || !self.players.contains(&(suspect)))
         {
             return false;
         }

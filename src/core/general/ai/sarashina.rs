@@ -2274,7 +2274,7 @@ pub fn __data_VOICES() -> &'static Vec<String> {
 
 pub fn __data_DEFAULT_VOICE() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __xlate_index(&__data_VOICES(), 0 as i64))
+    DATA.get_or_init(|| __xlate_index(&(__data_VOICES()), 0 as i64))
 }
 
 pub const TTS_MAX_CHARS: i64 = 1000;
@@ -2370,7 +2370,7 @@ pub fn api_keys() -> Vec<String> {
 pub fn api_key() -> Option<String> {
     let mut keys = api_keys();
     if !(keys).is_empty() {
-        Some(__xlate_index(&keys, 0 as i64))
+        Some(__xlate_index(&(keys), 0 as i64))
     } else {
         {
             let _ = (());
@@ -2528,7 +2528,7 @@ pub fn _note_key_429(
         __data_logger().warning(&format!(
             "Sarashina APIキー #{} が HTTP 429 のため、キー #{} へ切り替えます",
             index,
-            (__xlate_index(&order, pos + 1 as i64)).0
+            (__xlate_index(&(order), pos + 1 as i64)).0
         ));
     } else {
         __data_logger().warning(&format!(
@@ -2561,8 +2561,8 @@ pub async fn transcribe_audio(audio: Vec<u8>, filename: String) -> String {
         );
         let mut form = _transcription_form(audio, filename);
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/sarashina.py:172:8)
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
         {
             return result["text"].strip();
         }

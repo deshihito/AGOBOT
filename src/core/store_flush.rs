@@ -168,8 +168,8 @@ impl DirtyFlushMixin {
     }
     pub fn _mark_dirty(&self) {
         self._dirty += 1;
-        if self._dirty >= self._flush_every
-            || __xlate_monotonic() - self._last_flush >= self._flush_interval
+        if (self._dirty >= self._flush_every
+            || __xlate_monotonic() - self._last_flush >= self._flush_interval)
         {
             self.flush();
         }

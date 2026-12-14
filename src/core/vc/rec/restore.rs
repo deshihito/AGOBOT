@@ -402,7 +402,7 @@ impl RestoreMixin {
         if guild.is_none() {
             return false;
         }
-        let mut channel_id = __get(&snapshot, "voice_channel_id");
+        let mut channel_id = (__get(&snapshot, "voice_channel_id")).clone();
         let mut channel = if __truthy(&(channel_id)) {
             guild.get_channel(channel_id)
         } else {

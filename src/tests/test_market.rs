@@ -8639,7 +8639,7 @@ impl RegistryTest {
         } {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (by_id
+                    ((by_id)
                         .get(&action_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
                         .clone()
@@ -8659,7 +8659,7 @@ impl RegistryTest {
         __xlate_assert_in(
             __XlatePyVal::Str((crate::core::general::market::market::TOKEN_NAME).to_string()),
             __XlatePyVal::Str(
-                (labels
+                ((labels)
                     .get("general:token_buy")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "general:token_buy"))

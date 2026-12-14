@@ -8648,12 +8648,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -11778,7 +11778,7 @@ impl SettingsPanelTest {
         );
         __xlate_assert_is_instance(
             {
-                let __pyo_65 = &(__xlate_index(&view.clone().get_children(), 2 as i64));
+                let __pyo_65 = &(__xlate_index(&(view.clone().get_children()), 2 as i64));
                 __XlatePyVal::Object(
                     format!("{:?}", __pyo_65),
                     "Item".to_string(),
@@ -11842,7 +11842,7 @@ impl SettingsPanelTest {
             self.__base.long_message,
             None,
         );
-        let mut reset = __xlate_index(&view.clone().get_children(), 3 as i64);
+        let mut reset = __xlate_index(&(view.clone().get_children()), 3 as i64);
         __xlate_assert_eq(
             match &(reset.clone().get_label()) {
                 Some(__pyv_73) => __XlatePyVal::Str((__pyv_73).to_string()),
@@ -11937,7 +11937,7 @@ impl SettingsPanelTest {
             let _ = (());
             &serde_json::Value::Null
         });
-        let mut select = __xlate_index(&view.clone().get_children(), 2 as i64);
+        let mut select = __xlate_index(&(view.clone().get_children()), 2 as i64);
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_sokunuke_rta_improvements.py:452:8)
         let mut interaction = fake_panel_interaction();
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
@@ -11955,7 +11955,7 @@ impl SettingsPanelTest {
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (__xlate_index(&view.clone().get_children(), 3 as i64).get_disabled()),
+                (__xlate_index(&(view.clone().get_children()), 3 as i64).get_disabled()),
             ),
             self.__base.long_message,
             None,

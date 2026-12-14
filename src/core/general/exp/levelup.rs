@@ -2264,7 +2264,7 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
     let mut pick: (Option<String>, bool) = ({ None }, false);
     for (cjk, paths) in ((true, _LEVELUP_CJK_FONTS), (false, _LEVELUP_LATIN_FONTS)).into_iter() {
         for path in paths {
-            if !(path) || !(std::path::Path::new(&path).exists()) {
+            if (!(path) || !(std::path::Path::new(&path).exists())) {
                 continue;
             }
             {
@@ -2383,7 +2383,7 @@ pub fn _levelup_pick_display_font() -> Option<String> {
         ]
         .into_iter()
     } {
-        if !(!(path).is_empty()) || !(std::path::Path::new(&path).exists()) {
+        if (!(!(path).is_empty()) || !(std::path::Path::new(&path).exists())) {
             continue;
         }
         {
@@ -2476,7 +2476,7 @@ pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
     .map(|__c| __c.to_string())
     {
         let mut o = __xlate_ord(&ch);
-        if o >= 126976
+        if (o >= 126976
             || {
                 let __cmp_10 = o;
                 (8592 <= __cmp_10) && (__cmp_10 <= 11263)
@@ -2486,11 +2486,11 @@ pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
                 let __in_t = (8205, 65039, 65038);
                 __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
             }
-            || o < 32
+            || o < 32)
         {
             continue;
         }
-        if !(can_cjk) && o > 126 {
+        if (!(can_cjk) && o > 126) {
             continue;
         }
         out.push(ch.clone());
@@ -2800,7 +2800,7 @@ pub fn render_levelup_card(
     let mut up_size = px(64.0);
     let mut up_font = _levelup_display_font(up_size);
     let mut max_up_w = (right - TX) * 0.58;
-    while up_size > px(30.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > max_up_w {
+    while (up_size > px(30.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > max_up_w) {
         up_size -= px(2.0);
         up_font = _levelup_display_font(up_size);
     }
@@ -2820,7 +2820,7 @@ pub fn render_levelup_card(
         let mut n_w = todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         let mut group_w = p_w + gap_before + arrow_w + gap_after + n_w;
         let mut group_x = TX + up_w + px(56.0);
-        if group_x + group_w <= right || n_size <= px(40.0) {
+        if (group_x + group_w <= right || n_size <= px(40.0)) {
             break;
         }
         p_size -= px(2.0);
@@ -2857,7 +2857,7 @@ pub fn render_levelup_card(
     if xp_progress.is_some() {
         let mut prog = (1.0).min((0.0).max(((xp_progress.unwrap()) as f64)));
         let mut label: String = String::new();
-        if xp_remain_chat.is_some() && xp_remain_vc.is_some() {
+        if (xp_remain_chat.is_some() && xp_remain_vc.is_some()) {
             label = format!(
                 "次のレベルまで あと {} EXP（チャット {} / VC {}）",
                 __xlate_pyformat_i64(xp_remain_chat.unwrap() + xp_remain_vc.unwrap(), ","),
@@ -2870,7 +2870,7 @@ pub fn render_levelup_card(
         let mut pct_text = format!("{}%", __xlate_pyformat_f64(prog * 100.0, ".0f"));
         let mut label_size = px(21.0);
         let mut lfont = _levelup_font(label_size);
-        while label_size > px(14.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") + px(16.0) + todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX {
+        while (label_size > px(14.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") + px(16.0) + todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX) {
             label_size -= px(1.0);
             lfont = _levelup_font(label_size);
         }
@@ -2885,14 +2885,14 @@ pub fn render_levelup_card(
             .map(|i| {
                 (((__xlate_value_binop(
                     "*",
-                    &__xlate_index(&BG, i as i64),
+                    &__xlate_index(&(BG), i as i64),
                     &serde_json::to_value(&(0.35)).unwrap(),
                 ))
                 .as_f64()
                 .unwrap()
                     + (__xlate_value_binop(
                         "*",
-                        &__xlate_index(&LINE, i as i64),
+                        &__xlate_index(&(LINE), i as i64),
                         &serde_json::to_value(&(0.65)).unwrap(),
                     ))
                     .as_f64()
@@ -2913,7 +2913,7 @@ pub fn render_levelup_card(
         let mut nfont_small = _levelup_font(px(20.0));
         let mut maxw = W - px(112.0);
         let mut text = shown;
-        while ((text).chars().count() as i64) > 1 && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > maxw {
+        while (((text).chars().count() as i64) > 1 && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > maxw) {
             text = __xlate_slice_str(&text, None, Some(-1 as i64), None);
         }
         if text != shown {

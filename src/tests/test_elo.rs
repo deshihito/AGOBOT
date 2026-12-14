@@ -6591,7 +6591,7 @@ impl EloStoreTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(rows
+                    &((rows)
                         .get(&1)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                         .clone()),
@@ -6605,7 +6605,7 @@ impl EloStoreTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(rows
+                    &((rows)
                         .get(&2)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
                         .clone()),

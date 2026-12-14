@@ -4011,8 +4011,7 @@ pub fn board_png(
         .cloned()
         .map(|c| {
             (
-                if (game
-                    .piles
+                if ((game.piles)
                     .get(c)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                     .clone()
@@ -4020,7 +4019,7 @@ pub fn board_png(
                 {
                     format!(
                         "{}",
-                        game.piles
+                        (game.piles)
                             .get(c)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                             .clone()
@@ -4038,7 +4037,7 @@ pub fn board_png(
         .collect::<Vec<_>>()];
     for uid in game.players {
         rows.push(
-            game.hands
+            (game.hands)
                 .get(&uid)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                 .clone()
@@ -4070,8 +4069,7 @@ pub fn board_text(game: crate::core::game::hanabi::hanabi::HanabiGame) -> String
                 .map(|(_, __v)| *__v)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))),
             __str_of(&{
-                let __v = (game
-                    .piles
+                let __v = ((game.piles)
                     .get(c)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                     .clone())
@@ -4143,8 +4141,7 @@ impl ActionSelectView {
         __this.game = game.clone();
         __this.mode = mode.clone();
         let mut options = vec![];
-        for (i, know) in game
-            .knowledge
+        for (i, know) in (game.knowledge)
             .get(&game.current())
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.current())))
             .clone()

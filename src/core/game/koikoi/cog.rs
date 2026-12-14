@@ -3259,7 +3259,14 @@ pub fn public_board_rows(
         } {
             let mut group = {
                 let __v = {
-                    let __v = (r#match.captured[pid]);
+                    let __v = (((r#match.captured)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((pid) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone());
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
                         __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -3276,7 +3283,7 @@ pub fn public_board_rows(
                 .filter(|c| {
                     __xlate_value_compare(
                         "==",
-                        &(CARDS
+                        &((CARDS)
                             .get(&c)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                             .clone())
@@ -3292,7 +3299,7 @@ pub fn public_board_rows(
                 let __kf = |__xlate_elem: Value| {
                     let c = __xlate_elem;
                     (
-                        (CARDS
+                        ((CARDS)
                             .get(&c)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
                             .clone())
@@ -3351,7 +3358,40 @@ pub fn public_board_file(
         "koikoi-board".to_string(),
         r#match.field.into_iter().collect::<Vec<_>>(),
         {
-            let mut __v = r#match.captured[r#match.players[(0) as usize]].clone();
+            let mut __v = ((r#match.captured)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get(
+                (((r#match.players)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        ((r#match.players)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((0) as usize)
+                        .unwrap_or_else(|| __xlate_raise(
+                            "IndexError",
+                            "list index out of range".to_string()
+                        ))
+                        .clone()
+                    ),
+                )
+            })
+            .clone()
+            .clone();
             let __rev = false;
             __v.sort_by(|__a, __b| {
                 let __o = __a.cmp(__b);
@@ -3367,7 +3407,40 @@ pub fn public_board_file(
         .cloned()
         .collect::<Vec<_>>(),
         {
-            let mut __v = r#match.captured[r#match.players[(1) as usize]].clone();
+            let mut __v = ((r#match.captured)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get(
+                (((r#match.players)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        ((r#match.players)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((1) as usize)
+                        .unwrap_or_else(|| __xlate_raise(
+                            "IndexError",
+                            "list index out of range".to_string()
+                        ))
+                        .clone()
+                    ),
+                )
+            })
+            .clone()
+            .clone();
             let __rev = false;
             __v.sort_by(|__a, __b| {
                 let __o = __a.cmp(__b);
@@ -3420,21 +3493,58 @@ pub fn public_state_text(
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)
             ),
-            __str_of(&r#match.scores[pid])
+            __str_of(
+                &((r#match.scores)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((pid) as usize)
+                .unwrap_or_else(|| __xlate_raise(
+                    "IndexError",
+                    "list index out of range".to_string()
+                ))
+                .clone()
+            )
         )))
         .collect::<Vec<_>>()
         .join("・")
     )];
     lines.push(format!("{}{}", "場: ", _cards_text(r#match.field)));
     for pid in r#match.players.into_iter() {
-        let (mut points, mut yaku) = evaluate(r#match.captured[pid]);
+        let (mut points, mut yaku) = evaluate(
+            ((r#match.captured)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((pid) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone(),
+        );
         let mut yaku_text = if !(yaku).is_empty() {
             format!("／役: {}（{}点）", yaku.join("・"), points)
         } else {
             "".to_string()
         };
-        let mut koikoi_text = if __truthy(&(r#match.koikoi_counts[pid])) {
-            format!("／こいこい×{}", __str_of(&r#match.koikoi_counts[pid]))
+        let mut koikoi_text = if __truthy(
+            &(((r#match.koikoi_counts)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((pid) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()),
+        ) {
+            format!(
+                "／こいこい×{}",
+                __str_of(
+                    &((r#match.koikoi_counts)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((pid) as usize)
+                    .unwrap_or_else(|| __xlate_raise(
+                        "IndexError",
+                        "list index out of range".to_string()
+                    ))
+                    .clone()
+                )
+            )
         } else {
             "".to_string()
         };
@@ -3452,8 +3562,28 @@ pub fn public_state_text(
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)
             ),
-            __len(&r#match.captured[pid]),
-            _cards_text(Some(r#match.captured[pid])),
+            __len(
+                &((r#match.captured)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((pid) as usize)
+                .unwrap_or_else(|| __xlate_raise(
+                    "IndexError",
+                    "list index out of range".to_string()
+                ))
+                .clone()
+            ),
+            _cards_text(Some(
+                ((r#match.captured)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((pid) as usize)
+                .unwrap_or_else(|| __xlate_raise(
+                    "IndexError",
+                    "list index out of range".to_string()
+                ))
+                .clone()
+            )),
             yaku_text,
             koikoi_text
         ));
@@ -3522,7 +3652,7 @@ impl Koikoi {
                 .clone()),
         )
         .unwrap_or(serde_json::Value::Null);
-        if __xlate_value_compare("in", &serde_json::to_value(&(CPU_ID)).unwrap(), &members)
+        if (__xlate_value_compare("in", &serde_json::to_value(&(CPU_ID)).unwrap(), &members)
             && __xlate_value_compare(
                 "is",
                 &(members)
@@ -3535,7 +3665,7 @@ impl Koikoi {
                     let _ = (());
                     serde_json::Value::Null
                 },
-            )
+            ))
         {
             #[derive(Clone, Debug, serde::Serialize)]
             pub struct _Cpu {}
@@ -3554,7 +3684,8 @@ impl Koikoi {
         }
         members
     }
-    pub async fn _run_match(&self, mut session: &Value) {
+    pub async fn _run_match(&self, session: &Value) {
+        let mut session = session.clone();
         let mut channel = (session)
             .get("channel")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
@@ -3563,7 +3694,7 @@ impl Koikoi {
             .get("match")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "match")))
             .clone();
-        let mut members = self._members_for_text(session);
+        let mut members = self._members_for_text(&(session));
         while r#match.phase.as_str() != "match_end" {
             if r#match.phase.as_str() == "round_end" {
                 let mut result = r#match.round_result;
@@ -3649,10 +3780,14 @@ impl Koikoi {
                 r#match.start_round();
                 continue;
             }
-            (self._run_turn(session)).await;
+            (self._run_turn(&(session))).await;
         }
         (crate::core::game::hub::game_panels::clear(channel, "party".to_string())).await;
-        let mut notice = session.pop("last_notice", ());
+        let mut notice = (session)
+            .as_object_mut()
+            .unwrap()
+            .shift_remove(&("last_notice").to_string())
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
         if __xlate_value_compare("is-not", &notice, &{
             let _ = (());
             serde_json::Value::Null
@@ -3674,7 +3809,17 @@ impl Koikoi {
                         .cloned()
                         .unwrap_or(serde_json::Value::Null)
                 ),
-                __str_of(&r#match.scores[pid])
+                __str_of(
+                    &((r#match.scores)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((pid) as usize)
+                    .unwrap_or_else(|| __xlate_raise(
+                        "IndexError",
+                        "list index out of range".to_string()
+                    ))
+                    .clone()
+                )
             )
         }))
         .collect::<Vec<_>>()
@@ -3730,7 +3875,8 @@ impl Koikoi {
         }
         (channel.send()).await;
     }
-    pub async fn _run_turn(&self, mut session: &Value) {
+    pub async fn _run_turn(&self, session: &Value) {
+        let mut session = session.clone();
         let mut channel = (session)
             .get("channel")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
@@ -3739,10 +3885,10 @@ impl Koikoi {
             .get("match")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "match")))
             .clone();
-        let mut members = self._members_for_text(session);
+        let mut members = self._members_for_text(&(session));
         session["turn_events"] = serde_json::Value::Array(vec![]);
         let mut current = r#match.current;
-        let mut is_cpu_turn = __xlate_value_compare(
+        let mut is_cpu_turn = (__xlate_value_compare(
             "==",
             &(session)
                 .get("mode")
@@ -3753,7 +3899,7 @@ impl Koikoi {
             "==",
             &(current).unwrap_or(serde_json::Value::Null),
             &serde_json::to_value(&(CPU_ID)).unwrap(),
-        );
+        ));
         let mut note = "";
         while true {
             let mut phase = r#match.phase;
@@ -3766,7 +3912,7 @@ impl Koikoi {
             }
             if is_cpu_turn {
                 (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-                self._auto_action(session);
+                self._auto_action(&(session));
                 if !{
                     let __in_lhs = r#match.phase;
                     let __in_t = (
@@ -3821,7 +3967,11 @@ impl Koikoi {
                 .unwrap()
                 .clear();
             };
-            let mut old_notice = session.pop("last_notice", ());
+            let mut old_notice = (session)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&("last_notice").to_string())
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
             if __xlate_value_compare("is-not", &old_notice, &{
                 let _ = (());
                 serde_json::Value::Null
@@ -3873,7 +4023,7 @@ impl Koikoi {
                                         .await),
                                     )
                                     .unwrap();
-                                    self._auto_action(session);
+                                    self._auto_action(&(session));
                                     None
                                 })(
                                 ))
@@ -3907,9 +4057,10 @@ impl Koikoi {
             }
             break;
         }
-        (self._announce_turn(session)).await;
+        (self._announce_turn(&(session))).await;
     }
-    pub fn _auto_action(&self, mut session: &Value) {
+    pub fn _auto_action(&self, session: &Value) {
+        let mut session = session.clone();
         let mut r#match: KoikoiMatch = (session)
             .get("match")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "match")))
@@ -3987,12 +4138,15 @@ impl Koikoi {
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone();
         let mut parts: Vec<String> = Vec::new();
-        let mut played = __get(&first, "played");
-        if __xlate_value_compare("is-not", &(played).clone(), &{
+        let mut played = (__get(&first, "played")).clone();
+        if __xlate_value_compare("is-not", &played, &{
             let _ = (());
             serde_json::Value::Null
         }) {
-            parts.push(format!("手札から **{}** が出ました。", card_label(played)));
+            parts.push(format!(
+                "手札から **{}** が出ました。",
+                card_label((played).as_i64().unwrap())
+            ));
         }
         for ev in {
             let __v = (events);

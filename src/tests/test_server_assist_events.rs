@@ -9161,21 +9161,15 @@ impl EventTest {
             &(entry(HashMap::from([
                 (
                     "yes".to_string(),
-                    serde_json::to_value(
-                        &(vec![
-                            serde_json::to_value(&(2)).unwrap(),
-                            serde_json::to_value(&(3)).unwrap(),
-                        ]),
-                    )
-                    .unwrap(),
+                    vec![
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(3)).unwrap(),
+                    ],
                 ),
-                (
-                    "no".to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&(4)).unwrap()])).unwrap(),
-                ),
+                ("no".to_string(), vec![serde_json::to_value(&(4)).unwrap()]),
                 (
                     "maybe".to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&(5)).unwrap()])).unwrap(),
+                    vec![serde_json::to_value(&(5)).unwrap()],
                 ),
             ]))),
         );
@@ -9199,7 +9193,7 @@ impl EventTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(__xlate_index(&embed.fields, 0 as i64)
+                &(__xlate_index(&(embed.fields), 0 as i64)
                     .get("value")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -9210,7 +9204,7 @@ impl EventTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(__xlate_index(&embed.fields, 1 as i64)
+                &(__xlate_index(&(embed.fields), 1 as i64)
                     .get("value")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -9221,7 +9215,7 @@ impl EventTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(__xlate_index(&embed.fields, 2 as i64)
+                &(__xlate_index(&(embed.fields), 2 as i64)
                     .get("value")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -9755,7 +9749,7 @@ impl EventTest {
             500,
             &(entry(HashMap::from([(
                 "yes".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(2)).unwrap()])).unwrap(),
+                vec![serde_json::to_value(&(2)).unwrap()],
             )]))),
         ))
         .await;

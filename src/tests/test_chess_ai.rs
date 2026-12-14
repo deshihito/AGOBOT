@@ -8395,7 +8395,9 @@ impl ChessAiTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((__xlate_index(&selector.clone().get_options(), 4 as i64).default)),
+            __XlatePyVal::Bool(
+                (__xlate_index(&(selector.clone().get_options()), 4 as i64).default),
+            ),
             self.__base.long_message,
             None,
         );
@@ -9491,12 +9493,17 @@ impl ChessPageTurnTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &((g.board[dest[(0) as usize]])
-                    .get((dest[(1) as usize]) as usize)
+                &((((g.board).as_ref().expect("NoneType is not subscriptable"))
+                    .get((dest[(0) as usize]) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone()),
+                    .clone())
+                .get((dest[(1) as usize]) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
             ),
             __XlatePyVal::Str(("Q").to_string()),
             self.__base.long_message,

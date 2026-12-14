@@ -2135,12 +2135,12 @@ impl TrpgSession {
         Some((__get(&self.characters, &format!("{}", user_id))).clone())
     }
     pub fn add_declaration(&self, user_id: i64, mut text: String) -> bool {
-        if self.phase.as_str() != "playing"
+        if (self.phase.as_str() != "playing"
             || __xlate_value_compare(
                 "not-in",
                 &serde_json::to_value(&(format!("{}", user_id))).unwrap(),
                 &self.characters,
-            )
+            ))
         {
             return false;
         }
@@ -2154,7 +2154,7 @@ impl TrpgSession {
         }
         .trim()
         .to_string();
-        if !(!(text).is_empty()) || text.starts_with(&"//") {
+        if (!(!(text).is_empty()) || text.starts_with(&"//")) {
             return false;
         }
         self.declarations.push(serde_json::Value::Object(
@@ -2283,7 +2283,7 @@ impl TrpgSession {
                     serde_json::Value::String(("").to_string())
                 }
             });
-            if __xlate_value_compare(
+            if (__xlate_value_compare(
                 "not-in",
                 &serde_json::to_value(&(skill)).unwrap(),
                 &(character.clone().unwrap())
@@ -2297,7 +2297,7 @@ impl TrpgSession {
                     .get("abilities")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "abilities")))
                     .clone(),
-            ) {
+            )) {
                 continue;
             }
             accepted.push(serde_json::Value::Object(
@@ -2381,13 +2381,19 @@ impl TrpgSession {
             }
             let mut character = self.character_of(user_id);
             let mut base = __get_or(
-                &character["skills"],
+                &((character).as_ref().expect("NoneType is not subscriptable"))
+                    .get("skills")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skills")))
+                    .clone(),
                 (check)
                     .get("skill")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skill")))
                     .clone(),
                 __get_or(
-                    &character["abilities"],
+                    &((character).as_ref().expect("NoneType is not subscriptable"))
+                        .get("abilities")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "abilities")))
+                        .clone(),
                     (check)
                         .get("skill")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skill")))
@@ -2452,7 +2458,14 @@ impl TrpgSession {
                         );
                     }
                 }
-                __dict_5.insert(("name").to_string(), (character["name"]).clone());
+                __dict_5.insert(
+                    ("name").to_string(),
+                    (((character).as_ref().expect("NoneType is not subscriptable"))
+                        .get("name")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                        .clone())
+                    .clone(),
+                );
                 __dict_5.insert(("base").to_string(), (base).clone());
                 __dict_5.insert(
                     ("effective").to_string(),
@@ -2496,7 +2509,12 @@ impl TrpgSession {
             self.check_results.push(result.clone());
             self.log.push(format!(
                 "判定: {} の{} {}→{}",
-                __str_of(&character["name"]),
+                __str_of(
+                    &((character).as_ref().expect("NoneType is not subscriptable"))
+                        .get("name")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                        .clone()
+                ),
                 __str_of(
                     &(check)
                         .get("skill")
@@ -2539,16 +2557,10 @@ impl TrpgSession {
             if !(delta.is_object()) {
                 continue;
             }
-            let mut kind = __get(&delta, "type");
-            if __xlate_value_compare(
-                "==",
-                &(kind).clone(),
-                &serde_json::to_value(&("hp")).unwrap(),
-            ) || __xlate_value_compare(
-                "==",
-                &(kind).clone(),
-                &serde_json::to_value(&("mental")).unwrap(),
-            ) {
+            let mut kind = (__get(&delta, "type")).clone();
+            if (__xlate_value_compare("==", &kind, &serde_json::to_value(&("hp")).unwrap())
+                || __xlate_value_compare("==", &kind, &serde_json::to_value(&("mental")).unwrap()))
+            {
                 let mut amount: i64 = 0i64;
                 let mut user_id: i64 = 0i64;
                 {
@@ -2616,11 +2628,7 @@ impl TrpgSession {
                     continue;
                 }
                 amount = std::cmp::max(-20, std::cmp::min(20, amount));
-                if __xlate_value_compare(
-                    "==",
-                    &(kind).clone(),
-                    &serde_json::to_value(&("hp")).unwrap(),
-                ) {
+                if __xlate_value_compare("==", &kind, &serde_json::to_value(&("hp")).unwrap()) {
                     character.as_mut().unwrap()["hp"] = serde_json::to_value(
                         &(std::cmp::max(
                             0,
@@ -2734,11 +2742,8 @@ impl TrpgSession {
                         )
                     ));
                 }
-            } else if __xlate_value_compare(
-                "==",
-                &(kind).clone(),
-                &serde_json::to_value(&("item")).unwrap(),
-            ) {
+            } else if __xlate_value_compare("==", &kind, &serde_json::to_value(&("item")).unwrap())
+            {
                 let mut user_id: i64 = 0i64;
                 {
                     __xlate_install_exc_hook();
@@ -2813,7 +2818,7 @@ impl TrpgSession {
                     Some(50 as i64),
                     None,
                 );
-                if character.is_none() || !(!(item).is_empty()) {
+                if (character.is_none() || !(!(item).is_empty())) {
                     continue;
                 }
                 if __truthy(&(__get(&delta, "remove"))) {
@@ -2871,11 +2876,8 @@ impl TrpgSession {
                         item
                     ));
                 }
-            } else if __xlate_value_compare(
-                "==",
-                &(kind).clone(),
-                &serde_json::to_value(&("flag")).unwrap(),
-            ) {
+            } else if __xlate_value_compare("==", &kind, &serde_json::to_value(&("flag")).unwrap())
+            {
                 let mut name = __xlate_slice_str(
                     &__str_of(&{
                         let __v = (__get(&delta, "name")).clone();
@@ -2897,11 +2899,8 @@ impl TrpgSession {
                         ),
                     );
                 }
-            } else if __xlate_value_compare(
-                "==",
-                &(kind).clone(),
-                &serde_json::to_value(&("scene")).unwrap(),
-            ) {
+            } else if __xlate_value_compare("==", &kind, &serde_json::to_value(&("scene")).unwrap())
+            {
                 let mut name = __xlate_slice_str(
                     &__str_of(&{
                         let __v = (__get(&delta, "name")).clone();
@@ -2940,7 +2939,7 @@ impl TrpgSession {
             }
             __items.into_iter()
         } {
-            if __xlate_value_compare(
+            if (__xlate_value_compare(
                 "in",
                 &(__get(&clue, "id")).clone(),
                 &serde_json::to_value(
@@ -2961,7 +2960,7 @@ impl TrpgSession {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
                     .clone(),
                 &serde_json::to_value(&(self.revealed)).unwrap(),
-            ) {
+            )) {
                 self.revealed.push(__str_of(
                     &((clue)
                         .get("id")

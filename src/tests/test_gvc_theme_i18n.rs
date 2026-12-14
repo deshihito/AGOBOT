@@ -6825,12 +6825,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7305,18 +7305,18 @@ impl RotateByRoomLanguageTest {
         crate::core::vc::globalvc::rooms::rotate_room_themes({ None });
         __xlate_assert_in(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("en-room")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en-room")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("en-room")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en-room")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::List(
-                (crate::core::vc::globalvc::themes::__data_THEME_POOLS()
+                ((crate::core::vc::globalvc::themes::__data_THEME_POOLS())
                     .get("en")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
                     .clone())
@@ -7329,18 +7329,18 @@ impl RotateByRoomLanguageTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("ko-room")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ko-room")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("ko-room")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ko-room")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::List(
-                (crate::core::vc::globalvc::themes::__data_THEME_POOLS()
+                ((crate::core::vc::globalvc::themes::__data_THEME_POOLS())
                     .get("ko")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ko")))
                     .clone())
@@ -7353,14 +7353,14 @@ impl RotateByRoomLanguageTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("legacy-room")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "legacy-room")))
-                    .clone()
-                    .theme)
+                    .clone())
+                .get("legacy-room")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "legacy-room")))
+                .clone()
+                .theme)
                     .to_string(),
             ),
             __XlatePyVal::List(

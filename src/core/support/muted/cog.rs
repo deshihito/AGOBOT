@@ -1466,8 +1466,7 @@ impl Muted {
         }
         if self.admin_roles.contains_key(&guild_id) {
             value["admin_role_id"] = serde_json::to_value(
-                &(self
-                    .admin_roles
+                &((self.admin_roles)
                     .get(&guild_id)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", guild_id)))
                     .clone()),
@@ -1796,7 +1795,7 @@ impl Muted {
                     continue;
                 }
             }
-            if done.contains(&(key)) && self.mute_tasks.get(&key).cloned() == expire_time {
+            if (done.contains(&(key)) && self.mute_tasks.get(&key).cloned() == expire_time) {
                 {
                     let __k = key;
                     if self.mute_tasks.remove(&__k).is_none() {
@@ -1836,10 +1835,10 @@ impl Muted {
             todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
         if guild.is_none() {
             let mut is_ready = getattr(self.bot, "is_ready", ());
-            return {
+            return ({
                 let _ = (is_ready);
                 false
-            } && is_ready();
+            } && is_ready());
         }
         let mut member = guild.get_member(user_id);
         if member.is_none() {
@@ -1916,7 +1915,7 @@ impl Muted {
             }
         }
         let mut role = discord.utils.get(guild.roles);
-        if member.is_none() || role.is_none() {
+        if (member.is_none() || role.is_none()) {
             return true;
         }
         {

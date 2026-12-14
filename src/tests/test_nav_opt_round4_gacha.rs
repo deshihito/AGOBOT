@@ -7534,7 +7534,7 @@ impl GachaPartySelectTest {
         for char_id in all_ids {
             store.add("1".to_string(), __str_of(&(char_id)));
         }
-        let mut lowest = (__xlate_index(&gacha_core.CHARACTERS, -1 as i64))
+        let mut lowest = (__xlate_index(&(gacha_core.CHARACTERS), -1 as i64))
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
             .clone();

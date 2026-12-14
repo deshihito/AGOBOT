@@ -3122,7 +3122,7 @@ impl PanelMixin {
             };
             ()
         };
-        if __xlate_value_compare("is-not", &author, &{
+        if (__xlate_value_compare("is-not", &author, &{
             let _ = (());
             serde_json::Value::Null
         }) && bot_user.is_some()
@@ -3139,7 +3139,7 @@ impl PanelMixin {
                     });
                     serde_json::Value::Null
                 },
-            )
+            ))
         {
             return;
         }
@@ -3405,7 +3405,7 @@ impl PanelMixin {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         let mut state = self.get_state(guild.get("id").cloned().unwrap_or(serde_json::Value::Null));
-        if __truthy(&(vc)) && has_audio_source(vc, "music") && state["current_track"] {
+        if (__truthy(&(vc)) && has_audio_source(vc, "music") && state["current_track"]) {
             let mut playback_speed = if elapsed_speed.is_some() {
                 elapsed_speed.unwrap()
             } else {
@@ -3455,11 +3455,11 @@ impl PanelMixin {
             &choices
                 .iter()
                 .filter(|choice| {
-                    (**choice)
+                    ((**choice)
                         .name
                         .to_lowercase()
                         .contains(&current.to_lowercase())
-                        || (**choice).value.lower().contains(&current.to_lowercase())
+                        || (**choice).value.lower().contains(&current.to_lowercase()))
                 })
                 .map(|choice| (*choice).clone())
                 .collect::<Vec<_>>(),
@@ -3509,7 +3509,7 @@ impl PanelMixin {
             false,
         );
         if queue_items {
-            let mut requesters = state.get("queue_requesters") || !(vec![]).is_empty();
+            let mut requesters = (state.get("queue_requesters") || !(vec![]).is_empty());
             // UNIMPLEMENTED: function `_queue_line` has unannotated parameter(s): i, item (core/vc/music/panel.py:277:12)
             let mut q_desc = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, item) = __comp_item.clone(); Some(_queue_line(i, item)) })).collect::<Vec<_>>().join("\n");
             if ((queue_items).len() as i64) > 10 {

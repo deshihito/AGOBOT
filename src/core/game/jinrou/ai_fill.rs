@@ -2607,9 +2607,9 @@ pub fn assign_preset_roles(
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
         game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
-            serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+            serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap();
         game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
-            serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+            serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap();
         game.ura_reveal_triggers[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
             serde_json::to_value(&(false)).unwrap();
     }
@@ -2634,8 +2634,8 @@ pub fn __global__semaphore_loop() -> &'static std::sync::Mutex<()> {
 
 pub fn _global_semaphore() -> Semaphore {
     let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
-    if __global__semaphore().lock().unwrap().clone().is_none()
-        || __global__semaphore_loop().lock().unwrap().clone() != r#loop
+    if (__global__semaphore().lock().unwrap().clone().is_none()
+        || __global__semaphore_loop().lock().unwrap().clone() != r#loop)
     {
         *__global__semaphore().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"));
         *__global__semaphore_loop().lock().unwrap() = r#loop;
@@ -2719,7 +2719,7 @@ pub async fn _pick_model() -> Option<String> {
         }
     }
     if !(ids).is_empty() {
-        Some(__xlate_index(&ids, 0 as i64))
+        Some(__xlate_index(&(ids), 0 as i64))
     } else {
         {
             let _ = (());
@@ -2804,7 +2804,7 @@ pub fn parse_response(
         __xlate_str_find(&stripped, &"{"),
         __xlate_str_rfind(&stripped, &"}"),
     );
-    if start < 0 || end <= start {
+    if (start < 0 || end <= start) {
         return { None };
     }
     let mut data: Value = serde_json::Value::Null;
@@ -2879,8 +2879,9 @@ pub fn parse_response(
         .into_iter()
         .collect(),
     );
-    let mut speech = __get(&data, "speech");
-    if (speech.is_string()) && !(speech.as_str().unwrap().to_string().trim().to_string()).is_empty()
+    let mut speech = (__get(&data, "speech")).clone();
+    if ((speech.is_string())
+        && !(speech.as_str().unwrap().to_string().trim().to_string()).is_empty())
     {
         out["speech"] = serde_json::to_value(
             &(__xlate_slice_str(
@@ -2892,8 +2893,9 @@ pub fn parse_response(
         )
         .unwrap();
     }
-    let mut claim = __get(&data, "claim");
-    if (claim.is_string()) && !(claim.as_str().unwrap().to_string().trim().to_string()).is_empty() {
+    let mut claim = (__get(&data, "claim")).clone();
+    if ((claim.is_string()) && !(claim.as_str().unwrap().to_string().trim().to_string()).is_empty())
+    {
         out["claim"] = serde_json::to_value(
             &(__xlate_slice_str(
                 &claim.as_str().unwrap().to_string().trim().to_string(),
@@ -2904,8 +2906,8 @@ pub fn parse_response(
         )
         .unwrap();
     }
-    let mut memo = __get(&data, "memo");
-    if (memo.is_string()) && !(memo.as_str().unwrap().to_string().trim().to_string()).is_empty() {
+    let mut memo = (__get(&data, "memo")).clone();
+    if ((memo.is_string()) && !(memo.as_str().unwrap().to_string().trim().to_string()).is_empty()) {
         out["memo"] = serde_json::to_value(
             &(__xlate_slice_str(
                 &memo.as_str().unwrap().to_string().trim().to_string(),
@@ -2916,7 +2918,7 @@ pub fn parse_response(
         )
         .unwrap();
     }
-    let mut target = __get(&data, "target_name");
+    let mut target = (__get(&data, "target_name")).clone();
     if {
         let __in_lhs = scene;
         let __in_t = ("night".to_string(), "vote".to_string());
@@ -2924,20 +2926,20 @@ pub fn parse_response(
     } {
         if __xlate_value_compare(
             "not-in",
-            &(target).clone(),
+            &target,
             &serde_json::to_value(&(legal_names)).unwrap(),
         ) {
             return { None };
         }
         out["target_name"] = serde_json::to_value(&(target)).unwrap();
     }
-    if scene.as_str() == "discussion"
+    if (scene.as_str() == "discussion"
         && !(__truthy(
             &((out)
                 .get("speech")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "speech")))
                 .clone()),
-        ))
+        )))
     {
         return { None };
     }

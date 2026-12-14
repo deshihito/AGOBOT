@@ -4728,7 +4728,7 @@ pub fn _support_actions(values: Vec<String>) -> Vec<(String, String)> {
         let __src: Vec<(String, Value)> = (values
             .iter()
             .map(|value| {
-                __data__SUPPORT_ACTION_BY_VALUE()
+                (__data__SUPPORT_ACTION_BY_VALUE())
                     .get(&(*value))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*value))))
                     .clone()
@@ -4907,25 +4907,25 @@ pub fn get_auth_settings(
     } else {
         serde_json::to_value(&(true)).unwrap()
     };
-    let mut mode = __get(&raw, "mode");
+    let mut mode = (__get(&raw, "mode")).clone();
     if !std::collections::HashSet::from([AUTH_MODE_SIMPLE.to_string(), AUTH_MODE_FORM.to_string()])
         .contains(&mode)
     {
-        mode = AUTH_MODE_FORM;
+        mode = serde_json::Value::String((AUTH_MODE_FORM).to_string());
     }
     let mut role_id = _support_int(__get(&raw, "role_id"));
     let mut intro_channel_id = _support_int(__get(&raw, "intro_channel_id"));
     let mut panel_channel_id = _support_int(__get(&raw, "panel_channel_id"));
-    let mut raw_questions = __get(&raw, "questions");
+    let mut raw_questions = (__get(&raw, "questions")).clone();
     let mut questions: Vec<Value> = Vec::new();
-    if __xlate_value_compare("is", &(raw_questions).clone(), &{
+    if __xlate_value_compare("is", &raw_questions, &{
         let _ = (());
         serde_json::Value::Null
     }) {
         questions =
             normalize_auth_questions(&(serde_json::to_value(&(AUTH_DEFAULT_QUESTIONS)).unwrap()));
     } else {
-        questions = normalize_auth_questions(raw_questions);
+        questions = normalize_auth_questions(&(raw_questions));
     }
     serde_json::Value::Object(
         vec![
@@ -4970,12 +4970,12 @@ pub fn get_role_panel_settings(
         serde_json::to_value(&(true)).unwrap()
     };
     let mut panel_channel_id = _support_int(__get(&raw, "panel_channel_id"));
-    let mut raw_roles = __get(&raw, "roles");
+    let mut raw_roles = (__get(&raw, "roles")).clone();
     let mut roles: Vec<i64> = Vec::<i64>::new();
     if (raw_roles.is_array()) {
         for value in raw_roles.as_array().unwrap().clone() {
             let mut role_id = _support_int(value);
-            if role_id.is_none() || roles.contains(&(role_id.unwrap())) {
+            if (role_id.is_none() || roles.contains(&(role_id.unwrap()))) {
                 continue;
             }
             roles.push(role_id.unwrap());
@@ -5019,8 +5019,8 @@ pub fn get_sticky_settings(
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
-    let mut channel_id = __get(&raw, "channel_id");
-    if !(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+    let mut channel_id = (__get(&raw, "channel_id")).clone();
+    if (!(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
         || ({
             let _ = &{
                 let __v = &(channel_id);
@@ -5031,15 +5031,15 @@ pub fn get_sticky_settings(
                 }
             };
             false
-        })
+        }))
     {
         channel_id = {
             let _ = (());
-            &serde_json::Value::Null
+            serde_json::Value::Null
         };
     }
-    let mut message_id = __get(&raw, "message_id");
-    if !(message_id.is_boolean() || message_id.is_i64() || message_id.is_u64())
+    let mut message_id = (__get(&raw, "message_id")).clone();
+    if (!(message_id.is_boolean() || message_id.is_i64() || message_id.is_u64())
         || ({
             let _ = &{
                 let __v = &(message_id);
@@ -5050,11 +5050,11 @@ pub fn get_sticky_settings(
                 }
             };
             false
-        })
+        }))
     {
         message_id = {
             let _ = (());
-            &serde_json::Value::Null
+            serde_json::Value::Null
         };
     }
     let mut enabled = if ({
@@ -5075,8 +5075,8 @@ pub fn get_sticky_settings(
     };
     HashMap::from([
         ("enabled".to_string(), Some(enabled)),
-        ("channel_id".to_string(), Some((channel_id).clone())),
-        ("message_id".to_string(), Some((message_id).clone())),
+        ("channel_id".to_string(), Some(channel_id)),
+        ("message_id".to_string(), Some(message_id)),
         ("content".to_string(), Some(content)),
     ])
 }
@@ -5099,11 +5099,11 @@ pub fn get_voice_trigger_settings(
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
-    let mut permission = __get(&raw, "permission");
+    let mut permission = (__get(&raw, "permission")).clone();
     if !std::collections::HashSet::from(["admin".to_string(), "everyone".to_string()])
         .contains(&permission)
     {
-        permission = "admin";
+        permission = serde_json::Value::String(("admin").to_string());
     }
     serde_json::Value::Object(
         vec![(("permission").to_string(), (permission).clone())]

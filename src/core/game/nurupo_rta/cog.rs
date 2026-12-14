@@ -2777,15 +2777,14 @@ pub fn is_nurupo(content: String) -> bool {
 
 pub fn is_ga(content: Option<String>) -> bool {
     let mut text = _normalize(content);
-    {
+    ({
         let __cmp_0 = ((text).chars().count() as i64);
         (0 < __cmp_0) && (__cmp_0 <= GA_MAX_CHARS)
-    }
-    &&{
+    } && {
         let __t = (GA_CHARS);
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     }
-    .any(|c| text.contains((*c)))
+    .any(|c| text.contains((*c))))
 }
 
 // UNIMPLEMENTED: function `_fmt_time` has unannotated parameter(s): elapsed_ms (core/game/nurupo_rta/cog.py:64:0)
@@ -2873,11 +2872,11 @@ pub fn _pair_records(records: Vec<Value>, slowest: bool) -> Vec<Value> {
     } {
         let mut pair = _pair_of(row);
         let mut elapsed = _elapsed_ms_or_none(row);
-        if pair.is_none() || elapsed.is_none() {
+        if (pair.is_none() || elapsed.is_none()) {
             continue;
         }
         let mut current = best.get(&pair.clone().unwrap()).cloned();
-        if current.is_none()
+        if (current.is_none()
             || if slowest {
                 __xlate_value_compare(
                     ">",
@@ -2896,7 +2895,7 @@ pub fn _pair_records(records: Vec<Value>, slowest: bool) -> Vec<Value> {
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed_ms")))
                         .clone(),
                 )
-            }
+            })
         {
             best.insert(
                 pair.clone().unwrap(),
@@ -2984,16 +2983,16 @@ pub fn _rank_of(elapsed_ms: i64, rows: Vec<Value>, slowest: bool) -> i64 {
         return 1 + rows
             .iter()
             .filter(|row| {
-                todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
-                    && value > elapsed_ms
+                (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
+                    && value > elapsed_ms)
             })
             .count() as i64;
     }
     1 + rows
         .iter()
         .filter(|row| {
-            todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
-                && value < elapsed_ms
+            (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
+                && value < elapsed_ms)
         })
         .count() as i64
 }

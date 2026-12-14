@@ -2946,7 +2946,8 @@ pub fn __data_logger() -> &'static __XlateLogger {
 }
 
 pub fn _ensure_log_output() {
-    if __XlateLogger::new("root").handlers || __XlateLogger::new(&format!("{}", "discord")).handlers
+    if (__XlateLogger::new("root").handlers
+        || __XlateLogger::new(&format!("{}", "discord")).handlers)
     {
         return;
     }

@@ -8266,7 +8266,7 @@ impl PayHouseTest {
         let mut result = store.pay_house(10000);
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (result
+                ((result)
                     .get("paid")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
                     .clone()) as i128,
@@ -8289,8 +8289,7 @@ impl PayHouseTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (store
-                    .pay_house(1)
+                ((store.pay_house(1))
                     .get("paid")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
                     .clone()) as i128,
@@ -8316,8 +8315,7 @@ impl PayHouseTest {
         let mut store = _economy(tmp, 100, 100);
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (store
-                    .pay_house(0)
+                ((store.pay_house(0))
                     .get("paid")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
                     .clone()) as i128,
@@ -8328,8 +8326,7 @@ impl PayHouseTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (store
-                    .pay_house(-5)
+                ((store.pay_house(-5))
                     .get("paid")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
                     .clone()) as i128,
@@ -8764,8 +8761,7 @@ impl BankrollPayoutTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -8795,8 +8791,7 @@ impl BankrollPayoutTest {
         __xlate_block_on(cog.execute_dice(1, 100, 7, 100));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -8851,8 +8846,7 @@ impl BankrollPayoutTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -8912,8 +8906,7 @@ impl BankrollPayoutTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -8935,8 +8928,7 @@ impl BankrollPayoutTest {
         __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -9025,8 +9017,7 @@ impl BankrollPayoutTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -9105,7 +9096,7 @@ impl ConservationTest {
             if kind == 0 {
                 __xlate_block_on(cog.execute_dice(
                     1,
-                    __xlate_index(&vec![5, 20, 100], __pymod(i, 3) as i64),
+                    __xlate_index(&(vec![5, 20, 100]), __pymod(i, 3) as i64),
                     3,
                     500,
                 ));
@@ -9561,7 +9552,8 @@ impl EconomyResetTest {
                 "all",
                 vec![__XlatePyVal::List(
                     ((io.rows.into_iter().map(|r| {
-                        r["balance"] == crate::tools::economy_reset::RESET_BALANCE && r["debt"] == 0
+                        (r["balance"] == crate::tools::economy_reset::RESET_BALANCE
+                            && r["debt"] == 0)
                     }))
                     .collect::<Vec<_>>())
                     .iter()

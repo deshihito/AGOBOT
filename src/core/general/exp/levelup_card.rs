@@ -1830,7 +1830,7 @@ pub fn next_theme(current: Option<String>) -> String {
     ) {
         return __str_of(
             &(if ((keys).len() as i64) > 1 {
-                __str_of(&(__xlate_index(&keys, 1 as i64)))
+                __str_of(&(__xlate_index(&(keys), 1 as i64)))
             } else {
                 DEFAULT_THEME.to_string()
             }),
@@ -1838,7 +1838,7 @@ pub fn next_theme(current: Option<String>) -> String {
     }
     __str_of(
         &(__xlate_index(
-            &keys,
+            &(keys),
             __pymod(
                 {
                     let __v = serde_json::to_value(&((current).unwrap())).unwrap();
@@ -1854,14 +1854,15 @@ pub fn next_theme(current: Option<String>) -> String {
 }
 
 pub fn get_theme(user_id: i64) -> String {
-    let mut value = __get(
+    let mut value = (__get(
         &__global__store().lock().unwrap().clone().load_local(),
         &format!("{}", user_id),
-    );
+    ))
+    .clone();
     if (value.is_object()) {
-        let mut theme = __get(&value, "theme");
-        if __xlate_value_compare("in", &(theme).clone(), &__data_THEMES()) {
-            return theme;
+        let mut theme = (__get(&value, "theme")).clone();
+        if __xlate_value_compare("in", &theme, &__data_THEMES()) {
+            return __str_of(&(theme));
         }
     }
     DEFAULT_THEME.to_string()

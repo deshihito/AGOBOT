@@ -6666,17 +6666,17 @@ impl Round3RecordsTest {
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int(
-                    (e.get("sessions")
+                    ((e).get("sessions")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sessions")))
                         .clone()) as i128,
                 ),
                 __XlatePyVal::Int(
-                    (e.get("votes")
+                    ((e).get("votes")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "votes")))
                         .clone()) as i128,
                 ),
                 __XlatePyVal::Int(
-                    (e.get("minority")
+                    ((e).get("minority")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "minority")))
                         .clone()) as i128,
                 ),
@@ -6693,17 +6693,17 @@ impl Round3RecordsTest {
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int(
-                    (e.get("sessions")
+                    ((e).get("sessions")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sessions")))
                         .clone()) as i128,
                 ),
                 __XlatePyVal::Int(
-                    (e.get("votes")
+                    ((e).get("votes")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "votes")))
                         .clone()) as i128,
                 ),
                 __XlatePyVal::Int(
-                    (e.get("minority")
+                    ((e).get("minority")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "minority")))
                         .clone()) as i128,
                 ),

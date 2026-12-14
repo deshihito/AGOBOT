@@ -2975,7 +2975,7 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
         )
         .unwrap();
     }
-    let mut balances = __get(&raw, "balances");
+    let mut balances = (__get(&raw, "balances")).clone();
     if (balances.is_object()) {
         state["balances"] = serde_json::to_value(
             &(balances
@@ -2987,8 +2987,8 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
                 .iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    if ((v.is_boolean() || v.is_i64() || v.is_u64()) || v.is_f64())
-                        && __xlate_val_to_f64(&v) > 0.0
+                    if (((v.is_boolean() || v.is_i64() || v.is_u64()) || v.is_f64())
+                        && __xlate_val_to_f64(&v) > 0.0)
                     {
                         Some((format!("{}", k), __xlate_val_to_f64(&v)))
                     } else {
@@ -2999,7 +2999,7 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
         )
         .unwrap();
     }
-    let mut history = __get(&raw, "history");
+    let mut history = (__get(&raw, "history")).clone();
     if (history.is_array()) {
         let mut cleaned: Vec<Value> = Vec::new();
         for entry in __xlate_slice_vec(
@@ -3008,11 +3008,11 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
             None,
             None,
         ) {
-            if (entry.is_object())
+            if ((entry.is_object())
                 && ({
                     let __v = &(__get(&entry, "rate"));
                     ((__v.is_boolean() || __v.is_i64() || __v.is_u64()) || __v.is_f64())
-                })
+                }))
             {
                 cleaned.push(serde_json::Value::Object(
                     vec![

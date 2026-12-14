@@ -892,7 +892,7 @@ impl ItoSession {
         __this
     }
     pub fn theme(&mut self) -> String {
-        __xlate_index(&self.themes, self.round_index as i64)
+        __xlate_index(&(self.themes), self.round_index as i64)
     }
     pub fn finished(&mut self) -> bool {
         self.round_index >= ((self.themes).len() as i64)
@@ -905,13 +905,13 @@ impl ItoSession {
             .played
             .iter()
             .map(|uid| {
-                self.numbers
+                (self.numbers)
                     .get(&(*uid))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid))))
                     .clone()
             })
             .collect::<Vec<_>>();
-        self.round_done()
+        (self.round_done()
             && seq == {
                 let mut __v = seq.clone();
                 let __rev = false;
@@ -924,7 +924,7 @@ impl ItoSession {
                     }
                 });
                 __v
-            }
+            })
     }
     pub fn next_round(&mut self) -> Option<String> {
         self.round_index += 1;
@@ -947,14 +947,14 @@ impl ItoSession {
         Some(self.theme())
     }
     pub fn play(&mut self, user_id: i64) -> bool {
-        if self.finished() || self.round_done() {
+        if (self.finished() || self.round_done()) {
             return false;
         }
-        if !self.numbers.contains_key(&user_id) || self.played.contains(&(user_id)) {
+        if (!self.numbers.contains_key(&user_id) || self.played.contains(&(user_id))) {
             return false;
         }
         self.played.push(user_id);
-        if self.round_done() && self.round_success() {
+        if (self.round_done() && self.round_success()) {
             self.successes += 1;
         }
         true
@@ -965,7 +965,7 @@ impl ItoSession {
             .map(|uid| {
                 (
                     (*uid),
-                    self.numbers
+                    (self.numbers)
                         .get(&(*uid))
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid))))
                         .clone(),

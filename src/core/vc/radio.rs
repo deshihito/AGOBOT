@@ -2332,18 +2332,19 @@ pub fn __data_STATION_BY_ID() -> &'static HashMap<String, Station> {
 
 pub const DEFAULT_STATION: &str = "groovesalad";
 
-pub fn clean_radio_settings(mut raw: &Value) -> Value {
+pub fn clean_radio_settings(raw: &Value) -> Value {
+    let mut raw = raw.clone();
     raw = if (raw.is_object()) {
-        (raw).clone()
+        raw
     } else {
         serde_json::Value::Object(vec![].into_iter().collect())
     };
-    let mut station = __get(&raw, "station");
+    let mut station = (__get(&raw, "station")).clone();
     if !__data_STATION_BY_ID().contains_key(&station) {
-        station = DEFAULT_STATION;
+        station = serde_json::Value::String((DEFAULT_STATION).to_string());
     }
-    let mut channel_id = __get(&raw, "channel_id");
-    if !(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+    let mut channel_id = (__get(&raw, "channel_id")).clone();
+    if (!(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
         || ({
             let _ = &{
                 let __v = &(channel_id);
@@ -2362,11 +2363,11 @@ pub fn clean_radio_settings(mut raw: &Value) -> Value {
             } else {
                 __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
             }
-        } <= 0
+        } <= 0)
     {
         channel_id = {
             let _ = (());
-            &serde_json::Value::Null
+            serde_json::Value::Null
         };
     }
     serde_json::Value::Object(
@@ -2522,7 +2523,7 @@ impl RadioCog {
     pub async fn cog_unload(&self) {
         self._supervisor.cancel();
         for state in self._states.values().cloned().collect::<Vec<_>>() {
-            if state.restart_task.is_some() && !(state.restart_task.done()) {
+            if (state.restart_task.is_some() && !(state.restart_task.done())) {
                 state.restart_task.cancel();
             }
         }
@@ -2536,7 +2537,7 @@ impl RadioCog {
     }
     pub fn session_has_radio(&self, guild_id: i64) -> bool {
         let mut session = self.manager.get(guild_id);
-        session.is_some()
+        (session.is_some()
             && ((session)
                 .as_ref()
                 .expect("NoneType has no attribute")
@@ -2548,13 +2549,13 @@ impl RadioCog {
                     .as_ref()
                     .expect("NoneType has no attribute")
                     .shared_leases
-                    .contains_key(FEATURE))
+                    .contains_key(FEATURE)))
     }
     // UNIMPLEMENTED: function `start_radio` has unannotated parameter(s): guild, channel, user, text_channel (core/vc/radio.py:143:4)
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): vc (core/vc/radio.py:168:4)
     pub fn _schedule_restart(&self, guild_id: i64) {
         let mut state = self._state(guild_id);
-        if state.restart_task.is_some() && !(state.restart_task.done()) {
+        if (state.restart_task.is_some() && !(state.restart_task.done())) {
             return;
         }
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/vc/radio.py:185:8)
@@ -2574,7 +2575,7 @@ impl RadioCog {
         } else {
             ()
         };
-        if !(self.session_has_radio(guild_id)) || vc.is_none() || !(vc.is_connected()) {
+        if (!(self.session_has_radio(guild_id)) || vc.is_none() || !(vc.is_connected())) {
             return;
         }
         if has_audio_source(vc, SOURCE_KEY) {
@@ -2583,7 +2584,7 @@ impl RadioCog {
         self._play(
             guild_id,
             vc,
-            __data_STATION_BY_ID()
+            (__data_STATION_BY_ID())
                 .get(&state.station_id)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", state.station_id)))
                 .clone(),
@@ -2593,7 +2594,7 @@ impl RadioCog {
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
             state.desired = false;
-            if (state)
+            if ((state)
                 .as_ref()
                 .expect("NoneType has no attribute")
                 .restart_task
@@ -2602,7 +2603,7 @@ impl RadioCog {
                     .as_ref()
                     .expect("NoneType has no attribute")
                     .restart_task
-                    .done())
+                    .done()))
             {
                 (state)
                     .as_ref()
@@ -2696,7 +2697,7 @@ impl RadioCog {
         }
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
-            if (state)
+            if ((state)
                 .as_ref()
                 .expect("NoneType has no attribute")
                 .restart_task
@@ -2705,7 +2706,7 @@ impl RadioCog {
                     .as_ref()
                     .expect("NoneType has no attribute")
                     .restart_task
-                    .done())
+                    .done()))
             {
                 (state)
                     .as_ref()
@@ -2916,7 +2917,7 @@ impl RadioCog {
         }
         let mut guild =
             todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
-        if guild.is_none()
+        if (guild.is_none()
             || __xlate_value_compare(
                 "is",
                 &(cfg)
@@ -2927,17 +2928,17 @@ impl RadioCog {
                     let _ = (());
                     serde_json::Value::Null
                 },
-            )
+            ))
         {
             return;
         }
         let mut vc = getattr(guild, "voice_client", ());
-        if self.session_has_radio(guild_id) && vc.is_some() && vc.is_connected() {
+        if (self.session_has_radio(guild_id) && vc.is_some() && vc.is_connected()) {
             if !(has_audio_source(vc, SOURCE_KEY)) {
                 self._play(
                     guild_id,
                     vc,
-                    __data_STATION_BY_ID()
+                    (__data_STATION_BY_ID())
                         .get(
                             &(cfg)
                                 .get("station")
@@ -3067,7 +3068,7 @@ impl RadioCog {
                 .as_i64()
                 .unwrap(),
         );
-        let mut station = __data_STATION_BY_ID()
+        let mut station = (__data_STATION_BY_ID())
             .get(
                 &(cfg)
                     .get("station")

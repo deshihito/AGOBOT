@@ -10442,12 +10442,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -10643,7 +10643,7 @@ impl SnapshotRoundtripTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     __xlate_py_from_json(
-                        &(entries
+                        &((entries)
                             .get(&123)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
                             .clone()),
@@ -10660,7 +10660,7 @@ impl SnapshotRoundtripTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     __xlate_py_from_json(
-                        &(entries
+                        &((entries)
                             .get(&123)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
                             .clone()),
@@ -10676,7 +10676,7 @@ impl SnapshotRoundtripTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(entries
+                    &((entries)
                         .get(&123)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
                         .clone()),
@@ -11155,7 +11155,7 @@ impl SetupRolesTest {
         }
         let mut exc_selects = selects
             .into_iter()
-            .filter(|s| s.placeholder || !("").is_empty().contains(&"除外"))
+            .filter(|s| (s.placeholder || !("").is_empty()).contains(&"除外"))
             .map(|s| s)
             .collect::<Vec<_>>();
         __xlate_assert_eq(
@@ -11558,7 +11558,7 @@ impl NightActionGuardTest {
         let mut inter = (self.act(
             game,
             view,
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             "2".to_string(),
         ))
         .await;
@@ -11580,7 +11580,7 @@ impl NightActionGuardTest {
         let mut inter = (self.act(
             game,
             view,
-            __xlate_index(&self.players, 4 as i64),
+            __xlate_index(&(self.players), 4 as i64),
             "2".to_string(),
         ))
         .await;
@@ -11603,7 +11603,7 @@ impl NightActionGuardTest {
         let mut inter = (self.act(
             game,
             view,
-            __xlate_index(&self.players, 1 as i64),
+            __xlate_index(&(self.players), 1 as i64),
             "3".to_string(),
         ))
         .await;
@@ -11626,7 +11626,7 @@ impl NightActionGuardTest {
         let mut inter = (self.act(
             game,
             view,
-            __xlate_index(&self.players, 2 as i64),
+            __xlate_index(&(self.players), 2 as i64),
             "3".to_string(),
         ))
         .await;
@@ -11644,7 +11644,7 @@ impl NightActionGuardTest {
         let mut inter = (self.act(
             game,
             view,
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             "2".to_string(),
         ))
         .await;
@@ -11662,7 +11662,7 @@ impl NightActionGuardTest {
         let mut inter = (self.act(
             game,
             view,
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             "2".to_string(),
         ))
         .await;

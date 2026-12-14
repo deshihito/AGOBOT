@@ -5892,12 +5892,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -5919,7 +5919,7 @@ impl Chan {
     }
     pub async fn send(&mut self, a: Vec<Value>, k: HashMap<String, Value>) {
         self.sent.push(if !(a).is_empty() {
-            __xlate_index(&a, 0 as i64)
+            __xlate_index(&(a), 0 as i64)
         } else {
             serde_json::to_value(&(k)).unwrap()
         });
@@ -6330,7 +6330,10 @@ impl GlobalNightSilenceTest {
         }
         let mut msg = __XlateNamespace::new(vec![
             ("author".to_string(), serde_json::to_value(&(user)).unwrap()),
-            ("channel".to_string(), __xlate_index(&g.channels, 1 as i64)),
+            (
+                "channel".to_string(),
+                __xlate_index(&(g.channels), 1 as i64),
+            ),
             (
                 "delete".to_string(),
                 serde_json::to_value(&(delete)).unwrap(),

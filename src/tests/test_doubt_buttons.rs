@@ -6179,7 +6179,7 @@ impl DoubtButtonTest {
         let mut panel =
             crate::core::game::doubt::cog::GameControlView::new(game, self.cog, "".to_string());
         let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 1 as i64),
+            __xlate_index(&(self.players), 1 as i64),
             serde_json::to_value(&(self.channel)).unwrap(),
             {
                 let _ = (());
@@ -6202,7 +6202,7 @@ impl DoubtButtonTest {
         let mut panel =
             crate::core::game::doubt::cog::GameControlView::new(game, self.cog, "".to_string());
         let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             serde_json::to_value(&(self.channel)).unwrap(),
             {
                 let _ = (());
@@ -6233,7 +6233,7 @@ impl DoubtButtonTest {
         let mut panel =
             crate::core::game::doubt::cog::GameControlView::new(game, self.cog, "".to_string());
         let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 1 as i64),
+            __xlate_index(&(self.players), 1 as i64),
             serde_json::to_value(&(self.channel)).unwrap(),
             {
                 let _ = (());

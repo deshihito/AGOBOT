@@ -5961,7 +5961,7 @@ impl WireCutGameTest {
             .iter()
             .filter_map(|__comp_item| {
                 let (i, t) = __comp_item.clone();
-                if t != RED && !(game.is_cut(actor, i)) {
+                if (t != RED && !(game.is_cut(actor, i))) {
                     Some(t)
                 } else {
                     None
@@ -5986,7 +5986,7 @@ impl WireCutGameTest {
             })
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut hit_num = __xlate_index(&game.rack(target), hit_pos as i64);
+        let mut hit_num = __xlate_index(&(game.rack(target)), hit_pos as i64);
         let mut result = game.declare(actor, target, hit_pos, hit_num);
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -6017,7 +6017,7 @@ impl WireCutGameTest {
             .cloned()
             .filter_map(|__comp_item| {
                 let (i, t) = __comp_item.clone();
-                if t != RED && !(game.is_cut(target2, i)) {
+                if (t != RED && !(game.is_cut(target2, i))) {
                     Some(i)
                 } else {
                     None
@@ -6025,7 +6025,7 @@ impl WireCutGameTest {
             })
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut real = __xlate_index(&game.rack(target2), pos2 as i64);
+        let mut real = __xlate_index(&(game.rack(target2)), pos2 as i64);
         let mut wrong = (1..13)
             .collect::<Vec<i64>>()
             .iter()
@@ -6096,7 +6096,7 @@ impl WireCutGameTest {
             .cloned()
             .filter_map(|__comp_item| {
                 let (i, t) = __comp_item.clone();
-                if t != RED && !(game.is_cut(target, i)) {
+                if (t != RED && !(game.is_cut(target, i))) {
                     Some(i)
                 } else {
                     None
@@ -6196,8 +6196,7 @@ impl WireCutGameTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (game
-                    .info_left
+                ((game.info_left)
                     .get(&actor)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
                     .clone()) as i128,
@@ -6279,7 +6278,7 @@ impl WireCutGameTest {
             .collect::<Vec<i64>>()
             .iter()
             .cloned()
-            .filter(|n| n != __xlate_index(&game.rack(target), pos as i64))
+            .filter(|n| n != __xlate_index(&(game.rack(target)), pos as i64))
             .map(|n| n)
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
@@ -6305,7 +6304,7 @@ impl WireCutGameTest {
                 .enumerate()
                 .map(|(__i, __x)| (__i as i64 + 0, __x))
             {
-                let mut actual = __xlate_index(&game.rack(uid), i as i64);
+                let mut actual = __xlate_index(&(game.rack(uid)), i as i64);
                 if game.is_cut(uid, i) {
                     todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
                     continue;
@@ -6356,7 +6355,7 @@ impl WireCutGameTest {
     pub fn test_full_clear_simulation(&mut self) {
         let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
         let mut guard = 0;
-        while !(game.finished()) && guard < 300 {
+        while (!(game.finished()) && guard < 300) {
             guard += 1;
             let mut actor = game.current();
             let mut acted = false;
@@ -6368,7 +6367,7 @@ impl WireCutGameTest {
                     .enumerate()
                     .map(|(__i, __x)| (__i as i64 + 0, __x))
                 {
-                    if t != RED && !(game.is_cut(target, i)) {
+                    if (t != RED && !(game.is_cut(target, i))) {
                         __xlate_assert_eq(
                             __xlate_py_subscript(
                                 match &(game.declare(actor, target, i, t)) {

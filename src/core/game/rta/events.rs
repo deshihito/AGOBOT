@@ -344,7 +344,7 @@ impl EventsMixin {
                 // UNIMPLEMENTED: function `count_global` has unannotated parameter(s): slowest (core/game/rta/events.py:188:12)
                 let mut fast_global = (count_global()).await;
                 let mut slow_global = (count_global()).await;
-                if fast_global.is_none() || slow_global.is_none() {
+                if (fast_global.is_none() || slow_global.is_none()) {
                     return Some({ None });
                 }
                 return Some(Some(serde_json::Value::Object(

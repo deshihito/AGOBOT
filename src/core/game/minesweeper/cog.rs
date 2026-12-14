@@ -660,7 +660,7 @@ pub fn board_states(
             let mut cell = (r, c);
             if board.opened.contains(&cell) {
                 row.push(("open".to_string(), board.count_around(cell)));
-            } else if reveal && board.mines.contains(&cell) {
+            } else if (reveal && board.mines.contains(&cell)) {
                 row.push(if cell == board.exploded {
                     ("exploded".to_string(), ())
                 } else {

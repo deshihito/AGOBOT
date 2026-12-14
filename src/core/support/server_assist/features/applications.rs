@@ -4487,7 +4487,7 @@ pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: S
             return;
         }
     }
-    let mut status = __get(
+    let mut status = (__get(
         &serde_json::Value::Object(
             vec![
                 (
@@ -4507,8 +4507,9 @@ pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: S
             .collect(),
         ),
         &action,
-    );
-    if __xlate_value_compare("is", &(status).clone(), &{
+    ))
+    .clone();
+    if __xlate_value_compare("is", &status, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -4523,7 +4524,7 @@ pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: S
     (interaction.get_attr("response").defer()).await;
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/applications.py:276:4)
     (_notify_applicant(cog, interaction, &(message), entry)).await;
-    if already && edited {
+    if (already && edited) {
         {
             let _ = (interaction
                 .get_attr("followup")

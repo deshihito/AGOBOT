@@ -9112,12 +9112,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -9464,12 +9464,12 @@ impl WarpTableValidityTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
-                __XlatePyVal::Str((__xlate_index(&notices, 0 as i64).to_root).to_string()),
-                match &(__xlate_index(&notices, 0 as i64).to_genre) {
+                __XlatePyVal::Str((__xlate_index(&(notices), 0 as i64).to_root).to_string()),
+                match &(__xlate_index(&(notices), 0 as i64).to_genre) {
                     Some(__pyv_78) => __XlatePyVal::Str((__pyv_78).to_string()),
                     None => __XlatePyVal::Null,
                 },
-                __XlatePyVal::Str((__xlate_index(&notices, 0 as i64).label).to_string()),
+                __XlatePyVal::Str((__xlate_index(&(notices), 0 as i64).label).to_string()),
             ]),
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Str(("general").to_string()),

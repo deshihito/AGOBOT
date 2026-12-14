@@ -1619,9 +1619,9 @@ pub fn render_miq_card_png(
     _miq_draw_name_units(
         img,
         d,
-        __xlate_index(&band, 0 as i64) + 14,
+        __xlate_index(&(band), 0 as i64) + 14,
         __floordiv(
-            __xlate_index(&band, 1 as i64) + __xlate_index(&band, 3 as i64),
+            __xlate_index(&(band), 1 as i64) + __xlate_index(&(band), 3 as i64),
             2,
         ),
         band_name,
@@ -1639,9 +1639,9 @@ pub fn render_miq_card_png(
     for i in 0..star_n {
         _miq_star5(
             d,
-            __xlate_index(&band, 2 as i64) - 18 - i * 27,
+            __xlate_index(&(band), 2 as i64) - 18 - i * 27,
             __floordiv(
-                __xlate_index(&band, 1 as i64) + __xlate_index(&band, 3 as i64),
+                __xlate_index(&(band), 1 as i64) + __xlate_index(&(band), 3 as i64),
                 2,
             ),
             11,
@@ -1650,9 +1650,9 @@ pub fn render_miq_card_png(
     }
     let (mut ax0, mut ay0, mut ax1, mut ay1) = (
         ix0 + 12,
-        __xlate_index(&band, 3 as i64) + 12,
+        __xlate_index(&(band), 3 as i64) + 12,
         ix1 - 12,
-        __xlate_index(&band, 3 as i64) + 334,
+        __xlate_index(&(band), 3 as i64) + 334,
     );
     let mut av = todo!(
         "UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
@@ -2023,7 +2023,7 @@ pub fn render_miq_pop_png(
     let (mut lines, mut lh, mut _size) =
         _miq_fit_units(d, shown_text, dela, 684, 420, 54, 22, 1.34);
     let mut ty = __floordiv(
-        __xlate_index(&card, 1 as i64) + __xlate_index(&card, 3 as i64),
+        __xlate_index(&(card), 1 as i64) + __xlate_index(&(card), 3 as i64),
         2,
     ) - __floordiv(((lines).len() as i64) * lh, 2);
     for line in lines {
@@ -2036,7 +2036,7 @@ pub fn render_miq_pop_png(
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     let mut av = _miq_rounded_avatar(
         avatar_bytes,
-        __xlate_index(&av_box, 2 as i64) - __xlate_index(&av_box, 0 as i64),
+        __xlate_index(&(av_box), 2 as i64) - __xlate_index(&(av_box), 0 as i64),
         18,
     );
     todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
@@ -2051,11 +2051,11 @@ pub fn render_miq_pop_png(
         img,
         d,
         __floordiv(
-            __xlate_index(&pill, 0 as i64) + __xlate_index(&pill, 2 as i64),
+            __xlate_index(&(pill), 0 as i64) + __xlate_index(&(pill), 2 as i64),
             2,
         ),
         __floordiv(
-            __xlate_index(&pill, 1 as i64) + __xlate_index(&pill, 3 as i64),
+            __xlate_index(&(pill), 1 as i64) + __xlate_index(&(pill), 3 as i64),
             2,
         ),
         pill_name,
@@ -2070,7 +2070,7 @@ pub fn render_miq_pop_png(
             img,
             d,
             __floordiv(
-                __xlate_index(&pill, 0 as i64) + __xlate_index(&pill, 2 as i64),
+                __xlate_index(&(pill), 0 as i64) + __xlate_index(&(pill), 2 as i64),
                 2,
             ),
             522,
@@ -2125,14 +2125,14 @@ pub fn render_miq_pastel_png(
         let mut t = __truediv((gx as f64), (std::cmp::max(1, W - 1) as f64));
         if t < 0.5 {
             let mut c = _miq_mix(
-                __xlate_index(&stops, 0 as i64),
-                __xlate_index(&stops, 1 as i64),
+                __xlate_index(&(stops), 0 as i64),
+                __xlate_index(&(stops), 1 as i64),
                 t * 2,
             );
         } else {
             let mut c = _miq_mix(
-                __xlate_index(&stops, 1 as i64),
-                __xlate_index(&stops, 2 as i64),
+                __xlate_index(&(stops), 1 as i64),
+                __xlate_index(&(stops), 2 as i64),
                 (t - 0.5) * 2,
             );
         }
@@ -2543,7 +2543,7 @@ pub fn render_miq_note_png(
     todo!("UNIMPLEMENTED: PIL Image.putalpha is unsupported (alpha shape not proven)");
     let mut shadow_rgb =
         todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
-    (shadow_rgb).putalpha_img(&(__xlate_index(&(shadow).split(), -1 as i64)));
+    (shadow_rgb).putalpha_img(&(__xlate_index(&((shadow).split()), -1 as i64)));
     (img).paste(&(shadow_rgb), (796), (76), Some(&(shadow_rgb)));
     todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
     let mut tape = __XlateImage::new(
@@ -2752,7 +2752,7 @@ pub fn render_miq_glass_png(
         let mut chain = _miq_fallback_fonts(font_path, size);
         let mut lines = _miq_glass_wrap(d, shown_text, chain, size, emoji_path, body_w);
         let mut lh = (((size as f64) * 1.42) as i64);
-        if ((lines).len() as i64) * lh <= body_h || size <= 24 {
+        if (((lines).len() as i64) * lh <= body_h || size <= 24) {
             break;
         }
         size -= 2;

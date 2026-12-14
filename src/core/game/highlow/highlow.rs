@@ -1928,7 +1928,7 @@ impl HighLowGame {
         ((self.deck).len() as i64)
     }
     pub fn guess(&mut self, direction: String) -> bool {
-        if self.finished || !(!(self.deck).is_empty()) {
+        if (self.finished || !(!(self.deck).is_empty())) {
             return false;
         }
         let mut nxt = self.deck.pop().unwrap();
@@ -1941,7 +1941,12 @@ impl HighLowGame {
                     __xlate_raise("IndexError", "list index out of range".to_string())
                 })
                 .clone(),
-            &self.current[(0) as usize],
+            &((self.current)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone(),
         ) {
             self.last_outcome = Some("tie".to_string());
             self.current = Some(nxt);
@@ -1960,7 +1965,14 @@ impl HighLowGame {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
                     .clone(),
-                &self.current[(0) as usize],
+                &((self.current)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
             );
         } else {
             correct = __xlate_value_compare(
@@ -1971,7 +1983,14 @@ impl HighLowGame {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
                     .clone(),
-                &self.current[(0) as usize],
+                &((self.current)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
             );
         }
         self.current = Some(nxt);

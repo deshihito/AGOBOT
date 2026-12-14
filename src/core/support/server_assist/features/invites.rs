@@ -1974,10 +1974,10 @@ pub fn _remember(invites: Vec<Value>) {
             .get("code")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap());
-        if __xlate_value_compare("is", &guild, &{
+        if (__xlate_value_compare("is", &guild, &{
             let _ = (());
             serde_json::Value::Null
-        }) || !(__truthy(&(code)))
+        }) || !(__truthy(&(code))))
         {
             continue;
         }
@@ -2234,7 +2234,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
             .as_i64()
             .unwrap(),
     );
-    if !(__truthy(
+    if (!(__truthy(
         &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
@@ -2249,7 +2249,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
             let _ = (());
             serde_json::Value::Null
         },
-    ) {
+    )) {
         return;
     }
     let mut fetched = true;
@@ -2261,7 +2261,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         .contains(&guild.get("id").cloned().unwrap_or(serde_json::Value::Null));
     let mut used = ();
     let mut best = 0;
-    if primed && fetched {
+    if (primed && fetched) {
         for invite in invites {
             let mut code = getattr(invite, "code", ());
             if !({
@@ -2290,7 +2290,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
                     0
                 }
             }) as i64);
-            if now > old && now - old > best {
+            if (now > old && now - old > best) {
                 let (mut used, mut best) = (invite, now - old);
             }
         }

@@ -2840,7 +2840,7 @@ impl PlaylistsMixin {
             let mut source_input = if is_yt {
                 state.get("current_yt_page_url")
             } else {
-                b62_id || stream_url
+                (b62_id || stream_url)
             };
             if source_input {
                 tracks.push(serde_json::Value::Object(
@@ -2878,7 +2878,7 @@ impl PlaylistsMixin {
                             &(if is_yt {
                                 source_input
                             } else {
-                                b62_id || source_input
+                                (b62_id || source_input)
                             }),
                         )
                         .unwrap(),

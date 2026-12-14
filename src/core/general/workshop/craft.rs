@@ -1894,33 +1894,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("gold_scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(15)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("metal_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(25)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(60)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("gold_scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("metal_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(25)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(60)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -1949,42 +1940,30 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("circuit_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(35)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("metal_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(35)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(25)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("gold_scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("circuit_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(35)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("metal_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(35)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(25)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("gold_scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2013,42 +1992,30 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("circuit_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(45)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("metal_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(15)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(10)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("circuit_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(45)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("metal_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2077,33 +2044,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("metal_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(60)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("gold_scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(10)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("metal_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(60)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("gold_scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2132,33 +2090,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("circuit_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(65)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("alloy_plate").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("circuit_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(65)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("alloy_plate").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2187,33 +2136,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("circuit_board").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(65)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("circuit_board").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(65)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2242,33 +2182,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_frame").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(65)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_alloy").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("reinforced_frame").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(65)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_alloy").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2297,33 +2228,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(65)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_alloy").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(65)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_alloy").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2352,33 +2274,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_frame").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(65)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("mystery_crystal").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("reinforced_frame").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(65)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("mystery_crystal").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2407,33 +2320,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("mystery_crystal").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(10)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(40)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(50)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("mystery_crystal").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(40)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(50)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2462,33 +2366,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("ago_core").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(25)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_frame").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(45)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("ago_core").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(25)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_frame").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(45)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2517,42 +2412,30 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("circuit_board").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(40)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("circuit_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("alloy_plate").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(15)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(15)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("circuit_board").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(40)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("circuit_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("alloy_plate").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2581,33 +2464,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("circuit_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(40)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("metal_piece").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(40)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("gold_scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(20)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("circuit_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(40)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("metal_piece").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(40)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("gold_scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(20)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2636,33 +2510,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_frame").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(40)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("alloy_plate").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(35)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_alloy").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(25)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("reinforced_frame").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(40)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("alloy_plate").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(35)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_alloy").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(25)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2691,42 +2556,30 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_frame").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(35)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_alloy").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(20)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(15)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("reinforced_frame").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(35)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_alloy").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(20)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2755,42 +2608,30 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(40)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("circuit_board").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_alloy").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(20)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(10)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(40)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("circuit_board").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_alloy").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(20)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2819,42 +2660,30 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("computing_unit").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(45)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("circuit_board").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(15)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("mystery_crystal").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(10)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("computing_unit").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(45)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("circuit_board").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("mystery_crystal").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2883,51 +2712,36 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_frame").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(45)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_alloy").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(25)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("alloy_plate").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(15)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("mystery_crystal").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(10)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("reinforced_frame").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(45)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_alloy").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(25)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("alloy_plate").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("mystery_crystal").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -2956,51 +2770,36 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_alloy").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(35)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_frame").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(20)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("mystery_crystal").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(10)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_alloy").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(35)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_frame").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(20)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("mystery_crystal").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -3029,33 +2828,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("ago_core").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(15)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_frame").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(45)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(40)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("ago_core").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_frame").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(45)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(40)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -3084,33 +2874,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("ago_core").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(25)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_frame").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(40)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_alloy").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(35)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("ago_core").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(25)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_frame").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(40)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_alloy").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(35)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -3139,33 +2920,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("ago_core").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("reinforced_alloy").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(50)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("mystery_crystal").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(20)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("ago_core").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("reinforced_alloy").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(50)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("mystery_crystal").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(20)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -3194,33 +2966,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("ago_core").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(10)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("precision_parts").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(65)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("mystery_crystal").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(25)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("ago_core").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("precision_parts").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(65)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("mystery_crystal").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(25)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -3249,42 +3012,30 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("platinum_scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(3)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("gold_scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(17)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("mystery_crystal").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(10)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(50)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("platinum_scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(3)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("gold_scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(17)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("mystery_crystal").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(50)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -3313,33 +3064,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("ago_core").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(5)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("mystery_crystal").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(15)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("scrap").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(80)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("ago_core").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("mystery_crystal").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(15)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("scrap").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(80)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -3368,35 +3110,24 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(
-                                            ("enhanced_ago_core").to_string(),
-                                        ),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(20)).unwrap(),
-                                        serde_json::to_value(&(true)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("ago_core").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(50)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
-                                serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("computing_unit").to_string()),
-                                        serde_json::to_value(&(1)).unwrap(),
-                                        serde_json::to_value(&(30)).unwrap(),
-                                        serde_json::to_value(&(false)).unwrap(),
-                                    )),
-                                )
-                                .unwrap(),
+                                (
+                                    serde_json::Value::String(("enhanced_ago_core").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(20)).unwrap(),
+                                    serde_json::to_value(&(true)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("ago_core").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(50)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
+                                (
+                                    serde_json::Value::String(("computing_unit").to_string()),
+                                    serde_json::to_value(&(1)).unwrap(),
+                                    serde_json::to_value(&(30)).unwrap(),
+                                    serde_json::to_value(&(false)).unwrap(),
+                                ),
                             )),
                         )
                         .unwrap(),
@@ -3694,7 +3425,7 @@ pub fn execute_craft(
     now: Option<__XlateDatetime>,
     rare_boost: f64,
 ) -> Value {
-    if __xlate_value_compare(
+    if (__xlate_value_compare(
         "not-in",
         &serde_json::to_value(&(item_a)).unwrap(),
         &crate::core::general::items::items::__data_ITEM_DEFS(),
@@ -3702,7 +3433,7 @@ pub fn execute_craft(
         "not-in",
         &serde_json::to_value(&(item_b)).unwrap(),
         &crate::core::general::items::items::__data_ITEM_DEFS(),
-    ) {
+    )) {
         __xlate_raise("ItemError", format!("{}", "そのアイテムは存在しません。"));
     }
     let mut recipe = find_recipe(item_a, item_b);
@@ -3744,7 +3475,7 @@ pub fn execute_craft(
         }
         __items.into_iter()
     }
-    .any(|(row_item, _c, _w, row_rare)| row_item == item_id && row_rare);
+    .any(|(row_item, _c, _w, row_rare)| (row_item == item_id && row_rare));
     serde_json::Value::Object(
         vec![
             (

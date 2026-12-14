@@ -2873,7 +2873,7 @@ pub fn soundcloud_url_kind(value: String) -> Option<String> {
         return { None };
     }
     let mut path = __xlate_index(
-        &{
+        &({
             let __m = 1;
             if __m < 0 {
                 text.split(&"soundcloud.com")
@@ -2884,7 +2884,7 @@ pub fn soundcloud_url_kind(value: String) -> Option<String> {
                     .map(|__s| __s.to_string())
                     .collect::<Vec<String>>()
             }
-        },
+        }),
         -1 as i64,
     );
     Some(
@@ -3028,7 +3028,7 @@ pub fn build_atempo_filters(speed: f64) -> Vec<String> {
 }
 
 pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
-    if !(!(filter_text).is_empty()) || {
+    if (!(!(filter_text).is_empty()) || {
         let __t = ((
             "\n".to_string(),
             "\r".to_string(),
@@ -3037,7 +3037,7 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
         ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     }
-    .any(|char| filter_text.contains(&(*char)))
+    .any(|char| filter_text.contains(&(*char))))
     {
         return false;
     }
@@ -3047,7 +3047,7 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
         .collect::<Vec<String>>()
     {
         let mut name = __xlate_index(
-            &{
+            &({
                 let __m = 1;
                 if __m < 0 {
                     part.split(&"=")
@@ -3058,7 +3058,7 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
                         .map(|__s| __s.to_string())
                         .collect::<Vec<String>>()
                 }
-            },
+            }),
             0 as i64,
         )
         .trim()

@@ -9348,12 +9348,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -9565,14 +9565,14 @@ impl FakeQuery {
                 };
             let mut out = vec![];
             let mut keys = if self.on_conflict {
-                self.on_conflict || !("").is_empty().split(",")
+                (self.on_conflict || !("").is_empty()).split(",")
             } else {
                 ()
             };
             for payload in payloads {
                 let mut existing = ();
                 if self.action.as_str() == "upsert" {
-                    let mut match_keys = keys
+                    let mut match_keys = (keys
                         || !(__xlate_slice_vec(
                             &{
                                 let __t = ((
@@ -9591,14 +9591,14 @@ impl FakeQuery {
                             Some(1 as i64),
                             None,
                         ))
-                        .is_empty();
+                        .is_empty());
                     existing = rows
                         .into_iter()
                         .filter(|r| {
-                            match_keys
+                            (match_keys
                                 && match_keys
                                     .into_iter()
-                                    .all(|k| r.get((*k)) == payload.get((*k)))
+                                    .all(|k| r.get((*k)) == payload.get((*k))))
                         })
                         .map(|r| r)
                         .next();
@@ -11203,7 +11203,7 @@ impl AllCommandsTest {
             });
             __v
         } {
-            if !(name.ends_with(&".py")) || name.starts_with(&"__") {
+            if (!(name.ends_with(&".py")) || name.starts_with(&"__")) {
                 continue;
             }
             let mut module = __xlate_slice_str(&name, None, Some(-3 as i64), None);
@@ -11551,8 +11551,8 @@ impl AllCommandsTest {
     }
     pub fn test_commands_reply(&mut self) {
         for (label, name, result) in self.runs() {
-            if __data_KNOWN_ISSUES().contains_key(&label)
-                || SILENT_BY_DESIGN.iter().any(|(__k, _)| *__k == label)
+            if (__data_KNOWN_ISSUES().contains_key(&label)
+                || SILENT_BY_DESIGN.iter().any(|(__k, _)| *__k == label))
             {
                 continue;
             }
@@ -11620,7 +11620,7 @@ impl AllCommandsTest {
                 .iter()
                 .cloned()
                 .filter(|p| {
-                    __xlate_value_compare(
+                    (__xlate_value_compare(
                         "not-in",
                         &serde_json::to_value(
                             &(p.file_name()
@@ -11638,7 +11638,7 @@ impl AllCommandsTest {
                         .map(|__s| __s.to_string_lossy().into_owned())
                         .unwrap_or_default()
                         .as_str()
-                        != "__pycache__"
+                        != "__pycache__")
                 })
                 .map(|p| {
                     p.file_name()

@@ -1919,7 +1919,7 @@ pub fn settings(guild_id: i64) -> Value {
 }
 
 pub async fn _send(guild: &Value, current: &Value, embed: __XlateEmbed) {
-    if !(__truthy(
+    if (!(__truthy(
         &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
@@ -1934,7 +1934,7 @@ pub async fn _send(guild: &Value, current: &Value, embed: __XlateEmbed) {
             let _ = (());
             serde_json::Value::Null
         },
-    ) {
+    )) {
         return;
     }
     let mut channel = guild.get_channel(
@@ -2252,7 +2252,7 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
         }
     }
     .strip();
-    embed.add_field("内容".to_string(), format!("{}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("*本文なし*").is_empty()), false);
+    embed.add_field("内容".to_string(), format!("{}", (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("*本文なし*").is_empty())), false);
     let mut attachments = {
         let __v = ({
             let __v = (message

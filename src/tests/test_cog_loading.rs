@@ -3816,7 +3816,7 @@ pub fn _cog_modules() -> Vec<String> {
         .collect::<Vec<String>>()
         .iter()
         .cloned()
-        .filter(|name| name.ends_with(&".py") && !(name.starts_with(&"__")))
+        .filter(|name| (name.ends_with(&".py") && !(name.starts_with(&"__"))))
         .map(|name| {
             format!(
                 "cogs.{}",
@@ -3921,7 +3921,7 @@ impl CogLoadingTest {
                                     let __h_res_4 = std::panic::catch_unwind(
                                         std::panic::AssertUnwindSafe(|| -> Option<()> {
                                             let exc: String = __exc.msg.clone();
-                                            let mut cause = exc.__cause__ || !(exc).is_empty();
+                                            let mut cause = (exc.__cause__ || !(exc).is_empty());
                                             // UNIMPLEMENTED: assignment target is unsupported (tests/test_cog_loading.py:57:20)
                                             {
                                                 __try_jump_0 = 2;

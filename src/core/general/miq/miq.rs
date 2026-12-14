@@ -828,6 +828,9 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -2819,26 +2822,19 @@ pub const MIQ_RANDOM_POOL: (
 );
 
 pub fn miq_resolve_format(prefs_or_format: &Value) -> String {
-    let mut fmt = if (prefs_or_format.is_object()) {
+    let mut fmt = (if (prefs_or_format.is_object()) {
         __get(&prefs_or_format, "format")
     } else {
         prefs_or_format
-    };
-    if __xlate_value_compare(
-        "==",
-        &(fmt).clone(),
-        &serde_json::to_value(&("random")).unwrap(),
-    ) {
+    })
+    .clone();
+    if __xlate_value_compare("==", &fmt, &serde_json::to_value(&("random")).unwrap()) {
         return random.choice(MIQ_RANDOM_POOL);
     }
-    if __xlate_value_compare("in", &(fmt).clone(), &__data_MIQ_FORMATS())
-        && __xlate_value_compare(
-            "!=",
-            &(fmt).clone(),
-            &serde_json::to_value(&("random")).unwrap(),
-        )
+    if (__xlate_value_compare("in", &fmt, &__data_MIQ_FORMATS())
+        && __xlate_value_compare("!=", &fmt, &serde_json::to_value(&("random")).unwrap()))
     {
-        return fmt;
+        return __str_of(&(fmt));
     }
     "quote".to_string()
 }
@@ -3042,7 +3038,7 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
         });
         __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     } {
-        if !(entry.is_file())
+        if (!(entry.is_file())
             || !{
                 let __in_lhs = entry
                     .extension()
@@ -3051,7 +3047,7 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
                     .to_lowercase();
                 let __in_t = (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string());
                 __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
-            }
+            })
         {
             continue;
         }
@@ -3173,7 +3169,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         Vec::<(String, String, Option<String>)>::new();
     for (key, label, paths) in _MIQ_FONT_DEFS {
         for path in paths {
-            if !(path) || !(std::path::Path::new(&path).exists()) {
+            if (!(path) || !(std::path::Path::new(&path).exists())) {
                 continue;
             }
             {
@@ -3268,7 +3264,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         })
         .collect::<std::collections::HashSet<_>>();
     for (key, label, path) in _miq_discover_asset_fonts() {
-        if _seen_paths.contains(&path) || _seen_keys.contains(&key) {
+        if (_seen_paths.contains(&path) || _seen_keys.contains(&key)) {
             continue;
         }
         found.push({
@@ -3564,19 +3560,19 @@ pub fn _miq_split_units(text: String) -> Vec<String> {
         i += 1;
         while i < n {
             let mut o = __xlate_ord(&__xlate_str_index(&text, i as i64));
-            if {
+            if ({
                 let __in_lhs = o;
                 let __in_t = (65039, 65038);
                 __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
             } || {
                 let __cmp_27 = o;
                 (127995 <= __cmp_27) && (__cmp_27 <= 127999)
-            } {
+            }) {
                 unit.push_str(&__xlate_str_index(&text, i as i64));
                 i += 1;
                 continue;
             }
-            if o == 8205 && i + 1 < n {
+            if (o == 8205 && i + 1 < n) {
                 unit.push_str(&format!(
                     "{}{}",
                     __xlate_str_index(&text, i as i64),
@@ -3602,7 +3598,7 @@ pub fn _miq_unit_bases(unit: String) -> String {
         .chars()
         .map(|__c| __c.to_string())
         .filter(|ch| {
-            !{
+            (!{
                 let __in_lhs = __xlate_ord(&ch);
                 let __in_t = (65039, 65038, 8205, 8419);
                 __in_t.0 == __in_lhs
@@ -3612,7 +3608,7 @@ pub fn _miq_unit_bases(unit: String) -> String {
             } && !({
                 let __cmp_28 = __xlate_ord(&ch);
                 (127995 <= __cmp_28) && (__cmp_28 <= 127999)
-            })
+            }))
         })
         .map(|ch| ch))
     .collect::<Vec<_>>()
@@ -3628,7 +3624,7 @@ pub fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
         return false;
     }
     let mut o = __xlate_ord(&__xlate_str_index(&bases, 0 as i64));
-    if o < 8192 && !"©®".contains(&__xlate_str_index(&bases, 0 as i64)) {
+    if (o < 8192 && !"©®".contains(&__xlate_str_index(&bases, 0 as i64))) {
         return false;
     }
     _miq_font_has_char(
@@ -3807,7 +3803,7 @@ pub fn _miq_display_text(text: Option<String>) -> String {
     let mut out = vec![];
     for ch in text.clone().unwrap().chars().map(|__c| __c.to_string()) {
         let mut o = __xlate_ord(&ch);
-        if o < 32 || o == 127 {
+        if (o < 32 || o == 127) {
             out.push(" ".to_string());
         } else {
             out.push(ch.clone());
@@ -3885,7 +3881,7 @@ pub fn _miq_clean_text(mut text: Option<String>) -> String {
         let mut o = __xlate_ord(&ch);
         if ch == "\n" {
             out.push(ch);
-        } else if ch == "\t" || o < 32 {
+        } else if (ch == "\t" || o < 32) {
             out.push((" ").to_string());
         } else if {
             let __in_lhs = o;
@@ -3979,7 +3975,7 @@ pub fn render_miq_frames(
             }
         }),
     ) {
-        let mut avg = __xlate_index(&frames, 0 as i64)
+        let mut avg = __xlate_index(&(frames), 0 as i64)
             .convert("RGB")
             .resize((1, 1), Image.BILINEAR)
             .getpixel((0, 0));
@@ -4026,8 +4022,8 @@ pub fn render_miq_frames(
     let (mut font, mut lines, mut lh, mut size) = _miq_fit(d, text, font_path, text_w, 350, 72, 22);
     let mut name_size = 34;
     let mut name_font = _miq_load_font(font_path, name_size);
-    while name_size > 18
-        && _miq_units_width(d, format!("- {}", shown_name), font_path, name_size) > text_w
+    while (name_size > 18
+        && _miq_units_width(d, format!("- {}", shown_name), font_path, name_size) > text_w)
     {
         name_size -= 2;
         name_font = _miq_load_font(font_path, name_size);
@@ -4086,7 +4082,7 @@ pub fn render_miq_frames(
     }
     if !(watermark).is_empty() {
         let mut wm = _levelup_safe_name(watermark, _miq_can_cjk);
-        if flip && !(full) {
+        if (flip && !(full)) {
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         } else {
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -4164,7 +4160,7 @@ pub fn render_miq_png(
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut frame = src.convert("RGBA");
     let mut img = __xlate_index(
-        &todo!("UNIMPLEMENTED: keyword arguments are not supported"),
+        &(todo!("UNIMPLEMENTED: keyword arguments are not supported")),
         0 as i64,
     );
     let mut buf = __XlateBytesIO::new(Vec::new());
@@ -4227,12 +4223,12 @@ pub fn __data__MIQ_STRAY_FILE() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             2 as i64,
         )
         .join("data")
@@ -4332,10 +4328,10 @@ pub fn _miq_read_file() -> Value {
                     if __xlate_exc_matches(&__exc, "FileNotFoundError") {
                         let __h_res_44 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
-                                if !((std::env::var(&"MIQ_DATA_PATH").ok())
+                                if (!((std::env::var(&"MIQ_DATA_PATH").ok())
                                     .as_ref()
                                     .is_some_and(|__x| !__x.is_empty()))
-                                    && __data__MIQ_STRAY_FILE().is_file()
+                                    && __data__MIQ_STRAY_FILE().is_file())
                                 {
                                     {
                                         __xlate_install_exc_hook();
@@ -4585,18 +4581,19 @@ pub fn _miq_root() -> Value {
 }
 
 pub fn miq_get_prefs(user_id: i64) -> Value {
-    let mut raw = __get(
+    let mut raw = (__get(
         &(_miq_root())
             .get("users")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
             .clone(),
         &format!("{}", user_id),
-    );
+    ))
+    .clone();
     let mut prefs =
         serde_json::to_value(&(__data_MIQ_DEFAULT_PREFS())).unwrap_or(serde_json::Value::Null);
     if (raw.is_object()) {
         for (key, default) in __data_MIQ_DEFAULT_PREFS().as_object().unwrap().iter() {
-            let mut value = __get(&raw, key);
+            let mut value = (__get(&raw, key)).clone();
             if (default.is_boolean()) {
                 if (value.is_boolean()) {
                     prefs[key] = serde_json::to_value(&(value.as_bool().unwrap())).unwrap();
@@ -4604,13 +4601,13 @@ pub fn miq_get_prefs(user_id: i64) -> Value {
             } else if key == "theme" {
                 if __xlate_value_compare(
                     "in",
-                    &(value).clone(),
+                    &value,
                     &serde_json::to_value(&(MIQ_THEMES)).unwrap(),
                 ) {
                     prefs[key] = serde_json::to_value(&(value)).unwrap();
                 }
             } else if key == "format" {
-                if __xlate_value_compare("in", &(value).clone(), &__data_MIQ_FORMATS()) {
+                if __xlate_value_compare("in", &value, &__data_MIQ_FORMATS()) {
                     prefs[key] = serde_json::to_value(&(value)).unwrap();
                 }
             } else if key == "font" {

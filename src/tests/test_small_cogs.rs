@@ -7103,7 +7103,7 @@ impl AllStatsEmbedTests {
             ),
         ]);
         (cog.all_stats.callback(cog, ctx)).await;
-        __xlate_index(&sent, 0 as i64)[(1) as usize]["embed"]
+        __xlate_index(&(sent), 0 as i64)[(1) as usize]["embed"]
     }
     pub async fn test_many_cogs_fields_within_limit_and_remainder_shown(&mut self) {
         let mut embed = (self._run_all_stats(
@@ -7226,7 +7226,7 @@ impl GgrksTests {
             serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap(),
         )]);
         (cog.ggrks.callback(cog, ctx)).await;
-        let mut embed = __xlate_index(&sent, 0 as i64)[(1) as usize]["embed"];
+        let mut embed = __xlate_index(&(sent), 0 as i64)[(1) as usize]["embed"];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }

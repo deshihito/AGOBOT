@@ -10538,14 +10538,14 @@ pub fn _user(user_id: i64, bot: bool, name: Option<String>) -> __XlateNamespace 
 
 pub fn _button(view: crate::core::general::panel::PayConfirmView, label: String) -> __XlateUiItem {
     for child in view.clone().get_children() {
-        if ({
+        if (({
             let __t = &(child);
             (__t.is_ui_kind("Button"))
         }) && __xlate_value_compare(
             "==",
             &serde_json::to_value(&(child.clone().get_label())).unwrap(),
             &serde_json::to_value(&(label)).unwrap(),
-        ) {
+        )) {
             return child;
         }
     }
@@ -10737,7 +10737,12 @@ impl ClaimStarterSafetyTest {
             self.__base.long_message,
             None,
         );
-        let mut balance_after = wallet.balances["1"];
+        let mut balance_after = ((wallet.balances)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get("1")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "1")))
+        .clone();
         let mut reloaded = crate::core::general::money_panel::starter::StarterStore::new(
             std::path::PathBuf::from(tmp).join("starter.json"),
             20,
@@ -10926,7 +10931,7 @@ impl MoneyPanelPrisonDisplayTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("12,345").to_string()),
             __xlate_py_from_json(
-                &(fields
+                &((fields)
                     .get("AGOコイン")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "AGOコイン")))
                     .clone()),
@@ -11018,7 +11023,7 @@ impl MoneyPanelPrisonDisplayTest {
             self.__base.long_message,
             None,
         );
-        let (mut _args, mut kwargs) = __xlate_index(&interaction.response.sent, 0 as i64);
+        let (mut _args, mut kwargs) = __xlate_index(&(interaction.response.sent), 0 as i64);
         __xlate_assert_not_in(
             __XlatePyVal::Str(("ephemeral").to_string()),
             __XlatePyVal::Dict(
@@ -11070,7 +11075,7 @@ impl MoneyPanelPrisonDisplayTest {
             self.__base.long_message,
             None,
         );
-        let (mut f_args, mut f_kwargs) = __xlate_index(&interaction.followup.sent, 0 as i64);
+        let (mut f_args, mut f_kwargs) = __xlate_index(&(interaction.followup.sent), 0 as i64);
         __xlate_assert_true(
             __xlate_py_method(
                 __XlatePyVal::Dict(
@@ -11253,7 +11258,7 @@ impl PayPrisonRecheckTest {
             self.__base.long_message,
             None,
         );
-        let (mut args, mut kwargs) = __xlate_index(&interaction.response.sent, 0 as i64);
+        let (mut args, mut kwargs) = __xlate_index(&(interaction.response.sent), 0 as i64);
         __xlate_assert_in(
             __XlatePyVal::Str(("逮捕中").to_string()),
             __xlate_py_subscript(
@@ -11498,7 +11503,7 @@ impl PayConfirmFlowTest {
             self.__base.long_message,
             None,
         );
-        let (mut args, mut kwargs) = __xlate_index(&interaction.response.sent, 0 as i64);
+        let (mut args, mut kwargs) = __xlate_index(&(interaction.response.sent), 0 as i64);
         __xlate_assert_true(
             __xlate_py_method(
                 __XlatePyVal::Dict(
@@ -11591,7 +11596,7 @@ impl PayConfirmFlowTest {
             None,
         );
         let (mut _inter, mut got_receiver, mut got_amount) = {
-            let __seq = &(__xlate_index(&wallet.pay_calls, 0 as i64));
+            let __seq = &(__xlate_index(&(wallet.pay_calls), 0 as i64));
             (
                 __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
                 __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
@@ -12209,7 +12214,7 @@ impl TradeModalFiniteTest {
                         None,
                     );
                     let (mut args, mut kwargs) =
-                        __xlate_index(&interaction.response.sent, 0 as i64);
+                        __xlate_index(&(interaction.response.sent), 0 as i64);
                     __xlate_assert_eq(
                         __xlate_py_subscript(
                             __XlatePyVal::List(

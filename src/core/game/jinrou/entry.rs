@@ -1320,7 +1320,7 @@ pub async fn get_player_rating(player_id: i64) -> f64 {
                     .select("rating")
                     .eq("player_id", player_id)
                     .execute();
-                if response.data && ((response.data).len() as i64) > 0 {
+                if (response.data && ((response.data).len() as i64) > 0) {
                     return Some(((todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")) as f64));
                 } else {
                     return Some(((ELO_STARTING_RATING) as f64));
@@ -1403,25 +1403,31 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                 );
                 if won.is_some() {
                     values["wins"] = serde_json::to_value(
-                        &(((row
-                            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                                .get("wins")
+                        &((((row
+                            || __truthy(
+                                &(serde_json::Value::Object(vec![].into_iter().collect())),
+                            ))
+                        .get("wins")
                             || (0 != 0)) as i64)
                             + (if won.unwrap() { 1 } else { 0 })),
                     )
                     .unwrap();
                     values["losses"] = serde_json::to_value(
-                        &(((row
-                            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                                .get("losses")
+                        &((((row
+                            || __truthy(
+                                &(serde_json::Value::Object(vec![].into_iter().collect())),
+                            ))
+                        .get("losses")
                             || (0 != 0)) as i64)
                             + (if won.unwrap() { 0 } else { 1 })),
                     )
                     .unwrap();
                     values["games_played"] = serde_json::to_value(
-                        &(((row
-                            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                                .get("games_played")
+                        &((((row
+                            || __truthy(
+                                &(serde_json::Value::Object(vec![].into_iter().collect())),
+                            ))
+                        .get("games_played")
                             || (0 != 0)) as i64)
                             + 1),
                     )

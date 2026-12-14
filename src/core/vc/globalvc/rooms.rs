@@ -2028,7 +2028,7 @@ pub fn rotate_room_themes(now: Option<__XlateDatetime>) -> Vec<String> {
         .cloned()
         .collect::<Vec<_>>()
     {
-        if !(room.permanent) || !(room.theme_auto) {
+        if (!(room.permanent) || !(room.theme_auto)) {
             continue;
         }
         let mut theme = theme_for(
@@ -2196,12 +2196,12 @@ pub fn _load_rooms() {
     }
     for (name, data) in saved.as_object().unwrap().iter() {
         let mut room = _room_from_dict(data);
-        if room.is_some()
+        if (room.is_some()
             && !__global_ROOMS()
                 .lock()
                 .unwrap()
                 .clone()
-                .contains_key(&room.clone().unwrap().name)
+                .contains_key(&room.clone().unwrap().name))
         {
             {
                 let __k = room.clone().unwrap().name;
@@ -2311,7 +2311,7 @@ pub fn _room_members(room_name: String) -> Vec<Value> {
                 let _ = &member;
                 ()
             };
-            if member_id.is_none() || seen.contains(&member_id) {
+            if (member_id.is_none() || seen.contains(&member_id)) {
                 continue;
             }
             {
@@ -2608,14 +2608,14 @@ pub fn _can_delete_room(room: RoomConfig, user: &Value, guild: &Value) -> bool {
     ) {
         return true;
     }
-    if __xlate_value_compare("is", &(guild).clone(), &{
+    if (__xlate_value_compare("is", &(guild).clone(), &{
         let _ = (());
         serde_json::Value::Null
     }) || __xlate_value_compare(
         "!=",
         &guild.get("id").cloned().unwrap_or(serde_json::Value::Null),
         &serde_json::to_value(&(room.owner_guild_id)).unwrap(),
-    ) {
+    )) {
         return false;
     }
     let mut permissions = user

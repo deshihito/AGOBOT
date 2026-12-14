@@ -4,7 +4,7 @@
   "to": "rust",
   "total": 905,
   "full": 760,
-  "partial": 86,
+  "partial": 88,
   "unsupported": [
     {
       "src": "core/support/server_assist/features/tempvoice.py:12:0",
@@ -223,12 +223,6 @@
       "reason": "method `overwrites_for` has no rule"
     },
     {
-      "src": "core/support/server_assist/features/tempvoice.py:301:16",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `setdefault` has no rule"
-    },
-    {
       "src": "core/support/server_assist/features/tempvoice.py:305:18",
       "node": "Call",
       "rule": null,
@@ -239,12 +233,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `set_permissions` has no rule"
-    },
-    {
-      "src": "core/support/server_assist/features/tempvoice.py:311:16",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `pop` has no rule"
     },
     {
       "src": "core/support/server_assist/features/tempvoice.py:314:25",
@@ -481,6 +469,18 @@
       "node": "SetLit",
       "rule": "py-set",
       "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/support/server_assist/features/tempvoice.py:301:16",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/support/server_assist/features/tempvoice.py:311:16",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
     }
   ],
   "llm_filled": 0,

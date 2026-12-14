@@ -31,11 +31,13 @@ pub async fn ensure_loaded() {
 }
 
 pub fn get_model(user_id: i64) -> Option<String> {
-    let mut value = __get(
+    let mut value = (__get(
         &__global__store().lock().unwrap().clone().load_local(),
         &format!("{}", user_id),
-    );
-    if (value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty() {
+    ))
+    .clone();
+    if ((value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty())
+    {
         Some(value.as_str().unwrap().to_string())
     } else {
         {
@@ -55,8 +57,9 @@ pub async fn set_model(user_id: i64, model: String) {
 }
 
 pub fn get_image_model(user_id: i64) -> Option<String> {
-    let mut value = __get(&__data__image_store().load_local(), &format!("{}", user_id));
-    if (value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty() {
+    let mut value = (__get(&__data__image_store().load_local(), &format!("{}", user_id))).clone();
+    if ((value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty())
+    {
         Some(value.as_str().unwrap().to_string())
     } else {
         {
@@ -76,11 +79,13 @@ pub async fn set_image_model(user_id: i64, model: String) {
 }
 
 pub fn get_reasoning_effort(user_id: i64) -> Option<String> {
-    let mut value = __get(
+    let mut value = (__get(
         &__data__reasoning_store().load_local(),
         &format!("{}", user_id),
-    );
-    if (value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty() {
+    ))
+    .clone();
+    if ((value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty())
+    {
         Some(value.as_str().unwrap().to_string())
     } else {
         {

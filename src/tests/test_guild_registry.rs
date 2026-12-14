@@ -6328,7 +6328,7 @@ impl GuildRegistryTest {
             None,
         );
         let (mut key, mut value) = {
-            let __seq = &(__xlate_index(&kv.set_calls, 0 as i64));
+            let __seq = &(__xlate_index(&(kv.set_calls), 0 as i64));
             (
                 __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
                 __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
@@ -6382,7 +6382,7 @@ impl GuildRegistryTest {
         let mut kv = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(kv, { None });
         (registry.record(&(serde_json::to_value(&(rich_guild(123))).unwrap()))).await;
-        let mut value = (__xlate_index(&kv.set_calls, 0 as i64))
+        let mut value = (__xlate_index(&(kv.set_calls), 0 as i64))
             .get((1) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone();
@@ -6513,7 +6513,7 @@ impl GuildRegistryTest {
             &(serde_json::to_value(&(fake_guild(456, "サーバー".to_string(), 42))).unwrap()),
         ))
         .await;
-        let mut value = (__xlate_index(&kv.set_calls, 0 as i64))
+        let mut value = (__xlate_index(&(kv.set_calls), 0 as i64))
             .get((1) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone();

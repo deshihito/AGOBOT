@@ -2212,16 +2212,16 @@ impl LifecycleMixin {
         ]
         .iter()
         .filter(|r| {
-            !excluded.contains(&(**r))
-                && !required.contains(&(serde_json::to_value(&(**r)).unwrap()))
+            (!excluded.contains(&(**r))
+                && !required.contains(&(serde_json::to_value(&(**r)).unwrap())))
         })
         .map(|r| (*r).clone())
         .collect::<Vec<_>>();
         rng.shuffle(&mut candidates);
         let mut ci = 0;
         while ((pool).len() as i64) < num {
-            if rng.random() < 0.65 && ci < ((candidates).len() as i64) {
-                let mut r = __xlate_index(&candidates, ci as i64);
+            if (rng.random() < 0.65 && ci < ((candidates).len() as i64)) {
+                let mut r = __xlate_index(&(candidates), ci as i64);
                 ci += 1;
                 pool.push(maybe_promote(r));
             } else {
@@ -2229,7 +2229,7 @@ impl LifecycleMixin {
             }
         }
         pool = __xlate_slice_vec(&pool, None, Some(num as i64), None);
-        if game.game_mode.as_str() == "プロ" && num >= 8 && rng.random() < 0.3 {
+        if (game.game_mode.as_str() == "プロ" && num >= 8 && rng.random() < 0.3) {
             let mut pair_type = rng.choice(&vec!["リア充".to_string(), "貴族奴隷".to_string()]);
             let mut pair_roles = if pair_type.as_str() == "リア充" {
                 vec!["リア充".to_string(), "リア充".to_string()]
@@ -2267,18 +2267,18 @@ impl LifecycleMixin {
                     .map(|(__i, __x)| (__i as i64 + 0, __x))
                 {
                     pool[idx as usize] =
-                        serde_json::to_value(&(__xlate_index(&pair_roles, i as i64))).unwrap();
+                        serde_json::to_value(&(__xlate_index(&(pair_roles), i as i64))).unwrap();
                 }
             } else if ((replaceable).len() as i64) == 1 {
-                pool[__xlate_index(&replaceable, 0 as i64) as usize] =
-                    serde_json::to_value(&(__xlate_index(&pair_roles, 0 as i64))).unwrap();
+                pool[__xlate_index(&(replaceable), 0 as i64) as usize] =
+                    serde_json::to_value(&(__xlate_index(&(pair_roles), 0 as i64))).unwrap();
                 if ((pool).len() as i64) < num {
                     pool.push(
-                        serde_json::to_value(&(__xlate_index(&pair_roles, 1 as i64))).unwrap(),
+                        serde_json::to_value(&(__xlate_index(&(pair_roles), 1 as i64))).unwrap(),
                     );
                 } else {
                     pool[-1 as usize] =
-                        serde_json::to_value(&(__xlate_index(&pair_roles, 1 as i64))).unwrap();
+                        serde_json::to_value(&(__xlate_index(&(pair_roles), 1 as i64))).unwrap();
                 }
             } else {
                 let mut safe = pool
@@ -2316,7 +2316,8 @@ impl LifecycleMixin {
                         .map(|(__i, __x)| (__i as i64 + 0, __x))
                     {
                         pool[idx as usize] =
-                            serde_json::to_value(&(__xlate_index(&pair_roles, i as i64))).unwrap();
+                            serde_json::to_value(&(__xlate_index(&(pair_roles), i as i64)))
+                                .unwrap();
                     }
                 }
             }
@@ -2331,14 +2332,14 @@ impl LifecycleMixin {
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
             game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
-                serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+                serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap();
             game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
-                serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+                serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap();
             game.ura_reveal_triggers[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
                 serde_json::to_value(&(false)).unwrap();
             if __xlate_value_compare(
                 "==",
-                &__xlate_index(&pool, i as i64),
+                &__xlate_index(&(pool), i as i64),
                 &serde_json::to_value(&("アホ")).unwrap(),
             ) {
                 game.aho_fake_role[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] =
@@ -2421,8 +2422,8 @@ impl LifecycleMixin {
         }
         if ((riacchu_ids).len() as i64) >= 2 {
             game.riacchu_pairs.push((
-                __xlate_index(&riacchu_ids, 0 as i64),
-                __xlate_index(&riacchu_ids, 1 as i64),
+                __xlate_index(&(riacchu_ids), 0 as i64),
+                __xlate_index(&(riacchu_ids), 1 as i64),
             ));
         }
         if {

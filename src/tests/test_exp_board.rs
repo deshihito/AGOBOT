@@ -9796,7 +9796,7 @@ impl AggregationTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(by_id
+                    &((by_id)
                         .get(&1)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                         .clone()),
@@ -9810,7 +9810,7 @@ impl AggregationTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(by_id
+                    &((by_id)
                         .get(&1)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                         .clone()),
@@ -10263,8 +10263,8 @@ impl RivalTest {
             100,
         );
         let mut info = crate::core::general::exp::exp_board::rival_info(rows, 1);
-        let mut above = __xlate_index(&rows, 0 as i64);
-        let mut me = __xlate_index(&rows, 1 as i64);
+        let mut above = __xlate_index(&(rows), 0 as i64);
+        let mut me = __xlate_index(&(rows), 1 as i64);
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(info) {

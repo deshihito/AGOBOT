@@ -5892,12 +5892,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6166,7 +6166,10 @@ impl OthelloRecordTest {
             .iter()
             .map(|_| vec![othello.BLACK] * 8)
             .collect::<Vec<_>>();
-        g.board[(0) as usize][0] = serde_json::to_value(&(othello.WHITE)).unwrap();
+        ((g.board).as_ref().expect("NoneType is not subscriptable"))
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()[0] = serde_json::to_value(&(othello.WHITE)).unwrap();
         (crate::core::game::othello::cog::record_result(g)).await;
         __xlate_assert_eq(
             __xlate_py_method(

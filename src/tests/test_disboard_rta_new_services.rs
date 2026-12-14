@@ -6319,7 +6319,7 @@ impl DicoallDetectionTest {
     pub fn test_dicoall_cooldown_one_hour(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyo_0 = &(crate::core::game::rta::common::__data_COOLDOWN()
+                let __pyo_0 = &((crate::core::game::rta::common::__data_COOLDOWN())
                     .get("dicoall")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dicoall")))
                     .clone());
@@ -6458,7 +6458,7 @@ impl DCafeDetectionTest {
     pub fn test_dcafe_cooldown_two_hours(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyo_3 = &(crate::core::game::rta::common::__data_COOLDOWN()
+                let __pyo_3 = &((crate::core::game::rta::common::__data_COOLDOWN())
                     .get("dcafe")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dcafe")))
                     .clone());
@@ -6595,7 +6595,7 @@ impl SharkBotDetectionTest {
     pub fn test_sharkbot_cooldown_two_hours(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyo_6 = &(crate::core::game::rta::common::__data_COOLDOWN()
+                let __pyo_6 = &((crate::core::game::rta::common::__data_COOLDOWN())
                     .get("sharkbot")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sharkbot")))
                     .clone());
@@ -6753,7 +6753,7 @@ impl DsioDetectionTest {
     pub fn test_dsio_cooldown_two_hours(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyo_9 = &(crate::core::game::rta::common::__data_COOLDOWN()
+                let __pyo_9 = &((crate::core::game::rta::common::__data_COOLDOWN())
                     .get("dsio")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "dsio")))
                     .clone());
@@ -6912,7 +6912,7 @@ impl DiscomDetectionTest {
     pub fn test_discom_cooldown_fortyfive_minutes(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyo_12 = &(crate::core::game::rta::common::__data_COOLDOWN()
+                let __pyo_12 = &((crate::core::game::rta::common::__data_COOLDOWN())
                     .get("discom")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "discom")))
                     .clone());

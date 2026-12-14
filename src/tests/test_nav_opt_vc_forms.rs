@@ -8579,8 +8579,7 @@ impl VcFormRegistryTest {
             ]
             .into_iter()
         } {
-            let mut spec = self
-                .specs
+            let mut spec = (self.specs)
                 .get(&value)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value)))
                 .clone();
@@ -8594,8 +8593,7 @@ impl VcFormRegistryTest {
         }
     }
     pub fn test_params_defined(&mut self) {
-        let mut create = self
-            .specs
+        let mut create = (self.specs)
             .get("gvc_room_create")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gvc_room_create")))
             .clone();
@@ -8609,8 +8607,7 @@ impl VcFormRegistryTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut theme_change = self
-            .specs
+        let mut theme_change = (self.specs)
             .get("gvc_room_theme")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gvc_room_theme")))
             .clone()
@@ -8688,8 +8685,7 @@ impl VcFormRegistryTest {
             self.__base.long_message,
             None,
         );
-        let mut delay = self
-            .specs
+        let mut delay = (self.specs)
             .get("echo_delay")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "echo_delay")))
             .clone()
@@ -8698,8 +8694,7 @@ impl VcFormRegistryTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut connect = self
-            .specs
+        let mut connect = (self.specs)
             .get("gvc_chat_connect")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gvc_chat_connect")))
             .clone()
@@ -8801,7 +8796,7 @@ impl HistoryExpansionTest {
             None,
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&history, 0 as i64).get_custom_id()) {
+            match &(__xlate_index(&(history), 0 as i64).get_custom_id()) {
                 Some(__pyv_65) => __XlatePyVal::Str((__pyv_65).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -8879,7 +8874,7 @@ impl HistoryExpansionTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         __xlate_assert_eq(
-            match &(__xlate_index(&history, 0 as i64).get_custom_id()) {
+            match &(__xlate_index(&(history), 0 as i64).get_custom_id()) {
                 Some(__pyv_70) => __XlatePyVal::Str((__pyv_70).to_string()),
                 None => __XlatePyVal::Null,
             },

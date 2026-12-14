@@ -6564,7 +6564,7 @@ impl CommentGachaCogTest {
             "general",
         );
         let mut now = vec![1000.0];
-        let mut cog = self.make_cog(|| __xlate_index(&now, 0 as i64));
+        let mut cog = self.make_cog(|| __xlate_index(&(now), 0 as i64));
         (cog.on_message(FakeMessage::new(
             "コメントガチャ".to_string(),
             channel,
@@ -6587,7 +6587,7 @@ impl CommentGachaCogTest {
             self.__base.long_message,
             None,
         );
-        __xlate_index(&now, 0 as i64) += 1.1;
+        __xlate_index(&(now), 0 as i64) += 1.1;
         (cog.on_message(FakeMessage::new(
             "コメントガチャ".to_string(),
             channel,

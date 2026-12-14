@@ -6343,7 +6343,7 @@ impl SabachaDetectionTest {
     pub fn test_vote_cooldown_default_two_hours(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyo_0 = &(crate::core::game::rta::common::__data_COOLDOWN()
+                let __pyo_0 = &((crate::core::game::rta::common::__data_COOLDOWN())
                     .get("vote")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "vote")))
                     .clone());
@@ -6475,7 +6475,7 @@ impl TakasumiDetectionTest {
     pub fn test_takasumi_cooldown_one_hour(&mut self) {
         __xlate_assert_eq(
             {
-                let __pyo_3 = &(crate::core::game::rta::common::__data_COOLDOWN()
+                let __pyo_3 = &((crate::core::game::rta::common::__data_COOLDOWN())
                     .get("takasumi")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "takasumi")))
                     .clone());

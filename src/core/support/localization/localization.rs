@@ -1325,32 +1325,36 @@ pub fn __data__CATALOG_PATH() -> &'static PathBuf {
     })
 }
 
-pub fn normalize_locale(mut value: &Value) -> String {
-    value = __xlate_index(
-        &__str_of(&{
-            let __v = (value).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::String(("").to_string())
-            }
-        })
-        .to_lowercase()
-        .replace("-", "_")
-        .split(&"_")
-        .map(|__s| __s.to_string())
-        .collect::<Vec<String>>(),
-        0 as i64,
-    );
+pub fn normalize_locale(value: &Value) -> String {
+    let mut value = value.clone();
+    value = serde_json::to_value(
+        &(__xlate_index(
+            &(__str_of(&{
+                let __v = (value).clone();
+                if __truthy(&(__v)) {
+                    __v
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            })
+            .to_lowercase()
+            .replace("-", "_")
+            .split(&"_")
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>()),
+            0 as i64,
+        )),
+    )
+    .unwrap();
     __str_of(
         &(if __xlate_value_compare(
             "in",
-            &(value).clone(),
+            &value,
             &serde_json::to_value(&(SUPPORTED_LOCALES)).unwrap(),
         ) {
-            (value).clone()
+            __str_of(&(value))
         } else {
-            serde_json::Value::String((DEFAULT_LOCALE).to_string())
+            DEFAULT_LOCALE.to_string()
         }),
     )
 }
@@ -1361,7 +1365,7 @@ pub fn normalize_locale(mut value: &Value) -> String {
 
 pub fn text(key: String, mut locale: String, values: HashMap<String, Value>) -> String {
     locale = normalize_locale(&(serde_json::to_value(&(locale)).unwrap()));
-    let mut result = __get(
+    let mut result = (__get(
         &__global__KEY_CATALOGS()
             .lock()
             .unwrap()
@@ -1371,8 +1375,9 @@ pub fn text(key: String, mut locale: String, values: HashMap<String, Value>) -> 
             .map(|__v| serde_json::to_value(&(__v)).unwrap())
             .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
         &key,
-    );
-    if __xlate_value_compare("is", &(result).clone(), &{
+    ))
+    .clone();
+    if __xlate_value_compare("is", &result, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -1381,17 +1386,20 @@ pub fn text(key: String, mut locale: String, values: HashMap<String, Value>) -> 
             .find(|(__k, _)| *__k == key.as_str())
             .map(|(_, __v)| *__v)
             .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()));
-        result = translations
-            .iter()
-            .find(|(__k, _)| *__k == locale.as_str())
-            .map(|(_, __v)| *__v)
-            .unwrap_or(
-                translations
-                    .iter()
-                    .find(|(__k, _)| *__k == DEFAULT_LOCALE)
-                    .map(|(_, __v)| *__v)
-                    .unwrap_or(key),
-            );
+        result = serde_json::Value::String(
+            (translations
+                .iter()
+                .find(|(__k, _)| *__k == locale.as_str())
+                .map(|(_, __v)| *__v)
+                .unwrap_or(
+                    translations
+                        .iter()
+                        .find(|(__k, _)| *__k == DEFAULT_LOCALE)
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or(key),
+                ))
+            .to_string(),
+        );
     }
     todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
@@ -1525,11 +1533,11 @@ pub fn tr(
 }
 
 pub fn translate_text(value: String, locale: String) -> String {
-    if !({
+    if (!({
         let _ = &value;
         true
     }) || normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() != "en"
-        || !(_ENGLISH_PAIRS)
+        || !(_ENGLISH_PAIRS))
     {
         return value;
     }
@@ -1547,7 +1555,7 @@ pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
         .get("guild")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is-not", &guild, &{
+    if (__xlate_value_compare("is-not", &guild, &{
         let _ = (());
         serde_json::Value::Null
     }) && ({
@@ -1556,7 +1564,7 @@ pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()));
         (__v.is_boolean() || __v.is_i64() || __v.is_u64())
-    }) {
+    })) {
         return Some(
             (guild.get("id").cloned().unwrap_or(serde_json::Value::Null))
                 .as_i64()
@@ -1624,7 +1632,7 @@ pub fn _translate_embed(embed: &Value, locale: String) {
         .get("footer")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is-not", &footer, &{
+    if (__xlate_value_compare("is-not", &footer, &{
         let _ = (());
         serde_json::Value::Null
     }) && ({
@@ -1633,14 +1641,14 @@ pub fn _translate_embed(embed: &Value, locale: String) {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()));
         (__v.is_string())
-    }) {
+    })) {
         embed.set_footer();
     }
     let mut author = embed
         .get("author")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is-not", &author, &{
+    if (__xlate_value_compare("is-not", &author, &{
         let _ = (());
         serde_json::Value::Null
     }) && ({
@@ -1649,7 +1657,7 @@ pub fn _translate_embed(embed: &Value, locale: String) {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()));
         (__v.is_string())
-    }) {
+    })) {
         embed.set_author();
     }
     for (index, field) in {
@@ -1686,7 +1694,7 @@ pub fn _translate_view(view: &Value, locale: String) {
             .collect::<HashSet<i64>>()
     };
     fn visit(item: &Value) {
-        if __xlate_value_compare("is", &(item).clone(), &{
+        if (__xlate_value_compare("is", &(item).clone(), &{
             let _ = (());
             serde_json::Value::Null
         }) || (item.is_string()
@@ -1694,7 +1702,7 @@ pub fn _translate_view(view: &Value, locale: String) {
             || (item.is_boolean() || item.is_i64() || item.is_u64())
             || item.is_f64()
             || item.is_boolean())
-            || visited.contains(&id(item))
+            || visited.contains(&id(item)))
         {
             return;
         }
@@ -1901,7 +1909,7 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
         )
         .unwrap();
     }
-    let mut embeds = __get(&result, "embeds");
+    let mut embeds = (__get(&result, "embeds")).clone();
     if __truthy(&(embeds)) {
         for embed in {
             let __v = (embeds);
@@ -1921,26 +1929,26 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
             _translate_embed(&(embed), locale);
         }
     }
-    let mut embed = __get(&result, "embed");
-    if __xlate_value_compare("is-not", &(embed).clone(), &{
+    let mut embed = (__get(&result, "embed")).clone();
+    if __xlate_value_compare("is-not", &embed, &{
         let _ = (());
         serde_json::Value::Null
     }) {
-        _translate_embed(embed, locale);
+        _translate_embed(&(embed), locale);
     }
-    let mut view = __get(&result, "view");
-    if __xlate_value_compare("is-not", &(view).clone(), &{
+    let mut view = (__get(&result, "view")).clone();
+    if __xlate_value_compare("is-not", &view, &{
         let _ = (());
         serde_json::Value::Null
     }) {
-        _translate_view(view, locale);
+        _translate_view(&(view), locale);
     }
     result
 }
 
 pub fn localize_object(value: &Value, locale: String) -> Value {
-    if normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() == "en"
-        && value.get("children").is_some()
+    if (normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() == "en"
+        && value.get("children").is_some())
     {
         _translate_view(value, locale);
     }

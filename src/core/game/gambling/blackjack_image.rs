@@ -2564,12 +2564,12 @@ pub fn render_blackjack_png(
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            _draw_card_face(draw, __xlate_index(&xs, i as i64), dealer_y, value, i);
+            _draw_card_face(draw, __xlate_index(&(xs), i as i64), dealer_y, value, i);
         }
         let mut back = _card_back_tile();
         (img).paste(
             &(back),
-            (__xlate_index(&xs, ((visible).len() as i64) as i64)),
+            (__xlate_index(&(xs), ((visible).len() as i64) as i64)),
             (dealer_y),
             None,
         );
@@ -2582,7 +2582,7 @@ pub fn render_blackjack_png(
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            _draw_card_face(draw, __xlate_index(&xs, i as i64), dealer_y, value, i);
+            _draw_card_face(draw, __xlate_index(&(xs), i as i64), dealer_y, value, i);
         }
     }
     if __xlate_value_compare(
@@ -2610,7 +2610,7 @@ pub fn render_blackjack_png(
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
-        _draw_card_face(draw, __xlate_index(&xs, i as i64), player_y, value, i);
+        _draw_card_face(draw, __xlate_index(&(xs), i as i64), player_y, value, i);
     }
     let mut avatar = circle_avatar(
         user_id,

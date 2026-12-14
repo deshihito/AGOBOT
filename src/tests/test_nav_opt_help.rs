@@ -5873,7 +5873,7 @@ impl HelpActionIntegrationTest {
                     ((lines
                         .iter()
                         .cloned()
-                        .map(|line| line.contains("市場") && line.contains("/general")))
+                        .map(|line| (line.contains("市場") && line.contains("/general"))))
                     .collect::<Vec<_>>())
                     .iter()
                     .map(|__pyv_2| __XlatePyVal::Bool(*(__pyv_2)))

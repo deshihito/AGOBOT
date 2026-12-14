@@ -145,7 +145,7 @@ pub fn main() {
         serve(
             if ((std::env::args().collect::<Vec<String>>()).len() as i64) > 1 {
                 __xlate_parse_int(&__xlate_index(
-                    &std::env::args().collect::<Vec<String>>(),
+                    &(std::env::args().collect::<Vec<String>>()),
                     1 as i64,
                 ))
             } else {

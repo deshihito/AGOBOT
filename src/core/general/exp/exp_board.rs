@@ -1397,8 +1397,8 @@ pub fn top_clan(clans: Vec<Value>) -> Option<Value> {
         if !(clan.is_object()) {
             continue;
         }
-        if best.is_none()
-            || _as_int(__get(&clan, "total_points"), 0) > _as_int(best.get("total_points"), 0)
+        if (best.is_none()
+            || _as_int(__get(&clan, "total_points"), 0) > _as_int(best.get("total_points"), 0))
         {
             best = clan;
         }

@@ -3936,7 +3936,7 @@ pub fn _slot_embed(
         .as_mut()
         .expect("NoneType has no attribute")
         .session(format!("{}", user_id));
-    if session.is_some()
+    if (session.is_some()
         && __xlate_value_compare(
             "!=",
             &(session.clone().unwrap())
@@ -3944,7 +3944,7 @@ pub fn _slot_embed(
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
                 .clone(),
             &serde_json::to_value(&("slot")).unwrap(),
-        )
+        ))
     {
         session = {
             let _ = (());
@@ -4096,7 +4096,7 @@ pub fn _fmt_multiplier(value: f64) -> String {
     if text.ends_with(&".") {
         text.push_str("00");
     } else if ((__xlate_index(
-        &{
+        &({
             let __m = 1;
             if __m < 0 {
                 text.rsplit(&".")
@@ -4113,7 +4113,7 @@ pub fn _fmt_multiplier(value: f64) -> String {
                 __v.reverse();
                 __v
             }
-        },
+        }),
         1 as i64,
     ))
     .chars()
@@ -4199,7 +4199,7 @@ pub fn _double_status_text(cog: GamblingCog, user_id: i64) -> String {
         .as_ref()
         .expect("NoneType has no attribute")
         .session(format!("{}", user_id));
-    if session.is_none()
+    if (session.is_none()
         || __xlate_value_compare(
             "!=",
             &(session.clone().unwrap())
@@ -4207,7 +4207,7 @@ pub fn _double_status_text(cog: GamblingCog, user_id: i64) -> String {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
                 .clone(),
             &serde_json::to_value(&("double")).unwrap(),
-        )
+        ))
     {
         return "セッションはありません。ベットして始められます。".to_string();
     }
@@ -4349,7 +4349,7 @@ pub fn _blackjack_embed(
         .as_ref()
         .expect("NoneType has no attribute")
         .session(format!("{}", user_id));
-    if session.is_some()
+    if (session.is_some()
         && __xlate_value_compare(
             "==",
             &(session.clone().unwrap())
@@ -4357,7 +4357,7 @@ pub fn _blackjack_embed(
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
                 .clone(),
             &serde_json::to_value(&("blackjack")).unwrap(),
-        )
+        ))
     {
         if board {
             embed.set_image(format!(

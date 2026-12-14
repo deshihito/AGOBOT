@@ -3272,7 +3272,7 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut users = __get(&raw, "users");
+    let mut users = (__get(&raw, "users")).clone();
     if (users.is_object()) {
         for (uid, entries) in users.as_object().unwrap().iter() {
             if !(entries.is_object()) {
@@ -3280,27 +3280,27 @@ pub fn _clean_state(raw: &Value) -> Value {
             }
             let mut cleaned = serde_json::Value::Object(vec![].into_iter().collect());
             for (item_id, entry) in entries.as_object().unwrap().iter() {
-                if __xlate_value_compare(
+                if (__xlate_value_compare(
                     "not-in",
                     &serde_json::to_value(&(item_id)).unwrap(),
                     &__data_ITEM_DEFS(),
-                ) || !(entry.is_object())
+                ) || !(entry.is_object()))
                 {
                     continue;
                 }
-                let mut count = __get(&entry, "count");
-                if !((count.is_boolean() || count.is_i64() || count.is_u64()) || count.is_f64())
-                    || __xlate_val_to_i64(count) <= 0
+                let mut count = (__get(&entry, "count")).clone();
+                if (!((count.is_boolean() || count.is_i64() || count.is_u64()) || count.is_f64())
+                    || __xlate_val_to_i64(&count) <= 0)
                 {
                     continue;
                 }
-                let mut expires = __get(&entry, "expires");
+                let mut expires = (__get(&entry, "expires")).clone();
                 cleaned[item_id] = serde_json::to_value(
                     &(serde_json::Value::Object(
                         vec![
                             (
                                 ("count").to_string(),
-                                serde_json::to_value(&(__xlate_val_to_i64(count))).unwrap(),
+                                serde_json::to_value(&(__xlate_val_to_i64(&count))).unwrap(),
                             ),
                             (
                                 ("expires").to_string(),
@@ -3334,7 +3334,7 @@ pub fn _clean_state(raw: &Value) -> Value {
             }
         }
     }
-    let mut effects = __get(&raw, "effects");
+    let mut effects = (__get(&raw, "effects")).clone();
     if (effects.is_object()) {
         for (uid, user_effects) in effects.as_object().unwrap().iter() {
             if !(user_effects.is_object()) {

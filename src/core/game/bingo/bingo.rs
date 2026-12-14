@@ -1874,12 +1874,17 @@ impl BingoCard {
             for c in 0..SIZE {
                 if __xlate_value_compare(
                     "==",
-                    &(self.grid[(r) as usize])
-                        .get((c) as usize)
+                    &(((self.grid).as_ref().expect("NoneType is not subscriptable"))
+                        .get((r) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
-                        .clone(),
+                        .clone())
+                    .get((c) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
                     &serde_json::to_value(&(number)).unwrap(),
                 ) {
                     self.marked[r as usize][c as usize] = true;
@@ -1930,7 +1935,7 @@ impl BingoCard {
             (*line)
                 .chars()
                 .map(|__c| __c.to_string())
-                .all(|(r, c)| __xlate_index(&__xlate_index(&self.marked, r as i64), c as i64))
+                .all(|(r, c)| __xlate_index(&(__xlate_index(&(self.marked), r as i64)), c as i64))
         })
     }
     pub fn is_reach(&mut self) -> bool {
@@ -1941,7 +1946,9 @@ impl BingoCard {
             (*line)
                 .chars()
                 .map(|__c| __c.to_string())
-                .filter(|(r, c)| !(__xlate_index(&__xlate_index(&self.marked, r as i64), c as i64)))
+                .filter(|(r, c)| {
+                    !(__xlate_index(&(__xlate_index(&(self.marked), r as i64)), c as i64))
+                })
                 .count() as i64
                 == 1
         })
@@ -1954,7 +1961,7 @@ impl BingoCard {
                 line.chars()
                     .map(|__c| __c.to_string())
                     .filter(|(r, c)| {
-                        !(__xlate_index(&__xlate_index(&self.marked, r as i64), c as i64))
+                        !(__xlate_index(&(__xlate_index(&(self.marked), r as i64)), c as i64))
                     })
                     .count() as i64
             })
@@ -1978,18 +1985,21 @@ pub fn format_card(card: BingoCard) -> String {
     for r in 0..SIZE {
         let mut cells: Vec<String> = Vec::new();
         for c in 0..SIZE {
-            let mut value = (card.grid[(r) as usize])
-                .get((c) as usize)
+            let mut value = (((card.grid).as_ref().expect("NoneType is not subscriptable"))
+                .get((r) as usize)
                 .unwrap_or_else(|| {
                     __xlate_raise("IndexError", "list index out of range".to_string())
                 })
-                .clone();
+                .clone())
+            .get((c) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
             if __xlate_value_compare("is", &value, &{
                 let _ = (());
                 serde_json::Value::Null
             }) {
                 cells.push((" ★ ").to_string());
-            } else if __xlate_index(&__xlate_index(&card.marked, r as i64), c as i64) {
+            } else if __xlate_index(&(__xlate_index(&(card.marked), r as i64)), c as i64) {
                 cells.push(format!("[{}]", __xlate_pyformat_value(&value, "2d")));
             } else {
                 cells.push(format!(" {} ", __xlate_pyformat_value(&value, "2d")));

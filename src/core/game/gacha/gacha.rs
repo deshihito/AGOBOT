@@ -2237,9 +2237,9 @@ pub fn _roll_one(rng: __XlateRandom) -> Value {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*r))))
         })
         .collect::<Vec<_>>();
-    let mut rarity = __xlate_index(&rng.choices(rarities), 0 as i64);
+    let mut rarity = __xlate_index(&(rng.choices(rarities)), 0 as i64);
     rng.choice(
-        &_BY_RARITY
+        &(_BY_RARITY)
             .get(&rarity)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity)))
             .clone(),
@@ -2283,14 +2283,14 @@ pub fn roll_characters(rng: __XlateRandom, count: i64) -> Vec<Value> {
             }
         }),
     ) {
-        let mut pool = ((_BY_RARITY
+        let mut pool = (((_BY_RARITY)
             .get("R")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "R")))
             .clone())
         .iter()
         .cloned()
         .chain(
-            (_BY_RARITY
+            ((_BY_RARITY)
                 .get("SR")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SR")))
                 .clone())
@@ -2301,7 +2301,7 @@ pub fn roll_characters(rng: __XlateRandom, count: i64) -> Vec<Value> {
         .iter()
         .cloned()
         .chain(
-            (_BY_RARITY
+            ((_BY_RARITY)
                 .get("SSR")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SSR")))
                 .clone())
@@ -2321,7 +2321,7 @@ pub fn roll_pulls(rng: __XlateRandom, count: i64, mut pity: i64) -> (Vec<Value>,
         if pity + 1 >= PITY_LIMIT {
             results.push(
                 rng.choice(
-                    &_BY_RARITY
+                    &(_BY_RARITY)
                         .get("SSR")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SSR")))
                         .clone(),
@@ -2376,14 +2376,14 @@ pub fn roll_pulls(rng: __XlateRandom, count: i64, mut pity: i64) -> (Vec<Value>,
             }
         }),
     ) {
-        let mut pool = ((_BY_RARITY
+        let mut pool = (((_BY_RARITY)
             .get("R")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "R")))
             .clone())
         .iter()
         .cloned()
         .chain(
-            (_BY_RARITY
+            ((_BY_RARITY)
                 .get("SR")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SR")))
                 .clone())
@@ -2394,7 +2394,7 @@ pub fn roll_pulls(rng: __XlateRandom, count: i64, mut pity: i64) -> (Vec<Value>,
         .iter()
         .cloned()
         .chain(
-            (_BY_RARITY
+            ((_BY_RARITY)
                 .get("SSR")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "SSR")))
                 .clone())
@@ -2405,7 +2405,7 @@ pub fn roll_pulls(rng: __XlateRandom, count: i64, mut pity: i64) -> (Vec<Value>,
         results[-1 as usize] = rng.choice(&pool);
         if __xlate_value_compare(
             "==",
-            &(__xlate_index(&results, -1 as i64))
+            &(__xlate_index(&(results), -1 as i64))
                 .get("rarity")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
                 .clone(),
@@ -2493,17 +2493,17 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut users = __get(&raw, "users");
+    let mut users = (__get(&raw, "users")).clone();
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
             if !(entry.is_object()) {
                 continue;
             }
-            let mut owned_raw = __get(&entry, "owned");
+            let mut owned_raw = (__get(&entry, "owned")).clone();
             let mut owned = serde_json::Value::Object(vec![].into_iter().collect());
             if (owned_raw.is_object()) {
                 for (char_id, count) in owned_raw.as_object().unwrap().iter() {
-                    if __data_CHARACTER_BY_ID().contains_key(char_id)
+                    if (__data_CHARACTER_BY_ID().contains_key(char_id)
                         && (count.is_boolean() || count.is_i64() || count.is_u64())
                         && {
                             let __v = &(count);
@@ -2512,7 +2512,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                             } else {
                                 __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                             }
-                        } > 0
+                        } > 0)
                     {
                         owned[format!("{}", char_id)] = serde_json::to_value(
                             &({
@@ -2528,7 +2528,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                     }
                 }
             }
-            let mut party_raw = __get(&entry, "party");
+            let mut party_raw = (__get(&entry, "party")).clone();
             let mut party = if (party_raw.is_array()) {
                 __xlate_slice_vec(
                     &party_raw
@@ -2537,14 +2537,14 @@ pub fn _clean_state(raw: &Value) -> Value {
                         .clone()
                         .iter()
                         .filter(|char_id| {
-                            ({
+                            (({
                                 let _ = &party_raw.as_array().unwrap().clone();
                                 true
                             }) && __xlate_value_compare(
                                 "in",
                                 &serde_json::to_value(&(__str_of(&(**char_id)))).unwrap(),
                                 &owned,
-                            )
+                            ))
                         })
                         .map(|char_id| __str_of(&(*char_id)))
                         .collect::<Vec<_>>(),
@@ -2555,8 +2555,8 @@ pub fn _clean_state(raw: &Value) -> Value {
             } else {
                 vec![]
             };
-            let mut pulls = __get(&entry, "total_pulls");
-            let mut pity = __get(&entry, "pity");
+            let mut pulls = (__get(&entry, "total_pulls")).clone();
+            let mut pity = (__get(&entry, "pity")).clone();
             (state)
                 .get("users")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
@@ -2571,7 +2571,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("total_pulls").to_string(),
                             serde_json::to_value(
-                                &(if (pulls.is_boolean() || pulls.is_i64() || pulls.is_u64()) && {
+                                &(if ((pulls.is_boolean() || pulls.is_i64() || pulls.is_u64()) && {
                                     let __v = &(pulls);
                                     if let Some(__b) = __v.as_bool() {
                                         __b as i64
@@ -2579,7 +2579,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                         __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                     }
                                 }
-                                    > 0
+                                    > 0)
                                 {
                                     serde_json::to_value(
                                         &(({
@@ -2602,14 +2602,15 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("pity").to_string(),
                             serde_json::to_value(
-                                &(if (pity.is_boolean() || pity.is_i64() || pity.is_u64()) && {
+                                &(if ((pity.is_boolean() || pity.is_i64() || pity.is_u64()) && {
                                     let __v = &(pity);
                                     if let Some(__b) = __v.as_bool() {
                                         __b as i64
                                     } else {
                                         __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                     }
-                                } > 0
+                                }
+                                    > 0)
                                 {
                                     serde_json::to_value(
                                         &(({

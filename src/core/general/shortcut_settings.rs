@@ -1428,10 +1428,10 @@ pub fn effective_params(item: &Value) -> Value {
         }
     };
     let mut params: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    let mut options = __get(&action, "options");
+    let mut options = (__get(&action, "options")).clone();
     if (options.is_object()) {
         {
-            let __src = (options).clone();
+            let __src = options;
             if let Some(__o) = __src.as_object() {
                 for (__k, __v) in __o {
                     (params)
@@ -1442,10 +1442,10 @@ pub fn effective_params(item: &Value) -> Value {
             }
         };
     }
-    let mut own = __get(&item, "params");
+    let mut own = (__get(&item, "params")).clone();
     if (own.is_object()) {
         {
-            let __src = (own).clone();
+            let __src = own;
             if let Some(__o) = __src.as_object() {
                 for (__k, __v) in __o {
                     (params)
@@ -1460,12 +1460,12 @@ pub fn effective_params(item: &Value) -> Value {
 }
 
 pub fn _validate_params(action: &Value, params: &Value) -> Value {
-    if !(__truthy(&(params)))
+    if (!(__truthy(&(params)))
         || __xlate_value_compare(
             "!=",
             &(__get(&action, "root")).clone(),
             &serde_json::to_value(&("vc")).unwrap(),
-        )
+        ))
     {
         return (params).clone();
     }

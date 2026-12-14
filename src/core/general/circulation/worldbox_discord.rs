@@ -1849,13 +1849,13 @@ pub fn build_directory_entry(
     };
     let mut global_id: Option<String> = { None };
     for ch in channels {
-        let mut cid = __get(&ch, "id");
-        let mut name = __get(&ch, "name");
-        if !(cid.is_string())
+        let mut cid = (__get(&ch, "id")).clone();
+        let mut name = (__get(&ch, "name")).clone();
+        if (!(cid.is_string())
             || !((__data__CHANNEL_ID_RE().match_(&cid.as_str().unwrap().to_string()))
                 .as_ref()
                 .is_some_and(|__x| true))
-            || seen.contains(&cid.as_str().unwrap().to_string())
+            || seen.contains(&cid.as_str().unwrap().to_string()))
         {
             continue;
         }
@@ -1875,7 +1875,7 @@ pub fn build_directory_entry(
                             &({
                                 let __v = (name.is_string()).clone();
                                 if __v {
-                                    (name.as_str().unwrap().to_string()).clone()
+                                    name.as_str().unwrap().to_string()
                                 } else {
                                     serde_json::to_value(&(__v)).unwrap()
                                 }
@@ -1900,7 +1900,8 @@ pub fn build_directory_entry(
             .into_iter()
             .collect(),
         ));
-        if global_id.is_none() && global_channel_ids.contains(&cid.as_str().unwrap().to_string()) {
+        if (global_id.is_none() && global_channel_ids.contains(&cid.as_str().unwrap().to_string()))
+        {
             global_id = Some(cid.as_str().unwrap().to_string());
         }
         if ((result).len() as i64) >= MAX_CHANNELS {
@@ -1938,7 +1939,7 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
                 .collect::<HashSet<String>>()
         };
     }
-    let mut inner = __get(&data, "nations");
+    let mut inner = (__get(&data, "nations")).clone();
     if !(inner.is_object()) {
         return {
             let __src: HashSet<Value> = (std::collections::HashSet::new());
@@ -1964,7 +1965,7 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
             }
             __items.into_iter()
         }
-        .filter(|k| (k.is_string()) && k.isdigit())
+        .filter(|k| ((k.is_string()) && k.isdigit()))
         .map(|k| k)
         .collect::<std::collections::HashSet<_>>());
         __src
@@ -1979,20 +1980,12 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
     if !(data.is_object()) {
         return ("none".to_string(), { None });
     }
-    let mut mode = __get(&data, "mode");
-    if __xlate_value_compare(
-        "==",
-        &(mode).clone(),
-        &serde_json::to_value(&("global")).unwrap(),
-    ) {
+    let mut mode = (__get(&data, "mode")).clone();
+    if __xlate_value_compare("==", &mode, &serde_json::to_value(&("global")).unwrap()) {
         return ("global".to_string(), { None });
     }
-    if __xlate_value_compare(
-        "==",
-        &(mode).clone(),
-        &serde_json::to_value(&("channel")).unwrap(),
-    ) {
-        let mut cid = __get(&data, "channelId");
+    if __xlate_value_compare("==", &mode, &serde_json::to_value(&("channel")).unwrap()) {
+        let mut cid = (__get(&data, "channelId")).clone();
         if {
             let __v = (cid.is_string()).clone();
             if __v {
@@ -2008,14 +2001,10 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
         }
         return ("none".to_string(), { None });
     }
-    if __xlate_value_compare(
-        "==",
-        &(mode).clone(),
-        &serde_json::to_value(&("none")).unwrap(),
-    ) {
+    if __xlate_value_compare("==", &mode, &serde_json::to_value(&("none")).unwrap()) {
         return ("none".to_string(), { None });
     }
-    let mut legacy = __get(&data, "chatChannelId");
+    let mut legacy = (__get(&data, "chatChannelId")).clone();
     if {
         let __v = (legacy.is_string()).clone();
         if __v {
@@ -2034,11 +2023,11 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
 
 pub fn parse_directory_entry(raw: &Value) -> Option<Value> {
     let mut data = _as_obj(raw);
-    if !(data.is_object())
+    if (!(data.is_object())
         || !({
             let __v = &(__get(&data, "channels"));
             (__v.is_array())
-        })
+        }))
     {
         return { None };
     }
@@ -2057,7 +2046,7 @@ pub fn resolve_receive_channel_id(
         if directory.is_none() {
             return { None };
         }
-        let mut gid = __get(&directory.clone().unwrap(), "globalChatChannelId");
+        let mut gid = (__get(&directory.clone().unwrap(), "globalChatChannelId")).clone();
         return if {
             let __v = (gid.is_string()).clone();
             if __v {
@@ -2131,23 +2120,23 @@ pub fn parse_board(raw: &Value) -> Vec<Value> {
         ) {
             continue;
         }
-        if !({
+        if (!({
             let __v = &(__get(&entry, "id"));
             (__v.is_string())
-        }) || !(__truthy(&(__get(&entry, "id"))))
+        }) || !(__truthy(&(__get(&entry, "id")))))
         {
             continue;
         }
-        if !({
+        if (!({
             let __v = &(__get(&entry, "text"));
             (__v.is_string())
-        }) || !(__truthy(&(__get(&entry, "text"))))
+        }) || !(__truthy(&(__get(&entry, "text")))))
         {
             continue;
         }
-        let mut at = __get(&entry, "at");
-        if !((at.is_boolean() || at.is_i64() || at.is_u64()) || at.is_f64())
-            || __xlate_value_compare("<=", &(at).clone(), &serde_json::to_value(&(0)).unwrap())
+        let mut at = (__get(&entry, "at")).clone();
+        if (!((at.is_boolean() || at.is_i64() || at.is_u64()) || at.is_f64())
+            || __xlate_value_compare("<=", &at, &serde_json::to_value(&(0)).unwrap()))
         {
             continue;
         }

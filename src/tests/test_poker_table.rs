@@ -6949,12 +6949,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7413,7 +7413,7 @@ impl DistributePotTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (payouts
+                ((payouts)
                     .get(&1)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                     .clone()) as i128,
@@ -7424,7 +7424,7 @@ impl DistributePotTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (payouts
+                ((payouts)
                     .get(&2)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
                     .clone()) as i128,
@@ -7435,7 +7435,7 @@ impl DistributePotTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (payouts
+                ((payouts)
                     .get(&3)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3)))
                     .clone()) as i128,
@@ -7487,7 +7487,7 @@ impl DistributePotTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (payouts
+                ((payouts)
                     .get(&1)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                     .clone()) as i128,
@@ -7498,7 +7498,7 @@ impl DistributePotTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (payouts
+                ((payouts)
                     .get(&2)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
                     .clone()) as i128,
@@ -7509,7 +7509,7 @@ impl DistributePotTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (payouts
+                ((payouts)
                     .get(&3)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3)))
                     .clone()) as i128,
@@ -7555,7 +7555,7 @@ impl DistributePotTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (payouts
+                ((payouts)
                     .get(&2)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
                     .clone()) as i128,
@@ -7570,7 +7570,7 @@ impl DistributePotTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (payouts
+                ((payouts)
                     .get(&1)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                     .clone()) as i128,
@@ -7697,7 +7697,7 @@ impl DistributePotTest {
             for uid in folded.iter().cloned() {
                 __xlate_assert_eq(
                     __XlatePyVal::Int(
-                        (payouts
+                        ((payouts)
                             .get(&uid)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                             .clone()) as i128,
@@ -7762,7 +7762,7 @@ impl DistributePotTest {
         );
         __xlate_assert_cmp(
             __XlatePyVal::Int(
-                (payouts
+                ((payouts)
                     .get(&1)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                     .clone()) as i128,

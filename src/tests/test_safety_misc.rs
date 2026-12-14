@@ -8268,13 +8268,13 @@ impl LocalizationCatalogTest {
     pub fn test_key_catalogs_are_loaded(&mut self) {
         __xlate_assert_true(
             __XlatePyVal::Dict(
-                (crate::core::support::localization::localization::__global__KEY_CATALOGS()
+                ((crate::core::support::localization::localization::__global__KEY_CATALOGS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("en")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
                     .clone())
+                .get("en")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
+                .clone())
                 .iter()
                 .map(|(__pyk_0, __pyv_1)| {
                     (
@@ -8289,13 +8289,13 @@ impl LocalizationCatalogTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Dict(
-                (crate::core::support::localization::localization::__global__KEY_CATALOGS()
+                ((crate::core::support::localization::localization::__global__KEY_CATALOGS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("ja")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ja")))
                     .clone())
+                .get("ja")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ja")))
+                .clone())
                 .iter()
                 .map(|(__pyk_2, __pyv_3)| {
                     (
@@ -8539,7 +8539,7 @@ impl SinkSnapshotTest {
         let mut result = sink.snapshot();
         __xlate_assert_eq(
             __XlatePyVal::Bytes(
-                (result
+                ((result)
                     .get("one")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "one")))
                     .clone())
@@ -8551,7 +8551,7 @@ impl SinkSnapshotTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Bytes(
-                (result
+                ((result)
                     .get("two")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "two")))
                     .clone())
@@ -9065,8 +9065,8 @@ impl _MusicCog {
 }
 
 pub fn _kwargs_text(kwargs: &Value) -> Value {
-    let mut embed = __get(&kwargs, "embed");
-    if __xlate_value_compare("is-not", &(embed).clone(), &{
+    let mut embed = (__get(&kwargs, "embed")).clone();
+    if __xlate_value_compare("is-not", &embed, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -9455,7 +9455,7 @@ impl MusicImplGateTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("ボイスチャンネルに参加").to_string()),
-            __xlate_py_from_json(&(_kwargs_text(__xlate_index(&sent, 0 as i64)))),
+            __xlate_py_from_json(&(_kwargs_text(__xlate_index(&(sent), 0 as i64)))),
             self.__base.long_message,
             None,
         );
@@ -10147,10 +10147,11 @@ impl AIToolsRiskTest {
             .all()
             .iter()
             .filter(|spec| {
-                (**spec).surfaces.contains(&"aitools")
+                ((**spec).surfaces.contains(&"aitools")
                     && (**spec).risk.as_str() != "blocked"
-                    && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
-                        .contains(&(**spec).id)
+                    && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS(
+                    )
+                    .contains(&(**spec).id))
             })
             .map(|spec| ((*spec).id).clone())
             .collect::<std::collections::HashSet<_>>();

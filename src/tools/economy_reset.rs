@@ -5099,12 +5099,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -5244,7 +5244,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
         return false;
     }
     rows.iter().all(|row| {
-        __xlate_val_to_i64(&{
+        (__xlate_val_to_i64(&{
             let __v = (__get(&(*row), "balance")).clone();
             if __truthy(&(__v)) {
                 (__v).clone()
@@ -5259,7 +5259,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
                 } else {
                     serde_json::to_value(&(0)).unwrap()
                 }
-            }) == 0
+            }) == 0)
     })
 }
 
@@ -5288,7 +5288,7 @@ impl DbApiUsersIO {
                 .select("user_id, balance, debt")
                 .range(offset, offset + PAGE_SIZE - 1)
                 .execute();
-            let mut page = response.data || !(vec![]).is_empty();
+            let mut page = (response.data || !(vec![]).is_empty());
             for row in page {
                 rows.push(serde_json::Value::Object(
                     vec![
@@ -5824,7 +5824,7 @@ pub fn __py_main(
         ..Default::default()
     });
     let mut args = parser.clone().parse_args_ns(argv, None);
-    if args.clone().get_bool("apply") && args.clone().get_opt_path("restore").is_some() {
+    if (args.clone().get_bool("apply") && args.clone().get_opt_path("restore").is_some()) {
         parser
             .clone()
             .error("--apply と --restore は同時に指定できません".to_string());
@@ -5876,7 +5876,7 @@ pub fn __py_main(
         );
         return 0;
     }
-    let mut backup_dir = (args.clone().get_opt_path("backup_dir"))
+    let mut backup_dir = ((args.clone().get_opt_path("backup_dir"))
         .as_ref()
         .is_some_and(|__x| true)
         || __truediv(
@@ -5885,7 +5885,7 @@ pub fn __py_main(
                 "economy-reset-{}",
                 __XlateDatetime::now(None).strftime(&"%Y%m%d-%H%M%S")
             ) as f64),
-        );
+        ));
     let mut result = apply_reset(io, &(data), backup_dir, date.today().isoformat());
     println!();
     println!(

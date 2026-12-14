@@ -2178,7 +2178,8 @@ pub fn _lock_for(path: String) -> std::sync::Arc<__XlateLock> {
     }
 }
 
-pub fn _value_matches(mut value: &Value, r#match: &Value) -> bool {
+pub fn _value_matches(value: &Value, r#match: &Value) -> bool {
+    let mut value = value.clone();
     if (value.is_string()) {
         {
             __xlate_install_exc_hook();
@@ -2314,13 +2315,14 @@ impl KVStore {
     }
     pub fn new(
         namespace: String,
-        mut client: &Value,
+        client: &Value,
         path: Option<String>,
         timeout: f64,
         retry_delay: f64,
         max_retry_delay: f64,
         remote_only: bool,
     ) -> Self {
+        let mut client = client.clone();
         if client == __data__MISSING() {
             {
                 __xlate_install_exc_hook();
@@ -2331,7 +2333,7 @@ impl KVStore {
                         // project import `config` resolved via crate::
                         client = {
                             let _ = (getattr(config, "db_api", ()));
-                            &serde_json::Value::Null
+                            serde_json::Value::Null
                         };
                         None
                     }));
@@ -2350,7 +2352,7 @@ impl KVStore {
                                     std::panic::AssertUnwindSafe(|| -> Option<Self> {
                                         client = {
                                             let _ = (());
-                                            &serde_json::Value::Null
+                                            serde_json::Value::Null
                                         };
                                         None
                                     }),
@@ -2382,7 +2384,7 @@ impl KVStore {
         _instances.add(self);
         Self {
             namespace,
-            client: (client).clone(),
+            client,
             path: {
                 let __v = (path).clone();
                 if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -2417,10 +2419,10 @@ impl KVStore {
         }
     }
     pub fn remote_enabled(&self) -> bool {
-        __xlate_value_compare("is-not", &self.client, &{
+        (__xlate_value_compare("is-not", &self.client, &{
             let _ = (());
             serde_json::Value::Null
-        }) && !(self._remote_disabled)
+        }) && !(self._remote_disabled))
     }
     pub fn has_pending(&self) -> bool {
         __truthy(&(self._pending))
@@ -2673,10 +2675,10 @@ impl KVStore {
         }
     }
     pub fn _schedule_retry(&self) {
-        if !(__truthy(&(self._pending))) || !(self.remote_enabled()) {
+        if (!(__truthy(&(self._pending))) || !(self.remote_enabled())) {
             return;
         }
-        if self._retry_task.is_some() && !(self._retry_task.done()) {
+        if (self._retry_task.is_some() && !(self._retry_task.done())) {
             return;
         }
         self._retry_task = Some(self._spawn({
@@ -2754,12 +2756,12 @@ impl KVStore {
         if pending {
             return false;
         }
-        !(__truthy(&(self._pending)))
+        (!(__truthy(&(self._pending)))
             && done.into_iter().all(|task| {
-                (*task).cancelled() == false
+                ((*task).cancelled() == false
                     && (*task).exception().is_none()
-                    && (*task).result() == true
-            })
+                    && (*task).result() == true)
+            }))
     }
     pub async fn aclose(&self) {
         let mut tasks = self._tasks.iter().cloned().collect::<Vec<_>>();
@@ -2918,7 +2920,7 @@ impl KVStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut section = __get(&self._read_file(), &self.namespace);
+        let mut section = (__get(&self._read_file(), &self.namespace)).clone();
         drop(__lock_26);
         if (section.is_object()) {
             serde_json::to_value(&(section)).unwrap_or(serde_json::Value::Null)
@@ -2935,7 +2937,7 @@ impl KVStore {
         };
         let mut data = self._read_file();
         drop(__lock_27);
-        let mut group = __get(&data, PENDING_SECTION);
+        let mut group = (__get(&data, PENDING_SECTION)).clone();
         let mut raw = if (group.is_object()) {
             Some((__get(&group, &self.namespace)).clone())
         } else {
@@ -3000,14 +3002,18 @@ impl KVStore {
             __XlateLockGuard { lock: __l }
         };
         let mut data = self._read_file();
-        let mut group = __get(&data, PENDING_SECTION);
+        let mut group = (__get(&data, PENDING_SECTION)).clone();
         if !(group.is_object()) {
             group = serde_json::Value::Object(vec![].into_iter().collect());
         }
         if __truthy(&(self._pending)) {
             group[self.namespace] = serde_json::to_value(&(self._pending)).unwrap();
         } else {
-            group.pop(self.namespace, ());
+            (group)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&self.namespace)
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
         }
         if __truthy(&(group)) {
             data[PENDING_SECTION] = serde_json::to_value(&(group)).unwrap();
@@ -3022,10 +3028,10 @@ impl KVStore {
         drop(__lock_28);
     }
     pub fn _record_pending(&self, key: String, item: &Value) -> bool {
-        if __xlate_value_compare("is", &self.client, &{
+        if (__xlate_value_compare("is", &self.client, &{
             let _ = (());
             serde_json::Value::Null
-        }) && !(__truthy(&(self._pending)))
+        }) && !(__truthy(&(self._pending))))
         {
             return false;
         }
@@ -3108,13 +3114,13 @@ impl KVStore {
             .cloned()
             .collect::<Vec<_>>();
             return if !(rows).is_empty() {
-                __xlate_index(&rows, 0 as i64).get("value")
+                __xlate_index(&(rows), 0 as i64).get("value")
             } else {
                 ()
             };
         }
         if self.remote_enabled() {
-            let mut snapshot = __get(&self._pending, &key);
+            let mut snapshot = (__get(&self._pending, &key)).clone();
             let mut version = self._local_versions.get(&key).cloned().unwrap_or(0);
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (rows) escape into enclosing scope (core/support/storage.py:511:12)
         }

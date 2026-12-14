@@ -1696,10 +1696,10 @@ pub fn best_rta_rows(event_rows: Vec<Value>, slowest: bool, limit: i64) -> Vec<V
     let mut picked: HashMap<i64, Value> = HashMap::new();
     for row in event_rows {
         let mut user_id = _as_int(__get(&row, "user_id"));
-        if user_id == 0 || picked.contains_key(&user_id) {
+        if (user_id == 0 || picked.contains_key(&user_id)) {
             continue;
         }
-        let mut completed_at = __get(&row, "completed_at");
+        let mut completed_at = (__get(&row, "completed_at")).clone();
         picked.insert(
             user_id,
             serde_json::Value::Object(
@@ -1757,7 +1757,7 @@ pub fn pool_rta_boards(
             if user_id == 0 {
                 continue;
             }
-            let mut completed_at = __get(&row, "completed_at");
+            let mut completed_at = (__get(&row, "completed_at")).clone();
             pooled.push(serde_json::Value::Object(
                 vec![
                     (
@@ -1932,7 +1932,7 @@ pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) 
         if !(!(name).is_empty()) {
             continue;
         }
-        let mut icon = __get(&info, "icon");
+        let mut icon = (__get(&info, "icon")).clone();
         entries.push(serde_json::Value::Object(
             vec![
                 (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
@@ -1943,7 +1943,7 @@ pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) 
                             &({
                                 let __v = (icon.is_string()).clone();
                                 if __v {
-                                    (icon.as_str().unwrap().to_string()).clone()
+                                    icon.as_str().unwrap().to_string()
                                 } else {
                                     serde_json::to_value(&(__v)).unwrap()
                                 }
@@ -1994,7 +1994,7 @@ pub fn build_snapshot(
     server_boards: Option<HashMap<String, Vec<Value>>>,
     server_guild_info: Option<HashMap<i64, Value>>,
 ) -> Value {
-    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc);
+    now = ((now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc));
     let mut exp_entries: Vec<Value> = Vec::<serde_json::Value>::new();
     for row in __xlate_slice_vec(
         &exp_rows.iter().cloned().collect::<Vec<_>>(),
@@ -2200,11 +2200,11 @@ pub fn build_snapshot(
             .into_iter()
             .collect(),
         );
-        let mut legacy_bump = fast_by_service
+        let mut legacy_bump = (fast_by_service)
             .get("bump")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bump")))
             .clone();
-        let mut legacy_up = fast_by_service
+        let mut legacy_up = (fast_by_service)
             .get("up")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "up")))
             .clone();
@@ -2319,7 +2319,9 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
             .order("balance")
             .limit(TOP_N)
             .execute();
-        response.data || !(vec![]).is_empty().into_iter().collect::<Vec<_>>()
+        (response.data || !(vec![]).is_empty())
+            .into_iter()
+            .collect::<Vec<_>>()
     }
     let mut coin_rows = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     fn _fetch_rta_board(event_type: String, slowest: bool) -> Vec<Value> {
@@ -2337,10 +2339,12 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
                 .order("completed_at")
                 .range(page * page_size, page * page_size + page_size - 1)
                 .execute();
-            let mut rows = response.data || !(vec![]).is_empty().into_iter().collect::<Vec<_>>();
+            let mut rows = (response.data || !(vec![]).is_empty())
+                .into_iter()
+                .collect::<Vec<_>>();
             events.extend(rows);
             picked = best_rta_rows(events, slowest, 50);
-            if ((picked).len() as i64) >= TOP_N || ((rows).len() as i64) < page_size {
+            if (((picked).len() as i64) >= TOP_N || ((rows).len() as i64) < page_size) {
                 break;
             }
         }

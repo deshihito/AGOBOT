@@ -6029,7 +6029,7 @@ impl FastHtmlEndpointsRemovedTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut got = self.client.get(format!("/v1/fast/{}", token));
+        let mut got = (self.client.get(format!("/v1/fast/{}", token))).clone();
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(got
@@ -6078,13 +6078,14 @@ impl FastHtmlEndpointsRemovedTest {
         }
     }
     pub fn test_app_still_boots_and_healthz_works(&mut self) {
-        let mut response = match &(self.client) {
+        let mut response = (match &(self.client) {
             Some(__xlate_dict) => __get(&__xlate_dict, "/healthz"),
             None => __xlate_raise(
                 "AttributeError",
                 "'NoneType' object has no attribute 'get'".to_string(),
             ),
-        };
+        })
+        .clone();
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(response
