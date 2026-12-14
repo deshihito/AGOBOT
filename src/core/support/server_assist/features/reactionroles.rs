@@ -16,7 +16,11 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -146,10 +150,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -170,10 +171,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -201,10 +199,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -215,11 +210,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -227,20 +218,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -255,19 +240,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -279,8 +259,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -319,14 +298,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -336,13 +309,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -353,16 +329,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -378,11 +348,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -404,9 +370,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -457,14 +421,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -472,9 +430,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -513,9 +469,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -527,10 +481,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -567,10 +518,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -617,12 +565,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -632,10 +599,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -668,38 +632,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -823,8 +773,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -904,7 +853,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -913,17 +865,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -933,7 +897,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -943,8 +910,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -959,10 +927,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -973,7 +949,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -985,32 +963,115 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> 
     })
     .await
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1043,48 +1104,123 @@ fn __xlate_parse_int(s: &str) -> i64 {
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
         Ok(v) => v,
-        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct __XlateColor { pub value: i64 }
+pub struct __XlateColor {
+    pub value: i64,
+}
 impl __XlateColor {
-    fn new(value: i64) -> Self { Self { value } }
-    fn from_rgb(r: i64, g: i64, b: i64) -> Self { Self { value: (r << 16) + (g << 8) + b } }
-    fn teal() -> Self { Self::new(0x1abc9c) }
-    fn dark_teal() -> Self { Self::new(0x11806a) }
-    fn green() -> Self { Self::new(0x2ecc71) }
-    fn dark_green() -> Self { Self::new(0x1f8b4c) }
-    fn blue() -> Self { Self::new(0x3498db) }
-    fn dark_blue() -> Self { Self::new(0x206694) }
-    fn purple() -> Self { Self::new(0x9b59b6) }
-    fn dark_purple() -> Self { Self::new(0x71368a) }
-    fn magenta() -> Self { Self::new(0xe91e63) }
-    fn dark_magenta() -> Self { Self::new(0xad1457) }
-    fn gold() -> Self { Self::new(0xf1c40f) }
-    fn dark_gold() -> Self { Self::new(0xc27c0e) }
-    fn orange() -> Self { Self::new(0xe67e22) }
-    fn dark_orange() -> Self { Self::new(0xa84300) }
-    fn red() -> Self { Self::new(0xe74c3c) }
-    fn dark_red() -> Self { Self::new(0x992d22) }
-    fn lighter_grey() -> Self { Self::new(0x95a5a6) }
-    fn dark_grey() -> Self { Self::new(0x607d8b) }
-    fn light_grey() -> Self { Self::new(0x979c9f) }
-    fn darker_grey() -> Self { Self::new(0x546e7a) }
-    fn og_blurple() -> Self { Self::new(0x7289da) }
-    fn blurple() -> Self { Self::new(0x5865f2) }
-    fn greyple() -> Self { Self::new(0x99aab5) }
-    fn dark_theme() -> Self { Self::new(0x1a1a1e) }
-    fn fuchsia() -> Self { Self::new(0xeb459e) }
-    fn yellow() -> Self { Self::new(0xfee75c) }
-    fn brand_green() -> Self { Self::new(0x57f287) }
-    fn brand_red() -> Self { Self::new(0xed4245) }
-    fn pink() -> Self { Self::new(0xeb459e) }
-    fn default() -> Self { Self::new(0) }
-    fn random() -> Self { Self::new(0) }
+    fn new(value: i64) -> Self {
+        Self { value }
+    }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
+        Self {
+            value: (r << 16) + (g << 8) + b,
+        }
+    }
+    fn teal() -> Self {
+        Self::new(0x1abc9c)
+    }
+    fn dark_teal() -> Self {
+        Self::new(0x11806a)
+    }
+    fn green() -> Self {
+        Self::new(0x2ecc71)
+    }
+    fn dark_green() -> Self {
+        Self::new(0x1f8b4c)
+    }
+    fn blue() -> Self {
+        Self::new(0x3498db)
+    }
+    fn dark_blue() -> Self {
+        Self::new(0x206694)
+    }
+    fn purple() -> Self {
+        Self::new(0x9b59b6)
+    }
+    fn dark_purple() -> Self {
+        Self::new(0x71368a)
+    }
+    fn magenta() -> Self {
+        Self::new(0xe91e63)
+    }
+    fn dark_magenta() -> Self {
+        Self::new(0xad1457)
+    }
+    fn gold() -> Self {
+        Self::new(0xf1c40f)
+    }
+    fn dark_gold() -> Self {
+        Self::new(0xc27c0e)
+    }
+    fn orange() -> Self {
+        Self::new(0xe67e22)
+    }
+    fn dark_orange() -> Self {
+        Self::new(0xa84300)
+    }
+    fn red() -> Self {
+        Self::new(0xe74c3c)
+    }
+    fn dark_red() -> Self {
+        Self::new(0x992d22)
+    }
+    fn lighter_grey() -> Self {
+        Self::new(0x95a5a6)
+    }
+    fn dark_grey() -> Self {
+        Self::new(0x607d8b)
+    }
+    fn light_grey() -> Self {
+        Self::new(0x979c9f)
+    }
+    fn darker_grey() -> Self {
+        Self::new(0x546e7a)
+    }
+    fn og_blurple() -> Self {
+        Self::new(0x7289da)
+    }
+    fn blurple() -> Self {
+        Self::new(0x5865f2)
+    }
+    fn greyple() -> Self {
+        Self::new(0x99aab5)
+    }
+    fn dark_theme() -> Self {
+        Self::new(0x1a1a1e)
+    }
+    fn fuchsia() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn yellow() -> Self {
+        Self::new(0xfee75c)
+    }
+    fn brand_green() -> Self {
+        Self::new(0x57f287)
+    }
+    fn brand_red() -> Self {
+        Self::new(0xed4245)
+    }
+    fn pink() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn default() -> Self {
+        Self::new(0)
+    }
+    fn random() -> Self {
+        Self::new(0)
+    }
 }
 impl std::fmt::Display for __XlateColor {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "#{:06x}", self.value) }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "#{:06x}", self.value)
+    }
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct __XlateEmbed {
@@ -1100,60 +1236,150 @@ pub struct __XlateEmbed {
     pub fields: Vec<serde_json::Value>,
 }
 impl __XlateEmbed {
-    fn new(title: Option<String>, description: Option<String>, url: Option<String>, color: Option<i64>, timestamp: Option<String>) -> Self {
-        Self { title, description, url, color, timestamp, footer: None, image: None, thumbnail: None, author: None, fields: Vec::new() }
+    fn new(
+        title: Option<String>,
+        description: Option<String>,
+        url: Option<String>,
+        color: Option<i64>,
+        timestamp: Option<String>,
+    ) -> Self {
+        Self {
+            title,
+            description,
+            url,
+            color,
+            timestamp,
+            footer: None,
+            image: None,
+            thumbnail: None,
+            author: None,
+            fields: Vec::new(),
+        }
     }
     fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
-        self.fields.push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.fields
+            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
         self.clone()
     }
     fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
-        let i = if index < 0 { (self.fields.len() as i64 + index).max(0) as usize } else { (index as usize).min(self.fields.len()) };
-        self.fields.insert(i, serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index).max(0) as usize
+        } else {
+            (index as usize).min(self.fields.len())
+        };
+        self.fields.insert(
+            i,
+            serde_json::json!({ "inline": inline, "name": name, "value": value }),
+        );
         self.clone()
     }
     fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
-        let i = if index < 0 { (self.fields.len() as i64 + index) as usize } else { index as usize };
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
         self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
         self.clone()
     }
     fn remove_field(&mut self, index: i64) -> Self {
-        let i = if index < 0 { (self.fields.len() as i64 + index) as usize } else { index as usize };
-        if i < self.fields.len() { self.fields.remove(i); }
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        if i < self.fields.len() {
+            self.fields.remove(i);
+        }
         self.clone()
     }
-    fn clear_fields(&mut self) -> Self { self.fields.clear(); self.clone() }
+    fn clear_fields(&mut self) -> Self {
+        self.fields.clear();
+        self.clone()
+    }
     fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
         let mut m = serde_json::Map::new();
-        if let Some(t) = text { m.insert("text".to_string(), serde_json::Value::String(t)); }
-        if let Some(u) = icon_url { m.insert("icon_url".to_string(), serde_json::Value::String(u)); }
+        if let Some(t) = text {
+            m.insert("text".to_string(), serde_json::Value::String(t));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
         self.footer = Some(serde_json::Value::Object(m));
         self.clone()
     }
-    fn set_image(&mut self, url: String) -> Self { self.image = Some(serde_json::json!({ "url": url })); self.clone() }
-    fn set_thumbnail(&mut self, url: String) -> Self { self.thumbnail = Some(serde_json::json!({ "url": url })); self.clone() }
+    fn set_image(&mut self, url: String) -> Self {
+        self.image = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_thumbnail(&mut self, url: String) -> Self {
+        self.thumbnail = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
     fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
         let mut m = serde_json::Map::new();
         m.insert("name".to_string(), serde_json::Value::String(name));
-        if let Some(u) = url { m.insert("url".to_string(), serde_json::Value::String(u)); }
-        if let Some(u) = icon_url { m.insert("icon_url".to_string(), serde_json::Value::String(u)); }
+        if let Some(u) = url {
+            m.insert("url".to_string(), serde_json::Value::String(u));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
         self.author = Some(serde_json::Value::Object(m));
         self.clone()
     }
     fn to_dict(&self) -> serde_json::Value {
         let mut m = serde_json::Map::new();
-        if let Some(v) = &self.footer { m.insert("footer".to_string(), v.clone()); }
-        if let Some(v) = &self.image { m.insert("image".to_string(), v.clone()); }
-        if let Some(v) = &self.thumbnail { m.insert("thumbnail".to_string(), v.clone()); }
-        if let Some(v) = &self.author { m.insert("author".to_string(), v.clone()); }
-        if !self.fields.is_empty() { m.insert("fields".to_string(), serde_json::Value::Array(self.fields.clone())); }
+        if let Some(v) = &self.footer {
+            m.insert("footer".to_string(), v.clone());
+        }
+        if let Some(v) = &self.image {
+            m.insert("image".to_string(), v.clone());
+        }
+        if let Some(v) = &self.thumbnail {
+            m.insert("thumbnail".to_string(), v.clone());
+        }
+        if let Some(v) = &self.author {
+            m.insert("author".to_string(), v.clone());
+        }
+        if !self.fields.is_empty() {
+            m.insert(
+                "fields".to_string(),
+                serde_json::Value::Array(self.fields.clone()),
+            );
+        }
         m.insert("flags".to_string(), serde_json::json!(0));
-        if let Some(c) = self.color { m.insert("color".to_string(), serde_json::json!(c)); }
-        if let Some(t) = &self.timestamp { m.insert("timestamp".to_string(), serde_json::Value::String(t.clone())); }
-        m.insert("type".to_string(), serde_json::Value::String("rich".to_string()));
-        if let Some(d) = &self.description { if !d.is_empty() { m.insert("description".to_string(), serde_json::Value::String(d.clone())); } }
-        if let Some(u) = &self.url { if !u.is_empty() { m.insert("url".to_string(), serde_json::Value::String(u.clone())); } }
-        if let Some(t) = &self.title { if !t.is_empty() { m.insert("title".to_string(), serde_json::Value::String(t.clone())); } }
+        if let Some(c) = self.color {
+            m.insert("color".to_string(), serde_json::json!(c));
+        }
+        if let Some(t) = &self.timestamp {
+            m.insert(
+                "timestamp".to_string(),
+                serde_json::Value::String(t.clone()),
+            );
+        }
+        m.insert(
+            "type".to_string(),
+            serde_json::Value::String("rich".to_string()),
+        );
+        if let Some(d) = &self.description {
+            if !d.is_empty() {
+                m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(d.clone()),
+                );
+            }
+        }
+        if let Some(u) = &self.url {
+            if !u.is_empty() {
+                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
+            }
+        }
+        if let Some(t) = &self.title {
+            if !t.is_empty() {
+                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
+            }
+        }
         serde_json::Value::Object(m)
     }
 }
@@ -1166,23 +1392,51 @@ pub struct __XlateSelectOption {
     pub default: bool,
 }
 impl __XlateSelectOption {
-    fn new(label: String, value: String, description: Option<String>, emoji: Option<serde_json::Value>, default: bool) -> Self {
-        Self { label, value, description, emoji, default }
+    fn new(
+        label: String,
+        value: String,
+        description: Option<String>,
+        emoji: Option<serde_json::Value>,
+        default: bool,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            description,
+            emoji,
+            default,
+        }
     }
     fn to_dict(&self) -> serde_json::Value {
         let mut m = serde_json::Map::new();
-        m.insert("label".to_string(), serde_json::Value::String(self.label.clone()));
-        m.insert("value".to_string(), serde_json::Value::String(self.value.clone()));
+        m.insert(
+            "label".to_string(),
+            serde_json::Value::String(self.label.clone()),
+        );
+        m.insert(
+            "value".to_string(),
+            serde_json::Value::String(self.value.clone()),
+        );
         m.insert("default".to_string(), serde_json::json!(self.default));
-        if let Some(d) = &self.description { m.insert("description".to_string(), serde_json::Value::String(d.clone())); }
-        if let Some(e) = &self.emoji { m.insert("emoji".to_string(), e.clone()); }
+        if let Some(d) = &self.description {
+            m.insert(
+                "description".to_string(),
+                serde_json::Value::String(d.clone()),
+            );
+        }
+        if let Some(e) = &self.emoji {
+            m.insert("emoji".to_string(), e.clone());
+        }
         serde_json::Value::Object(m)
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -1192,14 +1446,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -1212,9 +1479,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -1230,19 +1512,35 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -1315,7 +1613,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1335,11 +1637,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1359,11 +1662,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1418,7 +1722,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1456,7 +1763,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -1481,7 +1791,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1498,21 +1810,51 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
     match __v {
         serde_json::Value::Number(__n) => {
-            if let Some(__i) = __n.as_i64() { __i }
-            else if let Some(__f) = __n.as_f64() { __f as i64 }
-            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
         }
-        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
         serde_json::Value::String(__s) => __xlate_parse_int(__s),
-        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
     }
 }
 fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
     match __v {
-        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
-        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
         serde_json::Value::String(__s) => __xlate_parse_float(__s),
-        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
     }
 }
 #[derive(Clone, Debug)]
@@ -1554,8 +1896,7 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated)
-                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -1655,7 +1996,9 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re.replace_all(__text, __translated.as_str()).into_owned()
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -1703,7 +2046,11 @@ impl __XlatePartialEmoji {
     pub fn from_str(__s: String) -> Self {
         // PartialEmoji.from_str does not parse <:name:id> in 2.7.1;
         // the whole string becomes the name (oracle-measured).
-        Self { name: __s, id: None, animated: false }
+        Self {
+            name: __s,
+            id: None,
+            animated: false,
+        }
     }
     pub fn to_dict(&self) -> serde_json::Value {
         let mut __m = serde_json::Map::new();
@@ -1714,18 +2061,33 @@ impl __XlatePartialEmoji {
                 None => serde_json::Value::Null,
             },
         );
-        __m.insert("name".to_string(), serde_json::Value::String(self.name.clone()));
+        __m.insert(
+            "name".to_string(),
+            serde_json::Value::String(self.name.clone()),
+        );
         if self.animated {
             __m.insert("animated".to_string(), serde_json::json!(true));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_name(&self) -> String { self.name.clone() }
-    pub fn set_name(&mut self, __v: String) { self.name = __v; }
-    pub fn get_id(&self) -> Option<i64> { self.id }
-    pub fn set_id(&mut self, __v: Option<i64>) { self.id = __v; }
-    pub fn get_animated(&self) -> bool { self.animated }
-    pub fn set_animated(&mut self, __v: bool) { self.animated = __v; }
+    pub fn get_name(&self) -> String {
+        self.name.clone()
+    }
+    pub fn set_name(&mut self, __v: String) {
+        self.name = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.id
+    }
+    pub fn set_id(&mut self, __v: Option<i64>) {
+        self.id = __v;
+    }
+    pub fn get_animated(&self) -> bool {
+        self.animated
+    }
+    pub fn set_animated(&mut self, __v: bool) {
+        self.animated = __v;
+    }
 }
 impl std::fmt::Display for __XlatePartialEmoji {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1749,17 +2111,30 @@ pub struct __XlateSelectDefaultValue {
 }
 #[allow(dead_code)]
 impl __XlateSelectDefaultValue {
-    pub fn new(id: i64, kind: String) -> Self { Self { id, kind } }
+    pub fn new(id: i64, kind: String) -> Self {
+        Self { id, kind }
+    }
     pub fn to_dict(&self) -> serde_json::Value {
         let mut __m = serde_json::Map::new();
         __m.insert("id".to_string(), serde_json::json!(self.id));
-        __m.insert("type".to_string(), serde_json::Value::String(self.kind.clone()));
+        __m.insert(
+            "type".to_string(),
+            serde_json::Value::String(self.kind.clone()),
+        );
         serde_json::Value::Object(__m)
     }
-    pub fn get_id(&self) -> i64 { self.id }
-    pub fn set_id(&mut self, __v: i64) { self.id = __v; }
-    pub fn get_type(&self) -> String { self.kind.clone() }
-    pub fn set_type(&mut self, __v: String) { self.kind = __v; }
+    pub fn get_id(&self) -> i64 {
+        self.id
+    }
+    pub fn set_id(&mut self, __v: i64) {
+        self.id = __v;
+    }
+    pub fn get_type(&self) -> String {
+        self.kind.clone()
+    }
+    pub fn set_type(&mut self, __v: String) {
+        self.kind = __v;
+    }
 }
 
 // ---- Button ----
@@ -1811,10 +2186,20 @@ impl __XlateButton {
             style = 6;
         }
         __xlate_discord_check_row(row);
-        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateButtonInner {
-            style, label, disabled, custom_id, url, emoji, row,
-            rendered_row: None, sku_id, id,
-        })))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateButtonInner {
+                style,
+                label,
+                disabled,
+                custom_id,
+                url,
+                emoji,
+                row,
+                rendered_row: None,
+                sku_id,
+                id,
+            },
+        )))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __b = self.0.borrow();
@@ -1827,17 +2212,26 @@ impl __XlateButton {
         }
         if let Some(__sku) = __b.sku_id {
             if __sku != 0 {
-                __m.insert("sku_id".to_string(), serde_json::Value::String(__sku.to_string()));
+                __m.insert(
+                    "sku_id".to_string(),
+                    serde_json::Value::String(__sku.to_string()),
+                );
             }
         }
         if let Some(__label) = &__b.label {
             if !__label.is_empty() {
-                __m.insert("label".to_string(), serde_json::Value::String(__label.clone()));
+                __m.insert(
+                    "label".to_string(),
+                    serde_json::Value::String(__label.clone()),
+                );
             }
         }
         if let Some(__cid) = &__b.custom_id {
             if !__cid.is_empty() {
-                __m.insert("custom_id".to_string(), serde_json::Value::String(__cid.clone()));
+                __m.insert(
+                    "custom_id".to_string(),
+                    serde_json::Value::String(__cid.clone()),
+                );
             }
         }
         if let Some(__url) = &__b.url {
@@ -1850,33 +2244,75 @@ impl __XlateButton {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_style(&self) -> i64 { self.0.borrow().style }
-    pub fn set_style(&self, __v: i64) { self.0.borrow_mut().style = __v; }
-    pub fn get_label(&self) -> Option<String> { self.0.borrow().label.clone() }
-    pub fn set_label(&self, __v: Option<String>) { self.0.borrow_mut().label = __v; }
-    pub fn get_disabled(&self) -> bool { self.0.borrow().disabled }
-    pub fn set_disabled(&self, __v: bool) { self.0.borrow_mut().disabled = __v; }
-    pub fn get_custom_id(&self) -> Option<String> { self.0.borrow().custom_id.clone() }
-    pub fn set_custom_id(&self, __v: Option<String>) { self.0.borrow_mut().custom_id = __v; }
-    pub fn get_url(&self) -> Option<String> { self.0.borrow().url.clone() }
-    pub fn set_url(&self, __v: Option<String>) { self.0.borrow_mut().url = __v; }
-    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> { self.0.borrow().emoji.clone() }
-    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) { self.0.borrow_mut().emoji = __v; }
-    pub fn get_row(&self) -> Option<i64> { self.0.borrow().row }
+    pub fn get_style(&self) -> i64 {
+        self.0.borrow().style
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.0.borrow_mut().style = __v;
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.0.borrow().label.clone()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.0.borrow_mut().label = __v;
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.0.borrow().disabled
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.0.borrow_mut().disabled = __v;
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.0.borrow().url.clone()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.0.borrow_mut().url = __v;
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.0.borrow().emoji.clone()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.0.borrow_mut().emoji = __v;
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.0.borrow().row
+    }
     pub fn set_row(&self, __v: Option<i64>) {
         __xlate_discord_check_row(__v);
         self.0.borrow_mut().row = __v;
     }
-    pub fn get_sku_id(&self) -> Option<i64> { self.0.borrow().sku_id }
-    pub fn set_sku_id(&self, __v: Option<i64>) { self.0.borrow_mut().sku_id = __v; }
-    pub fn get_id(&self) -> Option<i64> { self.0.borrow().id }
-    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().id = __v; }
-    pub fn width(&self) -> i64 { 1 }
-    pub fn get_width(&self) -> i64 { 1 }
-    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Button(self) }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.0.borrow().sku_id
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().sku_id = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().id
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().id = __v;
+    }
+    pub fn width(&self) -> i64 {
+        1
+    }
+    pub fn get_width(&self) -> i64 {
+        1
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Button(self)
+    }
 }
 impl PartialEq for __XlateButton {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateButton {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1941,19 +2377,33 @@ impl __XlateSelect {
         // discord.py Select stores row in a __slots__ attribute,
         // bypassing the Item.row validation (oracle-measured:
         // row=5 / row=-1 construct fine, add_item then errors).
-        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateSelectInner {
-            type_value,
-            custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
-            placeholder, min_values, max_values, disabled, required,
-            options, channel_types, default_values, row,
-            rendered_row: None, values: Vec::new(), id,
-        })))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateSelectInner {
+                type_value,
+                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+                placeholder,
+                min_values,
+                max_values,
+                disabled,
+                required,
+                options,
+                channel_types,
+                default_values,
+                row,
+                rendered_row: None,
+                values: Vec::new(),
+                id,
+            },
+        )))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __s = self.0.borrow();
         let mut __m = serde_json::Map::new();
         __m.insert("type".to_string(), serde_json::json!(__s.type_value));
-        __m.insert("custom_id".to_string(), serde_json::Value::String(__s.custom_id.clone()));
+        __m.insert(
+            "custom_id".to_string(),
+            serde_json::Value::String(__s.custom_id.clone()),
+        );
         __m.insert("min_values".to_string(), serde_json::json!(__s.min_values));
         __m.insert("max_values".to_string(), serde_json::json!(__s.max_values));
         __m.insert("disabled".to_string(), serde_json::json!(__s.disabled));
@@ -1963,7 +2413,10 @@ impl __XlateSelect {
         }
         if let Some(__ph) = &__s.placeholder {
             if !__ph.is_empty() {
-                __m.insert("placeholder".to_string(), serde_json::Value::String(__ph.clone()));
+                __m.insert(
+                    "placeholder".to_string(),
+                    serde_json::Value::String(__ph.clone()),
+                );
             }
         }
         if !__s.options.is_empty() {
@@ -1976,7 +2429,10 @@ impl __XlateSelect {
             __m.insert(
                 "channel_types".to_string(),
                 serde_json::Value::Array(
-                    __s.channel_types.iter().map(|__t| serde_json::json!(__t)).collect(),
+                    __s.channel_types
+                        .iter()
+                        .map(|__t| serde_json::json!(__t))
+                        .collect(),
                 ),
             );
         }
@@ -2000,36 +2456,84 @@ impl __XlateSelect {
         }
         __s.options.push(__option);
     }
-    pub fn get_custom_id(&self) -> String { self.0.borrow().custom_id.clone() }
-    pub fn set_custom_id(&self, __v: String) { self.0.borrow_mut().custom_id = __v; }
-    pub fn get_placeholder(&self) -> Option<String> { self.0.borrow().placeholder.clone() }
-    pub fn set_placeholder(&self, __v: Option<String>) { self.0.borrow_mut().placeholder = __v; }
-    pub fn get_min_values(&self) -> i64 { self.0.borrow().min_values }
-    pub fn set_min_values(&self, __v: i64) { self.0.borrow_mut().min_values = __v; }
-    pub fn get_max_values(&self) -> i64 { self.0.borrow().max_values }
-    pub fn set_max_values(&self, __v: i64) { self.0.borrow_mut().max_values = __v; }
-    pub fn get_disabled(&self) -> bool { self.0.borrow().disabled }
-    pub fn set_disabled(&self, __v: bool) { self.0.borrow_mut().disabled = __v; }
-    pub fn get_required(&self) -> bool { self.0.borrow().required }
-    pub fn set_required(&self, __v: bool) { self.0.borrow_mut().required = __v; }
-    pub fn get_options(&self) -> Vec<__XlateSelectOption> { self.0.borrow().options.clone() }
-    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) { self.0.borrow_mut().options = __v; }
-    pub fn get_channel_types(&self) -> Vec<i64> { self.0.borrow().channel_types.clone() }
-    pub fn set_channel_types(&self, __v: Vec<i64>) { self.0.borrow_mut().channel_types = __v; }
+    pub fn get_custom_id(&self) -> String {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.0.borrow().placeholder.clone()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.0.borrow_mut().placeholder = __v;
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.0.borrow().min_values
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.0.borrow_mut().min_values = __v;
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.0.borrow().max_values
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.0.borrow_mut().max_values = __v;
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.0.borrow().disabled
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.0.borrow_mut().disabled = __v;
+    }
+    pub fn get_required(&self) -> bool {
+        self.0.borrow().required
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.0.borrow_mut().required = __v;
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.0.borrow().options.clone()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.0.borrow_mut().options = __v;
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.0.borrow().channel_types.clone()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.0.borrow_mut().channel_types = __v;
+    }
     pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
         self.0.borrow().default_values.clone()
     }
     pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
         self.0.borrow_mut().default_values = __v;
     }
-    pub fn get_values(&self) -> Vec<String> { self.0.borrow().values.clone() }
-    pub fn get_row(&self) -> Option<i64> { self.0.borrow().row }
-    pub fn set_row(&self, __v: Option<i64>) { self.0.borrow_mut().row = __v; }
-    pub fn get_id(&self) -> Option<i64> { self.0.borrow().id }
-    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().id = __v; }
-    pub fn width(&self) -> i64 { 5 }
-    pub fn get_width(&self) -> i64 { 5 }
-    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Select(self) }
+    pub fn get_values(&self) -> Vec<String> {
+        self.0.borrow().values.clone()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.0.borrow().row
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.0.borrow_mut().row = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().id
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().id = __v;
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Select(self)
+    }
     // discord.py 2.7.1: Select/ChannelSelect/RoleSelect/
     // UserSelect/MentionableSelect are sibling BaseSelect
     // subclasses distinguished by component type value
@@ -2048,7 +2552,9 @@ impl __XlateSelect {
     }
 }
 impl PartialEq for __XlateSelect {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateSelect {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2103,19 +2609,21 @@ impl __XlateTextInput {
         id: Option<i64>,
     ) -> Self {
         __xlate_discord_check_row(row);
-        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateTextInputInner {
-            style,
-            label,
-            custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
-            placeholder,
-            value: default,
-            required,
-            min_length,
-            max_length,
-            row,
-            rendered_row: None,
-            id,
-        })))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateTextInputInner {
+                style,
+                label,
+                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+                placeholder,
+                value: default,
+                required,
+                min_length,
+                max_length,
+                row,
+                rendered_row: None,
+                id,
+            },
+        )))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
@@ -2129,14 +2637,20 @@ impl __XlateTextInput {
                 None => serde_json::Value::Null,
             },
         );
-        __m.insert("custom_id".to_string(), serde_json::Value::String(__t.custom_id.clone()));
+        __m.insert(
+            "custom_id".to_string(),
+            serde_json::Value::String(__t.custom_id.clone()),
+        );
         __m.insert("required".to_string(), serde_json::json!(__t.required));
         if let Some(__id) = __t.id {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         if let Some(__ph) = &__t.placeholder {
             if !__ph.is_empty() {
-                __m.insert("placeholder".to_string(), serde_json::Value::String(__ph.clone()));
+                __m.insert(
+                    "placeholder".to_string(),
+                    serde_json::Value::String(__ph.clone()),
+                );
             }
         }
         if let Some(__v) = &__t.value {
@@ -2156,36 +2670,84 @@ impl __XlateTextInput {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_label(&self) -> Option<String> { self.0.borrow().label.clone() }
-    pub fn set_label(&self, __v: Option<String>) { self.0.borrow_mut().label = __v; }
-    pub fn get_style(&self) -> i64 { self.0.borrow().style }
-    pub fn set_style(&self, __v: i64) { self.0.borrow_mut().style = __v; }
-    pub fn get_custom_id(&self) -> String { self.0.borrow().custom_id.clone() }
-    pub fn set_custom_id(&self, __v: String) { self.0.borrow_mut().custom_id = __v; }
-    pub fn get_placeholder(&self) -> Option<String> { self.0.borrow().placeholder.clone() }
-    pub fn set_placeholder(&self, __v: Option<String>) { self.0.borrow_mut().placeholder = __v; }
-    pub fn get_default(&self) -> Option<String> { self.0.borrow().value.clone() }
-    pub fn set_default(&self, __v: Option<String>) { self.0.borrow_mut().value = __v; }
-    pub fn get_value(&self) -> Option<String> { self.0.borrow().value.clone() }
-    pub fn get_required(&self) -> bool { self.0.borrow().required }
-    pub fn set_required(&self, __v: bool) { self.0.borrow_mut().required = __v; }
-    pub fn get_min_length(&self) -> Option<i64> { self.0.borrow().min_length }
-    pub fn set_min_length(&self, __v: Option<i64>) { self.0.borrow_mut().min_length = __v; }
-    pub fn get_max_length(&self) -> Option<i64> { self.0.borrow().max_length }
-    pub fn set_max_length(&self, __v: Option<i64>) { self.0.borrow_mut().max_length = __v; }
-    pub fn get_row(&self) -> Option<i64> { self.0.borrow().row }
+    pub fn get_label(&self) -> Option<String> {
+        self.0.borrow().label.clone()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.0.borrow_mut().label = __v;
+    }
+    pub fn get_style(&self) -> i64 {
+        self.0.borrow().style
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.0.borrow_mut().style = __v;
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.0.borrow().placeholder.clone()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.0.borrow_mut().placeholder = __v;
+    }
+    pub fn get_default(&self) -> Option<String> {
+        self.0.borrow().value.clone()
+    }
+    pub fn set_default(&self, __v: Option<String>) {
+        self.0.borrow_mut().value = __v;
+    }
+    pub fn get_value(&self) -> Option<String> {
+        self.0.borrow().value.clone()
+    }
+    pub fn get_required(&self) -> bool {
+        self.0.borrow().required
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.0.borrow_mut().required = __v;
+    }
+    pub fn get_min_length(&self) -> Option<i64> {
+        self.0.borrow().min_length
+    }
+    pub fn set_min_length(&self, __v: Option<i64>) {
+        self.0.borrow_mut().min_length = __v;
+    }
+    pub fn get_max_length(&self) -> Option<i64> {
+        self.0.borrow().max_length
+    }
+    pub fn set_max_length(&self, __v: Option<i64>) {
+        self.0.borrow_mut().max_length = __v;
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.0.borrow().row
+    }
     pub fn set_row(&self, __v: Option<i64>) {
         __xlate_discord_check_row(__v);
         self.0.borrow_mut().row = __v;
     }
-    pub fn get_id(&self) -> Option<i64> { self.0.borrow().id }
-    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().id = __v; }
-    pub fn width(&self) -> i64 { 5 }
-    pub fn get_width(&self) -> i64 { 5 }
-    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::TextInput(self) }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().id
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().id = __v;
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::TextInput(self)
+    }
 }
 impl PartialEq for __XlateTextInput {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateTextInput {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2219,25 +2781,46 @@ impl __XlateTextDisplay {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
         __m.insert("type".to_string(), serde_json::json!(10));
-        __m.insert("content".to_string(), serde_json::Value::String(__t.0.clone()));
+        __m.insert(
+            "content".to_string(),
+            serde_json::Value::String(__t.0.clone()),
+        );
         if let Some(__id) = __t.1 {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_content(&self) -> String { self.0.borrow().0.clone() }
-    pub fn set_content(&self, __v: String) { self.0.borrow_mut().0 = __v; }
-    pub fn get_id(&self) -> Option<i64> { self.0.borrow().1 }
-    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
-    pub fn get_width(&self) -> i64 { 5 }
-    pub fn width(&self) -> i64 { 5 }
-    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::TextDisplay(self) }
+    pub fn get_content(&self) -> String {
+        self.0.borrow().0.clone()
+    }
+    pub fn set_content(&self, __v: String) {
+        self.0.borrow_mut().0 = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::TextDisplay(self)
+    }
 }
 impl PartialEq for __XlateTextDisplay {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateTextDisplay {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateTextDisplay {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2250,7 +2833,9 @@ pub struct __XlateSeparator(std::rc::Rc<std::cell::RefCell<(bool, i64, Option<i6
 #[allow(dead_code)]
 impl __XlateSeparator {
     pub fn new(visible: bool, spacing: i64, id: Option<i64>) -> Self {
-        Self(std::rc::Rc::new(std::cell::RefCell::new((visible, spacing, id))))
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            visible, spacing, id,
+        ))))
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
@@ -2263,21 +2848,43 @@ impl __XlateSeparator {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_visible(&self) -> bool { self.0.borrow().0 }
-    pub fn set_visible(&self, __v: bool) { self.0.borrow_mut().0 = __v; }
-    pub fn get_spacing(&self) -> i64 { self.0.borrow().1 }
-    pub fn set_spacing(&self, __v: i64) { self.0.borrow_mut().1 = __v; }
-    pub fn get_id(&self) -> Option<i64> { self.0.borrow().2 }
-    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().2 = __v; }
-    pub fn get_width(&self) -> i64 { 5 }
-    pub fn width(&self) -> i64 { 5 }
-    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Separator(self) }
+    pub fn get_visible(&self) -> bool {
+        self.0.borrow().0
+    }
+    pub fn set_visible(&self, __v: bool) {
+        self.0.borrow_mut().0 = __v;
+    }
+    pub fn get_spacing(&self) -> i64 {
+        self.0.borrow().1
+    }
+    pub fn set_spacing(&self, __v: i64) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().2
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().2 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Separator(self)
+    }
 }
 impl PartialEq for __XlateSeparator {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateSeparator {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateSeparator {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2295,25 +2902,47 @@ pub struct __XlateMediaGalleryItem {
 #[allow(dead_code)]
 impl __XlateMediaGalleryItem {
     pub fn new(media: String, description: Option<String>, spoiler: bool) -> Self {
-        Self { media, description, spoiler }
+        Self {
+            media,
+            description,
+            spoiler,
+        }
     }
     pub fn to_dict(&self) -> serde_json::Value {
         let mut __media = serde_json::Map::new();
-        __media.insert("url".to_string(), serde_json::Value::String(self.media.clone()));
+        __media.insert(
+            "url".to_string(),
+            serde_json::Value::String(self.media.clone()),
+        );
         let mut __m = serde_json::Map::new();
         __m.insert("media".to_string(), serde_json::Value::Object(__media));
         __m.insert("spoiler".to_string(), serde_json::json!(self.spoiler));
         if let Some(__d) = &self.description {
-            __m.insert("description".to_string(), serde_json::Value::String(__d.clone()));
+            __m.insert(
+                "description".to_string(),
+                serde_json::Value::String(__d.clone()),
+            );
         }
         serde_json::Value::Object(__m)
     }
-    pub fn get_media(&self) -> String { self.media.clone() }
-    pub fn set_media(&mut self, __v: String) { self.media = __v; }
-    pub fn get_description(&self) -> Option<String> { self.description.clone() }
-    pub fn set_description(&mut self, __v: Option<String>) { self.description = __v; }
-    pub fn get_spoiler(&self) -> bool { self.spoiler }
-    pub fn set_spoiler(&mut self, __v: bool) { self.spoiler = __v; }
+    pub fn get_media(&self) -> String {
+        self.media.clone()
+    }
+    pub fn set_media(&mut self, __v: String) {
+        self.media = __v;
+    }
+    pub fn get_description(&self) -> Option<String> {
+        self.description.clone()
+    }
+    pub fn set_description(&mut self, __v: Option<String>) {
+        self.description = __v;
+    }
+    pub fn get_spoiler(&self) -> bool {
+        self.spoiler
+    }
+    pub fn set_spoiler(&mut self, __v: bool) {
+        self.spoiler = __v;
+    }
 }
 impl std::fmt::Display for __XlateMediaGalleryItem {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2331,7 +2960,10 @@ impl __XlateMediaGallery {
         Self(std::rc::Rc::new(std::cell::RefCell::new((items, id))))
     }
     pub fn add_item(&self, media: String, description: Option<String>, spoiler: bool) -> Self {
-        self.0.borrow_mut().0.push(__XlateMediaGalleryItem::new(media, description, spoiler));
+        self.0
+            .borrow_mut()
+            .0
+            .push(__XlateMediaGalleryItem::new(media, description, spoiler));
         self.clone()
     }
     pub fn append_item(&self, __item: __XlateMediaGalleryItem) -> Self {
@@ -2342,11 +2974,21 @@ impl __XlateMediaGallery {
         self.0.borrow_mut().0.clear();
         self.clone()
     }
-    pub fn get_items(&self) -> Vec<__XlateMediaGalleryItem> { self.0.borrow().0.clone() }
-    pub fn get_id(&self) -> Option<i64> { self.0.borrow().1 }
-    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
-    pub fn get_width(&self) -> i64 { 5 }
-    pub fn width(&self) -> i64 { 5 }
+    pub fn get_items(&self) -> Vec<__XlateMediaGalleryItem> {
+        self.0.borrow().0.clone()
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
@@ -2360,13 +3002,19 @@ impl __XlateMediaGallery {
         }
         serde_json::Value::Object(__m)
     }
-    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::MediaGallery(self) }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::MediaGallery(self)
+    }
 }
 impl PartialEq for __XlateMediaGallery {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateMediaGallery {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateMediaGallery {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2375,9 +3023,7 @@ impl std::fmt::Display for __XlateMediaGallery {
 }
 #[derive(Clone)]
 #[allow(dead_code)]
-pub struct __XlateActionRow(
-    std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>,
-);
+pub struct __XlateActionRow(std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>);
 #[allow(dead_code)]
 impl __XlateActionRow {
     pub fn new(children: Vec<__XlateUiItem>, id: Option<i64>) -> Self {
@@ -2399,33 +3045,47 @@ impl __XlateActionRow {
         self.0.borrow_mut().0.clear();
         self.clone()
     }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.0.borrow().0.clone() }
-    pub fn get_id(&self) -> Option<i64> { self.0.borrow().1 }
-    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
-    pub fn get_width(&self) -> i64 { 5 }
-    pub fn width(&self) -> i64 { 5 }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
         __m.insert("type".to_string(), serde_json::json!(1));
         __m.insert(
             "components".to_string(),
-            serde_json::Value::Array(
-                __t.0.iter().map(|__c| __c.to_component_dict()).collect(),
-            ),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
         );
         if let Some(__id) = __t.1 {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::ActionRow(self) }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::ActionRow(self)
+    }
 }
 impl PartialEq for __XlateActionRow {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateActionRow {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateActionRow {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2445,7 +3105,9 @@ impl __XlateContainer {
         spoiler: bool,
         id: Option<i64>,
     ) -> Self {
-        Self(std::rc::Rc::new(std::cell::RefCell::new((children, accent, spoiler, id))))
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            children, accent, spoiler, id,
+        ))))
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
         self.0.borrow_mut().0.push(__item);
@@ -2463,17 +3125,39 @@ impl __XlateContainer {
         self.0.borrow_mut().0.clear();
         self.clone()
     }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.0.borrow().0.clone() }
-    pub fn get_accent_colour(&self) -> Option<i64> { self.0.borrow().1 }
-    pub fn get_accent_color(&self) -> Option<i64> { self.0.borrow().1 }
-    pub fn set_accent_colour(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
-    pub fn set_accent_color(&self, __v: Option<i64>) { self.0.borrow_mut().1 = __v; }
-    pub fn get_spoiler(&self) -> bool { self.0.borrow().2 }
-    pub fn set_spoiler(&self, __v: bool) { self.0.borrow_mut().2 = __v; }
-    pub fn get_id(&self) -> Option<i64> { self.0.borrow().3 }
-    pub fn set_id(&self, __v: Option<i64>) { self.0.borrow_mut().3 = __v; }
-    pub fn get_width(&self) -> i64 { 5 }
-    pub fn width(&self) -> i64 { 5 }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    pub fn get_accent_colour(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn get_accent_color(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    pub fn set_accent_colour(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn set_accent_color(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    pub fn get_spoiler(&self) -> bool {
+        self.0.borrow().2
+    }
+    pub fn set_spoiler(&self, __v: bool) {
+        self.0.borrow_mut().2 = __v;
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.0.borrow().3
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().3 = __v;
+    }
+    pub fn get_width(&self) -> i64 {
+        5
+    }
+    pub fn width(&self) -> i64 {
+        5
+    }
     pub fn to_component_dict(&self) -> serde_json::Value {
         let __t = self.0.borrow();
         let mut __m = serde_json::Map::new();
@@ -2488,22 +3172,26 @@ impl __XlateContainer {
         __m.insert("spoiler".to_string(), serde_json::json!(__t.2));
         __m.insert(
             "components".to_string(),
-            serde_json::Value::Array(
-                __t.0.iter().map(|__c| __c.to_component_dict()).collect(),
-            ),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
         );
         if let Some(__id) = __t.3 {
             __m.insert("id".to_string(), serde_json::json!(__id));
         }
         serde_json::Value::Object(__m)
     }
-    pub fn into_item(self) -> __XlateUiItem { __XlateUiItem::Container(self) }
+    pub fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Container(self)
+    }
 }
 impl PartialEq for __XlateContainer {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateContainer {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateContainer {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2604,15 +3292,21 @@ impl __XlateUiItem {
             _ => {}
         }
     }
-    pub fn get_row(&self) -> Option<i64> { self.row() }
-    pub fn get_width(&self) -> i64 { self.width() }
+    pub fn get_row(&self) -> Option<i64> {
+        self.row()
+    }
+    pub fn get_width(&self) -> i64 {
+        self.width()
+    }
     pub fn get_value(&self) -> Option<String> {
         match self {
             __XlateUiItem::TextInput(__t) => __t.get_value(),
             _ => None,
         }
     }
-    pub fn get_default(&self) -> Option<String> { self.get_value() }
+    pub fn get_default(&self) -> Option<String> {
+        self.get_value()
+    }
     pub fn get_placeholder(&self) -> Option<String> {
         match self {
             __XlateUiItem::Select(__s) => __s.get_placeholder(),
@@ -2620,7 +3314,9 @@ impl __XlateUiItem {
             _ => None,
         }
     }
-    pub fn into_item(self) -> __XlateUiItem { self }
+    pub fn into_item(self) -> __XlateUiItem {
+        self
+    }
     // isinstance against a discord.ui item class, following
     // the discord.py 2.7.1 hierarchy (every variant is an
     // Item; the select family splits by type value).
@@ -2649,24 +3345,13 @@ impl __XlateUiItem {
     // emoji only on Button; row/width/id on every item.
     pub fn has_ui_attr(&self, __attr: &str) -> bool {
         match __attr {
-            "label" => matches!(
-                self,
-                __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)
-            ),
+            "label" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::TextInput(_)),
             "custom_id" => matches!(
                 self,
-                __XlateUiItem::Button(_)
-                    | __XlateUiItem::Select(_)
-                    | __XlateUiItem::TextInput(_)
+                __XlateUiItem::Button(_) | __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
             ),
-            "placeholder" => matches!(
-                self,
-                __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)
-            ),
-            "disabled" => matches!(
-                self,
-                __XlateUiItem::Button(_) | __XlateUiItem::Select(_)
-            ),
+            "placeholder" => matches!(self, __XlateUiItem::Select(_) | __XlateUiItem::TextInput(_)),
+            "disabled" => matches!(self, __XlateUiItem::Button(_) | __XlateUiItem::Select(_)),
             "value" | "default" => {
                 matches!(self, __XlateUiItem::TextInput(_))
             }
@@ -2734,15 +3419,17 @@ impl __XlateView {
         Self::with_layout(timeout, true)
     }
     pub fn with_layout(timeout: Option<f64>, layout: bool) -> Self {
-        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateViewInner {
-            timeout,
-            children: Vec::new(),
-            weights: [0; 5],
-            layout,
-            stopped: None,
-            wait_started: false,
-            id: __xlate_discord_auto_id(),
-        })))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateViewInner {
+                timeout,
+                children: Vec::new(),
+                weights: [0; 5],
+                layout,
+                stopped: None,
+                wait_started: false,
+                id: __xlate_discord_auto_id(),
+            },
+        )))
     }
     // Initial (decorator / class-attribute) children: discord.py
     // computes row weights over children sorted by row (None last,
@@ -2888,14 +3575,23 @@ impl __XlateView {
     pub fn get_children(&self) -> Vec<__XlateUiItem> {
         self.0.borrow().children.clone()
     }
-    pub fn get_timeout(&self) -> Option<f64> { self.0.borrow().timeout }
-    pub fn set_timeout(&self, __v: Option<f64>) { self.0.borrow_mut().timeout = __v; }
-    pub fn get_id(&self) -> String { self.0.borrow().id.clone() }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.0.borrow().timeout
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.0.borrow_mut().timeout = __v;
+    }
+    pub fn get_id(&self) -> String {
+        self.0.borrow().id.clone()
+    }
     pub fn to_components(&self) -> serde_json::Value {
         let __v = self.0.borrow();
         if __v.layout {
             return serde_json::Value::Array(
-                __v.children.iter().map(|__c| __c.to_component_dict()).collect(),
+                __v.children
+                    .iter()
+                    .map(|__c| __c.to_component_dict())
+                    .collect(),
             );
         }
         let mut __children: Vec<__XlateUiItem> = __v.children.clone();
@@ -2934,7 +3630,9 @@ impl __XlateView {
             __v.stopped = Some(false);
         }
     }
-    pub fn is_finished(&self) -> bool { self.0.borrow().stopped.is_some() }
+    pub fn is_finished(&self) -> bool {
+        self.0.borrow().stopped.is_some()
+    }
     pub fn wait(&self) -> bool {
         // Partial: no transport, so the timeout task discord.py
         // starts on send is modelled by sleeping here. stop() before
@@ -2965,7 +3663,9 @@ impl __XlateView {
     }
 }
 impl PartialEq for __XlateView {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateView {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3009,15 +3709,17 @@ impl __XlateModal {
             Some(__t) => __t,
             None => __xlate_raise("ValueError", "Modal must have a title".to_string()),
         };
-        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateModalInner {
-            title,
-            custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
-            timeout,
-            children: Vec::new(),
-            stopped: None,
-            wait_started: false,
-            id: __xlate_discord_auto_id(),
-        })))
+        Self(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateModalInner {
+                title,
+                custom_id: custom_id.unwrap_or_else(__xlate_discord_auto_id),
+                timeout,
+                children: Vec::new(),
+                stopped: None,
+                wait_started: false,
+                id: __xlate_discord_auto_id(),
+            },
+        )))
     }
     pub fn init_children(&self, __items: Vec<__XlateUiItem>) {
         self.0.borrow_mut().children = __items;
@@ -3048,14 +3750,30 @@ impl __XlateModal {
         self.0.borrow_mut().children.clear();
         self.clone()
     }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.0.borrow().children.clone() }
-    pub fn get_title(&self) -> String { self.0.borrow().title.clone() }
-    pub fn set_title(&self, __v: String) { self.0.borrow_mut().title = __v; }
-    pub fn get_custom_id(&self) -> String { self.0.borrow().custom_id.clone() }
-    pub fn set_custom_id(&self, __v: String) { self.0.borrow_mut().custom_id = __v; }
-    pub fn get_timeout(&self) -> Option<f64> { self.0.borrow().timeout }
-    pub fn set_timeout(&self, __v: Option<f64>) { self.0.borrow_mut().timeout = __v; }
-    pub fn get_id(&self) -> String { self.0.borrow().id.clone() }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().children.clone()
+    }
+    pub fn get_title(&self) -> String {
+        self.0.borrow().title.clone()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.0.borrow_mut().title = __v;
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.0.borrow().custom_id.clone()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.0.borrow_mut().custom_id = __v;
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.0.borrow().timeout
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.0.borrow_mut().timeout = __v;
+    }
+    pub fn get_id(&self) -> String {
+        self.0.borrow().id.clone()
+    }
     pub fn to_components(&self) -> serde_json::Value {
         let mut __children: Vec<__XlateUiItem> = self.0.borrow().children.clone();
         // key: item._rendered_row or item.row or 0 (stable sort)
@@ -3101,7 +3819,9 @@ impl __XlateModal {
             __m.stopped = Some(false);
         }
     }
-    pub fn is_finished(&self) -> bool { self.0.borrow().stopped.is_some() }
+    pub fn is_finished(&self) -> bool {
+        self.0.borrow().stopped.is_some()
+    }
     pub fn wait(&self) -> bool {
         {
             let mut __m = self.0.borrow_mut();
@@ -3128,7 +3848,9 @@ impl __XlateModal {
     }
 }
 impl PartialEq for __XlateModal {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateModal {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -3163,18 +3885,18 @@ pub use crate::core::support::emojis::GAME;
 
 // import discord (subset mapped)
 
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 pub use crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET;
 pub use crate::core::support::messages::ROLE_HIERARCHY_CANNOT_SET;
-pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-pub use crate::core::support::server_assist::Feature;
 pub use crate::core::support::server_assist::can_assign_roles;
 pub use crate::core::support::server_assist::get_settings;
 pub use crate::core::support::server_assist::update_settings;
+pub use crate::core::support::server_assist::Feature;
 
-pub use crate::core::support::server_assist::ui::AssistFeatureView;
 pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
+pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
 pub use crate::core::support::server_assist::ui::AssistToggleButton;
@@ -3191,7 +3913,15 @@ pub const MAX_MAPPINGS: i64 = 25;
 
 pub fn __data_FEATURE() -> &'static Feature {
     static DATA: std::sync::OnceLock<Feature> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| Feature::new(KEY.to_string(), "リアクションロール".to_string(), "対象メッセージの絵文字リアクションでロールを付与・解除します。".to_string(), 120, "core.support.server_assist.features.reactionroles".to_string()))
+    DATA.get_or_init(|| {
+        Feature::new(
+            KEY.to_string(),
+            "リアクションロール".to_string(),
+            "対象メッセージの絵文字リアクションでロールを付与・解除します。".to_string(),
+            120,
+            "core.support.server_assist.features.reactionroles".to_string(),
+        )
+    })
 }
 
 pub fn settings(guild_id: i64) -> Value {
@@ -3206,10 +3936,11 @@ pub fn settings(guild_id: i64) -> Value {
                 let mut __try_ret_2: Option<Value> = None;
                 let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
                 let mut __try_jump_0: u8 = 0;
-                let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    role_int = __xlate_val_to_i64(role_id);
-                    None
-                }));
+                let __try_res_1 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        role_int = __xlate_val_to_i64(role_id);
+                        None
+                    }));
                 match __try_res_1 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -3221,13 +3952,22 @@ pub fn settings(guild_id: i64) -> Value {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                                let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    { __try_jump_0 = 2; return None; }
-                                    None
-                                }));
+                                let __h_res_4 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        {
+                                            __try_jump_0 = 2;
+                                            return None;
+                                        }
+                                        None
+                                    }),
+                                );
                                 match __h_res_4 {
-                                    Ok(__hr) => { __try_ret_2 = __hr; }
-                                    Err(__hp) => { __try_pend_3 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_2 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_3 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_3 = Some(__payload);
@@ -3243,39 +3983,159 @@ pub fn settings(guild_id: i64) -> Value {
                 if let Some(__v) = __try_ret_2 {
                     return __v;
                 }
-                if __try_jump_0 == 1 { break; } else if __try_jump_0 == 2 { continue; }
+                if __try_jump_0 == 1 {
+                    break;
+                } else if __try_jump_0 == 2 {
+                    continue;
+                }
             }
             let mut emoji_text = format!("{}", emoji).trim().to_string();
-            if __truthy(&({ let __v = (emoji_text).clone(); if !(__v).is_empty() { serde_json::to_value(&(role_int > 0)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if __truthy(
+                &({
+                    let __v = (emoji_text).clone();
+                    if !(__v).is_empty() {
+                        serde_json::to_value(&(role_int > 0)).unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
                 mappings.insert(emoji_text, role_int);
             }
         }
     }
-    serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(__truthy(&(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap()))))).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(if ({ let __v = &(__get(&raw, "channel_id")); ((__v.is_boolean() || __v.is_i64() || __v.is_u64())) }) { (__get(&raw, "channel_id")).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("message_id").to_string(), serde_json::to_value(&(if ({ let __v = &(__get(&raw, "message_id")); ((__v.is_boolean() || __v.is_i64() || __v.is_u64())) }) { (__get(&raw, "message_id")).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("mappings").to_string(), serde_json::to_value(&(__xlate_slice_vec(&mappings.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>(), None, Some(MAX_MAPPINGS as i64), None).into_iter().collect::<std::collections::HashMap<_, _>>())).unwrap())].into_iter().collect())
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
+                )
+                .unwrap(),
+            ),
+            (
+                ("channel_id").to_string(),
+                serde_json::to_value(
+                    &(if ({
+                        let __v = &(__get(&raw, "channel_id"));
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    }) {
+                        (__get(&raw, "channel_id")).clone()
+                    } else {
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("message_id").to_string(),
+                serde_json::to_value(
+                    &(if ({
+                        let __v = &(__get(&raw, "message_id"));
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    }) {
+                        (__get(&raw, "message_id")).clone()
+                    } else {
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("mappings").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_vec(
+                        &mappings
+                            .iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<_>>()
+                            .iter()
+                            .cloned()
+                            .collect::<Vec<_>>(),
+                        None,
+                        Some(MAX_MAPPINGS as i64),
+                        None,
+                    )
+                    .into_iter()
+                    .collect::<std::collections::HashMap<_, _>>()),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
 }
 
 pub fn parse_mappings(value: String) -> HashMap<String, i64> {
     let mut mappings: HashMap<String, i64> = HashMap::new();
-    for token in __XlatePattern::new(&"[\\n,]+").split(&{ let __v = (value).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }) {
+    for token in __XlatePattern::new(&"[\\n,]+").split(&{
+        let __v = (value).clone();
+        if !(__v).is_empty() {
+            __v
+        } else {
+            "".to_string()
+        }
+    }) {
         token = token.trim().to_string();
         if !(!(token).is_empty()) {
             continue;
         }
-        let mut separator = if token.contains("=") { "=" } else { if token.contains(":") { ":" } else { { let _ = (()); None } } };
+        let mut separator = if token.contains("=") {
+            "="
+        } else {
+            if token.contains(":") {
+                ":"
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            }
+        };
         if separator.is_none() {
-            __xlate_raise("ValueError", format!("{}", "絵文字=ロールID の形式で入力してください。"));
+            __xlate_raise(
+                "ValueError",
+                format!("{}", "絵文字=ロールID の形式で入力してください。"),
+            );
         }
-        let (mut emoji, mut role_text) = { let __seq = &({ let __m = 1; if __m < 0 { token.split(&separator).map(|__s| __s.to_string()).collect::<Vec<String>>() } else { token.splitn((__m + 1) as usize, &separator).map(|__s| __s.to_string()).collect::<Vec<String>>() } }); (__seq[0].clone(), __seq[1].clone()) };
+        let (mut emoji, mut role_text) = {
+            let __seq = &({
+                let __m = 1;
+                if __m < 0 {
+                    token
+                        .split(&separator)
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>()
+                } else {
+                    token
+                        .splitn((__m + 1) as usize, &separator)
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>()
+                }
+            });
+            (__seq[0].clone(), __seq[1].clone())
+        };
         emoji = emoji.trim().to_string();
         let mut role_id: i64 = 0i64;
         {
             __xlate_install_exc_hook();
             let mut __try_ret_6: Option<HashMap<String, i64>> = None;
             let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<HashMap<String, i64>> {
-                role_id = __xlate_parse_int(&role_text.trim().to_string());
-                None
-            }));
+            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<HashMap<String, i64>> {
+                    role_id = __xlate_parse_int(&role_text.trim().to_string());
+                    None
+                },
+            ));
             match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3287,13 +4147,22 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<HashMap<String, i64>> {
-                                __xlate_raise("ValueError", format!("{}", "ロールIDは数値で入力してください。"));
-                                None
-                            }));
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<HashMap<String, i64>> {
+                                    __xlate_raise(
+                                        "ValueError",
+                                        format!("{}", "ロールIDは数値で入力してください。"),
+                                    );
+                                    None
+                                },
+                            ));
                             match __h_res_8 {
-                                Ok(__hr) => { __try_ret_6 = __hr; }
-                                Err(__hp) => { __try_pend_7 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_7 = Some(__payload);
@@ -3311,12 +4180,21 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
             }
         }
         if !(!(emoji).is_empty()) || role_id <= 0 {
-            __xlate_raise("ValueError", format!("{}", "絵文字とロールIDを確認してください。"));
+            __xlate_raise(
+                "ValueError",
+                format!("{}", "絵文字とロールIDを確認してください。"),
+            );
         }
         mappings.insert(emoji, role_id);
     }
     if ((mappings).len() as i64) > MAX_MAPPINGS {
-        __xlate_raise("ValueError", format!("{}", format!("リアクションロールは最大{}件です。", MAX_MAPPINGS)));
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!("リアクションロールは最大{}件です。", MAX_MAPPINGS)
+            ),
+        );
     }
     mappings
 }
@@ -3326,10 +4204,11 @@ pub fn _emoji(value: String) -> Value {
         __xlate_install_exc_hook();
         let mut __try_ret_10: Option<Value> = None;
         let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-            return Some(__XlatePartialEmoji::from_str(value.clone()));
-            None
-        }));
+        let __try_res_9 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                return Some(__XlatePartialEmoji::from_str(value.clone()));
+                None
+            }));
         match __try_res_9 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -3341,13 +4220,19 @@ pub fn _emoji(value: String) -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                            return Some(serde_json::to_value(&(value)).unwrap());
-                            None
-                        }));
+                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                return Some(serde_json::to_value(&(value)).unwrap());
+                                None
+                            },
+                        ));
                         match __h_res_12 {
-                            Ok(__hr) => { __try_ret_10 = __hr; }
-                            Err(__hp) => { __try_pend_11 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_10 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_11 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_11 = Some(__payload);
@@ -3368,8 +4253,34 @@ pub fn _emoji(value: String) -> Value {
 }
 
 pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
-    let mut channel = if __truthy(&((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone())) { guild.get_channel((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()) } else { () };
-    if channel.is_none() || __xlate_value_compare("is", &(current).get("message_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id"))).clone(), &{ let _ = (()); serde_json::Value::Null }) {
+    let mut channel = if __truthy(
+        &((current)
+            .get("channel_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+            .clone()),
+    ) {
+        guild.get_channel(
+            (current)
+                .get("channel_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                .clone(),
+        )
+    } else {
+        ()
+    };
+    if channel.is_none()
+        || __xlate_value_compare(
+            "is",
+            &(current)
+                .get("message_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id")))
+                .clone(),
+            &{
+                let _ = (());
+                serde_json::Value::Null
+            },
+        )
+    {
         return { None };
     }
     {
@@ -3377,9 +4288,18 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
         let mut __try_ret_14: Option<Option<Value>> = None;
         let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_13 = __xlate_catch_future((async || -> Option<Option<Value>> {
-            return Some((channel.fetch_message(__xlate_val_to_i64(&(current).get("message_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id"))).clone()))).await);
+            return Some(
+                (channel.fetch_message(__xlate_val_to_i64(
+                    &(current)
+                        .get("message_id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id")))
+                        .clone(),
+                )))
+                .await,
+            );
             None
-        })()).await;
+        })())
+        .await;
         match __try_res_13 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -3390,14 +4310,23 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
             Err(__payload) => {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
-                    if __xlate_exc_matches(&__exc, "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError") {
-                        let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                            return Some({ None });
-                            None
-                        }));
+                    if __xlate_exc_matches(
+                        &__exc,
+                        "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError",
+                    ) {
+                        let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
                         match __h_res_16 {
-                            Ok(__hr) => { __try_ret_14 = __hr; }
-                            Err(__hp) => { __try_pend_15 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_14 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_15 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_15 = Some(__payload);
@@ -3422,9 +4351,63 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
     if message.is_none() {
         return 0;
     }
-    let mut existing = { let __v = (message.clone().unwrap().get("reactions").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().map(|reaction| format!("{}", { let _ = &(*reaction); "" })).collect::<std::collections::HashSet<_>>();
+    let mut existing = {
+        let __v = ({
+            let __v = (message
+                .clone()
+                .unwrap()
+                .get("reactions")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))
+            .clone();
+            if __truthy(&(__v)) {
+                __v
+            } else {
+                serde_json::Value::Array(vec![])
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .map(|reaction| {
+        __str_of(
+            &reaction
+                .get("emoji")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&("")).unwrap()),
+        )
+    })
+    .collect::<std::collections::HashSet<_>>();
     let mut added = 0;
-    for emoji in { let __v = (__get_or(&current, "mappings", serde_json::Value::Object(vec![].into_iter().collect()))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for emoji in {
+        let __v = (__get_or(
+            &current,
+            "mappings",
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ));
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
         if existing.contains(&emoji) {
             continue;
         }
@@ -3433,10 +4416,15 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
             let mut __try_ret_18: Option<i64> = None;
             let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_17 = __xlate_catch_future((async || -> Option<i64> {
-                (message.clone().unwrap().add_reaction(_emoji(__str_of(&(emoji))))).await;
+                (message
+                    .clone()
+                    .unwrap()
+                    .add_reaction(_emoji(__str_of(&(emoji)))))
+                .await;
                 added += 1;
                 None
-            })()).await;
+            })())
+            .await;
             match __try_res_17 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3447,14 +4435,26 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
                 Err(__payload) => {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
-                        if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException|AttributeError") {
-                            let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                                __data_logger().debug(&format!("リアクションを追加できませんでした: {}", emoji));
-                                None
-                            }));
+                        if __xlate_exc_matches(
+                            &__exc,
+                            "discord.Forbidden|discord.HTTPException|AttributeError",
+                        ) {
+                            let __h_res_20 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                    __data_logger().debug(&format!(
+                                        "リアクションを追加できませんでした: {}",
+                                        emoji
+                                    ));
+                                    None
+                                }),
+                            );
                             match __h_res_20 {
-                                Ok(__hr) => { __try_ret_18 = __hr; }
-                                Err(__hp) => { __try_pend_19 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_18 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_19 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_19 = Some(__payload);
@@ -3487,7 +4487,8 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
         let __try_res_21 = __xlate_catch_future((async || -> Option<Option<Value>> {
             return Some((guild.fetch_member(user_id)).await);
             None
-        })()).await;
+        })())
+        .await;
         match __try_res_21 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -3498,14 +4499,23 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
             Err(__payload) => {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
-                    if __xlate_exc_matches(&__exc, "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError") {
-                        let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                            return Some({ None });
-                            None
-                        }));
+                    if __xlate_exc_matches(
+                        &__exc,
+                        "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError",
+                    ) {
+                        let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
                         match __h_res_24 {
-                            Ok(__hr) => { __try_ret_22 = __hr; }
-                            Err(__hp) => { __try_pend_23 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_22 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_23 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_23 = Some(__payload);
@@ -3526,21 +4536,46 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
 }
 
 pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
-    if __xlate_value_compare("is", &(role).clone(), &{ let _ = (()); serde_json::Value::Null }) || role.get("managed").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) {
+    if __truthy(
+        &({
+            let __v = (__xlate_value_compare("is", &(role).clone(), &{
+                let _ = (());
+                serde_json::Value::Null
+            }))
+            .clone();
+            if __v {
+                serde_json::to_value(&(__v)).unwrap()
+            } else {
+                role.get("managed")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(false)).unwrap())
+            }
+        }),
+    ) {
         return false;
     }
-    let mut top_role = { let _ = &guild.get("me").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()); () };
-    if top_role.is_some() {
+    let mut top_role = guild
+        .get("me")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap())
+        .get("top_role")
+        .cloned()
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if __xlate_value_compare("is-not", &top_role, &{
+        let _ = (());
+        serde_json::Value::Null
+    }) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_26: Option<bool> = None;
             let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                if __xlate_value_compare(">=", &(role).clone(), &{ let _ = (top_role); serde_json::Value::Null }) {
-                    return Some(false);
-                }
-                None
-            }));
+            let __try_res_25 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                    if __xlate_value_compare(">=", &(role).clone(), &top_role) {
+                        return Some(false);
+                    }
+                    None
+                }));
             match __try_res_25 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3552,12 +4587,16 @@ pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "TypeError") {
-                            let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                None
-                            }));
+                            let __h_res_28 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> { None }),
+                            );
                             match __h_res_28 {
-                                Ok(__hr) => { __try_ret_26 = __hr; }
-                                Err(__hp) => { __try_pend_27 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_26 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_27 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_27 = Some(__payload);
@@ -3579,23 +4618,96 @@ pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
 }
 
 pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
-    let mut guild = (getattr(cog.get("bot").cloned().unwrap_or(serde_json::Value::Null), "get_guild", |_id| ()))(payload.get("guild_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()));
+    let mut guild = (cog
+        .get("bot")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null)
+        .get("get_guild")
+        .cloned()
+        .unwrap_or(serde_json::Value::Null))(
+        payload
+            .get("guild_id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()),
+    );
     if guild.is_none() {
         return;
     }
     let mut current = settings(guild.id);
-    if !(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()))) || __xlate_value_compare("!=", &(current).get("message_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id"))).clone(), &{ let _ = (payload.get("message_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())); serde_json::Value::Null }) {
+    if !(__truthy(
+        &((current)
+            .get("enabled")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+            .clone()),
+    )) || __xlate_value_compare(
+        "!=",
+        &(current)
+            .get("message_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id")))
+            .clone(),
+        &payload
+            .get("message_id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()),
+    ) {
         return;
     }
-    if __xlate_value_compare("!=", &(current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone(), &{ let _ = (payload.get("channel_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())); serde_json::Value::Null }) {
+    if __xlate_value_compare(
+        "!=",
+        &(current)
+            .get("channel_id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+            .clone(),
+        &payload
+            .get("channel_id")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap()),
+    ) {
         return;
     }
-    let mut role_id = __get(&(current).get("mappings").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mappings"))).clone(), &format!("{}", payload.get("emoji").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())));
-    if __xlate_value_compare("is", &(role_id).clone(), &{ let _ = (()); serde_json::Value::Null }) {
+    let mut role_id = __get(
+        &(current)
+            .get("mappings")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mappings")))
+            .clone(),
+        &__str_of(
+            &payload
+                .get("emoji")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&("")).unwrap()),
+        ),
+    );
+    if __xlate_value_compare("is", &(role_id).clone(), &{
+        let _ = (());
+        serde_json::Value::Null
+    }) {
         return;
     }
-    let mut member = (_member(guild, ((payload.get("user_id").cloned().unwrap_or(serde_json::Value::Null)) as i64))).await;
-    if member.is_none() || member.clone().unwrap().get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) {
+    let mut member = (_member(
+        guild,
+        __xlate_val_to_i64(
+            &payload
+                .get("user_id")
+                .cloned()
+                .unwrap_or(serde_json::Value::Null),
+        ),
+    ))
+    .await;
+    if __truthy(
+        &({
+            let __v = (member.is_none()).clone();
+            if __v {
+                serde_json::to_value(&(__v)).unwrap()
+            } else {
+                member
+                    .clone()
+                    .unwrap()
+                    .get("bot")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(false)).unwrap())
+            }
+        }),
+    ) {
         return;
     }
     let mut role = guild.get_role(role_id);
@@ -3613,7 +4725,8 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
                 (member.clone().unwrap().remove_roles(role)).await;
             }
             None
-        })()).await;
+        })())
+        .await;
         match __try_res_29 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -3625,13 +4738,26 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
-                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("リアクションロールを変更できませんでした: guild={} user={}", guild.id, payload.get("user_id").cloned().unwrap_or(serde_json::Value::Null)));
-                            None
-                        }));
+                        let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                __data_logger().debug(&format!(
+                                    "リアクションロールを変更できませんでした: guild={} user={}",
+                                    guild.id,
+                                    payload
+                                        .get("user_id")
+                                        .cloned()
+                                        .unwrap_or(serde_json::Value::Null)
+                                ));
+                                None
+                            },
+                        ));
                         match __h_res_32 {
-                            Ok(__hr) => { __try_ret_30 = __hr; }
-                            Err(__hp) => { __try_pend_31 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_30 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_31 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_31 = Some(__payload);
@@ -3663,34 +4789,88 @@ pub struct ReactionRoleMessageButton {
     pub __base: __XlateButton,
 }
 impl ReactionRoleMessageButton {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+        }
+    }
     pub fn new() -> Self {
-        let __base: __XlateButton = __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
+        let __base: __XlateButton =
+            __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
-        __this.__base = { let __ui_33 = Some("対象メッセージ".to_string()); let __ui_34 = 1i64; let __ui_35 = Some(2); __XlateButton::new(__ui_34, __ui_33, false, None, None, None, __ui_35, None, None) };
+        __this.__base = {
+            let __ui_33 = Some("対象メッセージ".to_string());
+            let __ui_34 = 1i64;
+            let __ui_35 = Some(2);
+            __XlateButton::new(
+                __ui_34, __ui_33, false, None, None, None, __ui_35, None, None,
+            )
+        };
         __this
     }
-    pub fn to_component_dict(&self) -> serde_json::Value { self.__base.to_component_dict() }
-    pub fn into_item(&self) -> __XlateUiItem { self.__base.clone().into_item() }
-    pub fn get_label(&self) -> Option<String> { self.__base.get_label() }
-    pub fn set_label(&self, __v: Option<String>) { self.__base.set_label(__v) }
-    pub fn get_custom_id(&self) -> Option<String> { self.__base.get_custom_id() }
-    pub fn set_custom_id(&self, __v: Option<String>) { self.__base.set_custom_id(__v) }
-    pub fn get_url(&self) -> Option<String> { self.__base.get_url() }
-    pub fn set_url(&self, __v: Option<String>) { self.__base.set_url(__v) }
-    pub fn get_style(&self) -> i64 { self.__base.get_style() }
-    pub fn set_style(&self, __v: i64) { self.__base.set_style(__v) }
-    pub fn get_disabled(&self) -> bool { self.__base.get_disabled() }
-    pub fn set_disabled(&self, __v: bool) { self.__base.set_disabled(__v) }
-    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> { self.__base.get_emoji() }
-    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) { self.__base.set_emoji(__v) }
-    pub fn get_row(&self) -> Option<i64> { self.__base.get_row() }
-    pub fn set_row(&self, __v: Option<i64>) { self.__base.set_row(__v) }
-    pub fn get_sku_id(&self) -> Option<i64> { self.__base.get_sku_id() }
-    pub fn set_sku_id(&self, __v: Option<i64>) { self.__base.set_sku_id(__v) }
-    pub fn get_id(&self) -> Option<i64> { self.__base.get_id() }
-    pub fn set_id(&self, __v: Option<i64>) { self.__base.set_id(__v) }
-    pub fn get_width(&self) -> i64 { self.__base.get_width() }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.__base.get_label()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.__base.set_label(__v)
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.__base.get_url()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.__base.set_url(__v)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.__base.get_style()
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.__base.set_style(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.__base.get_emoji()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.__base.set_emoji(__v)
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.__base.get_sku_id()
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.__base.set_sku_id(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/reactionroles.py:170:4)
 }
 
@@ -3699,34 +4879,88 @@ pub struct ReactionRoleMappingButton {
     pub __base: __XlateButton,
 }
 impl ReactionRoleMappingButton {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+        }
+    }
     pub fn new() -> Self {
-        let __base: __XlateButton = __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
+        let __base: __XlateButton =
+            __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
-        __this.__base = { let __ui_36 = Some("絵文字とロール".to_string()); let __ui_37 = 1i64; let __ui_38 = Some(2); __XlateButton::new(__ui_37, __ui_36, false, None, None, None, __ui_38, None, None) };
+        __this.__base = {
+            let __ui_36 = Some("絵文字とロール".to_string());
+            let __ui_37 = 1i64;
+            let __ui_38 = Some(2);
+            __XlateButton::new(
+                __ui_37, __ui_36, false, None, None, None, __ui_38, None, None,
+            )
+        };
         __this
     }
-    pub fn to_component_dict(&self) -> serde_json::Value { self.__base.to_component_dict() }
-    pub fn into_item(&self) -> __XlateUiItem { self.__base.clone().into_item() }
-    pub fn get_label(&self) -> Option<String> { self.__base.get_label() }
-    pub fn set_label(&self, __v: Option<String>) { self.__base.set_label(__v) }
-    pub fn get_custom_id(&self) -> Option<String> { self.__base.get_custom_id() }
-    pub fn set_custom_id(&self, __v: Option<String>) { self.__base.set_custom_id(__v) }
-    pub fn get_url(&self) -> Option<String> { self.__base.get_url() }
-    pub fn set_url(&self, __v: Option<String>) { self.__base.set_url(__v) }
-    pub fn get_style(&self) -> i64 { self.__base.get_style() }
-    pub fn set_style(&self, __v: i64) { self.__base.set_style(__v) }
-    pub fn get_disabled(&self) -> bool { self.__base.get_disabled() }
-    pub fn set_disabled(&self, __v: bool) { self.__base.set_disabled(__v) }
-    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> { self.__base.get_emoji() }
-    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) { self.__base.set_emoji(__v) }
-    pub fn get_row(&self) -> Option<i64> { self.__base.get_row() }
-    pub fn set_row(&self, __v: Option<i64>) { self.__base.set_row(__v) }
-    pub fn get_sku_id(&self) -> Option<i64> { self.__base.get_sku_id() }
-    pub fn set_sku_id(&self, __v: Option<i64>) { self.__base.set_sku_id(__v) }
-    pub fn get_id(&self) -> Option<i64> { self.__base.get_id() }
-    pub fn set_id(&self, __v: Option<i64>) { self.__base.set_id(__v) }
-    pub fn get_width(&self) -> i64 { self.__base.get_width() }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.__base.get_label()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.__base.set_label(__v)
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.__base.get_url()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.__base.set_url(__v)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.__base.get_style()
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.__base.set_style(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.__base.get_emoji()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.__base.set_emoji(__v)
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.__base.get_sku_id()
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.__base.set_sku_id(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/reactionroles.py:183:4)
 }
 
@@ -3735,34 +4969,88 @@ pub struct ReactionRoleRefreshButton {
     pub __base: __XlateButton,
 }
 impl ReactionRoleRefreshButton {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+        }
+    }
     pub fn new() -> Self {
-        let __base: __XlateButton = __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
+        let __base: __XlateButton =
+            __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
-        __this.__base = { let __ui_39 = Some("リアクションを反映".to_string()); let __ui_40 = 3i64; let __ui_41 = Some(2); __XlateButton::new(__ui_40, __ui_39, false, None, None, None, __ui_41, None, None) };
+        __this.__base = {
+            let __ui_39 = Some("リアクションを反映".to_string());
+            let __ui_40 = 3i64;
+            let __ui_41 = Some(2);
+            __XlateButton::new(
+                __ui_40, __ui_39, false, None, None, None, __ui_41, None, None,
+            )
+        };
         __this
     }
-    pub fn to_component_dict(&self) -> serde_json::Value { self.__base.to_component_dict() }
-    pub fn into_item(&self) -> __XlateUiItem { self.__base.clone().into_item() }
-    pub fn get_label(&self) -> Option<String> { self.__base.get_label() }
-    pub fn set_label(&self, __v: Option<String>) { self.__base.set_label(__v) }
-    pub fn get_custom_id(&self) -> Option<String> { self.__base.get_custom_id() }
-    pub fn set_custom_id(&self, __v: Option<String>) { self.__base.set_custom_id(__v) }
-    pub fn get_url(&self) -> Option<String> { self.__base.get_url() }
-    pub fn set_url(&self, __v: Option<String>) { self.__base.set_url(__v) }
-    pub fn get_style(&self) -> i64 { self.__base.get_style() }
-    pub fn set_style(&self, __v: i64) { self.__base.set_style(__v) }
-    pub fn get_disabled(&self) -> bool { self.__base.get_disabled() }
-    pub fn set_disabled(&self, __v: bool) { self.__base.set_disabled(__v) }
-    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> { self.__base.get_emoji() }
-    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) { self.__base.set_emoji(__v) }
-    pub fn get_row(&self) -> Option<i64> { self.__base.get_row() }
-    pub fn set_row(&self, __v: Option<i64>) { self.__base.set_row(__v) }
-    pub fn get_sku_id(&self) -> Option<i64> { self.__base.get_sku_id() }
-    pub fn set_sku_id(&self, __v: Option<i64>) { self.__base.set_sku_id(__v) }
-    pub fn get_id(&self) -> Option<i64> { self.__base.get_id() }
-    pub fn set_id(&self, __v: Option<i64>) { self.__base.set_id(__v) }
-    pub fn get_width(&self) -> i64 { self.__base.get_width() }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.__base.get_label()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.__base.set_label(__v)
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.__base.get_url()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.__base.set_url(__v)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.__base.get_style()
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.__base.set_style(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.__base.get_emoji()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.__base.set_emoji(__v)
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.__base.get_sku_id()
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.__base.set_sku_id(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/reactionroles.py:198:4)
 }
 

@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/wordle/cog.py",
- "dotted": "core.game.wordle.cog",
- "coverage": {
   "source": "core/game/wordle/cog.py",
   "from": "python",
   "to": "rust",
@@ -9,344 +6,343 @@
   "full": 568,
   "partial": 35,
   "unsupported": [
-   {
-    "src": "core/game/wordle/cog.py:24:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): original_response_or_none, safe_delete"
-   },
-   {
-    "src": "core/game/wordle/cog.py:73:12",
-    "node": "Assign",
-    "rule": "py-assign-target",
-    "reason": "assignment target is unsupported"
-   },
-   {
-    "src": "core/game/wordle/cog.py:78:12",
-    "node": "Assign",
-    "rule": "py-assign-target",
-    "reason": "assignment target is unsupported"
-   },
-   {
-    "src": "core/game/wordle/cog.py:86:33",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `isascii` has no rule"
-   },
-   {
-    "src": "core/game/wordle/cog.py:109:24",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "core/game/wordle/cog.py:112:4",
-    "node": "Function",
-    "rule": "py-class-data",
-    "reason": "method `can_guess` has unannotated parameter `user_id`"
-   },
-   {
-    "src": "core/game/wordle/cog.py:135:39",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `upper` has no rule"
-   },
-   {
-    "src": "core/game/wordle/cog.py:135:54",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/game/wordle/cog.py:138:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `upper` has no rule"
-   },
-   {
-    "src": "core/game/wordle/cog.py:147:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.Modal is not supported in v1"
-   },
-   {
-    "src": "core/game/wordle/cog.py:163:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI .cog attribute is unsupported"
-   },
-   {
-    "src": "core/game/wordle/cog.py:163:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI .game attribute is unsupported"
-   },
-   {
-    "src": "core/game/wordle/cog.py:165:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI .callback attribute is unsupported"
-   },
-   {
-    "src": "core/game/wordle/cog.py:167:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI .callback attribute is unsupported"
-   },
-   {
-    "src": "core/game/wordle/cog.py:170:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_guess` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/game/wordle/cog.py:179:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_give_up` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/game/wordle/cog.py:192:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `start_recruit` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/game/wordle/cog.py:219:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_watch` has unannotated parameter(s): channel"
-   },
-   {
-    "src": "core/game/wordle/cog.py:227:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `submit_guess` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/game/wordle/cog.py:273:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
-   },
-   {
-    "src": "core/game/wordle/cog.py:289:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
-   },
-   {
-    "src": "core/game/wordle/cog.py:336:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_run_restored_session` has unannotated parameter(s): channel"
-   },
-   {
-    "src": "core/game/wordle/cog.py:347:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `finish` has unannotated parameter(s): channel"
-   }
+    {
+      "src": "core/game/wordle/cog.py:24:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): original_response_or_none, safe_delete"
+    },
+    {
+      "src": "core/game/wordle/cog.py:73:12",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/game/wordle/cog.py:78:12",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/game/wordle/cog.py:86:33",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `isascii` has no rule"
+    },
+    {
+      "src": "core/game/wordle/cog.py:109:24",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "core/game/wordle/cog.py:112:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `can_guess` has unannotated parameter `user_id`"
+    },
+    {
+      "src": "core/game/wordle/cog.py:135:39",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `upper` has no rule"
+    },
+    {
+      "src": "core/game/wordle/cog.py:135:54",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/wordle/cog.py:138:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `upper` has no rule"
+    },
+    {
+      "src": "core/game/wordle/cog.py:147:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Modal is not supported in v1"
+    },
+    {
+      "src": "core/game/wordle/cog.py:163:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI .cog attribute is unsupported"
+    },
+    {
+      "src": "core/game/wordle/cog.py:163:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI .game attribute is unsupported"
+    },
+    {
+      "src": "core/game/wordle/cog.py:165:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI .callback attribute is unsupported"
+    },
+    {
+      "src": "core/game/wordle/cog.py:167:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI .callback attribute is unsupported"
+    },
+    {
+      "src": "core/game/wordle/cog.py:170:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_guess` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/game/wordle/cog.py:179:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_give_up` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/game/wordle/cog.py:192:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `start_recruit` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/wordle/cog.py:219:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_watch` has unannotated parameter(s): channel"
+    },
+    {
+      "src": "core/game/wordle/cog.py:227:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `submit_guess` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/wordle/cog.py:273:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+    },
+    {
+      "src": "core/game/wordle/cog.py:289:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+    },
+    {
+      "src": "core/game/wordle/cog.py:336:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_run_restored_session` has unannotated parameter(s): channel"
+    },
+    {
+      "src": "core/game/wordle/cog.py:347:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `finish` has unannotated parameter(s): channel"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/wordle/cog.py:13:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/wordle/cog.py:14:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/wordle/cog.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/wordle/cog.py:16:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/wordle/cog.py:17:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/wordle/cog.py:18:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/wordle/cog.py:22:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/wordle/cog.py:25:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/wordle/cog.py:29:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/game/wordle/cog.py:46:11",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/wordle/cog.py:46:39",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-   },
-   {
-    "src": "core/game/wordle/cog.py:47:46",
-    "node": "Call",
-    "rule": "py-str-method",
-    "reason": "unicode character classes may differ in rare codepoints"
-   },
-   {
-    "src": "core/game/wordle/cog.py:56:19",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "core/game/wordle/cog.py:56:11",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
-   },
-   {
-    "src": "core/game/wordle/cog.py:71:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/wordle/cog.py:75:22",
-    "node": "BinOp",
-    "rule": "py-binop-value",
-    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-   },
-   {
-    "src": "core/game/wordle/cog.py:76:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/wordle/cog.py:83:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `check_guess` inferred as `(String, Option<String>)`"
-   },
-   {
-    "src": "core/game/wordle/cog.py:86:52",
-    "node": "Call",
-    "rule": "py-str-method",
-    "reason": "unicode character classes may differ in rare codepoints"
-   },
-   {
-    "src": "core/game/wordle/cog.py:93:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "core/game/wordle/cog.py:122:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/wordle/cog.py:123:12",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/wordle/cog.py:135:16",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/wordle/cog.py:264:23",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/wordle/cog.py:279:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/wordle/cog.py:283:16",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "core/game/wordle/cog.py:371:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/wordle/cog.py:372:51",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/wordle/cog.py:374:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/wordle/cog.py:382:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/wordle/cog.py:51:8",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/game/wordle/cog.py:51:23",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   }
+    {
+      "src": "core/game/wordle/cog.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/wordle/cog.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/wordle/cog.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/wordle/cog.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/wordle/cog.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/wordle/cog.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/wordle/cog.py:22:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/wordle/cog.py:25:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/wordle/cog.py:29:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/wordle/cog.py:46:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/wordle/cog.py:46:39",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "core/game/wordle/cog.py:47:46",
+      "node": "Call",
+      "rule": "py-str-method",
+      "reason": "unicode character classes may differ in rare codepoints"
+    },
+    {
+      "src": "core/game/wordle/cog.py:56:19",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "core/game/wordle/cog.py:56:11",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+    },
+    {
+      "src": "core/game/wordle/cog.py:71:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/wordle/cog.py:75:22",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "core/game/wordle/cog.py:76:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/wordle/cog.py:83:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `check_guess` inferred as `(String, Option<String>)`"
+    },
+    {
+      "src": "core/game/wordle/cog.py:86:52",
+      "node": "Call",
+      "rule": "py-str-method",
+      "reason": "unicode character classes may differ in rare codepoints"
+    },
+    {
+      "src": "core/game/wordle/cog.py:93:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "core/game/wordle/cog.py:122:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/wordle/cog.py:123:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/wordle/cog.py:135:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/wordle/cog.py:264:23",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/wordle/cog.py:279:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/wordle/cog.py:283:16",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/game/wordle/cog.py:371:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/wordle/cog.py:372:51",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/wordle/cog.py:374:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/wordle/cog.py:382:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/wordle/cog.py:51:8",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/wordle/cog.py:51:23",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

@@ -1,251 +1,247 @@
 {
- "rel_path": "tests/test_tts_embed_panel_cleanup.py",
- "dotted": "tests.test_tts_embed_panel_cleanup",
- "coverage": {
   "source": "tests/test_tts_embed_panel_cleanup.py",
   "from": "python",
   "to": "rust",
-  "total": 375,
-  "full": 330,
-  "partial": 30,
+  "total": 398,
+  "full": 348,
+  "partial": 38,
   "unsupported": [
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:42:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_view_text` has unannotated parameter(s): view"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:64:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:66:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:78:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:87:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:98:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from StateMixin, SearchMixin, PanelMixin is not supported in v1"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:103:10",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `__new__` has no rule"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:131:8",
-    "node": "Assign",
-    "rule": "py-assign-target",
-    "reason": "assignment target is unsupported"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:135:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:137:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:145:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:151:8",
-    "node": "Assign",
-    "rule": "py-assign-target",
-    "reason": "assignment target is unsupported"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:155:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:156:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited` has no rule"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:163:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_not_called` has no rule"
-   }
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:46:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `walk` has unannotated parameter(s): item"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:54:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `walk` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:98:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from StateMixin, SearchMixin, PanelMixin is not supported in v1"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:103:10",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `__new__` has no rule"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:131:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:135:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:137:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:145:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:151:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:155:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:156:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited` has no rule"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:163:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_not_called` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:8:0",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:12:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:21:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_ctx` inferred from same-module call sites/defaults: send_result: Option<__XlateNamespace>"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:21:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_ctx` inferred as `__XlateNamespace`"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:22:11",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:23:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:24:16",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:25:15",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:30:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_tts_cog` inferred as `TTSCog`"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:31:10",
-    "node": "Call",
-    "rule": "py-class-new",
-    "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:37:25",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:74:28",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:102:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_panel_cog` inferred from same-module call sites/defaults: events: Vec<String>"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:102:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_panel_cog` inferred as `_PanelCog`"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:108:14",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:108:41",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:115:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_panel_message` inferred from same-module call sites/defaults: mid: i64, events: Option<Vec<String>>, fail: bool"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:115:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_panel_message` inferred as `__XlateNamespace`"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:121:11",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:122:23",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:160:18",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:161:25",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_tts_embed_panel_cleanup.py:168:43",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   }
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:8:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:12:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:21:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_ctx` inferred from same-module call sites/defaults: send_result: Option<__XlateNamespace>"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:21:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_ctx` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:22:11",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:23:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:24:16",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:25:15",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:30:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_tts_cog` inferred as `TTSCog`"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:31:10",
+      "node": "Call",
+      "rule": "py-class-new",
+      "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:37:25",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:42:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_view_text` inferred from same-module call sites/defaults: view: Value"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:42:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_view_text` inferred as `String`"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:53:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:74:28",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:102:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_panel_cog` inferred from same-module call sites/defaults: events: Vec<String>"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:102:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_panel_cog` inferred as `_PanelCog`"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:108:14",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:108:41",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:115:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_panel_message` inferred from same-module call sites/defaults: mid: i64, events: Option<Vec<String>>, fail: bool"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:115:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_panel_message` inferred as `__XlateNamespace`"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:121:11",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:122:23",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:160:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:161:25",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_tts_embed_panel_cleanup.py:168:43",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

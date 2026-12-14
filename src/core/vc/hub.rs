@@ -24,7 +24,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -33,17 +36,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -53,7 +68,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -63,8 +81,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -79,10 +98,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -93,7 +120,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -106,15 +135,25 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> 
     .await
 }
 #[derive(Clone, Debug, PartialEq)]
-pub struct __XlateChoice { pub name: String, pub value: serde_json::Value }
+pub struct __XlateChoice {
+    pub name: String,
+    pub value: serde_json::Value,
+}
 impl __XlateChoice {
-    pub fn new(name: String, value: serde_json::Value) -> Self { Self { name, value } }
-    pub fn to_dict(&self) -> serde_json::Value { serde_json::json!({ "name": self.name, "value": self.value }) }
+    pub fn new(name: String, value: serde_json::Value) -> Self {
+        Self { name, value }
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        serde_json::json!({ "name": self.name, "value": self.value })
+    }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -124,14 +163,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -144,9 +196,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -162,19 +229,35 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 #[allow(dead_code)]
@@ -201,9 +284,8 @@ fn __xlate_temp_candidate(
         .duration_since(std::time::UNIX_EPOCH)
         .map(|__d| __d.as_nanos())
         .unwrap_or(0);
-    let mut __x = (__ns as u64)
-        ^ ((std::process::id() as u64) << 32)
-        ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
+    let mut __x =
+        (__ns as u64) ^ ((std::process::id() as u64) << 32) ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
     const __CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
     let mut __rand = String::with_capacity(8);
     for _ in 0..8 {
@@ -398,10 +480,7 @@ impl __XlateTempFileInner {
     }
     fn check_open(&self) {
         if self.closed {
-            __xlate_raise(
-                "ValueError",
-                "I/O operation on closed file.".to_string(),
-            );
+            __xlate_raise("ValueError", "I/O operation on closed file.".to_string());
         }
     }
 }
@@ -454,16 +533,14 @@ impl __XlateTempFile {
             match __opts.open(&__p) {
                 Ok(__f) => {
                     return Self {
-                        inner: std::rc::Rc::new(std::cell::RefCell::new(
-                            __XlateTempFileInner {
-                                name: __p.to_string_lossy().into_owned(),
-                                file: Some(__f),
-                                delete: __delete,
-                                delete_on_close: __delete_on_close,
-                                closed: false,
-                                text: __text,
-                            },
-                        )),
+                        inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                            name: __p.to_string_lossy().into_owned(),
+                            file: Some(__f),
+                            delete: __delete,
+                            delete_on_close: __delete_on_close,
+                            closed: false,
+                            text: __text,
+                        })),
                     };
                 }
                 Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
@@ -649,7 +726,6 @@ impl __XlateTempFile {
     }
 }
 
-
 // ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
 #[derive(Clone, Debug)]
 #[allow(dead_code)]
@@ -658,17 +734,33 @@ struct __XlateCog {
 }
 #[allow(dead_code)]
 impl __XlateCog {
-    fn new(meta: serde_json::Value) -> Self { Self { meta } }
-    fn placeholder() -> Self { Self { meta: serde_json::Value::Null } }
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
     fn get_qualified_name(&self) -> String {
-        self.meta.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
     }
     fn get_description(&self) -> String {
-        self.meta.get("description").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
     }
 }
 impl PartialEq for __XlateCog {
-    fn eq(&self, __other: &Self) -> bool { self.meta == __other.meta }
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
 }
 impl std::fmt::Display for __XlateCog {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -695,9 +787,15 @@ fn __xlate_cog_meta_merge(
         }
         if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
             for __item in __arr {
-                let __name = __item.get("name").and_then(|__v| __v.as_str()).unwrap_or_default();
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
                 if let Some(__pos) = __out.iter().position(|__e| {
-                    __e.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
                 }) {
                     __out[__pos] = __item.clone();
                 } else {
@@ -717,29 +815,43 @@ fn __xlate_cog_meta_merge(
     let mut __m = serde_json::Map::new();
     __m.insert(
         "qualified_name".to_string(),
-        __own.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
     );
     __m.insert(
         "description".to_string(),
-        __own.get("description").cloned().unwrap_or(serde_json::Value::Null),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
     );
     __m.insert("commands".to_string(), __merge_named("commands"));
     __m.insert("app_commands".to_string(), __merge_named("app_commands"));
-    __m.insert("listeners".to_string(), serde_json::Value::Array(__listeners));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
     serde_json::Value::Object(__m)
 }
 #[derive(Clone)]
 #[allow(dead_code)]
-struct __XlateCommandTree(
-    std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
-);
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
 #[allow(dead_code)]
 impl __XlateCommandTree {
     fn add_command(&self, __meta: serde_json::Value) {
-        let __name = __meta.get("name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string();
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
         let mut __cmds = self.0.borrow_mut();
         if __cmds.iter().any(|__c| {
-            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
         }) {
             drop(__cmds);
             __xlate_raise(
@@ -752,20 +864,29 @@ impl __XlateCommandTree {
     fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __cmds = self.0.borrow_mut();
         if let Some(__pos) = __cmds.iter().position(|__c| {
-            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
         }) {
             Some(__cmds.remove(__pos))
         } else {
             None
         }
     }
-    fn get_commands(&self) -> Vec<serde_json::Value> { self.0.borrow().clone() }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
 }
 impl PartialEq for __XlateCommandTree {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateCommandTree {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateCommandTree {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -793,22 +914,22 @@ impl __XlateBot {
             let mut __m = serde_json::Map::new();
             __m.insert("name".to_string(), serde_json::json!("help"));
             __m.insert("aliases".to_string(), serde_json::json!([]));
-            __m.insert(
-                "help".to_string(),
-                serde_json::json!("Shows this message"),
-            );
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
             __m.insert("brief".to_string(), serde_json::Value::Null);
             __m.insert("description".to_string(), serde_json::json!(""));
             __m.insert("usage".to_string(), serde_json::Value::Null);
             __m.insert("hidden".to_string(), serde_json::json!(false));
             __m.insert("enabled".to_string(), serde_json::json!(true));
-            __m.insert("params".to_string(), serde_json::json!([{
-                "name": "command",
-                "annotation": "Optional[str]",
-                "required": false,
-                "has_default": true,
-                "default": null,
-            }]));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
             __commands.push(serde_json::Value::Object(__m));
         }
         Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
@@ -819,7 +940,9 @@ impl __XlateBot {
             listeners: Vec::new(),
         })))
     }
-    fn placeholder() -> Self { Self::new(serde_json::Value::Null, false) }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
     fn add_cog(&self, __meta: serde_json::Value) {
         let __name = __meta
             .get("qualified_name")
@@ -828,7 +951,9 @@ impl __XlateBot {
             .to_string();
         let mut __b = self.0.borrow_mut();
         if __b.cogs.iter().any(|__c| {
-            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
                 == __name
         }) {
             drop(__b);
@@ -856,7 +981,9 @@ impl __XlateBot {
     fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __b = self.0.borrow_mut();
         let __pos = __b.cogs.iter().position(|__c| {
-            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
                 == __name
         })?;
         let __meta = __b.cogs.remove(__pos);
@@ -864,7 +991,9 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
                 })
                 .collect();
             __b.commands.retain(|__c| {
@@ -880,7 +1009,9 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
                 })
                 .collect();
             __b.app_commands.borrow_mut().retain(|__c| {
@@ -893,7 +1024,10 @@ impl __XlateBot {
             });
         }
         __b.listeners.retain(|__l| {
-            __l.get("cog").and_then(|__v| __v.as_str()).unwrap_or_default() != __name
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
         });
         Some(__meta)
     }
@@ -903,7 +1037,9 @@ impl __XlateBot {
             .cogs
             .iter()
             .find(|__c| {
-                __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
                     == __name
             })
             .cloned()
@@ -937,7 +1073,9 @@ impl __XlateBot {
                 __b.cogs
                     .iter()
                     .map(|__c| {
-                        __c.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null)
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
                     })
                     .collect(),
             ),
@@ -958,10 +1096,14 @@ impl __XlateBot {
     }
 }
 impl PartialEq for __XlateBot {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateBot {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateBot {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -986,7 +1128,6 @@ impl std::fmt::Display for __XlateInteraction {
         write!(__f, "<Interaction>")
     }
 }
-
 
 // from __future__ import annotations (compile-time only)
 
@@ -1029,26 +1170,26 @@ pub use crate::core::support::emojis::VOL;
 
 pub use crate::core::support::legacy::Responder;
 
-pub use crate::core::vc::voice_session::VoiceBusy;
 pub use crate::core::vc::voice_session::feature_label;
 pub use crate::core::vc::voice_session::stop_hint;
+pub use crate::core::vc::voice_session::VoiceBusy;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/hub.py:21:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/hub.py:22:0)
 
-pub use crate::core::support::panel_v2::as_panel_v2;
 pub use crate::core::support::panel_v2::as_embed_v2;
+pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, track_panel_message (core/vc/hub.py:23:0)
 
 pub use crate::core::vc::common::*;
 
+pub use crate::core::vc::common::format_elapsed;
+pub use crate::core::vc::common::vc_genre_for_action;
 pub use crate::core::vc::common::COGS;
 pub use crate::core::vc::common::GVC_ROOM_FORMS;
 pub use crate::core::vc::common::LAZY_EXTENSIONS;
 pub use crate::core::vc::common::VC_GENRE_ALIASES;
 pub use crate::core::vc::common::VOICE_GENRES;
-pub use crate::core::vc::common::format_elapsed;
-pub use crate::core::vc::common::vc_genre_for_action;
 // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS (core/vc/hub.py:26:0)
 
 // UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): VoiceTriggerManageView, VoiceTriggerRegisterView, _scan_recent_audios (core/vc/hub.py:27:0)
@@ -1066,7 +1207,53 @@ pub struct VoiceHub {
     pub voice_sessions: crate::core::vc::voice_session::VoiceSessionManager,
 }
 impl VoiceHub {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("VoiceHub".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![{ let mut __c = serde_json::Map::new(); __c.insert("name".to_string(), serde_json::Value::String("vc".to_string())); __c.insert("description".to_string(), serde_json::Value::String("音楽・ボイス機能の操作パネルを表示します".to_string())); __c.insert("type".to_string(), serde_json::json!(1i64)); __c.insert("options".to_string(), serde_json::Value::Array(vec![])); __c.insert("nsfw".to_string(), serde_json::json!(false)); __c.insert("dm_permission".to_string(), serde_json::json!(true)); __c.insert("default_member_permissions".to_string(), serde_json::Value::Null); __c.insert("contexts".to_string(), serde_json::Value::Null); __c.insert("integration_types".to_string(), serde_json::Value::Null); serde_json::Value::Object(__c) }])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), voice_sessions: VoiceSessionManager::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("VoiceHub".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert(
+                    "app_commands".to_string(),
+                    serde_json::Value::Array(vec![{
+                        let mut __c = serde_json::Map::new();
+                        __c.insert(
+                            "name".to_string(),
+                            serde_json::Value::String("vc".to_string()),
+                        );
+                        __c.insert(
+                            "description".to_string(),
+                            serde_json::Value::String(
+                                "音楽・ボイス機能の操作パネルを表示します".to_string(),
+                            ),
+                        );
+                        __c.insert("type".to_string(), serde_json::json!(1i64));
+                        __c.insert("options".to_string(), serde_json::Value::Array(vec![]));
+                        __c.insert("nsfw".to_string(), serde_json::json!(false));
+                        __c.insert("dm_permission".to_string(), serde_json::json!(true));
+                        __c.insert(
+                            "default_member_permissions".to_string(),
+                            serde_json::Value::Null,
+                        );
+                        __c.insert("contexts".to_string(), serde_json::Value::Null);
+                        __c.insert("integration_types".to_string(), serde_json::Value::Null);
+                        serde_json::Value::Object(__c)
+                    }]),
+                );
+                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            voice_sessions: VoiceSessionManager::__xlate_placeholder(),
+        }
+    }
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
@@ -1075,16 +1262,138 @@ impl VoiceHub {
         __this.voice_sessions.fresh_session_hook = auto_start.on_fresh_session;
         __this
     }
-    pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
-    pub fn get_qualified_name(&self) -> String { "VoiceHub".to_string() }
-    pub fn get_description(&self) -> String { "".to_string() }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "VoiceHub".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
     pub fn __classvar_VOICE_ACTIONS() -> Vec<__XlateChoice> {
         static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| { let mut __star_0: Vec<__XlateChoice> = Vec::new(); __star_0.push(__XlateChoice::new("VC参加".to_string(), serde_json::to_value(&("join")).unwrap())); __star_0.push(__XlateChoice::new("VC退出".to_string(), serde_json::to_value(&("leave")).unwrap())); __star_0.push(__XlateChoice::new("VC状態".to_string(), serde_json::to_value(&("status")).unwrap())); __star_0.push(__XlateChoice::new("音楽操作パネル".to_string(), serde_json::to_value(&("music_panel")).unwrap())); __star_0.push(__XlateChoice::new("ラジオ".to_string(), serde_json::to_value(&("radio_panel")).unwrap())); __star_0.extend({ let __t = ((("開始".to_string(), "start".to_string()), ("停止".to_string(), "stop".to_string()), ("状態".to_string(), "status".to_string()), ("音程解析".to_string(), "pitch".to_string()))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.filter_map(|__comp_item| { let (label, value) = __comp_item.clone(); Some(__XlateChoice::new(format!("録音: {}", label), serde_json::to_value(&(format!("record_{}", value))).unwrap())) }).collect::<Vec<_>>().iter().cloned()); __star_0.extend({ let __t = ((("開始".to_string(), "start".to_string()), ("停止".to_string(), "stop".to_string()), ("遅延変更".to_string(), "delay".to_string()))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.filter_map(|__comp_item| { let (label, value) = __comp_item.clone(); Some(__XlateChoice::new(format!("やまびこ: {}", label), serde_json::to_value(&(format!("echo_{}", value))).unwrap())) }).collect::<Vec<_>>().iter().cloned()); __star_0.push(__XlateChoice::new("文字起こし: 開始".to_string(), serde_json::to_value(&("transcribe_start")).unwrap())); __star_0.push(__XlateChoice::new("文字起こし: 停止".to_string(), serde_json::to_value(&("transcribe_stop")).unwrap())); __star_0.push(__XlateChoice::new("カラオケ: 開始".to_string(), serde_json::to_value(&("karaoke_start")).unwrap())); __star_0.push(__XlateChoice::new("カラオケ: 停止".to_string(), serde_json::to_value(&("karaoke_stop")).unwrap())); __star_0.push(__XlateChoice::new("カラオケ: 採点".to_string(), serde_json::to_value(&("karaoke_score")).unwrap())); __star_0.push(__XlateChoice::new("ボイスチェンジャー: 開始".to_string(), serde_json::to_value(&("changer_start")).unwrap())); __star_0.push(__XlateChoice::new("ボイスチェンジャー: 停止".to_string(), serde_json::to_value(&("changer_stop")).unwrap())); __star_0.push(__XlateChoice::new("ボイスチェンジャー: 状態/設定".to_string(), serde_json::to_value(&("changer_status")).unwrap())); __star_0.push(__XlateChoice::new("ランダム通話: 開始/参加".to_string(), serde_json::to_value(&("match_start")).unwrap())); __star_0.push(__XlateChoice::new("ランダム通話: 終了/退出".to_string(), serde_json::to_value(&("match_stop")).unwrap())); __star_0.push(__XlateChoice::new("グローバルVC: 開始/参加".to_string(), serde_json::to_value(&("global_start")).unwrap())); __star_0.push(__XlateChoice::new("グローバルVC: 終了/退出".to_string(), serde_json::to_value(&("global_stop")).unwrap())); __star_0 }).clone()
+        DATA.get_or_init(|| {
+            let mut __star_0: Vec<__XlateChoice> = Vec::new();
+            __star_0.push(__XlateChoice::new(
+                "VC参加".to_string(),
+                serde_json::to_value(&("join")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "VC退出".to_string(),
+                serde_json::to_value(&("leave")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "VC状態".to_string(),
+                serde_json::to_value(&("status")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "音楽操作パネル".to_string(),
+                serde_json::to_value(&("music_panel")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ラジオ".to_string(),
+                serde_json::to_value(&("radio_panel")).unwrap(),
+            ));
+            __star_0.extend(
+                {
+                    let __t = ((
+                        ("開始".to_string(), "start".to_string()),
+                        ("停止".to_string(), "stop".to_string()),
+                        ("状態".to_string(), "status".to_string()),
+                        ("音程解析".to_string(), "pitch".to_string()),
+                    ));
+                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (label, value) = __comp_item.clone();
+                    Some(__XlateChoice::new(
+                        format!("録音: {}", label),
+                        serde_json::to_value(&(format!("record_{}", value))).unwrap(),
+                    ))
+                })
+                .collect::<Vec<_>>()
+                .iter()
+                .cloned(),
+            );
+            __star_0.extend(
+                {
+                    let __t = ((
+                        ("開始".to_string(), "start".to_string()),
+                        ("停止".to_string(), "stop".to_string()),
+                        ("遅延変更".to_string(), "delay".to_string()),
+                    ));
+                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+                }
+                .filter_map(|__comp_item| {
+                    let (label, value) = __comp_item.clone();
+                    Some(__XlateChoice::new(
+                        format!("やまびこ: {}", label),
+                        serde_json::to_value(&(format!("echo_{}", value))).unwrap(),
+                    ))
+                })
+                .collect::<Vec<_>>()
+                .iter()
+                .cloned(),
+            );
+            __star_0.push(__XlateChoice::new(
+                "文字起こし: 開始".to_string(),
+                serde_json::to_value(&("transcribe_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "文字起こし: 停止".to_string(),
+                serde_json::to_value(&("transcribe_stop")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "カラオケ: 開始".to_string(),
+                serde_json::to_value(&("karaoke_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "カラオケ: 停止".to_string(),
+                serde_json::to_value(&("karaoke_stop")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "カラオケ: 採点".to_string(),
+                serde_json::to_value(&("karaoke_score")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ボイスチェンジャー: 開始".to_string(),
+                serde_json::to_value(&("changer_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ボイスチェンジャー: 停止".to_string(),
+                serde_json::to_value(&("changer_stop")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ボイスチェンジャー: 状態/設定".to_string(),
+                serde_json::to_value(&("changer_status")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ランダム通話: 開始/参加".to_string(),
+                serde_json::to_value(&("match_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "ランダム通話: 終了/退出".to_string(),
+                serde_json::to_value(&("match_stop")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "グローバルVC: 開始/参加".to_string(),
+                serde_json::to_value(&("global_start")).unwrap(),
+            ));
+            __star_0.push(__XlateChoice::new(
+                "グローバルVC: 終了/退出".to_string(),
+                serde_json::to_value(&("global_stop")).unwrap(),
+            ));
+            __star_0
+        })
+        .clone()
     }
     // UNIMPLEMENTED: function `_cog` has unannotated parameter(s): interaction (core/vc/hub.py:65:4)
     pub async fn _try_load_cog(&self, key: String) -> Option<Value> {
-        let mut module_name = LAZY_EXTENSIONS.iter().find(|(__k, _)| *__k == key).map(|(_, __v)| *__v);
+        let mut module_name = LAZY_EXTENSIONS
+            .iter()
+            .find(|(__k, _)| *__k == key)
+            .map(|(_, __v)| *__v);
         if !(!(module_name).is_empty()) {
             return { None };
         }
@@ -1094,21 +1403,30 @@ impl VoiceHub {
             let mut __try_ret_2: Option<Option<Value>> = None;
             let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_1 = __xlate_catch_future((async || -> Option<Option<Value>> {
-                (todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported")).await;
+                (todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported"))
+                    .await;
                 None
-            })()).await;
+            })())
+            .await;
             match __try_res_1 {
                 Ok(__r) => {
                     if __r.is_some() {
                         __try_ret_2 = __r;
                     } else {
-                        let __else_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                            __data_logger().info(&format!("拡張 {} を遅延ロードしました", extension));
-                            None
-                        }));
+                        let __else_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                __data_logger()
+                                    .info(&format!("拡張 {} を遅延ロードしました", extension));
+                                None
+                            },
+                        ));
                         match __else_res_4 {
-                            Ok(__er) => { __try_ret_2 = __er; }
-                            Err(__ep) => { __try_pend_3 = Some(__ep); }
+                            Ok(__er) => {
+                                __try_ret_2 = __er;
+                            }
+                            Err(__ep) => {
+                                __try_pend_3 = Some(__ep);
+                            }
                         }
                     }
                 }
@@ -1116,23 +1434,55 @@ impl VoiceHub {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "commands.ExtensionAlreadyLoaded") {
-                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                                __data_logger().warning(&format!("{} は読み込み済みですが Cog {} が見つかりません", extension, COGS.iter().find(|(__k, _)| *__k == key).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))));
-                                None
-                            }));
+                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Value>> {
+                                    __data_logger().warning(&format!(
+                                        "{} は読み込み済みですが Cog {} が見つかりません",
+                                        extension,
+                                        COGS.iter()
+                                            .find(|(__k, _)| *__k == key)
+                                            .map(|(_, __v)| *__v)
+                                            .unwrap_or_else(|| __xlate_raise(
+                                                "KeyError",
+                                                format!("{:?}", key)
+                                            ))
+                                    ));
+                                    None
+                                },
+                            ));
                             match __h_res_5 {
-                                Ok(__hr) => { __try_ret_2 = __hr; }
-                                Err(__hp) => { __try_pend_3 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                                __data_logger().exception(&format!("拡張 {} の読み込みに失敗しました（Cog: {}）", extension, COGS.iter().find(|(__k, _)| *__k == key).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))));
-                                return Some({ None });
-                                None
-                            }));
+                            let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Value>> {
+                                    __data_logger().exception(&format!(
+                                        "拡張 {} の読み込みに失敗しました（Cog: {}）",
+                                        extension,
+                                        COGS.iter()
+                                            .find(|(__k, _)| *__k == key)
+                                            .map(|(_, __v)| *__v)
+                                            .unwrap_or_else(|| __xlate_raise(
+                                                "KeyError",
+                                                format!("{:?}", key)
+                                            ))
+                                    ));
+                                    return Some({ None });
+                                    None
+                                },
+                            ));
                             match __h_res_6 {
-                                Ok(__hr) => { __try_ret_2 = __hr; }
-                                Err(__hp) => { __try_pend_3 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_3 = Some(__payload);
@@ -1149,7 +1499,12 @@ impl VoiceHub {
                 return __v;
             }
         }
-        self.bot.get_cog_meta(COGS.iter().find(|(__k, _)| *__k == key).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))))
+        self.bot.get_cog_meta(
+            COGS.iter()
+                .find(|(__k, _)| *__k == key)
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))),
+        )
     }
     // UNIMPLEMENTED: function `status_embed` has unannotated parameter(s): guild (core/vc/hub.py:91:4)
     // UNIMPLEMENTED: function `voice_connection` has unannotated parameter(s): interaction (core/vc/hub.py:120:4)
@@ -1166,9 +1521,12 @@ impl VoiceHub {
             let mut __try_ret_8: Option<()> = None;
             let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_7 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported").defer()).await;
+                (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported")
+                    .defer())
+                .await;
                 None
-            })()).await;
+            })())
+            .await;
             match __try_res_7 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -1180,18 +1538,24 @@ impl VoiceHub {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.NotFound") {
-                            let __h_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                let exc: String = __exc.msg.clone();
-                                if exc.code != 10062 {
-                                    __xlate_raise(&__exc.kind, __exc.msg.clone());
-                                }
-                                deferred = false;
-                                __data_logger().warning(&format!("/vc の応答が期限切れでした。パネルを通常メッセージで出します（ユーザー {}）", todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id));
-                                None
-                            }));
+                            let __h_res_10 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    let exc: String = __exc.msg.clone();
+                                    if exc.code != 10062 {
+                                        __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                    }
+                                    deferred = false;
+                                    __data_logger().warning(&format!("/vc の応答が期限切れでした。パネルを通常メッセージで出します（ユーザー {}）", todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id));
+                                    None
+                                }),
+                            );
                             match __h_res_10 {
-                                Ok(__hr) => { __try_ret_8 = __hr; }
-                                Err(__hp) => { __try_pend_9 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_8 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_9 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_9 = Some(__payload);
@@ -1213,15 +1577,37 @@ impl VoiceHub {
             // project import `core.support` resolved via crate::
             let mut store = crate::core::support::guild_settings::get_store();
             (store.ensure_loaded()).await;
-            history_specs = crate::core::general::action_usage::history_panel_specs(store, todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported"), todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id, "vc".to_string(), 10, { None });
+            history_specs = crate::core::general::action_usage::history_panel_specs(
+                store,
+                todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported"),
+                todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id,
+                "vc".to_string(),
+                10,
+                { None },
+            );
         }
-        let mut view = VoicePanelView::new(self, { None }, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id, history_specs);
+        let mut view = VoicePanelView::new(
+            self,
+            { None },
+            false,
+            { None },
+            todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id,
+            history_specs,
+        );
         let mut panel = as_panel_v2(view);
         if deferred {
-            let mut message = (todo!("UNIMPLEMENTED: discord transport attribute .followup is unsupported").send()).await;
+            let mut message =
+                (todo!("UNIMPLEMENTED: discord transport attribute .followup is unsupported")
+                    .send())
+                .await;
             track_panel_message(panel, message);
-        } else if todo!("UNIMPLEMENTED: discord transport attribute .channel is unsupported").is_some() {
-            let mut message = (todo!("UNIMPLEMENTED: discord transport attribute .channel is unsupported").send()).await;
+        } else if todo!("UNIMPLEMENTED: discord transport attribute .channel is unsupported")
+            .is_some()
+        {
+            let mut message =
+                (todo!("UNIMPLEMENTED: discord transport attribute .channel is unsupported")
+                    .send())
+                .await;
             track_panel_message(panel, message);
         }
     }

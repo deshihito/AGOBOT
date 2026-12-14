@@ -20,15 +20,25 @@ fn __truthy(v: &serde_json::Value) -> bool {
 }
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 fn __pypow_f64(__a: f64, __b: f64) -> f64 {
     if __a == 0.0 && __b < 0.0 {
-        __xlate_raise("ZeroDivisionError", "0.0 cannot be raised to a negative power".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "0.0 cannot be raised to a negative power".to_string(),
+        );
     }
     __a.powf(__b)
 }
@@ -56,7 +66,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -65,17 +78,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -85,7 +110,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -95,8 +123,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -111,10 +140,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -157,7 +194,10 @@ fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
 }
 fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
     if __b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let __q = __floordiv(__a, __b);
     (__q, __a - __q * __b)
@@ -168,12 +208,19 @@ fn __xlate_ord(__s: &str) -> i64 {
         (Some(__c), None) => __c as i64,
         _ => __xlate_raise(
             "TypeError",
-            format!("ord() expected a character, but string of length {} found", __s.chars().count()),
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
         ),
     }
 }
 fn __xlate_chr(__n: i64) -> String {
-    match if (0..0x110000).contains(&__n) { char::from_u32(__n as u32) } else { None } {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
         Some(__c) => __c.to_string(),
         None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
     }
@@ -189,7 +236,10 @@ pub fn exp_for_next(mut level: i64, base: i64, ratio: f64) -> i64 {
     if level < 1 {
         level = 1;
     }
-    std::cmp::max(1, __xlate_round_f64((base as f64) * __pypow_f64(ratio, (level - 1 as f64)), None) as i64)
+    std::cmp::max(
+        1,
+        __xlate_round_f64((base as f64) * __pypow_f64(ratio, (level - 1 as f64)), None) as i64,
+    )
 }
 
 pub fn level_from_exp(total_exp: i64, base: i64, ratio: f64) -> (i64, i64, i64) {
@@ -215,7 +265,10 @@ pub fn general_level(chat_exp: i64, vc_exp: i64) -> i64 {
 }
 
 pub fn _user_general_level(user: &Value) -> i64 {
-    general_level(_as_int(__get(&user, "chat_exp"), 0), _as_int(__get(&user, "vc_exp"), 0))
+    general_level(
+        _as_int(__get(&user, "chat_exp"), 0),
+        _as_int(__get(&user, "vc_exp"), 0),
+    )
 }
 
 // UNIMPLEMENTED: function `_as_float` has unannotated parameter(s): value (core/general/exp/exp.py:42:0)
@@ -228,7 +281,19 @@ pub fn _repo_root() -> PathBuf {
 
 pub fn __data__EXP_STRAY_FILE() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __xlate_index(&std::env::current_exe().unwrap().ancestors().skip(1).map(|__p| __p.to_path_buf()).collect::<Vec<std::path::PathBuf>>(), 2 as i64).join("data").join("exp.json"))
+    DATA.get_or_init(|| {
+        __xlate_index(
+            &std::env::current_exe()
+                .unwrap()
+                .ancestors()
+                .skip(1)
+                .map(|__p| __p.to_path_buf())
+                .collect::<Vec<std::path::PathBuf>>(),
+            2 as i64,
+        )
+        .join("data")
+        .join("exp.json")
+    })
 }
 
 pub fn __global__EXP_DATA() -> &'static std::sync::Mutex<Option<Value>> {
@@ -255,12 +320,17 @@ pub fn _read_exp_file() -> Value {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<Value> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-            let f = EXP_FILE.to_string();
-            let mut data = json.load(f);
-            return Some(if (data.is_object()) { data } else { serde_json::Value::Object(vec![].into_iter().collect()) });
-            None
-        }));
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                let f = EXP_FILE.to_string();
+                let mut data = json.load(f);
+                return Some(if (data.is_object()) {
+                    data
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                });
+                None
+            }));
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -272,65 +342,114 @@ pub fn _read_exp_file() -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                            return Some(serde_json::Value::Object(vec![].into_iter().collect()));
-                            None
-                        }));
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                return Some(serde_json::Value::Object(
+                                    vec![].into_iter().collect(),
+                                ));
+                                None
+                            },
+                        ));
                         match __h_res_3 {
-                            Ok(__hr) => { __try_ret_1 = __hr; }
-                            Err(__hp) => { __try_pend_2 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
                         }
                     } else if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                            crate::core::general::common::__data_logger().exception(&format!("EXP: {} の読み込みに失敗しました。壊れたファイルを退避して続行します", EXP_FILE));
-                            {
-                                __xlate_install_exc_hook();
-                                let mut __try_ret_6: Option<Value> = None;
-                                let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-                                let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    std::fs::rename(&EXP_FILE, &EXP_FILE.with_file_name(&format!("{}{}", EXP_FILE.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), format!(".broken-{}", ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64))))).unwrap();
-                                    None
-                                }));
-                                match __try_res_5 {
-                                    Ok(__r) => {
-                                        if __r.is_some() {
-                                            __try_ret_6 = __r;
-                                        } else {
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                crate::core::general::common::__data_logger().exception(&format!("EXP: {} の読み込みに失敗しました。壊れたファイルを退避して続行します", EXP_FILE));
+                                {
+                                    __xlate_install_exc_hook();
+                                    let mut __try_ret_6: Option<Value> = None;
+                                    let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> =
+                                        None;
+                                    let __try_res_5 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                            std::fs::rename(
+                                                &EXP_FILE,
+                                                &EXP_FILE.with_file_name(&format!(
+                                                    "{}{}",
+                                                    EXP_FILE
+                                                        .file_name()
+                                                        .map(|__s| __s
+                                                            .to_string_lossy()
+                                                            .into_owned())
+                                                        .unwrap_or_default(),
+                                                    format!(
+                                                        ".broken-{}",
+                                                        ((std::time::SystemTime::now()
+                                                            .duration_since(std::time::UNIX_EPOCH)
+                                                            .unwrap()
+                                                            .as_secs_f64())
+                                                            as i64)
+                                                    )
+                                                )),
+                                            )
+                                            .unwrap();
+                                            None
+                                        }),
+                                    );
+                                    match __try_res_5 {
+                                        Ok(__r) => {
+                                            if __r.is_some() {
+                                                __try_ret_6 = __r;
+                                            } else {
+                                            }
                                         }
-                                    }
-                                    Err(__payload) => {
-                                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                                            let __exc = __exc.clone();
-                                            if __xlate_exc_matches(&__exc, "OSError") {
-                                                let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                                    crate::core::general::common::__data_logger().debug(&format!("{}", "EXP: 壊れたファイルの退避に失敗しました"));
-                                                    None
-                                                }));
-                                                match __h_res_8 {
-                                                    Ok(__hr) => { __try_ret_6 = __hr; }
-                                                    Err(__hp) => { __try_pend_7 = Some(__hp); }
+                                        Err(__payload) => {
+                                            if let Some(__exc) =
+                                                __payload.downcast_ref::<__XlateExc>()
+                                            {
+                                                let __exc = __exc.clone();
+                                                if __xlate_exc_matches(&__exc, "OSError") {
+                                                    let __h_res_8 = std::panic::catch_unwind(
+                                                        std::panic::AssertUnwindSafe(
+                                                            || -> Option<Value> {
+                                                                crate::core::general::common::__data_logger().debug(&format!("{}", "EXP: 壊れたファイルの退避に失敗しました"));
+                                                                None
+                                                            },
+                                                        ),
+                                                    );
+                                                    match __h_res_8 {
+                                                        Ok(__hr) => {
+                                                            __try_ret_6 = __hr;
+                                                        }
+                                                        Err(__hp) => {
+                                                            __try_pend_7 = Some(__hp);
+                                                        }
+                                                    }
+                                                } else {
+                                                    __try_pend_7 = Some(__payload);
                                                 }
                                             } else {
                                                 __try_pend_7 = Some(__payload);
                                             }
-                                        } else {
-                                            __try_pend_7 = Some(__payload);
                                         }
                                     }
+                                    if let Some(__p) = __try_pend_7 {
+                                        std::panic::resume_unwind(__p);
+                                    }
+                                    if let Some(__v) = __try_ret_6 {
+                                        return Some(__v);
+                                    }
                                 }
-                                if let Some(__p) = __try_pend_7 {
-                                    std::panic::resume_unwind(__p);
-                                }
-                                if let Some(__v) = __try_ret_6 {
-                                    return Some(__v);
-                                }
-                            }
-                            return Some(serde_json::Value::Object(vec![].into_iter().collect()));
-                            None
-                        }));
+                                return Some(serde_json::Value::Object(
+                                    vec![].into_iter().collect(),
+                                ));
+                                None
+                            },
+                        ));
                         match __h_res_4 {
-                            Ok(__hr) => { __try_ret_1 = __hr; }
-                            Err(__hp) => { __try_pend_2 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_2 = Some(__payload);
@@ -351,10 +470,41 @@ pub fn _read_exp_file() -> Value {
 }
 
 pub fn _write_exp_file(payload: String) {
-    { let __r = if true { std::fs::create_dir_all(&EXP_FILE.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&EXP_FILE.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
-    let mut tmp = EXP_FILE.with_file_name(&format!("{}{}", EXP_FILE.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), ".tmp"));
+    {
+        let __r = if true {
+            std::fs::create_dir_all(
+                &EXP_FILE
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        } else {
+            std::fs::create_dir(
+                &EXP_FILE
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        };
+        match __r {
+            Ok(()) => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        }
+    };
+    let mut tmp = EXP_FILE.with_file_name(&format!(
+        "{}{}",
+        EXP_FILE
+            .file_name()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+        ".tmp"
+    ));
     let mut f = std::fs::File::create(&tmp).unwrap();
-    { use std::io::Write; write!(f, "{}", payload).unwrap(); };
+    {
+        use std::io::Write;
+        write!(f, "{}", payload).unwrap();
+    };
     f.flush();
     os.fsync(f.fileno());
     std::fs::rename(&tmp, &EXP_FILE).unwrap();
@@ -363,19 +513,33 @@ pub fn _write_exp_file(payload: String) {
 pub fn _exp_root() -> Value {
     if __global__EXP_DATA().lock().unwrap().clone().is_none() {
         let mut data = _read_exp_file();
-        if !((std::env::var(&"EXP_DATA_PATH").ok()).as_ref().is_some_and(|__x| !__x.is_empty())) && __data__EXP_STRAY_FILE().is_file() {
+        if !((std::env::var(&"EXP_DATA_PATH").ok())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty()))
+            && __data__EXP_STRAY_FILE().is_file()
+        {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_10: Option<Value> = None;
                 let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    let f = __data__EXP_STRAY_FILE().to_string();
-                    let mut stray = json.load(f);
-                    if __truthy(&({ let __v = ((stray.is_object())).clone(); if __v { stray } else { serde_json::to_value(&(__v)).unwrap() } })) {
-                        _merge_exp(&(data), &(stray));
-                    }
-                    None
-                }));
+                let __try_res_9 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        let f = __data__EXP_STRAY_FILE().to_string();
+                        let mut stray = json.load(f);
+                        if __truthy(
+                            &({
+                                let __v = (stray.is_object()).clone();
+                                if __v {
+                                    stray
+                                } else {
+                                    serde_json::to_value(&(__v)).unwrap()
+                                }
+                            }),
+                        ) {
+                            _merge_exp(&(data), &(stray));
+                        }
+                        None
+                    }));
                 match __try_res_9 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -387,13 +551,21 @@ pub fn _exp_root() -> Value {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    crate::core::general::common::__data_logger().debug(&format!("{}", "EXP: 旧保存先の読み込みに失敗しました"));
-                                    None
-                                }));
+                                let __h_res_12 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        crate::core::general::common::__data_logger().debug(
+                                            &format!("{}", "EXP: 旧保存先の読み込みに失敗しました"),
+                                        );
+                                        None
+                                    }),
+                                );
                                 match __h_res_12 {
-                                    Ok(__hr) => { __try_ret_10 = __hr; }
-                                    Err(__hp) => { __try_pend_11 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_10 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_11 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_11 = Some(__payload);
@@ -415,13 +587,19 @@ pub fn _exp_root() -> Value {
             __xlate_install_exc_hook();
             let mut __try_ret_14: Option<Value> = None;
             let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                let mut legacy = _store_fetch(crate::core::support::guild_settings::get_store(), EXP_STORE_KEY);
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && legacy {
-                    _merge_exp(&(data), legacy);
-                }
-                None
-            }));
+            let __try_res_13 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    let mut legacy = _store_fetch(
+                        crate::core::support::guild_settings::get_store(),
+                        EXP_STORE_KEY,
+                    );
+                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                        && legacy
+                    {
+                        _merge_exp(&(data), legacy);
+                    }
+                    None
+                }));
             match __try_res_13 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -433,13 +611,24 @@ pub fn _exp_root() -> Value {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                crate::core::general::common::__data_logger().exception(&format!("{}", "EXP: 旧ストアからの引き継ぎに失敗しました (無視して続行)"));
-                                None
-                            }));
+                            let __h_res_16 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                    crate::core::general::common::__data_logger().exception(
+                                        &format!(
+                                        "{}",
+                                        "EXP: 旧ストアからの引き継ぎに失敗しました (無視して続行)"
+                                    ),
+                                    );
+                                    None
+                                }),
+                            );
                             match __h_res_16 {
-                                Ok(__hr) => { __try_ret_14 = __hr; }
-                                Err(__hp) => { __try_pend_15 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_14 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_15 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_15 = Some(__payload);
@@ -472,30 +661,50 @@ pub async fn _exp_save() -> bool {
 
 pub fn _merge_exp(mut dst: &Value, src: &Value) {
     for (gid, users) in src.as_object().unwrap().iter() {
-        if !((users.is_object())) {
+        if !(users.is_object()) {
             continue;
         }
         let mut dusers = __get(&dst, gid);
-        if !((dusers.is_object())) {
+        if !(dusers.is_object()) {
             let __chain_17 = serde_json::Value::Object(vec![].into_iter().collect());
             let __chain_18 = __chain_17.clone();
             dusers = __chain_18;
             dst[gid] = serde_json::to_value(&(__chain_17)).unwrap();
         }
         for (uid, u) in users.as_object().unwrap().iter() {
-            if !((u.is_object())) {
+            if !(u.is_object()) {
                 continue;
             }
             let mut du = __get(&dusers, uid);
-            if !((du.is_object())) {
+            if !(du.is_object()) {
                 dusers[uid] = serde_json::to_value(&(u)).unwrap();
                 continue;
             }
             for (k, v) in u.as_object().unwrap().iter() {
-                if { let __in_lhs = k; let __in_t = ("chat_exp".to_string(), "vc_exp".to_string()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
-                    du[k] = serde_json::to_value(&(std::cmp::max(_as_int(__get(&du, k), 0), _as_int(v, 0)))).unwrap();
-                } else if { let __in_lhs = k; let __in_t = ("last_chat_grant".to_string(), "vc_last_tick".to_string(), "vc_accum_sec".to_string()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs || __in_t.2.as_str() == __in_lhs } {
-                    du[k] = serde_json::to_value(&((_as_float(__get(&du, k), 0.0)).max(_as_float(v, 0.0)))).unwrap();
+                if {
+                    let __in_lhs = k;
+                    let __in_t = ("chat_exp".to_string(), "vc_exp".to_string());
+                    __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs
+                } {
+                    du[k] = serde_json::to_value(
+                        &(std::cmp::max(_as_int(__get(&du, k), 0), _as_int(v, 0))),
+                    )
+                    .unwrap();
+                } else if {
+                    let __in_lhs = k;
+                    let __in_t = (
+                        "last_chat_grant".to_string(),
+                        "vc_last_tick".to_string(),
+                        "vc_accum_sec".to_string(),
+                    );
+                    __in_t.0.as_str() == __in_lhs
+                        || __in_t.1.as_str() == __in_lhs
+                        || __in_t.2.as_str() == __in_lhs
+                } {
+                    du[k] = serde_json::to_value(
+                        &((_as_float(__get(&du, k), 0.0)).max(_as_float(v, 0.0))),
+                    )
+                    .unwrap();
                 }
             }
         }
@@ -504,14 +713,14 @@ pub fn _merge_exp(mut dst: &Value, src: &Value) {
 
 pub fn _exp_ensure(mut data: &Value, guild_id: i64, user_id: i64) -> Value {
     let mut g = __get(&data, &format!("{}", guild_id));
-    if !((g.is_object())) {
+    if !(g.is_object()) {
         let __chain_19 = serde_json::Value::Object(vec![].into_iter().collect());
         let __chain_20 = __chain_19.clone();
         g = __chain_20;
         data[format!("{}", guild_id)] = serde_json::to_value(&(__chain_19)).unwrap();
     }
     let mut u = __get(&g, &format!("{}", user_id));
-    if !((u.is_object())) {
+    if !(u.is_object()) {
         let __chain_21 = serde_json::Value::Object(vec![].into_iter().collect());
         let __chain_22 = __chain_21.clone();
         u = __chain_22;
@@ -527,11 +736,16 @@ pub fn _exp_ensure(mut data: &Value, guild_id: i64, user_id: i64) -> Value {
 
 pub fn _grant_chat_exp(mut user: &Value, now: f64) -> bool {
     let mut last = _as_float(__get(&user, "last_chat_grant"), 0.0);
-    let mut has_history = { let __cmp_23 = last; (0.0 < __cmp_23) && (__cmp_23 <= now + (HISTORY_FUTURE_TOLERANCE as f64)) };
-    if has_history && now - last < (crate::core::general::common::__data_CHAT_EXP_INTERVAL() as f64) {
+    let mut has_history = {
+        let __cmp_23 = last;
+        (0.0 < __cmp_23) && (__cmp_23 <= now + (HISTORY_FUTURE_TOLERANCE as f64))
+    };
+    if has_history && now - last < (crate::core::general::common::__data_CHAT_EXP_INTERVAL() as f64)
+    {
         return false;
     }
-    user["chat_exp"] = serde_json::to_value(&(_as_int(__get(&user, "chat_exp"), 0) + CHAT_EXP_PER_GRANT)).unwrap();
+    user["chat_exp"] =
+        serde_json::to_value(&(_as_int(__get(&user, "chat_exp"), 0) + CHAT_EXP_PER_GRANT)).unwrap();
     user["last_chat_grant"] = serde_json::to_value(&(now)).unwrap();
     true
 }
@@ -542,13 +756,15 @@ pub fn _grant_vc_exp(mut user: &Value, now: f64) -> bool {
         user["vc_last_tick"] = serde_json::to_value(&(now)).unwrap();
         return false;
     }
-    let mut delta = ((0.0).max(now - last)).min(crate::core::general::common::__data_VC_MAX_GAP_SECONDS());
+    let mut delta =
+        ((0.0).max(now - last)).min(crate::core::general::common::__data_VC_MAX_GAP_SECONDS());
     let mut accum = _as_float(__get(&user, "vc_accum_sec"), 0.0) + delta;
     user["vc_last_tick"] = serde_json::to_value(&(now)).unwrap();
     let mut granted = false;
     while accum >= crate::core::general::common::__data_VC_EXP_INTERVAL() {
         accum -= crate::core::general::common::__data_VC_EXP_INTERVAL();
-        user["vc_exp"] = serde_json::to_value(&(_as_int(__get(&user, "vc_exp"), 0) + VC_EXP_PER_GRANT)).unwrap();
+        user["vc_exp"] =
+            serde_json::to_value(&(_as_int(__get(&user, "vc_exp"), 0) + VC_EXP_PER_GRANT)).unwrap();
         granted = true;
     }
     user["vc_accum_sec"] = serde_json::to_value(&(accum)).unwrap();
@@ -563,7 +779,14 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _REPO_ROOT = _repo_root();
-        let mut EXP_FILE = std::path::PathBuf::from({ let __v = (std::env::var(&"EXP_DATA_PATH").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { _REPO_ROOT.join("data").join("exp.json") } });
+        let mut EXP_FILE = std::path::PathBuf::from({
+            let __v = (std::env::var(&"EXP_DATA_PATH").ok()).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                _REPO_ROOT.join("data").join("exp.json")
+            }
+        });
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

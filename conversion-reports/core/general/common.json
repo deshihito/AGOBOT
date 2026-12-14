@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/common.py",
- "dotted": "core.general.common",
- "coverage": {
   "source": "core/general/common.py",
   "from": "python",
   "to": "rust",
@@ -9,152 +6,151 @@
   "full": 282,
   "partial": 22,
   "unsupported": [
-   {
-    "src": "core/general/common.py:21:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-   }
+    {
+      "src": "core/general/common.py:21:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/common.py:5:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:6:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:7:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `io` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:8:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:9:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `math` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:11:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:12:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:13:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:14:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:16:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/common.py:18:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/general/common.py:19:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/general/common.py:20:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/general/common.py:34:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/common.py:45:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `CHAT_EXP_INTERVAL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/common.py:46:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `VC_EXP_INTERVAL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/common.py:49:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `VC_MAX_GAP_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/common.py:79:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `MONEY_PRISON_BLOCKED_VALUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/common.py:79:30",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/general/common.py:79:40",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   }
+    {
+      "src": "core/general/common.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `hashlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `math` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/common.py:18:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/common.py:19:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/common.py:20:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/general/common.py:34:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/common.py:45:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `CHAT_EXP_INTERVAL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/common.py:46:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `VC_EXP_INTERVAL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/common.py:49:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `VC_MAX_GAP_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/common.py:79:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `MONEY_PRISON_BLOCKED_VALUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/common.py:79:30",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/common.py:79:40",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

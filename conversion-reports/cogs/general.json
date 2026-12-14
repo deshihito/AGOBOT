@@ -1,7 +1,4 @@
 {
- "rel_path": "cogs/general.py",
- "dotted": "cogs.general",
- "coverage": {
   "source": "cogs/general.py",
   "from": "python",
   "to": "rust",
@@ -9,103 +6,102 @@
   "full": 359,
   "partial": 10,
   "unsupported": [
-   {
-    "src": "cogs/general.py:57:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `importlib` has no Rust mapping"
-   },
-   {
-    "src": "cogs/general.py:72:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, COIN_PATH"
-   },
-   {
-    "src": "cogs/general.py:123:22",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `importlib.import_module` has no rule"
-   },
-   {
-    "src": "cogs/general.py:124:18",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `setup` has no rule"
-   },
-   {
-    "src": "cogs/general.py:277:18",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `importlib.import_module` has no rule"
-   },
-   {
-    "src": "cogs/general.py:278:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   }
+    {
+      "src": "cogs/general.py:57:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `importlib` has no Rust mapping"
+    },
+    {
+      "src": "cogs/general.py:72:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, COIN_PATH"
+    },
+    {
+      "src": "cogs/general.py:123:22",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `importlib.import_module` has no rule"
+    },
+    {
+      "src": "cogs/general.py:124:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `setup` has no rule"
+    },
+    {
+      "src": "cogs/general.py:277:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `importlib.import_module` has no rule"
+    },
+    {
+      "src": "cogs/general.py:278:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "cogs/general.py:58:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "cogs/general.py:60:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "cogs/general.py:62:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "cogs/general.py:66:0",
-    "node": "AnnAssign",
-    "rule": "py-global",
-    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-   },
-   {
-    "src": "cogs/general.py:66:34",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "cogs/general.py:89:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   },
-   {
-    "src": "cogs/general.py:121:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "cogs/general.py:127:12",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "cogs/general.py:274:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `__getattr__` inferred as `Value`"
-   }
+    {
+      "src": "cogs/general.py:58:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "cogs/general.py:60:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "cogs/general.py:62:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "cogs/general.py:66:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "cogs/general.py:66:34",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "cogs/general.py:89:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "cogs/general.py:121:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "cogs/general.py:127:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "cogs/general.py:274:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `__getattr__` inferred as `Value`"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

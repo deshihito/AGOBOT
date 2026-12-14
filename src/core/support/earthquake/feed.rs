@@ -25,7 +25,11 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -155,10 +159,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -179,10 +180,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -210,10 +208,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -224,11 +219,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -236,20 +227,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -264,19 +249,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -288,8 +268,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -328,14 +307,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -345,13 +318,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -362,16 +338,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -387,11 +357,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -413,9 +379,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -466,14 +430,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -481,9 +439,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -522,9 +478,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -536,10 +490,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -576,10 +527,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -626,12 +574,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -641,10 +608,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -677,38 +641,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -832,8 +782,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -874,7 +823,10 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
 }
 
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
-    v.get(k).and_then(|x| x.as_str()).map(|s| s.to_string()).unwrap_or_else(|| default.to_string())
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
 }
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
@@ -913,7 +865,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -922,17 +877,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -942,7 +909,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -952,8 +922,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -968,10 +939,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -982,32 +961,115 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1032,35 +1094,98 @@ fn __xlate_fmt_f64(__v: f64) -> String {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct __XlateTimedelta { pub total_us: i128 }
+pub struct __XlateTimedelta {
+    pub total_us: i128,
+}
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
-        Self { total_us: (days as i128) * 86_400_000_000 + (seconds as i128) * 1_000_000 + (microseconds as i128) }
+        Self {
+            total_us: (days as i128) * 86_400_000_000
+                + (seconds as i128) * 1_000_000
+                + (microseconds as i128),
+        }
     }
-    pub fn from_parts(days: i64, seconds: i64, microseconds: i64, milliseconds: i64, minutes: i64, hours: i64, weeks: i64) -> Self {
-        Self { total_us: (weeks as i128) * 604_800_000_000 + (days as i128) * 86_400_000_000 + (hours as i128) * 3_600_000_000 + (minutes as i128) * 60_000_000 + (seconds as i128) * 1_000_000 + (milliseconds as i128) * 1_000 + (microseconds as i128) }
+    pub fn from_parts(
+        days: i64,
+        seconds: i64,
+        microseconds: i64,
+        milliseconds: i64,
+        minutes: i64,
+        hours: i64,
+        weeks: i64,
+    ) -> Self {
+        Self {
+            total_us: (weeks as i128) * 604_800_000_000
+                + (days as i128) * 86_400_000_000
+                + (hours as i128) * 3_600_000_000
+                + (minutes as i128) * 60_000_000
+                + (seconds as i128) * 1_000_000
+                + (milliseconds as i128) * 1_000
+                + (microseconds as i128),
+        }
     }
-    pub fn from_parts_f64(days: f64, seconds: f64, microseconds: f64, milliseconds: f64, minutes: f64, hours: f64, weeks: f64) -> Self {
-        let total_us = weeks * 604_800_000_000.0 + days * 86_400_000_000.0 + hours * 3_600_000_000.0 + minutes * 60_000_000.0 + seconds * 1_000_000.0 + milliseconds * 1_000.0 + microseconds;
-        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 { __xlate_raise("OverflowError", "days=999999999; seconds=0; microseconds=0".to_string()); }
-        Self { total_us: total_us.round_ties_even() as i128 }
+    pub fn from_parts_f64(
+        days: f64,
+        seconds: f64,
+        microseconds: f64,
+        milliseconds: f64,
+        minutes: f64,
+        hours: f64,
+        weeks: f64,
+    ) -> Self {
+        let total_us = weeks * 604_800_000_000.0
+            + days * 86_400_000_000.0
+            + hours * 3_600_000_000.0
+            + minutes * 60_000_000.0
+            + seconds * 1_000_000.0
+            + milliseconds * 1_000.0
+            + microseconds;
+        if !total_us.is_finite() || total_us.abs() > 86_400_000_000_000_000.0 {
+            __xlate_raise(
+                "OverflowError",
+                "days=999999999; seconds=0; microseconds=0".to_string(),
+            );
+        }
+        Self {
+            total_us: total_us.round_ties_even() as i128,
+        }
     }
-    pub fn total_seconds(&self) -> f64 { (self.total_us as f64) / 1_000_000.0 }
-    pub fn days(&self) -> i64 { self.total_us.div_euclid(86_400_000_000) as i64 }
-    pub fn seconds(&self) -> i64 { (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64 }
-    pub fn microseconds(&self) -> i64 { (self.total_us.rem_euclid(1_000_000)) as i64 }
+    pub fn total_seconds(&self) -> f64 {
+        (self.total_us as f64) / 1_000_000.0
+    }
+    pub fn days(&self) -> i64 {
+        self.total_us.div_euclid(86_400_000_000) as i64
+    }
+    pub fn seconds(&self) -> i64 {
+        (self.total_us.rem_euclid(86_400_000_000) / 1_000_000) as i64
+    }
+    pub fn microseconds(&self) -> i64 {
+        (self.total_us.rem_euclid(1_000_000)) as i64
+    }
 }
 impl std::ops::Add for __XlateTimedelta {
     type Output = Self;
-    fn add(self, rhs: Self) -> Self { Self { total_us: self.total_us + rhs.total_us } }
+    fn add(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us + rhs.total_us,
+        }
+    }
 }
 impl std::ops::Sub for __XlateTimedelta {
     type Output = Self;
-    fn sub(self, rhs: Self) -> Self { Self { total_us: self.total_us - rhs.total_us } }
+    fn sub(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us - rhs.total_us,
+        }
+    }
 }
 impl std::ops::Neg for __XlateTimedelta {
     type Output = Self;
-    fn neg(self) -> Self { Self { total_us: -self.total_us } }
+    fn neg(self) -> Self {
+        Self {
+            total_us: -self.total_us,
+        }
+    }
 }
 impl std::fmt::Display for __XlateTimedelta {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1073,8 +1198,11 @@ impl std::fmt::Display for __XlateTimedelta {
         let ss = secs % 60;
         if d != 0 {
             let unit = if d == 1 || d == -1 { "day" } else { "days" };
-            if us != 0 { write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us) }
-            else { write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss) }
+            if us != 0 {
+                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
+            } else {
+                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
+            }
         } else if us != 0 {
             write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
         } else {
@@ -1083,17 +1211,40 @@ impl std::fmt::Display for __XlateTimedelta {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
+pub struct __XlateDate {
+    pub year: i64,
+    pub month: i64,
+    pub day: i64,
+}
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
-        if year < 1 || year > 9999 || month < 1 || month > 12 { __xlate_raise("ValueError", "date out of range".to_string()); }
+        if year < 1 || year > 9999 || month < 1 || month > 12 {
+            __xlate_raise("ValueError", "date out of range".to_string());
+        }
         let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
-        let dim = match month { 1|3|5|7|8|10|12 => 31, 4|6|9|11 => 30, 2 => if leap { 29 } else { 28 }, _ => 0 };
-        if day < 1 || day > dim { __xlate_raise("ValueError", "day is out of range for month".to_string()); }
+        let dim = match month {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 => {
+                if leap {
+                    29
+                } else {
+                    28
+                }
+            }
+            _ => 0,
+        };
+        if day < 1 || day > dim {
+            __xlate_raise("ValueError", "day is out of range for month".to_string());
+        }
         Self { year, month, day }
     }
-    pub fn isoformat(&self) -> String { format!("{:04}-{:02}-{:02}", self.year, self.month, self.day) }
-    pub fn strftime(&self, fmt: &str) -> String { __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt) }
+    pub fn isoformat(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    pub fn strftime(&self, fmt: &str) -> String {
+        __XlateDatetime::new(self.year, self.month, self.day, 0, 0, 0, 0, None).strftime(fmt)
+    }
     pub fn to_ordinal(&self) -> i64 {
         let y = self.year - if self.month <= 2 { 1 } else { 0 };
         let era = y.div_euclid(400);
@@ -1103,7 +1254,9 @@ impl __XlateDate {
         era * 146097 + doe - 305
     }
     pub fn from_ordinal(ord: i64) -> Self {
-        if ord < 1 || ord > 3652059 { __xlate_raise("OverflowError", "date value out of range".to_string()); }
+        if ord < 1 || ord > 3652059 {
+            __xlate_raise("OverflowError", "date value out of range".to_string());
+        }
         let z = ord + 305;
         let era = z.div_euclid(146097);
         let doe = z - era * 146097;
@@ -1114,28 +1267,44 @@ impl __XlateDate {
         let d = doy - (153 * mp + 2) / 5 + 1;
         let m = mp + if mp < 10 { 3 } else { -9 };
         let y = y + if m <= 2 { 1 } else { 0 };
-        Self { year: y, month: m, day: d }
+        Self {
+            year: y,
+            month: m,
+            day: d,
+        }
     }
 }
 impl std::ops::Sub<__XlateDate> for __XlateDate {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta { __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0) }
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
+        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
+    }
 }
 impl std::ops::Add<__XlateTimedelta> for __XlateDate {
     type Output = __XlateDate;
-    fn add(self, rhs: __XlateTimedelta) -> __XlateDate { __XlateDate::from_ordinal(self.to_ordinal() + rhs.days()) }
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
+    }
 }
 impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
     type Output = __XlateDate;
-    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate { __XlateDate::from_ordinal(self.to_ordinal() - rhs.days()) }
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
+    }
 }
 impl std::fmt::Display for __XlateDate {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct __XlateTimezone { pub offset_min: i64 }
+pub struct __XlateTimezone {
+    pub offset_min: i64,
+}
 impl __XlateTimezone {
-    pub fn utc() -> Self { Self { offset_min: 0 } }
+    pub fn utc() -> Self {
+        Self { offset_min: 0 }
+    }
     pub fn from_timedelta(td: __XlateTimedelta) -> Self {
         let mins = (td.total_us / 60_000_000) as i64;
         if mins <= -1440 || mins >= 1440 {
@@ -1154,21 +1323,42 @@ pub struct __XlateDatetime {
     pub offset_min: Option<i64>,
 }
 impl __XlateDatetime {
-    pub fn new(year: i64, month: i64, day: i64, hour: i64, minute: i64, second: i64, microsecond: i64, tz: Option<__XlateTimezone>) -> Self {
-        if !(0..24).contains(&hour) || !(0..60).contains(&minute) || !(0..60).contains(&second) || !(0..1_000_000).contains(&microsecond) {
+    pub fn new(
+        year: i64,
+        month: i64,
+        day: i64,
+        hour: i64,
+        minute: i64,
+        second: i64,
+        microsecond: i64,
+        tz: Option<__XlateTimezone>,
+    ) -> Self {
+        if !(0..24).contains(&hour)
+            || !(0..60).contains(&minute)
+            || !(0..60).contains(&second)
+            || !(0..1_000_000).contains(&microsecond)
+        {
             __xlate_raise("ValueError", "datetime component out of range".to_string());
         }
         Self {
             date: __XlateDate::new(year, month, day),
-            hour, minute, second, microsecond,
+            hour,
+            minute,
+            second,
+            microsecond,
             offset_min: tz.map(|t| t.offset_min),
         }
     }
     pub fn isoformat(&self) -> String {
-        let base = format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}", self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second);
+        let base = format!(
+            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
+            self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
+        );
         let base = if self.microsecond != 0 {
             format!("{}.{:06}", base, self.microsecond)
-        } else { base };
+        } else {
+            base
+        };
         match self.offset_min {
             Some(off) => {
                 let sign = if off < 0 { '-' } else { '+' };
@@ -1179,58 +1369,64 @@ impl __XlateDatetime {
         }
     }
     pub fn isoformat_sep_timespec(&self, sep: &str, timespec: &str) -> String {
-
         let time = match timespec {
-
             "hours" => format!("{:02}", self.hour),
 
             "minutes" => format!("{:02}:{:02}", self.hour, self.minute),
 
             "seconds" => format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second),
 
-            "milliseconds" => format!("{:02}:{:02}:{:02}.{:03}", self.hour, self.minute, self.second, self.microsecond / 1000),
+            "milliseconds" => format!(
+                "{:02}:{:02}:{:02}.{:03}",
+                self.hour,
+                self.minute,
+                self.second,
+                self.microsecond / 1000
+            ),
 
-            "microseconds" => format!("{:02}:{:02}:{:02}.{:06}", self.hour, self.minute, self.second, self.microsecond),
+            "microseconds" => format!(
+                "{:02}:{:02}:{:02}.{:06}",
+                self.hour, self.minute, self.second, self.microsecond
+            ),
 
             "auto" => {
-
                 if self.microsecond != 0 {
-
-                    format!("{:02}:{:02}:{:02}.{:06}", self.hour, self.minute, self.second, self.microsecond)
-
+                    format!(
+                        "{:02}:{:02}:{:02}.{:06}",
+                        self.hour, self.minute, self.second, self.microsecond
+                    )
                 } else {
-
                     format!("{:02}:{:02}:{:02}", self.hour, self.minute, self.second)
-
                 }
-
             }
 
-            _ => __xlate_raise("ValueError", format!("Unknown timespec value: {}", timespec)),
-
+            _ => __xlate_raise(
+                "ValueError",
+                format!("Unknown timespec value: {}", timespec),
+            ),
         };
 
-        let base = format!("{:04}-{:02}-{:02}{}{}", self.date.year, self.date.month, self.date.day, sep, time);
+        let base = format!(
+            "{:04}-{:02}-{:02}{}{}",
+            self.date.year, self.date.month, self.date.day, sep, time
+        );
 
         match self.offset_min {
-
             Some(off) => {
-
                 let sign = if off < 0 { '-' } else { '+' };
 
                 let a = off.abs();
 
                 format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
-
             }
 
             None => base,
-
         }
-
     }
 
-    pub fn date(&self) -> __XlateDate { self.date }
+    pub fn date(&self) -> __XlateDate {
+        self.date
+    }
     pub fn timestamp(&self) -> f64 {
         let days = self.date.to_ordinal() - 719163;
         let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
@@ -1247,7 +1443,14 @@ impl __XlateDatetime {
         let minute = ((rem % 3600.0) / 60.0) as i64;
         let second = (rem % 60.0) as i64;
         let microsecond = ((rem.fract()) * 1_000_000.0).round() as i64 % 1_000_000;
-        Self { date, hour, minute, second, microsecond, offset_min: tz.map(|t| t.offset_min) }
+        Self {
+            date,
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
     }
     pub fn now(tz: Option<__XlateTimezone>) -> Self {
         let ts = std::time::SystemTime::now()
@@ -1257,14 +1460,17 @@ impl __XlateDatetime {
         Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
     }
     pub fn fromisoformat(s: &str) -> Self {
-        let bad = || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
+        let bad =
+            || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
         let t = s.trim();
         let (date_part, rest) = match t.split_once(|c| c == 'T' || c == ' ') {
             Some((d, r)) => (d, Some(r)),
             None => (t, None),
         };
         let dp: Vec<&str> = date_part.split('-').collect();
-        if dp.len() != 3 { bad(); }
+        if dp.len() != 3 {
+            bad();
+        }
         let year: i64 = dp[0].parse().unwrap_or_else(|_| bad());
         let month: i64 = dp[1].parse().unwrap_or_else(|_| bad());
         let day: i64 = dp[2].parse().unwrap_or_else(|_| bad());
@@ -1282,13 +1488,19 @@ impl __XlateDatetime {
                     let off = &off[1..];
                     let parts: Vec<&str> = off.split(':').collect();
                     let oh: i64 = parts[0].parse().unwrap_or_else(|_| bad());
-                    let om: i64 = if parts.len() > 1 { parts[1].parse().unwrap_or_else(|_| bad()) } else { 0 };
+                    let om: i64 = if parts.len() > 1 {
+                        parts[1].parse().unwrap_or_else(|_| bad())
+                    } else {
+                        0
+                    };
                     offset_min = Some(sign * (oh * 60 + om));
                     time_part = tp;
                 }
             }
             let tp: Vec<&str> = time_part.split(':').collect();
-            if tp.len() < 2 || tp.len() > 3 { bad(); }
+            if tp.len() < 2 || tp.len() > 3 {
+                bad();
+            }
             hour = tp[0].parse().unwrap_or_else(|_| bad());
             minute = tp[1].parse().unwrap_or_else(|_| bad());
             if tp.len() == 3 {
@@ -1299,14 +1511,20 @@ impl __XlateDatetime {
                 second = sec.parse().unwrap_or_else(|_| bad());
                 if let Some(frac) = frac {
                     let mut f = frac.to_string();
-                    while f.len() < 6 { f.push('0'); }
+                    while f.len() < 6 {
+                        f.push('0');
+                    }
                     microsecond = f[..6].parse().unwrap_or_else(|_| bad());
                 }
             }
         }
         Self {
             date: __XlateDate::new(year, month, day),
-            hour, minute, second, microsecond, offset_min,
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min,
         }
     }
     pub fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
@@ -1356,14 +1574,20 @@ impl std::ops::Add<__XlateTimedelta> for __XlateDatetime {
     type Output = Self;
     fn add(self, rhs: __XlateTimedelta) -> Self {
         let ts = self.timestamp() + rhs.total_seconds();
-        Self::from_timestamp(ts, self.offset_min.map(|o| __XlateTimezone { offset_min: o }))
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
     }
 }
 impl std::ops::Sub<__XlateTimedelta> for __XlateDatetime {
     type Output = Self;
     fn sub(self, rhs: __XlateTimedelta) -> Self {
         let ts = self.timestamp() - rhs.total_seconds();
-        Self::from_timestamp(ts, self.offset_min.map(|o| __XlateTimezone { offset_min: o }))
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
     }
 }
 impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
@@ -1375,23 +1599,33 @@ impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
 }
 impl std::ops::Add<__XlateTimedelta> for &__XlateDatetime {
     type Output = __XlateDatetime;
-    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime { *self + rhs }
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self + rhs
+    }
 }
 impl std::ops::Sub<__XlateTimedelta> for &__XlateDatetime {
     type Output = __XlateDatetime;
-    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime { *self - rhs }
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDatetime {
+        *self - rhs
+    }
 }
 impl std::ops::Sub<__XlateDatetime> for &__XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta { *self - rhs }
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        *self - rhs
+    }
 }
 impl std::ops::Sub<&__XlateDatetime> for __XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta { self - *rhs }
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        self - *rhs
+    }
 }
 impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
     type Output = __XlateTimedelta;
-    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta { *self - *rhs }
+    fn sub(self, rhs: &__XlateDatetime) -> __XlateTimedelta {
+        *self - *rhs
+    }
 }
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1469,7 +1703,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1489,11 +1727,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1513,11 +1752,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1572,7 +1812,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1610,7 +1853,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -1635,7 +1881,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1658,7 +1906,9 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 pub fn __data_JST() -> __XlateTimezone {
     static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
-    *DATA.get_or_init(|| __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0)))
+    *DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
 }
 
 pub const HISTORY_URL: &str = "https://api.p2pquake.net/v2/history?codes=551&limit=10";
@@ -1667,7 +1917,19 @@ pub const JMA_QUAKE_URL: &str = "https://www.jma.go.jp/bosai/map.html#contents=e
 
 pub fn __data_SCALE_LABELS() -> &'static HashMap<i64, String> {
     static DATA: std::sync::OnceLock<HashMap<i64, String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([(10, "1".to_string()), (20, "2".to_string()), (30, "3".to_string()), (40, "4".to_string()), (45, "5弱".to_string()), (50, "5強".to_string()), (55, "6弱".to_string()), (60, "6強".to_string()), (70, "7".to_string())]))
+    DATA.get_or_init(|| {
+        HashMap::from([
+            (10, "1".to_string()),
+            (20, "2".to_string()),
+            (30, "3".to_string()),
+            (40, "4".to_string()),
+            (45, "5弱".to_string()),
+            (50, "5強".to_string()),
+            (55, "6弱".to_string()),
+            (60, "6強".to_string()),
+            (70, "7".to_string()),
+        ])
+    })
 }
 
 pub fn __data_SCALE_CHOICES() -> &'static Vec<i64> {
@@ -1677,39 +1939,97 @@ pub fn __data_SCALE_CHOICES() -> &'static Vec<i64> {
 
 pub fn __data_SCALE_COLORS() -> &'static HashMap<i64, (i64, i64, i64)> {
     static DATA: std::sync::OnceLock<HashMap<i64, (i64, i64, i64)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([(70, (180, 0, 104)), (60, (165, 0, 33)), (55, (255, 40, 0)), (50, (255, 153, 0)), (45, (255, 230, 0)), (40, (250, 230, 150)), (30, (0, 65, 255)), (20, (0, 170, 255)), (10, (242, 242, 255))]))
+    DATA.get_or_init(|| {
+        HashMap::from([
+            (70, (180, 0, 104)),
+            (60, (165, 0, 33)),
+            (55, (255, 40, 0)),
+            (50, (255, 153, 0)),
+            (45, (255, 230, 0)),
+            (40, (250, 230, 150)),
+            (30, (0, 65, 255)),
+            (20, (0, 170, 255)),
+            (10, (242, 242, 255)),
+        ])
+    })
 }
 
 pub fn __data_SCALE_DARK_TEXT() -> &'static HashSet<i64> {
     static DATA: std::sync::OnceLock<HashSet<i64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::collections::HashSet::from([10, 40, 45, 50]).iter().copied().collect::<std::collections::HashSet<_>>())
+    DATA.get_or_init(|| {
+        std::collections::HashSet::from([10, 40, 45, 50])
+            .iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>()
+    })
 }
 
 pub fn __data_TSUNAMI_TEXTS() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([("None".to_string(), "この地震による津波の心配はありません。".to_string()), ("Checking".to_string(), "津波の有無については調査中です。".to_string()), ("NonEffective".to_string(), "若干の海面変動が予想されますが、被害の心配はありません。".to_string()), ("Watch".to_string(), "津波注意報が発表されています。".to_string()), ("Warning".to_string(), "津波警報が発表されています。".to_string())]))
+    DATA.get_or_init(|| {
+        HashMap::from([
+            (
+                "None".to_string(),
+                "この地震による津波の心配はありません。".to_string(),
+            ),
+            (
+                "Checking".to_string(),
+                "津波の有無については調査中です。".to_string(),
+            ),
+            (
+                "NonEffective".to_string(),
+                "若干の海面変動が予想されますが、被害の心配はありません。".to_string(),
+            ),
+            (
+                "Watch".to_string(),
+                "津波注意報が発表されています。".to_string(),
+            ),
+            (
+                "Warning".to_string(),
+                "津波警報が発表されています。".to_string(),
+            ),
+        ])
+    })
 }
 
 pub fn __data_REPORT_LEVELS() -> &'static HashMap<String, i64> {
     static DATA: std::sync::OnceLock<HashMap<String, i64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([("ScalePrompt".to_string(), 1), ("Destination".to_string(), 1), ("ScaleAndDestination".to_string(), 2), ("DetailScale".to_string(), 3)]))
+    DATA.get_or_init(|| {
+        HashMap::from([
+            ("ScalePrompt".to_string(), 1),
+            ("Destination".to_string(), 1),
+            ("ScaleAndDestination".to_string(), 2),
+            ("DetailScale".to_string(), 3),
+        ])
+    })
 }
 
 pub const POST_LEVEL: i64 = 2;
 
 pub fn scale_label(scale: i64) -> String {
-    __data_SCALE_LABELS().get(&scale).cloned().unwrap_or("不明".to_string())
+    __data_SCALE_LABELS()
+        .get(&scale)
+        .cloned()
+        .unwrap_or("不明".to_string())
 }
 
 pub fn scale_color(scale: i64) -> (i64, i64, i64) {
-    __data_SCALE_COLORS().get(&scale).cloned().unwrap_or(__data_SCALE_COLORS().get(&10).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10))).clone())
+    __data_SCALE_COLORS().get(&scale).cloned().unwrap_or(
+        __data_SCALE_COLORS()
+            .get(&10)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10)))
+            .clone(),
+    )
 }
 
 pub fn tsunami_text(value: Option<String>) -> String {
     if !((value).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return "".to_string();
     }
-    __data_TSUNAMI_TEXTS().get(&value.clone().unwrap()).cloned().unwrap_or("".to_string())
+    __data_TSUNAMI_TEXTS()
+        .get(&value.clone().unwrap())
+        .cloned()
+        .unwrap_or("".to_string())
 }
 
 // UNIMPLEMENTED: function `_parse_jst` has unannotated parameter(s): value (core/support/earthquake/feed.py:104:0)
@@ -1724,20 +2044,44 @@ pub struct QuakePoint {
 impl std::fmt::Display for QuakePoint {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "QuakePoint(")?;
-        write!(__f, "pref='{}'", self.pref.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "pref='{}'",
+            self.pref.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
-        write!(__f, "addr='{}'", self.addr.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "addr='{}'",
+            self.addr.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
         write!(__f, "scale={}", self.scale)?;
         write!(__f, ", ")?;
-        write!(__f, "is_area={}", if self.is_area { "True" } else { "False" })?;
+        write!(
+            __f,
+            "is_area={}",
+            if self.is_area { "True" } else { "False" }
+        )?;
         write!(__f, ")")
     }
 }
 impl QuakePoint {
-    pub fn __xlate_placeholder() -> Self { Self { pref: String::new(), addr: String::new(), scale: 0i64, is_area: false } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            pref: String::new(),
+            addr: String::new(),
+            scale: 0i64,
+            is_area: false,
+        }
+    }
     pub fn new(pref: String, addr: String, scale: i64, is_area: bool) -> Self {
-        Self { pref, addr, scale, is_area }
+        Self {
+            pref,
+            addr,
+            scale,
+            is_area,
+        }
     }
 }
 
@@ -1757,15 +2101,29 @@ pub struct QuakeEvent {
 impl std::fmt::Display for QuakeEvent {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "QuakeEvent(")?;
-        write!(__f, "key='{}'", self.key.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "key='{}'",
+            self.key.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
         write!(__f, "occurred_at={:?}", self.occurred_at)?;
         write!(__f, ", ")?;
         write!(__f, "issue_time={:?}", self.issue_time)?;
         write!(__f, ", ")?;
-        write!(__f, "issue_type='{}'", self.issue_type.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "issue_type='{}'",
+            self.issue_type.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
-        write!(__f, "hypocenter_name='{}'", self.hypocenter_name.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "hypocenter_name='{}'",
+            self.hypocenter_name
+                .replace('\\', "\\\\")
+                .replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
         write!(__f, "magnitude={:?}", self.magnitude)?;
         write!(__f, ", ")?;
@@ -1773,19 +2131,63 @@ impl std::fmt::Display for QuakeEvent {
         write!(__f, ", ")?;
         write!(__f, "max_scale={}", self.max_scale)?;
         write!(__f, ", ")?;
-        write!(__f, "domestic_tsunami='{}'", self.domestic_tsunami.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "domestic_tsunami='{}'",
+            self.domestic_tsunami
+                .replace('\\', "\\\\")
+                .replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
         write!(__f, "points={:?}", self.points)?;
         write!(__f, ")")
     }
 }
 impl QuakeEvent {
-    pub fn __xlate_placeholder() -> Self { Self { key: String::new(), occurred_at: None, issue_time: None, issue_type: String::new(), hypocenter_name: String::new(), magnitude: None, depth_km: None, max_scale: 0i64, domestic_tsunami: String::new(), points: Vec::new() } }
-    pub fn new(key: String, occurred_at: Option<__XlateDatetime>, issue_time: Option<__XlateDatetime>, issue_type: String, hypocenter_name: String, magnitude: Option<f64>, depth_km: Option<i64>, max_scale: i64, domestic_tsunami: String, points: Vec<QuakePoint>) -> Self {
-        Self { key, occurred_at, issue_time, issue_type, hypocenter_name, magnitude, depth_km, max_scale, domestic_tsunami, points }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            key: String::new(),
+            occurred_at: None,
+            issue_time: None,
+            issue_type: String::new(),
+            hypocenter_name: String::new(),
+            magnitude: None,
+            depth_km: None,
+            max_scale: 0i64,
+            domestic_tsunami: String::new(),
+            points: Vec::new(),
+        }
+    }
+    pub fn new(
+        key: String,
+        occurred_at: Option<__XlateDatetime>,
+        issue_time: Option<__XlateDatetime>,
+        issue_type: String,
+        hypocenter_name: String,
+        magnitude: Option<f64>,
+        depth_km: Option<i64>,
+        max_scale: i64,
+        domestic_tsunami: String,
+        points: Vec<QuakePoint>,
+    ) -> Self {
+        Self {
+            key,
+            occurred_at,
+            issue_time,
+            issue_type,
+            hypocenter_name,
+            magnitude,
+            depth_km,
+            max_scale,
+            domestic_tsunami,
+            points,
+        }
     }
     pub fn level(&self) -> i64 {
-        __data_REPORT_LEVELS().get(&self.issue_type).cloned().unwrap_or(0)
+        __data_REPORT_LEVELS()
+            .get(&self.issue_type)
+            .cloned()
+            .unwrap_or(0)
     }
 }
 
@@ -1806,7 +2208,13 @@ pub fn best_reports(events: Vec<QuakeEvent>) -> HashMap<String, QuakeEvent> {
         if event.level() > current.clone().unwrap().level() {
             best.insert(event.key, event);
         } else if event.level() == current.clone().unwrap().level() {
-            if (event.issue_time).as_ref().is_some_and(|__x| true) || datetime.min.replace() >= (current.clone().unwrap().issue_time).as_ref().is_some_and(|__x| true) || datetime.min.replace() {
+            if (event.issue_time).as_ref().is_some_and(|__x| true)
+                || datetime.min.replace()
+                    >= (current.clone().unwrap().issue_time)
+                        .as_ref()
+                        .is_some_and(|__x| true)
+                || datetime.min.replace()
+            {
                 best.insert(event.key, event);
             }
         }
@@ -1814,22 +2222,121 @@ pub fn best_reports(events: Vec<QuakeEvent>) -> HashMap<String, QuakeEvent> {
     best
 }
 
-pub fn plan_posts(events: Vec<QuakeEvent>, state: &Value, now: __XlateDatetime, baseline: bool, fresh_window: __XlateTimedelta) -> (Vec<QuakeEvent>, Value) {
+pub fn plan_posts(
+    events: Vec<QuakeEvent>,
+    state: &Value,
+    now: __XlateDatetime,
+    baseline: bool,
+    fresh_window: __XlateTimedelta,
+) -> (Vec<QuakeEvent>, Value) {
     let mut best = best_reports(events);
-    let mut new_state = serde_json::Value::Object(state.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (key, value) = __comp_item.clone(); if (value.is_object()) { Some((key, (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone())) } else { None } }).collect::<serde_json::Map<_, _>>());
+    let mut new_state = serde_json::Value::Object(
+        state
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (key, value) = __comp_item.clone();
+                if (value.is_object()) {
+                    Some((
+                        key,
+                        (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone(),
+                    ))
+                } else {
+                    None
+                }
+            })
+            .collect::<serde_json::Map<_, _>>(),
+    );
     let mut posts: Vec<QuakeEvent> = Vec::<QuakeEvent>::new();
-    let mut ordered = { let __v = best.values().cloned().collect::<Vec<_>>().clone(); let __rev = false; let __kf = |__xlate_elem: QuakeEvent| { let e = __xlate_elem; (e.occurred_at).as_ref().is_some_and(|__x| true) || datetime.min.replace() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
+    let mut ordered = {
+        let __v = best.values().cloned().collect::<Vec<_>>().clone();
+        let __rev = false;
+        let __kf = |__xlate_elem: QuakeEvent| {
+            let e = __xlate_elem;
+            (e.occurred_at).as_ref().is_some_and(|__x| true) || datetime.min.replace()
+        };
+        let mut __d: Vec<_> = __v
+            .into_iter()
+            .map(|__x| (__kf(__x.clone()), __x))
+            .collect();
+        __d.sort_by(|__a, __b| {
+            let __o = __a
+                .0
+                .partial_cmp(&__b.0)
+                .unwrap_or(std::cmp::Ordering::Equal);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
+        __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
+    };
     for event in ordered {
-        let mut prev = { let __v = (__get(&new_state, &event.key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
-        let mut prev_level = if ({ let __v = &(__get(&prev, "level")); ((__v.is_boolean() || __v.is_i64() || __v.is_u64())) }) { (__get(&prev, "level")).clone() } else { serde_json::to_value(&(0)).unwrap() };
+        let mut prev = {
+            let __v = (__get(&new_state, &event.key)).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        let mut prev_level = if ({
+            let __v = &(__get(&prev, "level"));
+            (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+        }) {
+            (__get(&prev, "level")).clone()
+        } else {
+            serde_json::to_value(&(0)).unwrap()
+        };
         let mut prev_posted = __truthy(&(__get(&prev, "posted")));
         let mut fresh = event.issue_time.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Option<__XlateDatetime>\")) is unsupported") <= fresh_window && event.issue_time <= ((now ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0)));
-        let mut should_post = !(baseline) && !(prev_posted) && event.level() >= POST_LEVEL && __xlate_value_compare("<", &prev_level, &serde_json::to_value(&(POST_LEVEL)).unwrap()) && event.max_scale > 0 && fresh;
+        let mut should_post = !(baseline)
+            && !(prev_posted)
+            && event.level() >= POST_LEVEL
+            && __xlate_value_compare(
+                "<",
+                &prev_level,
+                &serde_json::to_value(&(POST_LEVEL)).unwrap(),
+            )
+            && event.max_scale > 0
+            && fresh;
         if should_post {
             posts.push(event.clone());
             prev_posted = true;
         }
-        new_state[event.key] = serde_json::to_value(&(serde_json::Value::Object(vec![(("level").to_string(), serde_json::to_value(&(std::cmp::max(prev_level, event.level()))).unwrap()), (("posted").to_string(), serde_json::to_value(&(prev_posted)).unwrap()), (("issue_time").to_string(), serde_json::to_value(&(if (event.issue_time).as_ref().is_some_and(|__x| true) { event.issue_time.isoformat() } else { __get_str(&prev, "issue_time", "") })).unwrap())].into_iter().collect()))).unwrap();
+        new_state[event.key] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("level").to_string(),
+                        serde_json::to_value(&(std::cmp::max(prev_level, event.level()))).unwrap(),
+                    ),
+                    (
+                        ("posted").to_string(),
+                        serde_json::to_value(&(prev_posted)).unwrap(),
+                    ),
+                    (
+                        ("issue_time").to_string(),
+                        serde_json::to_value(
+                            &(if (event.issue_time).as_ref().is_some_and(|__x| true) {
+                                event.issue_time.isoformat()
+                            } else {
+                                __get_str(&prev, "issue_time", "")
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
     }
     (posts, new_state)
 }
@@ -1837,20 +2344,30 @@ pub fn plan_posts(events: Vec<QuakeEvent>, state: &Value, now: __XlateDatetime, 
 pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) -> Value {
     let mut result = serde_json::Value::Object(vec![].into_iter().collect());
     for (key, value) in state.as_object().unwrap().iter() {
-        if !((value.is_object())) {
+        if !(value.is_object()) {
             continue;
         }
         let mut stamp = __get(&value, "issue_time");
         let mut when = ();
-        if __truthy(&({ let __v = ((stamp.is_string())).clone(); if __v { (stamp.as_str().unwrap().to_string()).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if __truthy(
+            &({
+                let __v = (stamp.is_string()).clone();
+                if __v {
+                    (stamp.as_str().unwrap().to_string()).clone()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_1: Option<Value> = None;
                 let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    when = __XlateDatetime::fromisoformat(&stamp.as_str().unwrap().to_string());
-                    None
-                }));
+                let __try_res_0 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                        when = __XlateDatetime::fromisoformat(&stamp.as_str().unwrap().to_string());
+                        None
+                    }));
                 match __try_res_0 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -1862,13 +2379,19 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "ValueError") {
-                                let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    when = ();
-                                    None
-                                }));
+                                let __h_res_3 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                                        when = ();
+                                        None
+                                    }),
+                                );
                                 match __h_res_3 {
-                                    Ok(__hr) => { __try_ret_1 = __hr; }
-                                    Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_2 = Some(__payload);
@@ -1897,30 +2420,98 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
 pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<String>, i64)> {
     let mut by_scale: HashMap<i64, Vec<QuakePoint>> = HashMap::new();
     for point in points {
-        by_scale.entry(point.scale).or_insert(vec![]).clone().push(point.clone());
+        by_scale
+            .entry(point.scale)
+            .or_insert(vec![])
+            .clone()
+            .push(point.clone());
     }
     if !(!(by_scale).is_empty()) {
         return Vec::<(i64, Vec<String>, i64)>::new();
     }
-    let mut top_scale = (by_scale).keys().cloned().collect::<Vec<_>>().into_iter().reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
+    let mut top_scale = (by_scale)
+        .keys()
+        .cloned()
+        .collect::<Vec<_>>()
+        .into_iter()
+        .reduce(|__a: i64, __b: i64| {
+            if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .unwrap_or_else(|| {
+            __xlate_raise("ValueError", "max() iterable argument is empty".to_string())
+        });
     let mut groups: Vec<(i64, Vec<String>, i64)> = Vec::<(i64, Vec<String>, i64)>::new();
-    for scale in { let mut __v = by_scale.clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
-        let mut members = by_scale.get(&scale).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", scale))).clone();
+    for scale in {
+        let mut __v = by_scale.clone();
+        let __rev = true;
+        __v.sort_by(|__a, __b| {
+            let __o = __a.cmp(__b);
+            if __rev {
+                __o.reverse()
+            } else {
+                __o
+            }
+        });
+        __v
+    } {
+        let mut members = by_scale
+            .get(&scale)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", scale)))
+            .clone();
         let mut names: Vec<String> = Vec::<String>::new();
-        let mut seen: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
+        let mut seen: HashSet<String> = {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
         for point in members {
             let mut name: String = String::new();
             if point.is_area || scale == top_scale {
-                name = { let __v = (point.addr).clone(); if !(__v).is_empty() { __v } else { point.pref } };
+                name = {
+                    let __v = (point.addr).clone();
+                    if !(__v).is_empty() {
+                        __v
+                    } else {
+                        point.pref
+                    }
+                };
             } else {
-                name = { let __v = (point.pref).clone(); if !(__v).is_empty() { __v } else { point.addr } };
+                name = {
+                    let __v = (point.pref).clone();
+                    if !(__v).is_empty() {
+                        __v
+                    } else {
+                        point.addr
+                    }
+                };
             }
-            if __truthy(&({ let __v = (name).clone(); if !(__v).is_empty() { serde_json::to_value(&(!seen.contains(&name))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
-                { seen.insert(name); };
+            if __truthy(
+                &({
+                    let __v = (name).clone();
+                    if !(__v).is_empty() {
+                        serde_json::to_value(&(!seen.contains(&name))).unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
+                {
+                    seen.insert(name);
+                };
                 names.push(name.clone());
             }
         }
-        groups.push((scale, __xlate_slice_vec(&names, None, Some(max_names as i64), None), ((names).len() as i64)));
+        groups.push((
+            scale,
+            __xlate_slice_vec(&names, None, Some(max_names as i64), None),
+            ((names).len() as i64),
+        ));
     }
     groups
 }

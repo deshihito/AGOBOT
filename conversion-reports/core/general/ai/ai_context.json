@@ -1,503 +1,493 @@
 {
- "rel_path": "core/general/ai/ai_context.py",
- "dotted": "core.general.ai.ai_context",
- "coverage": {
   "source": "core/general/ai/ai_context.py",
   "from": "python",
   "to": "rust",
-  "total": 1061,
-  "full": 957,
-  "partial": 55,
+  "total": 1058,
+  "full": 942,
+  "partial": 70,
   "unsupported": [
-   {
-    "src": "core/general/ai/ai_context.py:11:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `ipaddress` has no Rust mapping"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:14:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `socket` has no Rust mapping"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:19:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `urllib.parse` has no Rust mapping"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:21:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `aiohttp` has no Rust mapping"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:22:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `aiohttp.abc` has no Rust mapping"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:94:19",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `urlsplit` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:95:20",
-    "node": "Slice",
-    "rule": "py-slice",
-    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:130:4",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (addr) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:134:13",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:140:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from AbstractResolver is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:163:12",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `urlsplit` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:171:4",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (port) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:177:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `lower` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:178:33",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `endswith` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:181:8",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `ipaddress.ip_address` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:195:8",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `bs4` has no Rust mapping"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:198:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `BeautifulSoup` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:199:23",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get_text` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:200:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:200:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `find` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:200:63",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:200:63",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `find` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:201:33",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:202:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `soup` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:203:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `decompose` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:204:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `find` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:204:32",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `find` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:205:22",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get_text` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:207:26",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get_text` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:222:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `re.search` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:224:26",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `decode` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:230:19",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `decode` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:240:8",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:270:32",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:296:8",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `pypdf` has no Rust mapping"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:297:74",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `PdfReader` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:297:36",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `extract_text` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:305:16",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:305:16",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `aiohttp.TCPConnector` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:307:4",
-    "node": "AsyncWith",
-    "rule": null,
-    "reason": "statement AsyncWith is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:329:73",
-    "node": "Slice",
-    "rule": "py-slice",
-    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:334:12",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `astimezone` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:334:12",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `strftime` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:343:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `permissions_for` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:345:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `permissions_for` has no rule"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:354:4",
-    "node": "AsyncFor",
-    "rule": null,
-    "reason": "statement AsyncFor is not supported in v1"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:367:10",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:371:32",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:375:25",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `fetch_message` has no rule"
-   }
+    {
+      "src": "core/general/ai/ai_context.py:11:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `ipaddress` has no Rust mapping"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:14:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `socket` has no Rust mapping"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:19:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `urllib.parse` has no Rust mapping"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:21:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `aiohttp` has no Rust mapping"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:22:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `aiohttp.abc` has no Rust mapping"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:94:19",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `urlsplit` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:95:20",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:130:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (addr) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:134:13",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:140:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from AbstractResolver is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:163:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `urlsplit` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:171:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (port) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:177:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `lower` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:178:33",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `endswith` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:181:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `ipaddress.ip_address` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:195:8",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `bs4` has no Rust mapping"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:198:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `BeautifulSoup` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:199:23",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_text` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:200:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:200:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:200:63",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:200:63",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:201:33",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:202:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `soup` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:203:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `decompose` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:204:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:204:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `find` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:205:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_text` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:207:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get_text` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:222:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `re.search` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:224:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `decode` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:230:19",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `decode` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:240:8",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:270:32",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:296:8",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `pypdf` has no Rust mapping"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:297:74",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `PdfReader` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:297:36",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `extract_text` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:305:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:305:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `aiohttp.TCPConnector` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:307:4",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:334:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `astimezone` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:334:12",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strftime` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:343:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `permissions_for` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:345:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `permissions_for` has no rule"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:354:4",
+      "node": "AsyncFor",
+      "rule": null,
+      "reason": "statement AsyncFor is not supported in v1"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:375:25",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `fetch_message` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/ai/ai_context.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:12:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:13:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:16:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:17:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `io` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:24:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:28:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `MAX_FETCH_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:32:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `ALLOWED_PORTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:32:16",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:40:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:42:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `TEXT_TYPES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:42:13",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:53:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `_URL_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:53:10",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:54:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `_HISTORY_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:54:14",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:55:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `_NOLINK_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:55:13",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:93:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:120:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:164:27",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:202:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:226:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:233:11",
-    "node": "MethodCall",
-    "rule": "py-bytes-method",
-    "reason": "invalid-sequence grouping for errors='replace' may differ from CPython"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:289:8",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:325:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:396:12",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:402:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:403:12",
-    "node": "MethodCall",
-    "rule": "py-stdlib-logging",
-    "reason": "logging % args modelled with format!"
-   },
-   {
-    "src": "core/general/ai/ai_context.py:405:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   }
+    {
+      "src": "core/general/ai/ai_context.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:24:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:28:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `MAX_FETCH_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:32:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ALLOWED_PORTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:32:16",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:40:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:42:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `TEXT_TYPES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:42:13",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:53:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_URL_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:53:10",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:54:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_HISTORY_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:54:14",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:55:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `_NOLINK_RE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:55:13",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:93:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:120:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:164:27",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:202:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:226:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:233:11",
+      "node": "MethodCall",
+      "rule": "py-bytes-method",
+      "reason": "invalid-sequence grouping for errors='replace' may differ from CPython"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:289:8",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:325:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:329:73",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a dynamic Value (array/string only)"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:371:32",
+      "node": "Call",
+      "rule": "py-getattr",
+      "reason": "hasattr on Value modelled as object key presence"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:396:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:402:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:403:12",
+      "node": "MethodCall",
+      "rule": "py-stdlib-logging",
+      "reason": "logging % args modelled with format!"
+    },
+    {
+      "src": "core/general/ai/ai_context.py:405:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

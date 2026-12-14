@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/exp/exp_board.py",
- "dotted": "core.general.exp.exp_board",
- "coverage": {
   "source": "core/general/exp/exp_board.py",
   "from": "python",
   "to": "rust",
@@ -9,241 +6,240 @@
   "full": 256,
   "partial": 7,
   "unsupported": [
-   {
-    "src": "core/general/exp/exp_board.py:15:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:16:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): draw_bar, fit_text, render_leaderboard_png"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:20:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _font, _text_w"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:23:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `exp` has unresolved symbol(s): _as_int"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:42:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_row_from` has unannotated parameter(s): user_id"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:72:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `build_rows` has unannotated parameter(s): guild_id"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:129:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `find_rank` has unannotated parameter(s): user_id"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:141:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `rival_info` has unannotated parameter(s): user_id"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:165:71",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:173:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `render_board_png` has unannotated parameter(s): highlight_user_id"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:214:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:222:10",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL Image.new is unsupported (size shape not proven)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:225:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:227:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:230:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL Image.paste is unsupported (box shape not proven)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:233:16",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `_font` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:234:12",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `fit_text` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:235:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:237:14",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `_font` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:238:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:239:17",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `_font` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:240:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:248:17",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `_font` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:249:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `_font` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:252:8",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:253:8",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `draw_bar` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:255:14",
-    "node": "JoinedStr",
-    "rule": "py-fstring",
-    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:255:14",
-    "node": "JoinedStr",
-    "rule": "py-fstring",
-    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:256:8",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:260:16",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `_font` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:263:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   }
+    {
+      "src": "core/general/exp/exp_board.py:15:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:16:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.leaderboard_image` has unresolved symbol(s): draw_bar, fit_text, render_leaderboard_png"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:20:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _font, _text_w"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:23:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `exp` has unresolved symbol(s): _as_int"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:42:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_row_from` has unannotated parameter(s): user_id"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:72:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `build_rows` has unannotated parameter(s): guild_id"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:129:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `find_rank` has unannotated parameter(s): user_id"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:141:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `rival_info` has unannotated parameter(s): user_id"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:165:71",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:173:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `render_board_png` has unannotated parameter(s): highlight_user_id"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:214:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `render_cached` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:222:10",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.new is unsupported (size shape not proven)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:225:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:227:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:230:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL Image.paste is unsupported (box shape not proven)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:233:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:234:12",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `fit_text` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:235:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:237:14",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:238:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:239:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:240:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:248:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:249:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:252:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:253:8",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `draw_bar` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:255:14",
+      "node": "JoinedStr",
+      "rule": "py-fstring",
+      "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:255:14",
+      "node": "JoinedStr",
+      "rule": "py-fstring",
+      "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:256:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:260:16",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:263:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/exp/exp_board.py:11:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `io` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:13:0",
-    "node": "Import",
-    "rule": "py-pil",
-    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:121:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `paginate` inferred as `(Vec<Value>, i64, i64)`"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:162:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:220:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_render_card` inferred from same-module call sites/defaults: user_id: i64, name: String, avatar_bytes: Option<Vec<u8>>, chat_exp: i64, vc_exp: i64, server_rank: Option<i64>, global_rank: Option<i64>"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:251:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/exp/exp_board.py:267:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-   }
+    {
+      "src": "core/general/exp/exp_board.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:13:0",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:121:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `paginate` inferred as `(Vec<Value>, i64, i64)`"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:162:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:220:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_render_card` inferred from same-module call sites/defaults: user_id: i64, name: String, avatar_bytes: Option<Vec<u8>>, chat_exp: i64, vc_exp: i64, server_rank: Option<i64>, global_rank: Option<i64>"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:251:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/exp/exp_board.py:267:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_worldbox_economy.py",
- "dotted": "tests.test_worldbox_economy",
- "coverage": {
   "source": "tests/test_worldbox_economy.py",
   "from": "python",
   "to": "rust",
@@ -9,735 +6,734 @@
   "full": 4127,
   "partial": 86,
   "unsupported": [
-   {
-    "src": "tests/test_worldbox_economy.py:33:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `load_one` has unannotated parameter(s): key"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:36:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `set` has unannotated parameter(s): key, value"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:42:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `delete` has unannotated parameter(s): key"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:63:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, create_with"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:82:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_transfer_atomic` has unannotated parameter(s): sender_id, receiver_id, amount"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:110:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `refund_house` has unannotated parameter(s): breakdown"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:131:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:134:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `read_balance` has unannotated parameter(s): user_id"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:474:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:562:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:708:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:713:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `read_balance` has unannotated parameter(s): user_id"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:908:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:909:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:910:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:929:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:931:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:948:38",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `FlakyWorker` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:957:18",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:962:14",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:967:16",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:968:17",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:972:16",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `set` has no rule"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:976:18",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `wait` has no rule"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:978:38",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `Worker` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:980:14",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:981:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:982:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `set` has no rule"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:983:31",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `wait` has no rule"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:983:14",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:1046:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `load_all` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:1050:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `load_matching` has unannotated parameter(s): match"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:1057:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `delete` has unannotated parameter(s): key"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:1067:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `set` has unannotated parameter(s): key, value"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:1083:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:1131:8",
-    "node": "Try",
-    "rule": "py-try-await",
-    "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:1140:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   }
+    {
+      "src": "tests/test_worldbox_economy.py:33:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `load_one` has unannotated parameter(s): key"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:36:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `set` has unannotated parameter(s): key, value"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:42:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `delete` has unannotated parameter(s): key"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:63:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, create_with"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:82:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_transfer_atomic` has unannotated parameter(s): sender_id, receiver_id, amount"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:110:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `refund_house` has unannotated parameter(s): breakdown"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:131:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:134:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `read_balance` has unannotated parameter(s): user_id"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:474:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:562:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:708:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:713:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `read_balance` has unannotated parameter(s): user_id"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:908:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:909:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:910:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:929:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:931:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:948:38",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `FlakyWorker` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:957:18",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:962:14",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:967:16",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:968:17",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:972:16",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set` has no rule"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:976:18",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `wait` has no rule"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:978:38",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `Worker` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:980:14",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:981:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:982:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `set` has no rule"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:983:31",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `wait` has no rule"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:983:14",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:1046:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `load_all` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:1050:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `load_matching` has unannotated parameter(s): match"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:1057:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `delete` has unannotated parameter(s): key"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:1067:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `set` has unannotated parameter(s): key, value"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:1083:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:1131:8",
+      "node": "Try",
+      "rule": "py-try-await",
+      "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:1140:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_worldbox_economy.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:25:47",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:28:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `load_all` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:54:4",
-    "node": "Assign",
-    "rule": "py-class-var",
-    "reason": "class variable lowered to a lazily initialised static; access clones the value"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:54:19",
-    "node": "Call",
-    "rule": "py-builtin-object",
-    "reason": "object() sentinel with identity equality; repr address differs"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:57:40",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:102:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `pay_house` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:114:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `add_loss` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:150:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `add_op` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:162:8",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict mutation on a Value receiver is not aliased"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:166:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `record` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:178:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:188:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:375:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `add_transfer` inferred as `Value`"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:390:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:424:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `add_steal` inferred as `Value`"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:471:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `gamble_op` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:473:8",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict mutation on a Value receiver is not aliased"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:558:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `gamble_op` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:561:8",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict mutation on a Value receiver is not aliased"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:602:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:729:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `add_op` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:741:8",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict mutation on a Value receiver is not aliased"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:754:40",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:760:40",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:855:45",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:860:45",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:937:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:942:12",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `poll_once` inferred as `i64`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:965:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:971:12",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `poll_once` inferred as `i64`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:1097:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `add_op` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_worldbox_economy.py:1109:8",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict mutation on a Value receiver is not aliased"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   }
+    {
+      "src": "tests/test_worldbox_economy.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:25:47",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:28:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `load_all` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:54:4",
+      "node": "Assign",
+      "rule": "py-class-var",
+      "reason": "class variable lowered to a lazily initialised static; access clones the value"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:54:19",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:57:40",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:102:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `pay_house` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:114:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `add_loss` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:150:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `add_op` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:162:8",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:166:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `record` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:178:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:188:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:375:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `add_transfer` inferred as `Value`"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:390:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:424:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `add_steal` inferred as `Value`"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:471:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `gamble_op` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:473:8",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:558:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `gamble_op` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:561:8",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:602:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:729:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `add_op` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:741:8",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:754:40",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:760:40",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:855:45",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:860:45",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:937:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:942:12",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `poll_once` inferred as `i64`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:965:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:971:12",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `poll_once` inferred as `i64`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:1097:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `add_op` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_worldbox_economy.py:1109:8",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

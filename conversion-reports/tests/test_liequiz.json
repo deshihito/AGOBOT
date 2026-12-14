@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_liequiz.py",
- "dotted": "tests.test_liequiz",
- "coverage": {
   "source": "tests/test_liequiz.py",
   "from": "python",
   "to": "rust",
@@ -10,31 +7,30 @@
   "partial": 3,
   "unsupported": [],
   "partial_notes": [
-   {
-    "src": "tests/test_liequiz.py:2:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_liequiz.py:34:20",
-    "node": "Call",
-    "rule": "py-builtin-next",
-    "reason": "next() modelled on a cloned iterator snapshot"
-   },
-   {
-    "src": "tests/test_liequiz.py:35:20",
-    "node": "Call",
-    "rule": "py-builtin-next",
-    "reason": "next() modelled on a cloned iterator snapshot"
-   }
+    {
+      "src": "tests/test_liequiz.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_liequiz.py:34:20",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_liequiz.py:35:20",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

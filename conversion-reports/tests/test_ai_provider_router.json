@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_ai_provider_router.py",
- "dotted": "tests.test_ai_provider_router",
- "coverage": {
   "source": "tests/test_ai_provider_router.py",
   "from": "python",
   "to": "rust",
@@ -9,261 +6,260 @@
   "full": 706,
   "partial": 16,
   "unsupported": [
-   {
-    "src": "tests/test_ai_provider_router.py:9:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `aiohttp` has no Rust mapping"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:16:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `first` has unannotated parameter(s): request"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:20:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `second` has unannotated parameter(s): request"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:24:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `kios_models` has unannotated parameter(s): request"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:31:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `apinex_models` has unannotated parameter(s): request"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:39:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `numes_models` has unannotated parameter(s): request"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:55:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `Application` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:56:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_post` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:57:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_post` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:58:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_get` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:59:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_post` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:60:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_get` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:61:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_post` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:62:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_get` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:63:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add_post` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:64:22",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `AppRunner` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:65:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `setup` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:66:15",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `TCPSite` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:67:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `start` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:68:15",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `getsockname` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:84:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `cleanup` has no rule"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:118:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `fail_first` has unannotated parameter(s): route, supplied_messages, max_tokens"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:123:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:126:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:127:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   }
+    {
+      "src": "tests/test_ai_provider_router.py:9:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `aiohttp` has no Rust mapping"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:16:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `first` has unannotated parameter(s): request"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:20:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `second` has unannotated parameter(s): request"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:24:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `kios_models` has unannotated parameter(s): request"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:31:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `apinex_models` has unannotated parameter(s): request"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:39:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `numes_models` has unannotated parameter(s): request"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:55:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `Application` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:56:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_post` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:57:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_post` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:58:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_get` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:59:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_post` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:60:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_get` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:61:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_post` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:62:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_get` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:63:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add_post` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:64:22",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `AppRunner` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:65:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `setup` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:66:15",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `TCPSite` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:67:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `start` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:68:15",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `getsockname` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:84:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `cleanup` has no rule"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:118:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fail_first` has unannotated parameter(s): route, supplied_messages, max_tokens"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:123:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:126:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:127:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_ai_provider_router.py:4:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:5:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:91:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:92:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:94:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:97:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:108:20",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:112:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:141:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:144:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:169:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:174:19",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:196:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:200:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:203:18",
-    "node": "Call",
-    "rule": "py-builtin-next",
-    "reason": "next() modelled on a cloned iterator snapshot"
-   },
-   {
-    "src": "tests/test_ai_provider_router.py:238:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   }
+    {
+      "src": "tests/test_ai_provider_router.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:91:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:92:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:94:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:97:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:108:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:112:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:141:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:144:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:169:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:174:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:196:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:200:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:203:18",
+      "node": "Call",
+      "rule": "py-builtin-next",
+      "reason": "next() modelled on a cloned iterator snapshot"
+    },
+    {
+      "src": "tests/test_ai_provider_router.py:238:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

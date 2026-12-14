@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/mendou/__init__.py",
- "dotted": "core.game.mendou",
- "coverage": {
   "source": "core/game/mendou/__init__.py",
   "from": "python",
   "to": "rust",
@@ -13,5 +10,4 @@
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": []
- }
 }

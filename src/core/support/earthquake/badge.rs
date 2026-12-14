@@ -9,11 +9,18 @@ use std::path::PathBuf;
 
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -39,7 +46,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -48,17 +58,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -68,7 +90,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -78,8 +103,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -94,10 +120,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -128,7 +162,11 @@ struct __XlateImage(std::rc::Rc<std::cell::RefCell<__XlateImageInner>>);
 impl std::fmt::Debug for __XlateImage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let im = self.0.borrow();
-        write!(f, "<PIL.Image.Image mode={} size={}x{} px={:?}>", im.mode, im.w, im.h, im.px)
+        write!(
+            f,
+            "<PIL.Image.Image mode={} size={}x{} px={:?}>",
+            im.mode, im.w, im.h, im.px
+        )
     }
 }
 #[derive(Clone, Debug)]
@@ -152,7 +190,11 @@ fn __pil_named_color(name: &str) -> Option<(u8, u8, u8)> {
     if let Some(hex) = lower.strip_prefix('#') {
         if hex.len() == 6 {
             if let Ok(v) = u32::from_str_radix(hex, 16) {
-                return Some((((v >> 16) & 255) as u8, ((v >> 8) & 255) as u8, (v & 255) as u8));
+                return Some((
+                    ((v >> 16) & 255) as u8,
+                    ((v >> 8) & 255) as u8,
+                    (v & 255) as u8,
+                ));
             }
         }
         if hex.len() == 3 {
@@ -196,7 +238,9 @@ impl __XlatePilColor {
             __XlatePilColor::Name(name) => {
                 let (r, g, b) = match __pil_named_color(name) {
                     Some(c) => c,
-                    None => __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name)),
+                    None => {
+                        __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name))
+                    }
                 };
                 match mode {
                     "L" => vec![__pil_l_of(r, g, b)],
@@ -210,7 +254,13 @@ impl __XlatePilColor {
                 // value, clamped per channel by masking.
                 let bytes = (*v as u32).to_le_bytes();
                 match mode {
-                    "L" => vec![if *v > 255 { 255 } else if *v < 0 { 0 } else { *v as u8 }],
+                    "L" => vec![if *v > 255 {
+                        255
+                    } else if *v < 0 {
+                        0
+                    } else {
+                        *v as u8
+                    }],
                     _ => bytes[..ch].to_vec(),
                 }
             }
@@ -221,7 +271,10 @@ impl __XlatePilColor {
                     _ => vals.len() == 1 || vals.len() == 3 || vals.len() == 4,
                 };
                 if !ok {
-                    __xlate_raise("TypeError", "color must be int or tuple of matching length".to_string());
+                    __xlate_raise(
+                        "TypeError",
+                        "color must be int or tuple of matching length".to_string(),
+                    );
                 }
                 let mut out: Vec<u8> = vals.iter().map(|v| (*v).clamp(0, 255) as u8).collect();
                 if mode == "RGBA" && out.len() == 3 {
@@ -247,22 +300,26 @@ impl __XlateImage {
         for _ in 0..(w * h) {
             px.extend_from_slice(&px0);
         }
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
-            mode: mode.to_string(),
-            w,
-            h,
-            px,
-            format: None,
-        })))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
     }
     fn from_inner(mode: &str, w: i64, h: i64, px: Vec<u8>) -> Self {
-        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(__XlateImageInner {
-            mode: mode.to_string(),
-            w,
-            h,
-            px,
-            format: None,
-        })))
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
     }
     fn mode(&self) -> String {
         self.0.borrow().mode.clone()
@@ -344,7 +401,10 @@ impl __XlateImage {
                 }
                 "RGB" => out.extend_from_slice(&[r, g, b]),
                 "RGBA" => out.extend_from_slice(&[r, g, b, a]),
-                _ => __xlate_raise("ValueError", format!("conversion from {} to {} not supported", im.mode, mode)),
+                _ => __xlate_raise(
+                    "ValueError",
+                    format!("conversion from {} to {} not supported", im.mode, mode),
+                ),
             }
         }
         __XlateImage::from_inner(mode, im.w, im.h, out)
@@ -372,7 +432,11 @@ impl __XlateImage {
         // source must already match, except L/RGB/RGBA promotion
         // through convert is pixel-identical for the proven modes).
         let dst_mode = self.mode();
-        let src_c = if src.mode() == dst_mode { src.copy() } else { src.convert(&dst_mode) };
+        let src_c = if src.mode() == dst_mode {
+            src.copy()
+        } else {
+            src.convert(&dst_mode)
+        };
         let (sw, sh) = src_c.size();
         if let Some(m) = mask {
             if m.size() != (sw, sh) {
@@ -401,7 +465,11 @@ impl __XlateImage {
                     Some((mw, _mh, mpx, mch)) => {
                         // Mask value: L band, or alpha band of LA/RGBA.
                         let mi = ((sy * mw + sx) as usize) * mch;
-                        let mv = if *mch == 1 { mpx[mi] } else { mpx[mi + mch - 1] } as u32;
+                        let mv = if *mch == 1 {
+                            mpx[mi]
+                        } else {
+                            mpx[mi + mch - 1]
+                        } as u32;
                         for c in 0..ch {
                             let s = src_px[si + c] as u32;
                             let d = im.px[di + c] as u32;
@@ -510,7 +578,11 @@ impl __XlateImage {
             for &byte in data {
                 crc ^= byte as u32;
                 for _ in 0..8 {
-                    crc = if crc & 1 != 0 { (crc >> 1) ^ 0xedb88320 } else { crc >> 1 };
+                    crc = if crc & 1 != 0 {
+                        (crc >> 1) ^ 0xedb88320
+                    } else {
+                        crc >> 1
+                    };
                 }
             }
             !crc
@@ -558,7 +630,10 @@ fn __pil_merge(mode: &str, bands: Vec<__XlateImage>) -> __XlateImage {
         __xlate_raise("ValueError", "band count does not match mode".to_string());
     }
     let (w, h) = bands[0].size();
-    let band_px: Vec<Vec<u8>> = bands.iter().map(|b| b.convert("L").0.borrow().px.clone()).collect();
+    let band_px: Vec<Vec<u8>> = bands
+        .iter()
+        .map(|b| b.convert("L").0.borrow().px.clone())
+        .collect();
     let mut px = vec![0u8; (w * h) as usize * ch];
     for n in 0..(w * h) as usize {
         for c in 0..ch {
@@ -572,7 +647,12 @@ fn __pil_difference(a: &__XlateImage, b: &__XlateImage) -> __XlateImage {
     if ai.mode != bi.mode || ai.w != bi.w || ai.h != bi.h {
         __xlate_raise("ValueError", "images do not match".to_string());
     }
-    let px: Vec<u8> = ai.px.iter().zip(bi.px.iter()).map(|(&x, &y)| x.abs_diff(y)).collect();
+    let px: Vec<u8> = ai
+        .px
+        .iter()
+        .zip(bi.px.iter())
+        .map(|(&x, &y)| x.abs_diff(y))
+        .collect();
     __XlateImage::from_inner(&ai.mode.clone(), ai.w, ai.h, px)
 }
 fn __pil_mirror(a: &__XlateImage) -> __XlateImage {
@@ -619,12 +699,27 @@ impl __XlateImageDraw {
         let i = ((y * im.w + x) as usize) * ch;
         im.px[i..i + ch].copy_from_slice(color);
     }
-    fn rectangle(&self, x0: i64, y0: i64, x1: i64, y1: i64, fill: Option<__XlatePilColor>, outline: Option<__XlatePilColor>, width: i64) {
+    fn rectangle(
+        &self,
+        x0: i64,
+        y0: i64,
+        x1: i64,
+        y1: i64,
+        fill: Option<__XlatePilColor>,
+        outline: Option<__XlatePilColor>,
+        width: i64,
+    ) {
         if x1 < x0 {
-            __xlate_raise("ValueError", "x1 must be greater than or equal to x0".to_string());
+            __xlate_raise(
+                "ValueError",
+                "x1 must be greater than or equal to x0".to_string(),
+            );
         }
         if y1 < y0 {
-            __xlate_raise("ValueError", "y1 must be greater than or equal to y0".to_string());
+            __xlate_raise(
+                "ValueError",
+                "y1 must be greater than or equal to y0".to_string(),
+            );
         }
         let mode = self.img.mode();
         if let Some(f) = &fill {
@@ -691,89 +786,156 @@ impl __XlateImageDraw {
 }
 
 #[derive(Clone, Debug, Default)]
-struct __XlateStringIO { buf: Vec<char>, pos: usize }
+struct __XlateStringIO {
+    buf: Vec<char>,
+    pos: usize,
+}
 impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self { Self { buf: init.as_ref().chars().collect(), pos: 0 } }
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().chars().collect(),
+            pos: 0,
+        }
+    }
     fn write(&mut self, s: impl AsRef<str>) -> i64 {
         let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() { return 0; }
-        if self.pos > self.buf.len() { self.buf.resize(self.pos, '\0'); }
+        if chars.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, '\0');
+        }
         for ch in &chars {
-            if self.pos < self.buf.len() { self.buf[self.pos] = *ch; } else { self.buf.push(*ch); }
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = *ch;
+            } else {
+                self.buf.push(*ch);
+            }
             self.pos += 1;
         }
         chars.len() as i64
     }
-    fn getvalue(&self) -> String { self.buf.iter().collect() }
+    fn getvalue(&self) -> String {
+        self.buf.iter().collect()
+    }
     fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() { return String::new(); }
+        if self.pos >= self.buf.len() {
+            return String::new();
+        }
         let out: String = self.buf[self.pos..].iter().collect();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> String {
-        if n < 0 { return self.read(); }
-        if n == 0 || self.pos >= self.buf.len() { return String::new(); }
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return String::new();
+        }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out: String = self.buf[self.pos..end].iter().collect();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 { self.pos as i64 }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
             None => self.pos,
         };
-        if target < self.buf.len() { self.buf.truncate(target); }
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
         target as i64
     }
 }
 #[derive(Clone, Debug, Default)]
-struct __XlateBytesIO { buf: Vec<u8>, pos: usize }
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
 impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self { Self { buf: init, pos: 0 } }
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
     fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() { return 0; }
-        if self.pos > self.buf.len() { self.buf.resize(self.pos, 0u8); }
+        if b.is_empty() {
+            return 0;
+        }
+        if self.pos > self.buf.len() {
+            self.buf.resize(self.pos, 0u8);
+        }
         for &byte in b {
-            if self.pos < self.buf.len() { self.buf[self.pos] = byte; } else { self.buf.push(byte); }
+            if self.pos < self.buf.len() {
+                self.buf[self.pos] = byte;
+            } else {
+                self.buf.push(byte);
+            }
             self.pos += 1;
         }
         b.len() as i64
     }
-    fn getvalue(&self) -> Vec<u8> { self.buf.clone() }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
     fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() { return Vec::new(); }
+        if self.pos >= self.buf.len() {
+            return Vec::new();
+        }
         let out = self.buf[self.pos..].to_vec();
         self.pos = self.buf.len();
         out
     }
     fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 { return self.read(); }
-        if n == 0 || self.pos >= self.buf.len() { return Vec::new(); }
+        if n < 0 {
+            return self.read();
+        }
+        if n == 0 || self.pos >= self.buf.len() {
+            return Vec::new();
+        }
         let end = self.pos.saturating_add(n as usize).min(self.buf.len());
         let out = self.buf[self.pos..end].to_vec();
         self.pos = end;
         out
     }
     fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 { __xlate_raise("ValueError", "negative seek position".to_string()); }
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
         self.pos = pos as usize;
         self.pos as i64
     }
-    fn tell(&self) -> i64 { self.pos as i64 }
+    fn tell(&self) -> i64 {
+        self.pos as i64
+    }
     fn truncate(&mut self, size: Option<i64>) -> i64 {
         let target = match size {
-            Some(sz) => { if sz < 0 { __xlate_raise("ValueError", "negative size value".to_string()); } sz as usize }
+            Some(sz) => {
+                if sz < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                sz as usize
+            }
             None => self.pos,
         };
-        if target < self.buf.len() { self.buf.truncate(target); }
+        if target < self.buf.len() {
+            self.buf.truncate(target);
+        }
         target as i64
     }
 }
@@ -790,7 +952,15 @@ impl __XlateBytesIO {
 
 pub fn __data__BOARD_FONT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| crate::core::game::hub::board_image::__data_FONT_PATH().parent().unwrap_or(std::path::Path::new("")).to_path_buf().join("assets").join("fonts").join("MPLUSRounded1c-Regular.ttf"))
+    DATA.get_or_init(|| {
+        crate::core::game::hub::board_image::__data_FONT_PATH()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("assets")
+            .join("fonts")
+            .join("MPLUSRounded1c-Regular.ttf")
+    })
 }
 
 pub const BADGE_SIZE: i64 = 480;
@@ -804,16 +974,43 @@ pub const BADGE_FILENAME: &str = "earthquake_badge.png";
 pub fn render_badge_png(max_scale: i64) -> Vec<u8> {
     let mut color = crate::core::support::earthquake::feed::scale_color(max_scale);
     let mut label = crate::core::support::earthquake::feed::scale_label(max_scale);
-    let mut dark = crate::core::support::earthquake::feed::__data_SCALE_DARK_TEXT().contains(&max_scale);
+    let mut dark =
+        crate::core::support::earthquake::feed::__data_SCALE_DARK_TEXT().contains(&max_scale);
     let mut ink = if dark { (27, 31, 42) } else { (255, 255, 255) };
     let mut sub_ink = if dark { (90, 96, 110) } else { (235, 238, 245) };
-    let mut image = __XlateImage::new("RGB", (BADGE_SIZE), (BADGE_SIZE), { let __pilcol_0 = color; __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2]) });
-    let mut draw = __XlateImageDraw { img: (image).clone() };
-    _centered(draw, __floordiv(BADGE_SIZE, 2), 84, "最大震度".to_string(), _font(56), sub_ink);
-    let mut label_size = if ((label).chars().count() as i64) <= 1 { 250 } else { 190 };
-    _centered(draw, __floordiv(BADGE_SIZE, 2), 168, label, _font(label_size), ink);
+    let mut image = __XlateImage::new("RGB", (BADGE_SIZE), (BADGE_SIZE), {
+        let __pilcol_0 = color;
+        __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
+    });
+    let mut draw = __XlateImageDraw {
+        img: (image).clone(),
+    };
+    _centered(
+        draw,
+        __floordiv(BADGE_SIZE, 2),
+        84,
+        "最大震度".to_string(),
+        _font(56),
+        sub_ink,
+    );
+    let mut label_size = if ((label).chars().count() as i64) <= 1 {
+        250
+    } else {
+        190
+    };
+    _centered(
+        draw,
+        __floordiv(BADGE_SIZE, 2),
+        168,
+        label,
+        _font(label_size),
+        ink,
+    );
     let mut buffer = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (image).png_bytes(); (buffer).write(&__pil_png); };
+    {
+        let __pil_png = (image).png_bytes();
+        (buffer).write(&__pil_png);
+    };
     buffer.getvalue()
 }
 

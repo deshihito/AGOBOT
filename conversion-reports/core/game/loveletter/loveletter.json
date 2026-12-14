@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/loveletter/loveletter.py",
- "dotted": "core.game.loveletter.loveletter",
- "coverage": {
   "source": "core/game/loveletter/loveletter.py",
   "from": "python",
   "to": "rust",
@@ -9,223 +6,222 @@
   "full": 450,
   "partial": 24,
   "unsupported": [
-   {
-    "src": "core/game/loveletter/loveletter.py:72:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `pop` has no rule"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:80:26",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `index` has no rule"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:91:4",
-    "node": "Function",
-    "rule": "py-class-data",
-    "reason": "method `current_cards` has unannotated parameter `player`"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:104:25",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `pop` has no rule"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:127:4",
-    "node": "Function",
-    "rule": "py-class-data",
-    "reason": "method `play` has unannotated parameter `target`"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:198:4",
-    "node": "Function",
-    "rule": "py-class-data",
-    "reason": "method `_eliminate` has unannotated parameter `player`"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:217:26",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `values` has no rule"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:217:22",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `max` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:217:26",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `values` has no rule"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:222:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `index` has no rule"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:226:34",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `index` has no rule"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:239:31",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `max` (no rule; not defined in this module)"
-   }
+    {
+      "src": "core/game/loveletter/loveletter.py:72:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `pop` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:80:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `index` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:91:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `current_cards` has unannotated parameter `player`"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:104:25",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `pop` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:127:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `play` has unannotated parameter `target`"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:198:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `_eliminate` has unannotated parameter `player`"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:217:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `values` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:217:22",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `max` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:217:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `values` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:222:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `index` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:226:34",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `index` has no rule"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:239:31",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `max` (no rule; not defined in this module)"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/loveletter/loveletter.py:22:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:36:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `NEEDS_TARGET` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:36:15",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:37:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `SELF_TARGET_OK` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:37:17",
-    "node": "SetLit",
-    "rule": "py-set",
-    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:45:11",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:50:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:56:26",
-    "node": "Call",
-    "rule": "py-stdlib-random",
-    "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:57:22",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:70:27",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:72:21",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:73:24",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:75:25",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:86:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `current` inferred as `Option<Value>`"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:89:28",
-    "node": "BinOp",
-    "rule": "py-binop-value",
-    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:99:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `begin_turn` inferred as `Option<Value>`"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:121:18",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:214:20",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:216:23",
-    "node": "DictComp",
-    "rule": "py-dictcomp",
-    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:218:24",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:233:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:237:18",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "core/game/loveletter/loveletter.py:242:20",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   }
+    {
+      "src": "core/game/loveletter/loveletter.py:22:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:36:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `NEEDS_TARGET` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:36:15",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:37:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `SELF_TARGET_OK` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:37:17",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:45:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:50:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:56:26",
+      "node": "Call",
+      "rule": "py-stdlib-random",
+      "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:57:22",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:70:27",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:72:21",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:73:24",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:75:25",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:86:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `current` inferred as `Option<Value>`"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:89:28",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:99:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `begin_turn` inferred as `Option<Value>`"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:121:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:214:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:216:23",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:218:24",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:233:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:237:18",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/loveletter/loveletter.py:242:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

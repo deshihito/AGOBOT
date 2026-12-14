@@ -25,7 +25,11 @@ fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -155,10 +159,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -179,10 +180,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -210,10 +208,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -224,11 +219,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -236,20 +227,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -264,19 +249,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -288,8 +268,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -328,14 +307,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -345,13 +318,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -362,16 +338,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -387,11 +357,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -413,9 +379,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -466,14 +430,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -481,9 +439,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -522,9 +478,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -536,10 +490,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -576,10 +527,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -626,12 +574,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -641,10 +608,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -677,38 +641,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -832,8 +782,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -910,7 +859,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -919,17 +871,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -939,7 +903,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -949,8 +916,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -965,10 +933,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -984,10 +960,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1082,7 +1066,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1102,11 +1090,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1126,11 +1115,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1185,7 +1175,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1223,7 +1216,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -1248,7 +1244,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1270,11 +1268,606 @@ pub fn __data_CATEGORIES() -> &'static Vec<Value> {
     DATA.get_or_init(|| vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("support")).unwrap()), (("label").to_string(), serde_json::to_value(&("サポート")).unwrap()), (("description").to_string(), serde_json::to_value(&("ヘルプ、サーバーをまたぐグローバルチャット、匿名のつぶやき、fujo statusなど、サーバー生活を便利にする機能です。")).unwrap()), (("guide").to_string(), serde_json::to_value(&("## はじめに\n`/help` でカテゴリごとのコマンド一覧を見られます。`/help command:` にコマンド名を入れると、そのコマンドの使い方だけを表示します。\n\n## グローバルチャット\nつないだチャンネルの発言が、ほかのサーバーの接続先へ届きます。チャンネルの接続・解除と荒らし対策（NG ワード・ブロック）は `/support` の「グローバルチャット」から設定します。通話のルームの作成・参加は `/vc` の「グローバルVCルーム」から行います。\n\n## 隠し機能: 今北産業\n会話の途中で「今北産業」と送ると、直近の会話を最大3行で要約します。")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("economy")).unwrap()), (("label").to_string(), serde_json::to_value(&("コイン")).unwrap()), (("description").to_string(), serde_json::to_value(&("サーバー共通のコイン（AGO）を稼ぎ、使い、増やすための機能です。")).unwrap()), (("guide").to_string(), serde_json::to_value(&("## コインのしくみ\nはじめて `/general` の「プレイヤー状況」を使うと 10 AGO もらえます。残高の確認、ほかの人への送金、保有ランキングは、すべて `/general` の「マネー」から行います。\n\n## コインの使い道\n「マネー」では、アゴトークンを市場で売買したり、アイテムや宝箱の売買、工房での生産と合成ができます。採掘や宝くじで増やすこともできますが、宝くじは外れると賭けた分を失います。ほかの人から盗む機能もありますが、失敗すると罰金があるので注意してください。\n\n## 数字当て\n`/game` の「数字当て」は 1〜3 の数字を当てるゲームです。当たると賭け額の 2.8 倍がもらえ、外れると 1.5 倍が引かれます。負けても残高がマイナスにならない額までしか賭けられません。")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("game")).unwrap()), (("label").to_string(), serde_json::to_value(&("パーティーゲーム")).unwrap()), (("description").to_string(), serde_json::to_value(&("人狼・ワードウルフ・UNO・ダウト・NGワード・お題しりとり・じゃんけん・Wordle・神経衰弱・ババ抜き・大富豪など、チャンネルのみんなで遊べるゲームです。")).unwrap()), (("guide").to_string(), serde_json::to_value(&("## 遊び方\nそれぞれのゲームのコマンドを実行すると参加者の募集が始まり、ボタンで参加できます。ルールは各コマンドの「ガイド」で確認できます。\n\n## 人数の目安\n人狼は 5 人以上、ワードウルフとダウトは 3 人以上、UNO は 2 人以上で遊べます。")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("voice")).unwrap()), (("label").to_string(), serde_json::to_value(&("ボイス・音楽")).unwrap()), (("description").to_string(), serde_json::to_value(&("ボイスチャンネルでの音楽再生と、録音・文字起こし・ボイスチェンジャー・他サーバーとの通話など、`/vc` の機能です。")).unwrap()), (("guide").to_string(), serde_json::to_value(&("## はじめに\n先に自分がボイスチャンネルに入ってから `/vc` を実行してください。音楽の再生は `/vc` の「音楽」にある音楽操作パネルから行い、URL・検索語・音声ファイルの再生、一時停止・キュー・音響設定・プレイリスト操作まで実行できます。パネルの自動再生を ON にすると、キューが尽きたときに VC にいる人のリクエスト履歴などから自動で曲を補充します。録音・やまびこ・文字起こし・カラオケ、ボイスチェンジャー、読み上げ、ランダム通話・グローバルVCも、すべて `/vc` のジャンルから選べます。\n\n## 注意\n音楽とボイスの機能は、どれも Bot の接続を 1 つ使います。ほかの機能が使用中のときは断られるので、`/vc` の「VC接続」にある「状態」で何が使っているかを確かめ、終わってから（または「退出」してから）実行してください。録音を始めると、チャンネルに「録音を開始しました」と表示されます。誰もいない状態が 3 分続くと Bot は自動で退出します。")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("fun")).unwrap()), (("label").to_string(), serde_json::to_value(&("おたのしみ・AI")).unwrap()), (("description").to_string(), serde_json::to_value(&("画像生成、AI との会話、チャンネルの雰囲気分析、検索リンク、暗算・ダンジョンなどのひとりで遊べる機能です。")).unwrap()), (("guide").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("admin")).unwrap()), (("label").to_string(), serde_json::to_value(&("サーバー管理")).unwrap()), (("description").to_string(), serde_json::to_value(&("認証パネル、メッセージの一括削除、ミュートなど、管理者向けの機能です。多くは管理用の権限が必要です。")).unwrap()), (("guide").to_string(), serde_json::to_value(&("## はじめに\nサーバー設定ウィザード（`/setup`）は廃止されました。グローバルチャットの接続・解除と荒らし対策は `/support` の「グローバルチャット」から設定できます。認証等は、既存の設定がある場合に限り引き続き動作します。")).unwrap())].into_iter().collect())])
 }
 
-pub const OPTIONAL_COMMANDS: &[(&str, &str)] = &[("/judge", "needle3 が入っている環境（ラズパイ）でだけ読み込まれる"), ("/game", "パーティーゲームの入口")];
+pub const OPTIONAL_COMMANDS: &[(&str, &str)] = &[
+    (
+        "/judge",
+        "needle3 が入っている環境（ラズパイ）でだけ読み込まれる",
+    ),
+    ("/game", "パーティーゲームの入口"),
+];
 
 pub fn __data_COMMAND_META() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![(("/help").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("support")).unwrap())].into_iter().collect())).clone()), (("!help").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("support")).unwrap()), (("summary").to_string(), serde_json::to_value(&("コマンドの一覧と使い方を表示します（詳しくは /help）")).unwrap()), (("options").to_string(), (serde_json::Value::Object(vec![(("command").to_string(), serde_json::to_value(&("使い方を見たいコマンド名")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("/support").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("support")).unwrap()), (("guild_only").to_string(), serde_json::to_value(&(true)).unwrap()), (("usage").to_string(), serde_json::to_value(&("/support（操作パネルを表示）")).unwrap())].into_iter().collect())).clone()), (("/quick").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("support")).unwrap()), (("summary").to_string(), serde_json::to_value(&("全機能から検索して直接実行します（クイックパレット）")).unwrap()), (("usage").to_string(), serde_json::to_value(&("/quick action:<機能名>")).unwrap()), (("options").to_string(), (serde_json::Value::Object(vec![(("action").to_string(), serde_json::to_value(&("実行する機能（入力すると候補が出ます）")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("/general").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("economy")).unwrap()), (("usage").to_string(), serde_json::to_value(&("/general（操作パネルを表示）")).unwrap())].into_iter().collect())).clone()), (("!coin").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("economy")).unwrap()), (("summary").to_string(), serde_json::to_value(&("管理者が自分の残高を直接設定します")).unwrap()), (("permissions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("bot_admin").to_string())])).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("/game").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("game")).unwrap())].into_iter().collect())).clone()), (("!doubt").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("game")).unwrap()), (("summary").to_string(), serde_json::to_value(&("ダウトの参加者を募集して始めます（3人以上）")).unwrap()), (("guild_only").to_string(), serde_json::to_value(&(true)).unwrap()), (("guide_key").to_string(), serde_json::to_value(&("doubt")).unwrap())].into_iter().collect())).clone()), (("/vc").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("voice")).unwrap()), (("usage").to_string(), serde_json::to_value(&("/vc（操作パネルを表示）")).unwrap())].into_iter().collect())).clone()), (("!ffversion").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("voice")).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("!gvcperm").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("voice")).unwrap()), (("summary").to_string(), serde_json::to_value(&("常設グローバルVCルームを作成します")).unwrap()), (("permissions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("bot_admin").to_string())])).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("/judge").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("fun")).unwrap())].into_iter().collect())).clone()), (("!ai").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("fun")).unwrap())].into_iter().collect())).clone()), (("!mood").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("fun")).unwrap()), (("summary").to_string(), serde_json::to_value(&("このチャンネルの直近3週間の雰囲気を AI が分析します")).unwrap())].into_iter().collect())).clone()), (("!ggrks").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("fun")).unwrap()), (("options").to_string(), (serde_json::Value::Object(vec![(("keyword").to_string(), serde_json::to_value(&("検索する言葉")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("!logs").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("admin")).unwrap()), (("summary").to_string(), serde_json::to_value(&("サーバー側のログを取得します")).unwrap()), (("permissions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("bot_admin").to_string())])).unwrap()), (("usage").to_string(), serde_json::to_value(&("!logs [行数] [重要度]")).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("!usage_stats").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("admin")).unwrap()), (("summary").to_string(), serde_json::to_value(&("コマンドと機能の利用統計を表示します")).unwrap()), (("permissions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("bot_admin").to_string())])).unwrap()), (("usage").to_string(), serde_json::to_value(&("!usage_stats [reset]")).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("!check_api").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("admin")).unwrap()), (("summary").to_string(), serde_json::to_value(&("入っているライブラリの一覧を表示します")).unwrap()), (("permissions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("bot_admin").to_string())])).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("!d1ping").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("admin")).unwrap()), (("summary").to_string(), serde_json::to_value(&("d1 サーバーの応答を確かめ、止まっていれば起動します")).unwrap()), (("permissions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("bot_admin").to_string())])).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("!all_stats").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("admin")).unwrap()), (("summary").to_string(), serde_json::to_value(&("Bot とサーバーの状態を表示します")).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("!wbstate").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("admin")).unwrap()), (("summary").to_string(), serde_json::to_value(&("プレイヤーの WORLD BOX 状態を表示します")).unwrap()), (("permissions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("bot_admin").to_string())])).unwrap()), (("usage").to_string(), serde_json::to_value(&("!wbstate <ユーザーID>")).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("!terminal").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("admin")).unwrap()), (("summary").to_string(), serde_json::to_value(&("持ち主専用の操作パネルを表示します")).unwrap()), (("permissions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("bot_admin").to_string())])).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("!guild").to_string(), (serde_json::Value::Object(vec![(("category").to_string(), serde_json::to_value(&("admin")).unwrap()), (("summary").to_string(), serde_json::to_value(&("Bot が入っているサーバーの一覧を表示します")).unwrap()), (("permissions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("bot_admin").to_string())])).unwrap()), (("hidden").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone())].into_iter().collect()))
+    DATA.get_or_init(|| {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("/help").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("category").to_string(),
+                            serde_json::to_value(&("support")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!help").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("support")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(
+                                    &("コマンドの一覧と使い方を表示します（詳しくは /help）"),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("options").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        ("command").to_string(),
+                                        serde_json::to_value(&("使い方を見たいコマンド名"))
+                                            .unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("/support").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("support")).unwrap(),
+                            ),
+                            (
+                                ("guild_only").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                            (
+                                ("usage").to_string(),
+                                serde_json::to_value(&("/support（操作パネルを表示）")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("/quick").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("support")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(
+                                    &("全機能から検索して直接実行します（クイックパレット）"),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("usage").to_string(),
+                                serde_json::to_value(&("/quick action:<機能名>")).unwrap(),
+                            ),
+                            (
+                                ("options").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        ("action").to_string(),
+                                        serde_json::to_value(
+                                            &("実行する機能（入力すると候補が出ます）"),
+                                        )
+                                        .unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("/general").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("economy")).unwrap(),
+                            ),
+                            (
+                                ("usage").to_string(),
+                                serde_json::to_value(&("/general（操作パネルを表示）")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!coin").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("economy")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(&("管理者が自分の残高を直接設定します"))
+                                    .unwrap(),
+                            ),
+                            (
+                                ("permissions").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("bot_admin").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("/game").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("category").to_string(),
+                            serde_json::to_value(&("game")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!doubt").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("game")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(
+                                    &("ダウトの参加者を募集して始めます（3人以上）"),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("guild_only").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                            (
+                                ("guide_key").to_string(),
+                                serde_json::to_value(&("doubt")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("/vc").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("voice")).unwrap(),
+                            ),
+                            (
+                                ("usage").to_string(),
+                                serde_json::to_value(&("/vc（操作パネルを表示）")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!ffversion").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("voice")).unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!gvcperm").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("voice")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(&("常設グローバルVCルームを作成します"))
+                                    .unwrap(),
+                            ),
+                            (
+                                ("permissions").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("bot_admin").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("/judge").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("category").to_string(),
+                            serde_json::to_value(&("fun")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!ai").to_string(),
+                    (serde_json::Value::Object(
+                        vec![(
+                            ("category").to_string(),
+                            serde_json::to_value(&("fun")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!mood").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("fun")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(
+                                    &("このチャンネルの直近3週間の雰囲気を AI が分析します"),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!ggrks").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("fun")).unwrap(),
+                            ),
+                            (
+                                ("options").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        ("keyword").to_string(),
+                                        serde_json::to_value(&("検索する言葉")).unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!logs").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("admin")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(&("サーバー側のログを取得します")).unwrap(),
+                            ),
+                            (
+                                ("permissions").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("bot_admin").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("usage").to_string(),
+                                serde_json::to_value(&("!logs [行数] [重要度]")).unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!usage_stats").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("admin")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(&("コマンドと機能の利用統計を表示します"))
+                                    .unwrap(),
+                            ),
+                            (
+                                ("permissions").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("bot_admin").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("usage").to_string(),
+                                serde_json::to_value(&("!usage_stats [reset]")).unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!check_api").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("admin")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(&("入っているライブラリの一覧を表示します"))
+                                    .unwrap(),
+                            ),
+                            (
+                                ("permissions").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("bot_admin").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!d1ping").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("admin")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(
+                                    &("d1 サーバーの応答を確かめ、止まっていれば起動します"),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("permissions").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("bot_admin").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!all_stats").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("admin")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(&("Bot とサーバーの状態を表示します"))
+                                    .unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!wbstate").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("admin")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(&("プレイヤーの WORLD BOX 状態を表示します"))
+                                    .unwrap(),
+                            ),
+                            (
+                                ("permissions").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("bot_admin").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("usage").to_string(),
+                                serde_json::to_value(&("!wbstate <ユーザーID>")).unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!terminal").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("admin")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(&("持ち主専用の操作パネルを表示します"))
+                                    .unwrap(),
+                            ),
+                            (
+                                ("permissions").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("bot_admin").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("!guild").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("category").to_string(),
+                                serde_json::to_value(&("admin")).unwrap(),
+                            ),
+                            (
+                                ("summary").to_string(),
+                                serde_json::to_value(
+                                    &("Bot が入っているサーバーの一覧を表示します"),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("permissions").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("bot_admin").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("hidden").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    })
 }
 
 pub fn game_guides() -> Value {
@@ -1282,10 +1875,11 @@ pub fn game_guides() -> Value {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<Value> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-            // project import `core.game.hub` resolved via crate::
-            None
-        }));
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                // project import `core.game.hub` resolved via crate::
+                None
+            }));
         match __try_res_0 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -1297,13 +1891,21 @@ pub fn game_guides() -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ImportError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                            return Some(serde_json::Value::Object(vec![].into_iter().collect()));
-                            None
-                        }));
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                return Some(serde_json::Value::Object(
+                                    vec![].into_iter().collect(),
+                                ));
+                                None
+                            },
+                        ));
                         match __h_res_3 {
-                            Ok(__hr) => { __try_ret_1 = __hr; }
-                            Err(__hp) => { __try_pend_2 = Some(__hp); }
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
                         }
                     } else {
                         __try_pend_2 = Some(__payload);
@@ -1320,21 +1922,50 @@ pub fn game_guides() -> Value {
             return __v;
         }
     }
-    { let __v = (getattr(module, "GAME_GUIDES", serde_json::Value::Object(vec![].into_iter().collect()))).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Object(vec![].into_iter().collect()) } }
+    {
+        let __v = (getattr(
+            module,
+            "GAME_GUIDES",
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        ))
+        .clone();
+        if __truthy(&(__v)) {
+            __v
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
 }
 
 pub fn resolve_guide(meta: &Value) -> Option<String> {
     if __truthy(&(__get(&meta, "guide"))) {
-        return Some(__str_of(&((meta).get("guide").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide"))).clone())));
+        return Some(__str_of(
+            &((meta)
+                .get("guide")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide")))
+                .clone()),
+        ));
     }
     let mut key = __get(&meta, "guide_key");
     if __truthy(&(key)) {
-        let mut guide = __get(&{ let __v = (__get(&game_guides(), key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, "guide");
+        let mut guide = __get(
+            &{
+                let __v = (__get(&game_guides(), key)).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            },
+            "guide",
+        );
         if __truthy(&(guide)) {
             return guide;
         }
     }
-    { None }
+    {
+        None
+    }
 }
 
 fn main() {}

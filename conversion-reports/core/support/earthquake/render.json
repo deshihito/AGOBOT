@@ -1,7 +1,4 @@
 {
- "rel_path": "core/support/earthquake/render.py",
- "dotted": "core.support.earthquake.render",
- "coverage": {
   "source": "core/support/earthquake/render.py",
   "from": "python",
   "to": "rust",
@@ -9,37 +6,36 @@
   "full": 225,
   "partial": 2,
   "unsupported": [
-   {
-    "src": "core/support/earthquake/render.py:26:11",
-    "node": "JoinedStr",
-    "rule": "py-fstring",
-    "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
-   },
-   {
-    "src": "core/support/earthquake/render.py:84:28",
-    "node": "Call",
-    "rule": "py-discord-ui",
-    "reason": "discord.ui.MediaGallery argument types are not provable"
-   }
+    {
+      "src": "core/support/earthquake/render.py:26:11",
+      "node": "JoinedStr",
+      "rule": "py-fstring",
+      "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
+    },
+    {
+      "src": "core/support/earthquake/render.py:84:28",
+      "node": "Call",
+      "rule": "py-discord-ui",
+      "reason": "discord.ui.MediaGallery argument types are not provable"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/support/earthquake/render.py:11:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/support/earthquake/render.py:54:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   }
+    {
+      "src": "core/support/earthquake/render.py:11:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/support/earthquake/render.py:54:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

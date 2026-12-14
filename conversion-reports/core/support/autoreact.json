@@ -1,7 +1,4 @@
 {
- "rel_path": "core/support/autoreact.py",
- "dotted": "core.support.autoreact",
- "coverage": {
   "source": "core/support/autoreact.py",
   "from": "python",
   "to": "rust",
@@ -9,79 +6,78 @@
   "full": 72,
   "partial": 4,
   "unsupported": [
-   {
-    "src": "core/support/autoreact.py:6:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup"
-   },
-   {
-    "src": "core/support/autoreact.py:8:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `binjou` has unresolved symbol(s): normalize_binjou_emoji"
-   },
-   {
-    "src": "core/support/autoreact.py:21:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `callback` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/support/autoreact.py:41:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `on_submit` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/support/autoreact.py:53:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `can_manage` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/support/autoreact.py:67:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `refresh` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/support/autoreact.py:71:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `configure` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/support/autoreact.py:78:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `save` has unannotated parameter(s): interaction"
-   }
+    {
+      "src": "core/support/autoreact.py:6:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup"
+    },
+    {
+      "src": "core/support/autoreact.py:8:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `binjou` has unresolved symbol(s): normalize_binjou_emoji"
+    },
+    {
+      "src": "core/support/autoreact.py:21:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `callback` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/autoreact.py:41:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `on_submit` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/autoreact.py:53:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `can_manage` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/autoreact.py:67:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `refresh` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/autoreact.py:71:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `configure` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/support/autoreact.py:78:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `save` has unannotated parameter(s): interaction"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/support/autoreact.py:5:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   },
-   {
-    "src": "core/support/autoreact.py:56:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `embed` inferred as `__XlateEmbed`"
-   },
-   {
-    "src": "core/support/autoreact.py:58:16",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   }
+    {
+      "src": "core/support/autoreact.py:5:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/support/autoreact.py:56:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `embed` inferred as `__XlateEmbed`"
+    },
+    {
+      "src": "core/support/autoreact.py:58:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

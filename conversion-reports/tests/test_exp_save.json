@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_exp_save.py",
- "dotted": "tests.test_exp_save",
- "coverage": {
   "source": "tests/test_exp_save.py",
   "from": "python",
   "to": "rust",
@@ -9,417 +6,416 @@
   "full": 509,
   "partial": 56,
   "unsupported": [
-   {
-    "src": "tests/test_exp_save.py:17:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
-   },
-   {
-    "src": "tests/test_exp_save.py:45:4",
-    "node": "Function",
-    "rule": "py-class-data",
-    "reason": "method `get_member` has unannotated parameter `user_id`"
-   },
-   {
-    "src": "tests/test_exp_save.py:50:10",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_exp_save.py:52:30",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `close` has no rule"
-   },
-   {
-    "src": "tests/test_exp_save.py:60:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_exp_save.py:123:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_exp_save.py:193:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_exp_save.py:202:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_exp_save.py:209:8",
-    "node": "With",
-    "rule": "py-stdlib-unittest",
-    "reason": "variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope"
-   },
-   {
-    "src": "tests/test_exp_save.py:211:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_exp_save.py:215:8",
-    "node": "With",
-    "rule": "py-stdlib-unittest",
-    "reason": "variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope"
-   },
-   {
-    "src": "tests/test_exp_save.py:217:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_exp_save.py:225:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_exp_save.py:231:12",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `get` has unannotated parameter(s): guild_id, section"
-   },
-   {
-    "src": "tests/test_exp_save.py:234:8",
-    "node": "With",
-    "rule": "py-stdlib-unittest",
-    "reason": "variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope"
-   },
-   {
-    "src": "tests/test_exp_save.py:236:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_exp_save.py:239:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_exp_save.py:275:12",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-   },
-   {
-    "src": "tests/test_exp_save.py:282:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_exp_save.py:283:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_exp_save.py:284:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   }
+    {
+      "src": "tests/test_exp_save.py:17:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
+    },
+    {
+      "src": "tests/test_exp_save.py:45:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `get_member` has unannotated parameter `user_id`"
+    },
+    {
+      "src": "tests/test_exp_save.py:50:10",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_exp_save.py:52:30",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `close` has no rule"
+    },
+    {
+      "src": "tests/test_exp_save.py:60:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_exp_save.py:123:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_exp_save.py:193:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_exp_save.py:202:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_exp_save.py:209:8",
+      "node": "With",
+      "rule": "py-stdlib-unittest",
+      "reason": "variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope"
+    },
+    {
+      "src": "tests/test_exp_save.py:211:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_exp_save.py:215:8",
+      "node": "With",
+      "rule": "py-stdlib-unittest",
+      "reason": "variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope"
+    },
+    {
+      "src": "tests/test_exp_save.py:217:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_exp_save.py:225:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_exp_save.py:231:12",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get` has unannotated parameter(s): guild_id, section"
+    },
+    {
+      "src": "tests/test_exp_save.py:234:8",
+      "node": "With",
+      "rule": "py-stdlib-unittest",
+      "reason": "variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope"
+    },
+    {
+      "src": "tests/test_exp_save.py:236:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_exp_save.py:239:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_exp_save.py:275:12",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
+    },
+    {
+      "src": "tests/test_exp_save.py:282:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_exp_save.py:283:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_exp_save.py:284:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_exp_save.py:7:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_exp_save.py:8:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_exp_save.py:9:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_exp_save.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_exp_save.py:11:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_exp_save.py:12:0",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_exp_save.py:22:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_user` inferred as `Value`"
-   },
-   {
-    "src": "tests/test_exp_save.py:30:4",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict mutation on a Value receiver is not aliased"
-   },
-   {
-    "src": "tests/test_exp_save.py:34:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "tests/test_exp_save.py:39:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "tests/test_exp_save.py:49:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_make_cog` inferred from same-module call sites/defaults: guilds: Vec<_FakeGuild>"
-   },
-   {
-    "src": "tests/test_exp_save.py:49:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_make_cog` inferred as `GeneralCog`"
-   },
-   {
-    "src": "tests/test_exp_save.py:50:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_exp_save.py:57:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_run_tick` inferred from same-module call sites/defaults: data: Value, guild: _FakeGuild"
-   },
-   {
-    "src": "tests/test_exp_save.py:57:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_run_tick` inferred as `__XlateMock`"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_exp_save.py:72:49",
-    "node": "Call",
-    "rule": "py-builtin-object",
-    "reason": "object() sentinel with identity equality; repr address differs"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_exp_save.py:86:49",
-    "node": "Call",
-    "rule": "py-builtin-object",
-    "reason": "object() sentinel with identity equality; repr address differs"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_exp_save.py:115:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_run_update` inferred from same-module call sites/defaults: data: Value, before_ch: Option<__XlateObject>, after_ch: Option<__XlateObject>"
-   },
-   {
-    "src": "tests/test_exp_save.py:115:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_run_update` inferred as `__XlateMock`"
-   },
-   {
-    "src": "tests/test_exp_save.py:118:17",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_exp_save.py:119:41",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_exp_save.py:121:17",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_exp_save.py:122:16",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_exp_save.py:134:53",
-    "node": "Call",
-    "rule": "py-builtin-object",
-    "reason": "object() sentinel with identity equality; repr address differs"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_exp_save.py:144:54",
-    "node": "Call",
-    "rule": "py-builtin-object",
-    "reason": "object() sentinel with identity equality; repr address differs"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_exp_save.py:155:54",
-    "node": "Call",
-    "rule": "py-builtin-object",
-    "reason": "object() sentinel with identity equality; repr address differs"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_exp_save.py:168:54",
-    "node": "Call",
-    "rule": "py-builtin-object",
-    "reason": "object() sentinel with identity equality; repr address differs"
-   },
-   {
-    "src": "tests/test_exp_save.py:181:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_make_store` inferred from same-module call sites/defaults: data: Value"
-   },
-   {
-    "src": "tests/test_exp_save.py:181:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_make_store` inferred as `GuildSettings`"
-   },
-   {
-    "src": "tests/test_exp_save.py:182:14",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_exp_save.py:224:16",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_exp_save.py:262:8",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_exp_save.py:262:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_exp_save.py:265:12",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_exp_save.py:268:12",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
-   }
+    {
+      "src": "tests/test_exp_save.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_exp_save.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_exp_save.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_exp_save.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_exp_save.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_exp_save.py:12:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_exp_save.py:22:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_user` inferred as `Value`"
+    },
+    {
+      "src": "tests/test_exp_save.py:30:4",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "tests/test_exp_save.py:34:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_exp_save.py:39:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_exp_save.py:49:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_make_cog` inferred from same-module call sites/defaults: guilds: Vec<_FakeGuild>"
+    },
+    {
+      "src": "tests/test_exp_save.py:49:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_make_cog` inferred as `GeneralCog`"
+    },
+    {
+      "src": "tests/test_exp_save.py:50:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_exp_save.py:57:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_run_tick` inferred from same-module call sites/defaults: data: Value, guild: _FakeGuild"
+    },
+    {
+      "src": "tests/test_exp_save.py:57:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_run_tick` inferred as `__XlateMock`"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_exp_save.py:72:49",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_exp_save.py:86:49",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_exp_save.py:115:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_run_update` inferred from same-module call sites/defaults: data: Value, before_ch: Option<__XlateObject>, after_ch: Option<__XlateObject>"
+    },
+    {
+      "src": "tests/test_exp_save.py:115:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_run_update` inferred as `__XlateMock`"
+    },
+    {
+      "src": "tests/test_exp_save.py:118:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_exp_save.py:119:41",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_exp_save.py:121:17",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_exp_save.py:122:16",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_exp_save.py:134:53",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_exp_save.py:144:54",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_exp_save.py:155:54",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_exp_save.py:168:54",
+      "node": "Call",
+      "rule": "py-builtin-object",
+      "reason": "object() sentinel with identity equality; repr address differs"
+    },
+    {
+      "src": "tests/test_exp_save.py:181:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_make_store` inferred from same-module call sites/defaults: data: Value"
+    },
+    {
+      "src": "tests/test_exp_save.py:181:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_make_store` inferred as `GuildSettings`"
+    },
+    {
+      "src": "tests/test_exp_save.py:182:14",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_exp_save.py:224:16",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_exp_save.py:262:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_exp_save.py:262:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_exp_save.py:265:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_exp_save.py:268:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

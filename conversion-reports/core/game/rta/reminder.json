@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/rta/reminder.py",
- "dotted": "core.game.rta.reminder",
- "coverage": {
   "source": "core/game/rta/reminder.py",
   "from": "python",
   "to": "rust",
@@ -9,261 +6,260 @@
   "full": 55,
   "partial": 15,
   "unsupported": [
-   {
-    "src": "core/game/rta/reminder.py:11:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `statistics` has no Rust mapping"
-   },
-   {
-    "src": "core/game/rta/reminder.py:12:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `discord` has no Rust mapping"
-   },
-   {
-    "src": "core/game/rta/reminder.py:15:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
-   },
-   {
-    "src": "core/game/rta/reminder.py:19:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _timing_summary"
-   },
-   {
-    "src": "core/game/rta/reminder.py:26:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_send_lead` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/game/rta/reminder.py:35:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_observe_send` has unannotated parameter(s): source, started, message"
-   },
-   {
-    "src": "core/game/rta/reminder.py:44:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_send_timed` has unannotated parameter(s): channel"
-   },
-   {
-    "src": "core/game/rta/reminder.py:55:8",
-    "node": "Assign",
-    "rule": "py-assign-target",
-    "reason": "assignment target is unsupported"
-   },
-   {
-    "src": "core/game/rta/reminder.py:56:28",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "core/game/rta/reminder.py:56:28",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "core/game/rta/reminder.py:56:28",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `create_task` has no rule"
-   },
-   {
-    "src": "core/game/rta/reminder.py:56:8",
-    "node": "Assign",
-    "rule": "py-assign-target",
-    "reason": "assignment target is unsupported"
-   },
-   {
-    "src": "core/game/rta/reminder.py:61:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_cancel` has unannotated parameter(s): mid"
-   },
-   {
-    "src": "core/game/rta/reminder.py:70:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_cancel_guild` has unannotated parameter(s): guild_id"
-   },
-   {
-    "src": "core/game/rta/reminder.py:76:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_register_reminder` has unannotated parameter(s): message, user_id, kind, event_at, due_at"
-   },
-   {
-    "src": "core/game/rta/reminder.py:98:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_persist_reminder` has unannotated parameter(s): rem, superseded"
-   },
-   {
-    "src": "core/game/rta/reminder.py:113:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_start_rta_timer` has unannotated parameter(s): rem"
-   },
-   {
-    "src": "core/game/rta/reminder.py:129:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_mark_sent` has unannotated parameter(s): message_ids"
-   },
-   {
-    "src": "core/game/rta/reminder.py:143:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_sleep_until` has unannotated parameter(s): target_fn"
-   },
-   {
-    "src": "core/game/rta/reminder.py:157:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_fire_target` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/game/rta/reminder.py:163:8",
-    "node": "Try",
-    "rule": "py-try-await",
-    "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
-   },
-   {
-    "src": "core/game/rta/reminder.py:182:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_resolve_channel` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/game/rta/reminder.py:195:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `add` has no rule"
-   },
-   {
-    "src": "core/game/rta/reminder.py:196:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `log` has no rule"
-   },
-   {
-    "src": "core/game/rta/reminder.py:201:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_prepare` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/game/rta/reminder.py:241:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_fire` has unannotated parameter(s): channel, embed, reference, role_id"
-   }
+    {
+      "src": "core/game/rta/reminder.py:11:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `statistics` has no Rust mapping"
+    },
+    {
+      "src": "core/game/rta/reminder.py:12:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord` has no Rust mapping"
+    },
+    {
+      "src": "core/game/rta/reminder.py:15:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
+    },
+    {
+      "src": "core/game/rta/reminder.py:19:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _timing_summary"
+    },
+    {
+      "src": "core/game/rta/reminder.py:26:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_send_lead` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/rta/reminder.py:35:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_observe_send` has unannotated parameter(s): source, started, message"
+    },
+    {
+      "src": "core/game/rta/reminder.py:44:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_send_timed` has unannotated parameter(s): channel"
+    },
+    {
+      "src": "core/game/rta/reminder.py:55:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/game/rta/reminder.py:56:28",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "core/game/rta/reminder.py:56:28",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/game/rta/reminder.py:56:28",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `create_task` has no rule"
+    },
+    {
+      "src": "core/game/rta/reminder.py:56:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
+    },
+    {
+      "src": "core/game/rta/reminder.py:61:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_cancel` has unannotated parameter(s): mid"
+    },
+    {
+      "src": "core/game/rta/reminder.py:70:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_cancel_guild` has unannotated parameter(s): guild_id"
+    },
+    {
+      "src": "core/game/rta/reminder.py:76:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_register_reminder` has unannotated parameter(s): message, user_id, kind, event_at, due_at"
+    },
+    {
+      "src": "core/game/rta/reminder.py:98:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_persist_reminder` has unannotated parameter(s): rem, superseded"
+    },
+    {
+      "src": "core/game/rta/reminder.py:113:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_start_rta_timer` has unannotated parameter(s): rem"
+    },
+    {
+      "src": "core/game/rta/reminder.py:129:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_mark_sent` has unannotated parameter(s): message_ids"
+    },
+    {
+      "src": "core/game/rta/reminder.py:143:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_sleep_until` has unannotated parameter(s): target_fn"
+    },
+    {
+      "src": "core/game/rta/reminder.py:157:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_fire_target` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/rta/reminder.py:163:8",
+      "node": "Try",
+      "rule": "py-try-await",
+      "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
+    },
+    {
+      "src": "core/game/rta/reminder.py:182:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_resolve_channel` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/rta/reminder.py:195:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `add` has no rule"
+    },
+    {
+      "src": "core/game/rta/reminder.py:196:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `log` has no rule"
+    },
+    {
+      "src": "core/game/rta/reminder.py:201:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_prepare` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/rta/reminder.py:241:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_fire` has unannotated parameter(s): channel, embed, reference, role_id"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/rta/reminder.py:1:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/reminder.py:2:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/reminder.py:3:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/reminder.py:6:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/reminder.py:7:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `collections` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/reminder.py:9:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/reminder.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/reminder.py:13:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/rta/reminder.py:14:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/rta/reminder.py:17:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   },
-   {
-    "src": "core/game/rta/reminder.py:22:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/game/rta/reminder.py:51:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_register` inferred from same-module call sites/defaults: rem: _Reminder"
-   },
-   {
-    "src": "core/game/rta/reminder.py:51:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_register` inferred as `bool`"
-   },
-   {
-    "src": "core/game/rta/reminder.py:161:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_run_reminder` inferred from same-module call sites/defaults: rem: _Reminder"
-   },
-   {
-    "src": "core/game/rta/reminder.py:194:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_finish` inferred from same-module call sites/defaults: rem: _Reminder, reason: String, level: i64"
-   }
+    {
+      "src": "core/game/rta/reminder.py:1:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/reminder.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/reminder.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/reminder.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/reminder.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `collections` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/reminder.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/reminder.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/reminder.py:13:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/reminder.py:14:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/reminder.py:17:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/game/rta/reminder.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/rta/reminder.py:51:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_register` inferred from same-module call sites/defaults: rem: _Reminder"
+    },
+    {
+      "src": "core/game/rta/reminder.py:51:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_register` inferred as `bool`"
+    },
+    {
+      "src": "core/game/rta/reminder.py:161:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_run_reminder` inferred from same-module call sites/defaults: rem: _Reminder"
+    },
+    {
+      "src": "core/game/rta/reminder.py:194:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_finish` inferred from same-module call sites/defaults: rem: _Reminder, reason: String, level: i64"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

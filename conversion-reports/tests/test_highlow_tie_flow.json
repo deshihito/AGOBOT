@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_highlow_tie_flow.py",
- "dotted": "tests.test_highlow_tie_flow",
- "coverage": {
   "source": "tests/test_highlow_tie_flow.py",
   "from": "python",
   "to": "rust",
@@ -9,93 +6,92 @@
   "full": 225,
   "partial": 14,
   "unsupported": [
-   {
-    "src": "tests/test_highlow_tie_flow.py:8:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.game.highlow.cog` has unresolved symbol(s): HighLowPanel"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:36:14",
-    "node": "MethodCall",
-    "rule": "py-discord-ui",
-    "reason": "discord UI method callback has no rule"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:53:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `callback` has no rule"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:57:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `callback` has no rule"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:63:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `callback` has no rule"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:70:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `on_timeout` has no rule"
-   }
+    {
+      "src": "tests/test_highlow_tie_flow.py:8:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.highlow.cog` has unresolved symbol(s): HighLowPanel"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:36:14",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:53:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:57:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:63:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:70:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `on_timeout` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_highlow_tie_flow.py:3:0",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:11:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `make_game` inferred as `HighLowGame`"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:12:11",
-    "node": "Call",
-    "rule": "py-class-new",
-    "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:28:27",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:30:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_tie_panel` inferred as `(HighLowGame, FakeMessage, Option<Value>)`"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:44:24",
-    "node": "Call",
-    "rule": "py-getattr",
-    "reason": "hasattr on Value modelled as object key presence"
-   },
-   {
-    "src": "tests/test_highlow_tie_flow.py:45:24",
-    "node": "Call",
-    "rule": "py-getattr",
-    "reason": "hasattr on Value modelled as object key presence"
-   }
+    {
+      "src": "tests/test_highlow_tie_flow.py:3:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:11:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `make_game` inferred as `HighLowGame`"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:12:11",
+      "node": "Call",
+      "rule": "py-class-new",
+      "reason": "uninitialized instance modelled with placeholder field defaults; reading an unset attribute does not raise"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:28:27",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:30:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_tie_panel` inferred as `(HighLowGame, FakeMessage, Option<Value>)`"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:44:24",
+      "node": "Call",
+      "rule": "py-getattr",
+      "reason": "hasattr on Value modelled as object key presence"
+    },
+    {
+      "src": "tests/test_highlow_tie_flow.py:45:24",
+      "node": "Call",
+      "rule": "py-getattr",
+      "reason": "hasattr on Value modelled as object key presence"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

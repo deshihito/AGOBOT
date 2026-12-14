@@ -4,13 +4,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
         serde_json::Value::Null => "NoneType",
         serde_json::Value::Bool(_) => "bool",
         serde_json::Value::Number(__n) => {
-            if __n.is_f64() { "float" } else { "int" }
+            if __n.is_f64() {
+                "float"
+            } else {
+                "int"
+            }
         }
         serde_json::Value::String(_) => "str",
         serde_json::Value::Array(_) => "list",
@@ -140,10 +143,7 @@ fn __xlate_value_binop(
             "*" => return __xlate_value_from_int(__x * __y),
             "/" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x as f64 / __y as f64);
             }
@@ -164,10 +164,7 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "integer modulo by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
                 }
                 let __r = __x % __y;
                 return __xlate_value_from_int(if __r != 0 && ((__r < 0) != (__y < 0)) {
@@ -195,10 +192,7 @@ fn __xlate_value_binop(
             }
             "<<" | ">>" => {
                 if __y < 0 {
-                    __xlate_raise(
-                        "ValueError",
-                        "negative shift count".to_string(),
-                    );
+                    __xlate_raise("ValueError", "negative shift count".to_string());
                 }
                 if __y >= 127 {
                     return __xlate_value_from_float(if __op == "<<" {
@@ -209,11 +203,7 @@ fn __xlate_value_binop(
                         0.0
                     });
                 }
-                return __xlate_value_from_int(if __op == "<<" {
-                    __x << __y
-                } else {
-                    __x >> __y
-                });
+                return __xlate_value_from_int(if __op == "<<" { __x << __y } else { __x >> __y });
             }
             "&" => return __xlate_value_from_int(__x & __y),
             "|" => return __xlate_value_from_int(__x | __y),
@@ -221,20 +211,14 @@ fn __xlate_value_binop(
             _ => {}
         }
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         match __op {
             "+" => return __xlate_value_from_float(__x + __y),
             "-" => return __xlate_value_from_float(__x - __y),
             "*" => return __xlate_value_from_float(__x * __y),
             "/" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float division by zero".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float division by zero".to_string());
                 }
                 return __xlate_value_from_float(__x / __y);
             }
@@ -249,19 +233,14 @@ fn __xlate_value_binop(
             }
             "%" => {
                 if __y == 0.0 {
-                    __xlate_raise(
-                        "ZeroDivisionError",
-                        "float modulo".to_string(),
-                    );
+                    __xlate_raise("ZeroDivisionError", "float modulo".to_string());
                 }
                 let __r = __x % __y;
-                return __xlate_value_from_float(
-                    if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
-                        __r + __y
-                    } else {
-                        __r
-                    },
-                );
+                return __xlate_value_from_float(if __r != 0.0 && ((__r < 0.0) != (__y < 0.0)) {
+                    __r + __y
+                } else {
+                    __r
+                });
             }
             "**" => {
                 if __x == 0.0 && __y < 0.0 {
@@ -273,8 +252,7 @@ fn __xlate_value_binop(
                 if __x < 0.0 && __y.fract() != 0.0 {
                     __xlate_raise(
                         "ValueError",
-                        "negative number cannot be raised to a fractional power"
-                            .to_string(),
+                        "negative number cannot be raised to a fractional power".to_string(),
                     );
                 }
                 return __xlate_value_from_float(__x.powf(__y));
@@ -313,14 +291,8 @@ fn __xlate_value_unary(__op: &str, __a: &serde_json::Value) -> serde_json::Value
 fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     // Numbers compare across int/float/bool.
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
-        if let (Some(__i), Some(__j)) = (
-            __xlate_value_as_int(__a),
-            __xlate_value_as_int(__b),
-        ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
+        if let (Some(__i), Some(__j)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
             return __i == __j;
         }
         return __x == __y;
@@ -330,13 +302,16 @@ fn __xlate_value_eq(__a: &serde_json::Value, __b: &serde_json::Value) -> bool {
         (V::String(__x), V::String(__y)) => __x == __y,
         (V::Array(__x), V::Array(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().zip(__y.iter()).all(|(__u, __v)| __xlate_value_eq(__u, __v))
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __v)| __xlate_value_eq(__u, __v))
         }
         (V::Object(__x), V::Object(__y)) => {
             __x.len() == __y.len()
-                && __x.iter().all(|(__k, __v)| {
-                    __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w))
-                })
+                && __x
+                    .iter()
+                    .all(|(__k, __v)| __y.get(__k).is_some_and(|__w| __xlate_value_eq(__v, __w)))
         }
         _ => false,
     }
@@ -347,16 +322,10 @@ fn __xlate_value_order(
     __b: &serde_json::Value,
 ) -> Option<std::cmp::Ordering> {
     use serde_json::Value as V;
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_int(__a),
-        __xlate_value_as_int(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_int(__a), __xlate_value_as_int(__b)) {
         return Some(__x.cmp(&__y));
     }
-    if let (Some(__x), Some(__y)) = (
-        __xlate_value_as_float(__a),
-        __xlate_value_as_float(__b),
-    ) {
+    if let (Some(__x), Some(__y)) = (__xlate_value_as_float(__a), __xlate_value_as_float(__b)) {
         return __x.partial_cmp(&__y);
     }
     match (__a, __b) {
@@ -372,11 +341,7 @@ fn __xlate_value_order(
         _ => None,
     }
 }
-fn __xlate_value_compare(
-    __op: &str,
-    __a: &serde_json::Value,
-    __b: &serde_json::Value,
-) -> bool {
+fn __xlate_value_compare(__op: &str, __a: &serde_json::Value, __b: &serde_json::Value) -> bool {
     use serde_json::Value as V;
     match __op {
         "==" => return __xlate_value_eq(__a, __b),
@@ -398,9 +363,7 @@ fn __xlate_value_compare(
                     V::String(__k) => __o.contains_key(__k),
                     _ => false,
                 },
-                V::Array(__xs) => {
-                    __xs.iter().any(|__x| __xlate_value_eq(__a, __x))
-                }
+                V::Array(__xs) => __xs.iter().any(|__x| __xlate_value_eq(__a, __x)),
                 V::String(__s) => match __a {
                     V::String(__needle) => __s.contains(__needle.as_str()),
                     _ => __xlate_raise(
@@ -451,14 +414,8 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     __xlate_raise("KeyError", format!("'{}'", __k));
                 }
             }
-            V::Array(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'list'".to_string(),
-            ),
-            V::Object(_) => __xlate_raise(
-                "TypeError",
-                "unhashable type: 'dict'".to_string(),
-            ),
+            V::Array(_) => __xlate_raise("TypeError", "unhashable type: 'list'".to_string()),
+            V::Object(_) => __xlate_raise("TypeError", "unhashable type: 'dict'".to_string()),
             _ => {
                 // JSON object keys are strings; a non-string
                 // key cannot be present.
@@ -466,9 +423,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
                     "KeyError",
                     match __key {
                         V::Null => "None".to_string(),
-                        V::Bool(__b) => {
-                            if *__b { "True" } else { "False" }.to_string()
-                        }
+                        V::Bool(__b) => if *__b { "True" } else { "False" }.to_string(),
                         V::Number(__n) => __n.to_string(),
                         _ => unreachable!(),
                     },
@@ -507,9 +462,7 @@ fn __xlate_value_delete(__v: &mut serde_json::Value, __key: &serde_json::Value) 
 fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
     use serde_json::Value as V;
     match __v {
-        V::Bool(__b) => {
-            __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec)
-        }
+        V::Bool(__b) => __xlate_pyformat_i64(if *__b { 1 } else { 0 }, __spec),
         V::Number(__n) => {
             if let Some(__i) = __n.as_i64() {
                 __xlate_pyformat_i64(__i, __spec)
@@ -521,10 +474,7 @@ fn __xlate_pyformat_value(__v: &serde_json::Value, __spec: &str) -> String {
         }
         V::String(__s) => {
             if __spec.contains(',') {
-                __xlate_raise(
-                    "ValueError",
-                    "Cannot specify ',' with 's'.".to_string(),
-                );
+                __xlate_raise("ValueError", "Cannot specify ',' with 's'.".to_string());
             }
             __xlate_pyformat_str(__s, __spec)
         }
@@ -561,10 +511,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         let __start = __i;
         __i += 1;
         if __i >= __chars.len() {
-            __xlate_raise(
-                "ValueError",
-                "incomplete format".to_string(),
-            );
+            __xlate_raise("ValueError", "incomplete format".to_string());
         }
         if __chars[__i] == '%' {
             __out.push('%');
@@ -611,12 +558,31 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
         }
         let __ty = __chars[__i];
         __i += 1;
-        if !matches!(__ty, 's' | 'r' | 'd' | 'i' | 'u' | 'f' | 'F' | 'g' | 'G' | 'e' | 'E' | 'x' | 'X' | 'o' | 'c' | 'a') {
+        if !matches!(
+            __ty,
+            's' | 'r'
+                | 'd'
+                | 'i'
+                | 'u'
+                | 'f'
+                | 'F'
+                | 'g'
+                | 'G'
+                | 'e'
+                | 'E'
+                | 'x'
+                | 'X'
+                | 'o'
+                | 'c'
+                | 'a'
+        ) {
             __xlate_raise(
                 "ValueError",
                 format!(
                     "unsupported format character '{}' (0x{:x}) at index {}",
-                    __ty, __ty as u32, __start + 1
+                    __ty,
+                    __ty as u32,
+                    __start + 1
                 ),
             );
         }
@@ -626,10 +592,7 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     Some(__v) => __v.clone(),
                     None => __xlate_raise("KeyError", format!("'{}'", __k)),
                 },
-                _ => __xlate_raise(
-                    "TypeError",
-                    "format requires a mapping".to_string(),
-                ),
+                _ => __xlate_raise("TypeError", "format requires a mapping".to_string()),
             }
         } else {
             if __next >= __args.len() {
@@ -662,38 +625,24 @@ fn __xlate_value_percent_format(__fmt: &str, __arg: &serde_json::Value) -> Strin
                     }
                     None => __text,
                 };
-                let __spec = format!(
-                    "{}{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width,
-                    ""
-                );
+                let __spec = format!("{}{}{}", if __align_left { "<" } else { ">" }, __width, "");
                 __xlate_pyformat_str(&__text, &__spec)
             }
             'c' => {
                 let __ch = match &__val {
-                    V::String(__s) if __s.chars().count() == 1 => {
-                        __s.chars().next().unwrap()
-                    }
+                    V::String(__s) if __s.chars().count() == 1 => __s.chars().next().unwrap(),
                     _ => match __xlate_value_as_int(&__val) {
                         Some(__n) => char::from_u32(__n as u32).unwrap_or('\u{fffd}'),
-                        None => __xlate_raise(
-                            "TypeError",
-                            "%c requires int or char".to_string(),
-                        ),
+                        None => __xlate_raise("TypeError", "%c requires int or char".to_string()),
                     },
                 };
-                let __spec = format!(
-                    "{}{}",
-                    if __align_left { "<" } else { ">" },
-                    __width
-                );
+                let __spec = format!("{}{}", if __align_left { "<" } else { ">" }, __width);
                 __xlate_pyformat_str(&__ch.to_string(), &__spec)
             }
             'd' | 'i' | 'u' => {
-                let Some(__n) = __xlate_value_as_int(&__val).or_else(|| {
-                    __xlate_value_as_float(&__val).map(|__f| __f as i128)
-                }) else {
+                let Some(__n) = __xlate_value_as_int(&__val)
+                    .or_else(|| __xlate_value_as_float(&__val).map(|__f| __f as i128))
+                else {
                     __xlate_raise(
                         "TypeError",
                         format!(
@@ -817,8 +766,7 @@ fn __xlate_value_str(__v: &serde_json::Value) -> String {
         V::String(__s) => __s.clone(),
         V::Array(__xs) => format!(
             "[{}]",
-            __xs
-                .iter()
+            __xs.iter()
                 .map(__xlate_value_repr)
                 .collect::<Vec<_>>()
                 .join(", ")
@@ -882,15 +830,25 @@ fn __truediv(a: f64, b: f64) -> f64 {
 }
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let q = a / b;
     let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) { q - 1 } else { q }
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 fn __pypow_f64(__a: f64, __b: f64) -> f64 {
     if __a == 0.0 && __b < 0.0 {
-        __xlate_raise("ZeroDivisionError", "0.0 cannot be raised to a negative power".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "0.0 cannot be raised to a negative power".to_string(),
+        );
     }
     __a.powf(__b)
 }
@@ -918,7 +876,10 @@ fn __xlate_install_exc_hook() {
 }
 fn __xlate_raise(kind: &str, msg: String) -> ! {
     __xlate_install_exc_hook();
-    std::panic::panic_any(__XlateExc { kind: kind.to_string(), msg })
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
 }
 fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
     match kind {
@@ -927,17 +888,29 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ModuleNotFoundError" => Some("ImportError"),
         "UnboundLocalError" => Some("NameError"),
         "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
-        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => Some("UnicodeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
         "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "Forbidden" | "NotFound" => Some("HTTPException"),
         "HTTPException" | "RateLimited" | "GatewayNotFound" => Some("DiscordException"),
         "ClientException" | "CommandError" | "ExtensionError" => Some("DiscordException"),
-        "InteractionResponded" | "LoginFailure" | "ConnectionClosed" | "PrivilegedIntentsRequired" | "InvalidData" => Some("ClientException"),
-        "ExtensionFailed" | "ExtensionNotFound" | "NoEntryPointError" | "ExtensionAlreadyLoaded" | "ExtensionNotLoaded" => Some("ExtensionError"),
+        "InteractionResponded"
+        | "LoginFailure"
+        | "ConnectionClosed"
+        | "PrivilegedIntentsRequired"
+        | "InvalidData" => Some("ClientException"),
+        "ExtensionFailed"
+        | "ExtensionNotFound"
+        | "NoEntryPointError"
+        | "ExtensionAlreadyLoaded"
+        | "ExtensionNotLoaded" => Some("ExtensionError"),
         "DiscordException" => Some("Exception"),
         "ClientError" => Some("Exception"),
-        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => Some("ClientError"),
+        "ClientResponseError" | "ClientConnectionError" | "ClientPayloadError" => {
+            Some("ClientError")
+        }
         "CancelledError" => Some("BaseException"),
         "ParseError" => Some("SyntaxError"),
         "gaierror" => Some("OSError"),
@@ -947,7 +920,10 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "PackageNotFoundError" => Some("ModuleNotFoundError"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
-        "BrokenPipeError" | "ConnectionAbortedError" | "ConnectionRefusedError" | "ConnectionResetError" => Some("ConnectionError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
         "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
         | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
         | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
@@ -957,8 +933,9 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
         "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
         | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
         | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
-        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning"
-        | "Error" => Some("Exception"),
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
         "EvalError" | "RangeError" | "URIError" => Some("Error"),
         "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
         _ => None,
@@ -973,10 +950,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             return true;
         }
         let target = target.rsplit('.').next().unwrap_or(target);
-        let target_norm = if target == "IOError" || target == "EnvironmentError" { "OSError" } else { target };
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
         let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
         loop {
-            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" { "OSError" } else { cur };
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
             if cur_norm == target_norm {
                 return true;
             }
@@ -987,7 +972,9 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(
+    __f: F,
+) -> Result<T, Box<dyn std::any::Any + Send>> {
     __xlate_install_exc_hook();
     let mut __f = std::pin::pin!(__f);
     std::future::poll_fn(|__cx| {
@@ -1007,32 +994,115 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
     let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
     __out
 }
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
 }
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
     }
     if __v.is_infinite() {
-        return if __v.is_sign_negative() { "-inf".to_string() } else { "inf".to_string() };
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
     }
     if __v == 0.0 {
-        return if __v.is_sign_negative() { "-0.0".to_string() } else { "0.0".to_string() };
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
     }
     let __abs = __v.abs();
     if __abs >= 1e16 || __abs < 1e-4 {
@@ -1065,13 +1135,19 @@ fn __xlate_parse_int(s: &str) -> i64 {
 fn __xlate_parse_float(s: &str) -> f64 {
     match s.trim().parse::<f64>() {
         Ok(v) => v,
-        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
     }
 }
 #[derive(Clone, Debug)]
-struct __XlateLogger { name: String }
+struct __XlateLogger {
+    name: String,
+}
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
-    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> = std::sync::OnceLock::new();
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
 #[allow(dead_code)]
@@ -1081,14 +1157,27 @@ struct __XlateLogCapture {
     records: Vec<(i64, String, String)>,
 }
 fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
-    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> = std::sync::OnceLock::new();
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
     CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
-    __xlate_log_captures().lock().unwrap().push(__XlateLogCapture { target: __target, level: __level, records: Vec::new() });
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
 }
 fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
-    __xlate_log_captures().lock().unwrap().pop().map(|__c| __c.records).unwrap_or_default()
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
 }
 fn __xlate_log_level_name(__lvl: i64) -> String {
     match __lvl {
@@ -1101,9 +1190,24 @@ fn __xlate_log_level_name(__lvl: i64) -> String {
     }
 }
 impl __XlateLogger {
-    fn new(name: impl AsRef<str>) -> Self { Self { name: name.as_ref().to_string() } }
-    fn set_level(&self, level: i64) { __xlate_logger_levels().lock().unwrap().insert(self.name.clone(), level); }
-    fn eff_level(&self) -> i64 { *__xlate_logger_levels().lock().unwrap().get(&self.name).unwrap_or(&30) }
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
         // assertLogs capture: a matching capture replaces the
         // handler chain (propagate=False in CPython), so matching
@@ -1119,19 +1223,35 @@ impl __XlateLogger {
                 if __matches {
                     __captured = true;
                     if lvl >= __cap.level {
-                        __cap.records.push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
                     }
                 }
             }
         }
-        if !__captured && lvl >= self.eff_level() { eprintln!("{}", msg.as_ref()); }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
     }
-    fn debug(&self, msg: impl AsRef<str>) { self.emit(10, msg); }
-    fn info(&self, msg: impl AsRef<str>) { self.emit(20, msg); }
-    fn warning(&self, msg: impl AsRef<str>) { self.emit(30, msg); }
-    fn error(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
-    fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
-    fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
 }
 
 #[allow(dead_code)]
@@ -1158,9 +1278,8 @@ fn __xlate_temp_candidate(
         .duration_since(std::time::UNIX_EPOCH)
         .map(|__d| __d.as_nanos())
         .unwrap_or(0);
-    let mut __x = (__ns as u64)
-        ^ ((std::process::id() as u64) << 32)
-        ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
+    let mut __x =
+        (__ns as u64) ^ ((std::process::id() as u64) << 32) ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
     const __CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
     let mut __rand = String::with_capacity(8);
     for _ in 0..8 {
@@ -1355,10 +1474,7 @@ impl __XlateTempFileInner {
     }
     fn check_open(&self) {
         if self.closed {
-            __xlate_raise(
-                "ValueError",
-                "I/O operation on closed file.".to_string(),
-            );
+            __xlate_raise("ValueError", "I/O operation on closed file.".to_string());
         }
     }
 }
@@ -1411,16 +1527,14 @@ impl __XlateTempFile {
             match __opts.open(&__p) {
                 Ok(__f) => {
                     return Self {
-                        inner: std::rc::Rc::new(std::cell::RefCell::new(
-                            __XlateTempFileInner {
-                                name: __p.to_string_lossy().into_owned(),
-                                file: Some(__f),
-                                delete: __delete,
-                                delete_on_close: __delete_on_close,
-                                closed: false,
-                                text: __text,
-                            },
-                        )),
+                        inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                            name: __p.to_string_lossy().into_owned(),
+                            file: Some(__f),
+                            delete: __delete,
+                            delete_on_close: __delete_on_close,
+                            closed: false,
+                            text: __text,
+                        })),
                     };
                 }
                 Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
@@ -1677,7 +1791,11 @@ fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
         }
         __precision = Some(__p);
     }
-    let __ty = if __i < __chars.len() { Some(__chars[__i]) } else { None };
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
     __XlateSpec {
         fill: __fill,
         align: __align,
@@ -1697,11 +1815,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
     let __pad = __sp.width - __len;
     let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
     if __sp.zero && __sp.align.is_none() && __numeric {
-        let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-            1
-        } else {
-            0
-        };
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
         return format!(
             "{}{}{}",
             &__body[..__sign_len],
@@ -1721,11 +1840,12 @@ fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> Stri
             )
         }
         '=' if __numeric => {
-            let __sign_len = if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
-                1
-            } else {
-                0
-            };
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
             format!(
                 "{}{}{}",
                 &__body[..__sign_len],
@@ -1780,7 +1900,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
         }
         '%' => {
             let __p = __sp.precision.unwrap_or(6);
-            format!("{}%", __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp))
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
         }
         'e' | 'E' => {
             let __p = __sp.precision.unwrap_or(6);
@@ -1818,7 +1941,10 @@ fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
                     let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
                     let __raw = format!("{:.*}", __dec, __a);
                     let __trimmed = if __raw.contains('.') {
-                        __raw.trim_end_matches('0').trim_end_matches('.').to_string()
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
                     } else {
                         __raw
                     };
@@ -1843,7 +1969,9 @@ fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
         'X' => format!("{:X}", __a),
         'o' => format!("{:o}", __a),
         'b' => format!("{:b}", __a),
-        'c' => char::from_u32(__a as u32).map(|__c| __c.to_string()).unwrap_or_default(),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
         _ => __xlate_group_body(&__a.to_string(), &__sp),
     };
     let __signed = __xlate_apply_sign(__body, __neg, &__sp);
@@ -1860,21 +1988,51 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
     match __v {
         serde_json::Value::Number(__n) => {
-            if let Some(__i) = __n.as_i64() { __i }
-            else if let Some(__f) = __n.as_f64() { __f as i64 }
-            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+            if let Some(__i) = __n.as_i64() {
+                __i
+            } else if let Some(__f) = __n.as_f64() {
+                __f as i64
+            } else {
+                __xlate_raise(
+                    "ValueError",
+                    "cannot convert JSON number to int".to_string(),
+                )
+            }
         }
-        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1
+            } else {
+                0
+            }
+        }
         serde_json::Value::String(__s) => __xlate_parse_int(__s),
-        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+        _ => __xlate_raise(
+            "TypeError",
+            "int() argument must be a string, a bytes-like object or a real number".to_string(),
+        ),
     }
 }
 fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
     match __v {
-        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
-        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| {
+            __xlate_raise(
+                "ValueError",
+                "cannot convert JSON number to float".to_string(),
+            )
+        }),
+        serde_json::Value::Bool(__b) => {
+            if *__b {
+                1.0
+            } else {
+                0.0
+            }
+        }
         serde_json::Value::String(__s) => __xlate_parse_float(__s),
-        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+        _ => __xlate_raise(
+            "TypeError",
+            "float() argument must be a string or a real number".to_string(),
+        ),
     }
 }
 #[derive(Clone, Debug)]
@@ -1916,8 +2074,7 @@ impl __XlatePattern {
     fn new(__pat: &str) -> Self {
         let __translated = __pat.replace("(?P<", "(?<");
         Self {
-            re: regex::Regex::new(&__translated)
-                .unwrap_or_else(|__e| panic!("re.error: {}", __e)),
+            re: regex::Regex::new(&__translated).unwrap_or_else(|__e| panic!("re.error: {}", __e)),
         }
     }
     fn __captures(&self, __text: &str, __anchored: bool, __full: bool) -> Option<__XlateMatch> {
@@ -2017,7 +2174,9 @@ impl __XlatePattern {
                 __translated.push(__c);
             }
         }
-        self.re.replace_all(__text, __translated.as_str()).into_owned()
+        self.re
+            .replace_all(__text, __translated.as_str())
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -2047,7 +2206,10 @@ fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
 }
 fn __xlate_divmod_i64(__a: i64, __b: i64) -> (i64, i64) {
     if __b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
     }
     let __q = __floordiv(__a, __b);
     (__q, __a - __q * __b)
@@ -2058,12 +2220,19 @@ fn __xlate_ord(__s: &str) -> i64 {
         (Some(__c), None) => __c as i64,
         _ => __xlate_raise(
             "TypeError",
-            format!("ord() expected a character, but string of length {} found", __s.chars().count()),
+            format!(
+                "ord() expected a character, but string of length {} found",
+                __s.chars().count()
+            ),
         ),
     }
 }
 fn __xlate_chr(__n: i64) -> String {
-    match if (0..0x110000).contains(&__n) { char::from_u32(__n as u32) } else { None } {
+    match if (0..0x110000).contains(&__n) {
+        char::from_u32(__n as u32)
+    } else {
+        None
+    } {
         Some(__c) => __c.to_string(),
         None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
     }
@@ -2077,17 +2246,33 @@ struct __XlateCog {
 }
 #[allow(dead_code)]
 impl __XlateCog {
-    fn new(meta: serde_json::Value) -> Self { Self { meta } }
-    fn placeholder() -> Self { Self { meta: serde_json::Value::Null } }
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
     fn get_qualified_name(&self) -> String {
-        self.meta.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
     }
     fn get_description(&self) -> String {
-        self.meta.get("description").and_then(|__v| __v.as_str()).unwrap_or_default().to_string()
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
     }
 }
 impl PartialEq for __XlateCog {
-    fn eq(&self, __other: &Self) -> bool { self.meta == __other.meta }
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
 }
 impl std::fmt::Display for __XlateCog {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2114,9 +2299,15 @@ fn __xlate_cog_meta_merge(
         }
         if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
             for __item in __arr {
-                let __name = __item.get("name").and_then(|__v| __v.as_str()).unwrap_or_default();
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
                 if let Some(__pos) = __out.iter().position(|__e| {
-                    __e.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
                 }) {
                     __out[__pos] = __item.clone();
                 } else {
@@ -2136,29 +2327,43 @@ fn __xlate_cog_meta_merge(
     let mut __m = serde_json::Map::new();
     __m.insert(
         "qualified_name".to_string(),
-        __own.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
     );
     __m.insert(
         "description".to_string(),
-        __own.get("description").cloned().unwrap_or(serde_json::Value::Null),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
     );
     __m.insert("commands".to_string(), __merge_named("commands"));
     __m.insert("app_commands".to_string(), __merge_named("app_commands"));
-    __m.insert("listeners".to_string(), serde_json::Value::Array(__listeners));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
     serde_json::Value::Object(__m)
 }
 #[derive(Clone)]
 #[allow(dead_code)]
-struct __XlateCommandTree(
-    std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
-);
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
 #[allow(dead_code)]
 impl __XlateCommandTree {
     fn add_command(&self, __meta: serde_json::Value) {
-        let __name = __meta.get("name").and_then(|__v| __v.as_str()).unwrap_or_default().to_string();
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
         let mut __cmds = self.0.borrow_mut();
         if __cmds.iter().any(|__c| {
-            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
         }) {
             drop(__cmds);
             __xlate_raise(
@@ -2171,20 +2376,29 @@ impl __XlateCommandTree {
     fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __cmds = self.0.borrow_mut();
         if let Some(__pos) = __cmds.iter().position(|__c| {
-            __c.get("name").and_then(|__v| __v.as_str()).unwrap_or_default() == __name
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
         }) {
             Some(__cmds.remove(__pos))
         } else {
             None
         }
     }
-    fn get_commands(&self) -> Vec<serde_json::Value> { self.0.borrow().clone() }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
 }
 impl PartialEq for __XlateCommandTree {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateCommandTree {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateCommandTree {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2212,22 +2426,22 @@ impl __XlateBot {
             let mut __m = serde_json::Map::new();
             __m.insert("name".to_string(), serde_json::json!("help"));
             __m.insert("aliases".to_string(), serde_json::json!([]));
-            __m.insert(
-                "help".to_string(),
-                serde_json::json!("Shows this message"),
-            );
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
             __m.insert("brief".to_string(), serde_json::Value::Null);
             __m.insert("description".to_string(), serde_json::json!(""));
             __m.insert("usage".to_string(), serde_json::Value::Null);
             __m.insert("hidden".to_string(), serde_json::json!(false));
             __m.insert("enabled".to_string(), serde_json::json!(true));
-            __m.insert("params".to_string(), serde_json::json!([{
-                "name": "command",
-                "annotation": "Optional[str]",
-                "required": false,
-                "has_default": true,
-                "default": null,
-            }]));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
             __commands.push(serde_json::Value::Object(__m));
         }
         Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
@@ -2238,7 +2452,9 @@ impl __XlateBot {
             listeners: Vec::new(),
         })))
     }
-    fn placeholder() -> Self { Self::new(serde_json::Value::Null, false) }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
     fn add_cog(&self, __meta: serde_json::Value) {
         let __name = __meta
             .get("qualified_name")
@@ -2247,7 +2463,9 @@ impl __XlateBot {
             .to_string();
         let mut __b = self.0.borrow_mut();
         if __b.cogs.iter().any(|__c| {
-            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
                 == __name
         }) {
             drop(__b);
@@ -2275,7 +2493,9 @@ impl __XlateBot {
     fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
         let mut __b = self.0.borrow_mut();
         let __pos = __b.cogs.iter().position(|__c| {
-            __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
                 == __name
         })?;
         let __meta = __b.cogs.remove(__pos);
@@ -2283,7 +2503,9 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
                 })
                 .collect();
             __b.commands.retain(|__c| {
@@ -2299,7 +2521,9 @@ impl __XlateBot {
             let __names: Vec<String> = __arr
                 .iter()
                 .filter_map(|__c| {
-                    __c.get("name").and_then(|__v| __v.as_str()).map(|__s| __s.to_string())
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
                 })
                 .collect();
             __b.app_commands.borrow_mut().retain(|__c| {
@@ -2312,7 +2536,10 @@ impl __XlateBot {
             });
         }
         __b.listeners.retain(|__l| {
-            __l.get("cog").and_then(|__v| __v.as_str()).unwrap_or_default() != __name
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
         });
         Some(__meta)
     }
@@ -2322,7 +2549,9 @@ impl __XlateBot {
             .cogs
             .iter()
             .find(|__c| {
-                __c.get("qualified_name").and_then(|__v| __v.as_str()).unwrap_or_default()
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
                     == __name
             })
             .cloned()
@@ -2356,7 +2585,9 @@ impl __XlateBot {
                 __b.cogs
                     .iter()
                     .map(|__c| {
-                        __c.get("qualified_name").cloned().unwrap_or(serde_json::Value::Null)
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
                     })
                     .collect(),
             ),
@@ -2377,10 +2608,14 @@ impl __XlateBot {
     }
 }
 impl PartialEq for __XlateBot {
-    fn eq(&self, __other: &Self) -> bool { std::rc::Rc::ptr_eq(&self.0, &__other.0) }
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
 }
 impl std::fmt::Debug for __XlateBot {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
 }
 impl std::fmt::Display for __XlateBot {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -2405,7 +2640,6 @@ impl std::fmt::Display for __XlateInteraction {
         write!(__f, "<Interaction>")
     }
 }
-
 
 // from __future__ import annotations (compile-time only)
 
@@ -2449,18 +2683,18 @@ pub use crate::core::support::emojis::FAILED;
 
 // project import `core.support.usage_stats` resolved via crate::
 
-pub use crate::core::support::legacy::TRANSIENT_LOG_DELETE_AFTER_SECONDS;
 pub use crate::core::support::legacy::Responder;
+pub use crate::core::support::legacy::TRANSIENT_LOG_DELETE_AFTER_SECONDS;
 
-pub use crate::core::vc::voice_session::VoiceBusy;
 pub use crate::core::vc::voice_session::feature_label;
 pub use crate::core::vc::voice_session::stop_hint;
+pub use crate::core::vc::voice_session::VoiceBusy;
 // UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): get_manager (core/vc/tts.py:23:0)
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/tts.py:24:0)
 
-pub use crate::core::support::panel_v2::as_panel_v2;
 pub use crate::core::support::panel_v2::as_embed_v2;
+pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/vc/tts.py:25:0)
 
 pub use crate::core::vc::common::*;
@@ -2496,7 +2730,12 @@ pub const TTS_IGNORE_PREFIXES: (&str, &str, &str) = ("/", ";", "；");
 
 pub fn __data_TTS_SETTINGS_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::path::PathBuf::from(std::env::var(&"TTS_SETTINGS_PATH").unwrap_or_else(|_| "data/tts_settings.json".to_string())))
+    DATA.get_or_init(|| {
+        std::path::PathBuf::from(
+            std::env::var(&"TTS_SETTINGS_PATH")
+                .unwrap_or_else(|_| "data/tts_settings.json".to_string()),
+        )
+    })
 }
 
 pub const TTS_ENGINE_VOICEVOX: &str = "voicevox";
@@ -2505,7 +2744,12 @@ pub const TTS_ENGINE_SARASHINA: &str = "sarashina";
 
 pub fn __data_TTS_ENGINES() -> &'static (String, String) {
     static DATA: std::sync::OnceLock<(String, String)> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (TTS_ENGINE_VOICEVOX.to_string(), TTS_ENGINE_SARASHINA.to_string()))
+    DATA.get_or_init(|| {
+        (
+            TTS_ENGINE_VOICEVOX.to_string(),
+            TTS_ENGINE_SARASHINA.to_string(),
+        )
+    })
 }
 
 pub fn __data_TTS_SARASHINA_DEFAULT_VOICE() -> &'static String {
@@ -2518,11 +2762,19 @@ pub struct TTSError {
     pub message: String,
 }
 impl TTSError {
-    pub fn new(message: String) -> Self { Self { message } }
-    pub fn __xlate_placeholder() -> Self { Self { message: String::new() } }
+    pub fn new(message: String) -> Self {
+        Self { message }
+    }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message: String::new(),
+        }
+    }
 }
 impl std::fmt::Display for TTSError {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(__f, "{}", self.message) }
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
@@ -2542,37 +2794,101 @@ impl std::fmt::Display for TTSSettings {
         write!(__f, ", ")?;
         write!(__f, "speed={}", __xlate_fmt_f64(self.speed))?;
         write!(__f, ", ")?;
-        write!(__f, "engine='{}'", self.engine.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "engine='{}'",
+            self.engine.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
         write!(__f, ", ")?;
-        write!(__f, "sarashina_voice='{}'", self.sarashina_voice.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(
+            __f,
+            "sarashina_voice='{}'",
+            self.sarashina_voice
+                .replace('\\', "\\\\")
+                .replace('\'', "\\'")
+        )?;
         write!(__f, ")")
     }
 }
 impl TTSSettings {
-    pub fn __xlate_placeholder() -> Self { Self { speaker: 0i64, pitch: 0.0f64, speed: 0.0f64, engine: String::new(), sarashina_voice: String::new() } }
-    pub fn new(speaker: i64, pitch: f64, speed: f64, engine: String, sarashina_voice: String) -> Self {
-        Self { speaker, pitch, speed, engine, sarashina_voice }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            speaker: 0i64,
+            pitch: 0.0f64,
+            speed: 0.0f64,
+            engine: String::new(),
+            sarashina_voice: String::new(),
+        }
+    }
+    pub fn new(
+        speaker: i64,
+        pitch: f64,
+        speed: f64,
+        engine: String,
+        sarashina_voice: String,
+    ) -> Self {
+        Self {
+            speaker,
+            pitch,
+            speed,
+            engine,
+            sarashina_voice,
+        }
     }
 }
 
 pub fn resolve_sarashina_voice(mut value: String) -> String {
     value = value.trim().to_string().to_lowercase();
     if !(!(value).is_empty()) {
-        __xlate_raise("ValueError", format!("{}", "Sarashina の声の名前を入力してください。"));
+        __xlate_raise(
+            "ValueError",
+            format!("{}", "Sarashina の声の名前を入力してください。"),
+        );
     }
     if crate::core::general::ai::sarashina::__data_VOICES().contains(&(value)) {
         return value;
     }
-    let mut matches = crate::core::general::ai::sarashina::__data_VOICES().iter().filter(|name| (**name).contains(&value)).map(|name| ((*name)).clone()).collect::<Vec<_>>();
+    let mut matches = crate::core::general::ai::sarashina::__data_VOICES()
+        .iter()
+        .filter(|name| (**name).contains(&value))
+        .map(|name| (*name).clone())
+        .collect::<Vec<_>>();
     if !(!(matches).is_empty()) {
-        __xlate_raise("ValueError", format!("{}", format!("「{}」に当てはまる Sarashina の声がありません。", value)));
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!("「{}」に当てはまる Sarashina の声がありません。", value)
+            ),
+        );
     }
     if ((matches).len() as i64) == 1 {
         return __xlate_index(&matches, 0 as i64);
     }
-    let mut listing = (__xlate_slice_vec(&matches, None, Some(25 as i64), None).iter().cloned().map(|name| format!("`{}`", name))).collect::<Vec<_>>().join(", ");
-    let mut more = if ((matches).len() as i64) > 25 { format!(" …ほか {} 件", ((matches).len() as i64) - 25) } else { "".to_string() };
-    __xlate_raise("ValueError", format!("{}", format!("「{}」は {} 件あります。声の名前を正確に入力してください。\n{}{}", value, ((matches).len() as i64), listing, more)));
+    let mut listing = (__xlate_slice_vec(&matches, None, Some(25 as i64), None)
+        .iter()
+        .cloned()
+        .map(|name| format!("`{}`", name)))
+    .collect::<Vec<_>>()
+    .join(", ");
+    let mut more = if ((matches).len() as i64) > 25 {
+        format!(" …ほか {} 件", ((matches).len() as i64) - 25)
+    } else {
+        "".to_string()
+    };
+    __xlate_raise(
+        "ValueError",
+        format!(
+            "{}",
+            format!(
+                "「{}」は {} 件あります。声の名前を正確に入力してください。\n{}{}",
+                value,
+                ((matches).len() as i64),
+                listing,
+                more
+            )
+        ),
+    );
 }
 
 pub fn _tempo_filters(mut tempo: f64) -> Vec<String> {
@@ -2590,10 +2906,21 @@ pub fn _tempo_filters(mut tempo: f64) -> Vec<String> {
 }
 
 pub fn build_tts_filters(pitch: f64, speed: f64) -> String {
-    let mut factor = if (pitch).abs() >= 0.01 { __pypow_f64(2.0, __truediv(pitch, 12.0)) } else { 1.0 };
+    let mut factor = if (pitch).abs() >= 0.01 {
+        __pypow_f64(2.0, __truediv(pitch, 12.0))
+    } else {
+        1.0
+    };
     let mut filters: Vec<String> = Vec::<String>::new();
     if factor != 1.0 {
-        filters.extend(vec!["aresample=48000".to_string(), format!("asetrate={}", __xlate_round_f64(48000.0 * factor, None) as i64), "aresample=48000".to_string()]);
+        filters.extend(vec![
+            "aresample=48000".to_string(),
+            format!(
+                "asetrate={}",
+                __xlate_round_f64(48000.0 * factor, None) as i64
+            ),
+            "aresample=48000".to_string(),
+        ]);
     }
     let mut tempo = __truediv(speed, factor);
     if (tempo - 1.0).abs() >= 0.001 {
@@ -2605,7 +2932,12 @@ pub fn build_tts_filters(pitch: f64, speed: f64) -> String {
 pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
     let mut chunks: Vec<String> = Vec::<String>::new();
     let mut current = "";
-    for part in __XlatePattern::new(&"(?<=[。！？!?\\n])").split(&__xlate_slice_str(&text, None, Some(TTS_MAX_CHARS as i64), None)) {
+    for part in __XlatePattern::new(&"(?<=[。！？!?\\n])").split(&__xlate_slice_str(
+        &text,
+        None,
+        Some(TTS_MAX_CHARS as i64),
+        None,
+    )) {
         part = part.trim().to_string();
         if !(!(part).is_empty()) {
             continue;
@@ -2645,7 +2977,38 @@ pub struct TTSCog {
     pub _session: Option<ClientSession>,
 }
 impl TTSCog {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("TTSCog".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![serde_json::Value::String("on_message".to_string())])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), voice_sessions: VoiceSessionManager::__xlate_placeholder(), settings: std::collections::HashMap::new(), read_channels: std::collections::HashMap::new(), queues: std::collections::HashMap::new(), workers: std::collections::HashMap::new(), _speakers: None, _session: None } }
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("TTSCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert(
+                    "listeners".to_string(),
+                    serde_json::Value::Array(vec![serde_json::Value::String(
+                        "on_message".to_string(),
+                    )]),
+                );
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            voice_sessions: VoiceSessionManager::__xlate_placeholder(),
+            settings: std::collections::HashMap::new(),
+            read_channels: std::collections::HashMap::new(),
+            queues: std::collections::HashMap::new(),
+            workers: std::collections::HashMap::new(),
+            _speakers: None,
+            _session: None,
+        }
+    }
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
@@ -2654,16 +3017,36 @@ impl TTSCog {
         __this.read_channels = serde_json::Value::Object(vec![].into_iter().collect());
         __this.queues = serde_json::Value::Object(vec![].into_iter().collect());
         __this.workers = serde_json::Value::Object(vec![].into_iter().collect());
-        __this._speakers = { let _ = (()); None };
-        __this._session = { let _ = (()); None };
+        __this._speakers = {
+            let _ = (());
+            None
+        };
+        __this._session = {
+            let _ = (());
+            None
+        };
         __this._load_settings();
         __this
     }
-    pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
-    pub fn get_qualified_name(&self) -> String { "TTSCog".to_string() }
-    pub fn get_description(&self) -> String { "".to_string() }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "TTSCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
     pub async fn cog_unload(&self) {
-        for task in self.workers.values().cloned().collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+        for task in self
+            .workers
+            .values()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+        {
             task.cancel();
         }
         if self._session.is_some() && !(self._session.closed) {
@@ -2675,21 +3058,59 @@ impl TTSCog {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                let mut raw = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&__data_TTS_SETTINGS_PATH()).unwrap()).unwrap();
-                for (user_id, value) in raw.as_object().unwrap().iter() {
-                    let mut engine = __str_of(&__get_or(&value, "engine", serde_json::to_value(&(TTS_ENGINE_VOICEVOX)).unwrap()));
-                    if !{ let __in_lhs = engine; let __in_t = __data_TTS_ENGINES(); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
-                        engine = TTS_ENGINE_VOICEVOX.to_string();
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let mut raw = serde_json::from_str::<serde_json::Value>(
+                        &std::fs::read_to_string(&__data_TTS_SETTINGS_PATH()).unwrap(),
+                    )
+                    .unwrap();
+                    for (user_id, value) in raw.as_object().unwrap().iter() {
+                        let mut engine = __str_of(&__get_or(
+                            &value,
+                            "engine",
+                            serde_json::to_value(&(TTS_ENGINE_VOICEVOX)).unwrap(),
+                        ));
+                        if !{
+                            let __in_lhs = engine;
+                            let __in_t = __data_TTS_ENGINES();
+                            __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+                        } {
+                            engine = TTS_ENGINE_VOICEVOX.to_string();
+                        }
+                        let mut voice = __str_of(&__get_or(
+                            &value,
+                            "sarashina_voice",
+                            serde_json::to_value(&(__data_TTS_SARASHINA_DEFAULT_VOICE())).unwrap(),
+                        ));
+                        if !crate::core::general::ai::sarashina::__data_VOICES().contains(&(voice))
+                        {
+                            voice = __data_TTS_SARASHINA_DEFAULT_VOICE();
+                        }
+                        self.settings.insert(
+                            __xlate_parse_int(user_id),
+                            TTSSettings::new(
+                                __xlate_val_to_i64(&__get_or(
+                                    &value,
+                                    "speaker",
+                                    serde_json::to_value(&(TTS_DEFAULT_SPEAKER)).unwrap(),
+                                )),
+                                __xlate_val_to_f64(&__get_or(
+                                    &value,
+                                    "pitch",
+                                    serde_json::to_value(&(0.0)).unwrap(),
+                                )),
+                                __xlate_val_to_f64(&__get_or(
+                                    &value,
+                                    "speed",
+                                    serde_json::to_value(&(1.0)).unwrap(),
+                                )),
+                                engine,
+                                voice,
+                            ),
+                        );
                     }
-                    let mut voice = __str_of(&__get_or(&value, "sarashina_voice", serde_json::to_value(&(__data_TTS_SARASHINA_DEFAULT_VOICE())).unwrap()));
-                    if !crate::core::general::ai::sarashina::__data_VOICES().contains(&(voice)) {
-                        voice = __data_TTS_SARASHINA_DEFAULT_VOICE();
-                    }
-                    self.settings.insert(__xlate_parse_int(user_id), TTSSettings::new(__xlate_val_to_i64(&__get_or(&value, "speaker", serde_json::to_value(&(TTS_DEFAULT_SPEAKER)).unwrap())), __xlate_val_to_f64(&__get_or(&value, "pitch", serde_json::to_value(&(0.0)).unwrap())), __xlate_val_to_f64(&__get_or(&value, "speed", serde_json::to_value(&(1.0)).unwrap())), engine, voice));
-                }
-                None
-            }));
+                    None
+                }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2701,21 +3122,34 @@ impl TTSCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                None
-                            }));
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> { None },
+                            ));
                             match __h_res_3 {
-                                Ok(__hr) => { __try_ret_1 = __hr; }
-                                Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().exception(&format!("{}", "TTS設定の読み込みに失敗しました"));
-                                None
-                            }));
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "TTS設定の読み込みに失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
                             match __h_res_4 {
-                                Ok(__hr) => { __try_ret_1 = __hr; }
-                                Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_2 = Some(__payload);
@@ -2738,13 +3172,60 @@ impl TTSCog {
             __xlate_install_exc_hook();
             let mut __try_ret_6: Option<()> = None;
             let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                { let __r = if true { std::fs::create_dir_all(&__data_TTS_SETTINGS_PATH().parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&__data_TTS_SETTINGS_PATH().parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
-                let mut tmp = __data_TTS_SETTINGS_PATH().with_extension(".tmp".trim_start_matches('.'));
-                { let __s = &serde_json::to_string(&serde_json::Value::Object(self.settings.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (uid, cfg) = __comp_item.clone(); Some((format!("{}", uid), serde_json::to_value(&(asdict(cfg))).unwrap())) }).collect::<serde_json::Map<_, _>>())).unwrap(); std::fs::write(&tmp, __s).unwrap(); __s.chars().count() as i64 };
-                { std::fs::rename(&tmp, &__data_TTS_SETTINGS_PATH()).unwrap(); std::path::PathBuf::from(&__data_TTS_SETTINGS_PATH()) };
-                None
-            }));
+            let __try_res_5 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    {
+                        let __r = if true {
+                            std::fs::create_dir_all(
+                                &__data_TTS_SETTINGS_PATH()
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        } else {
+                            std::fs::create_dir(
+                                &__data_TTS_SETTINGS_PATH()
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        };
+                        match __r {
+                            Ok(()) => (),
+                            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => {
+                                ()
+                            }
+                            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+                        }
+                    };
+                    let mut tmp =
+                        __data_TTS_SETTINGS_PATH().with_extension(".tmp".trim_start_matches('.'));
+                    {
+                        let __s = &serde_json::to_string(&serde_json::Value::Object(
+                            self.settings
+                                .iter()
+                                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                                .collect::<Vec<_>>()
+                                .iter()
+                                .filter_map(|__comp_item| {
+                                    let (uid, cfg) = __comp_item.clone();
+                                    Some((
+                                        format!("{}", uid),
+                                        serde_json::to_value(&(asdict(cfg))).unwrap(),
+                                    ))
+                                })
+                                .collect::<serde_json::Map<_, _>>(),
+                        ))
+                        .unwrap();
+                        std::fs::write(&tmp, __s).unwrap();
+                        __s.chars().count() as i64
+                    };
+                    {
+                        std::fs::rename(&tmp, &__data_TTS_SETTINGS_PATH()).unwrap();
+                        std::path::PathBuf::from(&__data_TTS_SETTINGS_PATH())
+                    };
+                    None
+                }));
             match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2756,13 +3237,20 @@ impl TTSCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().exception(&format!("{}", "TTS設定の保存に失敗しました"));
-                                None
-                            }));
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger()
+                                        .exception(&format!("{}", "TTS設定の保存に失敗しました"));
+                                    None
+                                },
+                            ));
                             match __h_res_8 {
-                                Ok(__hr) => { __try_ret_6 = __hr; }
-                                Err(__hp) => { __try_pend_7 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_7 = Some(__payload);
@@ -2781,11 +3269,31 @@ impl TTSCog {
         }
     }
     pub fn get_settings(&self, user_id: i64) -> TTSSettings {
-        { let __v = (self.settings.get(&user_id).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") } }
+        {
+            let __v = (self.settings.get(&user_id).cloned()).clone();
+            if (__v).as_ref().is_some_and(|__x| true) {
+                __v.unwrap()
+            } else {
+                todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+            }
+        }
     }
     pub async fn _speaker_name(&self, speaker: i64) -> String {
         let mut speakers = (self._load_speakers()).await;
-        if __truthy(&({ let __v = ({ let __cmp_9 = speaker; (0 <= __cmp_9) && (__cmp_9 < ((speakers).len() as i64)) }).clone(); if __v { __xlate_index(&speakers, speaker as i64) } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if __truthy(
+            &({
+                let __v = ({
+                    let __cmp_9 = speaker;
+                    (0 <= __cmp_9) && (__cmp_9 < ((speakers).len() as i64))
+                })
+                .clone();
+                if __v {
+                    __xlate_index(&speakers, speaker as i64)
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             return __str_of(&__xlate_index(&speakers, speaker as i64));
         }
         format!("話者ID {}", speaker)
@@ -2796,12 +3304,30 @@ impl TTSCog {
         }
         (self._speaker_name(cfg.speaker)).await
     }
-    pub async fn _apply_config(&self, user_id: i64, speaker: Option<i64>, pitch: Option<f64>, speed: Option<f64>, mut engine: Option<String>, sarashina_voice: Option<String>) -> String {
+    pub async fn _apply_config(
+        &self,
+        user_id: i64,
+        speaker: Option<i64>,
+        pitch: Option<f64>,
+        speed: Option<f64>,
+        mut engine: Option<String>,
+        sarashina_voice: Option<String>,
+    ) -> String {
         let mut cfg = todo!("UNIMPLEMENTED: keyword arguments are not supported");
         if engine.is_some() {
             engine = Some(engine.clone().unwrap().trim().to_string().to_lowercase());
-            if !{ let __in_lhs = engine.clone().unwrap(); let __in_t = __data_TTS_ENGINES(); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
-                __xlate_raise("ValueError", format!("{}", "エンジンは voicevox か sarashina で指定してください。"));
+            if !{
+                let __in_lhs = engine.clone().unwrap();
+                let __in_t = __data_TTS_ENGINES();
+                __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
+            } {
+                __xlate_raise(
+                    "ValueError",
+                    format!(
+                        "{}",
+                        "エンジンは voicevox か sarashina で指定してください。"
+                    ),
+                );
             }
             cfg.engine = engine.clone().unwrap().clone();
         }
@@ -2810,23 +3336,78 @@ impl TTSCog {
         }
         if speaker.is_some() {
             let mut speakers = (self._load_speakers()).await;
-            if __truthy(&({ let __v = (speakers).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(__truthy(&({ let __v = ({ let __cmp_10 = speaker.unwrap(); (0 <= __cmp_10) && (__cmp_10 < ((speakers).len() as i64)) }).clone(); if __v { __xlate_index(&speakers, speaker.unwrap() as i64) } else { serde_json::to_value(&(__v)).unwrap() } }))))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if __truthy(
+                &({
+                    let __v = (speakers).clone();
+                    if !(__v).is_empty() {
+                        serde_json::to_value(
+                            &(!(__truthy(
+                                &({
+                                    let __v = ({
+                                        let __cmp_10 = speaker.unwrap();
+                                        (0 <= __cmp_10) && (__cmp_10 < ((speakers).len() as i64))
+                                    })
+                                    .clone();
+                                    if __v {
+                                        __xlate_index(&speakers, speaker.unwrap() as i64)
+                                    } else {
+                                        serde_json::to_value(&(__v)).unwrap()
+                                    }
+                                }),
+                            ))),
+                        )
+                        .unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
                 __xlate_raise("ValueError", format!("{}", format!("話者ID {} は使えません。設定画面では名前の一部（例: ずんだ）でも指定できます。", speaker.unwrap())));
             }
             if speaker.unwrap() < 0 {
-                __xlate_raise("ValueError", format!("{}", "話者IDは0以上で指定してください。"));
+                __xlate_raise(
+                    "ValueError",
+                    format!("{}", "話者IDは0以上で指定してください。"),
+                );
             }
             cfg.speaker = speaker.unwrap();
         }
         if pitch.is_some() {
-            if !({ let __cmp_11 = pitch.unwrap(); ((__data_TTS_PITCH_RANGE()).0 <= __cmp_11) && (__cmp_11 <= (__data_TTS_PITCH_RANGE()).1) }) {
-                __xlate_raise("ValueError", format!("{}", format!("ピッチは {}〜{}（半音）で指定してください。", __xlate_pyformat_f64((__data_TTS_PITCH_RANGE()).0, "g"), __xlate_pyformat_f64((__data_TTS_PITCH_RANGE()).1, "g"))));
+            if !({
+                let __cmp_11 = pitch.unwrap();
+                ((__data_TTS_PITCH_RANGE()).0 <= __cmp_11)
+                    && (__cmp_11 <= (__data_TTS_PITCH_RANGE()).1)
+            }) {
+                __xlate_raise(
+                    "ValueError",
+                    format!(
+                        "{}",
+                        format!(
+                            "ピッチは {}〜{}（半音）で指定してください。",
+                            __xlate_pyformat_f64((__data_TTS_PITCH_RANGE()).0, "g"),
+                            __xlate_pyformat_f64((__data_TTS_PITCH_RANGE()).1, "g")
+                        )
+                    ),
+                );
             }
             cfg.pitch = pitch.unwrap();
         }
         if speed.is_some() {
-            if !({ let __cmp_12 = speed.unwrap(); ((TTS_SPEED_RANGE).0 <= __cmp_12) && (__cmp_12 <= (TTS_SPEED_RANGE).1) }) {
-                __xlate_raise("ValueError", format!("{}", format!("話速は {}〜{} で指定してください。", __xlate_pyformat_f64((TTS_SPEED_RANGE).0, "g"), __xlate_pyformat_f64((TTS_SPEED_RANGE).1, "g"))));
+            if !({
+                let __cmp_12 = speed.unwrap();
+                ((TTS_SPEED_RANGE).0 <= __cmp_12) && (__cmp_12 <= (TTS_SPEED_RANGE).1)
+            }) {
+                __xlate_raise(
+                    "ValueError",
+                    format!(
+                        "{}",
+                        format!(
+                            "話速は {}〜{} で指定してください。",
+                            __xlate_pyformat_f64((TTS_SPEED_RANGE).0, "g"),
+                            __xlate_pyformat_f64((TTS_SPEED_RANGE).1, "g")
+                        )
+                    ),
+                );
             }
             cfg.speed = speed.unwrap();
         }
@@ -2835,7 +3416,13 @@ impl TTSCog {
         if cfg.engine.as_str() == TTS_ENGINE_SARASHINA {
             return format!("🗣️ 読み上げ設定\nエンジン: **Sarashina**\n声: **{}**\nピッチ: **{}** 半音 / 話速: **{}** 倍", cfg.sarashina_voice, __xlate_pyformat_f64(cfg.pitch, "+g"), __xlate_pyformat_f64(cfg.speed, "g"));
         }
-        format!("🗣️ 読み上げ設定\n話者: **{}**（ID {}）\nピッチ: **{}** 半音 / 話速: **{}** 倍", (self._speaker_name(cfg.speaker)).await, cfg.speaker, __xlate_pyformat_f64(cfg.pitch, "+g"), __xlate_pyformat_f64(cfg.speed, "g"))
+        format!(
+            "🗣️ 読み上げ設定\n話者: **{}**（ID {}）\nピッチ: **{}** 半音 / 話速: **{}** 倍",
+            (self._speaker_name(cfg.speaker)).await,
+            cfg.speaker,
+            __xlate_pyformat_f64(cfg.pitch, "+g"),
+            __xlate_pyformat_f64(cfg.speed, "g")
+        )
     }
     pub async fn _get_session(&self) -> ClientSession {
         if self._session.is_none() || self._session.closed {
@@ -2859,7 +3446,8 @@ impl TTSCog {
                     self._speakers = speakers;
                 }
                 None
-            })()).await;
+            })())
+            .await;
             match __try_res_13 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2871,13 +3459,20 @@ impl TTSCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
-                                __data_logger().warning(&format!("{}", "話者一覧を取得できませんでした"));
-                                None
-                            }));
+                            let __h_res_16 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
+                                    __data_logger()
+                                        .warning(&format!("{}", "話者一覧を取得できませんでした"));
+                                    None
+                                }),
+                            );
                             match __h_res_16 {
-                                Ok(__hr) => { __try_ret_14 = __hr; }
-                                Err(__hp) => { __try_pend_15 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_14 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_15 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_15 = Some(__payload);
@@ -2894,12 +3489,38 @@ impl TTSCog {
                 return __v;
             }
         }
-        { let __v = (self._speakers).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }
+        {
+            let __v = (self._speakers).clone();
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                __v.unwrap()
+            } else {
+                {
+                    let __src: Vec<String> = (vec![]);
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                }
+            }
+        }
     }
     pub async fn _synthesize(&self, text: String, speaker: i64) -> String {
         let mut session = (self._get_session()).await;
-        let mut params = serde_json::Value::Object(vec![(("speaker").to_string(), serde_json::to_value(&(speaker)).unwrap()), (("text").to_string(), serde_json::to_value(&(text)).unwrap())].into_iter().collect());
-        if (__data_TTS_API_KEY()).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        let mut params = serde_json::Value::Object(
+            vec![
+                (
+                    ("speaker").to_string(),
+                    serde_json::to_value(&(speaker)).unwrap(),
+                ),
+                (("text").to_string(), serde_json::to_value(&(text)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        if (__data_TTS_API_KEY())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             params["key"] = serde_json::to_value(&(__data_TTS_API_KEY())).unwrap();
         }
         let mut data: Value = serde_json::Value::Object(vec![].into_iter().collect());
@@ -2911,7 +3532,10 @@ impl TTSCog {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         }
         if audio.is_none() {
-            __xlate_raise("TTSError|Exception|Exception", format!("{}", "音声ファイルを取得できませんでした。"));
+            __xlate_raise(
+                "TTSError|Exception|Exception",
+                format!("{}", "音声ファイルを取得できませんでした。"),
+            );
         }
         let (mut fd, mut path) = __xlate_mkstemp(Some(".mp3"), Some("tts_"), None, false);
         // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/tts.py:325:8)
@@ -2931,11 +3555,14 @@ impl TTSCog {
                 let mut __try_ret_18: Option<Vec<String>> = None;
                 let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_17 = __xlate_catch_future((async || -> Option<Vec<String>> {
-                    for chunk in split_tts_text(text, crate::core::general::ai::sarashina::TTS_MAX_CHARS) {
+                    for chunk in
+                        split_tts_text(text, crate::core::general::ai::sarashina::TTS_MAX_CHARS)
+                    {
                         paths.push((self._synthesize_sarashina(chunk, cfg.sarashina_voice)).await);
                     }
                     None
-                })()).await;
+                })())
+                .await;
                 match __try_res_17 {
                     Ok(__r) => {
                         if __r.is_some() {
@@ -2947,16 +3574,25 @@ impl TTSCog {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
-                                    for path in paths {
-                                        { let _ = &self; TTSCog::_remove(path) };
-                                    }
-                                    __xlate_raise(&__exc.kind, __exc.msg.clone());
-                                    None
-                                }));
+                                let __h_res_20 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                                        for path in paths {
+                                            {
+                                                let _ = &self;
+                                                TTSCog::_remove(path)
+                                            };
+                                        }
+                                        __xlate_raise(&__exc.kind, __exc.msg.clone());
+                                        None
+                                    }),
+                                );
                                 match __h_res_20 {
-                                    Ok(__hr) => { __try_ret_18 = __hr; }
-                                    Err(__hp) => { __try_pend_19 = Some(__hp); }
+                                    Ok(__hr) => {
+                                        __try_ret_18 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_19 = Some(__hp);
+                                    }
                                 }
                             } else {
                                 __try_pend_19 = Some(__payload);
@@ -2977,11 +3613,18 @@ impl TTSCog {
         }
         let mut chunks = split_tts_text(text, 100);
         let mut results = (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        let mut errors = results.into_iter().filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|r| r).collect::<Vec<_>>();
+        let mut errors = results
+            .into_iter()
+            .filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            .map(|r| r)
+            .collect::<Vec<_>>();
         if errors {
             for r in results {
                 if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                    { let _ = &self; TTSCog::_remove(r) };
+                    {
+                        let _ = &self;
+                        TTSCog::_remove(r)
+                    };
                 }
             }
             __xlate_raise("Exception", format!("{}", errors[(0) as usize]));
@@ -2993,10 +3636,11 @@ impl TTSCog {
             __xlate_install_exc_hook();
             let mut __try_ret_22: Option<()> = None;
             let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                std::fs::remove_file(&path).unwrap();
-                None
-            }));
+            let __try_res_21 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    std::fs::remove_file(&path).unwrap();
+                    None
+                }));
             match __try_res_21 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3008,13 +3652,22 @@ impl TTSCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError") {
-                            let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().debug(&format!("読み上げ: 一時ファイルの削除に失敗しました: {}", path));
-                                None
-                            }));
+                            let __h_res_24 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger().debug(&format!(
+                                        "読み上げ: 一時ファイルの削除に失敗しました: {}",
+                                        path
+                                    ));
+                                    None
+                                }),
+                            );
                             match __h_res_24 {
-                                Ok(__hr) => { __try_ret_22 = __hr; }
-                                Err(__hp) => { __try_pend_23 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_22 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_23 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_23 = Some(__payload);
@@ -3036,16 +3689,49 @@ impl TTSCog {
     // UNIMPLEMENTED: function `enqueue` has unannotated parameter(s): guild (core/vc/tts.py:399:4)
     // UNIMPLEMENTED: function `_worker` has unannotated parameter(s): guild (core/vc/tts.py:410:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/vc/tts.py:440:4)
-    pub async fn _ensure_connection(&self, r: crate::core::support::legacy::Responder) -> Option<String> {
+    pub async fn _ensure_connection(
+        &self,
+        r: crate::core::support::legacy::Responder,
+    ) -> Option<String> {
         let mut guild = r.guild();
-        if guild.is_none() {
+        if __xlate_value_compare("is", &guild, &{
+            let _ = (());
+            serde_json::Value::Null
+        }) {
             return Some("サーバーの中で実行してください。".to_string());
         }
-        let mut vc = { let _ = &guild; () };
-        let mut channel = if vc.is_some() && vc.is_connected() { { let _ = &vc; () } } else { () };
+        let mut vc = guild
+            .get("voice_client")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        let mut channel = if __xlate_value_compare("is-not", &vc, &{
+            let _ = (());
+            serde_json::Value::Null
+        }) && vc.is_connected()
+        {
+            Some(
+                vc.get("channel")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap()),
+            )
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        };
         if channel.is_none() {
-            let mut voice = { let _ = &r.user(); () };
-            channel = { let _ = &voice; () };
+            let mut voice = r
+                .user()
+                .get("voice")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            channel = Some(
+                voice
+                    .get("channel")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap()),
+            );
         }
         if channel.is_none() {
             return Some("先にボイスチャンネルに参加してください。".to_string());
@@ -3055,9 +3741,26 @@ impl TTSCog {
             let mut __try_ret_26: Option<Option<String>> = None;
             let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_25 = __xlate_catch_future((async || -> Option<Option<String>> {
-                (self.voice_sessions.acquire(guild, channel, "tts".to_string(), r.user(), self._cleanup_tts(guild.id), { let _ = (r.channel()); None }, false, 30.0, (if (false) { 1.0 } else { 0.0 }), true)).await;
+                (self.voice_sessions.acquire(
+                    guild,
+                    channel.clone().unwrap(),
+                    "tts".to_string(),
+                    r.user(),
+                    self._cleanup_tts(
+                        (guild.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                            .as_i64()
+                            .unwrap(),
+                    ),
+                    r.channel(),
+                    false,
+                    30.0,
+                    (if (false) { 1.0 } else { 0.0 }),
+                    true,
+                ))
+                .await;
                 None
-            })()).await;
+            })())
+            .await;
             match __try_res_25 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -3069,25 +3772,43 @@ impl TTSCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "VoiceBusy") {
-                            let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
-                                let busy: String = __exc.msg.clone();
-                                return Some(Some(format!("{}", busy)));
-                                None
-                            }));
+                            let __h_res_28 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    let busy: String = __exc.msg.clone();
+                                    return Some(Some(format!("{}", busy)));
+                                    None
+                                }),
+                            );
                             match __h_res_28 {
-                                Ok(__hr) => { __try_ret_26 = __hr; }
-                                Err(__hp) => { __try_pend_27 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_26 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_27 = Some(__hp);
+                                }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
-                                let exc: String = __exc.msg.clone();
-                                __data_logger().exception(&format!("{}", "TTS voice-session acquisition failed"));
-                                return Some(Some(format!("ボイスチャンネルへ接続できませんでした: {}", exc)));
-                                None
-                            }));
+                            let __h_res_29 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    let exc: String = __exc.msg.clone();
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "TTS voice-session acquisition failed"
+                                    ));
+                                    return Some(Some(format!(
+                                        "ボイスチャンネルへ接続できませんでした: {}",
+                                        exc
+                                    )));
+                                    None
+                                }),
+                            );
                             match __h_res_29 {
-                                Ok(__hr) => { __try_ret_26 = __hr; }
-                                Err(__hp) => { __try_pend_27 = Some(__hp); }
+                                Ok(__hr) => {
+                                    __try_ret_26 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_27 = Some(__hp);
+                                }
                             }
                         } else {
                             __try_pend_27 = Some(__payload);
@@ -3104,13 +3825,27 @@ impl TTSCog {
                 return __v;
             }
         }
-        { None }
+        {
+            None
+        }
     }
     // UNIMPLEMENTED: return type of `_cleanup_tts` cannot be determined uniquely from its return statements (core/vc/tts.py:482:4)
     // UNIMPLEMENTED: return type of `_start_impl` cannot be determined uniquely from its return statements (core/vc/tts.py:498:4)
     pub async fn _stop_impl(&self, r: crate::core::support::legacy::Responder) {
-        let mut guild_id = r.guild().id;
-        let mut was_active = self.read_channels.remove(&guild_id).map(|__v| Some(__v)).unwrap_or({ let _ = (()); None }).is_some();
+        let mut guild_id = r
+            .guild()
+            .get("id")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        let mut was_active = self
+            .read_channels
+            .remove(&guild_id)
+            .map(|__v| Some(__v))
+            .unwrap_or({
+                let _ = (());
+                None
+            })
+            .is_some();
         let mut queue = self.queues.get(&guild_id).cloned();
         if queue.is_some() {
             while !(queue.empty()) {
@@ -3123,15 +3858,40 @@ impl TTSCog {
             was_active = true;
         }
         let mut guild = r.guild();
-        let mut vc = if { let _ = (guild); false } { { let _ = &guild; () } } else { () };
+        let mut vc = if __truthy(&(guild)) {
+            Some(
+                guild
+                    .get("voice_client")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(())).unwrap()),
+            )
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        };
         if vc.is_some() {
-            remove_audio_source(vc, "tts", (), false);
+            remove_audio_source(vc.clone().unwrap(), "tts", (), false);
         }
-        (self.voice_sessions.release(guild_id, Some("tts".to_string()), "stop", (), (), true)).await;
+        (self
+            .voice_sessions
+            .release(guild_id, Some("tts".to_string()), "stop", (), (), true))
+        .await;
         if was_active {
             (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_embed_v2(Some(we(Some(("🔇 読み上げを停止しました。VC には残っています（退出は `/vc` →「VC接続」の退出）。").to_string()), { None }, 16777215))), (), false, false, false, TRANSIENT_LOG_DELETE_AFTER_SECONDS)).await;
         } else {
-            (r.send(&(serde_json::Value::String(("読み上げは開始されていません。").to_string())), (), (), (), true, false, false, ())).await;
+            (r.send(
+                &(serde_json::Value::String(("読み上げは開始されていません。").to_string())),
+                (),
+                (),
+                (),
+                true,
+                false,
+                false,
+                (),
+            ))
+            .await;
         }
     }
     // UNIMPLEMENTED: return type of `_say_impl` cannot be determined uniquely from its return statements (core/vc/tts.py:537:4)
@@ -3142,18 +3902,77 @@ impl TTSCog {
         }
         let mut speakers = (self._load_speakers()).await;
         if !(!(speakers).is_empty()) {
-            __xlate_raise("ValueError", format!("{}", "話者一覧を取得できませんでした。話者IDを数字で入力してください。"));
+            __xlate_raise(
+                "ValueError",
+                format!(
+                    "{}",
+                    "話者一覧を取得できませんでした。話者IDを数字で入力してください。"
+                ),
+            );
         }
-        let mut matches = speakers.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (i, n) = __comp_item.clone(); if __truthy(&({ let __v = (n).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__str_of(&n).to_lowercase().contains(&value.to_lowercase()))).unwrap() } else { __v } })) { Some((i, __str_of(&n))) } else { None } }).collect::<Vec<_>>();
+        let mut matches = speakers
+            .iter()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (i, n) = __comp_item.clone();
+                if __truthy(
+                    &({
+                        let __v = (n).clone();
+                        if __truthy(&(__v)) {
+                            serde_json::to_value(
+                                &(__str_of(&n).to_lowercase().contains(&value.to_lowercase())),
+                            )
+                            .unwrap()
+                        } else {
+                            __v
+                        }
+                    }),
+                ) {
+                    Some((i, __str_of(&n)))
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
         if !(!(matches).is_empty()) {
-            __xlate_raise("ValueError", format!("{}", format!("「{}」に当てはまる話者がいません。", value)));
+            __xlate_raise(
+                "ValueError",
+                format!("{}", format!("「{}」に当てはまる話者がいません。", value)),
+            );
         }
         if ((matches).len() as i64) == 1 {
             return (__xlate_index(&matches, 0 as i64)).0;
         }
-        let mut listing = (__xlate_slice_vec(&matches, None, Some(25 as i64), None).iter().cloned().filter_map(|__comp_item| { let (i, n) = __comp_item.clone(); Some(format!("`{}` {}", i, n)) })).collect::<Vec<_>>().join("\n");
-        let mut more = if ((matches).len() as i64) > 25 { format!("\n…ほか {} 件", ((matches).len() as i64) - 25) } else { "".to_string() };
-        __xlate_raise("ValueError", format!("{}", format!("「{}」は {} 件あります。IDで指定してください。\n{}{}", value, ((matches).len() as i64), listing, more)));
+        let mut listing = (__xlate_slice_vec(&matches, None, Some(25 as i64), None)
+            .iter()
+            .cloned()
+            .filter_map(|__comp_item| {
+                let (i, n) = __comp_item.clone();
+                Some(format!("`{}` {}", i, n))
+            }))
+        .collect::<Vec<_>>()
+        .join("\n");
+        let mut more = if ((matches).len() as i64) > 25 {
+            format!("\n…ほか {} 件", ((matches).len() as i64) - 25)
+        } else {
+            "".to_string()
+        };
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!(
+                    "「{}」は {} 件あります。IDで指定してください。\n{}{}",
+                    value,
+                    ((matches).len() as i64),
+                    listing,
+                    more
+                )
+            ),
+        );
     }
 }
 

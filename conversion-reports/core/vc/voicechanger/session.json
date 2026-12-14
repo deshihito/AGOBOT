@@ -1,7 +1,4 @@
 {
- "rel_path": "core/vc/voicechanger/session.py",
- "dotted": "core.vc.voicechanger.session",
- "coverage": {
   "source": "core/vc/voicechanger/session.py",
   "from": "python",
   "to": "rust",
@@ -9,128 +6,127 @@
   "full": 53,
   "partial": 8,
   "unsupported": [
-   {
-    "src": "core/vc/voicechanger/session.py:5:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `numpy` has no Rust mapping"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:7:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `discord.opus` has no Rust mapping"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:9:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `discord.ext` has no Rust mapping"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:13:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:18:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): we"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:19:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.vc.voicechanger.sink` has unresolved symbol(s): VoiceChangerSink"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:26:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_changer_impl` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:71:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_apply` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:92:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_send_status` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:103:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_start` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:144:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_cleanup` cannot be determined uniquely from its return statements"
-   }
+    {
+      "src": "core/vc/voicechanger/session.py:5:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `numpy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:7:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.opus` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:9:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.ext` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:13:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:18:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): we"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:19:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voicechanger.sink` has unresolved symbol(s): VoiceChangerSink"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:26:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_changer_impl` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:71:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_apply` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:92:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_send_status` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:103:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_start` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:144:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_cleanup` cannot be determined uniquely from its return statements"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/vc/voicechanger/session.py:2:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:3:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `threading` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:4:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:6:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:8:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:17:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:22:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/vc/voicechanger/session.py:60:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_resolve_buffer` inferred as `(Option<f64>, Option<f64>, Option<String>)`"
-   }
+    {
+      "src": "core/vc/voicechanger/session.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:6:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:8:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:17:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/vc/voicechanger/session.py:60:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_resolve_buffer` inferred as `(Option<f64>, Option<f64>, Option<String>)`"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

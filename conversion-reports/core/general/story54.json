@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/story54.py",
- "dotted": "core.general.story54",
- "coverage": {
   "source": "core/general/story54.py",
   "from": "python",
   "to": "rust",
@@ -9,105 +6,104 @@
   "full": 283,
   "partial": 7,
   "unsupported": [
-   {
-    "src": "core/general/story54.py:12:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `miq.miq` has unresolved symbol(s): _miq_load_font"
-   },
-   {
-    "src": "core/general/story54.py:99:11",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/story54.py:108:8",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/story54.py:110:18",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
-   },
-   {
-    "src": "core/general/story54.py:111:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/story54.py:113:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-   },
-   {
-    "src": "core/general/story54.py:121:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from discord.ui.Modal is not supported in v1"
-   },
-   {
-    "src": "core/general/story54.py:156:8",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
-   },
-   {
-    "src": "core/general/story54.py:165:28",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `BytesIO` has no rule"
-   }
+    {
+      "src": "core/general/story54.py:12:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `miq.miq` has unresolved symbol(s): _miq_load_font"
+    },
+    {
+      "src": "core/general/story54.py:99:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/story54.py:108:8",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/story54.py:110:18",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
+    },
+    {
+      "src": "core/general/story54.py:111:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/story54.py:113:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+    },
+    {
+      "src": "core/general/story54.py:121:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Modal is not supported in v1"
+    },
+    {
+      "src": "core/general/story54.py:156:8",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
+    },
+    {
+      "src": "core/general/story54.py:165:28",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `BytesIO` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/general/story54.py:11:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   },
-   {
-    "src": "core/general/story54.py:62:4",
-    "node": "Import",
-    "rule": "py-pil",
-    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
-   },
-   {
-    "src": "core/general/story54.py:100:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "core/general/story54.py:117:4",
-    "node": "Call",
-    "rule": "py-pil",
-    "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
-   },
-   {
-    "src": "core/general/story54.py:154:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_story54_text_done` inferred from same-module call sites/defaults: interaction: __XlateMock"
-   },
-   {
-    "src": "core/general/story54.py:154:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_story54_text_done` inferred as `__XlateMock`"
-   }
+    {
+      "src": "core/general/story54.py:11:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/general/story54.py:62:4",
+      "node": "Import",
+      "rule": "py-pil",
+      "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+    },
+    {
+      "src": "core/general/story54.py:100:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/general/story54.py:117:4",
+      "node": "Call",
+      "rule": "py-pil",
+      "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+    },
+    {
+      "src": "core/general/story54.py:154:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_story54_text_done` inferred from same-module call sites/defaults: interaction: __XlateMock"
+    },
+    {
+      "src": "core/general/story54.py:154:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_story54_text_done` inferred as `__XlateMock`"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

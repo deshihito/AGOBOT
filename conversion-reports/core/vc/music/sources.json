@@ -1,7 +1,4 @@
 {
- "rel_path": "core/vc/music/sources.py",
- "dotted": "core.vc.music.sources",
- "coverage": {
   "source": "core/vc/music/sources.py",
   "from": "python",
   "to": "rust",
@@ -9,231 +6,230 @@
   "full": 32,
   "partial": 18,
   "unsupported": [
-   {
-    "src": "core/vc/music/sources.py:2:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
-   },
-   {
-    "src": "core/vc/music/sources.py:16:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `yt_dlp` has no Rust mapping"
-   },
-   {
-    "src": "core/vc/music/sources.py:19:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `discord.ext` has no Rust mapping"
-   },
-   {
-    "src": "core/vc/music/sources.py:22:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `numpy` has no Rust mapping"
-   },
-   {
-    "src": "core/vc/music/sources.py:23:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `scipy` has no Rust mapping"
-   },
-   {
-    "src": "core/vc/music/sources.py:24:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `numpy` has no Rust mapping"
-   },
-   {
-    "src": "core/vc/music/sources.py:27:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `discord.opus` has no Rust mapping"
-   },
-   {
-    "src": "core/vc/music/sources.py:29:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
-   },
-   {
-    "src": "core/vc/music/sources.py:30:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
-   },
-   {
-    "src": "core/vc/music/sources.py:41:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `get_yt_info` has unannotated parameter(s): url_or_search"
-   },
-   {
-    "src": "core/vc/music/sources.py:93:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `get_spotify_playlist_entries` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/vc/music/sources.py:129:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_load_spotify_playlist_in_background` has unannotated parameter(s): interaction, status_message"
-   },
-   {
-    "src": "core/vc/music/sources.py:151:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `start_spotify_playlist_load` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/vc/music/sources.py:166:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `get_youtube_playlist_entries` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/vc/music/sources.py:197:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_load_youtube_playlist_in_background` has unannotated parameter(s): interaction, status_message"
-   },
-   {
-    "src": "core/vc/music/sources.py:219:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `start_youtube_playlist_load` has unannotated parameter(s): interaction"
-   },
-   {
-    "src": "core/vc/music/sources.py:240:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `get_soundcloud_playlist_entries` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/vc/music/sources.py:276:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_load_soundcloud_playlist_in_background` has unannotated parameter(s): interaction, status_message"
-   },
-   {
-    "src": "core/vc/music/sources.py:298:4",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `start_soundcloud_playlist_load` has unannotated parameter(s): interaction"
-   }
+    {
+      "src": "core/vc/music/sources.py:2:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
+    },
+    {
+      "src": "core/vc/music/sources.py:16:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `yt_dlp` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/sources.py:19:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.ext` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/sources.py:22:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `numpy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/sources.py:23:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `scipy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/sources.py:24:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `numpy` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/sources.py:27:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.opus` has no Rust mapping"
+    },
+    {
+      "src": "core/vc/music/sources.py:29:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
+    },
+    {
+      "src": "core/vc/music/sources.py:30:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
+    },
+    {
+      "src": "core/vc/music/sources.py:41:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `get_yt_info` has unannotated parameter(s): url_or_search"
+    },
+    {
+      "src": "core/vc/music/sources.py:93:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `get_spotify_playlist_entries` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/music/sources.py:129:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_load_spotify_playlist_in_background` has unannotated parameter(s): interaction, status_message"
+    },
+    {
+      "src": "core/vc/music/sources.py:151:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `start_spotify_playlist_load` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/vc/music/sources.py:166:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `get_youtube_playlist_entries` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/music/sources.py:197:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_load_youtube_playlist_in_background` has unannotated parameter(s): interaction, status_message"
+    },
+    {
+      "src": "core/vc/music/sources.py:219:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `start_youtube_playlist_load` has unannotated parameter(s): interaction"
+    },
+    {
+      "src": "core/vc/music/sources.py:240:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `get_soundcloud_playlist_entries` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/vc/music/sources.py:276:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_load_soundcloud_playlist_in_background` has unannotated parameter(s): interaction, status_message"
+    },
+    {
+      "src": "core/vc/music/sources.py:298:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `start_soundcloud_playlist_load` has unannotated parameter(s): interaction"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/vc/music/sources.py:1:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/vc/music/sources.py:3:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/vc/music/sources.py:4:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/vc/music/sources.py:5:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:6:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:8:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:11:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:12:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `io` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:13:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:18:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `math` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:20:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `threading` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:21:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `random` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:25:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/vc/music/sources.py:35:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   },
-   {
-    "src": "core/vc/music/sources.py:37:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   }
+    {
+      "src": "core/vc/music/sources.py:1:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/music/sources.py:3:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/music/sources.py:4:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/vc/music/sources.py:5:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:8:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:11:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:12:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `math` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:20:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:21:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:25:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/vc/music/sources.py:35:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/vc/music/sources.py:37:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

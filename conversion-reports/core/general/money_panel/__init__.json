@@ -1,7 +1,4 @@
 {
- "rel_path": "core/general/money_panel/__init__.py",
- "dotted": "core.general.money_panel",
- "coverage": {
   "source": "core/general/money_panel/__init__.py",
   "from": "python",
   "to": "rust",
@@ -13,5 +10,4 @@
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": []
- }
 }

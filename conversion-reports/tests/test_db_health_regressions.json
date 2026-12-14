@@ -1,7 +1,4 @@
 {
- "rel_path": "tests/test_db_health_regressions.py",
- "dotted": "tests.test_db_health_regressions",
- "coverage": {
   "source": "tests/test_db_health_regressions.py",
   "from": "python",
   "to": "rust",
@@ -9,369 +6,368 @@
   "full": 406,
   "partial": 36,
   "unsupported": [
-   {
-    "src": "tests/test_db_health_regressions.py:12:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `ast` has no Rust mapping"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:37:8",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `spy` has unannotated parameter(s): self, data"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:44:12",
-    "node": "Try",
-    "rule": "py-try-await",
-    "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:50:25",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `threading.main_thread` has no rule"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:63:12",
-    "node": "With",
-    "rule": "py-stdlib-unittest",
-    "reason": "variable(s) assigned inside `with self.assertLogs` (data) escape into enclosing scope"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:65:12",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:71:12",
-    "node": "With",
-    "rule": "py-stdlib-unittest",
-    "reason": "variable(s) assigned inside `with self.assertLogs` (data) escape into enclosing scope"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:73:12",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:79:42",
-    "node": "Call",
-    "rule": "py-asyncio-runtime",
-    "reason": "`asyncio.TimeoutError()` requires an async runtime (tokio/async-std) and is unsupported"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:127:12",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `fake_send` has unannotated parameter(s): guild, member, kind, settings_value"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:133:12",
-    "node": "Try",
-    "rule": "py-try-await",
-    "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:142:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:143:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:148:15",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `ast.parse` has no rule"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:150:20",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `ast.walk` has no rule"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:151:15",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:152:16",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:155:19",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:159:23",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:159:56",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:171:4",
-    "node": "Function",
-    "rule": "py-class-data",
-    "reason": "method `rpc` has unannotated parameter `name`"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:180:4",
-    "node": "Function",
-    "rule": "py-class-data",
-    "reason": "method `table` has unannotated parameter `name`"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:208:8",
-    "node": "With",
-    "rule": "py-stdlib-unittest",
-    "reason": "variable(s) assigned inside `with self.assertLogs` (rows) escape into enclosing scope"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:210:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:217:12",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `rpc` has unannotated parameter(s): name, params"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:224:52",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `MissingRPC` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:227:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:229:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:240:12",
-    "node": "Try",
-    "rule": "py-try-await",
-    "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:257:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   }
+    {
+      "src": "tests/test_db_health_regressions.py:12:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `ast` has no Rust mapping"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:37:8",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `spy` has unannotated parameter(s): self, data"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:44:12",
+      "node": "Try",
+      "rule": "py-try-await",
+      "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:50:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `threading.main_thread` has no rule"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:63:12",
+      "node": "With",
+      "rule": "py-stdlib-unittest",
+      "reason": "variable(s) assigned inside `with self.assertLogs` (data) escape into enclosing scope"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:65:12",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:71:12",
+      "node": "With",
+      "rule": "py-stdlib-unittest",
+      "reason": "variable(s) assigned inside `with self.assertLogs` (data) escape into enclosing scope"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:73:12",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:79:42",
+      "node": "Call",
+      "rule": "py-asyncio-runtime",
+      "reason": "`asyncio.TimeoutError()` requires an async runtime (tokio/async-std) and is unsupported"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:127:12",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `fake_send` has unannotated parameter(s): guild, member, kind, settings_value"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:133:12",
+      "node": "Try",
+      "rule": "py-try-await",
+      "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:142:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:143:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:148:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `ast.parse` has no rule"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:150:20",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `ast.walk` has no rule"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:151:15",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:152:16",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:155:19",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:159:23",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:159:56",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:171:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `rpc` has unannotated parameter `name`"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:180:4",
+      "node": "Function",
+      "rule": "py-class-data",
+      "reason": "method `table` has unannotated parameter `name`"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:208:8",
+      "node": "With",
+      "rule": "py-stdlib-unittest",
+      "reason": "variable(s) assigned inside `with self.assertLogs` (rows) escape into enclosing scope"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:210:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:217:12",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `rpc` has unannotated parameter(s): name, params"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:224:52",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `MissingRPC` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:227:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:229:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:240:12",
+      "node": "Try",
+      "rule": "py-try-await",
+      "reason": "`await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError)"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:257:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_db_health_regressions.py:13:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:14:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `sys` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:16:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `threading` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:17:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:19:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:20:0",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:22:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:41:8",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:41:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:56:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `make_store` inferred from same-module call sites/defaults: tmp: String, client: FakeKVSupabase"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:56:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `make_store` inferred as `KVStore`"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:60:8",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:60:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:78:8",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:78:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:85:16",
-    "node": "BinOp",
-    "rule": "py-binop-value",
-    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:91:8",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:91:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:113:8",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:113:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:148:25",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:150:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:157:25",
-    "node": "SetComp",
-    "rule": "py-setcomp",
-    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:165:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:236:8",
-    "node": "Call",
-    "rule": "py-stdlib-tempfile",
-    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:236:8",
-    "node": "With",
-    "rule": "py-with",
-    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:23:20",
-    "node": "Attribute",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path modelled as empty under static import resolution"
-   },
-   {
-    "src": "tests/test_db_health_regressions.py:24:4",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path.insert has no effect under static import resolution"
-   }
+    {
+      "src": "tests/test_db_health_regressions.py:13:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:14:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `threading` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:19:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:20:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:22:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:41:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:41:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:56:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `make_store` inferred from same-module call sites/defaults: tmp: String, client: FakeKVSupabase"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:56:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `make_store` inferred as `KVStore`"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:60:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:60:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:78:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:78:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:85:16",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:91:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:91:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:113:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:113:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:148:25",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:150:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:157:25",
+      "node": "SetComp",
+      "rule": "py-setcomp",
+      "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:165:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:236:8",
+      "node": "Call",
+      "rule": "py-stdlib-tempfile",
+      "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:236:8",
+      "node": "With",
+      "rule": "py-with",
+      "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:23:20",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tests/test_db_health_regressions.py:24:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

@@ -1,7 +1,4 @@
 {
- "rel_path": "code-harness/ago_harness.py",
- "dotted": "code-harness.ago_harness",
- "coverage": {
   "source": "code-harness/ago_harness.py",
   "from": "python",
   "to": "rust",
@@ -9,43 +6,42 @@
   "full": 8,
   "partial": 6,
   "unsupported": [
-   {
-    "src": "code-harness/ago_harness.py:8:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `harness.cli` has unresolved symbol(s): main"
-   }
+    {
+      "src": "code-harness/ago_harness.py:8:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `harness.cli` has unresolved symbol(s): main"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "code-harness/ago_harness.py:3:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/ago_harness.py:4:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `sys` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/ago_harness.py:6:0",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path.insert has no effect under static import resolution"
-   },
-   {
-    "src": "code-harness/ago_harness.py:11:4",
-    "node": "Raise",
-    "rule": "py-raise",
-    "reason": "SystemExit exits via process::exit; it cannot be caught"
-   }
+    {
+      "src": "code-harness/ago_harness.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/ago_harness.py:4:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/ago_harness.py:6:0",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    },
+    {
+      "src": "code-harness/ago_harness.py:11:4",
+      "node": "Raise",
+      "rule": "py-raise",
+      "reason": "SystemExit exits via process::exit; it cannot be caught"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

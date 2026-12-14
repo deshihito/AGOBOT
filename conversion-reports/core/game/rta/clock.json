@@ -1,7 +1,4 @@
 {
- "rel_path": "core/game/rta/clock.py",
- "dotted": "core.game.rta.clock",
- "coverage": {
   "source": "core/game/rta/clock.py",
   "from": "python",
   "to": "rust",
@@ -9,158 +6,157 @@
   "full": 23,
   "partial": 14,
   "unsupported": [
-   {
-    "src": "core/game/rta/clock.py:4:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `socket` has no Rust mapping"
-   },
-   {
-    "src": "core/game/rta/clock.py:5:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `struct` has no Rust mapping"
-   },
-   {
-    "src": "core/game/rta/clock.py:15:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
-   },
-   {
-    "src": "core/game/rta/clock.py:23:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "field `_limit` has no usable type annotation (from the __init__ parameter)"
-   },
-   {
-    "src": "core/game/rta/clock.py:40:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "field `_mono` has no usable type annotation (from the __init__ parameter)"
-   },
-   {
-    "src": "core/game/rta/clock.py:135:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "return type of `_unix_to_ntp_bytes` cannot be determined uniquely from its return statements"
-   },
-   {
-    "src": "core/game/rta/clock.py:141:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_ntp_bytes_to_unix` has unannotated parameter(s): raw"
-   },
-   {
-    "src": "core/game/rta/clock.py:146:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_ntp_offset_and_delay` has unannotated parameter(s): t2, t3"
-   },
-   {
-    "src": "core/game/rta/clock.py:151:0",
-    "node": "Function",
-    "rule": "py-fn-def",
-    "reason": "function `_query_ntp_once` has unannotated parameter(s): addr"
-   },
-   {
-    "src": "core/game/rta/clock.py:187:8",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (sample) escape into enclosing scope"
-   }
+    {
+      "src": "core/game/rta/clock.py:4:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `socket` has no Rust mapping"
+    },
+    {
+      "src": "core/game/rta/clock.py:5:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `struct` has no Rust mapping"
+    },
+    {
+      "src": "core/game/rta/clock.py:15:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
+    },
+    {
+      "src": "core/game/rta/clock.py:23:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `_limit` has no usable type annotation (from the __init__ parameter)"
+    },
+    {
+      "src": "core/game/rta/clock.py:40:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "field `_mono` has no usable type annotation (from the __init__ parameter)"
+    },
+    {
+      "src": "core/game/rta/clock.py:135:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "return type of `_unix_to_ntp_bytes` cannot be determined uniquely from its return statements"
+    },
+    {
+      "src": "core/game/rta/clock.py:141:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_ntp_bytes_to_unix` has unannotated parameter(s): raw"
+    },
+    {
+      "src": "core/game/rta/clock.py:146:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_ntp_offset_and_delay` has unannotated parameter(s): t2, t3"
+    },
+    {
+      "src": "core/game/rta/clock.py:151:0",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_query_ntp_once` has unannotated parameter(s): addr"
+    },
+    {
+      "src": "core/game/rta/clock.py:187:8",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (sample) escape into enclosing scope"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "core/game/rta/clock.py:1:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/clock.py:2:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/clock.py:3:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `re` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/clock.py:6:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `time` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/clock.py:7:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `collections` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/clock.py:9:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/clock.py:10:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "core/game/rta/clock.py:12:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/rta/clock.py:13:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/rta/clock.py:14:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "core/game/rta/clock.py:17:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
-   },
-   {
-    "src": "core/game/rta/clock.py:20:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "core/game/rta/clock.py:179:0",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_query_ntp_offset` inferred as `()`"
-   },
-   {
-    "src": "core/game/rta/clock.py:186:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   }
+    {
+      "src": "core/game/rta/clock.py:1:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/clock.py:2:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `logging` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/clock.py:3:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `re` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/clock.py:6:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `time` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/clock.py:7:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `collections` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/clock.py:9:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/clock.py:10:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/rta/clock.py:12:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/clock.py:13:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/clock.py:14:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/rta/clock.py:17:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/game/rta/clock.py:20:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/rta/clock.py:179:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_query_ntp_offset` inferred as `()`"
+    },
+    {
+      "src": "core/game/rta/clock.py:186:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

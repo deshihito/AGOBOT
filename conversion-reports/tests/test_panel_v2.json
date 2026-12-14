@@ -1,437 +1,397 @@
 {
- "rel_path": "tests/test_panel_v2.py",
- "dotted": "tests.test_panel_v2",
- "coverage": {
   "source": "tests/test_panel_v2.py",
   "from": "python",
   "to": "rust",
-  "total": 526,
-  "full": 450,
-  "partial": 32,
+  "total": 548,
+  "full": 471,
+  "partial": 39,
   "unsupported": [
-   {
-    "src": "tests/test_panel_v2.py:7:0",
-    "node": "Import",
-    "rule": "py-import-external",
-    "reason": "import `discord.interactions` has no Rust mapping"
-   },
-   {
-    "src": "tests/test_panel_v2.py:8:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView"
-   },
-   {
-    "src": "tests/test_panel_v2.py:9:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `cogs.vc` has unresolved symbol(s): VoicePanelView"
-   },
-   {
-    "src": "tests/test_panel_v2.py:10:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `cogs.support` has unresolved symbol(s): SupportPanelView"
-   },
-   {
-    "src": "tests/test_panel_v2.py:11:0",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
-   },
-   {
-    "src": "tests/test_panel_v2.py:17:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI .embed attribute is unsupported"
-   },
-   {
-    "src": "tests/test_panel_v2.py:18:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI .refresh attribute is unsupported"
-   },
-   {
-    "src": "tests/test_panel_v2.py:29:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `assert_awaited_once_with` has no rule"
-   },
-   {
-    "src": "tests/test_panel_v2.py:34:17",
-    "node": "Call",
-    "rule": null,
-    "reason": "keyword arguments are not supported"
-   },
-   {
-    "src": "tests/test_panel_v2.py:34:17",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `interaction_message_response_params` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_panel_v2.py:42:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:43:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:44:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:53:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:54:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:55:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:56:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:62:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:63:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI .chess_mode attribute is unsupported"
-   },
-   {
-    "src": "tests/test_panel_v2.py:64:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:75:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `callback` has no rule"
-   },
-   {
-    "src": "tests/test_panel_v2.py:79:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:80:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:81:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:82:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:94:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `callback` has no rule"
-   },
-   {
-    "src": "tests/test_panel_v2.py:97:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:98:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:109:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `callback` has no rule"
-   },
-   {
-    "src": "tests/test_panel_v2.py:111:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:112:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:123:14",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `callback` has no rule"
-   },
-   {
-    "src": "tests/test_panel_v2.py:125:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:126:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:134:8",
-    "node": "Assign",
-    "rule": "py-discord-ui",
-    "reason": "assignment to discord UI .embed attribute is unsupported"
-   },
-   {
-    "src": "tests/test_panel_v2.py:145:54",
-    "node": "Call",
-    "rule": "py-isinstance",
-    "reason": "isinstance target/class is not statically known"
-   },
-   {
-    "src": "tests/test_panel_v2.py:148:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:157:17",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `type` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_panel_v2.py:165:26",
-    "node": "Call",
-    "rule": null,
-    "reason": "unknown function `type` (no rule; not defined in this module)"
-   },
-   {
-    "src": "tests/test_panel_v2.py:171:8",
-    "node": "With",
-    "rule": "py-stdlib-unittest",
-    "reason": "variable(s) assigned inside `with self.assertLogs` (text) escape into enclosing scope"
-   },
-   {
-    "src": "tests/test_panel_v2.py:174:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:185:8",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-   },
-   {
-    "src": "tests/test_panel_v2.py:196:8",
-    "node": "Call",
-    "rule": "py-stdlib-unittest",
-    "reason": "argument type cannot be proven for assertion comparison"
-   },
-   {
-    "src": "tests/test_panel_v2.py:201:8",
-    "node": "Import",
-    "rule": "project-import",
-    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
-   }
+    {
+      "src": "tests/test_panel_v2.py:7:0",
+      "node": "Import",
+      "rule": "py-import-external",
+      "reason": "import `discord.interactions` has no Rust mapping"
+    },
+    {
+      "src": "tests/test_panel_v2.py:8:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView"
+    },
+    {
+      "src": "tests/test_panel_v2.py:9:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.vc` has unresolved symbol(s): VoicePanelView"
+    },
+    {
+      "src": "tests/test_panel_v2.py:10:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `cogs.support` has unresolved symbol(s): SupportPanelView"
+    },
+    {
+      "src": "tests/test_panel_v2.py:11:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
+    },
+    {
+      "src": "tests/test_panel_v2.py:17:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI .embed attribute is unsupported"
+    },
+    {
+      "src": "tests/test_panel_v2.py:18:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI .refresh attribute is unsupported"
+    },
+    {
+      "src": "tests/test_panel_v2.py:29:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `assert_awaited_once_with` has no rule"
+    },
+    {
+      "src": "tests/test_panel_v2.py:34:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "tests/test_panel_v2.py:34:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `interaction_message_response_params` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_panel_v2.py:42:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:43:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:44:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:56:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:62:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:63:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI .chess_mode attribute is unsupported"
+    },
+    {
+      "src": "tests/test_panel_v2.py:64:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:75:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_panel_v2.py:79:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:94:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_panel_v2.py:97:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:98:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:109:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_panel_v2.py:111:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:112:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:123:14",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `callback` has no rule"
+    },
+    {
+      "src": "tests/test_panel_v2.py:125:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:126:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:134:8",
+      "node": "Assign",
+      "rule": "py-discord-ui",
+      "reason": "assignment to discord UI .embed attribute is unsupported"
+    },
+    {
+      "src": "tests/test_panel_v2.py:145:54",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "tests/test_panel_v2.py:148:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:157:17",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `type` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_panel_v2.py:165:26",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `type` (no rule; not defined in this module)"
+    },
+    {
+      "src": "tests/test_panel_v2.py:171:8",
+      "node": "With",
+      "rule": "py-stdlib-unittest",
+      "reason": "variable(s) assigned inside `with self.assertLogs` (text) escape into enclosing scope"
+    },
+    {
+      "src": "tests/test_panel_v2.py:174:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:185:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
+    },
+    {
+      "src": "tests/test_panel_v2.py:196:8",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_panel_v2.py:201:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tests/test_panel_v2.py:1:0",
-    "node": "Import",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-   },
-   {
-    "src": "tests/test_panel_v2.py:5:0",
-    "node": "Import",
-    "rule": "py-discord-data",
-    "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
-   },
-   {
-    "src": "tests/test_panel_v2.py:20:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:21:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": ":0:0",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tests/test_panel_v2.py:47:18",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:71:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:72:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:90:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:91:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:105:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:106:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:119:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:120:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:132:4",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `_panel_with_embed` inferred from same-module call sites/defaults: embed: __XlateEmbed"
-   },
-   {
-    "src": "tests/test_panel_v2.py:132:4",
-    "node": "Function",
-    "rule": "return-type-inference",
-    "reason": "return type of `_panel_with_embed` inferred as `__XlateView`"
-   },
-   {
-    "src": "tests/test_panel_v2.py:145:20",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_panel_v2.py:147:15",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_panel_v2.py:157:16",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_panel_v2.py:165:25",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "tests/test_panel_v2.py:183:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `io` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_panel_v2.py:189:22",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:190:21",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   },
-   {
-    "src": "tests/test_panel_v2.py:199:8",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `io` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tests/test_panel_v2.py:203:18",
-    "node": "Call",
-    "rule": "py-import-types",
-    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-   }
+    {
+      "src": "tests/test_panel_v2.py:1:0",
+      "node": "Import",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+    },
+    {
+      "src": "tests/test_panel_v2.py:5:0",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "tests/test_panel_v2.py:20:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:21:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tests/test_panel_v2.py:47:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:71:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:72:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:90:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:91:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:105:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:106:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:119:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:120:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:132:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_panel_with_embed` inferred from same-module call sites/defaults: embed: __XlateEmbed"
+    },
+    {
+      "src": "tests/test_panel_v2.py:132:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_panel_with_embed` inferred as `__XlateView`"
+    },
+    {
+      "src": "tests/test_panel_v2.py:145:20",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_panel_v2.py:147:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_panel_v2.py:157:16",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_panel_v2.py:165:25",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_panel_v2.py:183:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_panel_v2.py:189:22",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:190:21",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_panel_v2.py:199:8",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_panel_v2.py:203:18",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "regex = \"1\"",
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "regex = \"1\"",
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

@@ -1,7 +1,4 @@
 {
- "rel_path": "tools/economy_reset.py",
- "dotted": "tools.economy_reset",
- "coverage": {
   "source": "tools/economy_reset.py",
   "from": "python",
   "to": "rust",
@@ -9,272 +6,271 @@
   "full": 647,
   "partial": 49,
   "unsupported": [
-   {
-    "src": "tools/economy_reset.py:33:0",
-    "node": "Import",
-    "rule": "py-import-typing",
-    "reason": "import `typing` has runtime use (Protocol) and is not erased"
-   },
-   {
-    "src": "tools/economy_reset.py:101:0",
-    "node": "Class",
-    "rule": "py-class-data",
-    "reason": "inheritance from Protocol is not supported in v1"
-   },
-   {
-    "src": "tools/economy_reset.py:123:24",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `table` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:123:24",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `select` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:123:24",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `range` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:123:24",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `execute` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:129:35",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:130:35",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:131:32",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `get` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:138:9",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `table` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:138:9",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `update` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:138:9",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `eq` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:138:9",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `execute` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:299:8",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `home` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:302:36",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `today` has no rule"
-   },
-   {
-    "src": "tools/economy_reset.py:302:36",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `isoformat` has no rule"
-   }
+    {
+      "src": "tools/economy_reset.py:33:0",
+      "node": "Import",
+      "rule": "py-import-typing",
+      "reason": "import `typing` has runtime use (Protocol) and is not erased"
+    },
+    {
+      "src": "tools/economy_reset.py:101:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from Protocol is not supported in v1"
+    },
+    {
+      "src": "tools/economy_reset.py:123:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `table` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:123:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `select` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:123:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `range` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:123:24",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `execute` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:129:35",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:130:35",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:131:32",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `get` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:138:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `table` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:138:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `update` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:138:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `eq` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:138:9",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `execute` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:299:8",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `home` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:302:36",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `today` has no rule"
+    },
+    {
+      "src": "tools/economy_reset.py:302:36",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `isoformat` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "tools/economy_reset.py:28:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `argparse` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/economy_reset.py:29:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/economy_reset.py:30:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `sys` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/economy_reset.py:31:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/economy_reset.py:32:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "tools/economy_reset.py:35:0",
-    "node": "AnnAssign",
-    "rule": "module-data-static",
-    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-   },
-   {
-    "src": "tools/economy_reset.py:60:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tools/economy_reset.py:76:11",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "tools/economy_reset.py:127:12",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tools/economy_reset.py:155:26",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-   },
-   {
-    "src": "tools/economy_reset.py:161:4",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "mkdir mode/permissions are not modelled"
-   },
-   {
-    "src": "tools/economy_reset.py:163:4",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
-   },
-   {
-    "src": "tools/economy_reset.py:199:4",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "mkdir mode/permissions are not modelled"
-   },
-   {
-    "src": "tools/economy_reset.py:201:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tools/economy_reset.py:206:22",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "tools/economy_reset.py:213:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tools/economy_reset.py:233:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tools/economy_reset.py:237:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "tools/economy_reset.py:241:12",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "mkdir mode/permissions are not modelled"
-   },
-   {
-    "src": "tools/economy_reset.py:273:11",
-    "node": "Call",
-    "rule": "py-stdlib-argparse",
-    "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
-   },
-   {
-    "src": "tools/economy_reset.py:276:8",
-    "node": "Call",
-    "rule": "py-stdlib-argparse",
-    "reason": "error exits via process::exit; SystemExit cannot be caught"
-   },
-   {
-    "src": "tools/economy_reset.py:300:27",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "naive now() modelled in UTC"
-   },
-   {
-    "src": "tools/economy_reset.py:300:27",
-    "node": "MethodCall",
-    "rule": "py-stdlib-datetime",
-    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
-   },
-   {
-    "src": "tools/economy_reset.py:306:15",
-    "node": "BinOp",
-    "rule": "py-binop-value",
-    "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
-   },
-   {
-    "src": "tools/economy_reset.py:36:20",
-    "node": "Attribute",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path modelled as empty under static import resolution"
-   },
-   {
-    "src": "tools/economy_reset.py:37:4",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "sys.path.insert has no effect under static import resolution"
-   },
-   {
-    "src": "tools/economy_reset.py:315:4",
-    "node": "Raise",
-    "rule": "py-raise",
-    "reason": "SystemExit exits via process::exit; it cannot be caught"
-   }
+    {
+      "src": "tools/economy_reset.py:28:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/economy_reset.py:29:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/economy_reset.py:30:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `sys` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/economy_reset.py:31:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/economy_reset.py:32:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tools/economy_reset.py:35:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tools/economy_reset.py:60:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/economy_reset.py:76:11",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "tools/economy_reset.py:127:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/economy_reset.py:155:26",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "tools/economy_reset.py:161:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "mkdir mode/permissions are not modelled"
+    },
+    {
+      "src": "tools/economy_reset.py:163:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+    },
+    {
+      "src": "tools/economy_reset.py:199:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "mkdir mode/permissions are not modelled"
+    },
+    {
+      "src": "tools/economy_reset.py:201:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/economy_reset.py:206:22",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "tools/economy_reset.py:213:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/economy_reset.py:233:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/economy_reset.py:237:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tools/economy_reset.py:241:12",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "mkdir mode/permissions are not modelled"
+    },
+    {
+      "src": "tools/economy_reset.py:273:11",
+      "node": "Call",
+      "rule": "py-stdlib-argparse",
+      "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
+    },
+    {
+      "src": "tools/economy_reset.py:276:8",
+      "node": "Call",
+      "rule": "py-stdlib-argparse",
+      "reason": "error exits via process::exit; SystemExit cannot be caught"
+    },
+    {
+      "src": "tools/economy_reset.py:300:27",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
+      "src": "tools/economy_reset.py:300:27",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+    },
+    {
+      "src": "tools/economy_reset.py:306:15",
+      "node": "BinOp",
+      "rule": "py-binop-value",
+      "reason": "dynamic Value arithmetic (JSON value model; bigint/complex/inf not represented)"
+    },
+    {
+      "src": "tools/economy_reset.py:36:20",
+      "node": "Attribute",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path modelled as empty under static import resolution"
+    },
+    {
+      "src": "tools/economy_reset.py:37:4",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "sys.path.insert has no effect under static import resolution"
+    },
+    {
+      "src": "tools/economy_reset.py:315:4",
+      "node": "Raise",
+      "rule": "py-raise",
+      "reason": "SystemExit exits via process::exit; it cannot be caught"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde = { version = \"1.0\", features = [\"derive\"] }",
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }

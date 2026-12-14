@@ -1,7 +1,4 @@
 {
- "rel_path": "code-harness/harness/prepass.py",
- "dotted": "code-harness.harness.prepass",
- "coverage": {
   "source": "code-harness/harness/prepass.py",
   "from": "python",
   "to": "rust",
@@ -9,217 +6,216 @@
   "full": 466,
   "partial": 36,
   "unsupported": [
-   {
-    "src": "code-harness/harness/prepass.py:27:4",
-    "node": "Try",
-    "rule": "py-try-var-escape",
-    "reason": "variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:34:29",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `splitlines` has no rule"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:34:29",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `splitlines` has no rule"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:34:57",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `strip` has no rule"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:39:40",
-    "node": "Call",
-    "rule": null,
-    "reason": "module function `os.walk` has no rule"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:42:27",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `relative_to` has no rule"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:57:11",
-    "node": "MethodCall",
-    "rule": null,
-    "reason": "method `stat` has no rule"
-   }
+    {
+      "src": "code-harness/harness/prepass.py:27:4",
+      "node": "Try",
+      "rule": "py-try-var-escape",
+      "reason": "variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:34:29",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `splitlines` has no rule"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:34:29",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `splitlines` has no rule"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:34:57",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:39:40",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `os.walk` has no rule"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:42:27",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `relative_to` has no rule"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:57:11",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `stat` has no rule"
+    }
   ],
   "partial_notes": [
-   {
-    "src": "code-harness/harness/prepass.py:15:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `json` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:16:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `os` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:17:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:18:0",
-    "node": "Import",
-    "rule": "py-import-stdlib",
-    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:34:11",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:39:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:41:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:48:33",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "directory iteration order is OS-dependent in both languages"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:73:12",
-    "node": "ListComp",
-    "rule": "py-listcomp",
-    "reason": "list comprehension lowered to iterator chain"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:75:36",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:77:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:83:22",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict values lowered to Vec (insertion order not preserved)"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:89:33",
-    "node": "DictLit",
-    "rule": "py-dict",
-    "reason": "dict literal lowered to HashMap"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:90:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:97:37",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict items lowered to Vec (insertion order not preserved)"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:97:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:100:21",
-    "node": "Call",
-    "rule": "py-dict-method",
-    "reason": "dict items lowered to Vec (insertion order not preserved)"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:103:8",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:106:38",
-    "node": "Call",
-    "rule": "py-builtin-set",
-    "reason": "set lowered to HashSet (iteration order unspecified)"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:117:29",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:119:12",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:126:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:136:4",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:139:28",
-    "node": "Call",
-    "rule": "py-import-stdlib",
-    "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:139:16",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:149:0",
-    "node": "Function",
-    "rule": "param-type-inference",
-    "reason": "parameter type(s) of `build_project_map` inferred from same-module call sites/defaults: root: PathBuf"
-   },
-   {
-    "src": "code-harness/harness/prepass.py:158:12",
-    "node": "For",
-    "rule": "py-for-iter",
-    "reason": "for-loop over iterable lowered to Rust for-in"
-   }
+    {
+      "src": "code-harness/harness/prepass.py:15:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `json` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:16:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `os` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:17:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:18:0",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:34:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:39:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:41:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:48:33",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "directory iteration order is OS-dependent in both languages"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:73:12",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:75:36",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:77:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:83:22",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict values lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:89:33",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:90:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:97:37",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:97:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:100:21",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict items lowered to Vec (insertion order not preserved)"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:103:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:106:38",
+      "node": "Call",
+      "rule": "py-builtin-set",
+      "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:117:29",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:119:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:126:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:136:4",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:139:28",
+      "node": "Call",
+      "rule": "py-import-stdlib",
+      "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:139:16",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:149:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `build_project_map` inferred from same-module call sites/defaults: root: PathBuf"
+    },
+    {
+      "src": "code-harness/harness/prepass.py:158:12",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    }
   ],
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
-   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+    "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
- }
 }
