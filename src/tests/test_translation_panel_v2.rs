@@ -4338,10 +4338,10 @@ impl TranslationPanelV2Test {
                     .iter()
                     .cloned()
                     .filter(|i| {
-                        ({
+                        (({
                             let _ = &i;
                             false
-                        }) && i.source
+                        }) && i.source)
                     })
                     .map(|i| i)
                     .next()
@@ -4355,10 +4355,10 @@ impl TranslationPanelV2Test {
                     .iter()
                     .cloned()
                     .filter(|i| {
-                        ({
+                        (({
                             let _ = &i;
                             false
-                        }) && !(i.source)
+                        }) && !(i.source))
                     })
                     .map(|i| i)
                     .next()
@@ -4411,10 +4411,10 @@ impl TranslationPanelV2Test {
             .iter()
             .cloned()
             .filter(|i| {
-                ({
+                (({
                     let _ = &i;
                     false
-                }) && !(i.source)
+                }) && !(i.source))
             })
             .map(|i| i)
             .next()

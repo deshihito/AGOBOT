@@ -402,8 +402,8 @@ pub fn _backup_namespaces() -> Vec<String> {
     for node in tree.body {
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             for target in node.targets {
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && target.id == "NAMESPACES"
+                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && target.id == "NAMESPACES")
                 {
                     return ast.literal_eval(node.value);
                 }

@@ -5698,13 +5698,10 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
             )))),
         ));
     }
-    let mut sections: Vec<Value> = vec![serde_json::to_value(
-        &((
-            serde_json::Value::String(("所有加工機").to_string()),
-            serde_json::to_value(&(machine_rows)).unwrap(),
-        )),
-    )
-    .unwrap()];
+    let mut sections: Vec<Value> = vec![(
+        serde_json::Value::String(("所有加工機").to_string()),
+        serde_json::to_value(&(machine_rows)).unwrap(),
+    )];
     let mut streak = (store)
         .as_mut()
         .expect("NoneType has no attribute")
@@ -5821,8 +5818,8 @@ pub fn craft_panel_rows(
     .iter()
     .filter_map(|__comp_item| {
         let (item_id, count) = __comp_item.clone();
-        if crate::core::general::workshop::craft::craftable_item_ids().contains(&item_id)
-            && count > 0
+        if (crate::core::general::workshop::craft::craftable_item_ids().contains(&item_id)
+            && count > 0)
         {
             Some(PanelRow::new(
                 _item_name(item_id),
@@ -6458,8 +6455,8 @@ impl CraftView {
             .iter()
             .filter_map(|__comp_item| {
                 let (item_id, count) = __comp_item.clone();
-                if crate::core::general::workshop::craft::craftable_item_ids().contains(&item_id)
-                    && count > 0
+                if (crate::core::general::workshop::craft::craftable_item_ids().contains(&item_id)
+                    && count > 0)
                 {
                     Some(__XlateSelectOption::new(
                         format!("{} ×{}", _item_name(item_id), count),
@@ -6902,8 +6899,8 @@ impl WorkshopCog {
                 if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     return Some(workshop_action_failed(&(serde_json::to_value(&(blocked.clone().unwrap())).unwrap())));
                 }
-                let mut tier = __get(&crate::core::general::workshop::workshop::__data_MACHINE_TIERS(), &tier_id);
-                if __xlate_value_compare("is", &(tier).clone(), &{ let _ = (()); serde_json::Value::Null }) {
+                let mut tier = (__get(&crate::core::general::workshop::workshop::__data_MACHINE_TIERS(), &tier_id)).clone();
+                if __xlate_value_compare("is", &tier, &{ let _ = (()); serde_json::Value::Null }) {
                     return Some(workshop_action_failed(&(serde_json::Value::String(("その加工機は存在しません。").to_string()))));
                 }
                 let mut price = __xlate_val_to_i64(&(tier).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone());

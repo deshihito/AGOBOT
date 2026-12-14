@@ -4922,10 +4922,10 @@ pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
         .get("type")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is-not", &message_type, &{
+    if (__xlate_value_compare("is-not", &message_type, &{
         let _ = (());
         serde_json::Value::Null
-    }) && !(0i64, 19i64).contains(&message_type)
+    }) && !(0i64, 19i64).contains(&message_type))
     {
         return false;
     }
@@ -5051,7 +5051,7 @@ pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<
         }
     }
     let mut first = (_edge_message(channel, true)).await;
-    if first.is_some() && _eligible(&(first.clone().unwrap()), exclude_id) {
+    if (first.is_some() && _eligible(&(first.clone().unwrap()), exclude_id)) {
         return Some(first.clone().unwrap());
     }
     {

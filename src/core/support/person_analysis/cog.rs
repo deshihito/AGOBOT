@@ -5968,7 +5968,7 @@ impl PersonAnalysisView {
             .unwrap(),
         );
         let (mut result, mut peaks) = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        self._has_center_data = result.sent || result.received || {
+        self._has_center_data = (result.sent || result.received || {
             let __v = (hours);
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
@@ -5983,7 +5983,7 @@ impl PersonAnalysisView {
             }
             __items.into_iter()
         }
-        .any(|__x| __x);
+        .any(|__x| __x));
         let (mut display_name, mut username) = (self._resolve_center()).await;
         self._center_name = display_name.clone();
         let mut partner_ids = result
@@ -6075,10 +6075,10 @@ impl PersonAnalysisView {
             ()
         };
         let mut user_obj = member;
-        if user_obj.is_none() && bot.is_some() {
+        if (user_obj.is_none() && bot.is_some()) {
             user_obj = todo!("UNIMPLEMENTED: discord transport method .get_user() is unsupported");
         }
-        if user_obj.is_none() && bot.is_some() && hasattr(bot, "fetch_user") {
+        if (user_obj.is_none() && bot.is_some() && hasattr(bot, "fetch_user")) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_13: Option<(String, String)> = None;

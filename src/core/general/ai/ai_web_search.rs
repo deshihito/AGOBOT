@@ -1466,7 +1466,7 @@ pub async fn answer_with_web_search(
     let mut sources: Vec<HashMap<String, String>> = Vec::<HashMap<String, String>>::new();
     let mut retrieved_contexts: Vec<String> = Vec::<String>::new();
     fn message_content(message: &Value) -> String {
-        let mut content = __get(&message, "content");
+        let mut content = (__get(&message, "content")).clone();
         if (content.is_array()) {
             return (content
                 .as_array()
@@ -1475,12 +1475,12 @@ pub async fn answer_with_web_search(
                 .iter()
                 .cloned()
                 .filter(|part| {
-                    (part.is_object())
+                    ((part.is_object())
                         && std::collections::HashSet::from([
                             "text".to_string(),
                             "output_text".to_string(),
                         ])
-                        .contains(&__get(&part, "type"))
+                        .contains(&__get(&part, "type")))
                 })
                 .map(|part| format!("{}", __get_str(&part, "text", ""))))
             .collect::<Vec<_>>()
@@ -1491,7 +1491,7 @@ pub async fn answer_with_web_search(
         __str_of(&{
             let __v = (content).clone();
             if __truthy(&(__v)) {
-                (__v).clone()
+                __v
             } else {
                 serde_json::Value::String(("").to_string())
             }

@@ -5247,13 +5247,13 @@ pub fn _load(name: String) -> Vec<Value> {
             .collect::<Vec<String>>()
             .iter()
             .filter(|w| {
-                (((**w).trim().to_string()).chars().count() as i64) == WORD_LEN
+                ((((**w).trim().to_string()).chars().count() as i64) == WORD_LEN
                     && (!(**w).trim().to_string().is_empty()
                         && (**w)
                             .trim()
                             .to_string()
                             .chars()
-                            .all(|__c| __c.is_alphabetic()))
+                            .all(|__c| __c.is_alphabetic())))
             })
             .map(|w| (*w).trim().to_string().to_lowercase())
             .collect::<Vec<_>>());
@@ -5326,12 +5326,12 @@ pub fn score(mut guess: String, mut answer: String) -> Vec<Value> {
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
-        if result[(i) as usize] != GREEN
+        if (result[(i) as usize] != GREEN
             && __xlate_value_compare(
                 ">",
                 &__get_or(&left, &g, serde_json::to_value(&(0)).unwrap()),
                 &serde_json::to_value(&(0)).unwrap(),
-            )
+            ))
         {
             // UNIMPLEMENTED: assignment target is unsupported (core/game/wordle/cog.py:78:12)
             (left)
@@ -5355,9 +5355,9 @@ pub fn check_guess(word: String) -> (String, Option<String>) {
     .trim()
     .to_string()
     .to_lowercase();
-    if ((w).chars().count() as i64) != WORD_LEN
+    if (((w).chars().count() as i64) != WORD_LEN
         || !(w.isascii())
-        || !(!w.is_empty() && w.chars().all(|__c| __c.is_alphabetic()))
+        || !(!w.is_empty() && w.chars().all(|__c| __c.is_alphabetic())))
     {
         return (w, Some(format!("英字{}文字で入力してください。", WORD_LEN)));
     }
@@ -5456,7 +5456,7 @@ impl WordleGame {
         todo!("UNIMPLEMENTED: method `can_guess` has unannotated parameter `user_id`")
     }
     pub fn over(&mut self) -> bool {
-        self.winner.is_some() || ((self.guesses).len() as i64) >= MAX_GUESSES
+        (self.winner.is_some() || ((self.guesses).len() as i64) >= MAX_GUESSES)
     }
     pub fn letter_status(&mut self) -> Value {
         let mut status = serde_json::Value::Object(vec![].into_iter().collect());
@@ -5476,7 +5476,7 @@ impl WordleGame {
                 .map(|(__a, __b)| (__a.clone(), __b.clone()))
                 .collect::<Vec<_>>()
             {
-                if !status.get(&c).is_some()
+                if (!status.get(&c).is_some()
                     || __xlate_value_compare(
                         ">",
                         &(rank)
@@ -5515,7 +5515,7 @@ impl WordleGame {
                                 )
                             })
                             .clone(),
-                    )
+                    ))
                 {
                     status[c] = serde_json::to_value(&(col)).unwrap();
                 }
@@ -5749,7 +5749,7 @@ impl Wordle {
     // UNIMPLEMENTED: function `_watch` has unannotated parameter(s): channel (core/game/wordle/cog.py:219:4)
     // UNIMPLEMENTED: return type of `submit_guess` cannot be determined uniquely from its return statements (core/game/wordle/cog.py:227:4)
     pub fn _save_snapshot(&self, g: WordleGame) {
-        if g.phase.as_str() != "playing" || g.winner.is_some() {
+        if (g.phase.as_str() != "playing" || g.winner.is_some()) {
             return;
         }
         let mut state = serde_json::Value::Object(
@@ -5892,12 +5892,12 @@ impl Wordle {
         let mut attempts = ((g.guesses).len() as i64);
         let mut guessers = vec![];
         for (user, _word, _colors) in g.guesses {
-            if user.is_some()
+            if (user.is_some()
                 && !guessers
                     .iter()
                     .map(|u| ((*u).id).clone())
                     .collect::<Vec<_>>()
-                    .contains(&user.id)
+                    .contains(&user.id))
             {
                 guessers.push(user);
             }
@@ -5909,13 +5909,13 @@ impl Wordle {
                 __str_of(&((g.date_key).unwrap())),
                 attempts,
                 g.winner.is_some(),
-                g.winner.is_some()
+                (g.winner.is_some()
                     && user.id
                         == (g.winner)
                             .as_ref()
                             .and_then(|__v| __v.get("id"))
                             .cloned()
-                            .unwrap_or(serde_json::Value::Null),
+                            .unwrap_or(serde_json::Value::Null)),
             );
         }
         let mut rows = crate::core::game::hub::game_records::shared()

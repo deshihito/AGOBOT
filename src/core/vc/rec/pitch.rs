@@ -410,7 +410,7 @@ pub fn midi_to_freq(midi_num: i64) -> f64 {
 }
 
 pub fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {
-    if freq < 27.5 || freq > 4186.0 {
+    if (freq < 27.5 || freq > 4186.0) {
         return { None };
     }
     let mut midi_num =

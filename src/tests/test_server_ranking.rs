@@ -7955,7 +7955,7 @@ impl StoreSnapshotsTest {
         __xlate_assert_true(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(snaps
+                    &((snaps)
                         .get(&111)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 111)))
                         .clone()),
@@ -7970,7 +7970,7 @@ impl StoreSnapshotsTest {
                 __xlate_py_subscript(
                     __xlate_py_subscript(
                         __xlate_py_from_json(
-                            &(snaps
+                            &((snaps)
                                 .get(&222)
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 222)))
                                 .clone()),
@@ -7979,7 +7979,7 @@ impl StoreSnapshotsTest {
                     ),
                     __xlate_py_from_json(
                         &({
-                            let __v = ((snaps
+                            let __v = (((snaps)
                                 .get(&222)
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 222)))
                                 .clone())

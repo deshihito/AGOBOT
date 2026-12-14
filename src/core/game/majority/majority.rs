@@ -824,6 +824,9 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -1530,7 +1533,7 @@ impl MajoritySession {
             let __cmp_0 = self.index;
             (0 <= __cmp_0) && (__cmp_0 < ((self.topics).len() as i64))
         } {
-            return Some(__xlate_index(&self.topics, self.index as i64));
+            return Some(__xlate_index(&(self.topics), self.index as i64));
         }
         {
             None
@@ -1549,7 +1552,7 @@ impl MajoritySession {
         todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
     }
     pub fn all_answered(&mut self) -> bool {
-        __truthy(&(self.players)) && {
+        (__truthy(&(self.players)) && {
             let __v = (self.players);
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
@@ -1564,7 +1567,7 @@ impl MajoritySession {
             }
             __items.into_iter()
         }
-        .all(|uid| __xlate_value_compare("in", &(*uid), &self.answers))
+        .all(|uid| __xlate_value_compare("in", &(*uid), &self.answers)))
     }
     pub fn tally(&mut self) -> Value {
         let mut groups: Value = serde_json::Value::Object(vec![].into_iter().collect());
@@ -1593,8 +1596,8 @@ impl MajoritySession {
             }
             __items.into_iter()
         } {
-            let mut raw = __get(&self.answers, uid);
-            if __xlate_value_compare("is", &(raw).clone(), &{
+            let mut raw = (__get(&self.answers, uid)).clone();
+            if __xlate_value_compare("is", &raw, &{
                 let _ = (());
                 serde_json::Value::Null
             }) {
@@ -1603,9 +1606,12 @@ impl MajoritySession {
             }
             let mut count = __len(
                 &(groups)
-                    .get(normalize_answer(raw).as_str())
+                    .get(normalize_answer(__str_of(&(raw))).as_str())
                     .unwrap_or_else(|| {
-                        __xlate_raise("KeyError", format!("'{}'", normalize_answer(raw).as_str()))
+                        __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", normalize_answer(__str_of(&(raw))).as_str()),
+                        )
                     })
                     .clone(),
             );
@@ -1680,21 +1686,21 @@ impl MajoritySession {
     }
     pub fn winners(&mut self) -> Vec<Value> {
         let mut rows = self.standings();
-        if !(!(rows).is_empty())
+        if (!(!(rows).is_empty())
             || __xlate_value_compare(
                 "<=",
-                &(__xlate_index(&rows, 0 as i64))
+                &(__xlate_index(&(rows), 0 as i64))
                     .get((1) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
                     .clone(),
                 &serde_json::to_value(&(0)).unwrap(),
-            )
+            ))
         {
             return Vec::<serde_json::Value>::new();
         }
-        let mut top = (__xlate_index(&rows, 0 as i64))
+        let mut top = (__xlate_index(&(rows), 0 as i64))
             .get((1) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone();

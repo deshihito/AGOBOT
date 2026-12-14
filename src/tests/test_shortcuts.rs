@@ -9527,7 +9527,7 @@ impl ShortcutTest {
     pub async fn test_general_custom_genre_keeps_components_v2_wrapper(&mut self) {
         let mut panel = GeneralPanel::new((), (), false, (), (), ());
         let mut wrapper = as_panel_v2(panel);
-        let mut select = __xlate_index(&wrapper.clone().get_children(), 0 as i64).children
+        let mut select = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children
             [(1) as usize]
             .children[(0) as usize];
         select._values = vec!["custom".to_string()];
@@ -9594,7 +9594,7 @@ impl ShortcutTest {
     pub async fn test_shortcut_manager_register_button_opens_v2_root_panel(&mut self) {
         let mut manager = ShortcutManagerView::new((), 1, 2);
         let mut wrapper = as_panel_v2(manager);
-        let mut register = __xlate_index(&wrapper.clone().get_children(), 0 as i64).children
+        let mut register = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children
             [(1) as usize]
             .children[(0) as usize];
         let mut interaction = __XlateNamespace::new(vec![(
@@ -9663,7 +9663,7 @@ impl ShortcutTest {
             0,
         );
         let mut wrapper = as_panel_v2(panel);
-        let mut genre_select = __xlate_index(&wrapper.clone().get_children(), 0 as i64).children
+        let mut genre_select = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children
             [(1) as usize]
             .children[(0) as usize];
         genre_select._values = vec!["party".to_string()];
@@ -9729,7 +9729,7 @@ impl ShortcutTest {
             self.__base.long_message,
             None,
         );
-        let mut game_select = __xlate_index(&wrapper.clone().get_children(), 0 as i64).children
+        let mut game_select = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children
             [(2) as usize]
             .children[(0) as usize];
         game_select._values = vec!["uno".to_string()];
@@ -9919,7 +9919,7 @@ impl ShortcutTest {
                     1,
                     2,
                     __str_of(
-                        &((__xlate_index(&rows, 0 as i64))
+                        &((__xlate_index(&(rows), 0 as i64))
                             .get("id")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
                             .clone()),

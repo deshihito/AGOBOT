@@ -2263,7 +2263,7 @@ pub fn build_snapshot(
     cached_member_count: &Value,
     cached_user_count: &Value,
 ) -> Value {
-    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc);
+    now = ((now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc));
     let mut snapshot = serde_json::Value::Object(
         vec![
             (
@@ -2617,9 +2617,9 @@ pub fn collect_snapshot(
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut latency_ms: Option<i64> = { None };
-    if ((latency.is_boolean() || latency.is_i64() || latency.is_u64()) || latency.is_f64())
+    if (((latency.is_boolean() || latency.is_i64() || latency.is_u64()) || latency.is_f64())
         && (latency as f64).is_finite()
-        && __xlate_value_compare(">=", &latency, &serde_json::to_value(&(0)).unwrap())
+        && __xlate_value_compare(">=", &latency, &serde_json::to_value(&(0)).unwrap()))
     {
         latency_ms = Some(__xlate_round_f64(
             __xlate_value_binop("*", &latency, &serde_json::to_value(&(1000)).unwrap()),
@@ -2659,14 +2659,14 @@ pub fn build_history(
     cmd_hours: &Value,
     mut now: Option<__XlateDatetime>,
 ) -> Value {
-    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc);
+    now = ((now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc));
     let mut today = now.astimezone(__data_JST()).date();
     let mut days: HashMap<String, HashMap<String, i64>> = HashMap::new();
-    if (previous.is_object())
+    if ((previous.is_object())
         && ({
             let __v = &(__get(&previous, "days"));
             (__v.is_object())
-        })
+        }))
     {
         for (key, value) in (previous)
             .get("days")
@@ -2747,7 +2747,7 @@ pub fn build_history(
         .map(|k| {
             (
                 (*k).clone(),
-                hours
+                (hours)
                     .get(&(*k))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*k))))
                     .clone(),

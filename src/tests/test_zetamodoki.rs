@@ -6050,7 +6050,7 @@ impl ZetaModokiDeepAITests {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(
             123,
-            crate::core::game::zeta::common::__data_PRESETS()
+            (crate::core::game::zeta::common::__data_PRESETS())
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                 .clone(),
@@ -6105,7 +6105,7 @@ impl ZetaModokiDeepAITests {
                 (
                     __XlatePyVal::Str(("content").to_string()),
                     __XlatePyVal::Str(
-                        (crate::core::game::zeta::common::__data_PRESETS()
+                        ((crate::core::game::zeta::common::__data_PRESETS())
                             .get("alice")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                             .clone()
@@ -6133,7 +6133,7 @@ impl ZetaModokiDeepAITests {
                 (
                     __XlatePyVal::Str(("content").to_string()),
                     __XlatePyVal::Str(
-                        (crate::core::game::zeta::common::__data_PRESETS()
+                        ((crate::core::game::zeta::common::__data_PRESETS())
                             .get("alice")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                             .clone()
@@ -6214,7 +6214,7 @@ impl ZetaModokiDeepAITests {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __XlatePyVal::List(
-                    (cog.chat_histories
+                    ((cog.chat_histories)
                         .get(&123)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
                         .clone())
@@ -6273,7 +6273,7 @@ impl ZetaModokiDeepAITests {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(
             123,
-            crate::core::game::zeta::common::__data_PRESETS()
+            (crate::core::game::zeta::common::__data_PRESETS())
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                 .clone(),
@@ -6292,7 +6292,7 @@ impl ZetaModokiDeepAITests {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (cog.chat_histories
+                ((cog.chat_histories)
                     .get(&123)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
                     .clone())
@@ -6306,8 +6306,7 @@ impl ZetaModokiDeepAITests {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(cog
-                    .failed_requests
+                &((cog.failed_requests)
                     .get(&123)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
                     .clone()),
@@ -6330,7 +6329,7 @@ impl ZetaModokiDeepAITests {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(
             123,
-            crate::core::game::zeta::common::__data_PRESETS()
+            (crate::core::game::zeta::common::__data_PRESETS())
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                 .clone(),
@@ -6349,8 +6348,7 @@ impl ZetaModokiDeepAITests {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(cog
-                    .failed_requests
+                &((cog.failed_requests)
                     .get(&123)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 123)))
                     .clone()),
@@ -6420,7 +6418,7 @@ impl ZetaModokiDeepAITests {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(
             123,
-            crate::core::game::zeta::common::__data_PRESETS()
+            (crate::core::game::zeta::common::__data_PRESETS())
                 .get("alice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice")))
                 .clone(),

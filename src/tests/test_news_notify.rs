@@ -10232,7 +10232,7 @@ impl ParseDocTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).title).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(items), 0 as i64).title).to_string()),
             __XlatePyVal::Str(("新しい記事").to_string()),
             self.__base.long_message,
             None,
@@ -11598,7 +11598,7 @@ impl CustomFeedParseTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).feed_key).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(items), 0 as i64).feed_key).to_string()),
             __XlatePyVal::Str(("custom").to_string()),
             self.__base.long_message,
             None,
@@ -11625,7 +11625,7 @@ impl CustomFeedParseTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).title).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(items), 0 as i64).title).to_string()),
             __XlatePyVal::Str(("Atom記事1").to_string()),
             self.__base.long_message,
             None,

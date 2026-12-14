@@ -2236,7 +2236,7 @@ pub async fn list_all_members(guild: &Value) -> Vec<Value> {
         .get("member_count")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if (member_count.is_boolean() || member_count.is_i64() || member_count.is_u64())
+    if ((member_count.is_boolean() || member_count.is_i64() || member_count.is_u64())
         && ((cached).len() as i64) >= {
             let __v = &(member_count);
             if let Some(__b) = __v.as_bool() {
@@ -2244,7 +2244,7 @@ pub async fn list_all_members(guild: &Value) -> Vec<Value> {
             } else {
                 __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
             }
-        }
+        })
     {
         return cached;
     }

@@ -5378,7 +5378,7 @@ pub fn view_text(view: crate::core::game::hub::game_v2::GamePanelView) -> String
     (todo!("UNIMPLEMENTED: discord UI method walk_children has no rule")
         .into_iter()
         .filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-        .map(|item| item.content || !("").is_empty()))
+        .map(|item| (item.content || !("").is_empty())))
     .collect::<Vec<_>>()
     .join("\n")
 }

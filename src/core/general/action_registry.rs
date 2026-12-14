@@ -1890,7 +1890,7 @@ impl ParamSpec {
                 ),
             );
         }
-        if self.r#type.as_str() == "choice" && !(self.choices) {
+        if (self.r#type.as_str() == "choice" && !(self.choices)) {
             __xlate_raise(
                 "ValueError",
                 format!(
@@ -1902,7 +1902,7 @@ impl ParamSpec {
                 ),
             );
         }
-        if self.choices && self.r#type.as_str() != "choice" {
+        if (self.choices && self.r#type.as_str() != "choice") {
             __xlate_raise(
                 "ValueError",
                 format!(
@@ -1914,13 +1914,13 @@ impl ParamSpec {
                 ),
             );
         }
-        if self.min_value.is_some()
+        if (self.min_value.is_some()
             && self.max_value.is_some()
             && __xlate_value_compare(
                 ">",
                 &serde_json::to_value(&(self.min_value)).unwrap(),
                 &serde_json::to_value(&(self.max_value)).unwrap(),
-            )
+            ))
         {
             __xlate_raise(
                 "ValueError",
@@ -1937,7 +1937,7 @@ impl ParamSpec {
             let _ = (());
             serde_json::Value::Null
         }) {
-            if self.r#type.as_str() == "choice" && !values.contains(&self.default) {
+            if (self.r#type.as_str() == "choice" && !values.contains(&self.default)) {
                 __xlate_raise(
                     "ValueError",
                     format!(
@@ -1956,12 +1956,12 @@ impl ParamSpec {
             ])
             .contains(&self.r#type)
             {
-                if self.min_value.is_some()
+                if (self.min_value.is_some()
                     && __xlate_value_compare(
                         "<",
                         &self.default,
                         &serde_json::to_value(&(self.min_value)).unwrap(),
-                    )
+                    ))
                 {
                     __xlate_raise(
                         "ValueError",
@@ -1974,12 +1974,12 @@ impl ParamSpec {
                         ),
                     );
                 }
-                if self.max_value.is_some()
+                if (self.max_value.is_some()
                     && __xlate_value_compare(
                         ">",
                         &self.default,
                         &serde_json::to_value(&(self.max_value)).unwrap(),
-                    )
+                    ))
                 {
                     __xlate_raise(
                         "ValueError",
@@ -2215,9 +2215,9 @@ pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
         let _ = &param;
         false
     }) {
-        let mut label = param.get("label") || param.get("name") || !("引数").is_empty();
+        let mut label = (param.get("label") || param.get("name") || !("引数").is_empty());
         let mut ptype = param.get("type");
-        let mut choices = param.get("choices") || !(vec![]).is_empty();
+        let mut choices = (param.get("choices") || !(vec![]).is_empty());
     } else {
         let mut label = {
             let __v = (param.label).clone();
@@ -2335,7 +2335,7 @@ pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
     }
     if ptype == "choice" {
         for (choice_label, choice_value) in choices {
-            if raw == format!("{}", choice_value) || raw == format!("{}", choice_label) {
+            if (raw == format!("{}", choice_value) || raw == format!("{}", choice_label)) {
                 return choice_value;
             }
         }
@@ -2506,7 +2506,7 @@ impl ActionRegistry {
         self._by_id.contains_key(&action_id)
     }
     pub fn by_id(&self, action_id: String) -> ActionSpec {
-        self._by_id
+        (self._by_id)
             .get(&action_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
             .clone()
@@ -3077,8 +3077,8 @@ pub fn build_shortcut_roots(
     .map(|root| (root.to_string(), vec![]))
     .collect::<std::collections::HashMap<_, _>>();
     for spec in specs.clone().unwrap() {
-        if spec.surfaces.contains(&"shortcut") && by_root.contains_key(&spec.root) {
-            by_root
+        if (spec.surfaces.contains(&"shortcut") && by_root.contains_key(&spec.root)) {
+            (by_root)
                 .get(&spec.root)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root)))
                 .clone()
@@ -3106,7 +3106,7 @@ pub fn build_shortcut_roots(
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root)))
                     .to_string(),
-                by_root
+                (by_root)
                     .get(root)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root)))
                     .clone(),

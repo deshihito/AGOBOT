@@ -1456,17 +1456,17 @@ pub fn load_help_roles(path: &PathBuf) -> Vec<Value> {
     let mut tree = ast.parse(std::fs::read_to_string(path).unwrap());
     for node in tree.body {
         let mut target = ();
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && ((node.targets).len() as i64) == 1
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && ((node.targets).len() as i64) == 1)
         {
             target = node.targets[(0) as usize];
         } else if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             target = node.target;
         }
-        if ({
+        if (({
             let _ = &target;
             false
-        }) && target.id == "HELP_ROLES"
+        }) && target.id == "HELP_ROLES")
         {
             return ast.literal_eval(node.value);
         }
@@ -1476,11 +1476,11 @@ pub fn load_help_roles(path: &PathBuf) -> Vec<Value> {
 
 pub fn load_use_slug(path: &PathBuf) -> bool {
     for node in ast.parse(std::fs::read_to_string(path).unwrap()).body {
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && node.targets.into_iter().any(|t| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && (*t).id == "ROLE_URL_USE_SLUG"
-            })
+                (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && (*t).id == "ROLE_URL_USE_SLUG")
+            }))
         {
             return ast.literal_eval(node.value);
         }

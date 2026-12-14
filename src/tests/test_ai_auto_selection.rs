@@ -5890,12 +5890,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6159,7 +6159,7 @@ impl AiAutoSelectionTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (view.select.options.into_iter().any(|option| {
-                    (*option).default && (*option).value == "deepaicode::muse-ember"
+                    ((*option).default && (*option).value == "deepaicode::muse-ember")
                 })),
             ),
             self.__base.long_message,

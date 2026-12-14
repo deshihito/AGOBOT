@@ -3073,7 +3073,7 @@ pub fn configure_coder(bot: &Value) {
 }
 
 pub fn _authorized(expected_path: String) -> bool {
-    if request.method != "POST" || request.path != expected_path {
+    if (request.method != "POST" || request.path != expected_path) {
         return false;
     }
     let mut secret =
@@ -3081,12 +3081,12 @@ pub fn _authorized(expected_path: String) -> bool {
     let mut timestamp = request.headers.get("X-AGO-Coder-Timestamp", "");
     let mut nonce = request.headers.get("X-AGO-Coder-Nonce", "");
     let mut signature = request.headers.get("X-AGO-Coder-Signature", "");
-    if !(!(secret).is_empty())
+    if (!(!(secret).is_empty())
         || !(timestamp)
         || !((__XlatePattern::new(&"[0-9a-f]{48}").fullmatch(&nonce))
             .as_ref()
             .is_some_and(|__x| true))
-        || !(signature)
+        || !(signature))
     {
         return false;
     }
@@ -3224,7 +3224,7 @@ pub fn _authorized(expected_path: String) -> bool {
 
 pub fn _within_rate_limit(user_id: String) -> bool {
     let mut now = __xlate_monotonic();
-    let mut requests = _recent_requests
+    let mut requests = (_recent_requests)
         .get(&user_id)
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
         .clone();
@@ -3256,7 +3256,7 @@ pub fn _within_activity_rate_limit(user_id: String, guild_id: String, channel_id
         __l.acquire();
         __XlateLockGuard { lock: __l }
     };
-    let mut requests = _activity_requests
+    let mut requests = (_activity_requests)
         .get(&key)
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
         .clone();
@@ -3317,7 +3317,7 @@ pub async fn _fetch_activity_music_snapshot(
         };
         ()
     };
-    if voice_client.is_none() || !(voice_client.is_connected()) || voice_channel != channel_id {
+    if (voice_client.is_none() || !(voice_client.is_connected()) || voice_channel != channel_id) {
         return Some(serde_json::Value::Object(
             vec![
                 (
@@ -3415,16 +3415,16 @@ pub fn _pick_video_source(info: &Value) -> (String, Value) {
         }
         __items.into_iter()
     } {
-        let mut url = __get(&fmt, "url");
-        if !(url.is_string()) || !(!(url.as_str().unwrap().to_string()).is_empty()) {
+        let mut url = (__get(&fmt, "url")).clone();
+        if (!(url.is_string()) || !(!(url.as_str().unwrap().to_string()).is_empty())) {
             continue;
         }
-        if __xlate_value_compare(
+        if (__xlate_value_compare(
             "in",
             &(__get(&fmt, "vcodec")).clone(),
             &serde_json::to_value(&(((), "none".to_string()))).unwrap(),
         ) && fmt != info
-            && __len(&candidates) > 1
+            && __len(&candidates) > 1)
         {
             continue;
         }
@@ -3578,9 +3578,9 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                 }
                 Thread().start();
                 let mut deadline = __xlate_monotonic() + (_HLS_MANIFEST_WAIT_SECONDS as f64);
-                while !(manifest.exists())
+                while (!(manifest.exists())
                     && process.poll().is_none()
-                    && __xlate_monotonic() < deadline
+                    && __xlate_monotonic() < deadline)
                 {
                     __xlate_time_sleep(0.25);
                 }
@@ -3643,7 +3643,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                                     None,
                                 );
                                 __data_logger().error(&format!("[ActivityVideo] HLS background task failed video_id={} error={}", video_id, detail));
-                                if process.is_some() && process.poll().is_none() {
+                                if (process.is_some() && process.poll().is_none()) {
                                     process.terminate();
                                 }
                                 let __lock_12 = {

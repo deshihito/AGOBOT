@@ -1984,9 +1984,9 @@ impl GaugeGame {
             finished: false,
             winner: None,
         };
-        if ((team_a).len() as i64) < 1
+        if (((team_a).len() as i64) < 1
             || ((team_b).len() as i64) < 1
-            || ((team_a).len() as i64) + ((team_b).len() as i64) < 4
+            || ((team_a).len() as i64) + ((team_b).len() as i64) < 4)
         {
             __xlate_raise(
                 "ValueError",
@@ -2092,7 +2092,7 @@ impl GaugeGame {
         true
     }
     pub fn set_hint(&mut self, user_id: i64, text: String) -> bool {
-        if self.finished
+        if (self.finished
             || user_id != self.psychic()
             || !(!(format!("{}", {
                 let __v = (text).clone();
@@ -2104,7 +2104,7 @@ impl GaugeGame {
             })
             .trim()
             .to_string())
-            .is_empty())
+            .is_empty()))
         {
             return false;
         }
@@ -2112,7 +2112,7 @@ impl GaugeGame {
         true
     }
     pub fn set_guess(&mut self, position: i64) -> bool {
-        if self.finished || self.hint.is_none() || self.guess.is_some() {
+        if (self.finished || self.hint.is_none() || self.guess.is_some()) {
             return false;
         }
         if !({
@@ -2125,7 +2125,7 @@ impl GaugeGame {
         true
     }
     pub fn settle(&mut self, counter: Option<String>) -> Value {
-        if self.guess.is_none() || self.center.is_none() {
+        if (self.guess.is_none() || self.center.is_none()) {
             __xlate_raise("ValueError", format!("{}", "予想がまだ決まっていません"));
         }
         let mut gained = points_for((self.center).unwrap(), (self.guess).unwrap());
@@ -2136,12 +2136,12 @@ impl GaugeGame {
             })
             .clone() += gained;
         let mut counter_point = 0;
-        if gained < 4
+        if (gained < 4
             && __xlate_value_compare(
                 "in",
                 &serde_json::to_value(&(counter)).unwrap(),
                 &serde_json::to_value(&(("left".to_string(), "right".to_string()))).unwrap(),
-            )
+            ))
         {
             let mut actual = if __xlate_value_compare(
                 "<",
@@ -2163,12 +2163,12 @@ impl GaugeGame {
                     }
                 }
             };
-            if actual.is_some()
+            if (actual.is_some()
                 && __xlate_value_compare(
                     "==",
                     &serde_json::to_value(&(counter)).unwrap(),
                     &serde_json::to_value(&(actual)).unwrap(),
-                )
+                ))
             {
                 counter_point = 1;
                 (self.scores)
@@ -2211,8 +2211,8 @@ impl GaugeGame {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "B")))
                 .clone(),
         );
-        if __xlate_value_compare(">=", &a, &serde_json::to_value(&(TARGET_SCORE)).unwrap())
-            || __xlate_value_compare(">=", &b, &serde_json::to_value(&(TARGET_SCORE)).unwrap())
+        if (__xlate_value_compare(">=", &a, &serde_json::to_value(&(TARGET_SCORE)).unwrap())
+            || __xlate_value_compare(">=", &b, &serde_json::to_value(&(TARGET_SCORE)).unwrap()))
         {
             self._finish_by_score();
         }

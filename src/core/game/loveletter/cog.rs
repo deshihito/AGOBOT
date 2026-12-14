@@ -2432,7 +2432,14 @@ pub fn public_state_text(
         }
         let mut discards = {
             let __v = (({
-                let __v = (game.discards[pid]);
+                let __v = (((game.discards)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((pid) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone());
                 let mut __items: Vec<Value> = Vec::new();
                 if let Some(__o) = __v.as_object() {
                     __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -2472,7 +2479,17 @@ pub fn public_state_text(
                         .cloned()
                         .unwrap_or(serde_json::Value::Null)
                 ),
-                __str_of(&game.tokens[pid]),
+                __str_of(
+                    &((game.tokens)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((pid) as usize)
+                    .unwrap_or_else(|| __xlate_raise(
+                        "IndexError",
+                        "list index out of range".to_string()
+                    ))
+                    .clone()
+                ),
                 discards
             ),
             if !(status).is_empty() {
@@ -2585,7 +2602,8 @@ impl LoveLetter {
         (crate::core::game::hub::game_panels::clear(channel, "party".to_string())).await;
         (channel.send()).await;
     }
-    pub async fn _run_turn(&self, mut session: &Value) {
+    pub async fn _run_turn(&self, session: &Value) {
+        let mut session = session.clone();
         let mut channel = (session)
             .get("channel")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
@@ -2642,7 +2660,7 @@ impl LoveLetter {
         let mut prefix = "";
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (guess, rank, target) escape into enclosing scope (core/game/loveletter/cog.py:252:8)
         let mut event = game.play(rank, target, guess);
-        (self._announce(session, &(event), prefix.to_string())).await;
+        (self._announce(&(session), &(event), prefix.to_string())).await;
     }
     pub fn _auto_play(
         &self,
@@ -2657,10 +2675,10 @@ impl LoveLetter {
             })
             .map(|r| r)
             .next()
-            .unwrap_or(__xlate_index(&legal, 0 as i64));
+            .unwrap_or(__xlate_index(&(legal), 0 as i64));
         let mut targets = game.valid_targets((rank).as_i64().unwrap());
         let mut target = if !(targets).is_empty() {
-            Some(__xlate_index(&targets, 0 as i64))
+            Some(__xlate_index(&(targets), 0 as i64))
         } else {
             {
                 let _ = (());
@@ -2686,7 +2704,8 @@ impl LoveLetter {
         };
         (rank, target, guess)
     }
-    pub async fn _announce(&self, mut session: &Value, event: &Value, prefix: String) {
+    pub async fn _announce(&self, session: &Value, event: &Value, prefix: String) {
+        let mut session = session.clone();
         let mut channel = (session)
             .get("channel")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel")))
@@ -2744,7 +2763,7 @@ impl LoveLetter {
             .cloned(),
         )
         .collect::<Vec<_>>();
-        let mut target = __get(&event, "target");
+        let mut target = (__get(&event, "target")).clone();
         if __xlate_value_compare(
             "==",
             &(__get(&event, "note")).clone(),
@@ -2752,7 +2771,7 @@ impl LoveLetter {
         ) {
             parts.push("全員が侍女に守られていて、効果はありませんでした。".to_string());
         }
-        if __xlate_value_compare("is-not", &(target).clone(), &{
+        if __xlate_value_compare("is-not", &target, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -2790,7 +2809,7 @@ impl LoveLetter {
                 ));
                 if __xlate_value_compare(
                     "in",
-                    &(target).clone(),
+                    &target,
                     &(event)
                         .get("eliminated")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated")))
@@ -2912,7 +2931,7 @@ impl LoveLetter {
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor")))
                             .clone(),
                     ) {
-                        (target).clone()
+                        target
                     } else {
                         (event)
                             .get("actor")

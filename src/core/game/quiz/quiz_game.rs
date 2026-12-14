@@ -1313,7 +1313,7 @@ impl QuizSession {
             let __cmp_0 = self.index;
             (0 <= __cmp_0) && (__cmp_0 < ((self.questions).len() as i64))
         } {
-            return Some(__xlate_index(&self.questions, self.index as i64));
+            return Some(__xlate_index(&(self.questions), self.index as i64));
         }
         {
             None
@@ -1332,7 +1332,7 @@ impl QuizSession {
         todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
     }
     pub fn all_answered(&mut self) -> bool {
-        __truthy(&(self.players)) && {
+        (__truthy(&(self.players)) && {
             let __v = (self.players);
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
@@ -1347,7 +1347,7 @@ impl QuizSession {
             }
             __items.into_iter()
         }
-        .all(|uid| __xlate_value_compare("in", &(*uid), &self.answers))
+        .all(|uid| __xlate_value_compare("in", &(*uid), &self.answers)))
     }
     pub fn close_question(&mut self) -> Value {
         let mut q = self.current();
@@ -1482,7 +1482,7 @@ impl QuizSession {
         if !(!(rows).is_empty()) {
             return Vec::<serde_json::Value>::new();
         }
-        let mut top = (__xlate_index(&rows, 0 as i64))
+        let mut top = (__xlate_index(&(rows), 0 as i64))
             .get((1) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone();

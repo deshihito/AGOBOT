@@ -5807,7 +5807,7 @@ pub fn _pick_card_font_path() -> Option<String> {
         ]
         .into_iter()
     } {
-        if !(!(path).is_empty()) || !(std::path::PathBuf::from(path).is_file()) {
+        if (!(!(path).is_empty()) || !(std::path::PathBuf::from(path).is_file())) {
             continue;
         }
         {
@@ -5906,7 +5906,7 @@ pub fn _card_safe_name(name: String) -> String {
     .map(|__c| __c.to_string())
     {
         let mut o = __xlate_ord(&ch);
-        if o >= 126976
+        if (o >= 126976
             || {
                 let __cmp_13 = o;
                 (8592 <= __cmp_13) && (__cmp_13 <= 11263)
@@ -5916,7 +5916,7 @@ pub fn _card_safe_name(name: String) -> String {
                 let __in_t = (8205, 65039, 65038);
                 __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs
             }
-            || o < 32
+            || o < 32)
         {
             continue;
         }
@@ -6179,21 +6179,21 @@ pub fn render_welcome_card(
     let mut guild_shown = _card_safe_name(guild_name);
     let mut head_font = _card_font(px(54.0));
     let mut head = "WELCOME";
-    while head_font.size > px(28.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > (right - TX) * 0.62 {
+    while (head_font.size > px(28.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > (right - TX) * 0.62) {
         head_font = _card_font(head_font.size - px(2.0));
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut name_font = _card_font(px(64.0));
-    while name_font.size > px(30.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX {
+    while (name_font.size > px(30.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX) {
         name_font = _card_font(name_font.size - px(2.0));
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut sub = format!("{} へようこそ！", guild_shown);
-    if (member_count).is_some() && member_count.unwrap() >= 0 {
+    if ((member_count).is_some() && member_count.unwrap() >= 0) {
         sub.push_str(&format!(" • メンバー {}人", member_count.unwrap()));
     }
     let mut sub_font = _card_font(px(30.0));
-    while sub_font.size > px(20.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX {
+    while (sub_font.size > px(20.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX) {
         sub_font = _card_font(sub_font.size - px(2.0));
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -6205,7 +6205,7 @@ pub fn render_welcome_card(
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    let mut theme = __get(&raw, "welcome_image_theme");
+    let mut theme = (__get(&raw, "welcome_image_theme")).clone();
     serde_json::Value::Object(
         vec![
             (
@@ -6321,8 +6321,8 @@ pub fn settings(guild_id: i64) -> Value {
             ),
             (
                 ("welcome_image_theme").to_string(),
-                (if __xlate_value_compare("in", &(theme).clone(), &__data_CARD_THEMES()) {
-                    (theme).clone()
+                (if __xlate_value_compare("in", &theme, &__data_CARD_THEMES()) {
+                    theme
                 } else {
                     serde_json::Value::String((DEFAULT_CARD_THEME).to_string())
                 })
@@ -6401,14 +6401,14 @@ pub fn build_embed(member: &Value, guild: &Value, template: String, kind: String
         ),
         label
     );
-    if (count.is_boolean() || count.is_i64() || count.is_u64()) && {
+    if ((count.is_boolean() || count.is_i64() || count.is_u64()) && {
         let __v = &(count);
         if let Some(__b) = __v.as_bool() {
             __b as i64
         } else {
             __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
         }
-    } >= 0
+    } >= 0)
     {
         footer.push_str(&format!(" • {}人", {
             let __v = &(count);

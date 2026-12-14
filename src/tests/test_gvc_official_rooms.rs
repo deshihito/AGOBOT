@@ -6284,12 +6284,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6485,13 +6485,13 @@ impl EnsureOfficialRoomsTest {
         for (code, (theme_name, _td, free_name, _fd)) in
             crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS().iter()
         {
-            let mut theme_room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            let mut theme_room = (crate::core::vc::globalvc::rooms::__global_ROOMS()
                 .lock()
                 .unwrap()
-                .clone()
-                .get(&theme_name)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", theme_name)))
-                .clone();
+                .clone())
+            .get(&theme_name)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", theme_name)))
+            .clone();
             __xlate_assert_true(
                 __XlatePyVal::Bool((theme_room.permanent)),
                 self.__base.long_message,
@@ -6519,13 +6519,13 @@ impl EnsureOfficialRoomsTest {
                 self.__base.long_message,
                 None,
             );
-            let mut free_room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+            let mut free_room = (crate::core::vc::globalvc::rooms::__global_ROOMS()
                 .lock()
                 .unwrap()
-                .clone()
-                .get(&free_name)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", free_name)))
-                .clone();
+                .clone())
+            .get(&free_name)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", free_name)))
+            .clone();
             __xlate_assert_true(
                 __XlatePyVal::Bool((free_room.permanent)),
                 self.__base.long_message,
@@ -6586,7 +6586,7 @@ impl EnsureOfficialRoomsTest {
         );
     }
     pub fn test_existing_room_is_not_overwritten(&mut self) {
-        let mut theme_name = (crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS()
+        let mut theme_name = ((crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS())
             .get("ja")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ja")))
             .clone())
@@ -6723,31 +6723,31 @@ impl EnsureOfficialRoomsTest {
             self.__base.long_message,
             None,
         );
-        let mut room = crate::core::vc::globalvc::rooms::__global_ROOMS()
+        let mut room = (crate::core::vc::globalvc::rooms::__global_ROOMS()
             .lock()
             .unwrap()
-            .clone()
-            .get(
-                &(crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS()
-                    .get("en")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
-                    .clone())
-                .0,
+            .clone())
+        .get(
+            &((crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS())
+                .get("en")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
+                .clone())
+            .0,
+        )
+        .unwrap_or_else(|| {
+            __xlate_raise(
+                "KeyError",
+                format!(
+                    "{:?}",
+                    ((crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS())
+                        .get("en")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
+                        .clone())
+                    .0
+                ),
             )
-            .unwrap_or_else(|| {
-                __xlate_raise(
-                    "KeyError",
-                    format!(
-                        "{:?}",
-                        (crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS()
-                            .get("en")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "en")))
-                            .clone())
-                        .0
-                    ),
-                )
-            })
-            .clone();
+        })
+        .clone();
         __xlate_assert_true(
             __XlatePyVal::Bool((room.permanent)),
             self.__base.long_message,
@@ -6773,14 +6773,14 @@ impl EnsureOfficialRoomsTest {
         {
             __xlate_assert_ne(
                 __XlatePyVal::Str(
-                    (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                         .lock()
                         .unwrap()
-                        .clone()
-                        .get(&theme_name)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", theme_name)))
-                        .clone()
-                        .theme)
+                        .clone())
+                    .get(&theme_name)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", theme_name)))
+                    .clone()
+                    .theme)
                         .to_string(),
                 ),
                 __XlatePyVal::Str(("").to_string()),
@@ -6789,14 +6789,14 @@ impl EnsureOfficialRoomsTest {
             );
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                    ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                         .lock()
                         .unwrap()
-                        .clone()
-                        .get(&free_name)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", free_name)))
-                        .clone()
-                        .theme)
+                        .clone())
+                    .get(&free_name)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", free_name)))
+                    .clone()
+                    .theme)
                         .to_string(),
                 ),
                 __XlatePyVal::Str(("").to_string()),

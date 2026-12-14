@@ -7399,8 +7399,7 @@ impl CancelDuelCogTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7428,8 +7427,7 @@ impl CancelDuelCogTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7440,8 +7438,7 @@ impl CancelDuelCogTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("2")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "2")))
                     .clone()) as i128,
@@ -7475,8 +7472,7 @@ impl CancelDuelCogTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7487,8 +7483,7 @@ impl CancelDuelCogTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("2")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "2")))
                     .clone()) as i128,
@@ -7508,8 +7503,7 @@ impl CancelDuelCogTest {
         __xlate_block_on(cog.cancel_duel_for(1, true));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7583,8 +7577,7 @@ impl CancelDuelCogTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7595,8 +7588,7 @@ impl CancelDuelCogTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("2")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "2")))
                     .clone()) as i128,
@@ -7660,8 +7652,7 @@ impl SlotPenaltyClampTest {
         __xlate_block_on(cog.execute_slot_start(1, 10));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7673,8 +7664,7 @@ impl SlotPenaltyClampTest {
         let mut message = __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7700,8 +7690,7 @@ impl SlotPenaltyClampTest {
         __xlate_block_on(cog.execute_slot_start(1, 10));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7713,8 +7702,7 @@ impl SlotPenaltyClampTest {
         __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7810,8 +7798,7 @@ impl StartRefundCheckTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -7986,7 +7973,7 @@ impl RefundOrphanedFlushOrderTest {
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (seen
+                ((seen)
                     .get("sessions_on_disk_at_credit")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "sessions_on_disk_at_credit"))

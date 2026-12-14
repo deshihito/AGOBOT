@@ -9059,12 +9059,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -10535,7 +10535,7 @@ impl RenderTest {
             { None },
             { None },
         ];
-        let mut plant = __xlate_index(&pots, 0 as i64);
+        let mut plant = __xlate_index(&(pots), 0 as i64);
         plant.as_mut().unwrap()["form"] = serde_json::to_value(&(120.0)).unwrap();
         let mut png = render_garden_png(pots, T0 + 30 * __data_DAY());
         __xlate_assert_true(

@@ -3123,13 +3123,13 @@ pub async fn record_result(g: GomokuGame) -> String {
     }
     let mut win = winner(g.board);
     let (mut black_p, mut white_p) = (__get(&g.players, BLACK), __get(&g.players, WHITE));
-    if __xlate_value_compare("is", &(black_p).clone(), &{
+    if (__xlate_value_compare("is", &(black_p).clone(), &{
         let _ = (());
         serde_json::Value::Null
     }) || __xlate_value_compare("is", &(white_p).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) {
+    })) {
         return "".to_string();
     }
     if win.is_none() {
@@ -3154,8 +3154,8 @@ pub async fn record_result(g: GomokuGame) -> String {
         }
         return "".to_string();
     }
-    let mut w = if win == BLACK { black_p } else { white_p };
-    let mut l = if win == BLACK { white_p } else { black_p };
+    let mut w = (if win == BLACK { black_p } else { white_p }).clone();
+    let mut l = (if win == BLACK { white_p } else { black_p }).clone();
     (crate::core::game::hub::party_ranking::shared().record_win(
         g.guild_id,
         w.get("id").cloned().unwrap_or(serde_json::Value::Null),
@@ -3288,8 +3288,8 @@ impl Gomoku {
         if g.phase.as_str() != "playing" {
             return;
         }
-        let mut black = __get(&g.players, BLACK);
-        let mut white = __get(&g.players, WHITE);
+        let mut black = (__get(&g.players, BLACK)).clone();
+        let mut white = (__get(&g.players, WHITE)).clone();
         let mut state = serde_json::Value::Object(
             vec![
                 (
@@ -3311,7 +3311,7 @@ impl Gomoku {
                             (
                                 ("black").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(black).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &black, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {
@@ -3328,7 +3328,7 @@ impl Gomoku {
                             (
                                 ("white").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(white).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &white, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {

@@ -9121,12 +9121,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -9486,7 +9486,7 @@ impl RestoreRecoveryTest {
                 self.__base.long_message,
                 None,
             );
-            let mut message = __xlate_index(&channel.sent, 0 as i64);
+            let mut message = __xlate_index(&(channel.sent), 0 as i64);
             __xlate_assert_is_instance(
                 __xlate_py_from_json(
                     &(message
@@ -9634,7 +9634,7 @@ impl VotePanelCleanupTest {
         );
         __xlate_assert_true(
             __xlate_py_from_json(
-                &(__xlate_index(&panel_messages, 0 as i64)
+                &(__xlate_index(&(panel_messages), 0 as i64)
                     .get("deleted")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),

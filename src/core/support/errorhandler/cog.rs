@@ -2301,7 +2301,7 @@ pub fn _unwrap(mut error: Exception) -> Exception {
 
 pub fn is_unknown_interaction(error: Exception) -> bool {
     let mut err = _unwrap(error);
-    todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && err.code == 10062
+    (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && err.code == 10062)
 }
 
 pub fn prefix_usage(command: Option<Command>, prefix: String) -> Option<String> {
@@ -2536,12 +2536,12 @@ pub fn _cog_overrides(cog: (), name: String) -> bool {
         return false;
     }
     let mut method = getattr(r#type(cog), name, ());
-    method.is_some() && method != getattr(commands.Cog, name, ())
+    (method.is_some() && method != getattr(commands.Cog, name, ()))
 }
 
 pub fn prefix_has_local_handler(ctx: __XlateContext) -> bool {
     let mut command = getattr(ctx, "command", ());
-    if command.is_some() && command.has_error_handler() {
+    if (command.is_some() && command.has_error_handler()) {
         return true;
     }
     _cog_overrides(getattr(ctx, "cog", ()), "cog_command_error".to_string())
@@ -2610,7 +2610,7 @@ impl ErrorHandler {
     }
     pub async fn cog_unload(&self) {
         let mut tree = getattr(self.bot, "tree", ());
-        if tree.is_some() && self._previous_tree_error.is_some() {
+        if (tree.is_some() && self._previous_tree_error.is_some()) {
             tree.on_error = self._previous_tree_error;
         }
     }

@@ -5735,8 +5735,8 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
                 {
                     joined_segments.insert(serde_json::to_value(&(id(value))).unwrap());
                 };
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
                 {
                     for r#match in __data__SINGLE_BRACE().finditer(value.value) {
                         if emoji_names.contains(&r#match.group(1)) {
@@ -5755,9 +5755,9 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
         }
     }
     for node in ast.walk(tree) {
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && !joined_segments.contains(&id(node))
+            && !joined_segments.contains(&id(node)))
         {
             for r#match in __data__SINGLE_BRACE().finditer(node.value) {
                 if emoji_names.contains(&r#match.group(1)) {
@@ -5774,11 +5774,11 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
         }
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             for kw in node.keywords {
-                if {
+                if ({
                     let __in_lhs = kw.arg;
                     let __in_t = ("label".to_string(), "placeholder".to_string());
                     __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
-                } && _value_uses_emoji(kw.value, emoji_names)
+                } && _value_uses_emoji(kw.value, emoji_names))
                 {
                     found.push(format!(
                         "{}:{} {}= にアプリ絵文字が埋め込まれている",
@@ -5793,13 +5793,13 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
         }
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             for target in node.targets {
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                     && {
                         let __in_lhs = target.attr;
                         let __in_t = ("label".to_string(), "placeholder".to_string());
                         __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
                     }
-                    && _value_uses_emoji(node.value, emoji_names)
+                    && _value_uses_emoji(node.value, emoji_names))
                 {
                     found.push(format!(
                         "{}:{} .{} 代入にアプリ絵文字が埋め込まれている",
@@ -5984,7 +5984,7 @@ impl BinjouViewEmojiTest {
             .get_children()
             .iter()
             .filter(|child| {
-                getattr((**child), "emoji", ()).is_some() && (**child).emoji.name == "🤔"
+                (getattr((**child), "emoji", ()).is_some() && (**child).emoji.name == "🤔")
             })
             .map(|child| (*child).clone())
             .collect::<Vec<_>>();

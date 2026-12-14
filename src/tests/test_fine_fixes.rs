@@ -12181,8 +12181,7 @@ impl PrisonBlockTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -12265,8 +12264,7 @@ impl PrisonBlockTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -12331,8 +12329,7 @@ impl PrisonBlockTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -12439,8 +12436,7 @@ impl PrisonBlockTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -12704,8 +12700,7 @@ impl SellUnificationTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -12768,8 +12763,7 @@ impl SellUnificationTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,

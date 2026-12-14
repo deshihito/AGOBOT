@@ -4148,13 +4148,14 @@ impl WorldBoxStateCog {
                 serde_json::Value::Object(vec![].into_iter().collect())
             }
         };
-        let mut membership = __get(&members, &owner_key);
+        let mut membership = (__get(&members, &owner_key)).clone();
         if (membership.is_object()) {
             nation_role = Some(format!("{}", __get_str(&membership, "role", "")));
-            let mut nation = __get(
+            let mut nation = (__get(
                 &nations,
                 &format!("{}", __get_str(&membership, "nationId", "")),
-            );
+            ))
+            .clone();
             if (nation.is_object()) {
                 nation_name = Some(format!("{}", __get_str(&nation, "name", "")));
             }

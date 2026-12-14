@@ -9210,12 +9210,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -9339,7 +9339,7 @@ impl RegistryTest {
             .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (labels
+                ((labels)
                     .get("worldbox_link")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "worldbox_link")))
                     .clone())
@@ -10192,8 +10192,7 @@ impl StatusFieldsTest {
     pub fn test_none_state(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (self
-                    .fields(HashMap::new())
+                ((self.fields(HashMap::new()))
                     .get("状態")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
                     .clone())
@@ -10222,7 +10221,7 @@ impl StatusFieldsTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("専用チャンネル連携中").to_string()),
             __XlatePyVal::Str(
-                (fields
+                ((fields)
                     .get("状態")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
                     .clone())
@@ -10234,7 +10233,7 @@ impl StatusFieldsTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("#わーるど").to_string()),
             __XlatePyVal::Str(
-                (fields
+                ((fields)
                     .get("状態")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
                     .clone())
@@ -10262,7 +10261,7 @@ impl StatusFieldsTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("見つかりません").to_string()),
             __XlatePyVal::Str(
-                (fields
+                ((fields)
                     .get("状態")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
                     .clone())
@@ -10286,7 +10285,7 @@ impl StatusFieldsTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("グローバルチャット流用中").to_string()),
             __XlatePyVal::Str(
-                (fields
+                ((fields)
                     .get("状態")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
                     .clone())
@@ -10298,7 +10297,7 @@ impl StatusFieldsTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("#ぐろーばる").to_string()),
             __XlatePyVal::Str(
-                (fields
+                ((fields)
                     .get("状態")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
                     .clone())
@@ -10320,7 +10319,7 @@ impl StatusFieldsTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("見つかりません").to_string()),
             __XlatePyVal::Str(
-                (fields
+                ((fields)
                     .get("状態")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "状態")))
                     .clone())
@@ -10386,16 +10385,13 @@ impl StatusFieldsTest {
             ),
             (
                 "missing_bot_permissions".to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::String(("メッセージを送信").to_string())]),
-                )
-                .unwrap(),
+                vec![serde_json::Value::String(("メッセージを送信").to_string())],
             ),
         ]));
         __xlate_assert_in(
             __XlatePyVal::Str(("メッセージを送信").to_string()),
             __XlatePyVal::Str(
-                (fields
+                ((fields)
                     .get("Bot の権限")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "Bot の権限")))
                     .clone())
@@ -10813,8 +10809,14 @@ impl ViewTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_support_worldbox_link.py:225:8)
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        let (mut mode, mut channel_id) =
-            crate::core::support::worldbox::link::parse_union_link(&(store.records[GID]));
+        let (mut mode, mut channel_id) = crate::core::support::worldbox::link::parse_union_link(
+            &(((store.records)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get(GID)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", GID)))
+            .clone()),
+        );
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Str((mode).to_string()),
@@ -10834,7 +10836,12 @@ impl ViewTest {
             {
                 let __pyt_85 =
                     (crate::core::general::circulation::worldbox_discord::parse_union_link(
-                        &(store.records[GID]),
+                        &(((store.records)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get(GID)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", GID)))
+                        .clone()),
                     ))
                     .clone();
                 __XlatePyVal::Tuple(vec![
@@ -10867,9 +10874,15 @@ impl ViewTest {
         (view.on_use_global(_interaction(true))).await;
         __xlate_assert_eq(
             {
-                let __pyt_89 =
-                    (crate::core::support::worldbox::link::parse_union_link(&(store.records[GID])))
-                        .clone();
+                let __pyt_89 = (crate::core::support::worldbox::link::parse_union_link(
+                    &(((store.records)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get(GID)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", GID)))
+                    .clone()),
+                ))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_89.0).to_string()),
                     match (&__pyt_89.1) {
@@ -10970,9 +10983,15 @@ impl ViewTest {
         (view.on_unlink(_interaction(true))).await;
         __xlate_assert_eq(
             {
-                let __pyt_95 =
-                    (crate::core::support::worldbox::link::parse_union_link(&(store.records[GID])))
-                        .clone();
+                let __pyt_95 = (crate::core::support::worldbox::link::parse_union_link(
+                    &(((store.records)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get(GID)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", GID)))
+                    .clone()),
+                ))
+                .clone();
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_95.0).to_string()),
                     match (&__pyt_95.1) {

@@ -7517,7 +7517,7 @@ impl KaraokeImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("実行されていません").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -7557,7 +7557,7 @@ impl KaraokeImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("カラオケ機能の使い方").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -7581,7 +7581,7 @@ impl KaraokeImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("お題の歌詞").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -7599,7 +7599,7 @@ impl KaraokeImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("お題の歌詞").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r2.sent, 0 as i64))
+                &((__xlate_index(&(r2.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -7623,7 +7623,7 @@ impl KaraokeImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("実行されていません").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -7802,7 +7802,7 @@ impl ScoreTests {
         );
         let mut r = _FakeResponder::new(1);
         (cog._score(r)).await;
-        (__xlate_index(&r.sent, 0 as i64))
+        (__xlate_index(&(r.sent), 0 as i64))
             .get((0) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
             .clone()

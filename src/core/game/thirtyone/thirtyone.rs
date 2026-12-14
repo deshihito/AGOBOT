@@ -1324,11 +1324,32 @@ impl ThirtyOneGame {
             return { None };
         }
         Some(
-            self.alive[__xlate_value_binop(
-                "%",
-                &(self.turn_index).unwrap_or(serde_json::Value::Null),
-                &serde_json::to_value(&((self.alive).len() as i64)).unwrap(),
-            )],
+            ((self.alive)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get(
+                (__xlate_value_binop(
+                    "%",
+                    &(self.turn_index).unwrap_or(serde_json::Value::Null),
+                    &serde_json::to_value(&((self.alive).len() as i64)).unwrap(),
+                ))
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        __xlate_value_binop(
+                            "%",
+                            &(self.turn_index).unwrap_or(serde_json::Value::Null),
+                            &serde_json::to_value(&((self.alive).len() as i64)).unwrap()
+                        )
+                    ),
+                )
+            })
+            .clone(),
         )
     }
     pub fn apply(&mut self, step: i64) -> Value {
@@ -1358,7 +1379,16 @@ impl ThirtyOneGame {
             self.total = 0;
             if ((self.alive).len() as i64) == 1 {
                 self.finished = true;
-                self.winner = Some(self.alive[(0) as usize]);
+                self.winner = Some(
+                    ((self.alive)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+                );
                 self.turn_index = Some(serde_json::to_value(&(0)).unwrap());
             } else {
                 self.turn_index = Some(

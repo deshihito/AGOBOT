@@ -6990,12 +6990,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7029,7 +7029,7 @@ impl _ThreadRecorder {
     pub fn assert_called_once_off_main(&mut self, case: TestCase) {
         case.assertEqual(((self.threads).len() as i64), 1);
         case.assertIsNot(
-            __xlate_index(&self.threads, 0 as i64),
+            __xlate_index(&(self.threads), 0 as i64),
             threading.main_thread(),
         );
     }

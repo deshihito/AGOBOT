@@ -7829,7 +7829,7 @@ impl PoolCoverageTest {
                     __xlate_py_builtin(
                         "len",
                         vec![__XlatePyVal::List(
-                            (crate::core::general::omikuji::fortunes::__data_WAKA()
+                            ((crate::core::general::omikuji::fortunes::__data_WAKA())
                                 .get(&rank)
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                                 .clone())
@@ -7853,7 +7853,7 @@ impl PoolCoverageTest {
                     __xlate_py_builtin(
                         "len",
                         vec![__XlatePyVal::List(
-                            (crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+                            ((crate::core::general::omikuji::fortunes::__data_SUMMARIES())
                                 .get(&rank)
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                                 .clone())
@@ -7867,7 +7867,7 @@ impl PoolCoverageTest {
                     self.__base.long_message,
                     None,
                 );
-                let mut pools = crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+                let mut pools = (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES())
                     .get(&rank)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                     .clone();
@@ -7904,7 +7904,7 @@ impl PoolCoverageTest {
                         __xlate_py_builtin(
                             "len",
                             vec![__XlatePyVal::List(
-                                (pools
+                                ((pools)
                                     .get(&name)
                                     .unwrap_or_else(|| {
                                         __xlate_raise("KeyError", format!("{:?}", name))
@@ -7935,7 +7935,7 @@ impl PoolCoverageTest {
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
         for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
-            for (name, texts) in crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+            for (name, texts) in (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES())
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone()
@@ -7951,7 +7951,7 @@ impl PoolCoverageTest {
                     );
                 }
             }
-            for (kami, shimo) in crate::core::general::omikuji::fortunes::__data_WAKA()
+            for (kami, shimo) in (crate::core::general::omikuji::fortunes::__data_WAKA())
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone()
@@ -7970,7 +7970,7 @@ impl PoolCoverageTest {
                     );
                 }
             }
-            for summary in crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+            for summary in (crate::core::general::omikuji::fortunes::__data_SUMMARIES())
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone()
@@ -8004,7 +8004,7 @@ impl PoolCoverageTest {
             ]
             .into_iter()
         } {
-            for (name, texts) in crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+            for (name, texts) in (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES())
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone()
@@ -8031,7 +8031,7 @@ impl PoolCoverageTest {
                     );
                 }
             }
-            __xlate_assert_not_in(__XlatePyVal::Str(("叶う").to_string()), __xlate_py_method(__xlate_py_method(__xlate_py_subscript(__xlate_py_method(__xlate_py_subscript(__XlatePyVal::List((crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES().get(&rank).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone().get("願望").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "願望"))).clone()).iter().map(|__pyv_64| __XlatePyVal::Str((__pyv_64).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), "split", vec![__XlatePyVal::Str(("。").to_string())]), __XlatePyVal::Int(((0)) as i128)), "replace", vec![__XlatePyVal::Str(("叶わない").to_string()), __XlatePyVal::Str(("").to_string())]), "replace", vec![__XlatePyVal::Str(("叶い難い").to_string()), __XlatePyVal::Str(("").to_string())]), self.__base.long_message, Some(format!("{}", (rank, "願望".to_string()))));
+            __xlate_assert_not_in(__XlatePyVal::Str(("叶う").to_string()), __xlate_py_method(__xlate_py_method(__xlate_py_subscript(__xlate_py_method(__xlate_py_subscript(__XlatePyVal::List((((crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get(&rank).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone()).get("願望").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "願望"))).clone()).iter().map(|__pyv_64| __XlatePyVal::Str((__pyv_64).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), "split", vec![__XlatePyVal::Str(("。").to_string())]), __XlatePyVal::Int(((0)) as i128)), "replace", vec![__XlatePyVal::Str(("叶わない").to_string()), __XlatePyVal::Str(("").to_string())]), "replace", vec![__XlatePyVal::Str(("叶い難い").to_string()), __XlatePyVal::Str(("").to_string())]), self.__base.long_message, Some(format!("{}", (rank, "願望".to_string()))));
         }
     }
     pub fn test_daikichi_has_no_negative_texts(&mut self) {
@@ -8042,7 +8042,7 @@ impl PoolCoverageTest {
             "控えよ".to_string(),
             "諦め".to_string(),
         );
-        for (name, texts) in crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+        for (name, texts) in (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES())
             .get("大吉")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大吉")))
             .clone()
@@ -8944,7 +8944,7 @@ impl RenderTest {
     }
     pub fn test_render_every_rank(&mut self) {
         for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
-            let mut pools = crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+            let mut pools = (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES())
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone();
@@ -8952,17 +8952,17 @@ impl RenderTest {
                 100,
                 rank,
                 __xlate_index(
-                    &crate::core::general::omikuji::fortunes::__data_WAKA()
+                    &((crate::core::general::omikuji::fortunes::__data_WAKA())
                         .get(&rank)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-                        .clone(),
+                        .clone()),
                     0 as i64,
                 ),
                 __xlate_index(
-                    &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+                    &((crate::core::general::omikuji::fortunes::__data_SUMMARIES())
                         .get(&rank)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-                        .clone(),
+                        .clone()),
                     0 as i64,
                 ),
                 crate::core::general::omikuji::fortunes::__data_ITEMS()
@@ -8972,12 +8972,12 @@ impl RenderTest {
                         (
                             name.clone(),
                             __xlate_index(
-                                &pools
+                                &((pools)
                                     .get(&name)
                                     .unwrap_or_else(|| {
                                         __xlate_raise("KeyError", format!("{:?}", name))
                                     })
-                                    .clone(),
+                                    .clone()),
                                 0 as i64,
                             ),
                         )
@@ -9015,7 +9015,7 @@ impl RenderTest {
         }
     }
     pub fn test_longest_items_do_not_reach_footer(&mut self) {
-        let mut pools = crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+        let mut pools = (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES())
             .get("大凶")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶")))
             .clone();
@@ -9023,17 +9023,17 @@ impl RenderTest {
             23,
             "大凶".to_string(),
             __xlate_index(
-                &crate::core::general::omikuji::fortunes::__data_WAKA()
+                &((crate::core::general::omikuji::fortunes::__data_WAKA())
                     .get("大凶")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶")))
-                    .clone(),
+                    .clone()),
                 0 as i64,
             ),
             __xlate_index(
-                &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+                &((crate::core::general::omikuji::fortunes::__data_SUMMARIES())
                     .get("大凶")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶")))
-                    .clone(),
+                    .clone()),
                 0 as i64,
             ),
             crate::core::general::omikuji::fortunes::__data_ITEMS()
@@ -9042,7 +9042,7 @@ impl RenderTest {
                 .map(|name| {
                     (name.clone(), {
                         let __kf = |__xlate_elem: String| ((__xlate_elem).chars().count() as i64);
-                        pools
+                        (pools)
                             .get(&name)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
                             .clone()
@@ -9368,7 +9368,7 @@ impl TriggerTest {
                 )
                 .unwrap(),
             ),
-            || __xlate_index(&self.now, 0 as i64),
+            || __xlate_index(&(self.now), 0 as i64),
         );
     }
     pub fn tearDown(&mut self) {
@@ -9597,7 +9597,7 @@ impl TriggerTest {
             self.__base.long_message,
             None,
         );
-        __xlate_index(&self.now, 0 as i64) += ((31) as f64);
+        __xlate_index(&(self.now), 0 as i64) += ((31) as f64);
         (self._dispatch(message, "ja".to_string())).await;
         __xlate_assert_eq(
             __xlate_py_builtin(
@@ -9613,12 +9613,14 @@ impl TriggerTest {
             self.__base.long_message,
             None,
         );
-        let mut first_bytes = __xlate_str_index(&__xlate_index(&replies, 0 as i64), "file" as i64)
-            .fp
-            .getvalue();
-        let mut second_bytes = __xlate_str_index(&__xlate_index(&replies, 1 as i64), "file" as i64)
-            .fp
-            .getvalue();
+        let mut first_bytes =
+            __xlate_str_index(&__xlate_index(&(replies), 0 as i64), "file" as i64)
+                .fp
+                .getvalue();
+        let mut second_bytes =
+            __xlate_str_index(&__xlate_index(&(replies), 1 as i64), "file" as i64)
+                .fp
+                .getvalue();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -9740,7 +9742,7 @@ impl PanelTest {
             }
             pub async fn send_message(&self, args: Vec<Value>, mut kwargs: HashMap<String, Value>) {
                 if !(args).is_empty() {
-                    kwargs.insert("content".to_string(), __xlate_index(&args, 0 as i64));
+                    kwargs.insert("content".to_string(), __xlate_index(&(args), 0 as i64));
                 }
                 sent.push(kwargs.clone());
             }
@@ -9821,7 +9823,7 @@ impl PanelTest {
             }
             pub async fn send_message(&self, args: Vec<Value>, mut kwargs: HashMap<String, Value>) {
                 if !(args).is_empty() {
-                    kwargs.insert("content".to_string(), __xlate_index(&args, 0 as i64));
+                    kwargs.insert("content".to_string(), __xlate_index(&(args), 0 as i64));
                 }
                 sent.push(kwargs.clone());
             }
@@ -10051,10 +10053,11 @@ impl FormatWeightsTest {
             None,
         );
         for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS() {
-            let mut weights = crate::core::general::omikuji::fortunes::__data_FORMAT_RANK_WEIGHTS()
-                .get(&fmt)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", fmt)))
-                .clone();
+            let mut weights =
+                (crate::core::general::omikuji::fortunes::__data_FORMAT_RANK_WEIGHTS())
+                    .get(&fmt)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", fmt)))
+                    .clone();
             __xlate_assert_eq(
                 __xlate_py_builtin(
                     "len",
@@ -10094,7 +10097,7 @@ impl FormatWeightsTest {
         }
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (crate::core::general::omikuji::fortunes::__data_FORMAT_RANK_WEIGHTS()
+                ((crate::core::general::omikuji::fortunes::__data_FORMAT_RANK_WEIGHTS())
                     .get("normal")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
                     .clone())
@@ -10371,17 +10374,17 @@ impl FormatStorageTest {
             7,
             "吉".to_string(),
             __xlate_index(
-                &crate::core::general::omikuji::fortunes::__data_WAKA()
+                &((crate::core::general::omikuji::fortunes::__data_WAKA())
                     .get("吉")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "吉")))
-                    .clone(),
+                    .clone()),
                 0 as i64,
             ),
             __xlate_index(
-                &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+                &((crate::core::general::omikuji::fortunes::__data_SUMMARIES())
                     .get("吉")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "吉")))
-                    .clone(),
+                    .clone()),
                 0 as i64,
             ),
             crate::core::general::omikuji::fortunes::__data_ITEMS()
@@ -10391,13 +10394,13 @@ impl FormatStorageTest {
                     (
                         n.clone(),
                         __xlate_index(
-                            &crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+                            &(((crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES())
                                 .get("吉")
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "吉")))
-                                .clone()
-                                .get(&n)
-                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", n)))
-                                .clone(),
+                                .clone())
+                            .get(&n)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", n)))
+                            .clone()),
                             0 as i64,
                         ),
                     )
@@ -10866,7 +10869,7 @@ impl RenderFormatTest {
         fmt: String,
         rank: String,
     ) -> crate::core::general::omikuji::fortunes::Fortune {
-        let mut pools = crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+        let mut pools = (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES())
             .get(&rank)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
             .clone();
@@ -10874,17 +10877,17 @@ impl RenderFormatTest {
             100,
             rank,
             __xlate_index(
-                &crate::core::general::omikuji::fortunes::__data_WAKA()
+                &((crate::core::general::omikuji::fortunes::__data_WAKA())
                     .get(&rank)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-                    .clone(),
+                    .clone()),
                 0 as i64,
             ),
             __xlate_index(
-                &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+                &((crate::core::general::omikuji::fortunes::__data_SUMMARIES())
                     .get(&rank)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-                    .clone(),
+                    .clone()),
                 0 as i64,
             ),
             crate::core::general::omikuji::fortunes::__data_ITEMS()
@@ -10894,10 +10897,10 @@ impl RenderFormatTest {
                     (
                         name.clone(),
                         __xlate_index(
-                            &pools
+                            &((pools)
                                 .get(&name)
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
-                                .clone(),
+                                .clone()),
                             0 as i64,
                         ),
                     )
@@ -11003,7 +11006,7 @@ impl RenderFormatTest {
     pub fn test_luxury_header_differs_from_normal(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (R._THEMES
+                ((R._THEMES)
                     .get("luxury")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "luxury")))
                     .clone()
@@ -11016,7 +11019,7 @@ impl RenderFormatTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (R._THEMES
+                ((R._THEMES)
                     .get("normal")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
                     .clone()
@@ -11029,7 +11032,7 @@ impl RenderFormatTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (R._THEMES
+                ((R._THEMES)
                     .get("spicy")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "spicy")))
                     .clone()
@@ -11042,7 +11045,7 @@ impl RenderFormatTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (R._THEMES
+                ((R._THEMES)
                     .get("gaming")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gaming")))
                     .clone()
@@ -11109,7 +11112,7 @@ impl RenderGamingTest {
         fmt: String,
         rank: String,
     ) -> crate::core::general::omikuji::fortunes::Fortune {
-        let mut pools = crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()
+        let mut pools = (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES())
             .get(&rank)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
             .clone();
@@ -11117,17 +11120,17 @@ impl RenderGamingTest {
             100,
             rank,
             __xlate_index(
-                &crate::core::general::omikuji::fortunes::__data_WAKA()
+                &((crate::core::general::omikuji::fortunes::__data_WAKA())
                     .get(&rank)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-                    .clone(),
+                    .clone()),
                 0 as i64,
             ),
             __xlate_index(
-                &crate::core::general::omikuji::fortunes::__data_SUMMARIES()
+                &((crate::core::general::omikuji::fortunes::__data_SUMMARIES())
                     .get(&rank)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-                    .clone(),
+                    .clone()),
                 0 as i64,
             ),
             crate::core::general::omikuji::fortunes::__data_ITEMS()
@@ -11137,10 +11140,10 @@ impl RenderGamingTest {
                     (
                         name.clone(),
                         __xlate_index(
-                            &pools
+                            &((pools)
                                 .get(&name)
                                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
-                                .clone(),
+                                .clone()),
                             0 as i64,
                         ),
                     )

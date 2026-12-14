@@ -6021,8 +6021,7 @@ impl MendouGameTest {
             }
         };
         let mut starter = game.starter;
-        let mut kind = game
-            .hands
+        let mut kind = (game.hands)
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
@@ -6068,8 +6067,7 @@ impl MendouGameTest {
             serde_json::Value::Null
         });
         let mut starter = game.starter;
-        let mut kind = game
-            .hands
+        let mut kind = (game.hands)
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
@@ -6140,8 +6138,7 @@ impl MendouGameTest {
             __xlate_py_builtin(
                 "sum",
                 vec![__XlatePyVal::List(
-                    (game
-                        .hands
+                    ((game.hands)
                         .get(&starter)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
                         .clone()
@@ -6163,8 +6160,7 @@ impl MendouGameTest {
             serde_json::Value::Null
         });
         let mut starter = game.starter;
-        let mut kind = game
-            .hands
+        let mut kind = (game.hands)
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
@@ -6201,7 +6197,7 @@ impl MendouGameTest {
             self.__base.long_message,
             None,
         );
-        let mut third = __xlate_index(&game.pass_targets(target), 0 as i64);
+        let mut third = __xlate_index(&(game.pass_targets(target)), 0 as i64);
         __xlate_assert_true(
             __XlatePyVal::Bool((game.pass_on(target, third, "残業".to_string()))),
             self.__base.long_message,
@@ -6228,8 +6224,7 @@ impl MendouGameTest {
             serde_json::Value::Null
         });
         let mut starter = game.starter;
-        let mut kind = game
-            .hands
+        let mut kind = (game.hands)
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
@@ -6292,8 +6287,7 @@ impl MendouGameTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((game
-                    .fronts
+                (((game.fronts)
                     .get(&starter)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
                     .clone())
@@ -6319,8 +6313,7 @@ impl MendouGameTest {
             serde_json::Value::Null
         });
         let mut starter = game.starter;
-        let mut kind = game
-            .hands
+        let mut kind = (game.hands)
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
@@ -6390,8 +6383,7 @@ impl MendouGameTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((game
-                    .fronts
+                (((game.fronts)
                     .get(&starter)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
                     .clone())
@@ -6417,8 +6409,7 @@ impl MendouGameTest {
             serde_json::Value::Null
         });
         let mut starter = game.starter;
-        let mut kind = game
-            .hands
+        let mut kind = (game.hands)
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()
@@ -6494,8 +6485,7 @@ impl MendouGameTest {
         });
         {
             let __k = "宿題".to_string();
-            if let Some(__e) = game
-                .fronts
+            if let Some(__e) = (game.fronts)
                 .get(&1)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                 .clone()
@@ -6504,7 +6494,7 @@ impl MendouGameTest {
             {
                 __e.1 = 3;
             } else {
-                game.fronts
+                (game.fronts)
                     .get(&1)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                     .clone()
@@ -6540,8 +6530,7 @@ impl MendouGameTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((game
-                    .fronts
+                (((game.fronts)
                     .get(&1)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                     .clone())
@@ -6710,8 +6699,7 @@ impl MendouPanelTest {
             );
         }
         let mut starter = game.starter;
-        let mut kind = game
-            .hands
+        let mut kind = (game.hands)
             .get(&starter)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
             .clone()

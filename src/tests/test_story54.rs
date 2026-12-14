@@ -6610,10 +6610,10 @@ pub fn _ai_candidate_ids() -> HashSet<String> {
         .all()
         .iter()
         .filter(|spec| {
-            (**spec).surfaces.contains(&"aitools")
+            ((**spec).surfaces.contains(&"aitools")
                 && (**spec).risk.as_str() != "blocked"
                 && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
-                    .contains(&(**spec).id)
+                    .contains(&(**spec).id))
         })
         .map(|spec| ((*spec).id).clone())
         .collect::<std::collections::HashSet<_>>()

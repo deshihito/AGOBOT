@@ -533,7 +533,7 @@ impl PostedEvents {
         if !(raw.is_object()) {
             return serde_json::Value::Object(vec![].into_iter().collect());
         }
-        let mut posted = __get(&raw, "posted");
+        let mut posted = (__get(&raw, "posted")).clone();
         if !(posted.is_object()) {
             return serde_json::Value::Object(vec![].into_iter().collect());
         }

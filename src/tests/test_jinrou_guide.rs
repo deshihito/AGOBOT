@@ -9340,12 +9340,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -9364,7 +9364,7 @@ pub fn view_text(view: &Value) -> String {
         .walk_children()
         .into_iter()
         .filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-        .map(|item| item.content || !("").is_empty()))
+        .map(|item| (item.content || !("").is_empty())))
     .collect::<Vec<_>>()
     .join("\n")
 }
@@ -9699,7 +9699,7 @@ impl GuideTextTest {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             __xlate_assert_true(
                 __XlatePyVal::Str(
-                    (fields
+                    ((fields)
                         .get("勝利条件")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "勝利条件")))
                         .clone())
@@ -9710,7 +9710,7 @@ impl GuideTextTest {
             );
             __xlate_assert_true(
                 __XlatePyVal::Str(
-                    (fields
+                    ((fields)
                         .get("今夜やること")
                         .unwrap_or_else(|| {
                             __xlate_raise("KeyError", format!("{:?}", "今夜やること"))
@@ -9730,7 +9730,7 @@ impl GuideTextTest {
                 .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (fields
+                ((fields)
                     .get("陣営")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "陣営")))
                     .clone())
@@ -9742,7 +9742,7 @@ impl GuideTextTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (fields
+                ((fields)
                     .get("今夜やること")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "今夜やること")))
                     .clone())
@@ -9752,16 +9752,13 @@ impl GuideTextTest {
             self.__base.long_message,
             None,
         );
-        crate::core::game::jinrou::jinrou_guide::register_roles(vec![serde_json::to_value(
-            &((
-                serde_json::Value::String(("新しい役職").to_string()),
-                serde_json::Value::String(("人狼陣営").to_string()),
-                serde_json::Value::String(("テスト").to_string()),
-                serde_json::Value::String(("X.PNG").to_string()),
-                serde_json::Value::String(("new-role").to_string()),
-            )),
-        )
-        .unwrap()]);
+        crate::core::game::jinrou::jinrou_guide::register_roles(vec![(
+            serde_json::Value::String(("新しい役職").to_string()),
+            serde_json::Value::String(("人狼陣営").to_string()),
+            serde_json::Value::String(("テスト").to_string()),
+            serde_json::Value::String(("X.PNG").to_string()),
+            serde_json::Value::String(("new-role").to_string()),
+        )]);
         {
             __xlate_install_exc_hook();
             let mut __try_ret_18: Option<()> = None;
@@ -9770,11 +9767,11 @@ impl GuideTextTest {
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     __xlate_assert_eq(
                         __XlatePyVal::Str(
-                            (crate::core::game::jinrou::jinrou_guide::guide_fields(
+                            ((crate::core::game::jinrou::jinrou_guide::guide_fields(
                                 "新しい役職".to_string(),
                             )
                             .into_iter()
-                            .collect::<std::collections::HashMap<_, _>>()
+                            .collect::<std::collections::HashMap<_, _>>())
                             .get("能力")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "能力")))
                             .clone())
@@ -10525,19 +10522,20 @@ impl YandereTeamTest {
             }
             __items.into_iter()
         } {
-            let mut view = __get(
+            let mut view = (__get(
                 &call
                     .get("kwargs")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null),
                 "view",
-            );
-            if __xlate_value_compare("is-not", &(view).clone(), &{
+            ))
+            .clone();
+            if __xlate_value_compare("is-not", &view, &{
                 let _ = (());
                 serde_json::Value::Null
             }) {
-                let mut panel = view_text(view);
-                if panel.contains("勝敗確定") && panel.contains(&text) {
+                let mut panel = view_text(&(view));
+                if (panel.contains("勝敗確定") && panel.contains(&text)) {
                     return;
                 }
             }
@@ -10596,7 +10594,7 @@ impl YandereTeamTest {
             let __src: Vec<__XlateNamespace> = (players
                 .iter()
                 .filter(|p| {
-                    alive.is_none() || alive.clone().unwrap().contains(&(**p).get_attr("id"))
+                    (alive.is_none() || alive.clone().unwrap().contains(&(**p).get_attr("id")))
                 })
                 .map(|p| (*p).clone())
                 .collect::<Vec<_>>());

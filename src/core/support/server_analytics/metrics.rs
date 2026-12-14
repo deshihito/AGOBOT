@@ -2172,12 +2172,12 @@ pub fn build_overview(snapshot: &Value, end: __XlateDate, days: i64, top_limit: 
         window
             .iter()
             .map(|(_d, day)| {
-                day.get("vc_seconds")
-                    || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                        .values()
-                        .into_iter()
-                        .map(|v| ((v) as i64))
-                        .sum::<i64>()
+                (day.get("vc_seconds")
+                    || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect()))))
+                .values()
+                .into_iter()
+                .map(|v| ((v) as i64))
+                .sum::<i64>()
             })
             .sum::<i64>(),
         window
@@ -2237,10 +2237,10 @@ pub fn build_heatmap(snapshot: &Value, end: __XlateDate, days: i64) -> Vec<Vec<i
                 serde_json::Value::Array(vec![])
             }
         };
-        let mut row = __xlate_index(&matrix, day_date.weekday() as i64);
+        let mut row = __xlate_index(&(matrix), day_date.weekday() as i64);
         for hour in 0..24 {
             if hour < __len(&hours) {
-                __xlate_index(&row, hour as i64) += __xlate_val_to_i64(&{
+                __xlate_index(&(row), hour as i64) += __xlate_val_to_i64(&{
                     let __v = ((hours)
                         .get((hour) as usize)
                         .unwrap_or_else(|| {

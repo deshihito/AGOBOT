@@ -5711,13 +5711,10 @@ pub fn items_panel_png(
     user_id: i64,
 ) -> Vec<u8> {
     let (mut plain, mut consumables) = _shop_rows();
-    let mut sections: Vec<Value> = vec![serde_json::to_value(
-        &((
-            serde_json::Value::String(("所持アイテム").to_string()),
-            serde_json::to_value(&(_inventory_rows(store, user_id))).unwrap(),
-        )),
-    )
-    .unwrap()];
+    let mut sections: Vec<Value> = vec![(
+        serde_json::Value::String(("所持アイテム").to_string()),
+        serde_json::to_value(&(_inventory_rows(store, user_id))).unwrap(),
+    )];
     let mut effect_rows = _effect_rows(store, user_id);
     if !(effect_rows).is_empty() {
         sections.push(serde_json::to_value(&(("発動中の効果".to_string(), effect_rows))).unwrap());
@@ -6629,8 +6626,8 @@ impl ItemsCog {
                 if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     return Some(item_action_failed(&(serde_json::to_value(&(blocked.clone().unwrap())).unwrap())));
                 }
-                let mut definition = __get(&crate::core::general::items::items::__data_ITEM_DEFS(), &item_id);
-                if __xlate_value_compare("is", &(definition).clone(), &{ let _ = (()); serde_json::Value::Null }) {
+                let mut definition = (__get(&crate::core::general::items::items::__data_ITEM_DEFS(), &item_id)).clone();
+                if __xlate_value_compare("is", &definition, &{ let _ = (()); serde_json::Value::Null }) {
                     return Some(item_action_failed(&(serde_json::Value::String(("そのアイテムは存在しません。").to_string()))));
                 }
                 if !(__truthy(&((definition).get("purchasable").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purchasable"))).clone()))) {
@@ -6671,7 +6668,7 @@ impl ItemsCog {
                                     let __h_res_38 = __xlate_catch_future((async || -> Option<String> {
                                         let exc: String = __exc.msg.clone();
                                         let mut refund = (wallet._change_balance(uid, total)).await;
-                                        if refund.is_none() || refund == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                                        if (refund.is_none() || refund == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                                             __data_logger().critical(&format!("items: 購入失敗時の返金に失敗しました。手動で戻してください: user={} item={} count={} amount={}", uid, item_id, count, total));
                                             return Some(item_action_failed(&(serde_json::Value::String(("購入に失敗し、コインの返金もできませんでした。お手数ですが運営へ連絡してください（記録は残してあります）。").to_string()))));
                                         }
@@ -6778,8 +6775,8 @@ impl ItemsCog {
                 if (blocked).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     return Some(item_action_failed(&(serde_json::to_value(&(blocked.clone().unwrap())).unwrap())));
                 }
-                let mut definition = __get(&crate::core::general::items::items::__data_ITEM_DEFS(), &item_id);
-                if __xlate_value_compare("is", &(definition).clone(), &{ let _ = (()); serde_json::Value::Null }) {
+                let mut definition = (__get(&crate::core::general::items::items::__data_ITEM_DEFS(), &item_id)).clone();
+                if __xlate_value_compare("is", &definition, &{ let _ = (()); serde_json::Value::Null }) {
                     return Some(item_action_failed(&(serde_json::Value::String(("そのアイテムは存在しません。").to_string()))));
                 }
                 if count <= 0 {
@@ -6790,7 +6787,7 @@ impl ItemsCog {
                 (self.store).as_ref().expect("NoneType has no attribute").remove(uid, item_id, count, { None });
                 (self.store).as_ref().expect("NoneType has no attribute").flush();
                 let mut credit = (wallet._change_balance(uid, total)).await;
-                if credit.is_none() || credit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                if (credit.is_none() || credit == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                     (self.store).as_ref().expect("NoneType has no attribute").add(uid, item_id, count, (), { None });
                     return Some(item_action_failed(&(serde_json::Value::String(("コインの更新に失敗したため、売却を取り消しました。").to_string()))));
                 }
@@ -6971,7 +6968,7 @@ impl ItemsCog {
                 if coins > 0 {
                     let mut wallet = self._wallet();
                     balance = (wallet._change_balance(uid, coins)).await;
-                    if balance.is_none() || balance == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                    if (balance.is_none() || balance == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                         (self.store).as_ref().expect("NoneType has no attribute").rollback_open(uid, &(result), { None });
                         return Some(item_action_failed(&(serde_json::Value::String(("コインの更新に失敗したため、開封を取り消しました。").to_string()))));
                     }
@@ -6987,7 +6984,7 @@ impl ItemsCog {
                 if balance.is_some() {
                     lines.push(format!("コイン残高: {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
                 }
-                if coins <= 0 && !(__truthy(&((result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()))) {
+                if (coins <= 0 && !(__truthy(&((result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone())))) {
                     lines.push("中身は空でした。".to_string());
                 }
                 return Some(lines.join("\n"));

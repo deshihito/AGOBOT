@@ -12663,7 +12663,7 @@ impl PersistenceTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(by_user
+                    &((by_user)
                         .get("1")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                         .clone()),
@@ -12681,7 +12681,7 @@ impl PersistenceTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(by_user
+                    &((by_user)
                         .get("2")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "2")))
                         .clone()),
@@ -12695,7 +12695,7 @@ impl PersistenceTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(by_user
+                    &((by_user)
                         .get("3")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3")))
                         .clone()),
@@ -12919,8 +12919,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -12959,8 +12958,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -12986,8 +12984,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13028,8 +13025,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13049,8 +13045,7 @@ impl CogFlowTest {
         __xlate_block_on(cog.execute_slot_start(1, 10));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13062,8 +13057,7 @@ impl CogFlowTest {
         __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13083,8 +13077,7 @@ impl CogFlowTest {
         __xlate_block_on(cog.execute_double_start(1, 1000));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13109,8 +13102,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13200,8 +13192,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13236,8 +13227,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13270,8 +13260,7 @@ impl CogFlowTest {
         __xlate_block_on(cog.execute_blackjack_start(1, 1000));
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13289,8 +13278,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13319,8 +13307,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13359,8 +13346,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13390,8 +13376,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13432,8 +13417,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13534,8 +13518,7 @@ impl CogFlowTest {
         __xlate_block_on(cog._refund_orphaned());
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13550,8 +13533,7 @@ impl CogFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("2")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "2")))
                     .clone()) as i128,
@@ -13576,8 +13558,7 @@ impl CogFlowTest {
         __xlate_block_on(cog._refund_orphaned());
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -13879,7 +13860,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
+        let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64))
             .get("embed")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
@@ -13974,7 +13955,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
+        let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64))
             .get("embed")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
@@ -14006,8 +13987,7 @@ impl ViewEditTest {
         };
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -14063,7 +14043,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
+        let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64))
             .get("embed")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
@@ -14089,8 +14069,7 @@ impl ViewEditTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -14224,7 +14203,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
+        let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64))
             .get("embed")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
@@ -14303,8 +14282,7 @@ impl ViewEditTest {
         };
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -14365,7 +14343,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = (__xlate_index(&panel_message.edits, 0 as i64))
+        let mut embed = (__xlate_index(&(panel_message.edits), 0 as i64))
             .get("embed")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
@@ -14429,7 +14407,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = (__xlate_index(&interaction.edited_original, 0 as i64))
+        let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64))
             .get("embed")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
@@ -14499,7 +14477,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = (__xlate_index(&panel_message.edits, 0 as i64))
+        let mut embed = (__xlate_index(&(panel_message.edits), 0 as i64))
             .get("embed")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();
@@ -14511,8 +14489,7 @@ impl ViewEditTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -14572,7 +14549,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = (__xlate_index(&panel_message.edits, 0 as i64))
+        let mut embed = (__xlate_index(&(panel_message.edits), 0 as i64))
             .get("embed")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed")))
             .clone();

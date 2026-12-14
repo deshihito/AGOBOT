@@ -6154,7 +6154,7 @@ impl BoardAiTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                ((__xlate_index(&__xlate_index(&game.board, 2 as i64), 3 as i64))
+                ((__xlate_index(&(__xlate_index(&(game.board), 2 as i64)), 3 as i64))
                     .as_ref()
                     .expect("NoneType has no attribute")
                     .promoted),
@@ -6163,7 +6163,7 @@ impl BoardAiTest {
             None,
         );
         game.turn = Color::SENTE;
-        game.hands
+        (game.hands)
             .get(&Color::SENTE)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", Color::SENTE)))
             .clone()
@@ -6178,14 +6178,13 @@ impl BoardAiTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (game
-                    .hands
+                (((game.hands)
                     .get(&Color::SENTE)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", Color::SENTE)))
-                    .clone()
-                    .get(&PieceType::ROOK)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", PieceType::ROOK)))
-                    .clone()) as i128,
+                    .clone())
+                .get(&PieceType::ROOK)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", PieceType::ROOK)))
+                .clone()) as i128,
             ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
@@ -6203,7 +6202,7 @@ impl BoardAiTest {
             None,
         );
         {
-            let __v = &(__xlate_index(&__xlate_index(&game.board, 7 as i64), 4 as i64));
+            let __v = &(__xlate_index(&(__xlate_index(&(game.board), 7 as i64)), 4 as i64));
             if __v.is_none() {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -7091,7 +7090,7 @@ impl ShogiPaginationTest {
         };
         game.board[8 as usize][4 as usize] = Piece::new(PieceType::KING, Color::SENTE, false);
         game.board[0 as usize][4 as usize] = Piece::new(PieceType::KING, Color::GOTE, false);
-        game.hands
+        (game.hands)
             .get(&Color::SENTE)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", Color::SENTE)))
             .clone()

@@ -1673,8 +1673,8 @@ pub fn __data_FEATURE() -> &'static Feature {
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    let mut channel_id = __get(&raw, "channel_id");
-    let mut archive = __get(&raw, "archive_minutes");
+    let mut channel_id = (__get(&raw, "channel_id")).clone();
+    let mut archive = (__get(&raw, "archive_minutes")).clone();
     serde_json::Value::Object(
         vec![
             (
@@ -1689,7 +1689,7 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+                    &(if ((channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
                         && !({
                             let _ = &{
                                 let __v = &(channel_id);
@@ -1700,7 +1700,7 @@ pub fn settings(guild_id: i64) -> Value {
                                 }
                             };
                             false
-                        })
+                        }))
                     {
                         serde_json::to_value(
                             &({
@@ -1726,10 +1726,10 @@ pub fn settings(guild_id: i64) -> Value {
                 ("archive_minutes").to_string(),
                 (if __xlate_value_compare(
                     "in",
-                    &(archive).clone(),
+                    &archive,
                     &serde_json::to_value(&(ARCHIVE_CHOICES)).unwrap(),
                 ) {
-                    (archive).clone()
+                    archive
                 } else {
                     serde_json::to_value(&(DEFAULT_ARCHIVE)).unwrap()
                 })
@@ -1757,7 +1757,7 @@ pub fn _thread_name(message: &Value) -> String {
     .trim()
     .to_string();
     let mut first_line = if !(content).is_empty() {
-        __xlate_index(&__xlate_splitlines(&content), 0 as i64)
+        __xlate_index(&(__xlate_splitlines(&content)), 0 as i64)
             .trim()
             .to_string()
     } else {
@@ -1895,7 +1895,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .as_i64()
         .unwrap(),
     );
-    if !(__truthy(
+    if (!(__truthy(
         &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
@@ -1910,7 +1910,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             let _ = (());
             serde_json::Value::Null
         },
-    ) {
+    )) {
         return;
     }
     let mut author = message
@@ -1940,7 +1940,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .get("channel")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is", &channel, &{
+    if (__xlate_value_compare("is", &channel, &{
         let _ = (());
         serde_json::Value::Null
     }) || __xlate_value_compare(
@@ -1953,7 +1953,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             .get("channel_id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
             .clone(),
-    ) {
+    )) {
         return;
     }
     let mut me = guild

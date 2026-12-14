@@ -9137,12 +9137,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -9397,7 +9397,7 @@ impl Base {
                 60.0,
                 (if (false) { 1.0 } else { 0.0 }),
             )),
-            || __xlate_index(&self.now, 0 as i64),
+            || __xlate_index(&(self.now), 0 as i64),
         );
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
@@ -9832,7 +9832,7 @@ impl EntryTest {
                 60.0,
                 (if (false) { 1.0 } else { 0.0 }),
             )),
-            || __xlate_index(&self.now, 0 as i64),
+            || __xlate_index(&(self.now), 0 as i64),
         );
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
@@ -10175,7 +10175,7 @@ impl DrawTest {
             HashMap::from([("minutes".to_string(), serde_json::to_value(&(1)).unwrap())]),
         ))
         .await;
-        __xlate_index(&self.now, 0 as i64) += ((120) as f64);
+        __xlate_index(&(self.now), 0 as i64) += ((120) as f64);
         self.cog.schedule("900");
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!(
@@ -10244,7 +10244,7 @@ impl DrawTest {
                 60.0,
                 (if (false) { 1.0 } else { 0.0 }),
             )),
-            || __xlate_index(&self.now, 0 as i64),
+            || __xlate_index(&(self.now), 0 as i64),
         );
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
@@ -10434,7 +10434,7 @@ impl PersistenceTest {
         .await;
         (self.cog.toggle_entry(900, member(1, (), false))).await;
         self.cog.cog_unload();
-        __xlate_index(&self.now, 0 as i64) += ((3600) as f64);
+        __xlate_index(&(self.now), 0 as i64) += ((3600) as f64);
         let mut cog2 = self.new_cog();
         (cog2.resume(false)).await;
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
@@ -10454,7 +10454,7 @@ impl PersistenceTest {
     pub async fn test_old_finished_ones_are_dropped(&mut self) {
         (self.start(900, HashMap::new())).await;
         (self.cog.finish(900)).await;
-        __xlate_index(&self.now, 0 as i64) +=
+        __xlate_index(&(self.now), 0 as i64) +=
             ((crate::core::game::giveaway::cog::__data_KEEP_FINISHED_SECONDS() + 10) as f64);
         let mut cog2 = self.new_cog();
         (cog2.resume(false)).await;
@@ -10527,7 +10527,7 @@ impl PersistenceTest {
                 60.0,
                 (if (false) { 1.0 } else { 0.0 }),
             )),
-            || __xlate_index(&self.now, 0 as i64),
+            || __xlate_index(&(self.now), 0 as i64),
         );
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
@@ -10952,7 +10952,7 @@ impl UiTest {
                 60.0,
                 (if (false) { 1.0 } else { 0.0 }),
             )),
-            || __xlate_index(&self.now, 0 as i64),
+            || __xlate_index(&(self.now), 0 as i64),
         );
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog

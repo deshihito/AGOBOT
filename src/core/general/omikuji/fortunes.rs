@@ -3342,7 +3342,7 @@ pub fn _weighted_pick(rng: __XlateRandom, options: Vec<String>, weights: Vec<i64
             return option;
         }
     }
-    __xlate_index(&options, -1 as i64)
+    __xlate_index(&(options), -1 as i64)
 }
 
 pub fn pick_format(rng: __XlateRandom) -> String {
@@ -3362,13 +3362,13 @@ pub fn draw_fortune(rng: __XlateRandom) -> Fortune {
     let mut rank = pick_rank(rng, fmt);
     let mut number = rng.randint(1, 100);
     let mut waka = __xlate_index(
-        &__data_WAKA()
+        &((__data_WAKA())
             .get(&rank)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-            .clone(),
+            .clone()),
         rng.randrange(
             0,
-            ((__data_WAKA()
+            (((__data_WAKA())
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone())
@@ -3377,13 +3377,13 @@ pub fn draw_fortune(rng: __XlateRandom) -> Fortune {
         ) as i64,
     );
     let mut summary = __xlate_index(
-        &__data_SUMMARIES()
+        &((__data_SUMMARIES())
             .get(&rank)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
-            .clone(),
+            .clone()),
         rng.randrange(
             0,
-            ((__data_SUMMARIES()
+            (((__data_SUMMARIES())
                 .get(&rank)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
                 .clone())
@@ -3391,7 +3391,7 @@ pub fn draw_fortune(rng: __XlateRandom) -> Fortune {
             1,
         ) as i64,
     );
-    let mut pools = __data_ITEM_FORTUNES()
+    let mut pools = (__data_ITEM_FORTUNES())
         .get(&rank)
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank)))
         .clone();
@@ -3402,13 +3402,13 @@ pub fn draw_fortune(rng: __XlateRandom) -> Fortune {
             (
                 name.clone(),
                 __xlate_index(
-                    &pools
+                    &((pools)
                         .get(&name)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
-                        .clone(),
+                        .clone()),
                     rng.randrange(
                         0,
-                        ((pools
+                        (((pools)
                             .get(&name)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name)))
                             .clone())

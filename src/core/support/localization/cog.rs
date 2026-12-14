@@ -2868,10 +2868,10 @@ pub fn install_discord_localization() {
     );
     for (cls, method_name) in targets {
         let mut original = getattr(cls, method_name, ());
-        if original.is_none() || {
+        if (original.is_none() || {
             let _ = &original;
             false
-        } {
+        }) {
             continue;
         }
         // UNIMPLEMENTED: function `localized` has unannotated parameter(s): self, __original (core/support/localization/cog.py:43:8)
@@ -3162,8 +3162,8 @@ impl LocalizationCog {
         );
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             let mut value = raw.get("locale");
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                && value.strip()
+            if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                && value.strip())
             {
                 return Some(
                     crate::core::support::localization::localization::normalize_locale(value),

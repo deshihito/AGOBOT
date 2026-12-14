@@ -1977,7 +1977,7 @@ pub fn child_repos(root: &PathBuf) -> Vec<PathBuf> {
             .collect::<Vec<std::path::PathBuf>>()
             .iter()
             .cloned()
-            .filter(|p| p.is_dir() && p.join(".git").exists())
+            .filter(|p| (p.is_dir() && p.join(".git").exists()))
             .map(|p| p)
             .clone();
         let __rev = false;
@@ -2051,9 +2051,9 @@ pub fn git_diff(root: &PathBuf) -> (String, String) {
 
 pub fn _is_context_error(exc: Exception) -> bool {
     let mut text = format!("{}", exc).to_lowercase();
-    text.contains("context_length_exceeded")
+    (text.contains("context_length_exceeded")
         || (text.contains("context")
-            && (text.contains("exceed") || text.contains("window") || text.contains("too long")))
+            && (text.contains("exceed") || text.contains("window") || text.contains("too long"))))
 }
 
 pub fn _compacted(messages: Vec<Value>, keep_recent: i64, cap: i64) -> Vec<Value> {
@@ -2098,10 +2098,10 @@ pub fn _compacted(messages: Vec<Value>, keep_recent: i64, cap: i64) -> Vec<Value
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
-        let mut content = __get(&m, "content");
-        if old.contains(&i)
+        let mut content = (__get(&m, "content")).clone();
+        if (old.contains(&i)
             && (content.is_string())
-            && ((content.as_str().unwrap().to_string()).chars().count() as i64) > cap
+            && ((content.as_str().unwrap().to_string()).chars().count() as i64) > cap)
         {
             m = {
                 let mut __dict_1 = serde_json::Map::new();
@@ -2244,7 +2244,7 @@ pub fn describe_action(name: String, args: &Value, failed: bool) -> String {
         };
         let mut ng = "ファイル一覧の取得に失敗した";
     } else if name.as_str() == "read_file" {
-        let mut offset = __get(&args, "offset");
+        let mut offset = (__get(&args, "offset")).clone();
         let mut r#where = if __truthy(&(offset)) {
             format!("{}（{} 行目から）", path, __str_of(&offset))
         } else {
@@ -2351,7 +2351,7 @@ pub fn _brief(args: &Value) -> String {
 
 pub fn _brief_result(result: String) -> String {
     let mut first = if !(result).is_empty() {
-        __xlate_index(&__xlate_splitlines(&result), 0 as i64)
+        __xlate_index(&(__xlate_splitlines(&result)), 0 as i64)
     } else {
         "".to_string()
     };

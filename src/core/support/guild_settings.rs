@@ -1585,7 +1585,7 @@ impl GuildSettings {
         )
     }
     pub fn _is_fresh(&mut self) -> bool {
-        if !(self._loaded) || self._loaded_at.is_none() {
+        if (!(self._loaded) || self._loaded_at.is_none()) {
             return false;
         }
         (__xlate_value_binop(
@@ -1777,7 +1777,7 @@ pub fn autoplay_enabled(guild_id: Option<i64>) -> bool {
             return __v;
         }
     }
-    let mut value = __get(&raw, "enabled");
+    let mut value = (__get(&raw, "enabled")).clone();
     if (value.is_boolean()) {
         value.as_bool().unwrap()
     } else {
@@ -2032,7 +2032,7 @@ pub fn news_settings(guild_id: i64) -> Value {
         )
         .unwrap();
     }
-    let mut feeds = __get(&raw, "feeds");
+    let mut feeds = (__get(&raw, "feeds")).clone();
     if (feeds.is_array()) {
         let mut cleaned = feeds
             .as_array()
@@ -2061,7 +2061,7 @@ pub fn news_settings(guild_id: i64) -> Value {
             result["feeds"] = serde_json::to_value(&(cleaned)).unwrap();
         }
     }
-    let mut seen = __get(&raw, "seen");
+    let mut seen = (__get(&raw, "seen")).clone();
     if (seen.is_array()) {
         result["seen"] = serde_json::to_value(
             &(__xlate_slice_vec(
@@ -2095,20 +2095,20 @@ pub fn news_settings(guild_id: i64) -> Value {
         )
         .unwrap();
     }
-    let mut raw_feeds = __get(&raw, "custom_feeds");
+    let mut raw_feeds = (__get(&raw, "custom_feeds")).clone();
     if (raw_feeds.is_array()) {
         let mut cleaned_feeds: Vec<Value> = Vec::new();
         for entry in raw_feeds.as_array().unwrap().clone() {
             if !(entry.is_object()) {
                 continue;
             }
-            let mut name = __get(&entry, "name");
-            let mut url = __get(&entry, "url");
-            if (name.is_string())
+            let mut name = (__get(&entry, "name")).clone();
+            let mut url = (__get(&entry, "url")).clone();
+            if ((name.is_string())
                 && !(name.as_str().unwrap().to_string().trim().to_string()).is_empty()
                 && (url.is_string())
                 && (url.as_str().unwrap().to_string().starts_with(&"https://")
-                    || url.as_str().unwrap().to_string().starts_with(&"http://"))
+                    || url.as_str().unwrap().to_string().starts_with(&"http://")))
             {
                 cleaned_feeds.push(serde_json::Value::Object(
                     vec![
@@ -2147,7 +2147,7 @@ pub fn news_settings(guild_id: i64) -> Value {
         }
         result["custom_feeds"] = serde_json::to_value(&(cleaned_feeds)).unwrap();
     }
-    let mut custom_seen = __get(&raw, "custom_seen");
+    let mut custom_seen = (__get(&raw, "custom_seen")).clone();
     if (custom_seen.is_array()) {
         result["custom_seen"] = serde_json::to_value(
             &(__xlate_slice_vec(
@@ -2181,7 +2181,7 @@ pub fn news_settings(guild_id: i64) -> Value {
         )
         .unwrap();
     }
-    let mut custom_seeded = __get(&raw, "custom_seeded");
+    let mut custom_seeded = (__get(&raw, "custom_seeded")).clone();
     if (custom_seeded.is_array()) {
         result["custom_seeded"] = serde_json::to_value(
             &(__xlate_slice_vec(

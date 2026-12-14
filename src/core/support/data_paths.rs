@@ -389,13 +389,13 @@ pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
 }
 
 pub fn fill_merge(canonical: &Value, stray: &Value) -> Value {
-    if !(canonical.is_object()) || !(stray.is_object()) {
+    if (!(canonical.is_object()) || !(stray.is_object())) {
         return (stray).clone();
     }
     let mut merged: Value = serde_json::to_value(&(canonical)).unwrap_or(serde_json::Value::Null);
     for (key, stray_value) in stray.as_object().unwrap().iter() {
-        let mut canonical_value = __get(&merged, key);
-        if (canonical_value.is_object()) && (stray_value.is_object()) {
+        let mut canonical_value = (__get(&merged, key)).clone();
+        if ((canonical_value.is_object()) && (stray_value.is_object())) {
             let mut inner =
                 serde_json::to_value(&(canonical_value)).unwrap_or(serde_json::Value::Null);
             {
@@ -420,8 +420,8 @@ pub fn fill_merge(canonical: &Value, stray: &Value) -> Value {
 pub fn load_migrated(path: &PathBuf, stray: &PathBuf, fill: bool) -> Option<Value> {
     let mut canonical_raw = read_json(path);
     if canonical_raw.is_some() {
-        if std::path::PathBuf::from(stray) != std::path::PathBuf::from(path)
-            && read_json(stray).is_some()
+        if (std::path::PathBuf::from(stray) != std::path::PathBuf::from(path)
+            && read_json(stray).is_some())
         {
             note_stray_ignored(stray, Some((path).clone()));
         }

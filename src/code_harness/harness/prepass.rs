@@ -1649,7 +1649,7 @@ pub fn _child_repos(root: &PathBuf) -> Vec<PathBuf> {
                         .collect::<Vec<std::path::PathBuf>>()
                         .iter()
                         .cloned()
-                        .filter(|p| p.is_dir() && p.join(".git").exists())
+                        .filter(|p| (p.is_dir() && p.join(".git").exists()))
                         .map(|p| p)
                         .clone();
                     let __rev = false;
@@ -1787,8 +1787,8 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
             .unwrap()
             .iter()
             .filter(|f| {
-                !(is_denied(&(std::path::PathBuf::from((**f)))))
-                    && !((**f).starts_with(&".ago-harness/"))
+                (!(is_denied(&(std::path::PathBuf::from((**f)))))
+                    && !((**f).starts_with(&".ago-harness/")))
             })
             .map(|f| (*f).clone())
             .collect::<Vec<_>>(),
@@ -1822,17 +1822,18 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     for rel in files.clone().unwrap() {
         let mut top = if rel.contains("/") {
             __xlate_index(
-                &rel.split(&"/")
+                &(rel
+                    .split(&"/")
                     .map(|__s| __s.to_string())
-                    .collect::<Vec<String>>(),
+                    .collect::<Vec<String>>()),
                 0 as i64,
             )
         } else {
             "(root)".to_string()
         };
         let mut d = dirs.entry(top).or_insert(vec![0, 0]).clone();
-        __xlate_index(&d, 0 as i64) += 1;
-        __xlate_index(&d, 1 as i64) += lines_by_file.get(&rel).cloned().unwrap_or(0);
+        __xlate_index(&(d), 0 as i64) += 1;
+        __xlate_index(&(d), 1 as i64) += lines_by_file.get(&rel).cloned().unwrap_or(0);
     }
     if !(dirs).is_empty() {
         out.push(("by directory (files / lines):").to_string());
@@ -1846,7 +1847,7 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
                 let __rev = false;
                 let __kf = |__xlate_elem: (String, Vec<i64>)| {
                     let kv = __xlate_elem;
-                    -__xlate_index(&(kv).1, 1 as i64)
+                    -__xlate_index(&((kv).1), 1 as i64)
                 };
                 let mut __d: Vec<_> = __v
                     .into_iter()
@@ -2084,7 +2085,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
     }
     if files
         .iter()
-        .any(|f| (*f).starts_with(&"tests/") || (*f).starts_with(&"test/"))
+        .any(|f| ((*f).starts_with(&"tests/") || (*f).starts_with(&"test/")))
     {
         found.push(("tests directory present").to_string());
     }
@@ -2167,7 +2168,8 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
     found
 }
 
-pub fn build_project_map(mut root: &PathBuf, max_chars: i64) -> String {
+pub fn build_project_map(root: &PathBuf, max_chars: i64) -> String {
+    let mut root = root.clone();
     {
         __xlate_install_exc_hook();
         let mut __try_ret_17: Option<String> = None;
@@ -2180,10 +2182,10 @@ pub fn build_project_map(mut root: &PathBuf, max_chars: i64) -> String {
                 if !(root.is_dir()) {
                     return Some("".to_string());
                 }
-                let mut children = if _git_files(root).is_some() {
+                let mut children = if _git_files(&(root)).is_some() {
                     vec![]
                 } else {
-                    _child_repos(root)
+                    _child_repos(&(root))
                 };
                 let mut text: String = String::new();
                 if children {
@@ -2197,7 +2199,7 @@ pub fn build_project_map(mut root: &PathBuf, max_chars: i64) -> String {
                     }
                     text = parts.join("\n");
                 } else {
-                    text = _repo_map(root, "".to_string());
+                    text = _repo_map(&(root), "".to_string());
                 }
                 if ((text).chars().count() as i64) > max_chars {
                     text = format!(

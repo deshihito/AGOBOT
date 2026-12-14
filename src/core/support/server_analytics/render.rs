@@ -2357,8 +2357,8 @@ pub fn _draw_trend(
     if ((points).len() as i64) > 1 {
         let mut polygon = points
             + vec![
-                (__xlate_index(&points, -1 as i64)[(0) as usize], baseline),
-                (__xlate_index(&points, 0 as i64)[(0) as usize], baseline),
+                (__xlate_index(&(points), -1 as i64)[(0) as usize], baseline),
+                (__xlate_index(&(points), 0 as i64)[(0) as usize], baseline),
             ];
         todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
@@ -2370,13 +2370,13 @@ pub fn _draw_trend(
     if !(ov.daily).is_empty() {
         let mut first = format!(
             "{}/{}",
-            (__xlate_index(&ov.daily, 0 as i64)).0.month,
-            (__xlate_index(&ov.daily, 0 as i64)).0.day
+            (__xlate_index(&(ov.daily), 0 as i64)).0.month,
+            (__xlate_index(&(ov.daily), 0 as i64)).0.day
         );
         let mut last = format!(
             "{}/{}",
-            (__xlate_index(&ov.daily, -1 as i64)).0.month,
-            (__xlate_index(&ov.daily, -1 as i64)).0.day
+            (__xlate_index(&(ov.daily), -1 as i64)).0.month,
+            (__xlate_index(&(ov.daily), -1 as i64)).0.day
         );
         let mut peak_text = format!("最大 {}", fmt_int(peak));
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2655,7 +2655,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
         let mut label = WEEKDAY_LABELS[(weekday) as usize];
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         let mut row = if weekday < ((matrix).len() as i64) {
-            __xlate_index(&matrix, weekday as i64)
+            __xlate_index(&(matrix), weekday as i64)
         } else {
             {
                 let __seq = (vec![0]);
@@ -2670,7 +2670,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
         };
         for hour in 0..24 {
             let mut value = if hour < ((row).len() as i64) {
-                __xlate_index(&row, hour as i64)
+                __xlate_index(&(row), hour as i64)
             } else {
                 0
             };

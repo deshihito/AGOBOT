@@ -793,12 +793,12 @@ impl Store {
             ("SELECT user_id, expires_at FROM sessions WHERE token=?").to_string(),
             (token.clone().unwrap(),),
         );
-        if !(row)
+        if (!(row)
             || row["expires_at"]
                 < ((std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
                     .unwrap()
-                    .as_secs_f64()) as i64)
+                    .as_secs_f64()) as i64))
         {
             return { None };
         }

@@ -2066,7 +2066,7 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut claimed = __get(&raw, "claimed");
+    let mut claimed = (__get(&raw, "claimed")).clone();
     if (claimed.is_object()) {
         for (uid, day) in claimed.as_object().unwrap().iter() {
             if (day.is_string()) {
@@ -2336,14 +2336,14 @@ impl DailyBonusStore {
     pub fn _mark_dirty(&mut self) {
         self._dirty = true;
         self._events_since_flush += 1;
-        if self._events_since_flush >= FLUSH_EVERY_EVENTS
-            || __xlate_monotonic() - self._last_flush >= FLUSH_INTERVAL_SECONDS
+        if (self._events_since_flush >= FLUSH_EVERY_EVENTS
+            || __xlate_monotonic() - self._last_flush >= FLUSH_INTERVAL_SECONDS)
         {
             self.flush();
         }
     }
     pub fn maybe_flush(&mut self) {
-        if self._dirty && __xlate_monotonic() - self._last_flush >= FLUSH_INTERVAL_SECONDS {
+        if (self._dirty && __xlate_monotonic() - self._last_flush >= FLUSH_INTERVAL_SECONDS) {
             self.flush();
         }
     }

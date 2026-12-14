@@ -2589,11 +2589,11 @@ pub fn status_text(game: crate::core::game::hoshi::hoshi::HoshiGame) -> String {
         } else {
             format!(
                 "成功{}/2・残り{}枚",
-                game.wins
+                (game.wins)
                     .get(&uid)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                     .clone(),
-                game.owned
+                (game.owned)
                     .get(&uid)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                     .clone()
@@ -2603,8 +2603,7 @@ pub fn status_text(game: crate::core::game::hoshi::hoshi::HoshiGame) -> String {
                     .iter()
                     .cloned()
                     .sum::<i64>()
-                    + ((game
-                        .stacks
+                    + (((game.stacks)
                         .get(&uid)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                         .clone())
@@ -2614,8 +2613,7 @@ pub fn status_text(game: crate::core::game::hoshi::hoshi::HoshiGame) -> String {
         lines.push(format!(
             "<@{}>: 伏せ{}枚（{}）",
             uid,
-            ((game
-                .stacks
+            (((game.stacks)
                 .get(&uid)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                 .clone())
@@ -2641,7 +2639,7 @@ pub fn board_rows(game: crate::core::game::hoshi::hoshi::HoshiGame) -> Vec<Value
         } else {
             label.push_str(&format!(
                 "（成功{}/2）",
-                game.wins
+                (game.wins)
                     .get(&uid)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                     .clone()
@@ -2656,8 +2654,7 @@ pub fn board_rows(game: crate::core::game::hoshi::hoshi::HoshiGame) -> Vec<Value
                 (
                     ("stack").to_string(),
                     serde_json::to_value(
-                        &((game
-                            .stacks
+                        &(((game.stacks)
                             .get(&uid)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                             .clone())

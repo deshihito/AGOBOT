@@ -4,7 +4,7 @@
   "to": "rust",
   "total": 790,
   "full": 729,
-  "partial": 33,
+  "partial": 35,
   "unsupported": [
     {
       "src": "core/game/koikoi/cog.py:19:0",
@@ -97,12 +97,6 @@
       "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
     },
     {
-      "src": "core/game/koikoi/cog.py:315:17",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `pop` has no rule"
-    },
-    {
       "src": "core/game/koikoi/cog.py:317:18",
       "node": "Call",
       "rule": null,
@@ -125,12 +119,6 @@
       "node": "Call",
       "rule": "py-asyncio-runtime",
       "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-    },
-    {
-      "src": "core/game/koikoi/cog.py:357:25",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `pop` has no rule"
     },
     {
       "src": "core/game/koikoi/cog.py:359:22",
@@ -285,6 +273,12 @@
       "reason": "parameter type(s) of `_run_match` inferred from same-module call sites/defaults: session: Value"
     },
     {
+      "src": "core/game/koikoi/cog.py:315:17",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
       "src": "core/game/koikoi/cog.py:329:4",
       "node": "Function",
       "rule": "param-type-inference",
@@ -292,6 +286,12 @@
     },
     {
       "src": "core/game/koikoi/cog.py:355:12",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/game/koikoi/cog.py:357:25",
       "node": "Call",
       "rule": "py-dict-method",
       "reason": "dict mutation on a Value receiver is not aliased"

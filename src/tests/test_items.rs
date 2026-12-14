@@ -9524,8 +9524,7 @@ impl ShopFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -9566,8 +9565,7 @@ impl ShopFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -9625,8 +9623,7 @@ impl ShopFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (wallet
-                    .balances
+                ((wallet.balances)
                     .get("1")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                     .clone()) as i128,
@@ -9650,8 +9647,7 @@ impl ShopFlowTest {
             None,
         );
         store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
-        let mut before = wallet
-            .balances
+        let mut before = (wallet.balances)
             .get("1")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
             .clone();
@@ -9666,8 +9662,7 @@ impl ShopFlowTest {
             __xlate_py_binop(
                 "-",
                 __XlatePyVal::Int(
-                    (wallet
-                        .balances
+                    ((wallet.balances)
                         .get("1")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
                         .clone()) as i128,
@@ -10140,7 +10135,7 @@ impl RegistryTest {
             );
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (by_id
+                    ((by_id)
                         .get(&action_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
                         .clone()
@@ -10162,7 +10157,7 @@ impl RegistryTest {
         } {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (by_id
+                    ((by_id)
                         .get(&action_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
                         .clone()
@@ -10177,7 +10172,7 @@ impl RegistryTest {
         }
         __xlate_assert_ne(
             __XlatePyVal::Str(
-                (by_id
+                ((by_id)
                     .get("general:items")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "general:items")))
                     .clone()

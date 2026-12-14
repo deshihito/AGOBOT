@@ -2552,7 +2552,7 @@ pub fn routes() -> Vec<Route> {
         .collect::<Vec<String>>()
     {
         let mut name = raw_name.trim().to_string().to_lowercase().replace("-", "_");
-        if !((__XlatePattern::new(&"[a-z][a-z0-9_]*").fullmatch(&{
+        if (!((__XlatePattern::new(&"[a-z][a-z0-9_]*").fullmatch(&{
             let __v = (name).clone();
             if !(__v).is_empty() {
                 __v
@@ -2562,7 +2562,7 @@ pub fn routes() -> Vec<Route> {
         }))
         .as_ref()
         .is_some_and(|__x| true))
-            || seen.contains(&name)
+            || seen.contains(&name))
         {
             continue;
         }
@@ -2729,19 +2729,19 @@ pub const _NUMES_PRICE_FIELDS: (&str, &str, &str, &str, &str, &str, &str) = (
 );
 
 pub fn _numes_is_free(model: &Value) -> bool {
-    let mut pricing = __get(&model, "pricing");
+    let mut pricing = (__get(&model, "pricing")).clone();
     if !(pricing.is_object()) {
         return false;
     }
-    if __xlate_value_compare(
+    if (__xlate_value_compare(
         "not-in",
         &serde_json::to_value(&("prompt")).unwrap(),
-        &(pricing).clone(),
+        &pricing,
     ) || __xlate_value_compare(
         "not-in",
         &serde_json::to_value(&("completion")).unwrap(),
-        &(pricing).clone(),
-    ) {
+        &pricing,
+    )) {
         return false;
     }
     for field in {
@@ -2757,11 +2757,7 @@ pub fn _numes_is_free(model: &Value) -> bool {
         ]
         .into_iter()
     } {
-        if __xlate_value_compare(
-            "not-in",
-            &serde_json::to_value(&(field)).unwrap(),
-            &(pricing).clone(),
-        ) {
+        if __xlate_value_compare("not-in", &serde_json::to_value(&(field)).unwrap(), &pricing) {
             continue;
         }
         {
@@ -2983,7 +2979,7 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
             .into_iter()
         }
         .any(|candidate| {
-            model_id == (*candidate) || model_id.starts_with(&format!("{}{}", (*candidate), "-"))
+            (model_id == (*candidate) || model_id.starts_with(&format!("{}{}", (*candidate), "-")))
         });
     }
     if !((metadata).as_ref().map_or(false, |__v| (__v.is_object()))) {
@@ -3052,7 +3048,7 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
         },
     );
     modality_values.into_iter().any(|values| {
-        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && (*values).into_iter().any(|value| {
                 std::collections::HashSet::from([
                     "image".to_string(),
@@ -3060,7 +3056,7 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
                     "vision".to_string(),
                 ])
                 .contains(&format!("{}", (*value)).to_lowercase())
-            })
+            }))
     })
 }
 
@@ -3109,7 +3105,7 @@ pub async fn chat_with_model(
                 .to_string()
         }
     };
-    if !(!(key).is_empty()) || !(!(base_url).is_empty()) || !(!(model).is_empty()) {
+    if (!(!(key).is_empty()) || !(!(base_url).is_empty()) || !(!(model).is_empty())) {
         __xlate_raise(
             "RuntimeError",
             format!("{}", "指定プロバイダーの設定がありません"),
@@ -3117,7 +3113,7 @@ pub async fn chat_with_model(
     }
     if name.as_str() == "numes" {
         (_ensure_numes_free_model(model)).await;
-    } else if name.as_str() == "apinex" && !(model.starts_with(&"free/")) {
+    } else if (name.as_str() == "apinex" && !(model.starts_with(&"free/"))) {
         __xlate_raise("ModelNotAllowedError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。APInex は Free カテゴリ（`free/` 始まり）のモデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", model)));
     }
     if __xlate_value_compare(
@@ -3271,14 +3267,14 @@ pub async fn _call(
         let mut content = (content
             .into_iter()
             .filter(|part| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             })
             .map(|part| part.get("text", "")))
         .collect::<Vec<_>>()
         .join("\n");
     }
-    let mut text = format!("{}", content || !("").is_empty())
+    let mut text = format!("{}", (content || !("").is_empty()))
         .trim()
         .to_string();
     if !(!(text).is_empty()) {

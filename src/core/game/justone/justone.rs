@@ -1658,7 +1658,7 @@ pub fn eliminate_duplicates(hints: &Value) -> (Value, Vec<Value>) {
             .iter()
             .filter_map(|__comp_item| {
                 let (uid, hint) = __comp_item.clone();
-                if ((groups
+                if (((groups)
                     .get(&normalize(__str_of(&(hint))))
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", normalize(__str_of(&(hint)))))
@@ -1685,9 +1685,12 @@ pub fn eliminate_duplicates(hints: &Value) -> (Value, Vec<Value>) {
             let (key, uids) = __comp_item.clone();
             if ((uids).len() as i64) > 1 {
                 for hint in vec![(hints)
-                    .get((__xlate_index(&uids, 0 as i64)).as_str().unwrap_or(""))
+                    .get((__xlate_index(&(uids), 0 as i64)).as_str().unwrap_or(""))
                     .unwrap_or_else(|| {
-                        __xlate_raise("KeyError", format!("'{}'", __xlate_index(&uids, 0 as i64)))
+                        __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", __xlate_index(&(uids), 0 as i64)),
+                        )
                     })
                     .clone()]
                 .iter()
@@ -1743,12 +1746,12 @@ impl JustOneSession {
     }
     pub fn guesser(&mut self) -> i64 {
         __xlate_index(
-            &self.players,
+            &(self.players),
             __pymod(self.round_index, ((self.players).len() as i64)) as i64,
         )
     }
     pub fn word(&mut self) -> String {
-        __xlate_index(&self.words, self.round_index as i64)
+        __xlate_index(&(self.words), self.round_index as i64)
     }
     pub fn finished(&mut self) -> bool {
         self.round_index >= ((self.words).len() as i64)
@@ -1763,7 +1766,7 @@ impl JustOneSession {
         Some(self.word())
     }
     pub fn submit_hint(&mut self, user_id: i64, mut hint: String) -> bool {
-        if self.finished() || user_id == self.guesser() || !self.players.contains(&(user_id)) {
+        if (self.finished() || user_id == self.guesser() || !self.players.contains(&(user_id))) {
             return false;
         }
         hint = format!("{}", {
@@ -1776,7 +1779,7 @@ impl JustOneSession {
         })
         .trim()
         .to_string();
-        if !(!(hint).is_empty()) || self.hints.contains_key(&user_id) {
+        if (!(!(hint).is_empty()) || self.hints.contains_key(&user_id)) {
             return false;
         }
         if hint

@@ -6299,12 +6299,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7077,7 +7077,12 @@ impl PollOnceTest {
             self.__base.long_message,
             None,
         );
-        let mut record = kv.records["op-12345678"];
+        let mut record = ((kv.records)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get("op-12345678")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "op-12345678")))
+        .clone();
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(record)),
@@ -7148,7 +7153,12 @@ impl PollOnceTest {
             .collect(),
         ));
         (make_bridge(kv, ng_buy, (), (), ()).poll_once(10)).await;
-        let mut record = kv.records["op-12345678"];
+        let mut record = ((kv.records)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get("op-12345678")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "op-12345678")))
+        .clone();
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(&(record)),

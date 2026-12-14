@@ -4178,13 +4178,13 @@ impl SaitoRelay {
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut session = self.voice_sessions.get(gid);
-            if session.is_none()
+            if (session.is_none()
                 || (session)
                     .as_ref()
                     .expect("NoneType has no attribute")
                     .channel_id
                     .clone()
-                    .is_none()
+                    .is_none())
             {
                 return { None };
             }

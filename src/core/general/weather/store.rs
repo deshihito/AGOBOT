@@ -1519,7 +1519,7 @@ impl WeatherUserStore {
     }
     pub fn _load(&mut self) -> HashMap<String, String> {
         let mut raw = crate::core::support::data_paths::read_json(&(self._path));
-        if (raw).as_ref().map_or(false, |__v| (__v.is_object()))
+        if ((raw).as_ref().map_or(false, |__v| (__v.is_object()))
             && ({
                 let __v = &(match &(raw) {
                     Some(__xlate_dict) => __get(&__xlate_dict, "last_area"),
@@ -1529,9 +1529,12 @@ impl WeatherUserStore {
                     ),
                 });
                 (__v.is_object())
-            })
+            }))
         {
-            return raw["last_area"]
+            return ((raw).as_ref().expect("NoneType is not subscriptable"))
+                .get("last_area")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last_area")))
+                .clone()
                 .as_object()
                 .unwrap()
                 .iter()

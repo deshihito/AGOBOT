@@ -4939,7 +4939,7 @@ pub fn build_welcome_view(
 }
 
 pub fn _welcomed_recently(onboarding: &Value, now: Option<__XlateDatetime>) -> bool {
-    let mut raw = __get(
+    let mut raw = (__get(
         &{
             let __v = (onboarding).clone();
             if __truthy(&(__v)) {
@@ -4949,7 +4949,8 @@ pub fn _welcomed_recently(onboarding: &Value, now: Option<__XlateDatetime>) -> b
             }
         },
         "welcomed_at",
-    );
+    ))
+    .clone();
     if !(raw.is_string()) {
         return false;
     }
@@ -5121,9 +5122,9 @@ impl ServerSetup {
     }
     pub fn globalchat_cog(&self) -> Option<Value> {
         let mut cog = self.bot.get_cog_meta("GlobalChatCog");
-        if cog.is_some()
+        if (cog.is_some()
             && cog.clone().unwrap().get("active_channels").is_some()
-            && cog.clone().unwrap().get("save_channels").is_some()
+            && cog.clone().unwrap().get("save_channels").is_some())
         {
             Some(cog.clone().unwrap())
         } else {
@@ -5135,7 +5136,7 @@ impl ServerSetup {
     }
     pub fn mute_cog(&self) -> Option<Value> {
         let mut cog = self.bot.get_cog_meta("Muted");
-        if cog.is_some() && cog.clone().unwrap().get("admin_roles").is_some() && {
+        if (cog.is_some() && cog.clone().unwrap().get("admin_roles").is_some() && {
             let _ = &cog
                 .clone()
                 .unwrap()
@@ -5143,7 +5144,7 @@ impl ServerSetup {
                 .cloned()
                 .unwrap_or(serde_json::to_value(&(())).unwrap());
             false
-        } {
+        }) {
             Some(cog.clone().unwrap())
         } else {
             {
@@ -5227,7 +5228,10 @@ impl ServerSetup {
             }),
         ) {
             return crate::core::support::localization::localization::normalize_locale(
-                &(raw["locale"]),
+                &(((raw).as_ref().expect("NoneType is not subscriptable"))
+                    .get("locale")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locale")))
+                    .clone()),
             );
         }
         crate::core::support::localization::localization::DEFAULT_LOCALE.clone()

@@ -3841,12 +3841,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -3867,7 +3867,7 @@ pub fn _opaque_count(img: __XlateImage) -> i64 {
 
 pub fn _has_red(img: __XlateImage) -> bool {
     for (r, g, b, a) in todo!("UNIMPLEMENTED: PIL Image.getdata is unsupported (no proven rule)") {
-        if a > 128 && r > 120 && g < 80 && r - g > 100 {
+        if (a > 128 && r > 120 && g < 80 && r - g > 100) {
             return true;
         }
     }

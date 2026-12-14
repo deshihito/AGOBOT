@@ -6128,19 +6128,19 @@ impl ParseGenericFeedTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).title).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(items), 0 as i64).title).to_string()),
             __XlatePyVal::Str(("記事1").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).url).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(items), 0 as i64).url).to_string()),
             __XlatePyVal::Str(("https://example.com/entry/1").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&items, 1 as i64).id).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(items), 1 as i64).id).to_string()),
             __XlatePyVal::Str(("id-2").to_string()),
             self.__base.long_message,
             None,
@@ -6161,13 +6161,13 @@ impl ParseGenericFeedTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).title).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(items), 0 as i64).title).to_string()),
             __XlatePyVal::Str(("Atom Entry").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).url).to_string()),
+            __XlatePyVal::Str((__xlate_index(&(items), 0 as i64).url).to_string()),
             __XlatePyVal::Str(("https://example.com/a/1").to_string()),
             self.__base.long_message,
             None,

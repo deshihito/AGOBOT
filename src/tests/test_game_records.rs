@@ -6356,12 +6356,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6823,25 +6823,25 @@ impl GuessRecordTest {
         __xlate_assert_eq(
             __XlatePyVal::Tuple(vec![
                 __XlatePyVal::Int(
-                    (stats
+                    ((stats)
                         .get("plays")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "plays")))
                         .clone()) as i128,
                 ),
                 __XlatePyVal::Int(
-                    (stats
+                    ((stats)
                         .get("wins")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "wins")))
                         .clone()) as i128,
                 ),
                 __XlatePyVal::Int(
-                    (stats
+                    ((stats)
                         .get("total_bet")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "total_bet")))
                         .clone()) as i128,
                 ),
                 __XlatePyVal::Int(
-                    (stats
+                    ((stats)
                         .get("net")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "net")))
                         .clone()) as i128,

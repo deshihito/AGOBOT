@@ -4890,7 +4890,7 @@ impl BabanukiGame {
         .collect::<Vec<_>>();
         for k in 0..((order).len() as i64) {
             let mut uid = __xlate_index(
-                &order,
+                &(order),
                 __xlate_value_binop(
                     "%",
                     &__xlate_value_binop(
@@ -4934,19 +4934,19 @@ impl BabanukiGame {
             }
             __items.into_iter()
         } {
-            if !(__truthy(&(__get(&self.hands, uid))))
+            if (!(__truthy(&(__get(&self.hands, uid))))
                 && __xlate_value_compare(
                     "not-in",
                     &uid,
                     &serde_json::to_value(&(self.finished)).unwrap(),
-                )
+                ))
             {
                 self.finished.push(uid.clone());
             }
         }
         if ((self.active()).len() as i64) <= 1 {
             self.loser = if !(self.active()).is_empty() {
-                Some(__xlate_index(&self.active(), 0 as i64))
+                Some(__xlate_index(&(self.active()), 0 as i64))
             } else {
                 {
                     let _ = (());
@@ -4971,7 +4971,7 @@ impl JoinView {
         let mut __this = Self::__xlate_placeholder();
         // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/babanuki/cog.py:173:8)
         // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/babanuki/cog.py:173:8)
-        let mut host = __get(&game.players, game.host_id);
+        let mut host = (__get(&game.players, game.host_id)).clone();
         __this.__base = LobbyView::new(
             ("ババ抜き 参加者募集").to_string(),
             host,

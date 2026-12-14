@@ -1871,13 +1871,13 @@ pub fn count_matching(all_dice: Vec<i64>, face: i64) -> i64 {
     }
     all_dice
         .iter()
-        .filter(|d| (**d) == face || (**d) == 1)
+        .filter(|d| ((**d) == face || (**d) == 1))
         .count() as i64
 }
 
 pub fn is_legal_raise(prev: Option<(i64, i64)>, new: (i64, i64)) -> bool {
     let (mut count, mut face) = new;
-    if count < 1 || face < 1 || face > 6 {
+    if (count < 1 || face < 1 || face > 6) {
         return false;
     }
     if prev.is_none() {
@@ -1893,7 +1893,7 @@ pub fn is_legal_raise(prev: Option<(i64, i64)>, new: (i64, i64)) -> bool {
     if face == 1 {
         return count >= __floordiv(pcount + 1, 2);
     }
-    count > pcount || (count == pcount && face > pface)
+    (count > pcount || (count == pcount && face > pface))
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -1967,14 +1967,14 @@ impl LiarDiceGame {
         __this.winner = None;
         __this.last_result = None;
         __this._roll_all();
-        __this.round_starter = Some(__xlate_index(&__this.players, 0 as i64));
+        __this.round_starter = Some(__xlate_index(&(__this.players), 0 as i64));
         __this
     }
     pub fn alive(&mut self) -> Vec<i64> {
         self.players
             .iter()
             .filter(|uid| {
-                self.dice_count
+                (self.dice_count)
                     .get(&(**uid))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (**uid))))
                     .clone()
@@ -1985,7 +1985,7 @@ impl LiarDiceGame {
     }
     pub fn current(&mut self) -> i64 {
         __xlate_index(
-            &self.players,
+            &(self.players),
             __xlate_value_binop(
                 "%",
                 &(self.turn_index).unwrap_or(serde_json::Value::Null),
@@ -2037,8 +2037,7 @@ impl LiarDiceGame {
             .map(|uid| {
                 (
                     (*uid),
-                    (0..self
-                        .dice_count
+                    (0..(self.dice_count)
                         .get(&(*uid))
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid))))
                         .clone())
@@ -2075,8 +2074,7 @@ impl LiarDiceGame {
                 ),
                 &serde_json::to_value(&((self.players).len() as i64)).unwrap(),
             ));
-            if self
-                .dice_count
+            if (self.dice_count)
                 .get(&self.current())
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.current())))
                 .clone()
@@ -2087,15 +2085,15 @@ impl LiarDiceGame {
         }
     }
     pub fn place_bid(&mut self, user_id: i64, count: i64, face: i64) -> bool {
-        if self.finished() || user_id != self.current() {
+        if (self.finished() || user_id != self.current()) {
             return false;
         }
-        if self.bid.is_some()
+        if (self.bid.is_some()
             && __xlate_value_compare(
                 "==",
                 &serde_json::to_value(&(self.bidder)).unwrap(),
                 &serde_json::to_value(&(user_id)).unwrap(),
-            )
+            ))
         {
             return false;
         }
@@ -2108,14 +2106,14 @@ impl LiarDiceGame {
         true
     }
     pub fn challenge(&mut self, user_id: i64) -> Option<Value> {
-        if self.finished()
+        if (self.finished()
             || self.bid.is_none()
             || user_id != self.current()
             || __xlate_value_compare(
                 "==",
                 &serde_json::to_value(&(self.bidder)).unwrap(),
                 &serde_json::to_value(&(user_id)).unwrap(),
-            )
+            ))
         {
             return { None };
         }
@@ -2193,8 +2191,7 @@ impl LiarDiceGame {
                 (
                     ("eliminated").to_string(),
                     serde_json::to_value(
-                        &(self
-                            .dice_count
+                        &((self.dice_count)
                             .get(&loser)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
                             .clone()
@@ -2209,14 +2206,13 @@ impl LiarDiceGame {
         self.last_result = Some(result);
         let mut alive = self.alive();
         if ((alive).len() as i64) == 1 {
-            self.winner = Some(__xlate_index(&alive, 0 as i64));
+            self.winner = Some(__xlate_index(&(alive), 0 as i64));
             return Some(result);
         }
         self.bid = None;
         self.bidder = None;
         self._roll_all();
-        self.round_starter = if self
-            .dice_count
+        self.round_starter = if (self.dice_count)
             .get(&loser)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
             .clone()
@@ -2239,11 +2235,10 @@ impl LiarDiceGame {
         };
         for step in 1..((self.players).len() as i64) + 1 {
             let mut cand = __xlate_index(
-                &self.players,
+                &(self.players),
                 __pymod(i + step, ((self.players).len() as i64)) as i64,
             );
-            if self
-                .dice_count
+            if (self.dice_count)
                 .get(&cand)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", cand)))
                 .clone()

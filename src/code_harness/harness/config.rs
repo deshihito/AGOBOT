@@ -1586,8 +1586,8 @@ impl HarnessConfig {
             }
         }
         for prof in cfg.subagents {
-            if prof.name.as_str() == "reviewer"
-                && prof.system_prompt_extra.as_str() == _OLD_REVIEWER_EXTRA
+            if (prof.name.as_str() == "reviewer"
+                && prof.system_prompt_extra.as_str() == _OLD_REVIEWER_EXTRA)
             {
                 prof.system_prompt_extra = __data_REVIEWER_EXTRA().clone();
             }

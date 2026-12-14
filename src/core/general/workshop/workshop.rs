@@ -2102,22 +2102,14 @@ pub fn __data_MACHINE_TIERS() -> &'static Value {
                                 ("production").to_string(),
                                 serde_json::to_value(
                                     &((
-                                        serde_json::to_value(
-                                            &((
-                                                serde_json::Value::String(("scrap").to_string()),
-                                                serde_json::to_value(&(70)).unwrap(),
-                                            )),
-                                        )
-                                        .unwrap(),
-                                        serde_json::to_value(
-                                            &((
-                                                serde_json::Value::String(
-                                                    ("metal_piece").to_string(),
-                                                ),
-                                                serde_json::to_value(&(30)).unwrap(),
-                                            )),
-                                        )
-                                        .unwrap(),
+                                        (
+                                            serde_json::Value::String(("scrap").to_string()),
+                                            serde_json::to_value(&(70)).unwrap(),
+                                        ),
+                                        (
+                                            serde_json::Value::String(("metal_piece").to_string()),
+                                            serde_json::to_value(&(30)).unwrap(),
+                                        ),
                                     )),
                                 )
                                 .unwrap(),
@@ -2168,31 +2160,20 @@ pub fn __data_MACHINE_TIERS() -> &'static Value {
                                 ("production").to_string(),
                                 serde_json::to_value(
                                     &((
-                                        serde_json::to_value(
-                                            &((
-                                                serde_json::Value::String(("scrap").to_string()),
-                                                serde_json::to_value(&(55)).unwrap(),
-                                            )),
-                                        )
-                                        .unwrap(),
-                                        serde_json::to_value(
-                                            &((
-                                                serde_json::Value::String(
-                                                    ("metal_piece").to_string(),
-                                                ),
-                                                serde_json::to_value(&(30)).unwrap(),
-                                            )),
-                                        )
-                                        .unwrap(),
-                                        serde_json::to_value(
-                                            &((
-                                                serde_json::Value::String(
-                                                    ("circuit_piece").to_string(),
-                                                ),
-                                                serde_json::to_value(&(10)).unwrap(),
-                                            )),
-                                        )
-                                        .unwrap(),
+                                        (
+                                            serde_json::Value::String(("scrap").to_string()),
+                                            serde_json::to_value(&(55)).unwrap(),
+                                        ),
+                                        (
+                                            serde_json::Value::String(("metal_piece").to_string()),
+                                            serde_json::to_value(&(30)).unwrap(),
+                                        ),
+                                        (
+                                            serde_json::Value::String(
+                                                ("circuit_piece").to_string(),
+                                            ),
+                                            serde_json::to_value(&(10)).unwrap(),
+                                        ),
                                     )),
                                 )
                                 .unwrap(),
@@ -2243,31 +2224,20 @@ pub fn __data_MACHINE_TIERS() -> &'static Value {
                                 ("production").to_string(),
                                 serde_json::to_value(
                                     &((
-                                        serde_json::to_value(
-                                            &((
-                                                serde_json::Value::String(("scrap").to_string()),
-                                                serde_json::to_value(&(45)).unwrap(),
-                                            )),
-                                        )
-                                        .unwrap(),
-                                        serde_json::to_value(
-                                            &((
-                                                serde_json::Value::String(
-                                                    ("metal_piece").to_string(),
-                                                ),
-                                                serde_json::to_value(&(30)).unwrap(),
-                                            )),
-                                        )
-                                        .unwrap(),
-                                        serde_json::to_value(
-                                            &((
-                                                serde_json::Value::String(
-                                                    ("circuit_piece").to_string(),
-                                                ),
-                                                serde_json::to_value(&(13)).unwrap(),
-                                            )),
-                                        )
-                                        .unwrap(),
+                                        (
+                                            serde_json::Value::String(("scrap").to_string()),
+                                            serde_json::to_value(&(45)).unwrap(),
+                                        ),
+                                        (
+                                            serde_json::Value::String(("metal_piece").to_string()),
+                                            serde_json::to_value(&(30)).unwrap(),
+                                        ),
+                                        (
+                                            serde_json::Value::String(
+                                                ("circuit_piece").to_string(),
+                                            ),
+                                            serde_json::to_value(&(13)).unwrap(),
+                                        ),
                                     )),
                                 )
                                 .unwrap(),
@@ -2446,7 +2416,7 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut users = __get(&raw, "users");
+    let mut users = (__get(&raw, "users")).clone();
     if !(users.is_object()) {
         return state;
     }
@@ -2480,10 +2450,9 @@ pub fn _clean_state(raw: &Value) -> Value {
             if !(machine.is_object()) {
                 continue;
             }
-            let mut tier = __get(&machine, "tier");
-            let mut anchor = __get(&machine, "anchor");
-            if __xlate_value_compare("in", &(tier).clone(), &__data_MACHINE_TIERS())
-                && (anchor.is_string())
+            let mut tier = (__get(&machine, "tier")).clone();
+            let mut anchor = (__get(&machine, "anchor")).clone();
+            if (__xlate_value_compare("in", &tier, &__data_MACHINE_TIERS()) && (anchor.is_string()))
             {
                 let mut lifespan = __xlate_val_to_i64(
                     &((__data_MACHINE_TIERS())
@@ -2496,8 +2465,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                     })
                     .clone(),
                 );
-                let mut raw_left = __get(&machine, "cycles_left");
-                if (raw_left.is_boolean() || raw_left.is_i64() || raw_left.is_u64())
+                let mut raw_left = (__get(&machine, "cycles_left")).clone();
+                if ((raw_left.is_boolean() || raw_left.is_i64() || raw_left.is_u64())
                     && !({
                         let _ = &{
                             let __v = &(raw_left);
@@ -2508,7 +2477,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                             }
                         };
                         false
-                    })
+                    }))
                 {
                     let mut cycles_left = std::cmp::min(
                         std::cmp::max(
@@ -2575,7 +2544,7 @@ pub fn _clean_state(raw: &Value) -> Value {
             }
             let (mut a, mut b, mut ready_at) =
                 (__get(&job, "a"), __get(&job, "b"), __get(&job, "ready_at"));
-            if (a.is_string())
+            if ((a.is_string())
                 && (b.is_string())
                 && __xlate_value_compare(
                     "in",
@@ -2592,7 +2561,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                     a.as_str().unwrap().to_string(),
                     b.as_str().unwrap().to_string(),
                 )
-                .is_some()
+                .is_some())
             {
                 commissions.push(serde_json::Value::Object(
                     vec![
@@ -2632,9 +2601,9 @@ pub fn _clean_state(raw: &Value) -> Value {
             .collect(),
         );
         if (streak_raw.is_object()) {
-            let mut days = __get(&streak_raw, "days");
-            let mut last = __get(&streak_raw, "last");
-            if (days.is_boolean() || days.is_i64() || days.is_u64())
+            let mut days = (__get(&streak_raw, "days")).clone();
+            let mut last = (__get(&streak_raw, "last")).clone();
+            if ((days.is_boolean() || days.is_i64() || days.is_u64())
                 && {
                     let __v = &(days);
                     if let Some(__b) = __v.as_bool() {
@@ -2643,7 +2612,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                         __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                     }
                 } > 0
-                && (last.is_string())
+                && (last.is_string()))
             {
                 streak = serde_json::Value::Object(
                     vec![

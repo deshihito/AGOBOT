@@ -1599,22 +1599,22 @@ impl Responder {
         }
     }
     pub fn is_done(&mut self) -> bool {
-        self.is_interaction
+        (self.is_interaction
             && (self.source)
                 .as_ref()
                 .and_then(|__v| __v.get("response"))
                 .cloned()
                 .unwrap_or(serde_json::Value::Null)
-                .is_done()
+                .is_done())
     }
     pub async fn defer(&mut self, ephemeral: bool) {
-        if self.is_interaction
+        if (self.is_interaction
             && !((self.source)
                 .as_ref()
                 .and_then(|__v| __v.get("response"))
                 .cloned()
                 .unwrap_or(serde_json::Value::Null)
-                .is_done())
+                .is_done()))
         {
             ((self.source)
                 .as_ref()

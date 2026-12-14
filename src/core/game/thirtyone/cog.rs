@@ -1881,7 +1881,7 @@ impl ThirtyOne {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_marker")))
                 .clone();
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            if game.finished
+            if (game.finished
                 || __xlate_value_compare(
                     "!=",
                     &(session)
@@ -1891,7 +1891,7 @@ impl ThirtyOne {
                         })
                         .clone(),
                     &marker,
-                )
+                ))
             {
                 continue;
             }

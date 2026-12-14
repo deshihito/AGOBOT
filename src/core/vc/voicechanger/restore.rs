@@ -1559,7 +1559,7 @@ impl RestoreMixin {
         if guild.is_none() {
             return false;
         }
-        let mut channel_id = __get(&snapshot, "voice_channel_id");
+        let mut channel_id = (__get(&snapshot, "voice_channel_id")).clone();
         let mut channel = if __truthy(&(channel_id)) {
             guild.get_channel(channel_id)
         } else {
@@ -1582,8 +1582,8 @@ impl RestoreMixin {
         if self.vc_sessions.contains(&guild_id) {
             return false;
         }
-        let mut settings = __get(&snapshot, "settings");
-        if __xlate_value_compare("is", &(settings).clone(), &{
+        let mut settings = (__get(&snapshot, "settings")).clone();
+        if __xlate_value_compare("is", &settings, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -1649,7 +1649,7 @@ impl RestoreMixin {
             }
         }
         let mut buffer = ();
-        if __xlate_value_compare(
+        if (__xlate_value_compare(
             "is-not",
             &(__get(&settings, "target_buffer_ms")).clone(),
             &{
@@ -1659,7 +1659,7 @@ impl RestoreMixin {
         ) || __xlate_value_compare("is-not", &(__get(&settings, "max_buffer_ms")).clone(), &{
             let _ = (());
             serde_json::Value::Null
-        }) {
+        })) {
             let (mut target, mut resolved_max, mut error) = self._resolve_buffer(
                 DEFAULT_TARGET_BUFFER_MS,
                 __get(&settings, "target_buffer_ms"),

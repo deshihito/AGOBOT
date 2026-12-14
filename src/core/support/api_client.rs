@@ -1483,8 +1483,8 @@ impl std::fmt::Display for APIError {
 pub const API_CONNECTION_ERROR_CODE: &str = "API_CONNECTION_ERROR";
 
 pub fn is_connection_error(exc: BaseException) -> bool {
-    todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-        && exc.code == API_CONNECTION_ERROR_CODE
+    (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        && exc.code == API_CONNECTION_ERROR_CODE)
 }
 
 pub fn _json_default(value: &Value) -> Value {
@@ -1706,7 +1706,7 @@ impl _Query {
     }
     pub fn range(&self, mut start: i64, mut end: i64, _kwargs: HashMap<String, Value>) -> _Query {
         let (mut start, mut end) = (((start) as i64), ((end) as i64));
-        if start < 0 || end < start {
+        if (start < 0 || end < start) {
             __xlate_raise(
                 "ValueError",
                 format!("{}", "range must have start >= 0 and end >= start"),
@@ -1858,9 +1858,9 @@ pub fn create_client_from_env(mut env: Option<HashMap<String, String>>) -> Optio
     } else {
         env.clone().unwrap()
     };
-    let mut base_url = env.get("BOT_API_BASE_URL") || !("").is_empty().strip();
-    let mut api_key = env.get("BOT_API_KEY") || !("").is_empty().strip();
-    if !(base_url) || !(api_key) {
+    let mut base_url = (env.get("BOT_API_BASE_URL") || !("").is_empty()).strip();
+    let mut api_key = (env.get("BOT_API_KEY") || !("").is_empty()).strip();
+    if (!(base_url) || !(api_key)) {
         return { None };
     }
     let mut timeout = ((env.get("BOT_API_TIMEOUT", "10")) as f64);

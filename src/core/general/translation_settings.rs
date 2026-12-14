@@ -1279,28 +1279,32 @@ pub async fn ensure_loaded() {
     (__data__store().load_all()).await;
 }
 
-pub fn normalize_source_locale(mut value: &Value) -> String {
-    value = __xlate_index(
-        &__str_of(&{
-            let __v = (value).clone();
-            if __truthy(&(__v)) {
-                (__v).clone()
-            } else {
-                serde_json::Value::String(("auto").to_string())
-            }
-        })
-        .to_lowercase()
-        .replace("-", "_")
-        .split(&"_")
-        .map(|__s| __s.to_string())
-        .collect::<Vec<String>>(),
-        0 as i64,
-    );
+pub fn normalize_source_locale(value: &Value) -> String {
+    let mut value = value.clone();
+    value = serde_json::to_value(
+        &(__xlate_index(
+            &(__str_of(&{
+                let __v = (value).clone();
+                if __truthy(&(__v)) {
+                    __v
+                } else {
+                    serde_json::Value::String(("auto").to_string())
+                }
+            })
+            .to_lowercase()
+            .replace("-", "_")
+            .split(&"_")
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>()),
+            0 as i64,
+        )),
+    )
+    .unwrap();
     __str_of(
         &(if SOURCE_LOCALES.contains(&value) {
-            (value).clone()
+            __str_of(&(value))
         } else {
-            serde_json::Value::String(("auto").to_string())
+            "auto".to_string()
         }),
     )
 }
@@ -1332,8 +1336,8 @@ pub fn translation_settings(
     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
         let mut raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
-    let mut target = raw.get("target_locale") || raw.get("locale");
-    if target.is_none() && guild_id.is_some() {
+    let mut target = (raw.get("target_locale") || raw.get("locale"));
+    if (target.is_none() && guild_id.is_some()) {
         target = crate::core::support::localization::localization::guild_locale(
             guild_id.unwrap(),
             get_guild_store(),
@@ -1376,7 +1380,7 @@ pub async fn update_translation_settings(
     target_locale: Option<String>,
 ) -> Value {
     let mut key = format!("{}", user_id);
-    let mut current = __get(&__data__store().load_local(), &key);
+    let mut current = (__get(&__data__store().load_local(), &key)).clone();
     let mut values = if (current.is_object()) {
         serde_json::to_value(&(current)).unwrap_or(serde_json::Value::Null)
     } else {
@@ -1411,10 +1415,10 @@ pub async fn translate_message(
     mut target_locale: String,
     mut client: Option<crate::core::general::libretranslate::LibreTranslateClient>,
 ) -> String {
-    if !({
+    if (!({
         let _ = &text;
         true
-    }) || !(!(text.trim().to_string()).is_empty())
+    }) || !(!(text.trim().to_string()).is_empty()))
     {
         return text;
     }
@@ -1422,7 +1426,7 @@ pub async fn translate_message(
     target_locale = crate::core::support::localization::localization::normalize_locale(
         &(serde_json::to_value(&(target_locale)).unwrap()),
     );
-    if source_locale.as_str() != "auto" && source_locale == target_locale {
+    if (source_locale.as_str() != "auto" && source_locale == target_locale) {
         return text;
     }
     client = Some({

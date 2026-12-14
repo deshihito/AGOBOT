@@ -3877,7 +3877,7 @@ impl MiqThemeSelect {
             parent_view: MiqSettingsView::__xlate_placeholder(),
         };
         __this.parent_view = parent.clone();
-        let mut current = __get(&parent.prefs, "theme");
+        let mut current = (__get(&parent.prefs, "theme")).clone();
         __this.__base = {
             let __ui_4 = Some("配色を選択".to_string());
             let __ui_5 = MIQ_THEMES
@@ -4051,7 +4051,7 @@ impl MiqFormatSelect {
             parent_view: MiqSettingsView::__xlate_placeholder(),
         };
         __this.parent_view = parent.clone();
-        let mut current = __get(&parent.prefs, "format");
+        let mut current = (__get(&parent.prefs, "format")).clone();
         __this.__base = {
             let __ui_7 = Some("フォーマットを選択".to_string());
             let __ui_8 = crate::core::general::miq::miq::__data_MIQ_FORMATS()
@@ -4473,7 +4473,7 @@ impl MiqSettingsView {
             ) {
                 (__get(&self.prefs, "font")).clone()
             } else {
-                serde_json::to_value(&(__xlate_index(&keys, 0 as i64))).unwrap()
+                serde_json::to_value(&(__xlate_index(&(keys), 0 as i64))).unwrap()
             }),
         )
     }

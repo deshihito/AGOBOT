@@ -3497,8 +3497,8 @@ impl EmojisCatalogTest {
     pub fn test_constant_format(&mut self) {
         let mut pat = __XlatePattern::new(&"^<a?:[A-Za-z0-9_]+:[0-9]+>$");
         for (name, value) in vars(emojis).iter() {
-            if name.startswith("_")
-                || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            if (name.startswith("_")
+                || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")))
             {
                 continue;
             }

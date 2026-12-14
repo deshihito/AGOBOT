@@ -1776,17 +1776,18 @@ pub fn __data_RATE_MAX_WINDOW_SECONDS() -> i64 {
     *DATA.get_or_init(|| 7 * 24 * 60 * 60)
 }
 
-pub fn normalize_settings(mut raw: &Value) -> Value {
+pub fn normalize_settings(raw: &Value) -> Value {
+    let mut raw = raw.clone();
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
-    let mut mode = __get(&raw, "mode");
+    let mut mode = (__get(&raw, "mode")).clone();
     if __xlate_value_compare(
         "not-in",
-        &(mode).clone(),
+        &mode,
         &serde_json::to_value(&(__data_MODES())).unwrap(),
     ) {
-        mode = MODE_OFF;
+        mode = serde_json::Value::String((MODE_OFF).to_string());
     }
     let mut actions: Vec<String> = Vec::<String>::new();
     let mut seen: HashSet<String> = {
@@ -1854,13 +1855,13 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
         }
     }
     let mut rates: HashMap<String, HashMap<String, i64>> = HashMap::new();
-    let mut raw_rates = __get(&raw, "rates");
+    let mut raw_rates = (__get(&raw, "rates")).clone();
     if (raw_rates.is_object()) {
         for (action_id, rule) in raw_rates.as_object().unwrap().iter() {
-            if !({
+            if (!({
                 let _ = &action_id;
                 true
-            }) || __data_SELF_ACTION_IDS().contains(action_id)
+            }) || __data_SELF_ACTION_IDS().contains(action_id))
             {
                 continue;
             }
@@ -1928,13 +1929,13 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
                     continue;
                 }
             }
-            if {
+            if ({
                 let __cmp_5 = count;
                 (1 <= __cmp_5) && (__cmp_5 <= RATE_MAX_COUNT)
             } && {
                 let __cmp_6 = window;
                 (1 <= __cmp_6) && (__cmp_6 <= __data_RATE_MAX_WINDOW_SECONDS())
-            } {
+            }) {
                 rates.insert(
                     action_id.to_string(),
                     serde_json::Value::Object(
@@ -2173,13 +2174,13 @@ pub fn check(
     mut counter: Option<RateCounter>,
     now: Option<f64>,
 ) -> Verdict {
-    if manager || __data_SELF_ACTION_IDS().contains(&action_id) {
+    if (manager || __data_SELF_ACTION_IDS().contains(&action_id)) {
         return Verdict::new(true, { None }, { None });
     }
     if mode_blocks(settings, action_id) {
         return Verdict::new(false, Some("restricted".to_string()), { None });
     }
-    let mut rule = __get(
+    let mut rule = (__get(
         &{
             let __v = (__get(&settings, "rates")).clone();
             if __truthy(&(__v)) {
@@ -2189,7 +2190,8 @@ pub fn check(
             }
         },
         &action_id,
-    );
+    ))
+    .clone();
     if __truthy(&(rule)) {
         counter = Some({
             let __v = (counter).clone();

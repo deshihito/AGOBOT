@@ -1458,10 +1458,11 @@ pub async fn record_transaction_history(
 // UNIMPLEMENTED: function `wallet_cog` has unannotated parameter(s): error_factory (core/general/economy_helpers.py:37:0)
 
 pub fn item_name(item_id: String) -> String {
-    let mut definition = __get(
+    let mut definition = (__get(
         &crate::core::general::items::items::__data_ITEM_DEFS(),
         &item_id,
-    );
+    ))
+    .clone();
     __str_of(
         &(if __truthy(&(definition)) {
             __str_of(

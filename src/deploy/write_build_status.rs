@@ -5638,7 +5638,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
                 __v
             }
         } {
-            let mut title = __xlate_index(&body_lines, 0 as i64);
+            let mut title = __xlate_index(&(body_lines), 0 as i64);
         } else {
             let mut title = {
                 let __v = (__XlatePattern::new(&"\\s*\\(#\\d+\\)\\s*$")
@@ -5786,14 +5786,14 @@ pub fn __py_main() -> i64 {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                 let fh = args.clone().get_string("path").to_string();
                 existing = json.load(fh);
-                if __xlate_value_compare(
+                if (__xlate_value_compare(
                     "==",
                     &(__get(&existing, "commit")).clone(),
                     &serde_json::to_value(&(head)).unwrap(),
                 ) && ({
                     let __v = &(__get(&existing, "started_at"));
                     (__v.is_string())
-                }) {
+                })) {
                     started_at = __str_of(
                         &((existing)
                             .get("started_at")
@@ -5856,7 +5856,7 @@ pub fn __py_main() -> i64 {
                 .collect::<Vec<Value>>()
         }
     };
-    if !(!(prs).is_empty())
+    if (!(!(prs).is_empty())
         && ({
             let __v = &(__get(&existing, "prs"));
             (__v.is_array())
@@ -5865,7 +5865,7 @@ pub fn __py_main() -> i64 {
             "==",
             &(__get(&existing, "commit")).clone(),
             &serde_json::to_value(&(head)).unwrap(),
-        )
+        ))
     {
         prs = (existing)
             .get("prs")

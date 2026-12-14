@@ -10751,7 +10751,7 @@ impl ServerAssistPanelTest {
             None,
         );
         for value in feature_values {
-            let mut feature = features
+            let mut feature = (features)
                 .get(&value.removeprefix("assist_"))
                 .unwrap_or_else(|| {
                     __xlate_raise("KeyError", format!("{:?}", value.removeprefix("assist_")))
@@ -10759,7 +10759,7 @@ impl ServerAssistPanelTest {
                 .clone();
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (names
+                    ((names)
                         .get(&value)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value)))
                         .clone())
@@ -11022,14 +11022,14 @@ impl ServerAssistPanelTest {
             .iter()
             .cloned()
             .filter(|item| {
-                ({
+                (({
                     let __t = &(item);
                     (__t.is_ui_kind("Button"))
                 }) && __xlate_value_compare(
                     "==",
                     &serde_json::to_value(&(item.clone().get_label())).unwrap(),
                     &serde_json::to_value(&("サポートへ戻る")).unwrap(),
-                )
+                ))
             })
             .map(|item| item)
             .next()
@@ -11131,7 +11131,7 @@ impl ServerAssistPanelTest {
             vec![__t.0.clone()].into_iter()
         } {
             let mut wrapper = as_panel_v2(view);
-            let mut container = __xlate_index(&wrapper.clone().get_children(), 0 as i64);
+            let mut container = __xlate_index(&(wrapper.clone().get_children()), 0 as i64);
             let mut rows = container
                 .children
                 .into_iter()

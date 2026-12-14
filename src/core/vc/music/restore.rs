@@ -2724,7 +2724,7 @@ impl RestoreMixin {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (b62_id, duration, filename, is_yt, stream_url) escape into enclosing scope (core/vc/music/restore.py:86:12)
             if stream_url.is_some() {
                 let mut elapsed = ((state.get("elapsed_offset", 0) || (0 != 0)) as f64);
-                if !(state.get("is_paused")) && state.get("start_time") {
+                if (!(state.get("is_paused")) && state.get("start_time")) {
                     elapsed += (0.0).max(
                         std::time::SystemTime::now()
                             .duration_since(std::time::UNIX_EPOCH)
@@ -2772,13 +2772,13 @@ impl RestoreMixin {
                 );
             }
         }
-        if current.is_none() && !(!(queue_items).is_empty()) && !(state.get("autoplay_enabled")) {
+        if (current.is_none() && !(!(queue_items).is_empty()) && !(state.get("autoplay_enabled"))) {
             return { None };
         }
         let mut session = self.voice_sessions.get(guild_id);
         let mut panel = state.get("panel_message");
         let mut panel_ref = ();
-        if panel.is_some() && getattr(panel, "id", ()).is_some() {
+        if (panel.is_some() && getattr(panel, "id", ()).is_some()) {
             let mut panel_channel = getattr(panel, "channel", ());
             if panel_channel.is_some() {
                 panel_ref = serde_json::Value::Object(
@@ -3239,7 +3239,7 @@ impl RestoreMixin {
         if guild.is_none() {
             return false;
         }
-        let mut channel_id = __get(&snapshot, "voice_channel_id");
+        let mut channel_id = (__get(&snapshot, "voice_channel_id")).clone();
         let mut channel = if __truthy(&(channel_id)) {
             guild.get_channel(channel_id)
         } else {
@@ -3287,7 +3287,7 @@ impl RestoreMixin {
             );
         }
         let mut user = ();
-        let mut user_id = __get(&snapshot, "user_id");
+        let mut user_id = (__get(&snapshot, "user_id")).clone();
         if __truthy(&(user_id)) {
             let mut get_member = getattr(guild, "get_member", ());
             user = if {
@@ -3304,7 +3304,7 @@ impl RestoreMixin {
                 ("id".to_string(), {
                     let __v = (user_id).clone();
                     if __truthy(&(__v)) {
-                        (__v).clone()
+                        __v
                     } else {
                         serde_json::to_value(&(0)).unwrap()
                     }
@@ -3336,10 +3336,10 @@ impl RestoreMixin {
                     guild,
                     channel,
                     user,
-                    {
+                    ({
                         let _ = (text_channel);
                         false
-                    } || channel,
+                    } || channel),
                 ))
                 .await;
                 None
@@ -3445,7 +3445,7 @@ impl RestoreMixin {
             }
             state["queue"].put_nowait((target_input, filename, b62_id, is_yt));
         }
-        let mut panel_ref = __get(&snapshot, "panel");
+        let mut panel_ref = (__get(&snapshot, "panel")).clone();
         if __truthy(&(panel_ref)) {
             {
                 __xlate_install_exc_hook();
@@ -3504,12 +3504,12 @@ impl RestoreMixin {
                 }
             }
         }
-        let mut current = __get(&snapshot, "current");
+        let mut current = (__get(&snapshot, "current")).clone();
         if __truthy(&(current)) {
             if !((self._restore_current_track(
                 guild_id,
                 state,
-                current,
+                &(current),
                 __truthy(&(__get(&snapshot, "is_paused"))),
             ))
             .await)
@@ -3530,13 +3530,14 @@ impl RestoreMixin {
     pub async fn _restore_current_track(
         &self,
         guild_id: i64,
-        mut state: &Value,
+        state: &Value,
         current: &Value,
         paused: bool,
     ) -> bool {
+        let mut state = state.clone();
         let mut is_yt = __truthy(&(__get(&current, "is_yt")));
-        let mut filename = __get(&current, "filename");
-        let mut b62_id = __get(&current, "b62_id");
+        let mut filename = (__get(&current, "filename")).clone();
+        let mut b62_id = (__get(&current, "b62_id")).clone();
         let mut elapsed = __xlate_val_to_f64(&{
             let __v = (__get(&current, "elapsed")).clone();
             if __truthy(&(__v)) {
@@ -3546,7 +3547,7 @@ impl RestoreMixin {
             }
         });
         if is_yt {
-            let mut page_url = __get(&current, "page_url");
+            let mut page_url = (__get(&current, "page_url")).clone();
             if !(__truthy(&(page_url))) {
                 return false;
             }
@@ -3566,7 +3567,7 @@ impl RestoreMixin {
                 state["current_track"] = serde_json::to_value(
                     &((
                         info["stream_url"],
-                        __truthy(&(filename)) || info["title"],
+                        (__truthy(&(filename)) || info["title"]),
                         info["duration"],
                         b62_id,
                         true,
@@ -3584,7 +3585,7 @@ impl RestoreMixin {
                     .appendleft((page_url, filename, b62_id, true));
             }
         } else {
-            let mut url = __get(&current, "stream_url");
+            let mut url = (__get(&current, "stream_url")).clone();
             if __truthy(
                 &({
                     let __v = (b62_id).clone();
@@ -3610,7 +3611,7 @@ impl RestoreMixin {
                             }
                         }
                     } else {
-                        (__v).clone()
+                        __v
                     }
                 }),
             ) {

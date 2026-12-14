@@ -4041,7 +4041,7 @@ pub fn _lock(message_id: i64) -> Lock {
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    let mut channel_id = __get(&raw, "channel_id");
+    let mut channel_id = (__get(&raw, "channel_id")).clone();
     serde_json::Value::Object(
         vec![
             (
@@ -4056,7 +4056,7 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+                    &(if ((channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
                         && !({
                             let _ = &{
                                 let __v = &(channel_id);
@@ -4067,7 +4067,7 @@ pub fn settings(guild_id: i64) -> Value {
                                 }
                             };
                             false
-                        })
+                        }))
                     {
                         serde_json::to_value(
                             &({
@@ -4109,18 +4109,18 @@ pub fn build_panel_embed() -> __XlateEmbed {
 }
 
 pub fn _normalized_votes(entry: &Value, count: i64) -> Vec<Vec<i64>> {
-    let mut raw = __get(&entry, "votes");
+    let mut raw = (__get(&entry, "votes")).clone();
     let mut votes: Vec<Vec<i64>> = Vec::<Vec<i64>>::new();
     for index in 0..count {
         let mut users: Value = Vec::<serde_json::Value>::new();
-        if (raw.is_array())
+        if ((raw.is_array())
             && index < ((raw.as_array().unwrap().clone()).len() as i64)
             && ({
-                let __v = &(__xlate_index(&raw.as_array().unwrap().clone(), index as i64));
+                let __v = &(__xlate_index(&(raw.as_array().unwrap().clone()), index as i64));
                 (__v.is_array())
-            })
+            }))
         {
-            users = __xlate_index(&raw.as_array().unwrap().clone(), index as i64);
+            users = __xlate_index(&(raw.as_array().unwrap().clone()), index as i64);
         }
         votes.push(
             {
@@ -4235,7 +4235,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
-        let mut count = ((__xlate_index(&votes, index as i64)).len() as i64);
+        let mut count = ((__xlate_index(&(votes), index as i64)).len() as i64);
         embed.add_field(
             __xlate_slice_str(
                 &format!("{}. {}", index + 1, __str_of(&option)),

@@ -5184,12 +5184,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -5332,7 +5332,7 @@ impl FakeVC {
         if todo!("UNIMPLEMENTED: object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported") {
             self.guild.voice_client = ();
         }
-        if self.channel.is_some() && {
+        if (self.channel.is_some() && {
             let __v = ((self.channel)
                 .as_ref()
                 .and_then(|__v| __v.get("members"))
@@ -5353,7 +5353,7 @@ impl FakeVC {
         }
         .map(|m| m.get("id").cloned().unwrap_or(serde_json::Value::Null))
         .collect::<Vec<_>>()
-        .contains(&(serde_json::to_value(&(BOT_ID)).unwrap()))
+        .contains(&(serde_json::to_value(&(BOT_ID)).unwrap())))
         {
             self.channel.members = serde_json::to_value(
                 &({

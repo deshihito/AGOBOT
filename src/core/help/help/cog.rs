@@ -4323,172 +4323,49 @@ pub fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Opt
         std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         HashMap::from([
-            ("support".to_string(), {
-                let __src: Vec<(String, String)> = (vec![
-                    {
-                        let __t = (("general".to_string(), Some("survival".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("support".to_string(), Some("automation".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("support".to_string(), Some("notices".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("support".to_string(), Some("analysis".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                ]);
-                __src
-                    .into_iter()
-                    .map(|__x| {
-                        let __t = (__x);
-                        (__t.0, Some(__t.1))
-                    })
-                    .collect::<Vec<(String, Option<String>)>>()
-            }),
-            ("economy".to_string(), {
-                let __src: Vec<(String, String)> = (vec![
-                    {
-                        let __t = (("general".to_string(), Some("money".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("trade_craft".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("play".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("rta".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("boardnotify_rta".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                ]);
-                __src
-                    .into_iter()
-                    .map(|__x| {
-                        let __t = (__x);
-                        (__t.0, Some(__t.1))
-                    })
-                    .collect::<Vec<(String, Option<String>)>>()
-            }),
-            ("game".to_string(), {
-                let __src: Vec<(String, ())> = (vec![{
-                    let __t = (("game".to_string(), { None }));
-                    (__t.0, {
-                        let _ = (__t.1);
-                        None
-                    })
-                }]);
-                __src
-                    .into_iter()
-                    .map(|__x| {
-                        let __t = (__x);
-                        (__t.0, {
-                            let _ = (__t.1);
-                            None
-                        })
-                    })
-                    .collect::<Vec<(String, Option<String>)>>()
-            }),
-            ("voice".to_string(), {
-                let __src: Vec<(String, ())> = (vec![{
-                    let __t = (("vc".to_string(), { None }));
-                    (__t.0, {
-                        let _ = (__t.1);
-                        None
-                    })
-                }]);
-                __src
-                    .into_iter()
-                    .map(|__x| {
-                        let __t = (__x);
-                        (__t.0, {
-                            let _ = (__t.1);
-                            None
-                        })
-                    })
-                    .collect::<Vec<(String, Option<String>)>>()
-            }),
-            ("fun".to_string(), {
-                let __src: Vec<(String, String)> = (vec![
-                    {
-                        let __t = (("general".to_string(), Some("custom".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("zeta".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("make_image".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("exp".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("garden".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("fortune".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("general".to_string(), Some("utility".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                ]);
-                __src
-                    .into_iter()
-                    .map(|__x| {
-                        let __t = (__x);
-                        (__t.0, Some(__t.1))
-                    })
-                    .collect::<Vec<(String, Option<String>)>>()
-            }),
-            ("admin".to_string(), {
-                let __src: Vec<(String, String)> = (vec![
-                    {
-                        let __t = (("support".to_string(), Some("moderation".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("support".to_string(), Some("roles".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("support".to_string(), Some("logs".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("support".to_string(), Some("boardnotify".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                    {
-                        let __t = (("support".to_string(), Some("sns".to_string())));
-                        (__t.0, Some(__t.1))
-                    },
-                ]);
-                __src
-                    .into_iter()
-                    .map(|__x| {
-                        let __t = (__x);
-                        (__t.0, Some(__t.1))
-                    })
-                    .collect::<Vec<(String, Option<String>)>>()
-            }),
+            (
+                "support".to_string(),
+                vec![
+                    ("general".to_string(), Some("survival".to_string())),
+                    ("support".to_string(), Some("automation".to_string())),
+                    ("support".to_string(), Some("notices".to_string())),
+                    ("support".to_string(), Some("analysis".to_string())),
+                ],
+            ),
+            (
+                "economy".to_string(),
+                vec![
+                    ("general".to_string(), Some("money".to_string())),
+                    ("general".to_string(), Some("trade_craft".to_string())),
+                    ("general".to_string(), Some("play".to_string())),
+                    ("general".to_string(), Some("rta".to_string())),
+                    ("general".to_string(), Some("boardnotify_rta".to_string())),
+                ],
+            ),
+            ("game".to_string(), vec![("game".to_string(), { None })]),
+            ("voice".to_string(), vec![("vc".to_string(), { None })]),
+            (
+                "fun".to_string(),
+                vec![
+                    ("general".to_string(), Some("custom".to_string())),
+                    ("general".to_string(), Some("zeta".to_string())),
+                    ("general".to_string(), Some("make_image".to_string())),
+                    ("general".to_string(), Some("exp".to_string())),
+                    ("general".to_string(), Some("garden".to_string())),
+                    ("general".to_string(), Some("fortune".to_string())),
+                    ("general".to_string(), Some("utility".to_string())),
+                ],
+            ),
+            (
+                "admin".to_string(),
+                vec![
+                    ("support".to_string(), Some("moderation".to_string())),
+                    ("support".to_string(), Some("roles".to_string())),
+                    ("support".to_string(), Some("logs".to_string())),
+                    ("support".to_string(), Some("boardnotify".to_string())),
+                    ("support".to_string(), Some("sns".to_string())),
+                ],
+            ),
         ])
     })
 }
@@ -4568,7 +4445,7 @@ pub fn panel_action_lines(category_id: String) -> Vec<String> {
             if spec.root != root {
                 continue;
             }
-            if genre.is_some() && spec.genre != genre {
+            if (genre.is_some() && spec.genre != genre) {
                 continue;
             }
             let mut route: String = String::new();
@@ -4720,7 +4597,7 @@ pub fn category_pages(catalog: &Value, category_id: String) -> Vec<__XlateEmbed>
     for line in lines {
         if __truthy(
             &({
-                let __v = (__xlate_index(&pages, -1 as i64)).clone();
+                let __v = (__xlate_index(&(pages), -1 as i64)).clone();
                 if !(__v).is_empty() {
                     serde_json::to_value(
                         &(size + ((line).chars().count() as i64) + 2 > PAGE_BUDGET),
@@ -4734,7 +4611,7 @@ pub fn category_pages(catalog: &Value, category_id: String) -> Vec<__XlateEmbed>
             pages.push(vec![]);
             size = ((header).chars().count() as i64);
         }
-        __xlate_index(&pages, -1 as i64).push(line.clone());
+        __xlate_index(&(pages), -1 as i64).push(line.clone());
         size += ((line).chars().count() as i64) + 2;
     }
     let mut embeds = vec![];
@@ -5090,7 +4967,7 @@ pub fn command_choices(catalog: &Value, current: String) -> Vec<__XlateChoice> {
         let mut rank: i64 = 0i64;
         if !(!(query).is_empty()) {
             rank = 0;
-        } else if key.to_lowercase().starts_with(&query) || name.startswith(bare) {
+        } else if (key.to_lowercase().starts_with(&query) || name.startswith(bare)) {
             rank = 0;
         } else if name.contains(&bare) {
             rank = 1;
@@ -5914,7 +5791,7 @@ impl HelpCog {
         .iter()
         .cloned()
         .collect::<Vec<_>>();
-        if self._cache.is_none() || self._cache[(0) as usize] != signature {
+        if (self._cache.is_none() || self._cache[(0) as usize] != signature) {
             self._cache = (
                 signature,
                 build_catalog(self.bot, { None }, { None }, { None }),

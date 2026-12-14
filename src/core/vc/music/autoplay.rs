@@ -1570,7 +1570,7 @@ impl AutoplayMixin {
         let mut state = self.get_state(guild_id);
         let mut requester_id = state.get("current_requester_id");
         let mut key = state.get("current_history_key");
-        if requester_id && key {
+        if (requester_id && key) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_1: Option<()> = None;
@@ -1671,7 +1671,7 @@ impl AutoplayMixin {
             return;
         }
         // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/autoplay.py:184:8)
-        let mut ctx_or_interaction = state.get("current_ctx") || state.get("current_interaction");
+        let mut ctx_or_interaction = (state.get("current_ctx") || state.get("current_interaction"));
         if ctx_or_interaction.is_some() {
             (self._send_message(ctx_or_interaction)).await;
         }
@@ -1679,7 +1679,7 @@ impl AutoplayMixin {
     }
     pub async fn maybe_autoplay_refill(&self, guild_id: i64) -> bool {
         let mut state = self.get_state(guild_id);
-        if !(state.get("autoplay_enabled")) || state.get("autoplay_stopped") {
+        if (!(state.get("autoplay_enabled")) || state.get("autoplay_stopped")) {
             return false;
         }
         if state.get("autoplay_auto_count", 0) >= MAX_CONSECUTIVE_AUTO {
@@ -1688,7 +1688,7 @@ impl AutoplayMixin {
         }
         let mut guild = self.bot.get_guild(guild_id);
         let mut vc = if guild { guild.voice_client } else { () };
-        if vc.is_none() || !(vc.is_connected()) {
+        if (vc.is_none() || !(vc.is_connected())) {
             return false;
         }
         let mut channel = getattr(vc, "channel", ());

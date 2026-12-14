@@ -9677,13 +9677,13 @@ impl InviteSettingsTest {
         .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (crate::core::support::server_assist::features::invites::__global__invites()
+                ((crate::core::support::server_assist::features::invites::__global__invites()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("1:abc")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:abc")))
-                    .clone()) as i128,
+                    .clone())
+                .get("1:abc")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:abc")))
+                .clone()) as i128,
             ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
@@ -9832,13 +9832,13 @@ impl InviteSettingsTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (crate::core::support::server_assist::features::invites::__global__invites()
+                ((crate::core::support::server_assist::features::invites::__global__invites()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("1:abc")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:abc")))
-                    .clone()) as i128,
+                    .clone())
+                .get("1:abc")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:abc")))
+                .clone()) as i128,
             ),
             __XlatePyVal::Int((5) as i128),
             self.__base.long_message,
@@ -9966,13 +9966,13 @@ impl InviteSettingsTest {
         .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (crate::core::support::server_assist::features::invites::__global__invites()
+                ((crate::core::support::server_assist::features::invites::__global__invites()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("1:new")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:new")))
-                    .clone()) as i128,
+                    .clone())
+                .get("1:new")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:new")))
+                .clone()) as i128,
             ),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,

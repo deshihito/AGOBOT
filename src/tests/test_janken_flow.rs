@@ -8054,7 +8054,7 @@ impl JankenFlowTest {
     }
     pub async fn hand_view(&mut self, round_no: i64) -> (Value, Value) {
         while true {
-            let mut g = __get(&self.cog.games, self.channel.id);
+            let mut g = (__get(&self.cog.games, self.channel.id)).clone();
             if __truthy(
                 &({
                     let __v = (g).clone();
@@ -8080,13 +8080,13 @@ impl JankenFlowTest {
                             }
                         }
                     } else {
-                        (__v).clone()
+                        __v
                     }
                 }),
             ) {
                 return (
-                    (g).clone(),
-                    __xlate_index(&self.channel.sent, -1 as i64)
+                    g,
+                    __xlate_index(&(self.channel.sent), -1 as i64)
                         .get("view")
                         .cloned()
                         .unwrap_or(serde_json::Value::Null),

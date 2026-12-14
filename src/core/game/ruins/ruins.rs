@@ -2119,8 +2119,7 @@ impl RuinsGame {
                 __str_of(&(value)),
                 self.seen_hazards.get(&value).cloned().unwrap_or(0) + 1,
             );
-            if self
-                .seen_hazards
+            if (self.seen_hazards)
                 .get(&value)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value)))
                 .clone()
@@ -2132,7 +2131,7 @@ impl RuinsGame {
                     .map(|uid| {
                         (
                             (*uid),
-                            self.carrying
+                            (self.carrying)
                                 .get(&(*uid))
                                 .unwrap_or_else(|| {
                                     __xlate_raise("KeyError", format!("{:?}", (*uid)))
@@ -2174,7 +2173,7 @@ impl RuinsGame {
         (self.last_event).unwrap()
     }
     pub fn decide(&mut self, user_id: i64, go_further: bool) -> bool {
-        if self.phase.as_str() != "decide" || !self.in_ruin.contains(&user_id) {
+        if (self.phase.as_str() != "decide" || !self.in_ruin.contains(&user_id)) {
             return false;
         }
         self.decisions.insert(user_id, go_further);
@@ -2209,8 +2208,7 @@ impl RuinsGame {
             let (mut share, mut rest) =
                 __xlate_divmod_i64(self.path_gems, ((leavers).len() as i64));
             for uid in leavers {
-                let mut total = self
-                    .carrying
+                let mut total = (self.carrying)
                     .get(&uid)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                     .clone()

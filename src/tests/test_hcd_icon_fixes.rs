@@ -5989,12 +5989,12 @@ impl IconUnificationTest {
                 .enumerate()
                 .map(|(__i, __x)| (__i as i64 + 1, __x))
             {
-                if line.contains(&"⚠")
+                if (line.contains(&"⚠")
                     && !({
                         let __t = (ALLOWED_MARKERS);
                         vec![__t.0.clone()].into_iter()
                     }
-                    .any(|m| line.contains(&(*m))))
+                    .any(|m| line.contains(&(*m)))))
                 {
                     offenders.push(format!("{}:{}", rel, lineno));
                 }

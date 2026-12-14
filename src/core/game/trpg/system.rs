@@ -2042,7 +2042,7 @@ pub fn success_level(roll: i64, effective: i64, require_hard: bool) -> String {
     let mut level: String = String::new();
     if roll == 1 {
         level = "critical".to_string();
-    } else if roll >= 96 && roll > effective {
+    } else if (roll >= 96 && roll > effective) {
         level = "fumble".to_string();
     } else if roll <= __floordiv(effective, 5) {
         level = "hard".to_string();
@@ -2051,7 +2051,7 @@ pub fn success_level(roll: i64, effective: i64, require_hard: bool) -> String {
     } else {
         level = "failure".to_string();
     }
-    if require_hard && level.as_str() == "success" {
+    if (require_hard && level.as_str() == "success") {
         level = "failure".to_string();
     }
     level
@@ -2196,7 +2196,7 @@ pub fn create_character(
                 __str_of(&(skill)),
                 std::cmp::min(
                     SKILL_CAP,
-                    skills
+                    (skills)
                         .get(&skill)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", skill)))
                         .clone()
@@ -2211,7 +2211,7 @@ pub fn create_character(
                 skill,
                 std::cmp::min(
                     SKILL_CAP,
-                    skills
+                    (skills)
                         .get(&skill)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", skill)))
                         .clone()

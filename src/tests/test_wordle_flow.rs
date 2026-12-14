@@ -6599,7 +6599,7 @@ impl ScoreTest {
             __XlatePyVal::Bool(
                 (w.ANSWERS
                     .iter()
-                    .all(|a| __len(&(*a)) == 5 && (*a).isalpha() && (*a).islower())),
+                    .all(|a| (__len(&(*a)) == 5 && (*a).isalpha() && (*a).islower()))),
             ),
             self.__base.long_message,
             None,
@@ -7198,7 +7198,7 @@ impl RealMessage {
         self.edits.push(kwargs.clone());
         if kwargs.contains_key("view") {
             self.rendered = Some(
-                kwargs
+                (kwargs)
                     .get("view")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view")))
                     .clone(),

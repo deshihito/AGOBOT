@@ -3088,12 +3088,12 @@ pub fn _fast_html_display_name(filename: String) -> String {
 }
 
 pub fn fast_html_cdn_url_ok(url: &Value) -> bool {
-    (url.is_string())
+    ((url.is_string())
         && url
             .as_str()
             .unwrap()
             .to_string()
-            .starts_with(&FAST_HTML_CDN_PREFIXES)
+            .starts_with(&FAST_HTML_CDN_PREFIXES))
 }
 
 pub fn _b64url_encode(raw: Vec<u8>) -> String {

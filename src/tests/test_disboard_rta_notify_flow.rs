@@ -10070,7 +10070,10 @@ impl FakeTable {
                                 serde_json::to_value(
                                     &(__xlate_value_compare(
                                         "==",
-                                        &__xlate_index(&val.as_array().unwrap().clone(), 0 as i64),
+                                        &__xlate_index(
+                                            &(val.as_array().unwrap().clone()),
+                                            0 as i64,
+                                        ),
                                         &serde_json::to_value(&("__in__")).unwrap(),
                                     )),
                                 )
@@ -10085,7 +10088,7 @@ impl FakeTable {
                 }),
             ) {
                 if !{
-                    let __v = (__xlate_index(&val.as_array().unwrap().clone(), 1 as i64));
+                    let __v = (__xlate_index(&(val.as_array().unwrap().clone()), 1 as i64));
                     let mut __items: Vec<Value> = Vec::new();
                     if let Some(__o) = __v.as_object() {
                         __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -10115,7 +10118,10 @@ impl FakeTable {
                                 serde_json::to_value(
                                     &(__xlate_value_compare(
                                         "==",
-                                        &__xlate_index(&val.as_array().unwrap().clone(), 0 as i64),
+                                        &__xlate_index(
+                                            &(val.as_array().unwrap().clone()),
+                                            0 as i64,
+                                        ),
                                         &serde_json::to_value(&("__lt__")).unwrap(),
                                     )),
                                 )
@@ -10133,7 +10139,7 @@ impl FakeTable {
                     let _ = (());
                     serde_json::Value::Null
                 }) && __str_of(&__get(&row, col))
-                    < __str_of(&__xlate_index(&val.as_array().unwrap().clone(), 1 as i64)))
+                    < __str_of(&__xlate_index(&(val.as_array().unwrap().clone()), 1 as i64)))
                 {
                     return false;
                 }
@@ -10217,7 +10223,7 @@ impl FakeTable {
                 }
                 __items.into_iter()
             } {
-                if keys
+                if (keys
                     && keys.into_iter().all(|k| {
                         __str_of(&__get(&row, (*k)))
                             == __str_of(&match &(self._values) {
@@ -10227,7 +10233,7 @@ impl FakeTable {
                                     "'NoneType' object has no attribute 'get'".to_string(),
                                 ),
                             })
-                    })
+                    }))
                 {
                     if !(self._ignore) {
                         {
@@ -10655,7 +10661,7 @@ impl NotifyFlowTest {
             __XlatePyVal::Bool(
                 (titles
                     .iter()
-                    .any(|t| __truthy(&(*t)) && (*t).endswith("できます"))),
+                    .any(|t| (__truthy(&(*t)) && (*t).endswith("できます")))),
             ),
             self.__base.long_message,
             Some(format!(
@@ -10743,7 +10749,7 @@ impl NotifyFlowTest {
         __xlate_assert_in(
             __XlatePyVal::Str((kind).to_string()),
             __xlate_py_from_json(
-                &(__xlate_index(&rta, 0 as i64)
+                &((__xlate_index(&(rta), 0 as i64))
                     .get("embed")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
                     .clone()
@@ -11024,7 +11030,7 @@ impl ReconcileRestoreTest {
             __XlatePyVal::Bool(
                 (titles
                     .iter()
-                    .any(|t| __truthy(&(*t)) && (*t).endswith("できます"))),
+                    .any(|t| (__truthy(&(*t)) && (*t).endswith("できます")))),
             ),
             self.__base.long_message,
             Some(format!(

@@ -8206,7 +8206,7 @@ impl SelectMenuTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (__xlate_index(&view.selects, 0 as i64)
+                (__xlate_index(&(view.selects), 0 as i64)
                     .options
                     .into_iter()
                     .all(|option| (*option).label.endswith("番"))),

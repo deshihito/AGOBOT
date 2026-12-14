@@ -156,16 +156,16 @@ pub fn repo_root() -> PathBuf {
         .map(|__p| __p.to_path_buf())
         .collect::<Vec<std::path::PathBuf>>()
     {
-        if anc.join("font.ttf").is_file() && anc.join("assets").join("fonts").is_dir() {
+        if (anc.join("font.ttf").is_file() && anc.join("assets").join("fonts").is_dir()) {
             return anc;
         }
     }
     __xlate_index(
-        &here
+        &(here
             .ancestors()
             .skip(1)
             .map(|__p| __p.to_path_buf())
-            .collect::<Vec<std::path::PathBuf>>(),
+            .collect::<Vec<std::path::PathBuf>>()),
         1 as i64,
     )
 }

@@ -3882,13 +3882,13 @@ pub fn reset_state() {
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    let mut emojis = __get(&raw, "emojis");
+    let mut emojis = (__get(&raw, "emojis")).clone();
     let mut cleaned = vec![];
     if (emojis.is_array()) {
         for emoji in emojis.as_array().unwrap().clone() {
-            if (emoji.is_string())
+            if ((emoji.is_string())
                 && !(emoji.as_str().unwrap().to_string().trim().to_string()).is_empty()
-                && !cleaned.contains(&(emoji.as_str().unwrap().to_string()))
+                && !cleaned.contains(&(emoji.as_str().unwrap().to_string())))
             {
                 cleaned.push(emoji.as_str().unwrap().to_string().trim().to_string());
             }
@@ -4055,7 +4055,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .as_i64()
         .unwrap(),
     );
-    if !(__truthy(
+    if (!(__truthy(
         &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
@@ -4075,7 +4075,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             .get("emojis")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emojis")))
             .clone()),
-    )) {
+    ))) {
         return;
     }
     let mut author = message
@@ -4105,7 +4105,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .get("channel")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is", &channel, &{
+    if (__xlate_value_compare("is", &channel, &{
         let _ = (());
         serde_json::Value::Null
     }) || __xlate_value_compare(
@@ -4118,7 +4118,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             .get("channel_id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
             .clone(),
-    ) {
+    )) {
         return;
     }
     let mut me = guild
@@ -4196,10 +4196,10 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .get("id")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is-not", &message_id, &{
+    if (__xlate_value_compare("is-not", &message_id, &{
         let _ = (());
         serde_json::Value::Null
-    }) && !(_remember((message_id).as_i64().unwrap()))
+    }) && !(_remember((message_id).as_i64().unwrap())))
     {
         return;
     }

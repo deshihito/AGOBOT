@@ -2130,7 +2130,19 @@ impl YotsubaGame {
         let mut pool = __this
             .players
             .iter()
-            .map(|uid| ((*uid), __this.boards[(*uid) as usize]))
+            .map(|uid| {
+                (
+                    (*uid),
+                    ((__this.boards)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((*uid) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+                )
+            })
             .collect::<Vec<_>>()
             + vec![(
                 (),
@@ -2163,11 +2175,11 @@ impl YotsubaGame {
         __this
     }
     pub fn submit_hints(&mut self, user_id: i64, hints: Vec<String>) -> bool {
-        if __xlate_value_compare(
+        if (__xlate_value_compare(
             "not-in",
             &serde_json::to_value(&(user_id)).unwrap(),
             &(self.boards).unwrap_or(serde_json::Value::Null),
-        ) || self.hints.contains_key(&user_id)
+        ) || self.hints.contains_key(&user_id))
         {
             return false;
         }
@@ -2186,7 +2198,7 @@ impl YotsubaGame {
                 .to_string()
             })
             .collect::<Vec<_>>();
-        if ((cleaned).len() as i64) != 4 || cleaned.iter().any(|h| !(!(*h).is_empty())) {
+        if (((cleaned).len() as i64) != 4 || cleaned.iter().any(|h| !(!(*h).is_empty()))) {
             return false;
         }
         if cleaned.iter().any(|h| {
@@ -2207,9 +2219,14 @@ impl YotsubaGame {
             return { None };
         }
         Some(
-            (self.solve_order[(self.solve_index) as usize])
-                .as_i64()
-                .unwrap(),
+            (((self.solve_order)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((self.solve_index) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone())
+            .as_i64()
+            .unwrap(),
         )
     }
     pub fn finished(&mut self) -> bool {
@@ -2225,10 +2242,11 @@ impl YotsubaGame {
     }
     pub fn place(&mut self, solver_id: i64, card_index: i64, rotation: i64) -> Option<Value> {
         let mut owner = self.current_board_owner();
-        if owner.is_none() || solver_id == owner.unwrap() || !self.players.contains(&(solver_id)) {
+        if (owner.is_none() || solver_id == owner.unwrap() || !self.players.contains(&(solver_id)))
+        {
             return { None };
         }
-        if !self.available_cards().contains(&(card_index))
+        if (!self.available_cards().contains(&(card_index))
             || !{
                 let __in_lhs = rotation;
                 let __in_t = (0, 1, 2, 3);
@@ -2236,7 +2254,7 @@ impl YotsubaGame {
                     || __in_t.1 == __in_lhs
                     || __in_t.2 == __in_lhs
                     || __in_t.3 == __in_lhs
-            }
+            })
         {
             return { None };
         }
@@ -2267,12 +2285,17 @@ impl YotsubaGame {
                 ),
                 (
                     ("card_owner").to_string(),
-                    ((self.pool[(card_index) as usize])
-                        .get((0) as usize)
+                    ((((self.pool).as_ref().expect("NoneType is not subscriptable"))
+                        .get((card_index) as usize)
                         .unwrap_or_else(|| {
                             __xlate_raise("IndexError", "list index out of range".to_string())
                         })
                         .clone())
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
                     .clone(),
                 ),
             ]
@@ -2289,13 +2312,17 @@ impl YotsubaGame {
         if !self.placements.contains_key(&owner.unwrap()) {
             return 0;
         }
-        let (mut card_index, mut rotation) = self
-            .placements
+        let (mut card_index, mut rotation) = (self.placements)
             .get(&owner.unwrap())
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner.unwrap())))
             .clone();
         let (mut card_owner, mut card_words) = {
-            let __seq = &(self.pool[(card_index) as usize]);
+            let __seq = &(((self.pool).as_ref().expect("NoneType is not subscriptable"))
+                .get((card_index) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone());
             (
                 __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
                 __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),
@@ -2314,12 +2341,19 @@ impl YotsubaGame {
             .iter()
             .filter(|i| {
                 placed[(**i) as usize]
-                    == (self.boards[(owner) as usize])
-                        .get((**i) as usize)
-                        .unwrap_or_else(|| {
-                            __xlate_raise("IndexError", "list index out of range".to_string())
-                        })
-                        .clone()
+                    == (((self.boards)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((owner) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                    .get((**i) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
             })
             .count() as i64
     }

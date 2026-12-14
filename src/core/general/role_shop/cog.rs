@@ -2720,14 +2720,15 @@ pub fn role_shop_rows(snapshot: &Value) -> Vec<crate::core::economy_image::Panel
         __items.into_iter()
     } {
         let mut sub = "";
-        let mut until = __get(
+        let mut until = (__get(
             &grants,
             (product)
                 .get("role_id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_id")))
                 .clone(),
-        );
-        if __xlate_value_compare("is-not", &(until).clone(), &{
+        ))
+        .clone();
+        if __xlate_value_compare("is-not", &until, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -3147,7 +3148,7 @@ impl RoleShopCog {
                     }
                 }
             }
-            if member.is_some() && role.is_some() && member.roles.contains(&role) {
+            if (member.is_some() && role.is_some() && member.roles.contains(&role)) {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_14: Option<i64> = None;

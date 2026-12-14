@@ -7591,8 +7591,7 @@ impl DeckTest {
             __xlate_py_builtin(
                 "len",
                 vec![__XlatePyVal::List(
-                    (HanabiGame::new(vec![1, 2], Some(__XlateRandom::new_seeded(1)))
-                        .hands
+                    ((HanabiGame::new(vec![1, 2], Some(__XlateRandom::new_seeded(1))).hands)
                         .get(&1)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                         .clone())
@@ -7615,8 +7614,7 @@ impl DeckTest {
             __xlate_py_builtin(
                 "len",
                 vec![__XlatePyVal::List(
-                    (HanabiGame::new(vec![1, 2, 3, 4], Some(__XlateRandom::new_seeded(1)))
-                        .hands
+                    ((HanabiGame::new(vec![1, 2, 3, 4], Some(__XlateRandom::new_seeded(1))).hands)
                         .get(&1)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                         .clone())
@@ -7792,12 +7790,12 @@ impl HanabiFlowTest {
                         __xlate_value_compare(
                             "==",
                             &(__xlate_index(
-                                &g.knowledge
+                                &((g.knowledge)
                                     .get(&20)
                                     .unwrap_or_else(|| {
                                         __xlate_raise("KeyError", format!("{:?}", 20))
                                     })
-                                    .clone(),
+                                    .clone()),
                                 i as i64,
                             ))
                             .get("number")
@@ -7819,7 +7817,7 @@ impl HanabiFlowTest {
             let __v = __xlate_py_subscript(
                 __xlate_py_subscript(
                     __XlatePyVal::List(
-                        (g.knowledge
+                        ((g.knowledge)
                             .get(&20)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 20)))
                             .clone())
@@ -7883,7 +7881,7 @@ impl HanabiFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (g.piles
+                ((g.piles)
                     .get("赤")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "赤")))
                     .clone()) as i128,
@@ -7949,7 +7947,7 @@ impl HanabiFlowTest {
         let mut g = rigged_game();
         for _ in 0..3 {
             let mut actor = g.current();
-            g.hands
+            (g.hands)
                 .get(&actor)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
                 .clone()[0 as usize] = ("青".to_string(), 5);

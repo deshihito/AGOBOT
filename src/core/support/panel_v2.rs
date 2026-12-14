@@ -3958,7 +3958,7 @@ pub fn build_rows(items: Vec<__XlateUiItem>) -> Vec<Vec<__XlateUiItem>> {
     }
     .iter()
     .map(|r| {
-        explicit
+        (explicit)
             .get(&(*r))
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*r))))
             .clone()
@@ -4046,7 +4046,7 @@ impl PanelLayoutView {
         } else {
             let mut own_timeout = getattr(r#type(panel), "on_timeout", ());
             let mut has_own_timeout =
-                own_timeout.is_some() && own_timeout != discord.ui.View.on_timeout;
+                (own_timeout.is_some() && own_timeout != discord.ui.View.on_timeout);
             __this._delete_message_on_timeout = !(has_own_timeout);
         }
         __this._tracked_message = ();

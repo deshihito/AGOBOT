@@ -5050,7 +5050,7 @@ impl CardSelect {
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/game/uno/cog.py:198:4)
     pub async fn process_card_effect(&self, card: String, base_msg: String) {
         let mut current_player_id =
-            __xlate_index(&self.game.players, self.game.current_player_idx as i64);
+            __xlate_index(&(self.game.players), self.game.current_player_idx as i64);
         if __len(
             &(self.game.hands)
                 .get((current_player_id).as_str().unwrap_or(""))
@@ -5068,7 +5068,7 @@ impl CardSelect {
         let mut next_msg = "";
         if card.contains("Skip") {
             let mut skipped_player =
-                __xlate_index(&self.game.players, self.game.next_turn_idx(1) as i64);
+                __xlate_index(&(self.game.players), self.game.next_turn_idx(1) as i64);
             next_msg = format!(
                 "\n[!] <@{}> さんのターンがスキップされました！",
                 __str_of(&skipped_player)
@@ -5077,7 +5077,7 @@ impl CardSelect {
         } else if card.contains("Reverse") {
             if ((self.game.players).len() as i64) == 2 {
                 let mut skipped_player =
-                    __xlate_index(&self.game.players, self.game.next_turn_idx(1) as i64);
+                    __xlate_index(&(self.game.players), self.game.next_turn_idx(1) as i64);
                 next_msg = format!(
                     "\n[<->] 2人プレイのため、<@{}> さんのターンがスキップされました！",
                     __str_of(&skipped_player)
@@ -5311,11 +5311,11 @@ impl Uno {
         let mut channel =
             todo!("UNIMPLEMENTED: discord transport method .get_channel() is unsupported");
         let mut guild = getattr(channel, "guild", ());
-        if __xlate_value_compare(
+        if (__xlate_value_compare(
             "in",
             &serde_json::to_value(&(channel_id)).unwrap(),
             &self.games,
-        ) && guild.is_some()
+        ) && guild.is_some())
         {
             (crate::core::game::hub::party_ranking::shared().record_win(
                 guild.id,

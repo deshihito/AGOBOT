@@ -2976,18 +2976,9 @@ pub fn _draw_tree(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, mature: b
     let mut r = if mature { 52 } else { 34 };
     let mut cy = top_y - r + 14;
     let mut offsets = vec![
-        {
-            let __t = (((-r as f64) * 0.7, 6.0));
-            (__t.0, ((__t.1) as f64))
-        },
-        {
-            let __t = (((r as f64) * 0.7, 6.0));
-            (__t.0, ((__t.1) as f64))
-        },
-        {
-            let __t = ((0.0, (-r as f64) * 0.55));
-            (((__t.0) as f64), __t.1)
-        },
+        ((-r as f64) * 0.7, 6.0),
+        ((r as f64) * 0.7, 6.0),
+        (0.0, (-r as f64) * 0.55),
         ((-r as f64) * 0.35, (-r as f64) * 0.2),
         ((r as f64) * 0.35, (-r as f64) * 0.2),
     ];
@@ -3122,7 +3113,7 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
         }
         .map(|f| {
             __xlate_index(
-                &points,
+                &(points),
                 std::cmp::min(
                     ((points).len() as i64) - 1,
                     (((((points).len() as i64) as f64) * f) as i64),
@@ -3135,14 +3126,14 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
         None,
     );
     anchors.extend(vec![(
-        (__xlate_index(&points, -1 as i64)).0,
-        (__xlate_index(&points, -1 as i64)).1,
+        (__xlate_index(&(points), -1 as i64)).0,
+        (__xlate_index(&(points), -1 as i64)).1,
     )]);
     let mut seen: Vec<(f64, f64)> = Vec::<(f64, f64)>::new();
     for (ax, ay) in anchors {
         if seen
             .iter()
-            .any(|(sx, sy)| (ax - sx).abs() < 12 && (ay - sy).abs() < 8)
+            .any(|(sx, sy)| ((ax - sx).abs() < 12 && (ay - sy).abs() < 8))
         {
             continue;
         }
@@ -3158,14 +3149,14 @@ pub fn _pot_label(plant: Option<Value>, now: i64) -> String {
     }
     let mut status =
         crate::core::general::garden::garden::plant_status(&(plant.clone().unwrap()), now);
-    if __xlate_value_compare(
+    if (__xlate_value_compare(
         "==",
         &(plant.clone().unwrap())
             .get("species")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
             .clone(),
         &serde_json::to_value(&("bonsai")).unwrap(),
-    ) && status.stage == crate::core::general::garden::garden::STAGE_MATURE
+    ) && status.stage == crate::core::general::garden::garden::STAGE_MATURE)
     {
         return format!("盆栽（{}）・{}", status.r#trait, status.form_band);
     }
@@ -3202,7 +3193,7 @@ pub fn render_garden_png(pots: Vec<Option<Value>>, now: i64) -> Vec<u8> {
     for index in 0..crate::core::general::garden::garden::POT_COUNT {
         let mut cx = __data_CELL() * index + __floordiv(__data_CELL(), 2);
         let mut plant = if index < ((pots).len() as i64) {
-            __xlate_index(&pots, index as i64)
+            __xlate_index(&(pots), index as i64)
         } else {
             {
                 let _ = (());

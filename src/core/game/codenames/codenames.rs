@@ -2229,17 +2229,17 @@ impl CodenamesGame {
             .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
             .collect::<Vec<_>>()
             .into_iter()
-            .filter(|(i, k)| k == team && !(__xlate_index(&self.revealed, i as i64)))
+            .filter(|(i, k)| (k == team && !(__xlate_index(&(self.revealed), i as i64))))
             .count() as i64
     }
     pub fn give_hint(&mut self, team: String, word: String, count: i64) {
-        if self.phase.as_str() != "hint" || team != self.turn {
+        if (self.phase.as_str() != "hint" || team != self.turn) {
             __xlate_raise(
                 "ValueError",
                 format!("{}", "今はヒントを出せる状態ではありません"),
             );
         }
-        if !(!(word).is_empty()) || !(!(word.trim().to_string()).is_empty()) {
+        if (!(!(word).is_empty()) || !(!(word.trim().to_string()).is_empty())) {
             __xlate_raise(
                 "ValueError",
                 format!("{}", "ヒントの単語を入力してください"),
@@ -2255,7 +2255,7 @@ impl CodenamesGame {
                 format!("{}", "盤面にある単語そのものはヒントにできません"),
             );
         }
-        if count < 0 || count > 9 {
+        if (count < 0 || count > 9) {
             __xlate_raise("ValueError", format!("{}", "個数は0〜9です"));
         }
         self.phase = "guess".to_string();
@@ -2263,25 +2263,39 @@ impl CodenamesGame {
         self.last_hint = (word.trim().to_string(), count);
     }
     pub fn guess(&mut self, team: String, index: i64) -> Value {
-        if self.phase.as_str() != "guess" || team != self.turn {
+        if (self.phase.as_str() != "guess" || team != self.turn) {
             __xlate_raise("ValueError", format!("{}", "今は選べる状態ではありません"));
         }
-        if !({
+        if (!({
             let __cmp_0 = index;
             (0 <= __cmp_0) && (__cmp_0 < BOARD_SIZE)
-        }) || __xlate_index(&self.revealed, index as i64)
+        }) || __xlate_index(&(self.revealed), index as i64))
         {
             __xlate_raise("ValueError", format!("{}", "その単語は選べません"));
         }
         self.revealed[index as usize] = true;
-        let mut kind = self.key[(index) as usize];
+        let mut kind = ((self.key).as_ref().expect("NoneType is not subscriptable"))
+            .get((index) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
         let mut event = serde_json::Value::Object(
             vec![
                 (
                     ("index").to_string(),
                     serde_json::to_value(&(index)).unwrap(),
                 ),
-                (("word").to_string(), (self.words[(index) as usize]).clone()),
+                (
+                    ("word").to_string(),
+                    (((self.words)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((index) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                    .clone(),
+                ),
                 (("kind").to_string(), (kind).clone()),
                 (
                     ("turn_end").to_string(),
@@ -2321,12 +2335,13 @@ impl CodenamesGame {
         event
     }
     pub fn pass_turn(&mut self, team: String) {
-        if self.phase.as_str() != "guess" || team != self.turn {
+        if (self.phase.as_str() != "guess" || team != self.turn) {
             __xlate_raise("ValueError", format!("{}", "今はパスできません"));
         }
         self._end_turn(&(serde_json::Value::Object(vec![].into_iter().collect())));
     }
-    pub fn _end_turn(&mut self, mut event: &Value) {
+    pub fn _end_turn(&mut self, event: &Value) {
+        let mut event = event.clone();
         self.turn = other_team(self.turn);
         self.phase = "hint".to_string();
         self.guesses_left = 0;

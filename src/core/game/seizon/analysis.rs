@@ -1812,7 +1812,7 @@ pub const _BAR: (i64, i64, i64) = (46, 160, 113);
 pub const _BAR_PEAK: (i64, i64, i64) = (241, 196, 15);
 
 pub fn _record_dt(record: &Value) -> Option<__XlateDatetime> {
-    let mut raw = __get(&record, "detected_at");
+    let mut raw = (__get(&record, "detected_at")).clone();
     if (raw.is_string()) {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (dt) escape into enclosing scope (core/game/seizon/analysis.py:45:8)
         return if dt.tzinfo { dt } else { dt.replace() };
@@ -1904,12 +1904,12 @@ pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Opti
     let mut total = 0;
     for record in records {
         let mut dt = _record_dt(&(record));
-        if dt.is_none() || dt.clone().unwrap() > now {
+        if (dt.is_none() || dt.clone().unwrap() > now) {
             continue;
         }
         let mut local = dt.clone().unwrap().astimezone(__data_JST());
         let mut day = local.date();
-        if day < start || day > end {
+        if (day < start || day > end) {
             continue;
         }
         let mut counts = daily
@@ -1925,7 +1925,7 @@ pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Opti
                     .collect::<Vec<_>>()
             })
             .clone();
-        __xlate_index(&counts, local.hour as i64) += 1;
+        __xlate_index(&(counts), local.hour as i64) += 1;
         total += 1;
     }
     let mut days = ((daily).len() as i64);
@@ -1943,7 +1943,7 @@ pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Opti
                     .cloned()
                     .collect::<Vec<_>>()
                     .iter()
-                    .map(|counts| __xlate_index(&counts, hour as i64))
+                    .map(|counts| __xlate_index(&(counts), hour as i64))
                     .sum::<i64>() as f64),
                 (days as f64),
             )

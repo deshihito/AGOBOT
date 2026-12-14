@@ -2992,12 +2992,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             2 as i64,
         )
     })
@@ -3009,7 +3009,7 @@ pub fn __data_SECRET_PATTERNS() -> &'static Vec<__XlatePattern> {
 }
 
 pub fn project_repos(project: &Value) -> Vec<String> {
-    let mut raw = __get(&project, "github_repos");
+    let mut raw = (__get(&project, "github_repos")).clone();
     if __truthy(&(raw)) {
         {
             __xlate_install_exc_hook();
@@ -3238,7 +3238,7 @@ pub fn _http_json(
                                             return Some((
                                                 exc.code,
                                                 serde_json::from_str::<serde_json::Value>(
-                                                    &raw || !("{}").is_empty(),
+                                                    &(raw || !("{}").is_empty()),
                                                 )
                                                 .unwrap(),
                                             ));
@@ -3545,10 +3545,10 @@ impl WebApp {
         for full in project_repos(project) {
             by_name
                 .entry(__xlate_index(
-                    &full
+                    &(full
                         .split(&"/")
                         .map(|__s| __s.to_string())
-                        .collect::<Vec<String>>(),
+                        .collect::<Vec<String>>()),
                     -1 as i64,
                 ))
                 .or_insert(full)
@@ -3644,7 +3644,12 @@ impl WebApp {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "project_id")))
                 .clone()),
         ));
-        let mut workspace = std::path::PathBuf::from(project["workspace"]);
+        let mut workspace = std::path::PathBuf::from(
+            ((project).as_ref().expect("NoneType is not subscriptable"))
+                .get("workspace")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "workspace")))
+                .clone(),
+        );
         let mut job_dir = self.data.join("jobs").join(
             (job)
                 .get("id")
@@ -3977,7 +3982,15 @@ impl WebApp {
                     serde_json::to_value(
                         &(format!(
                             "web-{}-{}",
-                            __str_of(&project["id"]),
+                            __str_of(
+                                &((project).as_ref().expect("NoneType is not subscriptable"))
+                                    .get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
                             __str_of(
                                 &(job)
                                     .get("profile")
@@ -4295,7 +4308,7 @@ impl WebApp {
                                 if !par_cache.contains_key(&pid) {
                                     par_cache.insert(pid, self._project_parallel_ok(pid));
                                 }
-                                par_cache
+                                (par_cache)
                                     .get(&pid)
                                     .unwrap_or_else(|| {
                                         __xlate_raise("KeyError", format!("{:?}", pid))
@@ -4577,7 +4590,7 @@ impl WebApp {
         }
         for diff in diffs {
             for ln in __xlate_splitlines(&diff) {
-                if ln.starts_with(&"+") && !(ln.starts_with(&"+++")) {
+                if (ln.starts_with(&"+") && !(ln.starts_with(&"+++"))) {
                     for pat in __data_SECRET_PATTERNS() {
                         if (pat.search(&ln)).as_ref().is_some_and(|__x| true) {
                             __xlate_raise(
@@ -4772,15 +4785,15 @@ impl WebApp {
                     }
                 }),
             ) {
-                pr = __xlate_index(&prs.as_array().unwrap().clone(), 0 as i64);
+                pr = __xlate_index(&(prs.as_array().unwrap().clone()), 0 as i64);
                 code = 200;
             }
         }
-        if !{
+        if (!{
             let __in_lhs = code;
             let __in_t = (200, 201);
             __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
-        } || !(__truthy(&(__get(&pr, "html_url"))))
+        } || !(__truthy(&(__get(&pr, "html_url")))))
         {
             __xlate_raise(
                 "ValueError",
@@ -4804,7 +4817,7 @@ impl WebApp {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "project_id")))
                 .clone()),
         ));
-        if !((project).as_ref().is_some_and(|__x| __truthy(__x)))
+        if (!((project).as_ref().is_some_and(|__x| __truthy(__x)))
             || __xlate_value_compare(
                 "!=",
                 &(project.clone().unwrap())
@@ -4815,7 +4828,7 @@ impl WebApp {
                     .get("id")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
                     .clone(),
-            )
+            ))
         {
             __xlate_raise("ValueError", format!("{}", "project not found"));
         }
@@ -4956,7 +4969,7 @@ impl WebApp {
             HashMap::from([
                 (
                     "pr_url".to_string(),
-                    serde_json::to_value(&(__xlate_index(&pr_urls, 0 as i64))).unwrap(),
+                    serde_json::to_value(&(__xlate_index(&(pr_urls), 0 as i64))).unwrap(),
                 ),
                 (
                     "pr_urls".to_string(),
@@ -4968,7 +4981,7 @@ impl WebApp {
             vec![
                 (
                     ("pr_url").to_string(),
-                    serde_json::to_value(&(__xlate_index(&pr_urls, 0 as i64))).unwrap(),
+                    serde_json::to_value(&(__xlate_index(&(pr_urls), 0 as i64))).unwrap(),
                 ),
                 (
                     ("pr_urls").to_string(),
@@ -5072,11 +5085,26 @@ impl WebApp {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "access_token")))
             .clone();
         let mut branch = {
-            let __v = (job["branch"]).clone();
+            let __v = (((job).as_ref().expect("NoneType is not subscriptable"))
+                .get("branch")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "branch")))
+                .clone())
+            .clone();
             if __truthy(&(__v)) {
                 __v
             } else {
-                serde_json::to_value(&(format!("harness/{}", __str_of(&job["id"])))).unwrap()
+                serde_json::to_value(
+                    &(format!(
+                        "harness/{}",
+                        __str_of(
+                            &((job).as_ref().expect("NoneType is not subscriptable"))
+                                .get("id")
+                                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                                .clone()
+                        )
+                    )),
+                )
+                .unwrap()
             }
         };
         let mut units = self
@@ -5095,12 +5123,12 @@ impl WebApp {
             })
             .map(|u| (*u).clone())
             .collect::<Vec<_>>();
-        let mut want = __get(&payload, "repo");
+        let mut want = (__get(&payload, "repo")).clone();
         if __truthy(&(want)) {
             units = units
                 .iter()
                 .filter(|u| {
-                    __xlate_value_compare(
+                    (__xlate_value_compare(
                         "==",
                         &(**u)
                             .get("dir")
@@ -5109,7 +5137,7 @@ impl WebApp {
                             .get("name")
                             .cloned()
                             .unwrap_or(serde_json::Value::Null),
-                        &(want).clone(),
+                        &want,
                     ) || {
                         let __v = ((**u)
                             .get("full")
@@ -5123,7 +5151,7 @@ impl WebApp {
                         }
                     }
                     .split("/")[(-1) as usize]
-                        == want
+                        == want)
                 })
                 .map(|u| (*u).clone())
                 .collect::<Vec<_>>();
@@ -5166,7 +5194,15 @@ impl WebApp {
                                         &(format!(
                                             "AGO CODE HARNESS: {}",
                                             __str_of(&__xlate_slice_value(
-                                                &job["task"],
+                                                &((job)
+                                                    .as_ref()
+                                                    .expect("NoneType is not subscriptable"))
+                                                .get("task")
+                                                .unwrap_or_else(|| __xlate_raise(
+                                                    "KeyError",
+                                                    format!("'{}'", "task")
+                                                ))
+                                                .clone(),
                                                 None,
                                                 Some(60 as i64),
                                                 None
@@ -5198,7 +5234,12 @@ impl WebApp {
                                     if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
-                                        job["task"]
+                                        ((job).as_ref().expect("NoneType is not subscriptable"))
+                                            .get("task")
+                                            .unwrap_or_else(|| {
+                                                __xlate_raise("KeyError", format!("'{}'", "task"))
+                                            })
+                                            .clone()
                                     }
                                 }),
                                 __str_of(&{
@@ -5240,11 +5281,18 @@ impl WebApp {
                         }),
                     ) {
                         self.store.update_job(
-                            __str_of(&(job["id"])),
+                            __str_of(
+                                &(((job).as_ref().expect("NoneType is not subscriptable"))
+                                    .get("id")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "id"))
+                                    })
+                                    .clone()),
+                            ),
                             HashMap::from([
                                 (
                                     "pr_url".to_string(),
-                                    serde_json::to_value(&(__xlate_index(&pr_urls, 0 as i64)))
+                                    serde_json::to_value(&(__xlate_index(&(pr_urls), 0 as i64)))
                                         .unwrap(),
                                 ),
                                 (
@@ -5537,7 +5585,15 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
         let mut _clone = |full: String, dest: &PathBuf| {
             let mut authed = format!(
                 "https://x-access-token:{}@github.com/{}.git",
-                __str_of(&conn["access_token"]),
+                __str_of(
+                    &((conn).as_ref().expect("NoneType is not subscriptable"))
+                        .get("access_token")
+                        .unwrap_or_else(|| __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", "access_token")
+                        ))
+                        .clone()
+                ),
                 full
             );
             let mut proc = __xlate_subprocess_run(
@@ -5573,7 +5629,7 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
             );
         };
         if ((repos).len() as i64) == 1 {
-            _clone(__xlate_index(&repos, 0 as i64), &(tmp_ws));
+            _clone(__xlate_index(&(repos), 0 as i64), &(tmp_ws));
         } else {
             {
                 let __r = if true {
@@ -5596,10 +5652,10 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
             };
             for full in repos {
                 let mut sub = __xlate_index(
-                    &full
+                    &(full
                         .split(&"/")
                         .map(|__s| __s.to_string())
-                        .collect::<Vec<String>>(),
+                        .collect::<Vec<String>>()),
                     -1 as i64,
                 );
                 let (mut base_name, mut n) = (sub, 2);
@@ -5630,7 +5686,7 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
             .unwrap(),
             name,
             "github".to_string(),
-            Some(__xlate_index(&repos, 0 as i64)),
+            Some(__xlate_index(&(repos), 0 as i64)),
             tmp_ws.to_string_lossy().into_owned(),
             Some(repos),
         );

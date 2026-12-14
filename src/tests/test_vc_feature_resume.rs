@@ -8282,12 +8282,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -8790,7 +8790,7 @@ impl FeatureStoreTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     __xlate_py_from_json(
-                        &(entries
+                        &((entries)
                             .get(&10)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10)))
                             .clone()),
@@ -8806,7 +8806,7 @@ impl FeatureStoreTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __xlate_py_from_json(
-                    &(entries
+                    &((entries)
                         .get(&10)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10)))
                         .clone()),
@@ -8884,9 +8884,9 @@ impl FeatureStoreTest {
             __xlate_py_subscript(
                 __xlate_py_subscript(
                     __xlate_py_from_json(
-                        &(crate::core::vc::vc_feature_restore::feature_entries(
+                        &((crate::core::vc::vc_feature_restore::feature_entries(
                             "changer".to_string(),
-                        )
+                        ))
                         .get(&10)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10)))
                         .clone()),

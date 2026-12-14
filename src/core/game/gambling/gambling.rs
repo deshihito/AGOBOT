@@ -2173,7 +2173,7 @@ pub const SESSION_KINDS: (&str, &str, &str) = ("slot", "double", "blackjack");
 pub fn calc_total(hand: Vec<i64>) -> i64 {
     let mut cards = hand.iter().cloned().collect::<Vec<_>>();
     let mut total = cards.iter().cloned().sum::<i64>();
-    while total > 21 && cards.contains(&(11)) {
+    while (total > 21 && cards.contains(&(11))) {
         cards[{
             let __v = 11;
             match cards.iter().position(|__x| __x == &__v) {
@@ -2268,15 +2268,15 @@ pub fn _clean_user(raw: &Value) -> Value {
         ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     } {
-        let mut value = __get(&raw, &key);
-        if (value.is_boolean() || value.is_i64() || value.is_u64()) && {
+        let mut value = (__get(&raw, &key)).clone();
+        if ((value.is_boolean() || value.is_i64() || value.is_u64()) && {
             let __v = &(value);
             if let Some(__b) = __v.as_bool() {
                 __b as i64
             } else {
                 __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
             }
-        } > 0
+        } > 0)
         {
             user[key] = serde_json::to_value(
                 &({
@@ -2291,10 +2291,10 @@ pub fn _clean_user(raw: &Value) -> Value {
             .unwrap();
         }
     }
-    let mut mode = __get(&raw, "internal_mode");
+    let mut mode = (__get(&raw, "internal_mode")).clone();
     if __xlate_value_compare(
         "in",
-        &(mode).clone(),
+        &mode,
         &serde_json::to_value(&(INTERNAL_MODES)).unwrap(),
     ) {
         user["internal_mode"] = serde_json::to_value(&(mode)).unwrap();
@@ -2306,15 +2306,11 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
         return { None };
     }
-    let mut kind = __get(&raw, "kind");
-    if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&("slot")).unwrap(),
-    ) {
-        let mut remaining = __get(&raw, "remaining");
-        let mut total = __get(&raw, "total");
-        if (remaining.is_boolean() || remaining.is_i64() || remaining.is_u64())
+    let mut kind = (__get(&raw, "kind")).clone();
+    if __xlate_value_compare("==", &kind, &serde_json::to_value(&("slot")).unwrap()) {
+        let mut remaining = (__get(&raw, "remaining")).clone();
+        let mut total = (__get(&raw, "total")).clone();
+        if ((remaining.is_boolean() || remaining.is_i64() || remaining.is_u64())
             && {
                 let __v = &(remaining);
                 if let Some(__b) = __v.as_bool() {
@@ -2323,7 +2319,7 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                     __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                 }
             } > 0
-            && (total.is_boolean() || total.is_i64() || total.is_u64())
+            && (total.is_boolean() || total.is_i64() || total.is_u64()))
         {
             return Some(serde_json::Value::Object(
                 vec![
@@ -2366,15 +2362,11 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
         }
         return { None };
     }
-    if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&("double")).unwrap(),
-    ) {
-        let mut bet = __get(&raw, "bet");
-        let mut multiplier = __get(&raw, "multiplier");
-        let mut streak = __get(&raw, "streak");
-        if (bet.is_boolean() || bet.is_i64() || bet.is_u64())
+    if __xlate_value_compare("==", &kind, &serde_json::to_value(&("double")).unwrap()) {
+        let mut bet = (__get(&raw, "bet")).clone();
+        let mut multiplier = (__get(&raw, "multiplier")).clone();
+        let mut streak = (__get(&raw, "streak")).clone();
+        if ((bet.is_boolean() || bet.is_i64() || bet.is_u64())
             && {
                 let __v = &(bet);
                 if let Some(__b) = __v.as_bool() {
@@ -2385,11 +2377,7 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
             } > 0
             && ((multiplier.is_boolean() || multiplier.is_i64() || multiplier.is_u64())
                 || multiplier.is_f64())
-            && __xlate_value_compare(
-                ">=",
-                &(multiplier).clone(),
-                &serde_json::to_value(&(1.0)).unwrap(),
-            )
+            && __xlate_value_compare(">=", &multiplier, &serde_json::to_value(&(1.0)).unwrap())
             && (streak.is_boolean() || streak.is_i64() || streak.is_u64())
             && {
                 let __v = &(streak);
@@ -2398,7 +2386,7 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                 } else {
                     __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                 }
-            } >= 0
+            } >= 0)
         {
             return Some(serde_json::Value::Object(
                 vec![
@@ -2422,7 +2410,7 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                     ),
                     (
                         ("multiplier").to_string(),
-                        serde_json::to_value(&(__xlate_val_to_f64(multiplier))).unwrap(),
+                        serde_json::to_value(&(__xlate_val_to_f64(&multiplier))).unwrap(),
                     ),
                     (
                         ("streak").to_string(),
@@ -2445,15 +2433,11 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
         }
         return { None };
     }
-    if __xlate_value_compare(
-        "==",
-        &(kind).clone(),
-        &serde_json::to_value(&("blackjack")).unwrap(),
-    ) {
-        let mut bet = __get(&raw, "bet");
-        let mut player = __get(&raw, "player");
-        let mut dealer = __get(&raw, "dealer");
-        if (bet.is_boolean() || bet.is_i64() || bet.is_u64())
+    if __xlate_value_compare("==", &kind, &serde_json::to_value(&("blackjack")).unwrap()) {
+        let mut bet = (__get(&raw, "bet")).clone();
+        let mut player = (__get(&raw, "player")).clone();
+        let mut dealer = (__get(&raw, "dealer")).clone();
+        if ((bet.is_boolean() || bet.is_i64() || bet.is_u64())
             && {
                 let __v = &(bet);
                 if let Some(__b) = __v.as_bool() {
@@ -2477,7 +2461,7 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                     let __v = &(*c);
                     (__v.is_boolean() || __v.is_i64() || __v.is_u64())
                 })
-            })
+            }))
         {
             return Some(serde_json::Value::Object(
                 vec![
@@ -2541,8 +2525,8 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
         return { None };
     }
-    let mut bet = __get(&raw, "bet");
-    let mut creator = __get(&raw, "creator");
+    let mut bet = (__get(&raw, "bet")).clone();
+    let mut creator = (__get(&raw, "creator")).clone();
     if !(__truthy(
         &({
             let __v = (bet.is_boolean() || bet.is_i64() || bet.is_u64()).clone();
@@ -2558,7 +2542,7 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
                     } > 0)
                         .clone();
                     if __v {
-                        (creator).clone()
+                        creator
                     } else {
                         serde_json::to_value(&(__v)).unwrap()
                     }
@@ -2570,18 +2554,18 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
     )) {
         return { None };
     }
-    let mut challenger = __get(&raw, "challenger");
-    let mut hands_raw = __get(&raw, "hands");
+    let mut challenger = (__get(&raw, "challenger")).clone();
+    let mut hands_raw = (__get(&raw, "hands")).clone();
     let mut hands: HashMap<String, Vec<i64>> = HashMap::new();
     if (hands_raw.is_object()) {
         for (uid, cards) in hands_raw.as_object().unwrap().iter() {
-            if (cards.is_array())
+            if ((cards.is_array())
                 && cards.as_array().unwrap().clone().iter().all(|c| {
                     ({
                         let __v = &(*c);
                         (__v.is_boolean() || __v.is_i64() || __v.is_u64())
                     })
-                })
+                }))
             {
                 hands.insert(format!("{}", uid), {
                     let __src: Vec<Value> = (cards
@@ -2599,7 +2583,7 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
             }
         }
     }
-    let mut stood_raw = __get(&raw, "stood");
+    let mut stood_raw = (__get(&raw, "stood")).clone();
     let mut stood = if (stood_raw.is_array()) {
         stood_raw
             .as_array()
@@ -2611,7 +2595,7 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
     } else {
         vec![]
     };
-    let mut created = __get(&raw, "created_at");
+    let mut created = (__get(&raw, "created_at")).clone();
     Some(serde_json::Value::Object(
         vec![
             (
@@ -2671,7 +2655,7 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
                     &(if ((created.is_boolean() || created.is_i64() || created.is_u64())
                         || created.is_f64())
                     {
-                        serde_json::to_value(&(__xlate_val_to_f64(created))).unwrap()
+                        serde_json::to_value(&(__xlate_val_to_f64(&created))).unwrap()
                     } else {
                         serde_json::to_value(&(0.0)).unwrap()
                     }),
@@ -2710,7 +2694,7 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut users = __get(&raw, "users");
+    let mut users = (__get(&raw, "users")).clone();
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
             (state)
@@ -2719,7 +2703,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 .clone()[format!("{}", uid)] = serde_json::to_value(&(_clean_user(entry))).unwrap();
         }
     }
-    let mut sessions = __get(&raw, "sessions");
+    let mut sessions = (__get(&raw, "sessions")).clone();
     if (sessions.is_object()) {
         for (uid, entry) in sessions.as_object().unwrap().iter() {
             let mut cleaned = _clean_session(entry);
@@ -2732,7 +2716,7 @@ pub fn _clean_state(raw: &Value) -> Value {
             }
         }
     }
-    let mut duels = __get(&raw, "duels");
+    let mut duels = (__get(&raw, "duels")).clone();
     if (duels.is_object()) {
         for (key, entry) in duels.as_object().unwrap().iter() {
             let mut cleaned = _clean_duel(entry);

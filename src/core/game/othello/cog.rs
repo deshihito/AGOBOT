@@ -2443,15 +2443,15 @@ pub async fn record_result(g: OthelloGame) -> String {
         return "".to_string();
     }
     let (mut black, mut white) = g.score();
-    let mut black_p = __get(&g.players, BLACK);
-    let mut white_p = __get(&g.players, WHITE);
-    if __xlate_value_compare("is", &(black_p).clone(), &{
+    let mut black_p = (__get(&g.players, BLACK)).clone();
+    let mut white_p = (__get(&g.players, WHITE)).clone();
+    if (__xlate_value_compare("is", &black_p, &{
         let _ = (());
         serde_json::Value::Null
-    }) || __xlate_value_compare("is", &(white_p).clone(), &{
+    }) || __xlate_value_compare("is", &white_p, &{
         let _ = (());
         serde_json::Value::Null
-    }) {
+    })) {
         return "".to_string();
     }
     if black == white {
@@ -2627,8 +2627,8 @@ impl Othello {
         if g.phase.as_str() != "playing" {
             return;
         }
-        let mut black = __get(&g.players, BLACK);
-        let mut white = __get(&g.players, WHITE);
+        let mut black = (__get(&g.players, BLACK)).clone();
+        let mut white = (__get(&g.players, WHITE)).clone();
         let mut state = serde_json::Value::Object(
             vec![
                 (
@@ -2650,7 +2650,7 @@ impl Othello {
                             (
                                 ("black").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(black).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &black, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {
@@ -2667,7 +2667,7 @@ impl Othello {
                             (
                                 ("white").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(white).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &white, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {

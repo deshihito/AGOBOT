@@ -489,8 +489,8 @@ pub fn _clean_state(raw: &Value) -> Value {
         ]
         .into_iter()
     } {
-        let mut value = __get(&raw, key);
-        if (value.is_boolean() || value.is_i64() || value.is_u64())
+        let mut value = (__get(&raw, key)).clone();
+        if ((value.is_boolean() || value.is_i64() || value.is_u64())
             && !({
                 let _ = &{
                     let __v = &(value);
@@ -509,7 +509,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 } else {
                     __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                 }
-            } > 0
+            } > 0)
         {
             state[key] = serde_json::to_value(
                 &({
@@ -524,7 +524,7 @@ pub fn _clean_state(raw: &Value) -> Value {
             .unwrap();
         }
     }
-    let mut last = __get(&raw, "last_release_date");
+    let mut last = (__get(&raw, "last_release_date")).clone();
     if (last.is_string()) {
         state["last_release_date"] =
             serde_json::to_value(&(last.as_str().unwrap().to_string())).unwrap();

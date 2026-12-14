@@ -10996,12 +10996,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -13075,7 +13075,7 @@ impl AuthTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(__xlate_index(&self.guild.intro.created, 0 as i64)
+                &(__xlate_index(&(self.guild.intro.created), 0 as i64)
                     .get("name")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -13084,7 +13084,7 @@ impl AuthTest {
             self.__base.long_message,
             None,
         );
-        __xlate_index(&self.guild.intro.created, 0 as i64)
+        __xlate_index(&(self.guild.intro.created), 0 as i64)
             .get("send")
             .cloned()
             .unwrap_or(serde_json::Value::Null)

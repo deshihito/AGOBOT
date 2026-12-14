@@ -2115,17 +2115,17 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut users = __get(&raw, "users");
+    let mut users = (__get(&raw, "users")).clone();
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
             if !(entry.is_object()) {
                 continue;
             }
-            let mut last = __get(&entry, "last");
-            let mut left = __get(&entry, "session_left");
-            let mut last_dig = __get(&entry, "last_dig");
-            let mut ready_at = __get(&entry, "ready_at");
-            let mut debt = __get(&entry, "session_debt");
+            let mut last = (__get(&entry, "last")).clone();
+            let mut left = (__get(&entry, "session_left")).clone();
+            let mut last_dig = (__get(&entry, "last_dig")).clone();
+            let mut ready_at = (__get(&entry, "ready_at")).clone();
+            let mut debt = (__get(&entry, "session_debt")).clone();
             (state)
                 .get("users")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
@@ -2150,14 +2150,15 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("session_left").to_string(),
                             serde_json::to_value(
-                                &(if (left.is_boolean() || left.is_i64() || left.is_u64()) && {
+                                &(if ((left.is_boolean() || left.is_i64() || left.is_u64()) && {
                                     let __v = &(left);
                                     if let Some(__b) = __v.as_bool() {
                                         __b as i64
                                     } else {
                                         __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                     }
-                                } > 0
+                                }
+                                    > 0)
                                 {
                                     serde_json::to_value(
                                         &(({
@@ -2199,16 +2200,16 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("session_debt").to_string(),
                             serde_json::to_value(
-                                &(if ((debt.is_boolean() || debt.is_i64() || debt.is_u64())
+                                &(if (((debt.is_boolean() || debt.is_i64() || debt.is_u64())
                                     || debt.is_f64())
                                     && !(debt.is_boolean())
                                     && __xlate_value_compare(
                                         ">",
-                                        &(debt).clone(),
+                                        &debt,
                                         &serde_json::to_value(&(0)).unwrap(),
-                                    )
+                                    ))
                                 {
-                                    serde_json::to_value(&(__xlate_val_to_f64(debt))).unwrap()
+                                    serde_json::to_value(&(__xlate_val_to_f64(&debt))).unwrap()
                                 } else {
                                     serde_json::to_value(&(0.0)).unwrap()
                                 }),

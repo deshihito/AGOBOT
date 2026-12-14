@@ -4,7 +4,7 @@
   "to": "rust",
   "total": 532,
   "full": 482,
-  "partial": 31,
+  "partial": 36,
   "unsupported": [
     {
       "src": "core/general/exp/exp.py:42:0",
@@ -77,36 +77,6 @@
       "node": "AsyncWith",
       "rule": null,
       "reason": "statement AsyncWith is not supported in v1"
-    },
-    {
-      "src": "core/general/exp/exp.py:229:4",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `setdefault` has no rule"
-    },
-    {
-      "src": "core/general/exp/exp.py:230:4",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `setdefault` has no rule"
-    },
-    {
-      "src": "core/general/exp/exp.py:231:4",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `setdefault` has no rule"
-    },
-    {
-      "src": "core/general/exp/exp.py:232:4",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `setdefault` has no rule"
-    },
-    {
-      "src": "core/general/exp/exp.py:233:4",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `setdefault` has no rule"
     },
     {
       "src": "core/general/exp/exp.py:264:0",
@@ -229,6 +199,36 @@
       "node": "Assign",
       "rule": "py-assign-chained",
       "reason": "chained assignment targets receive clones, not aliases"
+    },
+    {
+      "src": "core/general/exp/exp.py:229:4",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/general/exp/exp.py:230:4",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/general/exp/exp.py:231:4",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/general/exp/exp.py:232:4",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/general/exp/exp.py:233:4",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
     }
   ],
   "llm_filled": 0,

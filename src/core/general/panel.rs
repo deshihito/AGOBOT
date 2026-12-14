@@ -2459,7 +2459,7 @@ pub fn general_panel_genres(shortcut_mode: bool) -> Vec<String> {
 }
 
 pub fn general_panel_actions(genre: String, shortcut_mode: bool) -> Vec<Value> {
-    if genre.as_str() == "money" && !(shortcut_mode) {
+    if (genre.as_str() == "money" && !(shortcut_mode)) {
         return {
             let __src: Vec<(String, String)> = (__data_MONEY_PANEL_ENTRIES()
                 .iter()

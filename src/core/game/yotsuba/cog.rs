@@ -4717,7 +4717,12 @@ impl HintModal {
         __this.game = game.clone();
         __this.user_id = user_id;
         __this.inputs = vec![];
-        let mut words = game.boards[(user_id) as usize];
+        let mut words = ((game.boards)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get((user_id) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         for (i, (a, b)) in {
             let __t = (PAIRS);
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
@@ -4878,7 +4883,12 @@ impl PlaceView {
         let mut options = vec![];
         for idx in game.available_cards() {
             let (mut _owner, mut words) = {
-                let __seq = &(game.pool[(idx) as usize]);
+                let __seq = &(((game.pool).as_ref().expect("NoneType is not subscriptable"))
+                    .get((idx) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone());
                 (
                     __seq.get(0).cloned().unwrap_or(serde_json::Value::Null),
                     __seq.get(1).cloned().unwrap_or(serde_json::Value::Null),

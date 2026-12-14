@@ -1721,12 +1721,13 @@ impl CharacterStore {
             __l.acquire();
             __XlateRLockGuard { lock: __l }
         };
-        let mut value = __get(&self._data, &{
+        let mut value = (__get(&self._data, &{
             let _ = &self;
             CharacterStore::_key(user_id, pack_id)
-        });
+        }))
+        .clone();
         return if (value.is_object()) {
-            Some((value.clone()).clone())
+            Some(value.clone())
         } else {
             {
                 let _ = (());

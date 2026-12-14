@@ -7838,7 +7838,7 @@ impl YotsubaGameTest {
             .into_iter()
             .filter_map(|__comp_item| {
                 let (i, (o, _w)) = __comp_item.clone();
-                if o.is_some() && o != owner {
+                if (o.is_some() && o != owner) {
                     Some(i)
                 } else {
                     None
@@ -7877,7 +7877,7 @@ impl YotsubaGameTest {
     pub fn test_owner_cannot_place_own_board(&mut self) {
         let mut game = make_game();
         let mut owner = game.current_board_owner();
-        let mut card_index = __xlate_index(&game.available_cards(), 0 as i64);
+        let mut card_index = __xlate_index(&(game.available_cards()), 0 as i64);
         {
             let __v = match &(game.place((owner).unwrap(), card_index, 0)) {
                 Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),

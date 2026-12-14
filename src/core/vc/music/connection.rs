@@ -2990,17 +2990,17 @@ impl ConnectionMixin {
             .get("voice_client")
             .cloned()
             .unwrap_or(serde_json::Value::Null);
-        if __xlate_value_compare("is-not", &vc, &{
+        if (__xlate_value_compare("is-not", &vc, &{
             let _ = (());
             serde_json::Value::Null
-        }) && vc.is_connected()
+        }) && vc.is_connected())
         {
             let mut session = self
                 .voice_sessions
                 .get(guild.get("id").cloned().unwrap_or(serde_json::Value::Null));
-            if session.is_some()
+            if (session.is_some()
                 && session.feature != "music"
-                && !session.shared_leases.contains(&"music")
+                && !session.shared_leases.contains(&"music"))
             {
                 {
                     __xlate_install_exc_hook();

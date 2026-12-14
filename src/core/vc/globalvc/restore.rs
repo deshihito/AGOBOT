@@ -688,13 +688,13 @@ impl RestoreMixin {
         if guild.is_none() {
             return false;
         }
-        let mut room_name = __get(&info, "room_name");
-        if !(__truthy(&(room_name)))
+        let mut room_name = (__get(&info, "room_name")).clone();
+        if (!(__truthy(&(room_name)))
             || !crate::core::vc::globalvc::rooms::__global_ROOMS()
                 .lock()
                 .unwrap()
                 .clone()
-                .contains_key(&room_name)
+                .contains_key(&room_name))
         {
             __data_logger().info(&format!(
                 "グローバルVC: guild {} のルーム {} は存在しないため復旧しません",
@@ -759,7 +759,7 @@ impl RestoreMixin {
             );
         }
         let mut user = ();
-        let mut user_id = __get(&info, "user_id");
+        let mut user_id = (__get(&info, "user_id")).clone();
         if __truthy(&(user_id)) {
             let mut get_member = getattr(guild, "get_member", ());
             user = if {
@@ -776,7 +776,7 @@ impl RestoreMixin {
                 ("id".to_string(), {
                     let __v = (user_id).clone();
                     if __truthy(&(__v)) {
-                        (__v).clone()
+                        __v
                     } else {
                         serde_json::to_value(&(0)).unwrap()
                     }

@@ -9738,28 +9738,25 @@ impl TimedSettingsTest {
                 ),
                 (
                     "schedules".to_string(),
-                    serde_json::to_value(
-                        &(vec![serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("time").to_string(),
-                                    serde_json::to_value(&("12:00")).unwrap(),
-                                ),
-                                (
-                                    ("message").to_string(),
-                                    serde_json::to_value(&("告知です")).unwrap(),
-                                ),
-                                (
-                                    ("last_sent").to_string(),
-                                    serde_json::to_value(&("")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("time").to_string(),
+                                serde_json::to_value(&("12:00")).unwrap(),
+                            ),
+                            (
+                                ("message").to_string(),
+                                serde_json::to_value(&("告知です")).unwrap(),
+                            ),
+                            (
+                                ("last_sent").to_string(),
+                                serde_json::to_value(&("")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )],
                 ),
             ]),
         ))
@@ -9891,28 +9888,25 @@ impl TimedSettingsTest {
                 ),
                 (
                     "schedules".to_string(),
-                    serde_json::to_value(
-                        &(vec![serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("time").to_string(),
-                                    serde_json::to_value(&("12:00")).unwrap(),
-                                ),
-                                (
-                                    ("message").to_string(),
-                                    serde_json::to_value(&("old")).unwrap(),
-                                ),
-                                (
-                                    ("last_sent").to_string(),
-                                    serde_json::to_value(&("")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("time").to_string(),
+                                serde_json::to_value(&("12:00")).unwrap(),
+                            ),
+                            (
+                                ("message").to_string(),
+                                serde_json::to_value(&("old")).unwrap(),
+                            ),
+                            (
+                                ("last_sent").to_string(),
+                                serde_json::to_value(&("")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )],
                 ),
             ]),
         ))
@@ -9934,28 +9928,25 @@ impl TimedSettingsTest {
             crate::core::support::server_assist::features::timed::KEY,
             HashMap::from([(
                 "schedules".to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::Object(
-                        vec![
-                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                            (
-                                ("time").to_string(),
-                                serde_json::to_value(&("12:00")).unwrap(),
-                            ),
-                            (
-                                ("message").to_string(),
-                                serde_json::to_value(&("old")).unwrap(),
-                            ),
-                            (
-                                ("last_sent").to_string(),
-                                serde_json::to_value(&("2026-10-26")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )]),
-                )
-                .unwrap(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                        (
+                            ("time").to_string(),
+                            serde_json::to_value(&("12:00")).unwrap(),
+                        ),
+                        (
+                            ("message").to_string(),
+                            serde_json::to_value(&("old")).unwrap(),
+                        ),
+                        (
+                            ("last_sent").to_string(),
+                            serde_json::to_value(&("2026-10-26")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
             )]),
         ))
         .await;
@@ -10054,28 +10045,25 @@ impl TimedSettingsTest {
                 ),
                 (
                     "schedules".to_string(),
-                    serde_json::to_value(
-                        &(vec![serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("time").to_string(),
-                                    serde_json::to_value(&("12:00")).unwrap(),
-                                ),
-                                (
-                                    ("message").to_string(),
-                                    serde_json::to_value(&("old")).unwrap(),
-                                ),
-                                (
-                                    ("last_sent").to_string(),
-                                    serde_json::to_value(&("")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("time").to_string(),
+                                serde_json::to_value(&("12:00")).unwrap(),
+                            ),
+                            (
+                                ("message").to_string(),
+                                serde_json::to_value(&("old")).unwrap(),
+                            ),
+                            (
+                                ("last_sent").to_string(),
+                                serde_json::to_value(&("")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )],
                 ),
             ]),
         ))
@@ -10087,28 +10075,25 @@ impl TimedSettingsTest {
                 crate::core::support::server_assist::features::timed::KEY,
                 HashMap::from([(
                     "schedules".to_string(),
-                    serde_json::to_value(
-                        &(vec![serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("time").to_string(),
-                                    serde_json::to_value(&("12:00")).unwrap(),
-                                ),
-                                (
-                                    ("message").to_string(),
-                                    serde_json::to_value(&("new")).unwrap(),
-                                ),
-                                (
-                                    ("last_sent").to_string(),
-                                    serde_json::to_value(&("")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("time").to_string(),
+                                serde_json::to_value(&("12:00")).unwrap(),
+                            ),
+                            (
+                                ("message").to_string(),
+                                serde_json::to_value(&("new")).unwrap(),
+                            ),
+                            (
+                                ("last_sent").to_string(),
+                                serde_json::to_value(&("")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )],
                 )]),
             ))
             .await;

@@ -8051,7 +8051,7 @@ impl ContextIsolationTest {
             .iter()
             .cloned()
             .filter(|p| {
-                crate::core::game::jinrou::ai_fill::is_ai(
+                (crate::core::game::jinrou::ai_fill::is_ai(
                     game,
                     p.get("id").cloned().unwrap_or(serde_json::Value::Null),
                 ) && __xlate_value_compare(
@@ -8073,7 +8073,7 @@ impl ContextIsolationTest {
                         })
                         .clone(),
                     &serde_json::to_value(&("一般通過あごむに")).unwrap(),
-                )
+                ))
             })
             .map(|p| p)
             .next()
@@ -8148,7 +8148,7 @@ impl ContextIsolationTest {
             .iter()
             .cloned()
             .filter(|p| {
-                __xlate_value_compare(
+                (__xlate_value_compare(
                     "not-in",
                     &p.get("id").cloned().unwrap_or(serde_json::Value::Null),
                     &serde_json::to_value(
@@ -8177,7 +8177,7 @@ impl ContextIsolationTest {
                         })
                         .clone(),
                     &serde_json::to_value(&("人狼")).unwrap(),
-                )
+                ))
             })
             .map(|p| p)
             .next()
@@ -8283,7 +8283,7 @@ impl ContextIsolationTest {
             .collect::<Vec<_>>();
         let mut ctx = crate::core::game::jinrou::ai_fill::build_context(
             game,
-            __xlate_index(&wolves, 0 as i64)
+            __xlate_index(&(wolves), 0 as i64)
                 .get("id")
                 .cloned()
                 .unwrap_or(serde_json::Value::Null),
@@ -8291,7 +8291,7 @@ impl ContextIsolationTest {
         );
         __xlate_assert_in(
             __xlate_py_from_json(
-                &(__xlate_index(&wolves, 1 as i64)
+                &(__xlate_index(&(wolves), 1 as i64)
                     .get("display_name")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -8308,7 +8308,7 @@ impl ContextIsolationTest {
         );
         __xlate_assert_not_in(
             __xlate_py_from_json(
-                &(__xlate_index(&wolves, 1 as i64)
+                &(__xlate_index(&(wolves), 1 as i64)
                     .get("display_name")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -8550,7 +8550,7 @@ impl FallbackTest {
     }
     pub fn test_fallback_speech_names_a_suspect(&mut self) {
         let mut game = make_ai_game(2, 7);
-        let mut speaker = __xlate_index(&game.alive_players, 2 as i64);
+        let mut speaker = __xlate_index(&(game.alive_players), 2 as i64);
         let mut speech = crate::core::game::jinrou::ai_fill::fallback_speech(
             game,
             speaker
@@ -8603,8 +8603,8 @@ impl FallbackTest {
     }
     pub fn test_fallback_vote_picks_most_suspected(&mut self) {
         let mut game = make_ai_game(2, 7);
-        let mut target = __xlate_index(&game.alive_players, 3 as i64);
-        let mut voter = __xlate_index(&game.alive_players, 0 as i64);
+        let mut target = __xlate_index(&(game.alive_players), 3 as i64);
+        let mut voter = __xlate_index(&(game.alive_players), 0 as i64);
         game.ai_public_log = vec![
             serde_json::Value::Object(
                 vec![
@@ -8838,7 +8838,7 @@ impl OrchestrationFallbackTest {
             None,
         );
         for p in game.players {
-            if crate::core::game::jinrou::ai_fill::is_ai(
+            if (crate::core::game::jinrou::ai_fill::is_ai(
                 game,
                 p.get("id").cloned().unwrap_or(serde_json::Value::Null),
             ) && __xlate_value_compare(
@@ -8860,7 +8860,7 @@ impl OrchestrationFallbackTest {
                     })
                     .clone(),
                 &serde_json::to_value(&(("占い師".to_string(), "騎士".to_string()))).unwrap(),
-            ) {
+            )) {
                 __xlate_assert_in(
                     __xlate_py_from_json(
                         &(p.get("id").cloned().unwrap_or(serde_json::Value::Null)),
@@ -9205,7 +9205,10 @@ impl SnapshotAiTest {
         };
         serde_json::to_string(&state).unwrap();
         let mut ai_refs = {
-            let __v = (state["players"]);
+            let __v = (((state).as_ref().expect("NoneType is not subscriptable"))
+                .get("players")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
+                .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();

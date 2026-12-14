@@ -5266,7 +5266,7 @@ pub fn _int_list(value: &Value, limit: i64) -> Vec<i64> {
     }
     let mut result: Vec<i64> = Vec::<i64>::new();
     for item in value.as_array().unwrap().clone() {
-        if (item.is_boolean() || item.is_i64() || item.is_u64())
+        if ((item.is_boolean() || item.is_i64() || item.is_u64())
             && !({
                 let _ = &{
                     let __v = &(item);
@@ -5295,7 +5295,7 @@ pub fn _int_list(value: &Value, limit: i64) -> Vec<i64> {
                         __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                     }
                 }),
-            )
+            ))
         {
             result.push({
                 let __v = &(item);
@@ -5344,14 +5344,14 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
             Some(20 as i64),
             None,
         );
-        if !(!(name).is_empty()) || seen_names.contains(&__xlate_casefold(&name)) {
+        if (!(!(name).is_empty()) || seen_names.contains(&__xlate_casefold(&name))) {
             continue;
         }
         {
             seen_names.insert(__xlate_casefold(&name));
         };
-        let mut category_id = __get(&item, "category_id");
-        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&item, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(if ((category_id.is_boolean() || category_id.is_i64() || category_id.is_u64())) && !(({ let _ = &{ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && { let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0 { serde_json::to_value(&({ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(_int_list(__get(&item, "operator_role_ids"), 25))).unwrap())].into_iter().collect()));
+        let mut category_id = (__get(&item, "category_id")).clone();
+        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", (__truthy(&(__get(&item, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(if (((category_id.is_boolean() || category_id.is_i64() || category_id.is_u64())) && !(({ let _ = &{ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && { let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { serde_json::to_value(&({ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(_int_list(__get(&item, "operator_role_ids"), 25))).unwrap())].into_iter().collect()));
         if ((result).len() as i64) >= MAX_TICKET_TYPES {
             break;
         }
@@ -5380,28 +5380,28 @@ pub fn parse_ticket_types(text: String) -> Vec<Value> {
             .iter()
             .map(|part| (*part).trim().to_string())
             .collect::<Vec<_>>();
-        let mut name = __xlate_index(&parts, 0 as i64);
+        let mut name = __xlate_index(&(parts), 0 as i64);
         let mut category_id = ();
         let mut role_ids: Vec<i64> = Vec::<i64>::new();
-        if ((parts).len() as i64) > 1
-            && (!__xlate_index(&parts, 1 as i64).is_empty()
-                && __xlate_index(&parts, 1 as i64)
+        if (((parts).len() as i64) > 1
+            && (!__xlate_index(&(parts), 1 as i64).is_empty()
+                && __xlate_index(&(parts), 1 as i64)
                     .chars()
-                    .all(|__c| __c.is_numeric()))
+                    .all(|__c| __c.is_numeric())))
         {
-            category_id = __xlate_parse_int(&__xlate_index(&parts, 1 as i64));
+            category_id = __xlate_parse_int(&__xlate_index(&(parts), 1 as i64));
         }
         if ((parts).len() as i64) > 2 {
-            for token in __xlate_index(&parts, 2 as i64)
+            for token in __xlate_index(&(parts), 2 as i64)
                 .replace("、", ",")
                 .split(&",")
                 .map(|__s| __s.to_string())
                 .collect::<Vec<String>>()
             {
                 token = token.trim().to_string();
-                if (!token.is_empty() && token.chars().all(|__c| __c.is_numeric()))
+                if ((!token.is_empty() && token.chars().all(|__c| __c.is_numeric()))
                     && __xlate_parse_int(&token) > 0
-                    && !role_ids.contains(&(__xlate_parse_int(&token)))
+                    && !role_ids.contains(&(__xlate_parse_int(&token))))
                 {
                     role_ids.push(__xlate_parse_int(&token));
                 }
@@ -5474,7 +5474,7 @@ pub fn _normalize_assignments(value: &Value) -> HashMap<String, i64> {
     }
     let mut result: HashMap<String, i64> = HashMap::new();
     for (key, user_id) in value.as_object().unwrap().iter() {
-        if (!format!("{}", key).is_empty()
+        if ((!format!("{}", key).is_empty()
             && format!("{}", key).chars().all(|__c| __c.is_numeric()))
             && (user_id.is_boolean() || user_id.is_i64() || user_id.is_u64())
             && !({
@@ -5495,7 +5495,7 @@ pub fn _normalize_assignments(value: &Value) -> HashMap<String, i64> {
                 } else {
                     __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                 }
-            } > 0
+            } > 0)
         {
             result.insert(format!("{}", key), {
                 let __v = &(user_id);
@@ -5839,7 +5839,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
                         ),
                         format!(
                             "自動削除: **{}**\n",
-                            __data_TICKET_DELETE_LABELS()
+                            (__data_TICKET_DELETE_LABELS())
                                 .get(
                                     &(settings)
                                         .get("delete_after")
@@ -6068,7 +6068,7 @@ impl TicketRoomView {
         __this.clone().add_item(todo!(
             "UNIMPLEMENTED: discord.ui.Button keyword 'style' type is not provable"
         ));
-        if assignable && !(closed) {
+        if (assignable && !(closed)) {
             __this.clone().add_item(
                 {
                     let __ui_9 = Some("担当を設定".to_string());

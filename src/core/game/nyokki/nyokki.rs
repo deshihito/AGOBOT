@@ -2165,7 +2165,7 @@ impl NyokkiSession {
     pub fn remaining(&mut self) -> Vec<Value> {
         self.active
             .iter()
-            .filter(|uid| !self.escaped.contains(&(**uid)) && !self.round_out.contains(&(**uid)))
+            .filter(|uid| (!self.escaped.contains(&(**uid)) && !self.round_out.contains(&(**uid))))
             .map(|uid| (*uid).clone())
             .collect::<Vec<_>>()
     }
@@ -2218,8 +2218,11 @@ impl NyokkiSession {
         if ((rem).len() as i64) != 1 {
             return Vec::<serde_json::Value>::new();
         }
-        let mut last = __xlate_index(&rem, 0 as i64);
-        self.outs[last] += 1;
+        let mut last = __xlate_index(&(rem), 0 as i64);
+        ((self.outs).as_ref().expect("NoneType is not subscriptable"))
+            .get((last).as_str().unwrap_or(""))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", last)))
+            .clone() += 1;
         {
             self.round_out.insert(last);
         };
@@ -2238,7 +2241,12 @@ impl NyokkiSession {
         events
     }
     pub fn _confirm_escape(&mut self, now: f64) -> Vec<Value> {
-        let mut user_id = self.pending[(0) as usize];
+        let mut user_id = ((self.pending)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         let mut number = self.target;
         self.pending = None;
         {
@@ -2273,14 +2281,21 @@ impl NyokkiSession {
     }
     pub fn tick(&mut self, now: f64) -> Vec<Value> {
         let mut events: Vec<Value> = Vec::<serde_json::Value>::new();
-        if self.finished || self.round_over {
+        if (self.finished || self.round_over) {
             return events;
         }
         if self.pending.is_some() {
             if __xlate_value_compare(
                 ">=",
                 &serde_json::to_value(&(now)).unwrap(),
-                &self.pending[(1) as usize],
+                &((self.pending)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
             ) {
                 events.extend(self._confirm_escape(now));
             }
@@ -2332,11 +2347,14 @@ impl NyokkiSession {
             .active
             .iter()
             .filter(|uid| {
-                __xlate_value_compare(
+                (__xlate_value_compare(
                     ">=",
-                    &self.outs[(**uid)],
+                    &((self.outs).as_ref().expect("NoneType is not subscriptable"))
+                        .get((**uid).as_str().unwrap_or(""))
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (**uid))))
+                        .clone(),
                     &serde_json::to_value(&(MAX_OUTS)).unwrap(),
-                ) && !self.eliminated.contains(&(**uid))
+                ) && !self.eliminated.contains(&(**uid)))
             })
             .map(|uid| (*uid).clone())
             .collect::<Vec<_>>();
@@ -2417,7 +2435,14 @@ impl NyokkiSession {
             self.finished = true;
             let mut fewest = alive
                 .into_iter()
-                .map(|uid| self.outs[uid])
+                .map(|uid| {
+                    ((self.outs).as_ref().expect("NoneType is not subscriptable"))
+                        .get((uid) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                })
                 .reduce(|__a: Value, __b: Value| {
                     if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) {
                         __b
@@ -2430,7 +2455,18 @@ impl NyokkiSession {
                 });
             self.champions = alive
                 .into_iter()
-                .filter(|uid| __xlate_value_compare("==", &self.outs[uid], &fewest))
+                .filter(|uid| {
+                    __xlate_value_compare(
+                        "==",
+                        &((self.outs).as_ref().expect("NoneType is not subscriptable"))
+                            .get((uid) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone(),
+                        &fewest,
+                    )
+                })
                 .map(|uid| uid)
                 .collect::<Vec<_>>();
             events.push(serde_json::Value::Object(
@@ -2478,7 +2514,7 @@ impl NyokkiSession {
         }
     }
     pub fn due_cpu(&mut self, now: f64) -> Vec<Value> {
-        if self.finished || self.round_over {
+        if (self.finished || self.round_over) {
             return Vec::<serde_json::Value>::new();
         }
         let mut due = self

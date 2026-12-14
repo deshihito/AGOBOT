@@ -5947,12 +5947,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6237,14 +6237,14 @@ impl LanguagePersistenceTest {
         crate::core::vc::globalvc::rooms::_load_rooms();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("r")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "r")))
-                    .clone()
-                    .language)
+                    .clone())
+                .get("r")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "r")))
+                .clone()
+                .language)
                     .to_string(),
             ),
             __XlatePyVal::Str(("en").to_string()),

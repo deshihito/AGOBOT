@@ -313,7 +313,7 @@ impl SpeechDetector {
                 .max(__lo);
                 self._pending.drain(__lo..__hi);
             }
-            detected = self._vad.is_speech(frame, SAMPLE_RATE) || detected;
+            detected = (self._vad.is_speech(frame, SAMPLE_RATE) || detected);
         }
         detected
     }

@@ -5135,7 +5135,7 @@ pub fn detect_spam(
             .iter()
             .filter_map(|__comp_item| {
                 let (k, events) = __comp_item.clone();
-                if !(!(events).is_empty())
+                if (!(!(events).is_empty())
                     || (__xlate_value_binop(
                         "-",
                         &serde_json::to_value(&(now.unwrap())).unwrap(),
@@ -5148,7 +5148,7 @@ pub fn detect_spam(
                     ))
                     .as_f64()
                     .unwrap()
-                        > SPAM_DUP_WINDOW_SECONDS
+                        > SPAM_DUP_WINDOW_SECONDS)
                 {
                     Some(k)
                 } else {
@@ -5236,7 +5236,7 @@ pub fn detect_spam(
         let mut duplicates = (events)
             .to_vec()
             .into_iter()
-            .filter(|(stamp, text)| text == normalized && now - stamp <= SPAM_DUP_WINDOW_SECONDS)
+            .filter(|(stamp, text)| (text == normalized && now - stamp <= SPAM_DUP_WINDOW_SECONDS))
             .count() as i64;
         if duplicates >= SPAM_DUP_COUNT {
             return Some(format!("重複メッセージ（同一内容{}回）", duplicates));
@@ -5271,7 +5271,7 @@ pub fn detect_cross_spam(
             serde_json::to_value(&(0)).unwrap()
         }
     });
-    if !(cross_limit != 0) && !(raid_limit != 0) {
+    if (!(cross_limit != 0) && !(raid_limit != 0)) {
         return { None };
     }
     let mut normalized = {
@@ -5306,7 +5306,7 @@ pub fn detect_cross_spam(
             .iter()
             .filter_map(|__comp_item| {
                 let (k, events) = __comp_item.clone();
-                if !(!(events).is_empty())
+                if (!(!(events).is_empty())
                     || (__xlate_value_binop(
                         "-",
                         &serde_json::to_value(&(now.unwrap())).unwrap(),
@@ -5319,7 +5319,7 @@ pub fn detect_cross_spam(
                     ))
                     .as_f64()
                     .unwrap()
-                        > CROSS_WINDOW_SECONDS
+                        > CROSS_WINDOW_SECONDS)
                 {
                     Some(k)
                 } else {
@@ -5399,7 +5399,7 @@ pub fn detect_cross_spam(
                 Some(ch)
             })
             .collect::<std::collections::HashSet<_>>();
-        if ((mine).len() as i64) >= cross_limit && ((channels).len() as i64) >= 2 {
+        if (((mine).len() as i64) >= cross_limit && ((channels).len() as i64) >= 2) {
             {
                 let __ga0 = (guild_id, normalized);
                 let __ga1 = ();
@@ -5653,7 +5653,7 @@ pub fn _log_embed(message: &Value, reason: String, timeout_minutes: i64) -> __Xl
         }
     }
     .strip();
-    embed.add_field("内容".to_string(), format!("{}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("*本文なし*").is_empty()), false);
+    embed.add_field("内容".to_string(), format!("{}", (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("*本文なし*").is_empty())), false);
     if (timeout_minutes != 0) {
         embed.set_footer(
             Some(format!("{}分のタイムアウトも適用", timeout_minutes)),
@@ -5675,12 +5675,12 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .as_i64()
         .unwrap(),
     );
-    if !(__truthy(
+    if (!(__truthy(
         &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
             .clone()),
-    )) || _exempt(message)
+    )) || _exempt(message))
     {
         return;
     }
@@ -5818,13 +5818,13 @@ pub async fn on_message(cog: &Value, message: &Value) {
         let mut __try_ret_25: Option<()> = None;
         let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_24 = __xlate_catch_future((async || -> Option<()> {
-            if __xlate_value_compare("is", &me, &{
+            if (__xlate_value_compare("is", &me, &{
                 let _ = (());
                 serde_json::Value::Null
             }) || __xlate_value_compare("is", &channel, &{
                 let _ = (());
                 serde_json::Value::Null
-            }) || !(channel.permissions_for(me).manage_messages)
+            }) || !(channel.permissions_for(me).manage_messages))
             {
                 return Some(());
             }

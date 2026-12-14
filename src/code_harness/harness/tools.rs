@@ -2761,11 +2761,11 @@ impl ToolExecutor {
         __this
     }
     pub fn resolve(&mut self, rel: String) -> PathBuf {
-        if !(!(rel).is_empty())
+        if (!(!(rel).is_empty())
             || !({
                 let _ = &rel;
                 true
-            })
+            }))
         {
             __xlate_raise(
                 "GuardError|RuntimeError|Exception",
@@ -2782,13 +2782,13 @@ impl ToolExecutor {
                 .canonicalize()
                 .unwrap_or_else(|_| std::path::PathBuf::from(rel).to_path_buf())
         };
-        if p != self.root
+        if (p != self.root
             && !p
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
                 .collect::<Vec<std::path::PathBuf>>()
-                .contains(&(self.root))
+                .contains(&(self.root)))
         {
             __xlate_raise(
                 "GuardError|RuntimeError|Exception",
@@ -2988,7 +2988,7 @@ impl ToolExecutor {
             .collect::<Vec<i64>>()
             .iter()
             .cloned()
-            .map(|i| format!("{}: {}", i + 1, __xlate_index(&lines, i as i64))))
+            .map(|i| format!("{}: {}", i + 1, __xlate_index(&(lines), i as i64))))
         .collect::<Vec<_>>()
         .join("\n");
         if ((out).chars().count() as i64) > MAX_READ_CHARS {
@@ -3284,9 +3284,9 @@ impl ToolExecutor {
             .iter()
             .filter_map(|__comp_item| {
                 let (k, v) = __comp_item.clone();
-                if !__data_SCRUB_ENV_KEYS().contains(&k)
+                if (!__data_SCRUB_ENV_KEYS().contains(&k)
                     && !(k.ends_with(&"_API_KEY"))
-                    && !(k.ends_with(&"_TOKEN"))
+                    && !(k.ends_with(&"_TOKEN")))
                 {
                     Some((k, v))
                 } else {
@@ -3365,11 +3365,11 @@ impl ToolExecutor {
             return ("ERROR: web access is disabled in the harness settings").to_string();
         }
         let mut parsed = urllib.parse.urlparse(url);
-        if !{
+        if (!{
             let __in_lhs = parsed.scheme;
             let __in_t = ("http".to_string(), "https".to_string());
             __in_t.0 == __in_lhs || __in_t.1 == __in_lhs
-        } || !(parsed.hostname)
+        } || !(parsed.hostname))
         {
             return ("ERROR: only http/https URLs are allowed").to_string();
         }
@@ -3380,12 +3380,12 @@ impl ToolExecutor {
             if ipaddress.ip_network("198.18.0.0/15").contains(&ip) {
                 continue;
             }
-            if ip.is_private
+            if (ip.is_private
                 || ip.is_loopback
                 || ip.is_link_local
                 || ip.is_multicast
                 || ip.is_unspecified
-                || ip.is_reserved
+                || ip.is_reserved)
             {
                 return ("ERROR: fetching private/loopback addresses is refused").to_string();
             }
@@ -3417,7 +3417,7 @@ pub fn _bing_unwrap(url: String) -> String {
             || -> Option<String> {
                 let mut q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query);
                 let mut u = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
-                if u.startswith("a1") && ((u).len() as i64) > 10 {
+                if (u.startswith("a1") && ((u).len() as i64) > 10) {
                     // import base64 (mapped)
                     let mut raw = __xlate_b64decode(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + ("=").repeat(((__pymod(-((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).len() as i64), 4))).max(0) as usize), true);
                     let mut real = __xlate_bytes_decode_replace(&raw);

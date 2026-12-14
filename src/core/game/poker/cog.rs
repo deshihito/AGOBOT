@@ -2866,10 +2866,10 @@ pub fn evaluate(hand: &Value) -> (Value, String) {
         });
         __v
     };
-    let mut straight_high = if ((unique).len() as i64) == 5
-        && __xlate_index(&unique, -1 as i64) - __xlate_index(&unique, 0 as i64) == 4
+    let mut straight_high = if (((unique).len() as i64) == 5
+        && __xlate_index(&(unique), -1 as i64) - __xlate_index(&(unique), 0 as i64) == 4)
     {
-        __xlate_index(&unique, -1 as i64)
+        __xlate_index(&(unique), -1 as i64)
     } else {
         if unique == vec![2, 3, 4, 5, 14] {
             5
@@ -2887,108 +2887,89 @@ pub fn evaluate(hand: &Value) -> (Value, String) {
     } != 0)
     {
         return (
-            serde_json::to_value(
-                &((
-                    serde_json::to_value(&(8)).unwrap(),
-                    serde_json::to_value(&(straight_high)).unwrap(),
-                )),
-            )
-            .unwrap(),
+            (
+                serde_json::to_value(&(8)).unwrap(),
+                serde_json::to_value(&(straight_high)).unwrap(),
+            ),
             "ストレートフラッシュ".to_string(),
         );
     }
-    if (__xlate_index(&groups, 0 as i64)).0 == 4 {
+    if (__xlate_index(&(groups), 0 as i64)).0 == 4 {
         return (
-            serde_json::to_value(
-                &((
-                    serde_json::to_value(&(7)).unwrap(),
-                    serde_json::to_value(&((__xlate_index(&groups, 0 as i64)).1)).unwrap(),
-                    serde_json::to_value(&((__xlate_index(&groups, 1 as i64)).1)).unwrap(),
-                )),
-            )
-            .unwrap(),
+            (
+                serde_json::to_value(&(7)).unwrap(),
+                serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap(),
+                serde_json::to_value(&((__xlate_index(&(groups), 1 as i64)).1)).unwrap(),
+            ),
             "フォーカード".to_string(),
         );
     }
     if groups.iter().map(|x| (*x).0).collect::<Vec<_>>() == vec![3, 2] {
         return (
-            serde_json::to_value(
-                &((
-                    serde_json::to_value(&(6)).unwrap(),
-                    serde_json::to_value(&((__xlate_index(&groups, 0 as i64)).1)).unwrap(),
-                    serde_json::to_value(&((__xlate_index(&groups, 1 as i64)).1)).unwrap(),
-                )),
-            )
-            .unwrap(),
+            (
+                serde_json::to_value(&(6)).unwrap(),
+                serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap(),
+                serde_json::to_value(&((__xlate_index(&(groups), 1 as i64)).1)).unwrap(),
+            ),
             "フルハウス".to_string(),
         );
     }
     if flush {
         return (
-            serde_json::to_value(
-                &({
-                    let mut __star_0: Vec<serde_json::Value> = Vec::new();
-                    __star_0.push(serde_json::to_value(&(5)).unwrap());
-                    __star_0.extend(
-                        vals.iter()
-                            .cloned()
-                            .map(|__se| serde_json::to_value(&(__se)).unwrap()),
-                    );
-                    __star_0
-                }),
-            )
-            .unwrap(),
+            {
+                let mut __star_0: Vec<serde_json::Value> = Vec::new();
+                __star_0.push(serde_json::to_value(&(5)).unwrap());
+                __star_0.extend(
+                    vals.iter()
+                        .cloned()
+                        .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+                );
+                __star_0
+            },
             "フラッシュ".to_string(),
         );
     }
     if (straight_high != 0) {
         return (
-            serde_json::to_value(
-                &((
-                    serde_json::to_value(&(4)).unwrap(),
-                    serde_json::to_value(&(straight_high)).unwrap(),
-                )),
-            )
-            .unwrap(),
+            (
+                serde_json::to_value(&(4)).unwrap(),
+                serde_json::to_value(&(straight_high)).unwrap(),
+            ),
             "ストレート".to_string(),
         );
     }
-    if (__xlate_index(&groups, 0 as i64)).0 == 3 {
+    if (__xlate_index(&(groups), 0 as i64)).0 == 3 {
         return (
-            serde_json::to_value(
-                &({
-                    let mut __star_1: Vec<serde_json::Value> = Vec::new();
-                    __star_1.push(serde_json::to_value(&(3)).unwrap());
-                    __star_1.push(
-                        serde_json::to_value(&((__xlate_index(&groups, 0 as i64)).1)).unwrap(),
-                    );
-                    __star_1.extend(
-                        {
-                            let mut __v = vals
-                                .iter()
-                                .cloned()
-                                .filter(|v| v != (__xlate_index(&groups, 0 as i64)).1)
-                                .map(|v| v)
-                                .clone();
-                            let __rev = true;
-                            __v.sort_by(|__a, __b| {
-                                let __o = __a.cmp(__b);
-                                if __rev {
-                                    __o.reverse()
-                                } else {
-                                    __o
-                                }
-                            });
-                            __v
-                        }
-                        .iter()
-                        .cloned()
-                        .map(|__se| serde_json::to_value(&(__se)).unwrap()),
-                    );
-                    __star_1
-                }),
-            )
-            .unwrap(),
+            {
+                let mut __star_1: Vec<serde_json::Value> = Vec::new();
+                __star_1.push(serde_json::to_value(&(3)).unwrap());
+                __star_1
+                    .push(serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap());
+                __star_1.extend(
+                    {
+                        let mut __v = vals
+                            .iter()
+                            .cloned()
+                            .filter(|v| v != (__xlate_index(&(groups), 0 as i64)).1)
+                            .map(|v| v)
+                            .clone();
+                        let __rev = true;
+                        __v.sort_by(|__a, __b| {
+                            let __o = __a.cmp(__b);
+                            if __rev {
+                                __o.reverse()
+                            } else {
+                                __o
+                            }
+                        });
+                        __v
+                    }
+                    .iter()
+                    .cloned()
+                    .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+                );
+                __star_1
+            },
             "スリーカード".to_string(),
         );
     }
@@ -3031,76 +3012,67 @@ pub fn evaluate(hand: &Value) -> (Value, String) {
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         return (
-            serde_json::to_value(
-                &({
-                    let mut __star_2: Vec<serde_json::Value> = Vec::new();
-                    __star_2.push(serde_json::to_value(&(2)).unwrap());
-                    __star_2.extend(
-                        pairs
-                            .iter()
-                            .cloned()
-                            .map(|__se| serde_json::to_value(&(__se)).unwrap()),
-                    );
-                    __star_2.push(serde_json::to_value(&(kicker)).unwrap());
-                    __star_2
-                }),
-            )
-            .unwrap(),
-            "ツーペア".to_string(),
-        );
-    }
-    if (__xlate_index(&groups, 0 as i64)).0 == 2 {
-        let mut pair = (__xlate_index(&groups, 0 as i64)).1;
-        return (
-            serde_json::to_value(
-                &({
-                    let mut __star_3: Vec<serde_json::Value> = Vec::new();
-                    __star_3.push(serde_json::to_value(&(1)).unwrap());
-                    __star_3.push(serde_json::to_value(&(pair)).unwrap());
-                    __star_3.extend(
-                        {
-                            let mut __v = vals
-                                .iter()
-                                .cloned()
-                                .filter(|v| v != pair)
-                                .map(|v| v)
-                                .clone();
-                            let __rev = true;
-                            __v.sort_by(|__a, __b| {
-                                let __o = __a.cmp(__b);
-                                if __rev {
-                                    __o.reverse()
-                                } else {
-                                    __o
-                                }
-                            });
-                            __v
-                        }
+            {
+                let mut __star_2: Vec<serde_json::Value> = Vec::new();
+                __star_2.push(serde_json::to_value(&(2)).unwrap());
+                __star_2.extend(
+                    pairs
                         .iter()
                         .cloned()
                         .map(|__se| serde_json::to_value(&(__se)).unwrap()),
-                    );
-                    __star_3
-                }),
-            )
-            .unwrap(),
+                );
+                __star_2.push(serde_json::to_value(&(kicker)).unwrap());
+                __star_2
+            },
+            "ツーペア".to_string(),
+        );
+    }
+    if (__xlate_index(&(groups), 0 as i64)).0 == 2 {
+        let mut pair = (__xlate_index(&(groups), 0 as i64)).1;
+        return (
+            {
+                let mut __star_3: Vec<serde_json::Value> = Vec::new();
+                __star_3.push(serde_json::to_value(&(1)).unwrap());
+                __star_3.push(serde_json::to_value(&(pair)).unwrap());
+                __star_3.extend(
+                    {
+                        let mut __v = vals
+                            .iter()
+                            .cloned()
+                            .filter(|v| v != pair)
+                            .map(|v| v)
+                            .clone();
+                        let __rev = true;
+                        __v.sort_by(|__a, __b| {
+                            let __o = __a.cmp(__b);
+                            if __rev {
+                                __o.reverse()
+                            } else {
+                                __o
+                            }
+                        });
+                        __v
+                    }
+                    .iter()
+                    .cloned()
+                    .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+                );
+                __star_3
+            },
             "ワンペア".to_string(),
         );
     }
     (
-        serde_json::to_value(
-            &({
-                let mut __star_4: Vec<serde_json::Value> = Vec::new();
-                __star_4.push(serde_json::to_value(&(0)).unwrap());
-                __star_4.extend(
-                    vals.iter()
-                        .cloned()
-                        .map(|__se| serde_json::to_value(&(__se)).unwrap()),
-                );
-                __star_4
-            }),
-        )
-        .unwrap(),
+        {
+            let mut __star_4: Vec<serde_json::Value> = Vec::new();
+            __star_4.push(serde_json::to_value(&(0)).unwrap());
+            __star_4.extend(
+                vals.iter()
+                    .cloned()
+                    .map(|__se| serde_json::to_value(&(__se)).unwrap()),
+            );
+            __star_4
+        },
         "ハイカード".to_string(),
     )
 }
@@ -3212,15 +3184,40 @@ impl BettingRound {
             return { None };
         }
         for n in 0..((self.order).len() as i64) {
-            let mut uid = self.order[__xlate_value_binop(
-                "%",
-                &__xlate_value_binop(
-                    "+",
-                    &(self._next).unwrap_or(serde_json::Value::Null),
-                    &serde_json::to_value(&(n)).unwrap(),
-                ),
-                &serde_json::to_value(&((self.order).len() as i64)).unwrap(),
-            )];
+            let mut uid = ((self.order)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get(
+                (__xlate_value_binop(
+                    "%",
+                    &__xlate_value_binop(
+                        "+",
+                        &(self._next).unwrap_or(serde_json::Value::Null),
+                        &serde_json::to_value(&(n)).unwrap(),
+                    ),
+                    &serde_json::to_value(&((self.order).len() as i64)).unwrap(),
+                ))
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        __xlate_value_binop(
+                            "%",
+                            &__xlate_value_binop(
+                                "+",
+                                &(self._next).unwrap_or(serde_json::Value::Null),
+                                &serde_json::to_value(&(n)).unwrap()
+                            ),
+                            &serde_json::to_value(&((self.order).len() as i64)).unwrap()
+                        )
+                    ),
+                )
+            })
+            .clone();
             if self._needs_action(uid) {
                 return Some(uid);
             }
@@ -3663,7 +3660,7 @@ impl Poker {
         } {
             return (false, Some("バイイン額が不正です。".to_string()));
         }
-        if t.phase.as_str() == "buyin"
+        if (t.phase.as_str() == "buyin"
             && __xlate_value_compare(
                 ">",
                 &__get_or(
@@ -3672,11 +3669,11 @@ impl Poker {
                     serde_json::to_value(&(0)).unwrap(),
                 ),
                 &serde_json::to_value(&(0)).unwrap(),
-            )
+            ))
         {
             return (false, Some("すでにバイイン済みです。".to_string()));
         }
-        if t.phase.as_str() == "continue"
+        if (t.phase.as_str() == "continue"
             && __xlate_value_compare(
                 ">=",
                 &__get_or(
@@ -3685,7 +3682,7 @@ impl Poker {
                     serde_json::to_value(&(0)).unwrap(),
                 ),
                 &serde_json::to_value(&(REBUY_MAX_STACK)).unwrap(),
-            )
+            ))
         {
             return (
                 false,
@@ -3793,7 +3790,8 @@ impl Poker {
             return false;
         }
         let mut result = (wallet._change_balance(__str_of(&uid), amount)).await;
-        if result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+        if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT())
+        {
             __data_logger().critical(&format!(
                 "poker: 精算に失敗しました。台帳に残し再起動時に返金します user={} amount={}",
                 uid, amount
@@ -3833,7 +3831,7 @@ impl Poker {
                     let mut __try_jump_14: u8 = 0;
                     let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
                         let mut result = (wallet._change_balance(format!("{}", uid), amount)).await;
-                        if result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                        if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                             __data_logger().critical(&format!("poker: 未精算チップの返金に失敗しました。手動対応が必要です user={} amount={}", uid, amount));
                             { __try_jump_14 = 2; return None; }
                         }

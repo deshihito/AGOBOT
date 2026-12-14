@@ -1783,13 +1783,13 @@ pub fn _is_public_ip(address: String) -> bool {
 
 pub fn _is_public_url(url: String) -> bool {
     let mut parsed = urlparse(url);
-    if !std::collections::HashSet::from(["http".to_string(), "https".to_string()])
+    if (!std::collections::HashSet::from(["http".to_string(), "https".to_string()])
         .contains(&parsed.scheme)
-        || !(parsed.hostname)
+        || !(parsed.hostname))
     {
         return false;
     }
-    if parsed.username || parsed.password {
+    if (parsed.username || parsed.password) {
         return false;
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (port) escape into enclosing scope (core/general/web_search.py:45:4)
@@ -1797,20 +1797,20 @@ pub fn _is_public_url(url: String) -> bool {
         return false;
     }
     let mut hostname = parsed.hostname.lower().rstrip(".");
-    if std::collections::HashSet::from([
+    if (std::collections::HashSet::from([
         "localhost".to_string(),
         "localhost.localdomain".to_string(),
     ])
     .contains(&hostname)
-        || hostname.endswith(".local")
+        || hostname.endswith(".local"))
     {
         return false;
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (addresses) escape into enclosing scope (core/general/web_search.py:54:4)
-    addresses
+    (addresses
         && addresses
             .into_iter()
-            .all(|address| _is_public_ip((*address)))
+            .all(|address| _is_public_ip((*address))))
 }
 
 // UNIMPLEMENTED: class PublicResolver: inheritance from AbstractResolver is not supported in v1 (core/general/web_search.py:61:0)
@@ -1931,7 +1931,7 @@ pub async fn search(mut query: String, mut max_results: i64) -> Vec<HashMap<Stri
     let mut results: Vec<HashMap<String, String>> = Vec::<HashMap<String, String>>::new();
     for result in soup.select(".result") {
         let mut link = result.select_one("a.result__a");
-        if !(link) || !(link.get("href")) {
+        if (!(link) || !(link.get("href"))) {
             continue;
         }
         let mut result_url = _unwrap_result_url(format!("{}", link["href"]), url);
@@ -1952,14 +1952,14 @@ pub async fn search(mut query: String, mut max_results: i64) -> Vec<HashMap<Stri
     soup = BeautifulSoup(html, "html.parser");
     for result in soup.select("li.b_algo") {
         let mut link = result.select_one("h2 a");
-        if !(link) || !(link.get("href")) {
+        if (!(link) || !(link.get("href"))) {
             continue;
         }
         let mut result_url = _unwrap_result_url(format!("{}", link["href"]), bing_url);
         if !(_is_public_url(result_url)) {
             continue;
         }
-        let mut snippet = result.select_one(".b_caption p") || result.select_one("p");
+        let mut snippet = (result.select_one(".b_caption p") || result.select_one("p"));
         results.push(serde_json::Value::Object(vec![(("title").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null }), (("url").to_string(), serde_json::to_value(&(result_url)).unwrap()), (("snippet").to_string(), serde_json::to_value(&(if snippet { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } else { "" })).unwrap())].into_iter().collect()));
         if ((results).len() as i64) >= max_results {
             break;
@@ -1987,7 +1987,7 @@ pub fn _extract_text(html: String) -> (String, String) {
     ]) {
         tag.decompose();
     }
-    let mut main = soup.find("main") || soup.find("article") || soup.body || soup;
+    let mut main = (soup.find("main") || soup.find("article") || soup.body || soup);
     let mut text = __XlatePattern::new(&"\\s+").sub(&" ", &main.get_text(" "));
     (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&text, None, Some(MAX_PAGE_CHARS as i64), None))
 }

@@ -3927,7 +3927,7 @@ pub fn __data_FEATURE() -> &'static Feature {
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     let mut mappings: HashMap<String, i64> = HashMap::new();
-    let mut raw_mappings = __get(&raw, "mappings");
+    let mut raw_mappings = (__get(&raw, "mappings")).clone();
     if (raw_mappings.is_object()) {
         for (emoji, role_id) in raw_mappings.as_object().unwrap().iter() {
             let mut role_int: i64 = 0i64;
@@ -4179,7 +4179,7 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
                 return __v;
             }
         }
-        if !(!(emoji).is_empty()) || role_id <= 0 {
+        if (!(!(emoji).is_empty()) || role_id <= 0) {
             __xlate_raise(
                 "ValueError",
                 format!("{}", "絵文字とロールIDを確認してください。"),
@@ -4268,7 +4268,7 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
     } else {
         ()
     };
-    if channel.is_none()
+    if (channel.is_none()
         || __xlate_value_compare(
             "is",
             &(current)
@@ -4279,7 +4279,7 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
                 let _ = (());
                 serde_json::Value::Null
             },
-        )
+        ))
     {
         return { None };
     }
@@ -4634,7 +4634,7 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
         return;
     }
     let mut current = settings(guild.id);
-    if !(__truthy(
+    if (!(__truthy(
         &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
@@ -4649,7 +4649,7 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
             .get("message_id")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()),
-    ) {
+    )) {
         return;
     }
     if __xlate_value_compare(
@@ -4665,7 +4665,7 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
     ) {
         return;
     }
-    let mut role_id = __get(
+    let mut role_id = (__get(
         &(current)
             .get("mappings")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mappings")))
@@ -4676,8 +4676,9 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
                 .cloned()
                 .unwrap_or(serde_json::to_value(&("")).unwrap()),
         ),
-    );
-    if __xlate_value_compare("is", &(role_id).clone(), &{
+    ))
+    .clone();
+    if __xlate_value_compare("is", &role_id, &{
         let _ = (());
         serde_json::Value::Null
     }) {

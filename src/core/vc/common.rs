@@ -980,27 +980,18 @@ pub fn __data_VOICE_ACTIONS_BY_GENRE() -> &'static Value {
                     ("connection").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("参加").to_string()),
-                                    serde_json::Value::String(("join").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("退出").to_string()),
-                                    serde_json::Value::String(("leave").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("状態").to_string()),
-                                    serde_json::Value::String(("status").to_string()),
-                                )),
-                            )
-                            .unwrap(),
+                            (
+                                serde_json::Value::String(("参加").to_string()),
+                                serde_json::Value::String(("join").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("退出").to_string()),
+                                serde_json::Value::String(("leave").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("状態").to_string()),
+                                serde_json::Value::String(("status").to_string()),
+                            ),
                         ]),
                     )
                     .unwrap(),
@@ -1009,64 +1000,38 @@ pub fn __data_VOICE_ACTIONS_BY_GENRE() -> &'static Value {
                     ("music").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("音楽操作パネル").to_string()),
-                                    serde_json::Value::String(("music_panel").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("プレイリスト管理").to_string()),
-                                    serde_json::Value::String(("music_playlist").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("立体音響設定").to_string()),
-                                    serde_json::Value::String(("music_spatial").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("自動再生・再生履歴管理").to_string(),
-                                    ),
-                                    serde_json::Value::String(("music_autoplay").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("キュー表示").to_string()),
-                                    serde_json::Value::String(("music_queue").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("楽曲検索・追加").to_string()),
-                                    serde_json::Value::String(("music_search").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("音声ファイルID一覧").to_string()),
-                                    serde_json::Value::String(("music_files").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("ラジオ").to_string()),
-                                    serde_json::Value::String(("radio_panel").to_string()),
-                                )),
-                            )
-                            .unwrap(),
+                            (
+                                serde_json::Value::String(("音楽操作パネル").to_string()),
+                                serde_json::Value::String(("music_panel").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("プレイリスト管理").to_string()),
+                                serde_json::Value::String(("music_playlist").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("立体音響設定").to_string()),
+                                serde_json::Value::String(("music_spatial").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("自動再生・再生履歴管理").to_string()),
+                                serde_json::Value::String(("music_autoplay").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("キュー表示").to_string()),
+                                serde_json::Value::String(("music_queue").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("楽曲検索・追加").to_string()),
+                                serde_json::Value::String(("music_search").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("音声ファイルID一覧").to_string()),
+                                serde_json::Value::String(("music_files").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("ラジオ").to_string()),
+                                serde_json::Value::String(("radio_panel").to_string()),
+                            ),
                         ]),
                     )
                     .unwrap(),
@@ -1138,27 +1103,18 @@ pub fn __data_VOICE_ACTIONS_BY_GENRE() -> &'static Value {
                     ("effects").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("開始").to_string()),
-                                    serde_json::Value::String(("changer_start").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("停止").to_string()),
-                                    serde_json::Value::String(("changer_stop").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("状態/設定").to_string()),
-                                    serde_json::Value::String(("changer_status").to_string()),
-                                )),
-                            )
-                            .unwrap(),
+                            (
+                                serde_json::Value::String(("開始").to_string()),
+                                serde_json::Value::String(("changer_start").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("停止").to_string()),
+                                serde_json::Value::String(("changer_stop").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("状態/設定").to_string()),
+                                serde_json::Value::String(("changer_status").to_string()),
+                            ),
                         ]),
                     )
                     .unwrap(),
@@ -1167,120 +1123,68 @@ pub fn __data_VOICE_ACTIONS_BY_GENRE() -> &'static Value {
                     ("gvc_rooms").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("グローバルVC: 開始/参加").to_string(),
-                                    ),
-                                    serde_json::Value::String(("global_start").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("グローバルVC: 終了/退出").to_string(),
-                                    ),
-                                    serde_json::Value::String(("global_stop").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("ルーム一覧（参加ボタン付き）").to_string(),
-                                    ),
-                                    serde_json::Value::String(("gvc_room_list").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("メンバー確認").to_string()),
-                                    serde_json::Value::String(("gvc_members").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("ルーム作成").to_string()),
-                                    serde_json::Value::String(("gvc_room_create").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("常設ルームのテーマ変更").to_string(),
-                                    ),
-                                    serde_json::Value::String(("gvc_room_theme").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("ルーム情報").to_string()),
-                                    serde_json::Value::String(("gvc_room_info").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("ルーム削除").to_string()),
-                                    serde_json::Value::String(("gvc_room_delete").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("言語設定").to_string()),
-                                    serde_json::Value::String(("gvc_lang_setting").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("グロチャ: 接続（このチャンネル）").to_string(),
-                                    ),
-                                    serde_json::Value::String(("gvc_chat_connect").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("グロチャ: 接続解除（このチャンネル）").to_string(),
-                                    ),
-                                    serde_json::Value::String(("gvc_chat_disconnect").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("グロチャ自動接続設定").to_string()),
-                                    serde_json::Value::String(("gvc_auto_connect").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("ランダム通話: 開始/参加").to_string(),
-                                    ),
-                                    serde_json::Value::String(("match_start").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("ランダム通話: 終了/退出").to_string(),
-                                    ),
-                                    serde_json::Value::String(("match_stop").to_string()),
-                                )),
-                            )
-                            .unwrap(),
+                            (
+                                serde_json::Value::String(("グローバルVC: 開始/参加").to_string()),
+                                serde_json::Value::String(("global_start").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("グローバルVC: 終了/退出").to_string()),
+                                serde_json::Value::String(("global_stop").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(
+                                    ("ルーム一覧（参加ボタン付き）").to_string(),
+                                ),
+                                serde_json::Value::String(("gvc_room_list").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("メンバー確認").to_string()),
+                                serde_json::Value::String(("gvc_members").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("ルーム作成").to_string()),
+                                serde_json::Value::String(("gvc_room_create").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("常設ルームのテーマ変更").to_string()),
+                                serde_json::Value::String(("gvc_room_theme").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("ルーム情報").to_string()),
+                                serde_json::Value::String(("gvc_room_info").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("ルーム削除").to_string()),
+                                serde_json::Value::String(("gvc_room_delete").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("言語設定").to_string()),
+                                serde_json::Value::String(("gvc_lang_setting").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(
+                                    ("グロチャ: 接続（このチャンネル）").to_string(),
+                                ),
+                                serde_json::Value::String(("gvc_chat_connect").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(
+                                    ("グロチャ: 接続解除（このチャンネル）").to_string(),
+                                ),
+                                serde_json::Value::String(("gvc_chat_disconnect").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("グロチャ自動接続設定").to_string()),
+                                serde_json::Value::String(("gvc_auto_connect").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("ランダム通話: 開始/参加").to_string()),
+                                serde_json::Value::String(("match_start").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("ランダム通話: 終了/退出").to_string()),
+                                serde_json::Value::String(("match_stop").to_string()),
+                            ),
                         ]),
                     )
                     .unwrap(),
@@ -1289,40 +1193,26 @@ pub fn __data_VOICE_ACTIONS_BY_GENRE() -> &'static Value {
                     ("tts").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("読み上げ: 開始（このチャンネルを読む）").to_string(),
-                                    ),
-                                    serde_json::Value::String(("tts_start").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("読み上げ: 停止").to_string()),
-                                    serde_json::Value::String(("tts_stop").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("読み上げ: 話者・ピッチ・話速の設定").to_string(),
-                                    ),
-                                    serde_json::Value::String(("tts_config").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("読み上げ: 1回だけ読む").to_string(),
-                                    ),
-                                    serde_json::Value::String(("tts_say").to_string()),
-                                )),
-                            )
-                            .unwrap(),
+                            (
+                                serde_json::Value::String(
+                                    ("読み上げ: 開始（このチャンネルを読む）").to_string(),
+                                ),
+                                serde_json::Value::String(("tts_start").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("読み上げ: 停止").to_string()),
+                                serde_json::Value::String(("tts_stop").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(
+                                    ("読み上げ: 話者・ピッチ・話速の設定").to_string(),
+                                ),
+                                serde_json::Value::String(("tts_config").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("読み上げ: 1回だけ読む").to_string()),
+                                serde_json::Value::String(("tts_say").to_string()),
+                            ),
                         ]),
                     )
                     .unwrap(),
@@ -1331,23 +1221,16 @@ pub fn __data_VOICE_ACTIONS_BY_GENRE() -> &'static Value {
                     ("trigger").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(
-                                        ("トリガー登録（このチャンネルの音声から選ぶ）")
-                                            .to_string(),
-                                    ),
-                                    serde_json::Value::String(("trigger_register").to_string()),
-                                )),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &((
-                                    serde_json::Value::String(("トリガー一覧・削除").to_string()),
-                                    serde_json::Value::String(("trigger_panel").to_string()),
-                                )),
-                            )
-                            .unwrap(),
+                            (
+                                serde_json::Value::String(
+                                    ("トリガー登録（このチャンネルの音声から選ぶ）").to_string(),
+                                ),
+                                serde_json::Value::String(("trigger_register").to_string()),
+                            ),
+                            (
+                                serde_json::Value::String(("トリガー一覧・削除").to_string()),
+                                serde_json::Value::String(("trigger_panel").to_string()),
+                            ),
                         ]),
                     )
                     .unwrap(),
@@ -1488,7 +1371,7 @@ pub fn main() {
                     // UNIMPLEMENTED: import `encodec` has no Rust mapping (core/vc/common.py:31:4)
                     // UNIMPLEMENTED: import `soundfile` has no Rust mapping (core/vc/common.py:32:4)
                     // UNIMPLEMENTED: import `torch` has no Rust mapping (core/vc/common.py:33:4)
-                    torch.set_num_threads(std::cmp::min(4, os.cpu_count() || (4 != 0)));
+                    torch.set_num_threads(std::cmp::min(4, (os.cpu_count() || (4 != 0))));
                     let mut VOICE_TRIGGER_AVAILABLE = true;
                     None
                 }));

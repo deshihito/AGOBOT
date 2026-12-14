@@ -2863,7 +2863,7 @@ pub fn resolve_sarashina_voice(mut value: String) -> String {
         );
     }
     if ((matches).len() as i64) == 1 {
-        return __xlate_index(&matches, 0 as i64);
+        return __xlate_index(&(matches), 0 as i64);
     }
     let mut listing = (__xlate_slice_vec(&matches, None, Some(25 as i64), None)
         .iter()
@@ -3049,7 +3049,7 @@ impl TTSCog {
         {
             task.cancel();
         }
-        if self._session.is_some() && !(self._session.closed) {
+        if (self._session.is_some() && !(self._session.closed)) {
             (self._session.close()).await;
         }
     }
@@ -3288,13 +3288,13 @@ impl TTSCog {
                 })
                 .clone();
                 if __v {
-                    __xlate_index(&speakers, speaker as i64)
+                    __xlate_index(&(speakers), speaker as i64)
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
                 }
             }),
         ) {
-            return __str_of(&__xlate_index(&speakers, speaker as i64));
+            return __str_of(&__xlate_index(&(speakers), speaker as i64));
         }
         format!("話者ID {}", speaker)
     }
@@ -3349,7 +3349,7 @@ impl TTSCog {
                                     })
                                     .clone();
                                     if __v {
-                                        __xlate_index(&speakers, speaker.unwrap() as i64)
+                                        __xlate_index(&(speakers), speaker.unwrap() as i64)
                                     } else {
                                         serde_json::to_value(&(__v)).unwrap()
                                     }
@@ -3425,7 +3425,7 @@ impl TTSCog {
         )
     }
     pub async fn _get_session(&self) -> ClientSession {
-        if self._session.is_none() || self._session.closed {
+        if (self._session.is_none() || self._session.closed) {
             self._session = aiohttp.ClientSession();
         }
         (self._session).unwrap()
@@ -3704,10 +3704,10 @@ impl TTSCog {
             .get("voice_client")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap());
-        let mut channel = if __xlate_value_compare("is-not", &vc, &{
+        let mut channel = if (__xlate_value_compare("is-not", &vc, &{
             let _ = (());
             serde_json::Value::Null
-        }) && vc.is_connected()
+        }) && vc.is_connected())
         {
             Some(
                 vc.get("channel")
@@ -3853,7 +3853,7 @@ impl TTSCog {
             }
         }
         let mut worker = self.workers.get(&guild_id).cloned();
-        if worker.is_some() && !(worker.done()) {
+        if (worker.is_some() && !(worker.done())) {
             worker.cancel();
             was_active = true;
         }
@@ -3944,7 +3944,7 @@ impl TTSCog {
             );
         }
         if ((matches).len() as i64) == 1 {
-            return (__xlate_index(&matches, 0 as i64)).0;
+            return (__xlate_index(&(matches), 0 as i64)).0;
         }
         let mut listing = (__xlate_slice_vec(&matches, None, Some(25 as i64), None)
             .iter()

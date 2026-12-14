@@ -5397,12 +5397,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6558,8 +6558,7 @@ impl PersistenceTest {
             self.__base.long_message,
             None,
         );
-        let mut expire = restarted
-            .mute_tasks
+        let mut expire = (restarted.mute_tasks)
             .get(&(1, 10))
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (1, 10))))
             .clone();
@@ -6615,8 +6614,7 @@ impl PersistenceTest {
                 )
             },
             {
-                let __pyo_90 = &(cog
-                    .mute_tasks
+                let __pyo_90 = &((cog.mute_tasks)
                     .get(&(1, 10))
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (1, 10))))
                     .clone());
@@ -6739,8 +6737,7 @@ impl PersistenceTest {
     pub async fn test_last_entry_removed_deletes_row(&mut self) {
         let mut cog = self.cog((), "db".to_string());
         (self.mute_via_command(cog, 10, 5)).await;
-        let mut expire = cog
-            .mute_tasks
+        let mut expire = (cog.mute_tasks)
             .get(&(1, 10))
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (1, 10))))
             .clone();

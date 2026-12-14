@@ -9963,35 +9963,32 @@ impl ReminderTest {
             crate::core::support::server_assist::features::timed::KEY,
             HashMap::from([(
                 "reminders".to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::Object(
-                        vec![
-                            (
-                                ("id").to_string(),
-                                serde_json::to_value(&(reminder_id)).unwrap(),
-                            ),
-                            (
-                                ("user_id").to_string(),
-                                serde_json::to_value(&(user_id)).unwrap(),
-                            ),
-                            (
-                                ("channel_id").to_string(),
-                                serde_json::to_value(&(100)).unwrap(),
-                            ),
-                            (
-                                ("message").to_string(),
-                                serde_json::to_value(&(message)).unwrap(),
-                            ),
-                            (
-                                ("due_at").to_string(),
-                                serde_json::to_value(&(due_at.isoformat())).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )]),
-                )
-                .unwrap(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&(reminder_id)).unwrap(),
+                        ),
+                        (
+                            ("user_id").to_string(),
+                            serde_json::to_value(&(user_id)).unwrap(),
+                        ),
+                        (
+                            ("channel_id").to_string(),
+                            serde_json::to_value(&(100)).unwrap(),
+                        ),
+                        (
+                            ("message").to_string(),
+                            serde_json::to_value(&(message)).unwrap(),
+                        ),
+                        (
+                            ("due_at").to_string(),
+                            serde_json::to_value(&(due_at.isoformat())).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
             )]),
         ))
         .await;
@@ -10103,10 +10100,7 @@ impl ReminderTest {
                     "channel_id".to_string(),
                     serde_json::to_value(&(100)).unwrap(),
                 ),
-                (
-                    "schedules".to_string(),
-                    serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-                ),
+                ("schedules".to_string(), Vec::<serde_json::Value>::new()),
             ]),
         ))
         .await;

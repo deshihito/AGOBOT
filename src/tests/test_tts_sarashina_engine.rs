@@ -8596,8 +8596,7 @@ impl SettingsPersistenceTests {
         };
         let mut cog = _cog(&(self.path));
         cog._load_settings();
-        let mut cfg = cog
-            .settings
+        let mut cfg = (cog.settings)
             .get(&7)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 7)))
             .clone();
@@ -8671,8 +8670,7 @@ impl SettingsPersistenceTests {
         cog2._load_settings();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (cog2
-                    .settings
+                ((cog2.settings)
                     .get(&9)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 9)))
                     .clone()
@@ -8685,8 +8683,7 @@ impl SettingsPersistenceTests {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (cog2
-                    .settings
+                ((cog2.settings)
                     .get(&9)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 9)))
                     .clone()
@@ -8730,7 +8727,7 @@ impl SettingsPersistenceTests {
         cog._load_settings();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (cog.settings
+                ((cog.settings)
                     .get(&7)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 7)))
                     .clone()
@@ -8743,7 +8740,7 @@ impl SettingsPersistenceTests {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (cog.settings
+                ((cog.settings)
                     .get(&7)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 7)))
                     .clone()

@@ -6387,7 +6387,7 @@ pub fn place_all(game: crate::core::game::hoshi::hoshi::HoshiGame, kinds: HashMa
         let mut uid = game.current();
         game.place(
             uid,
-            kinds
+            (kinds)
                 .get(&uid)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
                 .clone(),
@@ -6543,7 +6543,7 @@ impl HoshiFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (g.wins
+                ((g.wins)
                     .get(&10)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10)))
                     .clone()) as i128,
@@ -6583,8 +6583,7 @@ impl HoshiFlowTest {
             self.__base.long_message,
             None,
         );
-        let mut total = g
-            .owned
+        let mut total = (g.owned)
             .get(&10)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10)))
             .clone()
@@ -6594,8 +6593,7 @@ impl HoshiFlowTest {
             .iter()
             .cloned()
             .sum::<i64>()
-            + ((g
-                .stacks
+            + (((g.stacks)
                 .get(&10)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10)))
                 .clone())

@@ -1649,14 +1649,14 @@ pub fn __data__VIDEO_ID() -> &'static __XlatePattern {
 }
 
 pub fn extract_youtube_video_id(url: &Value) -> Option<String> {
-    if !(url.is_string()) || ((url.as_str().unwrap().to_string()).chars().count() as i64) > 2048 {
+    if (!(url.is_string()) || ((url.as_str().unwrap().to_string()).chars().count() as i64) > 2048) {
         return { None };
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (host, parsed) escape into enclosing scope (core/vc/music/music_activity.py:16:4)
     let mut candidate = ();
     if host == "youtu.be" {
         candidate = parsed.path.strip("/").split("/", 1)[(0) as usize];
-    } else if host == "youtube.com" || host.endswith(".youtube.com") {
+    } else if (host == "youtube.com" || host.endswith(".youtube.com")) {
         let mut query_id = parse_qs(parsed.query).get("v", vec![()])[(0) as usize];
         if query_id {
             candidate = query_id;
@@ -1668,19 +1668,19 @@ pub fn extract_youtube_video_id(url: &Value) -> Option<String> {
                 .filter(|part| part)
                 .map(|part| part)
                 .collect::<Vec<_>>();
-            if ((parts).len() as i64) >= 2
+            if (((parts).len() as i64) >= 2
                 && std::collections::HashSet::from([
                     "embed".to_string(),
                     "shorts".to_string(),
                     "live".to_string(),
                     "v".to_string(),
                 ])
-                .contains(&parts[(0) as usize])
+                .contains(&parts[(0) as usize]))
             {
                 candidate = parts[(1) as usize];
             }
         }
-    } else if host == "youtube-nocookie.com" || host.endswith(".youtube-nocookie.com") {
+    } else if (host == "youtube-nocookie.com" || host.endswith(".youtube-nocookie.com")) {
         let mut parts = parsed
             .path
             .split("/")
@@ -1688,7 +1688,7 @@ pub fn extract_youtube_video_id(url: &Value) -> Option<String> {
             .filter(|part| part)
             .map(|part| part)
             .collect::<Vec<_>>();
-        if ((parts).len() as i64) >= 2 && parts[(0) as usize] == "embed" {
+        if (((parts).len() as i64) >= 2 && parts[(0) as usize] == "embed") {
             candidate = parts[(1) as usize];
         }
     }
@@ -1806,8 +1806,8 @@ pub fn build_music_activity_snapshot(state: &Value, is_playing: bool, now: Optio
         .into_iter()
         .collect(),
     );
-    let mut track = __get(&state, "current_track");
-    if !(track.is_array() || track.is_array()) || __len(&track) < 5 {
+    let mut track = (__get(&state, "current_track")).clone();
+    if (!(track.is_array() || track.is_array()) || __len(&track) < 5) {
         return result;
     }
     let mut title = __xlate_slice_str(
@@ -1929,7 +1929,7 @@ pub fn build_music_activity_snapshot(state: &Value, is_playing: bool, now: Optio
         &(__get_or(&state, "speed", serde_json::to_value(&(1.0)).unwrap())),
         1.0,
     );
-    if speed < 0.25 || speed > 4.0 {
+    if (speed < 0.25 || speed > 4.0) {
         speed = 1.0;
     }
     let mut position = (0.0).max(_finite_number(

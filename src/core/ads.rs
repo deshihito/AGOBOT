@@ -1710,35 +1710,38 @@ pub fn partner_creatives_from_records(
         ) {
             continue;
         }
-        let mut guild_id = __get(&record, "guild_id");
-        guild_id = if __xlate_value_compare("is-not", &(guild_id).clone(), &{
-            let _ = (());
-            serde_json::Value::Null
-        }) {
-            __str_of(&guild_id)
-        } else {
-            "".to_string()
-        };
-        if !(__truthy(&(guild_id))) || !registry_guild_ids.contains(&guild_id) {
+        let mut guild_id = (__get(&record, "guild_id")).clone();
+        guild_id = serde_json::to_value(
+            &(if __xlate_value_compare("is-not", &guild_id, &{
+                let _ = (());
+                serde_json::Value::Null
+            }) {
+                __str_of(&guild_id)
+            } else {
+                "".to_string()
+            }),
+        )
+        .unwrap();
+        if (!(__truthy(&(guild_id))) || !registry_guild_ids.contains(&guild_id)) {
             continue;
         }
-        let mut text = __get(&record, "text");
-        let mut url = __get(&record, "url");
-        if !(text.is_string())
-            || !(!(text.as_str().unwrap().to_string().trim().to_string()).is_empty())
+        let mut text = (__get(&record, "text")).clone();
+        let mut url = (__get(&record, "url")).clone();
+        if (!(text.is_string())
+            || !(!(text.as_str().unwrap().to_string().trim().to_string()).is_empty()))
         {
             continue;
         }
-        if !(url.is_string()) || !(url.as_str().unwrap().to_string().starts_with(&"https://")) {
+        if (!(url.is_string()) || !(url.as_str().unwrap().to_string().starts_with(&"https://"))) {
             continue;
         }
-        let mut name = __get(&record, "guild_name");
+        let mut name = (__get(&record, "guild_name")).clone();
         result.push(Creative::new(
             if __truthy(
                 &({
                     let __v = (name.is_string()).clone();
                     if __v {
-                        (name.as_str().unwrap().to_string()).clone()
+                        name.as_str().unwrap().to_string()
                     } else {
                         serde_json::to_value(&(__v)).unwrap()
                     }
@@ -1757,7 +1760,7 @@ pub fn partner_creatives_from_records(
 
 pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
     let mut now_mono = __xlate_monotonic();
-    if !(force)
+    if (!(force)
         && __global__partner_loaded_at()
             .lock()
             .unwrap()
@@ -1771,7 +1774,7 @@ pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
         ))
         .as_f64()
         .unwrap()
-            < CACHE_TTL_SECONDS
+            < CACHE_TTL_SECONDS)
     {
         return __global__partner_creatives()
             .lock()
@@ -1864,7 +1867,7 @@ pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
 }
 
 pub fn _schedule_refresh() {
-    if __global__partner_loaded_at()
+    if (__global__partner_loaded_at()
         .lock()
         .unwrap()
         .clone()
@@ -1877,11 +1880,11 @@ pub fn _schedule_refresh() {
         ))
         .as_f64()
         .unwrap()
-            < CACHE_TTL_SECONDS
+            < CACHE_TTL_SECONDS)
     {
         return;
     }
-    if __global__partner_refresh_task()
+    if (__global__partner_refresh_task()
         .lock()
         .unwrap()
         .clone()
@@ -1890,7 +1893,7 @@ pub fn _schedule_refresh() {
             .lock()
             .unwrap()
             .clone()
-            .done())
+            .done()))
     {
         return;
     }
@@ -1904,7 +1907,7 @@ pub fn _pick_house() -> Option<Creative> {
         return { None };
     }
     Some(__xlate_index(
-        &__data_CREATIVES(),
+        &(__data_CREATIVES()),
         __pymod(
             __data__house_counter().next_val(),
             ((__data_CREATIVES()).len() as i64),
@@ -1919,7 +1922,7 @@ pub fn pick_creative() -> Option<Creative> {
         let mut slot = __data__slot_counter().next_val();
         if __pymod(slot, HOUSE_SLOT_INTERVAL) != 0 {
             return Some(__xlate_index(
-                &partners,
+                &(partners),
                 __pymod(
                     __data__partner_counter().next_val(),
                     ((partners).len() as i64),

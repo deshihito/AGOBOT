@@ -2964,7 +2964,7 @@ pub fn _next_step_line(status: &Value) -> Option<String> {
     ) {
         return Some(("🎁 今日のボーナスを受け取れます。").to_string());
     }
-    if __xlate_value_compare("is-not", &(__get(&status, "balance")).clone(), &{
+    if (__xlate_value_compare("is-not", &(__get(&status, "balance")).clone(), &{
         let _ = (());
         serde_json::Value::Null
     }) && __xlate_value_compare(
@@ -2977,7 +2977,7 @@ pub fn _next_step_line(status: &Value) -> Option<String> {
             &(crate::core::general::money_panel::starter::GUIDE_BALANCE_THRESHOLD),
         )
         .unwrap(),
-    ) {
+    )) {
         return Some("まずは採掘と宝くじから始めてみてください。".to_string());
     }
     {
@@ -3444,16 +3444,13 @@ pub fn status_panel_content(
             { None },
         ));
     }
-    let mut sections: Vec<Value> = vec![serde_json::to_value(
-        &((
-            {
-                let _ = (());
-                serde_json::Value::Null
-            },
-            serde_json::to_value(&(rows)).unwrap(),
-        )),
-    )
-    .unwrap()];
+    let mut sections: Vec<Value> = vec![(
+        {
+            let _ = (());
+            serde_json::Value::Null
+        },
+        serde_json::to_value(&(rows)).unwrap(),
+    )];
     if __truthy(&(__get(&status, "active_effect_details"))) {
         let mut effect_rows = {
             let __v = ((status)

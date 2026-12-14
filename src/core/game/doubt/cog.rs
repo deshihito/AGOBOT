@@ -1761,7 +1761,12 @@ impl DoubtEngine {
         }
     }
     pub fn current_player_id(&mut self) -> Value {
-        self.players[(self.current_turn_idx) as usize]
+        ((self.players)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get((self.current_turn_idx) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()
     }
     pub fn next_turn(&mut self) {
         self.current_turn_idx = __pymod(self.current_turn_idx + 1, ((self.players).len() as i64));

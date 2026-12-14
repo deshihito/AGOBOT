@@ -2295,7 +2295,7 @@ pub fn _clean_counts(raw: &Value) -> HashMap<String, i64> {
         .iter()
         .filter_map(|__comp_item| {
             let (k, v) = __comp_item.clone();
-            if (v.is_boolean() || v.is_i64() || v.is_u64()) || ((v.is_string()) && v.isdigit()) {
+            if ((v.is_boolean() || v.is_i64() || v.is_u64()) || ((v.is_string()) && v.isdigit())) {
                 Some((format!("{}", k), __xlate_val_to_i64(&v)))
             } else {
                 None
@@ -2522,8 +2522,8 @@ impl UsageStatsStore {
         std::fs::rename(&tmp, &self._path).unwrap();
     }
     pub fn _maybe_flush(&self) {
-        if self._dirty >= self._flush_every
-            || (self._dirty > 0 && __xlate_monotonic() - self._last_flush >= self._flush_interval)
+        if (self._dirty >= self._flush_every
+            || (self._dirty > 0 && __xlate_monotonic() - self._last_flush >= self._flush_interval))
         {
             {
                 __xlate_install_exc_hook();

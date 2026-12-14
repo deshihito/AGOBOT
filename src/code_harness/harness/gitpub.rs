@@ -1884,7 +1884,7 @@ impl LocalGitBackend {
             .map(|ln| ln.strip())
             .next()
             .unwrap_or("");
-        format!("OK: pull request created: {}", url || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))
+        format!("OK: pull request created: {}", (url || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))
     }
 }
 
@@ -1957,7 +1957,7 @@ impl GatewayGitBackend {
                                                     return Some((
                                                         exc.code,
                                                         serde_json::from_str::<serde_json::Value>(
-                                                            &raw || !("{}").is_empty(),
+                                                            &(raw || !("{}").is_empty()),
                                                         )
                                                         .unwrap(),
                                                     ));

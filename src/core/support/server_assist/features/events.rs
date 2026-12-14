@@ -4804,10 +4804,10 @@ pub fn parse_start_time(
 }
 
 pub async fn _sync_create(guild: &Value, entry: &Value) -> Option<i64> {
-    if __xlate_value_compare("is", &(guild).clone(), &{
+    if (__xlate_value_compare("is", &(guild).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) || !(guild.get("create_scheduled_event").is_some())
+    }) || !(guild.get("create_scheduled_event").is_some()))
     {
         return { None };
     }
@@ -4823,13 +4823,13 @@ pub async fn _sync_create(guild: &Value, entry: &Value) -> Option<i64> {
 }
 
 pub async fn _sync_delete(guild: &Value, entry: &Value) {
-    let mut scheduled_id = __get(&entry, "scheduled_event_id");
-    if !(__truthy(&(scheduled_id)))
+    let mut scheduled_id = (__get(&entry, "scheduled_event_id")).clone();
+    if (!(__truthy(&(scheduled_id)))
         || __xlate_value_compare("is", &(guild).clone(), &{
             let _ = (());
             serde_json::Value::Null
         })
-        || !(guild.get("fetch_scheduled_event").is_some())
+        || !(guild.get("fetch_scheduled_event").is_some()))
     {
         return;
     }
@@ -4925,7 +4925,7 @@ pub async fn _sync_delete(guild: &Value, entry: &Value) {
 }
 
 pub fn _users(entry: &Value, field: String) -> Vec<i64> {
-    let mut raw = __get(&entry, &field);
+    let mut raw = (__get(&entry, &field)).clone();
     if !(raw.is_array()) {
         return Vec::<i64>::new();
     }

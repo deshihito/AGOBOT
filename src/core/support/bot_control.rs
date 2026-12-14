@@ -1526,14 +1526,14 @@ pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
             return __v;
         }
     }
-    if {
+    if ({
         let __cmp_4 = count;
         (1 <= __cmp_4) && (__cmp_4 <= RATE_MAX_COUNT)
     } && {
         let __cmp_5 = window;
         (1 <= __cmp_5)
             && (__cmp_5 <= crate::core::support::command_control::__data_RATE_MAX_WINDOW_SECONDS())
-    } {
+    }) {
         return Some(HashMap::from([
             ("count".to_string(), count),
             ("window_seconds".to_string(), window),
@@ -1634,7 +1634,7 @@ pub fn _clean_channel_ids(values: &Value) -> Vec<i64> {
                 continue;
             }
         }
-        if channel_id > 0 && !seen.contains(&channel_id) {
+        if (channel_id > 0 && !seen.contains(&channel_id)) {
             {
                 seen.insert(channel_id);
             };
@@ -1747,8 +1747,8 @@ pub fn plan(
     mut counter: Option<crate::core::support::command_control::RateCounter>,
     now: Option<f64>,
 ) -> Option<String> {
-    let mut entry = __get(&settings, &format!("{}", bot_id));
-    if __xlate_value_compare("is", &(entry).clone(), &{
+    let mut entry = (__get(&settings, &format!("{}", bot_id))).clone();
+    if __xlate_value_compare("is", &entry, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -1764,7 +1764,7 @@ pub fn plan(
     ) {
         return Some("channel".to_string());
     }
-    let mut rule = __get(&entry, "rate");
+    let mut rule = (__get(&entry, "rate")).clone();
     if __truthy(&(rule)) {
         counter = Some({
             let __v = (counter).clone();

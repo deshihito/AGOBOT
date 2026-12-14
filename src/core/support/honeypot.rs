@@ -2340,8 +2340,8 @@ pub fn get_honeypot_settings(
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
-    let mut channel_id = __get(&raw, "channel_id");
-    if !(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+    let mut channel_id = (__get(&raw, "channel_id")).clone();
+    if (!(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
         || ({
             let _ = &{
                 let __v = &(channel_id);
@@ -2352,15 +2352,15 @@ pub fn get_honeypot_settings(
                 }
             };
             false
-        })
+        }))
     {
         channel_id = {
             let _ = (());
-            &serde_json::Value::Null
+            serde_json::Value::Null
         };
     }
-    let mut message_id = __get(&raw, "message_id");
-    if !(message_id.is_boolean() || message_id.is_i64() || message_id.is_u64())
+    let mut message_id = (__get(&raw, "message_id")).clone();
+    if (!(message_id.is_boolean() || message_id.is_i64() || message_id.is_u64())
         || ({
             let _ = &{
                 let __v = &(message_id);
@@ -2371,11 +2371,11 @@ pub fn get_honeypot_settings(
                 }
             };
             false
-        })
+        }))
     {
         message_id = {
             let _ = (());
-            &serde_json::Value::Null
+            serde_json::Value::Null
         };
     }
     let mut enabled = if ({
@@ -2388,8 +2388,8 @@ pub fn get_honeypot_settings(
     };
     HashMap::from([
         ("enabled".to_string(), Some(enabled)),
-        ("channel_id".to_string(), Some((channel_id).clone())),
-        ("message_id".to_string(), Some((message_id).clone())),
+        ("channel_id".to_string(), Some(channel_id)),
+        ("message_id".to_string(), Some(message_id)),
     ])
 }
 

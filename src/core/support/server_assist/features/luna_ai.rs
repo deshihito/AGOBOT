@@ -7196,12 +7196,12 @@ pub async fn _sarashina_chat_stream(messages: Vec<Value>, max_tokens: i64, model
                             let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     let exc: String = __exc.msg.clone();
-                                    if exc.status != 429 || yielded {
+                                    if (exc.status != 429 || yielded) {
                                         __xlate_raise(&__exc.kind, __exc.msg.clone());
                                     }
                                     last_error = exc;
                                     if pos + 1 < ((order).len() as i64) {
-                                        __data_logger().warning(&format!("Sarashina APIキー #{} が HTTP 429 のため、キー #{} へ切り替えます", index, (__xlate_index(&order, pos + 1 as i64)).0));
+                                        __data_logger().warning(&format!("Sarashina APIキー #{} が HTTP 429 のため、キー #{} へ切り替えます", index, (__xlate_index(&(order), pos + 1 as i64)).0));
                                     } else {
                                         __data_logger().warning(&format!("Sarashina APIキーがすべて HTTP 429 を返しました（最後はキー #{}）", index));
                                     }
@@ -7323,7 +7323,7 @@ pub fn _deepai_budget_from_catalog(
             return __v;
         }
     }
-    if cap <= 0 && window <= 0 {
+    if (cap <= 0 && window <= 0) {
         return fallback;
     }
     let mut budget = if cap > 0 { cap } else { window };
@@ -7482,40 +7482,52 @@ pub async fn _chat_text(
 }
 
 pub fn validate_custom(
-    mut name: &Value,
-    mut persona: &Value,
-    mut icon_url: &Value,
+    name: &Value,
+    persona: &Value,
+    icon_url: &Value,
 ) -> (Option<Value>, Option<String>) {
-    name = __str_of(&{
-        let __v = (name).clone();
-        if __truthy(&(__v)) {
-            (__v).clone()
-        } else {
-            serde_json::Value::String(("").to_string())
-        }
-    })
-    .trim()
-    .to_string();
-    persona = __str_of(&{
-        let __v = (persona).clone();
-        if __truthy(&(__v)) {
-            (__v).clone()
-        } else {
-            serde_json::Value::String(("").to_string())
-        }
-    })
-    .trim()
-    .to_string();
-    icon_url = __str_of(&{
-        let __v = (icon_url).clone();
-        if __truthy(&(__v)) {
-            (__v).clone()
-        } else {
-            serde_json::Value::String(("").to_string())
-        }
-    })
-    .trim()
-    .to_string();
+    let mut name = name.clone();
+    let mut persona = persona.clone();
+    let mut icon_url = icon_url.clone();
+    name = serde_json::to_value(
+        &(__str_of(&{
+            let __v = (name).clone();
+            if __truthy(&(__v)) {
+                __v
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string()),
+    )
+    .unwrap();
+    persona = serde_json::to_value(
+        &(__str_of(&{
+            let __v = (persona).clone();
+            if __truthy(&(__v)) {
+                __v
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string()),
+    )
+    .unwrap();
+    icon_url = serde_json::to_value(
+        &(__str_of(&{
+            let __v = (icon_url).clone();
+            if __truthy(&(__v)) {
+                __v
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string()),
+    )
+    .unwrap();
     if !(__truthy(&(name))) {
         return ({ None }, Some("名前を入力してください。".to_string()));
     }
@@ -7556,8 +7568,8 @@ pub fn validate_custom(
         );
     }
     if __truthy(&(icon_url)) {
-        if __len(&icon_url) > CUSTOM_ICON_URL_MAX_CHARS
-            || !(icon_url.startswith(("https://".to_string(), "http://".to_string())))
+        if (__len(&icon_url) > CUSTOM_ICON_URL_MAX_CHARS
+            || !(icon_url.startswith(("https://".to_string(), "http://".to_string()))))
         {
             return ({ None }, Some(("アイコンURLは http(s):// から始まるURLにしてください（空欄なら既定アイコン）。").to_string()));
         }
@@ -7594,10 +7606,10 @@ pub fn _normalize_custom(raw: &Value) -> Option<Value> {
         __get(&raw, "persona"),
         __get(&raw, "icon_url"),
     );
-    if error.is_some() || cleaned.is_none() {
+    if (error.is_some() || cleaned.is_none()) {
         return { None };
     }
-    let mut persona_id = __get(&raw, "id");
+    let mut persona_id = (__get(&raw, "id")).clone();
     if {
         let __v = (persona_id.is_string()).clone();
         if __v {
@@ -7728,15 +7740,16 @@ pub fn roll_reply(probability: &Value, rng: &Value) -> bool {
     draw * 100 < percent
 }
 
-pub fn normalize_settings(mut raw: &Value) -> Value {
+pub fn normalize_settings(raw: &Value) -> Value {
+    let mut raw = raw.clone();
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
     let mut channel_id: Option<i64> = { None };
-    let mut raw_channel = __get(&raw, "channel_id");
+    let mut raw_channel = (__get(&raw, "channel_id")).clone();
     if __truthy(
         &({
-            let __v = (__xlate_value_compare("is", &(raw_channel).clone(), &{
+            let __v = (__xlate_value_compare("is", &raw_channel, &{
                 let _ = (());
                 serde_json::Value::Null
             }))
@@ -7778,7 +7791,7 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
         let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_17 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                let mut parsed = __xlate_val_to_i64(raw_channel);
+                let mut parsed = __xlate_val_to_i64(&raw_channel);
                 if parsed > 0 {
                     channel_id = Some(parsed);
                 }
@@ -7984,10 +7997,10 @@ pub fn classify_message(
     if !(enabled) {
         return "disabled".to_string();
     }
-    if __xlate_value_compare("is", &(target_channel_id).clone(), &{
+    if (__xlate_value_compare("is", &(target_channel_id).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) || __xlate_value_compare("!=", &(channel_id).clone(), &(target_channel_id).clone())
+    }) || __xlate_value_compare("!=", &(channel_id).clone(), &(target_channel_id).clone()))
     {
         return "not_target".to_string();
     }
@@ -8004,7 +8017,7 @@ pub fn classify_message(
     if (text.starts_with(&"!") || text.starts_with(&"！") || text.starts_with(&"/")) {
         return "command".to_string();
     }
-    if !(!(text).is_empty()) && !(has_attachment) {
+    if (!(!(text).is_empty()) && !(has_attachment)) {
         return "empty".to_string();
     }
     "trigger".to_string()
@@ -8056,10 +8069,10 @@ pub fn gate_state(
     if ((recent).len() as i64) >= limit {
         return ("cap".to_string(), 0.0);
     }
-    if __xlate_value_compare("is-not", &(last_reply_at).clone(), &{
+    if (__xlate_value_compare("is-not", &(last_reply_at).clone(), &{
         let _ = (());
         serde_json::Value::Null
-    }) && now - __xlate_val_to_f64(last_reply_at) < cooldown
+    }) && now - __xlate_val_to_f64(last_reply_at) < cooldown)
     {
         return (
             "cooldown".to_string(),
@@ -8317,7 +8330,7 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
         .get("id")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    let mut author_id = if (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64())
+    let mut author_id = if ((raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64())
         && !({
             let _ = &{
                 let __v = &(raw_id);
@@ -8328,7 +8341,7 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
                 }
             };
             false
-        }) {
+        })) {
         Some({
             let __v = &(raw_id);
             if let Some(__b) = __v.as_bool() {
@@ -8405,7 +8418,7 @@ pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
             .unwrap()),
             "不明".to_string(),
         );
-        let mut author_id = __get(&turn, "author_id");
+        let mut author_id = (__get(&turn, "author_id")).clone();
         if __truthy(
             &({
                 let __v = (name).clone();
@@ -8525,8 +8538,8 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
             &(serde_json::to_value(&(name)).unwrap()),
             "不明".to_string(),
         );
-        let mut author_id = __get(&turn, "author_id");
-        if !(__truthy(&(__get(&turn, "is_luna"))))
+        let mut author_id = (__get(&turn, "author_id")).clone();
+        if (!(__truthy(&(__get(&turn, "is_luna"))))
             && dup_names.contains(&name)
             && (author_id.is_boolean() || author_id.is_i64() || author_id.is_u64())
             && !({
@@ -8539,7 +8552,7 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
                     }
                 };
                 false
-            })
+            }))
         {
             name = format!(
                 "{}#{}",
@@ -8692,7 +8705,7 @@ pub fn integration_due(
     if unintegrated_count >= threshold {
         return true;
     }
-    idle_seconds.is_some() && idle_seconds.unwrap() >= idle_limit
+    (idle_seconds.is_some() && idle_seconds.unwrap() >= idle_limit)
 }
 
 pub fn prune_keep_from_id(recent_ids_desc: &Value) -> Option<i64> {
@@ -8719,9 +8732,9 @@ pub fn prune_keep_from_id(recent_ids_desc: &Value) -> Option<i64> {
         __items.into_iter()
     }
     .filter(|value| {
-        ((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64())
+        (((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64())
             || (!__str_of(&value).is_empty()
-                && __str_of(&value).chars().all(|__c| __c.is_numeric()))
+                && __str_of(&value).chars().all(|__c| __c.is_numeric())))
     })
     .map(|value| __xlate_val_to_i64(&value))
     .collect::<Vec<_>>();
@@ -8769,7 +8782,7 @@ pub fn _load_memory_sync(client: &Value, guild_id: i64, key: String) -> String {
     if rows {
         return format!(
             "{}",
-            rows[(0) as usize].get("memory_text") || !("").is_empty()
+            (rows[(0) as usize].get("memory_text") || !("").is_empty())
         );
     }
     "".to_string()
@@ -8824,7 +8837,7 @@ pub fn _delete_memory_sync(client: &Value, guild_id: i64, key: String) {
 }
 
 pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &Value) {
-    let mut raw_id = __get(&turn, "author_id");
+    let mut raw_id = (__get(&turn, "author_id")).clone();
     client
         .table("luna_ai_turns")
         .insert(serde_json::Value::Object(
@@ -8854,7 +8867,7 @@ pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &
                 (
                     ("author_id").to_string(),
                     serde_json::to_value(
-                        &(if (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64())
+                        &(if ((raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64())
                             && !({
                                 let _ = &{
                                     let __v = &(raw_id);
@@ -8865,7 +8878,7 @@ pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &
                                     }
                                 };
                                 false
-                            })
+                            }))
                         {
                             serde_json::to_value(
                                 &({
@@ -8927,7 +8940,7 @@ pub fn _load_recent_turns_sync(client: &Value, channel_id: i64, limit: i64) -> V
         .execute()
         .data;
     {
-        let mut __v = rows || !(vec![]).is_empty().clone();
+        let mut __v = (rows || !(vec![]).is_empty()).clone();
         __v.reverse();
         __v
     }
@@ -8945,7 +8958,9 @@ pub fn _load_unintegrated_sync(client: &Value, channel_id: i64, limit: i64) -> V
         .limit(limit)
         .execute()
         .data;
-    rows || !(vec![]).is_empty().into_iter().collect::<Vec<_>>()
+    (rows || !(vec![]).is_empty())
+        .into_iter()
+        .collect::<Vec<_>>()
 }
 
 pub fn _count_unintegrated_sync(client: &Value, channel_id: i64) -> i64 {
@@ -8984,12 +8999,10 @@ pub fn _mark_integrated_and_prune_sync(client: &Value, channel_id: i64, up_to_id
         .execute()
         .data;
     let mut keep_from = prune_keep_from_id(
-        recent
-            || !(vec![])
-                .is_empty()
-                .into_iter()
-                .map(|row| row.get("id"))
-                .collect::<Vec<_>>(),
+        (recent || !(vec![]).is_empty())
+            .into_iter()
+            .map(|row| row.get("id"))
+            .collect::<Vec<_>>(),
     );
     if keep_from.is_some() {
         client
@@ -9367,7 +9380,16 @@ pub fn build_rag_corpus() -> Vec<Value> {
 }
 
 pub fn _is_content_term(term: String) -> bool {
-    term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_37 = (*char); ("一" <= __cmp_37.as_str()) && (__cmp_37.as_str() <= "龥") } || { let __cmp_38 = (*char); ("ァ" <= __cmp_38.as_str()) && (__cmp_38.as_str() <= "ヶ") } || ((*char).isascii() && (!(*char).is_empty() && (*char).chars().all(|__c| __c.is_alphanumeric()))))
+    term.chars().map(|__c| __c.to_string()).any(|char| {
+        ({
+            let __cmp_37 = (*char);
+            ("一" <= __cmp_37.as_str()) && (__cmp_37.as_str() <= "龥")
+        } || {
+            let __cmp_38 = (*char);
+            ("ァ" <= __cmp_38.as_str()) && (__cmp_38.as_str() <= "ヶ")
+        } || ((*char).isascii()
+            && (!(*char).is_empty() && (*char).chars().all(|__c| __c.is_alphanumeric()))))
+    })
 }
 
 pub fn _query_terms(query: String) -> HashSet<String> {
@@ -9396,7 +9418,7 @@ pub fn _query_terms(query: String) -> HashSet<String> {
                 }
             }
         }
-        if ((seq).chars().count() as i64) <= 5 && _is_content_term(seq) {
+        if (((seq).chars().count() as i64) <= 5 && _is_content_term(seq)) {
             {
                 terms.insert(seq);
             };
@@ -9440,8 +9462,8 @@ pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) 
     }
     .into_iter()
     .any(|key| {
-        ((format!("{}", (*key)).to_lowercase()).chars().count() as i64) >= 2
-            && query_lower.contains(&format!("{}", (*key)).to_lowercase())
+        (((format!("{}", (*key)).to_lowercase()).chars().count() as i64) >= 2
+            && query_lower.contains(&format!("{}", (*key)).to_lowercase()))
     });
     let mut score = if boosted { RAG_KEY_BOOST } else { 0 };
     let mut title_lower = title.to_lowercase();
@@ -9482,7 +9504,7 @@ pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> Str
     .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
         let (mut score, mut boosted) = _chunk_score(&(chunk), query_lower, terms);
-        if boosted || score >= RAG_MIN_SCORE {
+        if (boosted || score >= RAG_MIN_SCORE) {
             scored.push((score, index, chunk));
         }
     }
@@ -9593,7 +9615,7 @@ pub fn search_query_for(text: &Value) -> Option<String> {
     {
         return Some(cleaned);
     }
-    if {
+    if ({
         let __t = (SEARCH_CUES_INFO);
         vec![
             __t.0.clone(),
@@ -9626,7 +9648,7 @@ pub fn search_query_for(text: &Value) -> Option<String> {
             ]
             .into_iter()
         }
-        .any(|hint| cleaned.contains((*hint)))
+        .any(|hint| cleaned.contains((*hint))))
     {
         return Some(cleaned);
     }
@@ -9931,7 +9953,7 @@ pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
         } else {
             format!("{}\n{}", current, unit)
         };
-        if ((candidate).chars().count() as i64) <= limit || !(!(current).is_empty()) {
+        if (((candidate).chars().count() as i64) <= limit || !(!(current).is_empty())) {
             current = candidate;
         } else if ((packed).len() as i64) < max_parts - 1 {
             packed.push(current.to_string());
@@ -10037,7 +10059,7 @@ pub fn __global__runtimes() -> &'static std::sync::Mutex<HashMap<i64, _Runtime>>
 }
 
 pub fn _cancel(task: Option<Task>) {
-    if task.is_some() && !(task.done()) {
+    if (task.is_some() && !(task.done())) {
         task.cancel();
     }
 }
@@ -10094,7 +10116,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .get("channel")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is", &guild, &{
+    if (__xlate_value_compare("is", &guild, &{
         let _ = (());
         serde_json::Value::Null
     }) || __xlate_value_compare("is", &author, &{
@@ -10103,7 +10125,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     }) || __xlate_value_compare("is", &channel, &{
         let _ = (());
         serde_json::Value::Null
-    }) {
+    })) {
         return;
     }
     let mut current = settings(
@@ -10197,7 +10219,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .collect::<Vec<_>>();
     (runtime).as_ref().expect("NoneType has no attribute").append_tasks.push(todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"));
     _touch_idle_timer((runtime).unwrap());
-    if (runtime)
+    if ((runtime)
         .as_ref()
         .expect("NoneType has no attribute")
         .task
@@ -10206,7 +10228,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             .as_ref()
             .expect("NoneType has no attribute")
             .task
-            .done()
+            .done())
     {
         runtime.task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     }
@@ -10273,7 +10295,7 @@ pub async fn _integrate_memory(runtime: _Runtime, client: &Value) {
         _load_unintegrated_sync(client, channel_id, 500)
     }))
     .await;
-    if !(ok) || !(__truthy(&(turns))) {
+    if (!(ok) || !(__truthy(&(turns)))) {
         return;
     }
     let mut key = persona_key(__get(&settings(runtime.guild_id), "custom"));
@@ -10291,7 +10313,7 @@ pub async fn _integrate_memory(runtime: _Runtime, client: &Value) {
     };
     let mut prompt = build_integration_prompt(&(memory_text), &(turns));
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (new_memory) escape into enclosing scope (core/support/server_assist/features/luna_ai.py:1514:4)
-    let mut new_memory = new_memory || !("").is_empty().strip();
+    let mut new_memory = (new_memory || !("").is_empty()).strip();
     if new_memory.startswith("```") {
         new_memory = __XlatePattern::new(&"^```[a-zA-Z]*\\n|\\n```$")
             .sub(&"", &new_memory)
@@ -10427,13 +10449,13 @@ pub async fn _seed_if_needed(mut runtime: _Runtime, client: &Value) {
             let _ = &message;
             ()
         };
-        if {
+        if ({
             let _ = &author;
             false
         } && {
             let _ = &author;
             ""
-        } != PERSONA_NAME
+        } != PERSONA_NAME)
         {
             continue;
         }
@@ -10561,7 +10583,7 @@ pub async fn _build_user_content(prompt: String, attachments: Vec<Value>) -> Val
         return serde_json::to_value(&(prompt)).unwrap();
     }
     let mut has_images = crate::core::general::ai::ai_input::has_image_attachment(attachments);
-    if has_images && !((_images_supported()).await) {
+    if (has_images && !((_images_supported()).await)) {
         return serde_json::to_value(
             &(format!(
                 "{}{}",
@@ -10841,7 +10863,7 @@ pub fn icon_url() -> Option<String> {
 }
 
 pub async fn _ensure_webhook_avatar(webhook: &Value, avatar: Option<Vec<u8>>) {
-    if avatar.is_none()
+    if (avatar.is_none()
         || __xlate_value_compare(
             "is-not",
             &webhook
@@ -10852,7 +10874,7 @@ pub async fn _ensure_webhook_avatar(webhook: &Value, avatar: Option<Vec<u8>>) {
                 let _ = (());
                 serde_json::Value::Null
             },
-        )
+        ))
     {
         return;
     }
@@ -10965,10 +10987,7 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
         .clone()
         .contains_key(&url)
     {
-        return __global__custom_icon_cache()
-            .lock()
-            .unwrap()
-            .clone()
+        return (__global__custom_icon_cache().lock().unwrap().clone())
             .get(&url)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", url)))
             .clone();
@@ -11047,7 +11066,7 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
 }
 
 pub async fn _resolve_avatar_bytes(persona: &Value) -> Option<Vec<u8>> {
-    let mut url = __get(&persona, "icon_url");
+    let mut url = (__get(&persona, "icon_url")).clone();
     if __truthy(&(url)) {
         let mut fetched = (_fetch_icon_bytes(__str_of(&url))).await;
         if fetched.is_some() {

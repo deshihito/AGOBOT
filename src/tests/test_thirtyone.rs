@@ -6116,7 +6116,7 @@ impl EliminationTest {
             serde_json::to_value(&(4)).unwrap(),
         ]);
         let mut steps = 0;
-        while !(game.finished) && steps < 500 {
+        while (!(game.finished) && steps < 500) {
             game.apply(3);
             steps += 1;
         }

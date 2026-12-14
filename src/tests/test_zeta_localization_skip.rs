@@ -6220,8 +6220,7 @@ impl ZetaHistoryOriginalTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut history = cog
-            .chat_histories
+        let mut history = (cog.chat_histories)
             .get(&777)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 777)))
             .clone();

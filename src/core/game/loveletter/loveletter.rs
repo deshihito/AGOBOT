@@ -2080,10 +2080,15 @@ impl LoveLetterGame {
             Some(serde_json::to_value(&(self.players.into_iter().collect::<Vec<_>>())).unwrap());
         self.protected = std::collections::HashSet::new();
         let mut starter: Value = serde_json::Value::Null;
-        if first || !(!(self.last_round_winners).is_empty()) {
-            starter = self.players[(0) as usize];
+        if (first || !(!(self.last_round_winners).is_empty())) {
+            starter = ((self.players)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
         } else {
-            starter = __xlate_index(&self.last_round_winners, 0 as i64);
+            starter = __xlate_index(&(self.last_round_winners), 0 as i64);
         }
         self.turn_index = Some(serde_json::to_value(&(self.players.index(starter))).unwrap());
         self.round_over = false;
@@ -2095,11 +2100,32 @@ impl LoveLetterGame {
             return { None };
         }
         Some(
-            self.players[__xlate_value_binop(
-                "%",
-                &(self.turn_index).unwrap_or(serde_json::Value::Null),
-                &serde_json::to_value(&((self.players).len() as i64)).unwrap(),
-            )],
+            ((self.players)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get(
+                (__xlate_value_binop(
+                    "%",
+                    &(self.turn_index).unwrap_or(serde_json::Value::Null),
+                    &serde_json::to_value(&((self.players).len() as i64)).unwrap(),
+                ))
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        __xlate_value_binop(
+                            "%",
+                            &(self.turn_index).unwrap_or(serde_json::Value::Null),
+                            &serde_json::to_value(&((self.players).len() as i64)).unwrap()
+                        )
+                    ),
+                )
+            })
+            .clone(),
         )
     }
     pub fn current_cards<__T0>(&mut self, __arg0: __T0) -> Vec<Value> {
@@ -2119,9 +2145,9 @@ impl LoveLetterGame {
     }
     pub fn legal_cards(&mut self) -> Vec<Value> {
         let mut cards = self.current_cards(());
-        if cards.contains(&(serde_json::to_value(&(7)).unwrap()))
+        if (cards.contains(&(serde_json::to_value(&(7)).unwrap()))
             && (cards.contains(&(serde_json::to_value(&(5)).unwrap()))
-                || cards.contains(&(serde_json::to_value(&(6)).unwrap())))
+                || cards.contains(&(serde_json::to_value(&(6)).unwrap()))))
         {
             return vec![serde_json::to_value(&(7)).unwrap()];
         }
@@ -2135,7 +2161,7 @@ impl LoveLetterGame {
         let mut targets = self
             .alive
             .into_iter()
-            .filter(|pid| pid != me && !self.protected.contains(&pid))
+            .filter(|pid| (pid != me && !self.protected.contains(&pid)))
             .map(|pid| pid)
             .collect::<Vec<_>>();
         if __data_SELF_TARGET_OK().contains(&rank) {
@@ -2151,14 +2177,33 @@ impl LoveLetterGame {
     }
     pub fn _after_play(&mut self, event: &Value) {
         if ((self.alive).len() as i64) == 1 {
-            self._finish_round(vec![self.alive[(0) as usize]], event);
+            self._finish_round(
+                vec![((self.alive)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()],
+                event,
+            );
             return;
         }
         if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
             let mut best = self
                 .alive
                 .into_iter()
-                .map(|pid| self.hands[pid])
+                .map(|pid| {
+                    ((self.hands)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((pid) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()
+                })
                 .reduce(|__a: Value, __b: Value| {
                     if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
                         __b
@@ -2172,7 +2217,20 @@ impl LoveLetterGame {
             let mut cands = self
                 .alive
                 .into_iter()
-                .filter(|pid| __xlate_value_compare("==", &self.hands[pid], &best))
+                .filter(|pid| {
+                    __xlate_value_compare(
+                        "==",
+                        &((self.hands)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((pid) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                        &best,
+                    )
+                })
                 .map(|pid| pid)
                 .collect::<Vec<_>>();
             if ((cands).len() as i64) > 1 {
@@ -2182,7 +2240,17 @@ impl LoveLetterGame {
                         (
                             pid,
                             {
-                                let __v = (self.discards[pid]);
+                                let __v = (((self.discards)
+                                    .as_ref()
+                                    .expect("NoneType is not subscriptable"))
+                                .get((pid) as usize)
+                                .unwrap_or_else(|| {
+                                    __xlate_raise(
+                                        "IndexError",
+                                        "list index out of range".to_string(),
+                                    )
+                                })
+                                .clone());
                                 let mut __items: Vec<Value> = Vec::new();
                                 if let Some(__o) = __v.as_object() {
                                     __items =
@@ -2218,19 +2286,30 @@ impl LoveLetterGame {
                 .clone(),
         );
         for step in 1..((self.players).len() as i64) + 1 {
-            let mut nxt = self.players[__pymod(idx + step, ((self.players).len() as i64))];
+            let mut nxt = ((self.players)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((__pymod(idx + step, ((self.players).len() as i64))) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
             if __xlate_value_compare("in", &nxt, &(self.alive).unwrap_or(serde_json::Value::Null)) {
                 self.turn_index = Some(serde_json::to_value(&(self.players.index(nxt))).unwrap());
                 break;
             }
         }
     }
-    pub fn _finish_round(&mut self, winners: Vec<Value>, mut event: &Value) {
+    pub fn _finish_round(&mut self, winners: Vec<Value>, event: &Value) {
+        let mut event = event.clone();
         self.round_over = true;
         self.round_winners = winners.iter().cloned().collect::<Vec<_>>();
         self.last_round_winners = winners.iter().cloned().collect::<Vec<_>>();
         for pid in winners {
-            self.tokens[pid] += 1;
+            ((self.tokens)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((pid).as_str().unwrap_or(""))
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid)))
+            .clone() += 1;
         }
         event["round_winners"] =
             serde_json::to_value(&(winners.iter().cloned().collect::<Vec<_>>())).unwrap();
@@ -2247,7 +2326,14 @@ impl LoveLetterGame {
             .filter(|pid| {
                 __xlate_value_compare(
                     ">=",
-                    &self.tokens[pid],
+                    &((self.tokens)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((pid) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
                     &serde_json::to_value(&(target)).unwrap(),
                 )
             })
@@ -2279,7 +2365,20 @@ impl LoveLetterGame {
             let mut cands = self
                 .players
                 .into_iter()
-                .filter(|pid| __xlate_value_compare("==", &self.tokens[pid], &best))
+                .filter(|pid| {
+                    __xlate_value_compare(
+                        "==",
+                        &((self.tokens)
+                            .as_ref()
+                            .expect("NoneType is not subscriptable"))
+                        .get((pid) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                        &best,
+                    )
+                })
                 .map(|pid| pid)
                 .collect::<Vec<_>>();
             self.game_winner = Some(
@@ -2287,7 +2386,7 @@ impl LoveLetterGame {
                     &(if ((cands).len() as i64) == 1 {
                         cands[(0) as usize]
                     } else {
-                        __xlate_index(&self.last_round_winners, 0 as i64)
+                        __xlate_index(&(self.last_round_winners), 0 as i64)
                     }),
                 )
                 .unwrap(),

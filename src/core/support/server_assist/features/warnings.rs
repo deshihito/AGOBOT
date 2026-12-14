@@ -4411,7 +4411,7 @@ pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     let mut threshold = as_int(__get(&raw, "escalation_threshold"));
     let mut timeout_minutes = as_int(__get(&raw, "escalation_timeout_minutes"));
-    let mut action = __get(&raw, "escalation_action");
+    let mut action = (__get(&raw, "escalation_action")).clone();
     serde_json::Value::Object(
         vec![
             (
@@ -4467,10 +4467,10 @@ pub fn settings(guild_id: i64) -> Value {
                 ("escalation_action").to_string(),
                 (if __xlate_value_compare(
                     "in",
-                    &(action).clone(),
+                    &action,
                     &serde_json::to_value(&(ESCALATION_ACTIONS)).unwrap(),
                 ) {
-                    (action).clone()
+                    action
                 } else {
                     serde_json::Value::String(("timeout").to_string())
                 })
@@ -4479,10 +4479,10 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("escalation_timeout_minutes").to_string(),
                 serde_json::to_value(
-                    &(if timeout_minutes.is_some() && {
+                    &(if (timeout_minutes.is_some() && {
                         let __cmp_0 = timeout_minutes.unwrap();
                         (1 <= __cmp_0) && (__cmp_0 <= 40320)
-                    } {
+                    }) {
                         serde_json::to_value(&(timeout_minutes.unwrap())).unwrap()
                     } else {
                         serde_json::to_value(&(60)).unwrap()
@@ -4508,7 +4508,7 @@ pub fn escalation_action_for(total: i64, current: &Value) -> Option<String> {
             serde_json::to_value(&(3)).unwrap()
         }
     });
-    if total <= 0 || __pymod(total, threshold) != 0 {
+    if (total <= 0 || __pymod(total, threshold) != 0) {
         return { None };
     }
     Some(__str_of(&{
@@ -4547,11 +4547,11 @@ pub async fn apply_escalation(
     current: &Value,
 ) -> Option<String> {
     let mut action = escalation_action_for(total, current);
-    if action.is_none()
+    if (action.is_none()
         || __xlate_value_compare("is", &(guild).clone(), &{
             let _ = (());
             serde_json::Value::Null
-        })
+        }))
     {
         return { None };
     }

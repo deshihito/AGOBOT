@@ -8442,10 +8442,7 @@ pub fn _piece_font(size: i64) -> FreeTypeFont {
         let mut root = REPO_ROOT;
         // UNIMPLEMENTED: `for ... else` is unsupported (core/game/shogi/cog.py:198:8)
     }
-    __global__PIECE_FONT_CACHE()
-        .lock()
-        .unwrap()
-        .clone()
+    (__global__PIECE_FONT_CACHE().lock().unwrap().clone())
         .get(&size)
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", size)))
         .clone()
@@ -8570,8 +8567,8 @@ impl ShogiRenderer {
         let mut text: String = String::new();
         if piece.r#type == PieceType::KING {
             text = (if is_gote { "玉" } else { "王" }).to_string();
-        } else if piece.promoted && __data__PIECE_TEXT_PROMOTED().contains_key(&piece.r#type) {
-            text = __data__PIECE_TEXT_PROMOTED()
+        } else if (piece.promoted && __data__PIECE_TEXT_PROMOTED().contains_key(&piece.r#type)) {
+            text = (__data__PIECE_TEXT_PROMOTED())
                 .get(&piece.r#type)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", piece.r#type)))
                 .clone();
@@ -8581,7 +8578,7 @@ impl ShogiRenderer {
                 .cloned()
                 .unwrap_or("".to_string());
         }
-        let mut red = piece.promoted && is_gote;
+        let mut red = (piece.promoted && is_gote);
         let mut ck = (text, red, is_gote);
         if __xlate_value_compare("not-in", &serde_json::to_value(&(ck)).unwrap(), &self.cache) {
             let mut im = _draw_piece(text, red);
@@ -8615,7 +8612,7 @@ impl ShogiRenderer {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         let mut yy = y + 26;
         for pt in PieceType {
-            if hand
+            if (hand)
                 .get(&pt)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", pt)))
                 .clone()
@@ -8686,14 +8683,13 @@ pub fn serialize_shogi_game(game: crate::core::game::shogi::shogi_engine::ShogiG
                 .map(|pt| {
                     (
                         pt.name(),
-                        ((game
-                            .hands
+                        ((((game.hands)
                             .get(&color)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", color)))
-                            .clone()
-                            .get(&pt)
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", pt)))
-                            .clone()) as i64),
+                            .clone())
+                        .get(&pt)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", pt)))
+                        .clone()) as i64),
                     )
                 })
                 .collect::<std::collections::HashMap<_, _>>(),
@@ -8725,7 +8721,7 @@ pub fn deserialize_shogi_game(data: &Value) -> crate::core::game::shogi::shogi_e
         .get("board")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "board")))
         .clone();
-    if __len(&board_data) != 9 || {
+    if (__len(&board_data) != 9 || {
         let __v = (board_data);
         let mut __items: Vec<Value> = Vec::new();
         if let Some(__o) = __v.as_object() {
@@ -8740,7 +8736,7 @@ pub fn deserialize_shogi_game(data: &Value) -> crate::core::game::shogi::shogi_e
         }
         __items.into_iter()
     }
-    .any(|row| __len(&(*row)) != 9)
+    .any(|row| __len(&(*row)) != 9))
     {
         __xlate_raise("ValueError", format!("{}", "shogi board must be 9x9"));
     }
@@ -9077,11 +9073,11 @@ impl Shogi {
         promote: bool,
     ) {
         (interaction.get_attr("response").defer()).await;
-        if s.phase.as_str() != "playing" || s.acted || s.state.as_str() != "select_promote" {
+        if (s.phase.as_str() != "playing" || s.acted || s.state.as_str() != "select_promote") {
             return;
         }
         let (mut from_pos, mut to_pos) = (s.pending_from, s.pending_to);
-        if from_pos.is_none() || to_pos.is_none() {
+        if (from_pos.is_none() || to_pos.is_none()) {
             return;
         }
         if s.game.make_move(
@@ -9156,8 +9152,8 @@ impl Shogi {
         if s.phase.as_str() != "playing" {
             return;
         }
-        let mut sente = __get(&s.players, Color::SENTE);
-        let mut gote = __get(&s.players, Color::GOTE);
+        let mut sente = (__get(&s.players, Color::SENTE)).clone();
+        let mut gote = (__get(&s.players, Color::GOTE)).clone();
         let mut state = serde_json::Value::Object(
             vec![
                 (
@@ -9179,7 +9175,7 @@ impl Shogi {
                             (
                                 ("sente").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(sente).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &sente, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {
@@ -9196,7 +9192,7 @@ impl Shogi {
                             (
                                 ("gote").to_string(),
                                 serde_json::to_value(
-                                    &(if __xlate_value_compare("is-not", &(gote).clone(), &{
+                                    &(if __xlate_value_compare("is-not", &gote, &{
                                         let _ = (());
                                         serde_json::Value::Null
                                     }) {

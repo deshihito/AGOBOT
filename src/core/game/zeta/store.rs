@@ -1451,10 +1451,10 @@ impl CustomSituationStore {
         (self._data).unwrap()
     }
     pub fn _load(&self) -> Value {
-        if self.path == CUSTOM_FILE
+        if (self.path == CUSTOM_FILE
             && !((std::env::var(&"ZETAMODOKI_CUSTOM_PATH").ok())
                 .as_ref()
-                .is_some_and(|__x| !__x.is_empty()))
+                .is_some_and(|__x| !__x.is_empty())))
         {
             let mut raw = crate::core::support::data_paths::load_migrated(
                 &(self.path),

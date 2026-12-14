@@ -3038,16 +3038,16 @@ pub fn _pick_video_source(info: &Value) -> (String, Value) {
         }
         __items.into_iter()
     } {
-        let mut url = __get(&fmt, "url");
-        if !(url.is_string()) || !(!(url.as_str().unwrap().to_string()).is_empty()) {
+        let mut url = (__get(&fmt, "url")).clone();
+        if (!(url.is_string()) || !(!(url.as_str().unwrap().to_string()).is_empty())) {
             continue;
         }
-        if __len(&candidates) > 1
+        if (__len(&candidates) > 1
             && __xlate_value_compare(
                 "in",
                 &(__get(&fmt, "vcodec")).clone(),
                 &serde_json::to_value(&(((), "none".to_string()))).unwrap(),
-            )
+            ))
         {
             continue;
         }
@@ -3090,7 +3090,7 @@ pub fn _video_lock(video_id: String) -> std::sync::Arc<__XlateLock> {
 }
 
 pub fn _authorized() -> bool {
-    if request.method != "POST" || request.path != "/v1/hls" {
+    if (request.method != "POST" || request.path != "/v1/hls") {
         return false;
     }
     if !(!(__data_SECRET()).is_empty()) {
@@ -3099,12 +3099,12 @@ pub fn _authorized() -> bool {
     let mut timestamp = request.headers.get("X-AGO-Media-Timestamp", "");
     let mut nonce = request.headers.get("X-AGO-Media-Nonce", "");
     let mut signature = request.headers.get("X-AGO-Media-Signature", "");
-    if !((__XlatePattern::new(&"\\d{10,20}").fullmatch(&timestamp))
+    if (!((__XlatePattern::new(&"\\d{10,20}").fullmatch(&timestamp))
         .as_ref()
         .is_some_and(|__x| true))
         || !((__XlatePattern::new(&"[0-9a-f]{48}").fullmatch(&nonce))
             .as_ref()
-            .is_some_and(|__x| true))
+            .is_some_and(|__x| true)))
     {
         return false;
     }
@@ -3359,9 +3359,9 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                 }
                 threading.Thread().start();
                 let mut deadline = __xlate_monotonic() + (MANIFEST_WAIT_SECONDS as f64);
-                while !(manifest.exists())
+                while (!(manifest.exists())
                     && process.poll().is_none()
-                    && __xlate_monotonic() < deadline
+                    && __xlate_monotonic() < deadline)
                 {
                     __xlate_time_sleep(0.25);
                 }
@@ -3558,24 +3558,24 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
             None
         };
     }
-    if __xlate_value_compare(
+    if (__xlate_value_compare(
         "==",
         &serde_json::to_value(&(status)).unwrap(),
         &serde_json::to_value(&("ready")).unwrap(),
     ) && process.is_some()
-        && manifest.exists()
+        && manifest.exists())
     {
         let mut code = process.poll();
         if code.is_none() {
             return Some(directory);
         }
-        if code == 0
+        if (code == 0
             && std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
                 .as_secs_f64()
                 - manifest.stat().st_mtime
-                < 60
+                < 60)
         {
             return Some(directory);
         }
@@ -3585,7 +3585,7 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
         &serde_json::to_value(&(status)).unwrap(),
         &serde_json::to_value(&("ready")).unwrap(),
     ) {
-        if process.is_some() && process.poll().is_none() {
+        if (process.is_some() && process.poll().is_none()) {
             process.terminate();
         }
         {
@@ -3719,8 +3719,8 @@ pub fn _cleanup_worker() {
                     let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_16 =
                         std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            if directory.is_dir()
-                                && now - directory.stat().st_mtime > __data_CACHE_TTL_SECONDS()
+                            if (directory.is_dir()
+                                && now - directory.stat().st_mtime > __data_CACHE_TTL_SECONDS())
                             {
                                 {
                                     let _ = std::fs::remove_dir_all(&directory);

@@ -2028,13 +2028,13 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut users = __get(&raw, "users");
+    let mut users = (__get(&raw, "users")).clone();
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
             if !(entry.is_object()) {
                 continue;
             }
-            let mut last_sent = __get(&entry, "last_sent");
+            let mut last_sent = (__get(&entry, "last_sent")).clone();
             (state)
                 .get("users")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))

@@ -3380,13 +3380,14 @@ impl APIServerSecurityTest {
         (self.env).stop();
     }
     pub fn test_health_is_ready_without_exposing_credentials(&mut self) {
-        let mut response = match &(self.client) {
+        let mut response = (match &(self.client) {
             Some(__xlate_dict) => __get(&__xlate_dict, "/healthz"),
             None => __xlate_raise(
                 "AttributeError",
                 "'NoneType' object has no attribute 'get'".to_string(),
             ),
-        };
+        })
+        .clone();
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(response

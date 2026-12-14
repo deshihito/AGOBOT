@@ -6438,12 +6438,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7817,11 +7817,11 @@ impl PollerTest {
             self.__base.long_message,
             None,
         );
-        let (mut _args, mut kwargs) = __xlate_index(&self.channel.sent, 0 as i64);
+        let (mut _args, mut kwargs) = __xlate_index(&(self.channel.sent), 0 as i64);
         __xlate_assert_in(
             __XlatePyVal::Str(("<@42>").to_string()),
             __xlate_py_from_json(
-                &(kwargs
+                &((kwargs)
                     .get("content")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
                     .clone()),
@@ -7832,7 +7832,7 @@ impl PollerTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("背景透過が完了しました").to_string()),
             __xlate_py_from_json(
-                &(kwargs
+                &((kwargs)
                     .get("content")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
                     .clone()),
@@ -7843,7 +7843,7 @@ impl PollerTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("絵文字用").to_string()),
             __xlate_py_from_json(
-                &(kwargs
+                &((kwargs)
                     .get("content")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
                     .clone()),
@@ -7851,7 +7851,7 @@ impl PollerTest {
             self.__base.long_message,
             None,
         );
-        let mut file = kwargs
+        let mut file = (kwargs)
             .get("file")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "file")))
             .clone();
@@ -8071,7 +8071,7 @@ impl RegistryTest {
         .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (labels
+                ((labels)
                     .get("bg_cutout")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bg_cutout")))
                     .clone())

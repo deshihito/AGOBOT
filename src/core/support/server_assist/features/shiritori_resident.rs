@@ -3891,13 +3891,13 @@ pub fn _normalize_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut last_word = __get(&raw, "last_word");
+    let mut last_word = (__get(&raw, "last_word")).clone();
     state["last_word"] = serde_json::to_value(
         &(if __truthy(
             &({
                 let __v = (last_word.is_string()).clone();
                 if __v {
-                    (last_word.as_str().unwrap().to_string()).clone()
+                    last_word.as_str().unwrap().to_string()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
                 }
@@ -3912,7 +3912,7 @@ pub fn _normalize_state(raw: &Value) -> Value {
         }),
     )
     .unwrap();
-    let mut used = __get(&raw, "used");
+    let mut used = (__get(&raw, "used")).clone();
     if (used.is_array()) {
         state["used"] = serde_json::to_value(
             &(used
@@ -3939,9 +3939,9 @@ pub fn _normalize_state(raw: &Value) -> Value {
         ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
     } {
-        let mut value = __get(&raw, &field);
+        let mut value = (__get(&raw, &field)).clone();
         state[field] = serde_json::to_value(
-            &(if (value.is_boolean() || value.is_i64() || value.is_u64())
+            &(if ((value.is_boolean() || value.is_i64() || value.is_u64())
                 && !({
                     let _ = &{
                         let __v = &(value);
@@ -3960,7 +3960,7 @@ pub fn _normalize_state(raw: &Value) -> Value {
                     } else {
                         __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                     }
-                } >= 0
+                } >= 0)
             {
                 {
                     let __v = &(value);
@@ -3976,7 +3976,7 @@ pub fn _normalize_state(raw: &Value) -> Value {
         )
         .unwrap();
     }
-    let mut players = __get(&raw, "players");
+    let mut players = (__get(&raw, "players")).clone();
     if (players.is_object()) {
         state["players"] = serde_json::to_value(
             &(serde_json::Value::Object(
@@ -3989,13 +3989,13 @@ pub fn _normalize_state(raw: &Value) -> Value {
                     .iter()
                     .filter_map(|__comp_item| {
                         let (user_id, count) = __comp_item.clone();
-                        if (count.is_boolean() || count.is_i64() || count.is_u64())
+                        if ((count.is_boolean() || count.is_i64() || count.is_u64())
                             && !(count.is_boolean())
                             && __xlate_value_compare(
                                 ">",
                                 &count,
                                 &serde_json::to_value(&(0)).unwrap(),
-                            )
+                            ))
                         {
                             Some((format!("{}", user_id), (count).clone()))
                         } else {
@@ -4013,7 +4013,7 @@ pub fn _normalize_state(raw: &Value) -> Value {
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     let mut channels: HashMap<i64, Value> = HashMap::new();
-    let mut raw_channels = __get(&raw, "channels");
+    let mut raw_channels = (__get(&raw, "channels")).clone();
     if (raw_channels.is_object()) {
         for (channel_id, state) in raw_channels.as_object().unwrap().iter() {
             {
@@ -4137,7 +4137,8 @@ pub async fn _save_channels(guild_id: i64, channels: HashMap<i64, Value>) {
     .await;
 }
 
-pub fn apply_word(mut state: &Value, word: &Value, user_id: &Value) -> (String, String, i64) {
+pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, String, i64) {
+    let mut state = state.clone();
     let mut text = __str_of(&{
         let __v = (word).clone();
         if __truthy(&(__v)) {
@@ -4187,7 +4188,7 @@ pub fn apply_word(mut state: &Value, word: &Value, user_id: &Value) -> (String, 
             )),
         )
         .unwrap();
-        _count_player(state, user_id);
+        _count_player(&(state), user_id);
         return ("start".to_string(), "".to_string(), 1);
     }
     let (mut result, mut reason) = check_answer(
@@ -4246,7 +4247,7 @@ pub fn apply_word(mut state: &Value, word: &Value, user_id: &Value) -> (String, 
             )),
         )
         .unwrap();
-        _count_player(state, user_id);
+        _count_player(&(state), user_id);
         return (
             "accept".to_string(),
             "".to_string(),
@@ -4282,7 +4283,8 @@ pub fn apply_word(mut state: &Value, word: &Value, user_id: &Value) -> (String, 
     ("break".to_string(), reason, (achieved).as_i64().unwrap())
 }
 
-pub fn _count_player(mut state: &Value, user_id: &Value) {
+pub fn _count_player(state: &Value, user_id: &Value) {
+    let mut state = state.clone();
     let mut key = __str_of(&user_id);
     (state)
         .get("players")
@@ -4313,7 +4315,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         .get("channel")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is", &guild, &{
+    if (__xlate_value_compare("is", &guild, &{
         let _ = (());
         serde_json::Value::Null
     }) || __xlate_value_compare("is", &author, &{
@@ -4322,7 +4324,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     }) || __xlate_value_compare("is", &channel, &{
         let _ = (());
         serde_json::Value::Null
-    }) {
+    })) {
         return;
     }
     if __truthy(
@@ -4357,7 +4359,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     )) {
         return;
     }
-    let mut state = __get(
+    let mut state = (__get(
         &(current)
             .get("channels")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels")))
@@ -4366,15 +4368,16 @@ pub async fn on_message(cog: &Value, message: &Value) {
             .get("id")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()),
-    );
-    if __xlate_value_compare("is", &(state).clone(), &{
+    ))
+    .clone();
+    if __xlate_value_compare("is", &state, &{
         let _ = (());
         serde_json::Value::Null
     }) {
         return;
     }
     let (mut kind, mut reason, mut achieved) = apply_word(
-        state,
+        &(state),
         &(message
             .get("content")
             .cloned()
@@ -4944,7 +4947,7 @@ impl ShiritoriResidentSettingsView {
             ));
         }
         let mut ranking = "";
-        let mut selected = __get(
+        let mut selected = (__get(
             &(self.settings)
                 .get("channels")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels")))
@@ -4957,7 +4960,8 @@ impl ShiritoriResidentSettingsView {
                     0
                 }
             },
-        );
+        ))
+        .clone();
         if __truthy(
             &({
                 let __v = (selected).clone();
@@ -4967,7 +4971,7 @@ impl ShiritoriResidentSettingsView {
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
                         .clone()
                 } else {
-                    (__v).clone()
+                    __v
                 }
             }),
         ) {

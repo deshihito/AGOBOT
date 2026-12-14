@@ -6982,7 +6982,7 @@ impl MoveTest {
             serde_json::Value::Null
         });
         let mut moves = 0;
-        while !(game.game_over()) && moves < 10000 {
+        while (!(game.game_over()) && moves < 10000) {
             for direction in {
                 let __t = ((
                     "left".to_string(),

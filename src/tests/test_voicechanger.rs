@@ -6624,7 +6624,7 @@ impl ChangerImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("実行されていません").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -6667,7 +6667,7 @@ impl ChangerImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("既にボイスチェンジャーが実行中です").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -6688,7 +6688,7 @@ impl ChangerImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("開始されていません").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -6709,7 +6709,7 @@ impl ChangerImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("停止中").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -6756,7 +6756,7 @@ impl ChangerImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("20ms以上").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -6816,7 +6816,7 @@ impl ChangerImplDispatchTests {
         __xlate_assert_in(
             __XlatePyVal::Str(("設定を変更しました").to_string()),
             __xlate_py_from_json(
-                &((__xlate_index(&r.sent, 0 as i64))
+                &((__xlate_index(&(r.sent), 0 as i64))
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())

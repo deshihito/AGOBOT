@@ -1536,7 +1536,7 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
         return false;
     }
     let (mut noted_key, mut noted_at) = entry.clone().unwrap();
-    if noted_key != key || __xlate_monotonic() - noted_at > _SELF_STARTED_TTL {
+    if (noted_key != key || __xlate_monotonic() - noted_at > _SELF_STARTED_TTL) {
         return false;
     }
     {
@@ -1570,10 +1570,10 @@ pub fn get_vc_auto_start_settings(
         )
         .unwrap();
     }
-    let mut room = __get(&raw, "global_room");
+    let mut room = (__get(&raw, "global_room")).clone();
     settings["global_room"] = serde_json::to_value(
-        &(if (room.is_string())
-            && !(room.as_str().unwrap().to_string().trim().to_string()).is_empty()
+        &(if ((room.is_string())
+            && !(room.as_str().unwrap().to_string().trim().to_string()).is_empty())
         {
             Some(room.as_str().unwrap().to_string().trim().to_string())
         } else {
@@ -1584,13 +1584,13 @@ pub fn get_vc_auto_start_settings(
         }),
     )
     .unwrap();
-    let mut password = __get(&raw, "global_password");
+    let mut password = (__get(&raw, "global_password")).clone();
     settings["global_password"] = serde_json::to_value(
         &(if __truthy(
             &({
                 let __v = (password.is_string()).clone();
                 if __v {
-                    (password.as_str().unwrap().to_string()).clone()
+                    password.as_str().unwrap().to_string()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
                 }
@@ -1618,10 +1618,10 @@ pub fn plan_auto_start(
         if !(__truthy(&(__get(&settings, &key)))) {
             continue;
         }
-        if key.as_str() != "music_panel" && active_session_features.contains(&session_feature) {
+        if (key.as_str() != "music_panel" && active_session_features.contains(&session_feature)) {
             continue;
         }
-        if key.as_str() == "global" && !(__truthy(&(__get(&settings, "global_room")))) {
+        if (key.as_str() == "global" && !(__truthy(&(__get(&settings, "global_room"))))) {
             skipped.push((key, "ルーム名が未設定".to_string()));
             continue;
         }

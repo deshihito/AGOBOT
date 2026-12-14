@@ -3460,7 +3460,7 @@ pub fn _is_public_ip(value: String) -> bool {
     if mapped.is_some() {
         let mut addr = mapped;
     }
-    addr.is_global && !(addr.is_multicast)
+    (addr.is_global && !(addr.is_multicast))
 }
 
 // UNIMPLEMENTED: class _PublicOnlyResolver: inheritance from AbstractResolver is not supported in v1 (core/general/ai/ai_context.py:140:0)
@@ -3482,7 +3482,7 @@ pub fn _check_url(url: String) {
             format!("{}", "URLが不正です。"),
         );
     }
-    if parts.username || parts.password {
+    if (parts.username || parts.password) {
         __xlate_raise(
             "LinkFetchError|Exception|Exception",
             format!("{}", "認証情報つきURLは読み込めません。"),
@@ -3496,12 +3496,12 @@ pub fn _check_url(url: String) {
         );
     }
     let mut lowered = host.lower();
-    if lowered == "localhost"
+    if (lowered == "localhost"
         || lowered.endswith((
             ".local".to_string(),
             ".internal".to_string(),
             ".localhost".to_string(),
-        ))
+        )))
     {
         __xlate_raise(
             "LinkFetchError|Exception|Exception",
@@ -3641,7 +3641,7 @@ pub fn _html_to_text(html: String) -> (String, String) {
     } else {
         "".to_string()
     };
-    let mut meta = soup.find("meta") || soup.find("meta");
+    let mut meta = (soup.find("meta") || soup.find("meta"));
     let mut description = if meta {
         _normalize(format!("{}", meta.get("content", "")))
     } else {
@@ -3650,9 +3650,9 @@ pub fn _html_to_text(html: String) -> (String, String) {
     for tag in soup(_STRIP_TAGS) {
         tag.decompose();
     }
-    let mut root = soup.find("main") || soup.find("article") || soup.body || soup;
+    let mut root = (soup.find("main") || soup.find("article") || soup.body || soup);
     let mut text = _normalize(root.get_text("\n"));
-    if ((text).chars().count() as i64) < 200 && soup.body.is_some() && root != soup.body {
+    if (((text).chars().count() as i64) < 200 && soup.body.is_some() && root != soup.body) {
         text = _normalize(soup.body.get_text("\n"));
     }
     if __truthy(
@@ -3800,16 +3800,16 @@ pub async fn _read_link(session: ClientSession, url: String) -> LinkResult {
         let __try_res_13 = __xlate_catch_future((async || -> Option<LinkResult> {
             let (mut final_url, mut ctype, mut body, mut charset, mut truncated) = (_download(session, url)).await;
             result.final_url = final_url.clone();
-            if ctype.as_str() == "application/pdf" || __xlate_index(&{ let __m = 1; if __m < 0 { final_url.to_lowercase().split(&"?").map(|__s| __s.to_string()).collect::<Vec<String>>() } else { final_url.to_lowercase().splitn((__m + 1) as usize, &"?").map(|__s| __s.to_string()).collect::<Vec<String>>() } }, 0 as i64).ends_with(&".pdf") {
+            if (ctype.as_str() == "application/pdf" || __xlate_index(&({ let __m = 1; if __m < 0 { final_url.to_lowercase().split(&"?").map(|__s| __s.to_string()).collect::<Vec<String>>() } else { final_url.to_lowercase().splitn((__m + 1) as usize, &"?").map(|__s| __s.to_string()).collect::<Vec<String>>() } }), 0 as i64).ends_with(&".pdf")) {
                 if truncated {
                     __xlate_raise("LinkFetchError|Exception|Exception", format!("{}", "PDFが大きすぎます（2MBまで）。"));
                 }
                 result.text = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            } else if ctype.starts_with(&"text/html") || ctype.as_str() == "application/xhtml+xml" || !(!(ctype).is_empty()) {
+            } else if (ctype.starts_with(&"text/html") || ctype.as_str() == "application/xhtml+xml" || !(!(ctype).is_empty())) {
                 let __unpack_16 = _html_to_text(_decode(body, charset));
                 result.title = __unpack_16.0;
                 result.text = __unpack_16.1;
-            } else if ctype.starts_with(&"text/") || __data_TEXT_TYPES().contains(&ctype) {
+            } else if (ctype.starts_with(&"text/") || __data_TEXT_TYPES().contains(&ctype)) {
                 result.text = _normalize(_decode(body, charset));
             } else if ctype.starts_with(&"image/") {
                 __xlate_raise("LinkFetchError|Exception|Exception", format!("{}", "画像リンクは読み込めません（画像は添付してください）。"));
@@ -3930,7 +3930,7 @@ pub fn _pdf_text(data: Vec<u8>) -> String {
                     (PdfReader(__XlateBytesIO::new(data))
                         .pages
                         .into_iter()
-                        .map(|page| page.extract_text() || !("").is_empty()))
+                        .map(|page| (page.extract_text() || !("").is_empty())))
                     .collect::<Vec<_>>()
                     .join("\n"),
                 ));
@@ -4277,10 +4277,10 @@ pub async fn _referenced_message(ctx: &Value) -> Option<Value> {
         .get("resolved")
         .cloned()
         .unwrap_or(serde_json::Value::Null);
-    if __xlate_value_compare("is-not", &resolved, &{
+    if (__xlate_value_compare("is-not", &resolved, &{
         let _ = (());
         serde_json::Value::Null
-    }) && resolved.get("content").is_some()
+    }) && resolved.get("content").is_some())
     {
         return Some(resolved);
     }
@@ -4443,8 +4443,8 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
                 None,
             );
             budget -= ((body).chars().count() as i64);
-            let mut cut = if link.truncated
-                || ((link.text).chars().count() as i64) > ((body).chars().count() as i64)
+            let mut cut = if (link.truncated
+                || ((link.text).chars().count() as i64) > ((body).chars().count() as i64))
             {
                 " …（以降省略）"
             } else {

@@ -4753,8 +4753,8 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
         profile.as_mut().unwrap().max_steps = (args.clone().get_opt_i64("max_steps")).unwrap();
     }
     let mut session_id = args.clone().get_opt_string("session");
-    if args.clone().get_bool("resume")
-        && !((session_id).as_ref().is_some_and(|__x| !__x.is_empty()))
+    if (args.clone().get_bool("resume")
+        && !((session_id).as_ref().is_some_and(|__x| !__x.is_empty())))
     {
         let mut sdir = std::path::PathBuf::from(args.clone().get_string("dir"))
             .canonicalize()

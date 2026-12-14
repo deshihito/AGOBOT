@@ -840,8 +840,8 @@ pub fn parse_ids(text: String) -> Vec<i64> {
             part.trim_matches(|__c: char| __chars.contains(__c))
                 .to_string()
         };
-        if (!part.is_empty() && part.chars().all(|__c| __c.is_numeric()))
-            && !result.contains(&(__xlate_parse_int(&part)))
+        if ((!part.is_empty() && part.chars().all(|__c| __c.is_numeric()))
+            && !result.contains(&(__xlate_parse_int(&part))))
         {
             result.push(__xlate_parse_int(&part));
         }
@@ -883,7 +883,7 @@ pub fn _int_list(value: &Value) -> Vec<i64> {
 
 pub fn settings(guild_id: i64) -> HashMap<String, Vec<Value>> {
     let mut raw = get_store().get(guild_id, SECTION.to_string());
-    let mut words = __get(&raw, "ng_words");
+    let mut words = (__get(&raw, "ng_words")).clone();
     HashMap::from([
         (
             "ng_words".to_string(),
@@ -1003,14 +1003,15 @@ pub async fn save(
 
 pub fn is_blocked_by(target_guild_id: i64, user_id: i64, source_guild_id: i64) -> bool {
     let mut s = settings(target_guild_id);
-    s.get("blocked_users")
+    ((s).get("blocked_users")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_users")))
         .clone()
         .contains(&(serde_json::to_value(&(user_id)).unwrap()))
-        || s.get("blocked_guilds")
+        || (s)
+            .get("blocked_guilds")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_guilds")))
             .clone()
-            .contains(&(serde_json::to_value(&(source_guild_id)).unwrap()))
+            .contains(&(serde_json::to_value(&(source_guild_id)).unwrap())))
 }
 
 pub struct RateLimiter {
@@ -1058,7 +1059,7 @@ impl RateLimiter {
             );
             return (
                 false,
-                self._until
+                (self._until)
                     .get(&user_id)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                     .clone()
@@ -1066,8 +1067,7 @@ impl RateLimiter {
                 false,
             );
         }
-        let mut hits = self
-            ._hits
+        let mut hits = (self._hits)
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone();
@@ -1094,8 +1094,7 @@ impl RateLimiter {
             }
             let mut length = std::cmp::min(
                 self.cooldown
-                    * self
-                        ._strikes
+                    * (self._strikes)
                         .get(&user_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
                         .clone(),
@@ -1105,7 +1104,7 @@ impl RateLimiter {
             (hits).clear();
             return (false, length, true);
         }
-        if !(!(hits).is_empty()) && now - until > self.max_cooldown {
+        if (!(!(hits).is_empty()) && now - until > self.max_cooldown) {
             self._strikes
                 .remove(&user_id)
                 .map(|__v| Some(__v))

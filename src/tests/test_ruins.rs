@@ -7731,10 +7731,10 @@ impl RuinsFlowTest {
         __errs
     }
     pub fn test_treasure_split_and_path_remainder(&mut self) {
-        let mut g = forced_game(vec![{
-            let __t = (("treasure".to_string(), serde_json::to_value(&(7)).unwrap()));
-            (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-        }]);
+        let mut g = forced_game(vec![(
+            "treasure".to_string(),
+            serde_json::to_value(&(7)).unwrap(),
+        )]);
         let mut event = g.reveal();
         __xlate_assert_eq(
             __xlate_py_subscript(
@@ -7768,7 +7768,7 @@ impl RuinsFlowTest {
                 "all",
                 vec![__XlatePyVal::List(
                     ((g.players.iter().cloned().map(|u| {
-                        g.carrying
+                        (g.carrying)
                             .get(&u)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
                             .clone()
@@ -7786,14 +7786,8 @@ impl RuinsFlowTest {
     }
     pub fn test_sole_leaver_gets_path_and_artifact(&mut self) {
         let mut g = forced_game(vec![
-            {
-                let __t = (("artifact".to_string(), serde_json::to_value(&(5)).unwrap()));
-                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-            },
-            {
-                let __t = (("treasure".to_string(), serde_json::to_value(&(8)).unwrap()));
-                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-            },
+            ("artifact".to_string(), serde_json::to_value(&(5)).unwrap()),
+            ("treasure".to_string(), serde_json::to_value(&(8)).unwrap()),
         ]);
         g.reveal();
         __xlate_assert_true(
@@ -7828,7 +7822,7 @@ impl RuinsFlowTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (g.banked
+                ((g.banked)
                     .get(&10)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 10)))
                     .clone()) as i128,
@@ -7851,24 +7845,15 @@ impl RuinsFlowTest {
     }
     pub fn test_hazard_burst_loses_carried_and_removes_hazard(&mut self) {
         let mut g = forced_game(vec![
-            {
-                let __t = (("treasure".to_string(), serde_json::to_value(&(9)).unwrap()));
-                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-            },
-            {
-                let __t = ((
-                    "hazard".to_string(),
-                    serde_json::Value::String(("炎").to_string()),
-                ));
-                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-            },
-            {
-                let __t = ((
-                    "hazard".to_string(),
-                    serde_json::Value::String(("炎").to_string()),
-                ));
-                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-            },
+            ("treasure".to_string(), serde_json::to_value(&(9)).unwrap()),
+            (
+                "hazard".to_string(),
+                serde_json::Value::String(("炎").to_string()),
+            ),
+            (
+                "hazard".to_string(),
+                serde_json::Value::String(("炎").to_string()),
+            ),
         ]);
         g.reveal();
         for uid in g.players {
@@ -7906,7 +7891,7 @@ impl RuinsFlowTest {
                 "all",
                 vec![__XlatePyVal::List(
                     ((g.players.iter().cloned().map(|u| {
-                        g.banked
+                        (g.banked)
                             .get(&u)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
                             .clone()
@@ -7929,10 +7914,10 @@ impl RuinsFlowTest {
         );
     }
     pub fn test_all_leave_ends_round_with_path_split(&mut self) {
-        let mut g = forced_game(vec![{
-            let __t = (("treasure".to_string(), serde_json::to_value(&(10)).unwrap()));
-            (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-        }]);
+        let mut g = forced_game(vec![(
+            "treasure".to_string(),
+            serde_json::to_value(&(10)).unwrap(),
+        )]);
         g.reveal();
         for uid in g.players {
             g.decide(uid, false);
@@ -7952,7 +7937,7 @@ impl RuinsFlowTest {
                 "all",
                 vec![__XlatePyVal::List(
                     ((g.players.iter().cloned().map(|u| {
-                        g.banked
+                        (g.banked)
                             .get(&u)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
                             .clone()
@@ -7970,20 +7955,14 @@ impl RuinsFlowTest {
     }
     pub fn test_removed_hazard_stays_reduced_next_round(&mut self) {
         let mut g = forced_game(vec![
-            {
-                let __t = ((
-                    "hazard".to_string(),
-                    serde_json::Value::String(("炎").to_string()),
-                ));
-                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-            },
-            {
-                let __t = ((
-                    "hazard".to_string(),
-                    serde_json::Value::String(("炎").to_string()),
-                ));
-                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
-            },
+            (
+                "hazard".to_string(),
+                serde_json::Value::String(("炎").to_string()),
+            ),
+            (
+                "hazard".to_string(),
+                serde_json::Value::String(("炎").to_string()),
+            ),
         ]);
         g.removed_hazards = {
             let __src: HashSet<Value> = (std::collections::HashSet::new());

@@ -308,14 +308,14 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut users = __get(&raw, "users");
+    let mut users = (__get(&raw, "users")).clone();
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
-            if (entry.is_object())
+            if ((entry.is_object())
                 && ({
                     let __v = &(__get(&entry, "claimed_at"));
                     (__v.is_string())
-                })
+                }))
             {
                 (state)
                     .get("users")

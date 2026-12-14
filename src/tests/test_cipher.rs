@@ -7031,7 +7031,12 @@ impl CipherGameTest {
             let __t = ((0, 1));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            let mut code = game.codes[(team) as usize];
+            let mut code = ((game.codes)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((team) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
             __xlate_assert_eq(
                 __xlate_py_builtin(
                     "len",
@@ -7298,7 +7303,20 @@ impl CipherGameTest {
             vec!["a".to_string(), "b".to_string(), "c".to_string()],
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((game.submit_intercept(0, 1, game.codes[(1) as usize]))),
+            __XlatePyVal::Bool(
+                (game.submit_intercept(
+                    0,
+                    1,
+                    ((game.codes)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
@@ -7307,7 +7325,16 @@ impl CipherGameTest {
         let mut game = make_game();
         play_round(
             game,
-            Some(wrong_code(&(game.codes[(0) as usize]))),
+            Some(wrong_code(
+                &(((game.codes)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            )),
             { None },
             (),
             {
@@ -7332,7 +7359,16 @@ impl CipherGameTest {
         game.start_round();
         play_round(
             game,
-            Some(wrong_code(&(game.codes[(0) as usize]))),
+            Some(wrong_code(
+                &(((game.codes)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            )),
             { None },
             (),
             {
@@ -7362,7 +7398,18 @@ impl CipherGameTest {
             serde_json::Value::Null
         });
         game.start_round();
-        play_round(game, { None }, { None }, (), game.codes[(0) as usize]);
+        play_round(
+            game,
+            { None },
+            { None },
+            (),
+            ((game.codes)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone(),
+        );
         __xlate_assert_eq(
             __xlate_py_subscript(
                 __XlatePyVal::List(
@@ -7378,7 +7425,18 @@ impl CipherGameTest {
             None,
         );
         game.start_round();
-        play_round(game, { None }, { None }, (), game.codes[(0) as usize]);
+        play_round(
+            game,
+            { None },
+            { None },
+            (),
+            ((game.codes)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone(),
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((game.finished())),
             self.__base.long_message,
@@ -7421,7 +7479,16 @@ impl CipherGameTest {
         play_round(
             game,
             { None },
-            Some(wrong_code(&(game.codes[(1) as usize]))),
+            Some(wrong_code(
+                &(((game.codes)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            )),
             (),
             {
                 let _ = (());

@@ -4842,17 +4842,17 @@ impl JustOne {
     // UNIMPLEMENTED: function `_round_panel` has unannotated parameter(s): channel (core/game/justone/cog.py:161:4)
     pub async fn maybe_reveal(&self, channel_id: i64, force: bool) {
         let mut session = self.channels.get(&channel_id).cloned();
-        if session.is_none() || self.revealed.contains(&channel_id) {
+        if (session.is_none() || self.revealed.contains(&channel_id)) {
             return;
         }
-        if !(force) && !(session.clone().unwrap().all_hints_in()) {
+        if (!(force) && !(session.clone().unwrap().all_hints_in())) {
             return;
         }
         {
             self.revealed.insert(channel_id);
         };
-        let mut channel = __get(&self.messages, channel_id);
-        if __xlate_value_compare("is", &(channel).clone(), &{
+        let mut channel = (__get(&self.messages, channel_id)).clone();
+        if __xlate_value_compare("is", &channel, &{
             let _ = (());
             serde_json::Value::Null
         }) {

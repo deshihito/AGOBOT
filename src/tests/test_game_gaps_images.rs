@@ -6214,22 +6214,13 @@ impl TestRenderersDeterministic {
             ),
             __XlatePyVal::Bytes(
                 (crate::core::game::hub::board_image::render_mendou_rows(
-                    vec![serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("A の場").to_string()),
-                            serde_json::to_value(
-                                &(vec![serde_json::to_value(
-                                    &((
-                                        serde_json::Value::String(("宿題").to_string()),
-                                        serde_json::to_value(&(3)).unwrap(),
-                                    )),
-                                )
-                                .unwrap()]),
-                            )
-                            .unwrap(),
-                        )),
-                    )
-                    .unwrap()],
+                    vec![(
+                        serde_json::Value::String(("A の場").to_string()),
+                        vec![(
+                            serde_json::Value::String(("宿題").to_string()),
+                            serde_json::to_value(&(3)).unwrap(),
+                        )],
+                    )],
                     { None },
                     880,
                 ))
@@ -6297,14 +6288,8 @@ impl TestRenderersDeterministic {
             __XlatePyVal::Bytes(
                 (crate::core::game::hub::board_image::render_loveletter_cards(
                     vec![
-                        {
-                            let __t = ((serde_json::to_value(&(2)).unwrap(), "密偵".to_string()));
-                            (serde_json::to_value(&(__t.0)).unwrap(), __t.1)
-                        },
-                        {
-                            let __t = ((serde_json::to_value(&(8)).unwrap(), "アゴ姫".to_string()));
-                            (serde_json::to_value(&(__t.0)).unwrap(), __t.1)
-                        },
+                        (serde_json::to_value(&(2)).unwrap(), "密偵".to_string()),
+                        (serde_json::to_value(&(8)).unwrap(), "アゴ姫".to_string()),
                     ],
                     { None },
                 ))
@@ -6378,7 +6363,7 @@ impl TestHoshiBoardPrivacy {
         )];
         let mut a = crate::core::game::hub::board_image::render_hoshi_board(rows, { None });
         let mut b = crate::core::game::hub::board_image::render_hoshi_board(
-            vec![serde_json::to_value(&(__xlate_index(&rows, 0 as i64)))
+            vec![serde_json::to_value(&(__xlate_index(&(rows), 0 as i64)))
                 .unwrap_or(serde_json::Value::Null)],
             { None },
         );
@@ -6389,7 +6374,7 @@ impl TestHoshiBoardPrivacy {
             None,
         );
         let mut rows2 = vec![{
-            let mut __d = serde_json::to_value(&(__xlate_index(&rows, 0 as i64)))
+            let mut __d = serde_json::to_value(&(__xlate_index(&(rows), 0 as i64)))
                 .unwrap_or(serde_json::Value::Null);
             if let serde_json::Value::Object(__m) = &mut __d {
                 __m.insert("stack".to_string(), serde_json::to_value(&(4)).unwrap());

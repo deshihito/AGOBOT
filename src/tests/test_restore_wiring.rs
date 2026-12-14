@@ -6950,12 +6950,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6972,18 +6972,18 @@ pub fn __data_ROOT() -> &'static PathBuf {
 pub fn dispatch_cog_names() -> HashSet<Value> {
     let mut names = std::collections::HashSet::new();
     for node in ast.walk(_main_tree()) {
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && node.name == "_restore_voice_sessions"
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && node.name == "_restore_voice_sessions")
         {
             for sub in ast.walk(node) {
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                    && todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
                 {
                     for elt in sub.iter.elts {
-                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                             && todo!(
                                 "UNIMPLEMENTED: isinstance target/class is not statically known"
-                            )
+                            ))
                         {
                             {
                                 names.insert(elt.value);
@@ -7069,10 +7069,10 @@ pub fn restore_capable_game_cogs() -> Value {
             .values()
             .into_iter()
             .filter(|obj| {
-                inspect.isclass(obj)
+                (inspect.isclass(obj)
                     && issubclass(obj, commands.Cog)
                     && obj.__module__ == module.__name__
-                    && hasattr(obj, "restore_after_restart")
+                    && hasattr(obj, "restore_after_restart"))
             })
             .map(|obj| obj.__name__)
             .collect::<Vec<_>>();
@@ -7252,10 +7252,18 @@ impl RestoreWiringTest {
                             "{}: 復旧可能な cog が複数あります {}",
                             game_id,
                             __str_of(
-                                &RestoreWiringTest::__classvar_game_cogs()
+                                &((RestoreWiringTest::__classvar_game_cogs()
                                     .lock()
                                     .unwrap()
-                                    .clone()[game_id]
+                                    .clone())
+                                .as_ref()
+                                .expect("NoneType is not subscriptable"))
+                                .get(game_id)
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", game_id)
+                                ))
+                                .clone()
                             )
                         )
                     )),

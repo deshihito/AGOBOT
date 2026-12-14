@@ -3200,14 +3200,14 @@ pub fn _to_int(value: &Value) -> Option<i64> {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
-                if __xlate_value_compare("is", &(value).clone(), &{
+                if (__xlate_value_compare("is", &(value).clone(), &{
                     let _ = (());
                     serde_json::Value::Null
                 }) || __xlate_value_compare(
                     "==",
                     &(value).clone(),
                     &serde_json::to_value(&("")).unwrap(),
-                ) {
+                )) {
                     return Some({ None });
                 }
                 return Some(Some(((__xlate_val_to_f64(value)) as i64)));
@@ -3493,7 +3493,7 @@ pub fn _daily_temps(
     {
         let mut moment = _parse_dt(&(iso));
         let mut temp = _to_int(&(value));
-        if moment.is_none() || temp.is_none() {
+        if (moment.is_none() || temp.is_none()) {
             continue;
         }
         let mut date = _date_of(__str_of(&(iso)));
@@ -3515,7 +3515,7 @@ pub fn _daily_temps(
         ) {
             slot.insert(
                 "max".to_string(),
-                if slot
+                if (slot)
                     .get("max")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max")))
                     .clone()
@@ -3524,7 +3524,8 @@ pub fn _daily_temps(
                     temp.unwrap()
                 } else {
                     std::cmp::max(
-                        slot.get("max")
+                        (slot)
+                            .get("max")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max")))
                             .clone(),
                         temp.unwrap(),
@@ -3618,22 +3619,23 @@ pub fn parse_forecast(
     office_code: String,
     fetched_at: __XlateDatetime,
 ) -> AreaForecast {
-    if !(payload.is_array()) || !(!(payload.as_array().unwrap().clone()).is_empty()) {
+    if (!(payload.is_array()) || !(!(payload.as_array().unwrap().clone()).is_empty())) {
         __xlate_raise(
             "WeatherFetchError|RuntimeError|Exception",
             format!("{}", "予報データの形式が想定と異なります"),
         );
     }
     let mut short = if ({
-        let __v = &(__xlate_index(&payload.as_array().unwrap().clone(), 0 as i64));
+        let __v = &(__xlate_index(&(payload.as_array().unwrap().clone()), 0 as i64));
         (__v.is_object())
     }) {
-        __xlate_index(&payload.as_array().unwrap().clone(), 0 as i64)
+        __xlate_index(&(payload.as_array().unwrap().clone()), 0 as i64)
     } else {
         serde_json::Value::Object(vec![].into_iter().collect())
     };
     let mut weather_series = _series_with(&(short), "weatherCodes".to_string());
-    if weather_series.is_none() || !(__truthy(&(__get(&weather_series.clone().unwrap(), "areas"))))
+    if (weather_series.is_none()
+        || !(__truthy(&(__get(&weather_series.clone().unwrap(), "areas")))))
     {
         __xlate_raise(
             "WeatherFetchError|RuntimeError|Exception",
@@ -3742,14 +3744,14 @@ pub fn parse_forecast(
         });
     }
     let mut weekly: Vec<WeeklyDay> = Vec::<WeeklyDay>::new();
-    if ((payload.as_array().unwrap().clone()).len() as i64) > 1
+    if (((payload.as_array().unwrap().clone()).len() as i64) > 1
         && ({
-            let __v = &(__xlate_index(&payload.as_array().unwrap().clone(), 1 as i64));
+            let __v = &(__xlate_index(&(payload.as_array().unwrap().clone()), 1 as i64));
             (__v.is_object())
-        })
+        }))
     {
         weekly = _parse_weekly(
-            &(__xlate_index(&payload.as_array().unwrap().clone(), 1 as i64)),
+            &(__xlate_index(&(payload.as_array().unwrap().clone()), 1 as i64)),
             area_code,
         );
     }
@@ -3846,9 +3848,9 @@ pub fn parse_forecast(
             })
             .map(|__x| serde_json::to_value(&(__x)).unwrap())
         };
-        if _tmin.is_some()
+        if (_tmin.is_some()
             && _tmax.is_some()
-            && __xlate_value_compare(">", &_tmin.clone().unwrap(), &_tmax.clone().unwrap())
+            && __xlate_value_compare(">", &_tmin.clone().unwrap(), &_tmax.clone().unwrap()))
         {
             _tmin = {
                 let _ = (());
@@ -3920,7 +3922,7 @@ pub fn _parse_weekly(report: &Value, area_code: String) -> Vec<WeeklyDay> {
     let mut weather_series = _series_with(report, "weatherCodes".to_string());
     let mut temps_series = _series_with(report, "tempsMin".to_string());
     let mut weather_area = _area_by_code(weather_series, area_code);
-    if weather_series.is_none() || weather_area.is_none() {
+    if (weather_series.is_none() || weather_area.is_none()) {
         return Vec::<WeeklyDay>::new();
     }
     let mut temps_area = ();
@@ -4019,7 +4021,7 @@ pub fn _parse_weekly(report: &Value, area_code: String) -> Vec<WeeklyDay> {
     };
     fn _at(values: Vec<Value>, index: i64) -> Option<i64> {
         if index < ((values).len() as i64) {
-            _to_int(&(__xlate_index(&values, index as i64)))
+            _to_int(&(__xlate_index(&(values), index as i64)))
         } else {
             {
                 let _ = (());
@@ -4169,7 +4171,7 @@ pub async fn fetch_forecast(
                 }
             }
         }
-        if owns_session && session.is_some() {
+        if (owns_session && session.is_some()) {
             (session.close()).await;
         }
         if let Some(__p) = __try_pend_10 {

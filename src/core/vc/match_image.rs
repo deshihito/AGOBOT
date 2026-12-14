@@ -1155,7 +1155,7 @@ pub fn render_match_card(
         todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (box shape not proven)");
         let mut name_font = _fit_font(
             draw,
-            name || !("サーバー").is_empty(),
+            (name || !("サーバー").is_empty()),
             "MPLUSRounded1c-Regular.ttf".to_string(),
             30,
             16,

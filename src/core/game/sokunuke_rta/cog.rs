@@ -2458,7 +2458,7 @@ pub fn _settings(
 }
 
 pub fn _enabled(settings: &Value, key: String) -> bool {
-    let mut value = __get(&settings, &key);
+    let mut value = (__get(&settings, &key)).clone();
     if (value.is_boolean()) {
         value.as_bool().unwrap()
     } else {
@@ -2467,7 +2467,7 @@ pub fn _enabled(settings: &Value, key: String) -> bool {
 }
 
 pub fn _notify_channel_id(settings: &Value) -> Option<i64> {
-    let mut raw = __get(&settings, "notify_channel_id");
+    let mut raw = (__get(&settings, "notify_channel_id")).clone();
     {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<Option<i64>> = None;
@@ -2475,11 +2475,11 @@ pub fn _notify_channel_id(settings: &Value) -> Option<i64> {
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
                 return Some(
-                    if __xlate_value_compare("is-not", &(raw).clone(), &{
+                    if __xlate_value_compare("is-not", &raw, &{
                         let _ = (());
                         serde_json::Value::Null
                     }) {
-                        Some(__xlate_val_to_i64(raw))
+                        Some(__xlate_val_to_i64(&raw))
                     } else {
                         {
                             let _ = (());
@@ -2586,7 +2586,7 @@ pub fn _global_best_records(all_settings: &Value) -> Vec<Value> {
             if !(row.is_object()) {
                 continue;
             }
-            let mut user_id = __get(&row, "user_id");
+            let mut user_id = (__get(&row, "user_id")).clone();
             let mut elapsed: f64 = 0.0f64;
             {
                 __xlate_install_exc_hook();
@@ -2647,15 +2647,15 @@ pub fn _global_best_records(all_settings: &Value) -> Vec<Value> {
                     continue;
                 }
             }
-            if __xlate_value_compare("is", &(user_id).clone(), &{
+            if __xlate_value_compare("is", &user_id, &{
                 let _ = (());
                 serde_json::Value::Null
             }) {
                 continue;
             }
             let mut key = __str_of(&user_id);
-            let mut current = __get(&best, &key);
-            if __xlate_value_compare("is", &(current).clone(), &{
+            let mut current = (__get(&best, &key)).clone();
+            if (__xlate_value_compare("is", &current, &{
                 let _ = (());
                 serde_json::Value::Null
             }) || elapsed
@@ -2664,7 +2664,7 @@ pub fn _global_best_records(all_settings: &Value) -> Vec<Value> {
                         .get("elapsed")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
                         .clone(),
-                )
+                ))
             {
                 best[key] = serde_json::to_value(
                     &(serde_json::Value::Object(
@@ -2765,7 +2765,7 @@ pub fn _global_worst_records(all_settings: &Value) -> Vec<Value> {
             if !(row.is_object()) {
                 continue;
             }
-            let mut user_id = __get(&row, "user_id");
+            let mut user_id = (__get(&row, "user_id")).clone();
             let mut elapsed: f64 = 0.0f64;
             {
                 __xlate_install_exc_hook();
@@ -2826,15 +2826,15 @@ pub fn _global_worst_records(all_settings: &Value) -> Vec<Value> {
                     continue;
                 }
             }
-            if __xlate_value_compare("is", &(user_id).clone(), &{
+            if __xlate_value_compare("is", &user_id, &{
                 let _ = (());
                 serde_json::Value::Null
             }) {
                 continue;
             }
             let mut key = __str_of(&user_id);
-            let mut current = __get(&worst, &key);
-            if __xlate_value_compare("is", &(current).clone(), &{
+            let mut current = (__get(&worst, &key)).clone();
+            if (__xlate_value_compare("is", &current, &{
                 let _ = (());
                 serde_json::Value::Null
             }) || elapsed
@@ -2843,7 +2843,7 @@ pub fn _global_worst_records(all_settings: &Value) -> Vec<Value> {
                         .get("elapsed")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "elapsed")))
                         .clone(),
-                )
+                ))
             {
                 worst[key] = serde_json::to_value(
                     &(serde_json::Value::Object(
@@ -2909,16 +2909,16 @@ pub fn _rank_of(elapsed: f64, rows: Vec<Value>, slowest: bool) -> i64 {
         return 1 + rows
             .iter()
             .filter(|row| {
-                todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
-                    && value > elapsed
+                (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
+                    && value > elapsed)
             })
             .count() as i64;
     }
     1 + rows
         .iter()
         .filter(|row| {
-            todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
-                && value < elapsed
+            (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some()
+                && value < elapsed)
         })
         .count() as i64
 }

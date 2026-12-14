@@ -7302,7 +7302,7 @@ impl DoubtFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __xlate_py_from_json(
-                &(__xlate_index(&self.channel.sent, 0 as i64)
+                &(__xlate_index(&(self.channel.sent), 0 as i64)
                     .get("view")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)
@@ -7323,7 +7323,7 @@ impl DoubtFlowTest {
         (self
             .cog
             .start_game
-            .callback(self.cog, self.ctx(__xlate_index(&self.players, 1 as i64))))
+            .callback(self.cog, self.ctx(__xlate_index(&(self.players), 1 as i64))))
         .await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7474,7 +7474,7 @@ impl DoubtFlowTest {
             vec!["[D-4]".to_string()],
         ]);
         let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             serde_json::to_value(&(self.channel)).unwrap(),
             {
                 let _ = (());
@@ -7516,7 +7516,7 @@ impl DoubtFlowTest {
             vec!["[D-2]".to_string()],
         ]);
         let mut inter = FakeInteraction::new(
-            __xlate_index(&self.players, 0 as i64),
+            __xlate_index(&(self.players), 0 as i64),
             serde_json::to_value(&(self.channel)).unwrap(),
             {
                 let _ = (());

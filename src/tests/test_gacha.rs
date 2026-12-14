@@ -8087,7 +8087,7 @@ impl CastTest {
             None,
         );
         for character in gacha_core.CHARACTERS {
-            let mut row = help_by_id
+            let mut row = (help_by_id)
                 .get(
                     &(character)
                         .get("id")
@@ -8288,7 +8288,7 @@ impl CastTest {
             __xlate_assert_true(
                 __xlate_py_subscript(
                     __xlate_py_from_json(
-                        &(crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()
+                        &((crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID())
                             .get(&char_id)
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id)))
                             .clone()),

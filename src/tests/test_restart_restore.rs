@@ -5679,12 +5679,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6049,20 +6049,17 @@ impl VoiceRestoreStoreTest {
                                     (
                                         ("queue").to_string(),
                                         serde_json::to_value(
-                                            &(vec![serde_json::to_value(
-                                                &(vec![
-                                                    serde_json::Value::String(
-                                                        ("https://youtu.be/x").to_string(),
-                                                    ),
-                                                    serde_json::Value::String(("曲").to_string()),
-                                                    {
-                                                        let _ = (());
-                                                        serde_json::Value::Null
-                                                    },
-                                                    serde_json::to_value(&(true)).unwrap(),
-                                                ]),
-                                            )
-                                            .unwrap()]),
+                                            &(vec![vec![
+                                                serde_json::Value::String(
+                                                    ("https://youtu.be/x").to_string(),
+                                                ),
+                                                serde_json::Value::String(("曲").to_string()),
+                                                {
+                                                    let _ = (());
+                                                    serde_json::Value::Null
+                                                },
+                                                serde_json::to_value(&(true)).unwrap(),
+                                            ]]),
                                         )
                                         .unwrap(),
                                     ),
@@ -6454,18 +6451,15 @@ impl MusicSnapshotTest {
                 vec![(
                     ("queue").to_string(),
                     serde_json::to_value(
-                        &(vec![serde_json::to_value(
-                            &(vec![
-                                serde_json::Value::String(("x").to_string()),
-                                serde_json::Value::String(("y").to_string()),
-                                {
-                                    let _ = (());
-                                    serde_json::Value::Null
-                                },
-                                serde_json::to_value(&(false)).unwrap(),
-                            ]),
-                        )
-                        .unwrap()]),
+                        &(vec![vec![
+                            serde_json::Value::String(("x").to_string()),
+                            serde_json::Value::String(("y").to_string()),
+                            {
+                                let _ = (());
+                                serde_json::Value::Null
+                            },
+                            serde_json::to_value(&(false)).unwrap(),
+                        ]]),
                     )
                     .unwrap(),
                 )]
@@ -7171,14 +7165,14 @@ impl GvcRoomsTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("persisted")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "persisted")))
-                    .clone()
-                    .password)
+                    .clone())
+                .get("persisted")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "persisted")))
+                .clone()
+                .password)
                     .to_string(),
             ),
             __XlatePyVal::Str(("pw").to_string()),
@@ -7187,14 +7181,14 @@ impl GvcRoomsTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::vc::globalvc::rooms::__global_ROOMS()
+                ((crate::core::vc::globalvc::rooms::__global_ROOMS()
                     .lock()
                     .unwrap()
-                    .clone()
-                    .get("persisted")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "persisted")))
-                    .clone()
-                    .private),
+                    .clone())
+                .get("persisted")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "persisted")))
+                .clone()
+                .private),
             ),
             self.__base.long_message,
             None,

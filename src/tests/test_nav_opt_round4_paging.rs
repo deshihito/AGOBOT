@@ -8715,7 +8715,7 @@ impl PagingMachineryTest {
         let mut buttons = _buttons(panel);
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (buttons
+                ((buttons)
                     .get("panel:general:action_prev")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "panel:general:action_prev"))
@@ -8728,7 +8728,7 @@ impl PagingMachineryTest {
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (buttons
+                ((buttons)
                     .get("panel:general:action_next")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "panel:general:action_next"))
@@ -8740,7 +8740,7 @@ impl PagingMachineryTest {
             None,
         );
         __xlate_assert_eq(
-            match &(buttons
+            match &((buttons)
                 .get("panel:general:action_indicator")
                 .unwrap_or_else(|| {
                     __xlate_raise(
@@ -8763,7 +8763,7 @@ impl PagingMachineryTest {
         buttons = _buttons(panel);
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (buttons
+                ((buttons)
                     .get("panel:general:action_prev")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "panel:general:action_prev"))
@@ -8776,7 +8776,7 @@ impl PagingMachineryTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (buttons
+                ((buttons)
                     .get("panel:general:action_next")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "panel:general:action_next"))

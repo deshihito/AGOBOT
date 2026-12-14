@@ -5224,12 +5224,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -5335,7 +5335,16 @@ impl FakeMessage {
     }
     pub fn embed(&mut self) -> Option<Value> {
         if (self.embeds).as_ref().is_some_and(|__x| __truthy(__x)) {
-            Some(self.embeds[(0) as usize])
+            Some(
+                ((self.embeds)
+                    .as_ref()
+                    .expect("NoneType is not subscriptable"))
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone(),
+            )
         } else {
             {
                 let _ = (());
@@ -5354,8 +5363,8 @@ impl FakeMessage {
         }];
         for e in self.embeds.into_iter() {
             parts += vec![
-                e.title || !("").is_empty(),
-                e.description || !("").is_empty(),
+                (e.title || !("").is_empty()),
+                (e.description || !("").is_empty()),
             ] + e
                 .fields
                 .into_iter()
@@ -5374,7 +5383,7 @@ impl FakeMessage {
         self.edits.push(kwargs.clone());
         if kwargs.contains_key("view") {
             self.view = Some(
-                kwargs
+                (kwargs)
                     .get("view")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view")))
                     .clone(),
@@ -5382,7 +5391,7 @@ impl FakeMessage {
         }
         if kwargs.contains_key("content") {
             self.content = Some(
-                kwargs
+                (kwargs)
                     .get("content")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
                     .clone(),
@@ -5392,12 +5401,12 @@ impl FakeMessage {
             self.embeds = Some(
                 serde_json::to_value(
                     &(if __truthy(
-                        &(kwargs
+                        &((kwargs)
                             .get("embed")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
                             .clone()),
                     ) {
-                        vec![kwargs
+                        vec![(kwargs)
                             .get("embed")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
                             .clone()]
@@ -5431,7 +5440,7 @@ pub fn _view_texts(view: Option<Value>) -> Vec<String> {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
                 for item in view.clone().unwrap().walk_children() {
                     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                        texts.push(item.content || !("").is_empty());
+                        texts.push((item.content || !("").is_empty()));
                     }
                 }
                 None

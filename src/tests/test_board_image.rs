@@ -7184,95 +7184,56 @@ impl WirecutRenderTest {
     pub fn players(&mut self, n_slots: i64) -> Vec<Value> {
         let mut slots1 = __xlate_slice_vec(
             &vec![
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("cut").to_string()),
-                        serde_json::to_value(&(3)).unwrap(),
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        serde_json::Value::String(("even").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                        serde_json::to_value(&((serde_json::to_value(&(5)).unwrap(),))).unwrap(),
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        serde_json::Value::String(("red").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("cut").to_string()),
-                        serde_json::to_value(&(7)).unwrap(),
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        serde_json::Value::String(("odd").to_string()),
-                        serde_json::to_value(
-                            &((
-                                serde_json::to_value(&(2)).unwrap(),
-                                serde_json::to_value(&(4)).unwrap(),
-                            )),
-                        )
-                        .unwrap(),
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                    )),
-                )
-                .unwrap(),
+                (
+                    serde_json::Value::String(("cut").to_string()),
+                    serde_json::to_value(&(3)).unwrap(),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    serde_json::Value::String(("even").to_string()),
+                    (),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    (serde_json::to_value(&(5)).unwrap(),),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    serde_json::Value::String(("red").to_string()),
+                    (),
+                ),
+                (
+                    serde_json::Value::String(("cut").to_string()),
+                    serde_json::to_value(&(7)).unwrap(),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    (),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    serde_json::Value::String(("odd").to_string()),
+                    (
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(4)).unwrap(),
+                    ),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    (),
+                ),
             ],
             None,
             Some(n_slots as i64),
@@ -7280,95 +7241,56 @@ impl WirecutRenderTest {
         );
         let mut slots2 = __xlate_slice_vec(
             &vec![
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        serde_json::Value::String(("odd").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("cut").to_string()),
-                        serde_json::to_value(&(3)).unwrap(),
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                        serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(),))).unwrap(),
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        serde_json::Value::String(("even").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("hidden").to_string()),
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        },
-                    )),
-                )
-                .unwrap(),
-                serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("cut").to_string()),
-                        serde_json::to_value(&(7)).unwrap(),
-                    )),
-                )
-                .unwrap(),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    (),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    serde_json::Value::String(("odd").to_string()),
+                    (),
+                ),
+                (
+                    serde_json::Value::String(("cut").to_string()),
+                    serde_json::to_value(&(3)).unwrap(),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    (serde_json::to_value(&(1)).unwrap(),),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    (),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    serde_json::Value::String(("even").to_string()),
+                    (),
+                ),
+                (
+                    serde_json::Value::String(("hidden").to_string()),
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    (),
+                ),
+                (
+                    serde_json::Value::String(("cut").to_string()),
+                    serde_json::to_value(&(7)).unwrap(),
+                ),
             ],
             None,
             Some(n_slots as i64),

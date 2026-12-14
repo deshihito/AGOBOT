@@ -8621,7 +8621,7 @@ impl GameHubTest {
                 .collect::<std::collections::HashMap<_, _>>();
             __xlate_assert_eq(
                 __xlate_py_from_json(
-                    &(fields
+                    &((fields)
                         .get("人数の目安")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "人数の目安")))
                         .clone()),
@@ -8643,7 +8643,7 @@ impl GameHubTest {
             );
             __xlate_assert_eq(
                 __xlate_py_from_json(
-                    &(fields
+                    &((fields)
                         .get("所要時間")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "所要時間")))
                         .clone()),

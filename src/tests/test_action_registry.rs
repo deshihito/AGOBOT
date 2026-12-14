@@ -6933,12 +6933,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -7390,15 +7390,18 @@ impl ShortcutRootsGenerationTest {
         // project import `cogs.support` resolved via crate::
         use crate::core::support::server_assist::discover_features;
         let mut values = {
-            let __v = ((ShortcutRootsGenerationTest::__classvar_roots()
+            let __v = ((((ShortcutRootsGenerationTest::__classvar_roots()
                 .lock()
                 .unwrap()
-                .clone()["support"])
-                .get((1) as usize)
-                .unwrap_or_else(|| {
-                    __xlate_raise("IndexError", "list index out of range".to_string())
-                })
-                .clone());
+                .clone())
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+            .get("support")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "support")))
+            .clone())
+            .get((1) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -7494,7 +7497,7 @@ impl ShortcutRootsGenerationTest {
                 .filter(|action_id| (**action_id).starts_with(&"general:"))
                 .map(|action_id| {
                     __xlate_index(
-                        &{
+                        &({
                             let __m = 1;
                             if __m < 0 {
                                 (*action_id)
@@ -7507,7 +7510,7 @@ impl ShortcutRootsGenerationTest {
                                     .map(|__s| __s.to_string())
                                     .collect::<Vec<String>>()
                             }
-                        },
+                        }),
                         1 as i64,
                     )
                 })
@@ -7522,7 +7525,7 @@ impl ShortcutRootsGenerationTest {
             {
                 for __comp_item in (*items).iter().cloned() {
                     let (_label, value) = __comp_item.clone();
-                    if value != "shortcut_manage" && !blocked_values.contains(value) {
+                    if (value != "shortcut_manage" && !blocked_values.contains(value)) {
                         __out.insert(value.to_string());
                     }
                 }
@@ -7530,15 +7533,18 @@ impl ShortcutRootsGenerationTest {
             __out
         };
         let mut values = {
-            let __v = ((ShortcutRootsGenerationTest::__classvar_roots()
+            let __v = ((((ShortcutRootsGenerationTest::__classvar_roots()
                 .lock()
                 .unwrap()
-                .clone()["general"])
-                .get((1) as usize)
-                .unwrap_or_else(|| {
-                    __xlate_raise("IndexError", "list index out of range".to_string())
-                })
-                .clone());
+                .clone())
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+            .get("general")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "general")))
+            .clone())
+            .get((1) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -7577,15 +7583,18 @@ impl ShortcutRootsGenerationTest {
     pub fn test_game_and_help_candidates_unchanged(&mut self) {
         use crate::core::game::hub::game_guides::GAME_ORDER;
         let mut game_values = {
-            let __v = ((ShortcutRootsGenerationTest::__classvar_roots()
+            let __v = ((((ShortcutRootsGenerationTest::__classvar_roots()
                 .lock()
                 .unwrap()
-                .clone()["game"])
-                .get((1) as usize)
-                .unwrap_or_else(|| {
-                    __xlate_raise("IndexError", "list index out of range".to_string())
-                })
-                .clone());
+                .clone())
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+            .get("game")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "game")))
+            .clone())
+            .get((1) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone());
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {
                 __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -7736,7 +7745,7 @@ pub fn _action_candidates(
     });
     let mut candidates = serde_json::Value::Object(vec![].into_iter().collect());
     for spec in registry.clone().unwrap().all() {
-        if !spec.surfaces.contains(&"aitools") || spec.risk.as_str() == "blocked" {
+        if (!spec.surfaces.contains(&"aitools") || spec.risk.as_str() == "blocked") {
             continue;
         }
         if crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS()
@@ -8643,7 +8652,7 @@ impl SpecValidationTest {
             "/vc".to_string(),
             HashMap::from([(
                 "params".to_string(),
-                serde_json::to_value(&((serde_json::to_value(&(param)).unwrap(),))).unwrap(),
+                (serde_json::to_value(&(param)).unwrap(),),
             )]),
         );
         todo!(

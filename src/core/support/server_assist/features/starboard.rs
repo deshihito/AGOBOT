@@ -3949,11 +3949,11 @@ pub fn settings(guild_id: i64) -> Value {
         }
     }
     threshold = std::cmp::max(1, std::cmp::min(10, threshold));
-    let mut emoji = __get(&raw, "emoji");
-    if !(emoji.is_string())
-        || !(!(emoji.as_str().unwrap().to_string().trim().to_string()).is_empty())
+    let mut emoji = (__get(&raw, "emoji")).clone();
+    if (!(emoji.is_string())
+        || !(!(emoji.as_str().unwrap().to_string().trim().to_string()).is_empty()))
     {
-        emoji = DEFAULT_EMOJI;
+        emoji = serde_json::Value::String((DEFAULT_EMOJI).to_string());
     }
     serde_json::Value::Object(
         vec![
@@ -4361,8 +4361,8 @@ impl StarboardSelfButton {
 
 pub async fn _delete_board(guild: &Value, entry: &Value) {
     let mut channel = guild.get_channel(__get(&entry, "channel_id"));
-    let mut board_id = __get(&entry, "board_id");
-    if channel.is_none() || !(__truthy(&(board_id))) {
+    let mut board_id = (__get(&entry, "board_id")).clone();
+    if (channel.is_none() || !(__truthy(&(board_id)))) {
         return;
     }
     {
@@ -4370,7 +4370,7 @@ pub async fn _delete_board(guild: &Value, entry: &Value) {
         let mut __try_ret_12: Option<()> = None;
         let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_11 = __xlate_catch_future((async || -> Option<()> {
-            let mut message = (channel.fetch_message(__xlate_val_to_i64(board_id))).await;
+            let mut message = (channel.fetch_message(__xlate_val_to_i64(&board_id))).await;
             (message.delete()).await;
             None
         })())
@@ -4444,7 +4444,7 @@ pub async fn _handle(cog: &Value, payload: &Value) {
         return;
     }
     let mut current = settings(guild.id);
-    if !(__truthy(
+    if (!(__truthy(
         &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
@@ -4459,7 +4459,7 @@ pub async fn _handle(cog: &Value, payload: &Value) {
             let _ = (());
             serde_json::Value::Null
         },
-    ) {
+    )) {
         return;
     }
     if __xlate_value_compare(
@@ -4542,7 +4542,7 @@ pub async fn _handle_locked(
     } {
         return;
     }
-    if !(__truthy(
+    if (!(__truthy(
         &((current)
             .get("allow_self")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "allow_self")))
@@ -4560,7 +4560,7 @@ pub async fn _handle_locked(
             .get("user_id")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()),
-    ) {
+    )) {
         return;
     }
     let mut count = (_reaction_count(
@@ -4586,10 +4586,11 @@ pub async fn _handle_locked(
             .cloned()
             .unwrap_or(serde_json::Value::Null),
     );
-    let mut entry = __get(
+    let mut entry = (__get(
         &(_entries_cache()).await,
         &_entry_key((key_guild).as_i64().unwrap(), key_message),
-    );
+    ))
+    .clone();
     if __xlate_value_compare(
         "<",
         &serde_json::to_value(&(count)).unwrap(),
@@ -4598,11 +4599,11 @@ pub async fn _handle_locked(
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "threshold")))
             .clone(),
     ) {
-        if __xlate_value_compare("is-not", &(entry).clone(), &{
+        if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
-            (_delete_board(guild, entry)).await;
+            (_delete_board(guild, &(entry))).await;
             (_pop_entry((key_guild).as_i64().unwrap(), key_message)).await;
         }
         return;
@@ -4626,7 +4627,7 @@ pub async fn _handle_locked(
                 .clone()),
         ),
     );
-    if __xlate_value_compare("is-not", &(entry).clone(), &{
+    if __xlate_value_compare("is-not", &entry, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -4679,23 +4680,24 @@ pub async fn on_raw_message_delete(cog: &Value, payload: &Value) {
         .get("message_id")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __xlate_value_compare("is", &guild_id, &{
+    if (__xlate_value_compare("is", &guild_id, &{
         let _ = (());
         serde_json::Value::Null
     }) || __xlate_value_compare("is", &message_id, &{
         let _ = (());
         serde_json::Value::Null
-    }) {
+    })) {
         return;
     }
-    let mut entry = __get(
+    let mut entry = (__get(
         &(_entries_cache()).await,
         &_entry_key(
             (guild_id).as_i64().unwrap(),
             __xlate_val_to_i64(&message_id),
         ),
-    );
-    if __xlate_value_compare("is", &(entry).clone(), &{
+    ))
+    .clone();
+    if __xlate_value_compare("is", &entry, &{
         let _ = (());
         serde_json::Value::Null
     }) {
@@ -4709,7 +4711,7 @@ pub async fn on_raw_message_delete(cog: &Value, payload: &Value) {
         .cloned()
         .unwrap_or(serde_json::Value::Null))(guild_id);
     if guild.is_some() {
-        (_delete_board(guild, entry)).await;
+        (_delete_board(guild, &(entry))).await;
     }
     (_pop_entry(
         (guild_id).as_i64().unwrap(),

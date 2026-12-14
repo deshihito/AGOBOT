@@ -9176,13 +9176,10 @@ impl AutoReactTest {
                 ),
                 (
                     "emojis".to_string(),
-                    serde_json::to_value(
-                        &(vec![
-                            serde_json::Value::String(("👍").to_string()),
-                            serde_json::Value::String(("🎉").to_string()),
-                        ]),
-                    )
-                    .unwrap(),
+                    vec![
+                        serde_json::Value::String(("👍").to_string()),
+                        serde_json::Value::String(("🎉").to_string()),
+                    ],
                 ),
             ]),
         ))
@@ -9228,8 +9225,7 @@ impl AutoReactTest {
                 ),
                 (
                     "emojis".to_string(),
-                    serde_json::to_value(&(vec![serde_json::Value::String(("👍").to_string())]))
-                        .unwrap(),
+                    vec![serde_json::Value::String(("👍").to_string())],
                 ),
             ]),
         ))
@@ -9266,8 +9262,7 @@ impl AutoReactTest {
                 ),
                 (
                     "emojis".to_string(),
-                    serde_json::to_value(&(vec![serde_json::Value::String(("👍").to_string())]))
-                        .unwrap(),
+                    vec![serde_json::Value::String(("👍").to_string())],
                 ),
             ]),
         ))
@@ -9329,8 +9324,7 @@ impl AutoReactTest {
                 ),
                 (
                     "emojis".to_string(),
-                    serde_json::to_value(&(vec![serde_json::Value::String(("👍").to_string())]))
-                        .unwrap(),
+                    vec![serde_json::Value::String(("👍").to_string())],
                 ),
             ]),
         ))
@@ -9389,8 +9383,7 @@ impl AutoReactTest {
                 ),
                 (
                     "emojis".to_string(),
-                    serde_json::to_value(&(vec![serde_json::Value::String(("👍").to_string())]))
-                        .unwrap(),
+                    vec![serde_json::Value::String(("👍").to_string())],
                 ),
             ]),
         ))
@@ -9435,8 +9428,7 @@ impl AutoReactTest {
                 ),
                 (
                     "emojis".to_string(),
-                    serde_json::to_value(&(vec![serde_json::Value::String(("👍").to_string())]))
-                        .unwrap(),
+                    vec![serde_json::Value::String(("👍").to_string())],
                 ),
             ]),
         ))
@@ -9523,8 +9515,7 @@ impl AutoReactTest {
                 ),
                 (
                     "emojis".to_string(),
-                    serde_json::to_value(&(vec![serde_json::Value::String(("👍").to_string())]))
-                        .unwrap(),
+                    vec![serde_json::Value::String(("👍").to_string())],
                 ),
             ]),
         ))
@@ -9635,8 +9626,7 @@ impl AutoReactTest {
                 ),
                 (
                     "emojis".to_string(),
-                    serde_json::to_value(&(vec![serde_json::Value::String(("👍").to_string())]))
-                        .unwrap(),
+                    vec![serde_json::Value::String(("👍").to_string())],
                 ),
             ]),
         ))
@@ -9704,8 +9694,7 @@ impl AutoReactTest {
                 ),
                 (
                     "emojis".to_string(),
-                    serde_json::to_value(&(vec![serde_json::Value::String(("👍").to_string())]))
-                        .unwrap(),
+                    vec![serde_json::Value::String(("👍").to_string())],
                 ),
             ]),
         ))

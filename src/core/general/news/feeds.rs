@@ -2909,7 +2909,7 @@ impl NewsItem {
 }
 
 pub fn build_url(topic_key: String) -> String {
-    let (mut _label, mut query) = __data_TOPICS()
+    let (mut _label, mut query) = (__data_TOPICS())
         .get(&topic_key)
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", topic_key)))
         .clone();
@@ -3098,7 +3098,7 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
         })
         .trim()
         .to_string();
-        if !(!(title).is_empty()) || !(!(link).is_empty()) || seen_links.contains(&link) {
+        if (!(!(title).is_empty()) || !(!(link).is_empty()) || seen_links.contains(&link)) {
             continue;
         }
         {
@@ -3159,7 +3159,7 @@ pub const CUSTOM_FETCH_LIMIT: i64 = 25;
 
 pub fn _child_text(elem: Element, tag: String) -> String {
     let mut child = elem.find(tag);
-    if child.is_none() || child.text.is_none() {
+    if (child.is_none() || child.text.is_none()) {
         return "".to_string();
     }
     child.text.strip()
@@ -3198,13 +3198,13 @@ pub fn _parse_iso_date(raw: String) -> Option<__XlateDatetime> {
 pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (root) escape into enclosing scope (core/general/news/feeds.py:219:4)
     let mut items: Vec<NewsItem> = Vec::<NewsItem>::new();
-    if root.tag.endswith("}feed") || root.tag == "feed" {
+    if (root.tag.endswith("}feed") || root.tag == "feed") {
         for entry in root.findall(format!("{}entry", ATOM_NS)) {
             let mut title = _child_text(entry, format!("{}title", ATOM_NS));
             let mut link = "";
             for link_elem in entry.findall(format!("{}link", ATOM_NS)) {
-                let mut rel = link_elem.get("rel") || !("alternate").is_empty();
-                if rel == "alternate" && link_elem.get("href") {
+                let mut rel = (link_elem.get("rel") || !("alternate").is_empty());
+                if (rel == "alternate" && link_elem.get("href")) {
                     link = link_elem.get("href", "").strip();
                     break;
                 }
@@ -3212,7 +3212,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
             if !(!(link).is_empty()) {
                 let mut first = entry.find(format!("{}link", ATOM_NS));
                 if first.is_some() {
-                    link = first.get("href") || !("").is_empty().strip();
+                    link = (first.get("href") || !("").is_empty()).strip();
                 }
             }
             let mut published = {
@@ -3250,8 +3250,8 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
         let mut link = _child_text(entry, "link".to_string());
         if !(!(link).is_empty()) {
             let mut guid = entry.find("guid");
-            if guid.is_some() && guid.get("isPermaLink") != "false" {
-                link = guid.text || !("").is_empty().strip();
+            if (guid.is_some() && guid.get("isPermaLink") != "false") {
+                link = (guid.text || !("").is_empty()).strip();
             }
         }
         let mut published = _child_text(entry, "pubDate".to_string());

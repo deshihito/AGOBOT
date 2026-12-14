@@ -1872,7 +1872,7 @@ impl UserAudioBuffer {
         } else {
             Some(((rms).max(20.0)).min(300.0))
         };
-        let mut is_voice = vad_speech
+        let mut is_voice = (vad_speech
             && rms
                 >= std::cmp::max(
                     MIN_VOICE_RMS,
@@ -1884,7 +1884,7 @@ impl UserAudioBuffer {
                     .as_f64()
                     .unwrap(),
                 )
-            && band_ratio >= MIN_VOICE_BAND_RATIO;
+            && band_ratio >= MIN_VOICE_BAND_RATIO);
         if __xlate_value_compare(
             "<",
             &serde_json::to_value(&(rms)).unwrap(),
@@ -1953,7 +1953,7 @@ impl UserAudioBuffer {
                 vec![0u8; __n as usize]
             });
         }
-        if is_voice && self.voice_run >= CONFIRM_FRAMES {
+        if (is_voice && self.voice_run >= CONFIRM_FRAMES) {
             self.last_speech_time = Some(serde_json::to_value(&(now)).unwrap());
             self.loud_frames += 1;
             self.buffer.extend(pcm_data);
@@ -1979,10 +1979,10 @@ impl UserAudioBuffer {
         }
     }
     pub fn should_transcribe(&mut self) -> bool {
-        if !(self.is_speaking) || ((self.buffer).len() as i64) == 0 {
+        if (!(self.is_speaking) || ((self.buffer).len() as i64) == 0) {
             return false;
         }
-        (__xlate_value_binop(
+        ((__xlate_value_binop(
             "-",
             &serde_json::to_value(&(__xlate_monotonic())).unwrap(),
             &(self.last_speech_time).unwrap_or(serde_json::Value::Null),
@@ -1993,7 +1993,7 @@ impl UserAudioBuffer {
             || ((self.buffer).len() as i64)
                 >= DISCORD_SAMPLE_RATE
                     * crate::core::vc::transcription::common::__data_FRAME_SIZE()
-                    * MAX_UTTERANCE_SECONDS
+                    * MAX_UTTERANCE_SECONDS)
     }
     pub fn pop_audio(&mut self) -> Option<(Vec<u8>, i64)> {
         if ((self.buffer).len() as i64) == 0 {

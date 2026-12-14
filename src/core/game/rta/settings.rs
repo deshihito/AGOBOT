@@ -1733,8 +1733,8 @@ impl SettingsMixin {
         if entry.is_none() {
             return true;
         }
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && ((entry).len() as i64) == 2
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && ((entry).len() as i64) == 2)
         {
             return entry[(0) as usize];
         }
@@ -1787,31 +1787,29 @@ impl SettingsMixin {
                 .execute()
         }))
         .await;
-        let mut local_by_type = local_rows.data
-            || !(vec![])
-                .is_empty()
-                .into_iter()
-                .filter(|r| {
-                    SERVICE_LABELS
-                        .iter()
-                        .any(|(__k, _)| *__k == r.get("event_type"))
-                })
-                .map(|r| (format!("{}", r["event_type"]), ((r["elapsed_ms"]) as i64)))
-                .collect::<std::collections::HashMap<_, _>>();
+        let mut local_by_type = (local_rows.data || !(vec![]).is_empty())
+            .into_iter()
+            .filter(|r| {
+                SERVICE_LABELS
+                    .iter()
+                    .any(|(__k, _)| *__k == r.get("event_type"))
+            })
+            .map(|r| (format!("{}", r["event_type"]), ((r["elapsed_ms"]) as i64)))
+            .collect::<std::collections::HashMap<_, _>>();
         let mut global_by_type: HashMap<String, i64> = HashMap::new();
-        for r in event_rows.data || !(vec![]).is_empty() {
+        for r in (event_rows.data || !(vec![]).is_empty()) {
             let mut event_type = r.get("event_type");
             if !SERVICE_LABELS.iter().any(|(__k, _)| *__k == event_type) {
                 continue;
             }
             let mut elapsed = ((r["elapsed_ms"]) as i64);
             let mut current = global_by_type.get(&format!("{}", event_type)).cloned();
-            if current.is_none()
+            if (current.is_none()
                 || if slowest {
                     elapsed > current.unwrap()
                 } else {
                     elapsed < current.unwrap()
-                }
+                })
             {
                 global_by_type.insert(format!("{}", event_type), elapsed);
             }
@@ -1825,7 +1823,7 @@ impl SettingsMixin {
         let mut lines = vec![format!("{} の**{}**", __str_of(&user_name), label)];
         let mut shown = RTA_SERVICE_TYPES
             .into_iter()
-            .filter(|t| local_by_type.contains_key(&t) || global_by_type.contains_key(&t))
+            .filter(|t| (local_by_type.contains_key(&t) || global_by_type.contains_key(&t)))
             .map(|t| t)
             .collect::<Vec<_>>();
         if !(shown) {

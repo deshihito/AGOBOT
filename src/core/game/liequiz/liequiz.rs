@@ -2112,7 +2112,7 @@ impl LieQuizSession {
         __this
     }
     pub fn current_q(&mut self) -> (String, String) {
-        __xlate_index(&self.questions, self.round_index as i64)
+        __xlate_index(&(self.questions), self.round_index as i64)
     }
     pub fn finished(&mut self) -> bool {
         self.round_index >= ((self.questions).len() as i64)
@@ -2128,7 +2128,7 @@ impl LieQuizSession {
         Some((self.current_q()).0)
     }
     pub fn submit_lie(&mut self, user_id: i64, mut text: String) -> String {
-        if self.finished() || !self.players.contains(&(user_id)) {
+        if (self.finished() || !self.players.contains(&(user_id))) {
             return "invalid".to_string();
         }
         text = format!("{}", {
@@ -2141,7 +2141,7 @@ impl LieQuizSession {
         })
         .trim()
         .to_string();
-        if !(!(text).is_empty()) || self.lies.contains_key(&user_id) {
+        if (!(!(text).is_empty()) || self.lies.contains_key(&user_id)) {
             return "invalid".to_string();
         }
         if normalize(text) == normalize((self.current_q()).1) {
@@ -2198,7 +2198,7 @@ impl LieQuizSession {
         self.choices.clone()
     }
     pub fn vote(&mut self, user_id: i64, choice_index: i64) -> bool {
-        if !self.players.contains(&(user_id)) || self.votes.contains_key(&user_id) {
+        if (!self.players.contains(&(user_id)) || self.votes.contains_key(&user_id)) {
             return false;
         }
         if !({
@@ -2209,7 +2209,7 @@ impl LieQuizSession {
         }
         if __xlate_value_compare(
             "==",
-            &(__xlate_index(&self.choices, choice_index as i64))
+            &(__xlate_index(&(self.choices), choice_index as i64))
                 .get("author")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author")))
                 .clone(),
@@ -2228,7 +2228,7 @@ impl LieQuizSession {
             .collect::<std::collections::HashMap<_, _>>();
         let mut fooled_by = serde_json::Value::Object(vec![].into_iter().collect());
         for (voter, idx) in self.votes.iter() {
-            let mut choice = __xlate_index(&self.choices, idx as i64);
+            let mut choice = __xlate_index(&(self.choices), idx as i64);
             if __xlate_value_compare(
                 "is",
                 &(choice)
@@ -2334,7 +2334,7 @@ impl LieQuizSession {
         if !(!(rows).is_empty()) {
             return Vec::<i64>::new();
         }
-        let mut best = (__xlate_index(&rows, 0 as i64)).1;
+        let mut best = (__xlate_index(&(rows), 0 as i64)).1;
         rows.iter()
             .filter_map(|__comp_item| {
                 let (uid, s) = __comp_item.clone();

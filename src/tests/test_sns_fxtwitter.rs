@@ -9468,7 +9468,7 @@ impl ParseFxStatusesTest {
     }
     pub fn test_fields_and_timestamp_priority(&mut self) {
         let mut items = parse_fx_statuses(&(STATUSES_PAYLOAD), "jack".to_string());
-        let mut first = __xlate_index(&items, 0 as i64);
+        let mut first = __xlate_index(&(items), 0 as i64);
         __xlate_assert_eq(
             __XlatePyVal::Str((first.title).to_string()),
             __XlatePyVal::Str(("first post").to_string()),
@@ -9499,7 +9499,7 @@ impl ParseFxStatusesTest {
     }
     pub fn test_created_at_fallback(&mut self) {
         let mut items = parse_fx_statuses(&(STATUSES_PAYLOAD), "jack".to_string());
-        let mut last = __xlate_index(&items, -1 as i64);
+        let mut last = __xlate_index(&(items), -1 as i64);
         __xlate_assert_eq(
             __XlatePyVal::Str((last.id).to_string()),
             __XlatePyVal::Str(("1006").to_string()),
@@ -9695,8 +9695,7 @@ impl ParseFxMetricsMediaTest {
             .collect::<std::collections::HashMap<_, _>>();
     }
     pub fn test_metrics_parsed(&mut self) {
-        let mut item = self
-            .items
+        let mut item = (self.items)
             .get("3001")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3001")))
             .clone();
@@ -9729,8 +9728,7 @@ impl ParseFxMetricsMediaTest {
         );
     }
     pub fn test_photo_media_parsed(&mut self) {
-        let mut item = self
-            .items
+        let mut item = (self.items)
             .get("3001")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3001")))
             .clone();
@@ -9792,8 +9790,7 @@ impl ParseFxMetricsMediaTest {
         );
     }
     pub fn test_video_media_uses_playable_url_and_thumbnail(&mut self) {
-        let mut item = self
-            .items
+        let mut item = (self.items)
             .get("3002")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3002")))
             .clone();
@@ -9803,7 +9800,7 @@ impl ParseFxMetricsMediaTest {
             self.__base.long_message,
             None,
         );
-        let mut media = __xlate_index(&item.media, 0 as i64);
+        let mut media = __xlate_index(&(item.media), 0 as i64);
         __xlate_assert_eq(
             __XlatePyVal::Str((media.kind).to_string()),
             __XlatePyVal::Str(("video").to_string()),
@@ -9853,8 +9850,7 @@ impl ParseFxMetricsMediaTest {
         );
     }
     pub fn test_gif_media_becomes_video(&mut self) {
-        let mut item = self
-            .items
+        let mut item = (self.items)
             .get("3003")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3003")))
             .clone();
@@ -9897,8 +9893,7 @@ impl ParseFxMetricsMediaTest {
         );
     }
     pub fn test_quoted_media_not_included(&mut self) {
-        let mut item = self
-            .items
+        let mut item = (self.items)
             .get("3004")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3004")))
             .clone();
@@ -9948,8 +9943,7 @@ impl ParseFxMetricsMediaTest {
         );
     }
     pub fn test_missing_metrics_and_media(&mut self) {
-        let mut item = self
-            .items
+        let mut item = (self.items)
             .get("3005")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3005")))
             .clone();
@@ -10029,8 +10023,7 @@ impl ParseFxMetricsMediaTest {
         );
     }
     pub fn test_invalid_metric_and_media_types_ignored(&mut self) {
-        let mut item = self
-            .items
+        let mut item = (self.items)
             .get("3006")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3006")))
             .clone();
@@ -10449,7 +10442,7 @@ impl XNotifyMessageTest {
                 "any",
                 vec![__XlatePyVal::List(
                     ((texts.into_iter().map(|t| {
-                        t.contains(&"👁 131,668") && t.contains(&"❤️ 333") && t.contains(&"🔁 32")
+                        (t.contains(&"👁 131,668") && t.contains(&"❤️ 333") && t.contains(&"🔁 32"))
                     }))
                     .collect::<Vec<_>>())
                     .iter()
@@ -10922,22 +10915,16 @@ impl FxFetcherTest {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(
             serde_json::to_value(
                 &(vec![
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("/statuses").to_string()),
-                            serde_json::to_value(&(200)).unwrap(),
-                            STATUSES_PAYLOAD,
-                        )),
-                    )
-                    .unwrap(),
-                    serde_json::to_value(
-                        &((
-                            serde_json::Value::String(("/2/profile/").to_string()),
-                            serde_json::to_value(&(200)).unwrap(),
-                            serde_json::to_value(&(PROFILE_PAYLOAD)).unwrap(),
-                        )),
-                    )
-                    .unwrap(),
+                    (
+                        serde_json::Value::String(("/statuses").to_string()),
+                        serde_json::to_value(&(200)).unwrap(),
+                        STATUSES_PAYLOAD,
+                    ),
+                    (
+                        serde_json::Value::String(("/2/profile/").to_string()),
+                        serde_json::to_value(&(200)).unwrap(),
+                        serde_json::to_value(&(PROFILE_PAYLOAD)).unwrap(),
+                    ),
                 ]),
             )
             .unwrap(),
@@ -11026,14 +11013,11 @@ impl FxFetcherTest {
     pub async fn test_poll_uses_statuses(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("/statuses").to_string()),
-                        serde_json::to_value(&(200)).unwrap(),
-                        STATUSES_PAYLOAD,
-                    )),
-                )
-                .unwrap()]),
+                &(vec![(
+                    serde_json::Value::String(("/statuses").to_string()),
+                    serde_json::to_value(&(200)).unwrap(),
+                    STATUSES_PAYLOAD,
+                )]),
             )
             .unwrap(),
         ));
@@ -11087,24 +11071,21 @@ impl FxFetcherTest {
     pub async fn test_rate_limit_raises(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("/statuses").to_string()),
-                        serde_json::to_value(&(429)).unwrap(),
-                        serde_json::Value::Object(
-                            vec![
-                                (("code").to_string(), serde_json::to_value(&(429)).unwrap()),
-                                (
-                                    ("message").to_string(),
-                                    serde_json::to_value(&("Rate limited")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                    )),
-                )
-                .unwrap()]),
+                &(vec![(
+                    serde_json::Value::String(("/statuses").to_string()),
+                    serde_json::to_value(&(429)).unwrap(),
+                    serde_json::Value::Object(
+                        vec![
+                            (("code").to_string(), serde_json::to_value(&(429)).unwrap()),
+                            (
+                                ("message").to_string(),
+                                serde_json::to_value(&("Rate limited")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )]),
             )
             .unwrap(),
         ));
@@ -11130,24 +11111,21 @@ impl FxFetcherTest {
     pub async fn test_code_field_checked_even_on_http_200(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &((
-                        serde_json::Value::String(("/2/profile/").to_string()),
-                        serde_json::to_value(&(200)).unwrap(),
-                        serde_json::Value::Object(
-                            vec![
-                                (("code").to_string(), serde_json::to_value(&(404)).unwrap()),
-                                (
-                                    ("message").to_string(),
-                                    serde_json::to_value(&("User not found")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                    )),
-                )
-                .unwrap()]),
+                &(vec![(
+                    serde_json::Value::String(("/2/profile/").to_string()),
+                    serde_json::to_value(&(200)).unwrap(),
+                    serde_json::Value::Object(
+                        vec![
+                            (("code").to_string(), serde_json::to_value(&(404)).unwrap()),
+                            (
+                                ("message").to_string(),
+                                serde_json::to_value(&("User not found")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                )]),
             )
             .unwrap(),
         ));

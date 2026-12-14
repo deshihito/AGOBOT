@@ -2152,8 +2152,8 @@ pub fn _clean_edges(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
             .iter()
             .filter_map(|__comp_item| {
                 let (dst, count) = __comp_item.clone();
-                if (count.is_boolean() || count.is_i64() || count.is_u64())
-                    && __xlate_value_compare(">", &count, &serde_json::to_value(&(0)).unwrap())
+                if ((count.is_boolean() || count.is_i64() || count.is_u64())
+                    && __xlate_value_compare(">", &count, &serde_json::to_value(&(0)).unwrap()))
                 {
                     Some((format!("{}", dst), __xlate_val_to_i64(&count)))
                 } else {
@@ -2185,10 +2185,10 @@ pub fn _clean_hours(raw: &Value) -> HashMap<String, Vec<i64>> {
         )
         .iter()
         .map(|v| {
-            if ({
+            if (({
                 let __v = &(*v);
                 (__v.is_boolean() || __v.is_i64() || __v.is_u64())
-            }) && __xlate_value_compare(">", &(*v), &serde_json::to_value(&(0)).unwrap())
+            }) && __xlate_value_compare(">", &(*v), &serde_json::to_value(&(0)).unwrap()))
             {
                 __xlate_val_to_i64(&(*v))
             } else {
@@ -2215,11 +2215,11 @@ pub fn _clean_hours(raw: &Value) -> HashMap<String, Vec<i64>> {
 
 pub fn _clean_data(raw: &Value) -> Value {
     let mut guilds: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    if (raw.is_object())
+    if ((raw.is_object())
         && ({
             let __v = &(__get(&raw, "guilds"));
             (__v.is_object())
-        })
+        }))
     {
         for (guild_id, entry) in (raw)
             .get("guilds")
@@ -2232,7 +2232,7 @@ pub fn _clean_data(raw: &Value) -> Value {
             if !(entry.is_object()) {
                 continue;
             }
-            let mut started_at = __get(&entry, "started_at");
+            let mut started_at = (__get(&entry, "started_at")).clone();
             guilds[format!("{}", guild_id)] = serde_json::to_value(
                 &(serde_json::Value::Object(
                     vec![

@@ -3211,7 +3211,7 @@ impl EarthquakeCog {
     }
     pub async fn cog_unload(&self) {
         self.poll_loop.cancel();
-        if self._http.is_some() && !(self._http.closed) {
+        if (self._http.is_some() && !(self._http.closed)) {
             (self._http.close()).await;
         }
     }
@@ -3394,7 +3394,7 @@ impl EarthquakeCog {
                 settings_store,
                 guild.id,
             );
-            if !(__truthy(
+            if (!(__truthy(
                 &((settings)
                     .get("enabled")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
@@ -3404,7 +3404,7 @@ impl EarthquakeCog {
                     .get("channel_id")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
                     .clone()),
-            )) {
+            ))) {
                 continue;
             }
             if __xlate_value_compare(
@@ -3440,7 +3440,7 @@ impl EarthquakeCog {
             }
             let mut files: Vec<__XlateDiscordFile> = Vec::new();
             let mut send_view = view;
-            if badge_png.is_some() && perms.attach_files {
+            if (badge_png.is_some() && perms.attach_files) {
                 files.push(__XlateDiscordFile::from_bytesio(
                     io.BytesIO(badge_png),
                     Some(crate::core::support::earthquake::badge::BADGE_FILENAME),
@@ -3448,7 +3448,7 @@ impl EarthquakeCog {
                     None,
                 ));
             }
-            if map_png.is_some() && perms.attach_files {
+            if (map_png.is_some() && perms.attach_files) {
                 files.push(__XlateDiscordFile::from_bytesio(
                     __XlateBytesIO::new(map_png.clone().unwrap()),
                     Some(crate::core::support::earthquake::map_render::MAP_FILENAME),

@@ -1948,14 +1948,14 @@ pub fn _get_insert_sem() -> Semaphore {
 pub fn _is_gateway_html_error(exc: Exception) -> bool {
     let mut text = format!("{}", exc);
     let mut low = text.to_lowercase();
-    if low.contains("<html") && (low.contains("cloudflare") || low.contains("400 bad request")) {
+    if (low.contains("<html") && (low.contains("cloudflare") || low.contains("400 bad request"))) {
         return true;
     }
     let mut details = getattr(exc, "details", ());
-    if ({
+    if (({
         let _ = &details;
         false
-    }) && details.lower().contains(&"<html")
+    }) && details.lower().contains(&"<html"))
     {
         return true;
     }
@@ -1976,13 +1976,13 @@ pub fn _is_transient_error(exc: Exception) -> bool {
     }
     let mut text = format!("{}", exc);
     let mut low = text.to_lowercase();
-    if low.contains("connectionterminated") || low.contains("connection terminated") {
+    if (low.contains("connectionterminated") || low.contains("connection terminated")) {
         return true;
     }
-    if low.contains("connection reset") || low.contains("connection aborted") {
+    if (low.contains("connection reset") || low.contains("connection aborted")) {
         return true;
     }
-    if low.contains("remoteprotocolerror") || low.contains("protocol error") {
+    if (low.contains("remoteprotocolerror") || low.contains("protocol error")) {
         return true;
     }
     false
@@ -2056,7 +2056,7 @@ pub fn __data_ALTITUDE_BANDS() -> &'static (
 // UNIMPLEMENTED: function `altitude_boost` has unannotated parameter(s): signal_type (core/game/seizon/cog.py:200:0)
 
 pub fn _record_dt(record: &Value) -> Option<__XlateDatetime> {
-    let mut raw = __get(&record, "detected_at");
+    let mut raw = (__get(&record, "detected_at")).clone();
     if (raw.is_string()) {
         return Some(_parse_ts(raw.as_str().unwrap().to_string()));
     }

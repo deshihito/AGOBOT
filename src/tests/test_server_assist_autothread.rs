@@ -10851,14 +10851,14 @@ impl AutoThreadTest {
             .iter()
             .cloned()
             .filter(|item| {
-                ({
+                (({
                     let __t = &(item);
                     (__t.is_ui_kind("Select"))
                 }) && __xlate_value_compare(
                     "==",
                     &serde_json::to_value(&(item.clone().get_placeholder())).unwrap(),
                     &serde_json::to_value(&("スレッドの自動アーカイブ")).unwrap(),
-                )
+                ))
             })
             .map(|item| item)
             .next()

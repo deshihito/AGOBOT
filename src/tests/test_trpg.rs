@@ -8381,7 +8381,31 @@ impl CharacterTest {
             self.__base.long_message,
             None,
         );
-        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((abilities.values().cloned().collect::<Vec<_>>().iter().cloned().map(|v| { let __cmp_14 = v; (15 <= __cmp_14) && (__cmp_14 <= 90) } && __pymod(v, 5) == 0)).collect::<Vec<_>>()).iter().map(|__pyv_15| __XlatePyVal::Bool(*(__pyv_15))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(
+            __xlate_py_builtin(
+                "all",
+                vec![__XlatePyVal::List(
+                    ((abilities
+                        .values()
+                        .cloned()
+                        .collect::<Vec<_>>()
+                        .iter()
+                        .cloned()
+                        .map(|v| {
+                            ({
+                                let __cmp_14 = v;
+                                (15 <= __cmp_14) && (__cmp_14 <= 90)
+                            } && __pymod(v, 5) == 0)
+                        }))
+                    .collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_15| __XlatePyVal::Bool(*(__pyv_15)))
+                    .collect(),
+                )],
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_create_character_uses_given_abilities_as_is(&mut self) {
         let mut pack = get_pack("modern_horror".to_string());
@@ -9003,8 +9027,18 @@ impl SessionTest {
             ),
             __XlatePyVal::Str(
                 (crate::core::game::trpg::system::success_level(
-                    (result["roll"]).as_i64().unwrap(),
-                    (result["effective"]).as_i64().unwrap(),
+                    (((result).as_ref().expect("NoneType is not subscriptable"))
+                        .get("roll")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "roll")))
+                        .clone())
+                    .as_i64()
+                    .unwrap(),
+                    (((result).as_ref().expect("NoneType is not subscriptable"))
+                        .get("effective")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "effective")))
+                        .clone())
+                    .as_i64()
+                    .unwrap(),
                     false,
                 ))
                 .to_string(),
@@ -9389,7 +9423,7 @@ impl GmParseTest {
             Vec::<serde_json::Value>::new(),
             Vec::<serde_json::Value>::new(),
         );
-        let mut context = (__xlate_index(&messages, 1 as i64))
+        let mut context = (__xlate_index(&(messages), 1 as i64))
             .get("content")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "content")))
             .clone();

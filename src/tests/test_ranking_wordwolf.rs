@@ -3419,7 +3419,7 @@ impl WordWolfRankingTest {
         self.cog =
             crate::core::game::wordwolf::cog::CustomWordWolf::new(__XlateNamespace::new(vec![]));
         self.cog.players = self.members.iter().cloned().collect::<Vec<_>>();
-        self.cog.wolf = __xlate_index(&self.members, 2 as i64);
+        self.cog.wolf = __xlate_index(&(self.members), 2 as i64);
     }
     pub async fn asyncTearDown(&mut self) {
         {

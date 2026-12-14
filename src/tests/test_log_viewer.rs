@@ -6191,7 +6191,7 @@ impl LogsCommandTests {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 2)).await;
         let mut content = __xlate_str_index(
-            &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+            &__xlate_str_index(&__xlate_index(&(sent), 0 as i64), 0 as i64),
             0 as i64,
         );
         __xlate_assert_in(
@@ -6223,7 +6223,7 @@ impl LogsCommandTests {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 30, "error")).await;
         let mut content = __xlate_str_index(
-            &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+            &__xlate_str_index(&__xlate_index(&(sent), 0 as i64), 0 as i64),
             0 as i64,
         );
         __xlate_assert_in(
@@ -6280,7 +6280,7 @@ impl LogsCommandTests {
             _make_cog(vec![("[INFO] ``` 埋め込み").to_string()], true);
         (cog.logs.callback(cog, ctx, 30)).await;
         let mut content = __xlate_str_index(
-            &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+            &__xlate_str_index(&__xlate_index(&(sent), 0 as i64), 0 as i64),
             0 as i64,
         );
         __xlate_assert_in(
@@ -6303,7 +6303,7 @@ impl LogsCommandTests {
     pub async fn test_all_logs_file_attached(&mut self) {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 2)).await;
-        let mut kwargs = __xlate_str_index(&__xlate_index(&sent, 0 as i64), 1 as i64);
+        let mut kwargs = __xlate_str_index(&__xlate_index(&(sent), 0 as i64), 1 as i64);
         let mut attached = kwargs.get("file");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

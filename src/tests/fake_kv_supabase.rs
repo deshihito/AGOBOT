@@ -1355,7 +1355,7 @@ impl _Query {
                 found = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
             }
         }
-        if self.db.gate.is_some() && !(self.db.gate_used) && self.db.gate_ops.contains(&self.op) {
+        if (self.db.gate.is_some() && !(self.db.gate_used) && self.db.gate_ops.contains(&self.op)) {
             self.db.gate_used = true;
             self.db.gate_started.set();
             self.db.gate.wait(5);

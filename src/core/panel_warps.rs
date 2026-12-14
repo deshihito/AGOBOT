@@ -1490,13 +1490,13 @@ pub fn warps_from(root: String, genre: Option<String>, scope: String) -> Vec<Pan
     __data_PANEL_WARPS()
         .iter()
         .filter(|warp| {
-            (**warp).from_root == root
+            ((**warp).from_root == root
                 && __xlate_value_compare(
                     "==",
                     &serde_json::to_value(&((**warp).from_genre)).unwrap(),
                     &serde_json::to_value(&(genre)).unwrap(),
                 )
-                && (**warp).scope == scope
+                && (**warp).scope == scope)
         })
         .map(|warp| (*warp).clone())
         .collect::<Vec<_>>()

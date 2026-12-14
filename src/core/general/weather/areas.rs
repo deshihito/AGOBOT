@@ -244,7 +244,7 @@ pub fn resolve_area(query: Option<String>) -> Option<String> {
         }
     }
     for (code, name) in __data_OFFICE_NAMES().iter() {
-        if name.starts_with(&text) || name.contains(&text) {
+        if (name.starts_with(&text) || name.contains(&text)) {
             return Some(code);
         }
     }

@@ -1863,7 +1863,7 @@ pub async fn _pick_model() -> Option<String> {
         }
     }
     if !(ids).is_empty() {
-        Some(__xlate_index(&ids, 0 as i64))
+        Some(__xlate_index(&(ids), 0 as i64))
     } else {
         {
             let _ = (());
@@ -1946,7 +1946,7 @@ pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
     let mut stripped = __XlatePattern::new(&"```(?:json)?").sub(&"", &text.clone().unwrap());
     let mut start = __xlate_str_find(&stripped, &"{");
     let mut end = __xlate_str_rfind(&stripped, &"}");
-    if start < 0 || end <= start {
+    if (start < 0 || end <= start) {
         return { None };
     }
     let mut data: Value = serde_json::Value::Null;
@@ -2614,12 +2614,12 @@ pub async fn resolve_turn(
     ))
     .await;
     let mut data = parse_gm_json(text);
-    if !((data).as_ref().is_some_and(|__x| __truthy(__x)))
+    if (!((data).as_ref().is_some_and(|__x| __truthy(__x)))
         || __xlate_value_compare(
             "not-in",
             &serde_json::to_value(&("narration")).unwrap(),
             &data.clone().unwrap(),
-        )
+        ))
     {
         return fallback_resolution(session, declarations);
     }

@@ -2223,7 +2223,7 @@ impl PartyRanking {
             return false;
         }
         if self.remote_disabled {
-            if self._disabled_at.is_some()
+            if (self._disabled_at.is_some()
                 && (__xlate_value_binop(
                     "-",
                     &serde_json::to_value(&(__xlate_monotonic())).unwrap(),
@@ -2231,7 +2231,7 @@ impl PartyRanking {
                 ))
                 .as_f64()
                 .unwrap()
-                    >= DISABLED_RETRY_SECONDS
+                    >= DISABLED_RETRY_SECONDS)
             {
                 self.remote_disabled = false;
                 self._disabled_at = None;

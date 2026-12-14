@@ -6636,7 +6636,7 @@ impl BuildEmbedTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(__xlate_index(&embed.fields, 0 as i64)
+                &(__xlate_index(&(embed.fields), 0 as i64)
                     .get("name")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),

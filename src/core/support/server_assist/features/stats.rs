@@ -3756,7 +3756,7 @@ pub fn _counts(guild: &Value) -> HashMap<String, i64> {
     let mut online = members
         .iter()
         .filter(|member| {
-            !(__truthy(
+            (!(__truthy(
                 &(member
                     .get("bot")
                     .cloned()
@@ -3765,7 +3765,7 @@ pub fn _counts(guild: &Value) -> HashMap<String, i64> {
                 .get("status")
                 .cloned()
                 .unwrap_or(serde_json::to_value(&(())).unwrap())
-                != "offline".to_string()
+                != "offline".to_string())
         })
         .count() as i64;
     let mut boosts = {
@@ -3788,8 +3788,8 @@ pub fn _counts(guild: &Value) -> HashMap<String, i64> {
 }
 
 pub fn _as_epoch(value: &Value) -> f64 {
-    if (value.is_boolean())
-        || !((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64())
+    if ((value.is_boolean())
+        || !((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64()))
     {
         return 0.0;
     }
@@ -3798,7 +3798,7 @@ pub fn _as_epoch(value: &Value) -> f64 {
 
 pub fn _last_renames_by_channel(guild_id: i64) -> HashMap<i64, f64> {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    let mut stored = __get(&raw, "last_rename_channels");
+    let mut stored = (__get(&raw, "last_rename_channels")).clone();
     let mut result: HashMap<i64, f64> = HashMap::new();
     if (stored.is_object()) {
         for (raw_id, raw_ts) in stored.as_object().unwrap().iter() {
@@ -3998,7 +3998,7 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
         .unwrap()
         .as_secs_f64();
     for (key, label) in labels.as_object().unwrap().iter() {
-        let mut channel_id = __get(&current, &format!("{}_channel_id", key));
+        let mut channel_id = (__get(&current, &format!("{}_channel_id", key))).clone();
         let mut channel = if __truthy(&(channel_id)) {
             guild.get_channel(channel_id)
         } else {
@@ -4010,7 +4010,7 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
         let mut name = format!(
             "{}: {}",
             __str_of(&label),
-            counts
+            (counts)
                 .get(key)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
                 .clone()
@@ -4018,7 +4018,7 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
         if getattr(channel, "name", ()) == name {
             continue;
         }
-        if !(force) && now - renames.get(channel_id, 0.0) < MIN_RENAME_INTERVAL_SECONDS {
+        if (!(force) && now - renames.get(channel_id, 0.0) < MIN_RENAME_INTERVAL_SECONDS) {
             continue;
         }
         if (guild_id.is_boolean() || guild_id.is_i64() || guild_id.is_u64()) {

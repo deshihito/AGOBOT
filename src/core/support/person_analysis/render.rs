@@ -2896,7 +2896,7 @@ pub fn _version_of(card: PersonCard, avatars: &Value) -> String {
         });
         __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>()
     } {
-        let mut data = __get(&avatars, user_id);
+        let mut data = (__get(&avatars, user_id)).clone();
         if __truthy(&(data)) {
             h.update(&__XlateHash::new("sha1", &data).digest());
         }
@@ -3108,7 +3108,7 @@ pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, mut y: i64) -> i64 
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
-        if count <= 0 || peak_value <= 0 {
+        if (count <= 0 || peak_value <= 0) {
             continue;
         }
         let mut bar_h = std::cmp::max(

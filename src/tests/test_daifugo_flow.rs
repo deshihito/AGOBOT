@@ -8965,8 +8965,7 @@ impl DaifugoFlowTest {
             1,
         );
         g.players[1] = serde_json::to_value(
-            &(self
-                .members
+            &((self.members)
                 .get(&1)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                 .clone()),

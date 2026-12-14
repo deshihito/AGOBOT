@@ -2761,7 +2761,7 @@ pub fn __data_FEATURE() -> &'static Feature {
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    let mut channel_id = __get(&raw, "channel_id");
+    let mut channel_id = (__get(&raw, "channel_id")).clone();
     serde_json::Value::Object(
         vec![
             (
@@ -2776,7 +2776,7 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+                    &(if ((channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
                         && !({
                             let _ = &{
                                 let __v = &(channel_id);
@@ -2787,7 +2787,7 @@ pub fn settings(guild_id: i64) -> Value {
                                 }
                             };
                             false
-                        })
+                        }))
                     {
                         serde_json::to_value(
                             &({
@@ -2865,8 +2865,8 @@ pub fn valid_avatar_url(value: Option<String>) -> Option<String> {
     }
     .trim()
     .to_string();
-    if (text.starts_with(&"http://") || text.starts_with(&"https://"))
-        && ((text).chars().count() as i64) > 10
+    if ((text.starts_with(&"http://") || text.starts_with(&"https://"))
+        && ((text).chars().count() as i64) > 10)
     {
         return Some(__xlate_slice_str(&text, None, Some(1000 as i64), None));
     }

@@ -9878,12 +9878,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -9910,7 +9910,7 @@ pub fn find_select(view: crate::core::support::server_setup::cog::WelcomeView) -
         walk(top);
     }
     if !(found).is_empty() {
-        Some(__xlate_index(&found, 0 as i64))
+        Some(__xlate_index(&(found), 0 as i64))
     } else {
         {
             let _ = (());
@@ -10447,7 +10447,7 @@ impl OnboardingPermissionsTest {
             .collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(by_label
+                &((by_label)
                     .get("基本（このチャンネル）")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("{:?}", "基本（このチャンネル）"))
@@ -10461,7 +10461,7 @@ impl OnboardingPermissionsTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("ロールの管理").to_string()),
             __xlate_py_from_json(
-                &(by_label
+                &((by_label)
                     .get("ロールの管理（認証・ミュート・ロールショップ）")
                     .unwrap_or_else(|| {
                         __xlate_raise(
@@ -10477,7 +10477,7 @@ impl OnboardingPermissionsTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("ウェブフックの管理").to_string()),
             __xlate_py_from_json(
-                &(by_label
+                &((by_label)
                     .get("ウェブフックの管理（グローバルチャット・自動翻訳）")
                     .unwrap_or_else(|| {
                         __xlate_raise(

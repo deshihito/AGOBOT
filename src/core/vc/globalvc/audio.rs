@@ -429,11 +429,11 @@ pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
         return __data__SILENCE();
     }
     if ((frames).len() as i64) == 1 {
-        return __xlate_index(&frames, 0 as i64);
+        return __xlate_index(&(frames), 0 as i64);
     }
     if np.is_some() {
         let mut acc = np
-            .frombuffer(__xlate_index(&frames, 0 as i64))
+            .frombuffer(__xlate_index(&(frames), 0 as i64))
             .astype(np.int32);
         for frame in __xlate_slice_vec(&frames, Some(1 as i64), None, None) {
             acc += np.frombuffer(frame);

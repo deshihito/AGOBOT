@@ -1346,28 +1346,28 @@ pub fn make_worker(
     let mut worker =
         crate::core::general::circulation::worldbox_discord::WorldBoxDiscordWorker::new(
             &(serde_json::to_value(
-                &(kvs
+                &((kvs)
                     .get("directory")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "directory")))
                     .clone()),
             )
             .unwrap()),
             &(serde_json::to_value(
-                &(kvs
+                &((kvs)
                     .get("nations")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "nations")))
                     .clone()),
             )
             .unwrap()),
             &(serde_json::to_value(
-                &(kvs
+                &((kvs)
                     .get("settings")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "settings")))
                     .clone()),
             )
             .unwrap()),
             &(serde_json::to_value(
-                &(kvs
+                &((kvs)
                     .get("board")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "board")))
                     .clone()),
@@ -1818,10 +1818,16 @@ pub fn test_publish_directory_only_for_nations() {
         __xlate_raise("AssertionError", String::new());
     }
     let mut entry = serde_json::from_str::<serde_json::Value>(
-        &kvs.get("directory")
+        &(((kvs)
+            .get("directory")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "directory")))
             .clone()
-            .records[GID],
+            .records)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get(GID)
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", GID)))
+        .clone(),
     )
     .unwrap();
     if !(__xlate_value_compare(
@@ -1865,7 +1871,7 @@ pub fn test_publish_directory_only_for_nations() {
     if !(__xlate_value_compare(
         "not-in",
         &serde_json::to_value(&(CID2)).unwrap(),
-        &(kvs
+        &((kvs)
             .get("directory")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "directory")))
             .clone()
@@ -2279,10 +2285,21 @@ pub fn test_handle_message_appends_to_board() {
         __xlate_raise("AssertionError", String::new());
     }
     let mut entries = serde_json::from_str::<serde_json::Value>(
-        &kvs.get("board")
+        &(((kvs)
+            .get("board")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "board")))
             .clone()
-            .records[format!("union:{}", GID)],
+            .records)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get(format!("union:{}", GID).as_str())
+        .unwrap_or_else(|| {
+            __xlate_raise(
+                "KeyError",
+                format!("'{}'", format!("union:{}", GID).as_str()),
+            )
+        })
+        .clone(),
     )
     .unwrap();
     if !(__len(&entries) == 1) {
@@ -2425,10 +2442,21 @@ pub fn test_handle_message_filters() {
     if !(__xlate_value_compare(
         "==",
         &serde_json::from_str::<serde_json::Value>(
-            &kvs.get("board")
+            &(((kvs)
+                .get("board")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "board")))
                 .clone()
-                .records[format!("union:{}", GID)],
+                .records)
+                .as_ref()
+                .expect("NoneType is not subscriptable"))
+            .get(format!("union:{}", GID).as_str())
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!("'{}'", format!("union:{}", GID).as_str()),
+                )
+            })
+            .clone(),
         )
         .unwrap(),
         &serde_json::Value::Array(vec![]),
@@ -2546,10 +2574,21 @@ pub fn test_handle_message_global_mode_uses_directory() {
         __xlate_raise("AssertionError", String::new());
     }
     let mut entries = serde_json::from_str::<serde_json::Value>(
-        &kvs.get("board")
+        &(((kvs)
+            .get("board")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "board")))
             .clone()
-            .records[format!("union:{}", GID)],
+            .records)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get(format!("union:{}", GID).as_str())
+        .unwrap_or_else(|| {
+            __xlate_raise(
+                "KeyError",
+                format!("'{}'", format!("union:{}", GID).as_str()),
+            )
+        })
+        .clone(),
     )
     .unwrap();
     if !(__len(&entries) == 1) {
@@ -2638,7 +2677,17 @@ pub fn test_handle_message_concurrent_posts_do_not_lose_entries() {
         __xlate_raise("AssertionError", String::new());
     }
     let mut entries = serde_json::from_str::<serde_json::Value>(
-        &board_kv.__base.records[format!("union:{}", GID)],
+        &((board_kv.__base.records)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get(format!("union:{}", GID).as_str())
+        .unwrap_or_else(|| {
+            __xlate_raise(
+                "KeyError",
+                format!("'{}'", format!("union:{}", GID).as_str()),
+            )
+        })
+        .clone(),
     )
     .unwrap();
     if !({
@@ -2742,28 +2791,28 @@ pub fn test_publish_directory_survives_provider_failure() {
     let mut worker =
         crate::core::general::circulation::worldbox_discord::WorldBoxDiscordWorker::new(
             &(serde_json::to_value(
-                &(kvs
+                &((kvs)
                     .get("directory")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "directory")))
                     .clone()),
             )
             .unwrap()),
             &(serde_json::to_value(
-                &(kvs
+                &((kvs)
                     .get("nations")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "nations")))
                     .clone()),
             )
             .unwrap()),
             &(serde_json::to_value(
-                &(kvs
+                &((kvs)
                     .get("settings")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "settings")))
                     .clone()),
             )
             .unwrap()),
             &(serde_json::to_value(
-                &(kvs
+                &((kvs)
                     .get("board")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "board")))
                     .clone()),

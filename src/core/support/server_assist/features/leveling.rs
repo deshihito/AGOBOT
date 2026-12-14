@@ -3826,7 +3826,7 @@ pub fn __data_FEATURE() -> &'static Feature {
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     let mut rewards: HashMap<String, i64> = HashMap::new();
-    let mut raw_rewards = __get(&raw, "role_rewards");
+    let mut raw_rewards = (__get(&raw, "role_rewards")).clone();
     if (raw_rewards.is_object()) {
         for (level, role_id) in raw_rewards.as_object().unwrap().iter() {
             let mut level_int: i64 = 0i64;
@@ -3890,10 +3890,10 @@ pub fn settings(guild_id: i64) -> Value {
                     continue;
                 }
             }
-            if {
+            if ({
                 let __cmp_5 = level_int;
                 (2 <= __cmp_5) && (__cmp_5 <= 1000)
-            } && role_int > 0
+            } && role_int > 0)
             {
                 rewards.insert(format!("{}", level_int), role_int);
             }
@@ -4016,7 +4016,7 @@ pub fn _reward_for_level(rewards: HashMap<String, i64>, level: i64) -> Option<i6
                 continue;
             }
         }
-        if value <= level && value > chosen_level {
+        if (value <= level && value > chosen_level) {
             let (mut chosen, mut chosen_level) = (role_id, value);
         }
     }
@@ -4042,7 +4042,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
         return;
     }
     let mut role = guild.get_role(role_id.unwrap());
-    if role.is_none() || getattr(role, "managed", false) {
+    if (role.is_none() || getattr(role, "managed", false)) {
         return;
     }
     let mut top_role = guild
@@ -4315,10 +4315,10 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
                 return __v;
             }
         }
-        if !({
+        if (!({
             let __cmp_23 = level;
             (2 <= __cmp_23) && (__cmp_23 <= 1000)
-        }) || role_id <= 0
+        }) || role_id <= 0)
         {
             __xlate_raise(
                 "ValueError",

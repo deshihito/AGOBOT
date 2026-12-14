@@ -8978,41 +8978,38 @@ impl CustomReplySettingsTest {
             crate::core::support::server_assist::features::customreplies::KEY,
             HashMap::from([(
                 "replies".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("trigger").to_string(),
-                                    serde_json::to_value(&(" Hello ")).unwrap(),
-                                ),
-                                (
-                                    ("response").to_string(),
-                                    serde_json::to_value(&("first")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                        serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("b")).unwrap()),
-                                (
-                                    ("trigger").to_string(),
-                                    serde_json::to_value(&("hello")).unwrap(),
-                                ),
-                                (
-                                    ("response").to_string(),
-                                    serde_json::to_value(&("second")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                    ]),
-                )
-                .unwrap(),
+                vec![
+                    serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("trigger").to_string(),
+                                serde_json::to_value(&(" Hello ")).unwrap(),
+                            ),
+                            (
+                                ("response").to_string(),
+                                serde_json::to_value(&("first")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("b")).unwrap()),
+                            (
+                                ("trigger").to_string(),
+                                serde_json::to_value(&("hello")).unwrap(),
+                            ),
+                            (
+                                ("response").to_string(),
+                                serde_json::to_value(&("second")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ],
             )]),
         ))
         .await;
@@ -9065,24 +9062,21 @@ impl CustomReplySettingsTest {
                 ),
                 (
                     "replies".to_string(),
-                    serde_json::to_value(
-                        &(vec![serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("trigger").to_string(),
-                                    serde_json::to_value(&("おはよう")).unwrap(),
-                                ),
-                                (
-                                    ("response").to_string(),
-                                    serde_json::to_value(&("おはよう！")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("trigger").to_string(),
+                                serde_json::to_value(&("おはよう")).unwrap(),
+                            ),
+                            (
+                                ("response").to_string(),
+                                serde_json::to_value(&("おはよう！")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )],
                 ),
             ]),
         ))
@@ -9109,24 +9103,21 @@ impl CustomReplySettingsTest {
                 ),
                 (
                     "replies".to_string(),
-                    serde_json::to_value(
-                        &(vec![serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("trigger").to_string(),
-                                    serde_json::to_value(&("草")).unwrap(),
-                                ),
-                                (
-                                    ("response").to_string(),
-                                    serde_json::to_value(&("🌱\n:🌱🌱\n:ガチ草")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("trigger").to_string(),
+                                serde_json::to_value(&("草")).unwrap(),
+                            ),
+                            (
+                                ("response").to_string(),
+                                serde_json::to_value(&("🌱\n:🌱🌱\n:ガチ草")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )],
                 ),
             ]),
         ))
@@ -9185,24 +9176,21 @@ impl CustomReplySettingsTest {
                 ),
                 (
                     "replies".to_string(),
-                    serde_json::to_value(
-                        &(vec![serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("trigger").to_string(),
-                                    serde_json::to_value(&("ping")).unwrap(),
-                                ),
-                                (
-                                    ("response").to_string(),
-                                    serde_json::to_value(&("pong")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("trigger").to_string(),
+                                serde_json::to_value(&("ping")).unwrap(),
+                            ),
+                            (
+                                ("response").to_string(),
+                                serde_json::to_value(&("pong")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )],
                 ),
             ]),
         ))
@@ -9237,24 +9225,21 @@ impl CustomReplySettingsTest {
                 ),
                 (
                     "replies".to_string(),
-                    serde_json::to_value(
-                        &(vec![serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("trigger").to_string(),
-                                    serde_json::to_value(&("ping")).unwrap(),
-                                ),
-                                (
-                                    ("response").to_string(),
-                                    serde_json::to_value(&("pong")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )
-                    .unwrap(),
+                    vec![serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("trigger").to_string(),
+                                serde_json::to_value(&("ping")).unwrap(),
+                            ),
+                            (
+                                ("response").to_string(),
+                                serde_json::to_value(&("pong")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )],
                 ),
             ]),
         ))
@@ -9374,24 +9359,21 @@ impl CustomReplySettingsTest {
             crate::core::support::server_assist::features::customreplies::KEY,
             HashMap::from([(
                 "replies".to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::Object(
-                        vec![
-                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                            (
-                                ("trigger").to_string(),
-                                serde_json::to_value(&("ping")).unwrap(),
-                            ),
-                            (
-                                ("response").to_string(),
-                                serde_json::to_value(&("pong")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )]),
-                )
-                .unwrap(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                        (
+                            ("trigger").to_string(),
+                            serde_json::to_value(&("ping")).unwrap(),
+                        ),
+                        (
+                            ("response").to_string(),
+                            serde_json::to_value(&("pong")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
             )]),
         ))
         .await;
@@ -9619,24 +9601,21 @@ impl CustomReplySettingsTest {
             crate::core::support::server_assist::features::customreplies::KEY,
             HashMap::from([(
                 "replies".to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::Object(
-                        vec![
-                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                            (
-                                ("trigger").to_string(),
-                                serde_json::to_value(&("a")).unwrap(),
-                            ),
-                            (
-                                ("response").to_string(),
-                                serde_json::to_value(&("A")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )]),
-                )
-                .unwrap(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                        (
+                            ("trigger").to_string(),
+                            serde_json::to_value(&("a")).unwrap(),
+                        ),
+                        (
+                            ("response").to_string(),
+                            serde_json::to_value(&("A")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
             )]),
         ))
         .await;
@@ -9735,24 +9714,21 @@ impl CustomReplySettingsTest {
             crate::core::support::server_assist::features::customreplies::KEY,
             HashMap::from([(
                 "replies".to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::Object(
-                        vec![
-                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                            (
-                                ("trigger").to_string(),
-                                serde_json::to_value(&("a")).unwrap(),
-                            ),
-                            (
-                                ("response").to_string(),
-                                serde_json::to_value(&("A")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )]),
-                )
-                .unwrap(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                        (
+                            ("trigger").to_string(),
+                            serde_json::to_value(&("a")).unwrap(),
+                        ),
+                        (
+                            ("response").to_string(),
+                            serde_json::to_value(&("A")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
             )]),
         ))
         .await;
@@ -9774,41 +9750,38 @@ impl CustomReplySettingsTest {
             crate::core::support::server_assist::features::customreplies::KEY,
             HashMap::from([(
                 "replies".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                                (
-                                    ("trigger").to_string(),
-                                    serde_json::to_value(&("a")).unwrap(),
-                                ),
-                                (
-                                    ("response").to_string(),
-                                    serde_json::to_value(&("A")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                        serde_json::Value::Object(
-                            vec![
-                                (("id").to_string(), serde_json::to_value(&("b")).unwrap()),
-                                (
-                                    ("trigger").to_string(),
-                                    serde_json::to_value(&("b")).unwrap(),
-                                ),
-                                (
-                                    ("response").to_string(),
-                                    serde_json::to_value(&("B")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ),
-                    ]),
-                )
-                .unwrap(),
+                vec![
+                    serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                            (
+                                ("trigger").to_string(),
+                                serde_json::to_value(&("a")).unwrap(),
+                            ),
+                            (
+                                ("response").to_string(),
+                                serde_json::to_value(&("A")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    serde_json::Value::Object(
+                        vec![
+                            (("id").to_string(), serde_json::to_value(&("b")).unwrap()),
+                            (
+                                ("trigger").to_string(),
+                                serde_json::to_value(&("b")).unwrap(),
+                            ),
+                            (
+                                ("response").to_string(),
+                                serde_json::to_value(&("B")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ],
             )]),
         ))
         .await;
@@ -9906,24 +9879,21 @@ impl CustomReplySettingsTest {
             crate::core::support::server_assist::features::customreplies::KEY,
             HashMap::from([(
                 "replies".to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::Value::Object(
-                        vec![
-                            (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                            (
-                                ("trigger").to_string(),
-                                serde_json::to_value(&("a")).unwrap(),
-                            ),
-                            (
-                                ("response").to_string(),
-                                serde_json::to_value(&("A")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    )]),
-                )
-                .unwrap(),
+                vec![serde_json::Value::Object(
+                    vec![
+                        (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                        (
+                            ("trigger").to_string(),
+                            serde_json::to_value(&("a")).unwrap(),
+                        ),
+                        (
+                            ("response").to_string(),
+                            serde_json::to_value(&("A")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )],
             )]),
         ))
         .await;
@@ -9942,10 +9912,7 @@ impl CustomReplySettingsTest {
         (crate::core::support::server_assist::update_settings(
             1,
             crate::core::support::server_assist::features::customreplies::KEY,
-            HashMap::from([(
-                "replies".to_string(),
-                serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
-            )]),
+            HashMap::from([("replies".to_string(), Vec::<serde_json::Value>::new())]),
         ))
         .await;
         let mut modal =

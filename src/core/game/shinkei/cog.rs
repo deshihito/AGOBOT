@@ -4863,7 +4863,7 @@ impl ShinkeiGame {
     pub fn current(&mut self) -> Option<Value> {
         if __truthy(&(self.players)) {
             Some(__xlate_index(
-                &self.order(),
+                &(self.order()),
                 __pymod(self.turn_index, ((self.order()).len() as i64)) as i64,
             ))
         } else {
@@ -4882,13 +4882,13 @@ impl ShinkeiGame {
                 .collect::<Vec<i64>>()
                 .iter()
                 .filter(|i| {
-                    __xlate_value_compare(
+                    (__xlate_value_compare(
                         "not-in",
                         &serde_json::to_value(&(**i)).unwrap(),
                         &self.matched,
                     ) && !self
                         .face_up
-                        .contains(&(serde_json::to_value(&(**i)).unwrap()))
+                        .contains(&(serde_json::to_value(&(**i)).unwrap())))
                 })
                 .map(|i| (*i))
                 .collect::<Vec<_>>());
@@ -4954,11 +4954,11 @@ impl ShinkeiGame {
                 let (uid, m) = __comp_item.clone();
                 Some(format!(
                     "{}{}: {}ペア",
-                    if __xlate_value_compare(
+                    if (__xlate_value_compare(
                         "==",
                         &serde_json::to_value(&(uid)).unwrap(),
                         &(self.current()).unwrap_or(serde_json::Value::Null)
-                    ) && self.phase.as_str() == "playing"
+                    ) && self.phase.as_str() == "playing")
                     {
                         "> "
                     } else {
@@ -5071,7 +5071,7 @@ impl JoinView {
         let mut __this = Self::__xlate_placeholder();
         // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/shinkei/cog.py:157:8)
         // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/shinkei/cog.py:157:8)
-        let mut host = __get(&game.players, game.host_id);
+        let mut host = (__get(&game.players, game.host_id)).clone();
         __this.__base = LobbyView::new(
             ("神経衰弱 参加者募集").to_string(),
             host,

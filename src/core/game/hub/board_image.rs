@@ -2598,12 +2598,15 @@ pub fn render_2048(board: Option<Value>, tile: i64, gap: i64, pad: i64) -> Vec<u
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     for r in 0..n {
         for c in 0..n {
-            let mut v = (board[(r) as usize])
-                .get((c) as usize)
+            let mut v = (((board).as_ref().expect("NoneType is not subscriptable"))
+                .get((r) as usize)
                 .unwrap_or_else(|| {
                     __xlate_raise("IndexError", "list index out of range".to_string())
                 })
-                .clone();
+                .clone())
+            .get((c) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
             let (mut x, mut y) = (pad + c * (tile + gap), pad + r * (tile + gap));
             let mut color = TILE2048_COLORS
                 .iter()
@@ -3191,7 +3194,7 @@ pub fn hanafuda_size(card_w: i64) -> (i64, i64) {
 }
 
 pub fn render_hanafuda(card_id: Option<i64>, card_w: i64) -> Vec<u8> {
-    if card_id.is_some() && !_HANAFUDA_CARDS.contains_key(&card_id.unwrap()) {
+    if (card_id.is_some() && !_HANAFUDA_CARDS.contains_key(&card_id.unwrap())) {
         __xlate_raise(
             "ValueError",
             format!(
@@ -3296,15 +3299,22 @@ pub fn codenames_public_cells(
         .iter()
         .map(|i| {
             (
-                if __xlate_index(&revealed, (*i) as i64) {
-                    Some(key[(*i) as usize])
+                if __xlate_index(&(revealed), (*i) as i64) {
+                    Some(
+                        ((key).as_ref().expect("NoneType is not subscriptable"))
+                            .get((*i) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone(),
+                    )
                 } else {
                     {
                         let _ = (());
                         None
                     }
                 },
-                __xlate_index(&revealed, (*i) as i64),
+                __xlate_index(&(revealed), (*i) as i64),
             )
         })
         .collect::<Vec<_>>()
@@ -3314,7 +3324,17 @@ pub fn codenames_key_cells(key: Option<Value>, revealed: Vec<bool>) -> Vec<(Valu
     (0..25)
         .collect::<Vec<i64>>()
         .iter()
-        .map(|i| (key[(*i) as usize], __xlate_index(&revealed, (*i) as i64)))
+        .map(|i| {
+            (
+                ((key).as_ref().expect("NoneType is not subscriptable"))
+                    .get((*i) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+                __xlate_index(&(revealed), (*i) as i64),
+            )
+        })
         .collect::<Vec<_>>()
 }
 
@@ -3322,24 +3342,28 @@ pub const BINGO_DRAWN: (i64, i64, i64) = (232, 126, 32);
 
 pub const BINGO_UNDRAWN: (i64, i64, i64) = (52, 56, 68);
 
-pub fn render_bingo_board(mut drawn: &Value, cell: i64) -> Vec<u8> {
-    drawn = {
-        let __v = (drawn);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
+pub fn render_bingo_board(drawn: &Value, cell: i64) -> Vec<u8> {
+    let mut drawn = drawn.clone();
+    drawn = serde_json::to_value(
+        &({
+            let __v = (drawn);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
         }
-        __items.into_iter()
-    }
-    .map(|n| __xlate_val_to_i64(&n))
-    .collect::<std::collections::HashSet<_>>();
+        .map(|n| __xlate_val_to_i64(&n))
+        .collect::<std::collections::HashSet<_>>()),
+    )
+    .unwrap();
     let mut header_h = 34;
     let mut width = PAD * 2 + 5 * cell + 4 * GAP;
     let mut height = PAD * 2 + header_h + 15 * cell + 14 * GAP;
@@ -3369,7 +3393,7 @@ pub fn render_bingo_board(mut drawn: &Value, cell: i64) -> Vec<u8> {
             let mut n = col * 15 + row + 1;
             let mut y = PAD + header_h + row * (cell + GAP);
             let mut color: (i64, i64, i64) = (0i64, 0i64, 0i64);
-            if __xlate_value_compare("in", &serde_json::to_value(&(n)).unwrap(), &(drawn).clone()) {
+            if __xlate_value_compare("in", &serde_json::to_value(&(n)).unwrap(), &drawn) {
                 todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
                 color = (255, 255, 255);
             } else {

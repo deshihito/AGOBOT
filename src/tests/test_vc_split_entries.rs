@@ -5947,12 +5947,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6793,7 +6793,7 @@ impl ImplLandingTest {
             self.__base.long_message,
             None,
         );
-        let mut panel = (__xlate_index(&responder.sent, 0 as i64))
+        let mut panel = (__xlate_index(&(responder.sent), 0 as i64))
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))
             .clone()
@@ -6853,7 +6853,7 @@ impl ImplLandingTest {
             self.__base.long_message,
             None,
         );
-        let mut view = (__xlate_index(&responder.sent, 0 as i64))
+        let mut view = (__xlate_index(&(responder.sent), 0 as i64))
             .get("view")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view")))
             .clone()

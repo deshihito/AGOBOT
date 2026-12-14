@@ -4650,12 +4650,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -4790,7 +4790,7 @@ pub async fn sync_target(
         .cloned()
         .collect::<Vec<_>>()
         .into_iter()
-        .filter(|key| overwrite || !existing.contains_key(&key))
+        .filter(|key| (overwrite || !existing.contains_key(&key)))
         .map(|key| key)
         .collect::<Vec<_>>();
     if !(!(pending).is_empty()) {
@@ -4813,7 +4813,7 @@ pub async fn sync_target(
         .map(|(__i, __x)| (__i as i64 + 1, __x))
     {
         let (mut protected, mut tokens) = protect(
-            source
+            (source)
                 .get(&key)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
                 .clone(),
@@ -5099,7 +5099,7 @@ pub async fn __py_main() -> i64 {
         }
         return 1;
     }
-    if args.clone().get_bool("git_commit") || args.clone().get_bool("git_push") {
+    if (args.clone().get_bool("git_commit") || args.clone().get_bool("git_push")) {
         if git(
             vec![
                 "diff".to_string(),
@@ -5142,7 +5142,7 @@ pub async fn __py_main() -> i64 {
                     changed_paths.push(changed.clone().unwrap().clone());
                 }
             }
-            if args.clone().get_bool("git_commit") || args.clone().get_bool("git_push") {
+            if (args.clone().get_bool("git_commit") || args.clone().get_bool("git_push")) {
                 commit_and_push(
                     changed_paths,
                     args.clone().get_string("commit_message"),

@@ -6402,12 +6402,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -6638,7 +6638,7 @@ impl RateLimiterTest {
             10.0,
             30.0,
             300.0,
-            || __xlate_index(&now, 0 as i64),
+            || __xlate_index(&(now), 0 as i64),
         );
         for _ in 0..5 {
             __xlate_assert_true(
@@ -6656,7 +6656,7 @@ impl RateLimiterTest {
                 self.__base.long_message,
                 None,
             );
-            __xlate_index(&now, 0 as i64) += ((1) as f64);
+            __xlate_index(&(now), 0 as i64) += ((1) as f64);
         }
         let (mut ok, mut wait, mut first) = rl.check(1);
         __xlate_assert_eq(
@@ -6688,7 +6688,7 @@ impl RateLimiterTest {
             self.__base.long_message,
             None,
         );
-        __xlate_index(&now, 0 as i64) += ((5) as f64);
+        __xlate_index(&(now), 0 as i64) += ((5) as f64);
         let (mut ok, mut wait, mut first) = rl.check(1);
         __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((first)), self.__base.long_message, None);
@@ -6699,7 +6699,7 @@ impl RateLimiterTest {
             self.__base.long_message,
             None,
         );
-        __xlate_index(&now, 0 as i64) += ((100) as f64);
+        __xlate_index(&(now), 0 as i64) += ((100) as f64);
         __xlate_assert_true(
             __xlate_py_subscript(
                 {
@@ -6723,7 +6723,7 @@ impl RateLimiterTest {
             10.0,
             30.0,
             300.0,
-            || __xlate_index(&now, 0 as i64),
+            || __xlate_index(&(now), 0 as i64),
         );
         for _ in 0..20 {
             __xlate_assert_true(
@@ -6741,7 +6741,7 @@ impl RateLimiterTest {
                 self.__base.long_message,
                 None,
             );
-            __xlate_index(&now, 0 as i64) += 2.5;
+            __xlate_index(&(now), 0 as i64) += 2.5;
         }
     }
     pub fn test_repeat_offender_longer(&mut self) {
@@ -6751,7 +6751,7 @@ impl RateLimiterTest {
             10.0,
             10.0,
             300.0,
-            || __xlate_index(&now, 0 as i64),
+            || __xlate_index(&(now), 0 as i64),
         );
         rl.check(1);
         rl.check(1);
@@ -6771,7 +6771,7 @@ impl RateLimiterTest {
             self.__base.long_message,
             None,
         );
-        __xlate_index(&now, 0 as i64) += ((11) as f64);
+        __xlate_index(&(now), 0 as i64) += ((11) as f64);
         rl.check(1);
         rl.check(1);
         __xlate_assert_eq(

@@ -1123,16 +1123,16 @@ pub fn source_kind(source_input: Option<String>, b62_id: Option<String>, is_yt: 
     if text.contains("soundcloud.com") {
         return "soundcloud".to_string();
     }
-    if text.contains("nicovideo") || text.contains("nico.ms") {
+    if (text.contains("nicovideo") || text.contains("nico.ms")) {
         return "niconico".to_string();
     }
     if text.contains("spotify.com") {
         return "spotify".to_string();
     }
-    if is_yt
+    if (is_yt
         || text.contains("youtube.com")
         || text.contains("youtu.be")
-        || text.starts_with(&"ytsearch")
+        || text.starts_with(&"ytsearch"))
     {
         return "youtube".to_string();
     }
@@ -1198,12 +1198,12 @@ pub fn _weighted_pick(items: Vec<Value>, rng: __XlateRandom) -> Option<Value> {
     let mut total = weights.iter().cloned().sum::<i64>();
     if total <= 0 {
         return Some(__xlate_index(
-            &items,
+            &(items),
             rng.randrange(0, ((items).len() as i64), 1) as i64,
         ));
     }
     Some(__xlate_index(
-        &rng.choices(
+        &(rng.choices(
             &items,
             Some(
                 &(weights)
@@ -1213,7 +1213,7 @@ pub fn _weighted_pick(items: Vec<Value>, rng: __XlateRandom) -> Option<Value> {
             ),
             None,
             1,
-        ),
+        )),
         0 as i64,
     ))
 }
@@ -1325,7 +1325,7 @@ pub fn select_autoplay_candidate(
             let mut order = user_ids;
         }
         for user_id in order {
-            let mut eligible = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().filter(|track| !exclude.contains(&track.get("key")) && track.get("input")).map(|track| track).collect::<Vec<_>>();
+            let mut eligible = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().filter(|track| (!exclude.contains(&track.get("key")) && track.get("input"))).map(|track| track).collect::<Vec<_>>();
             if !(eligible) {
                 continue;
             }
@@ -1352,7 +1352,7 @@ pub fn select_autoplay_candidate(
             }
         }
     } {
-        if exclude.contains(&__get(&track, "key")) || !(__truthy(&(__get(&track, "input")))) {
+        if (exclude.contains(&__get(&track, "key")) || !(__truthy(&(__get(&track, "input"))))) {
             continue;
         }
         return Some((_as_candidate(&(track), { None }), "related".to_string()));

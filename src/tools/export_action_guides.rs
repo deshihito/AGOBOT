@@ -1390,12 +1390,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         __xlate_index(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .ancestors()
                 .skip(1)
                 .map(|__p| __p.to_path_buf())
-                .collect::<Vec<std::path::PathBuf>>(),
+                .collect::<Vec<std::path::PathBuf>>()),
             1 as i64,
         )
     })
@@ -1542,11 +1542,11 @@ pub fn build_action_guides() -> Value {
                 ))
                 .clone();
             let mut description = spec.description;
-            if !(!(description).is_empty()) || description == genre_desc {
+            if (!(!(description).is_empty()) || description == genre_desc) {
                 description = "".to_string();
             }
             let mut note = "";
-            if root == "game" && spec.value.starts_with(&"game:") {
+            if (root == "game" && spec.value.starts_with(&"game:")) {
                 let mut guide = {
                     let __v = (__get(
                         &crate::core::game::hub::game_guides::__global_GAME_GUIDES()

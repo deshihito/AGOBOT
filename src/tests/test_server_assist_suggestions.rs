@@ -9081,7 +9081,7 @@ impl SuggestionSettingsTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(__xlate_index(&embed.fields, 0 as i64)
+                &(__xlate_index(&(embed.fields), 0 as i64)
                     .get("value")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -9092,7 +9092,7 @@ impl SuggestionSettingsTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(__xlate_index(&embed.fields, 1 as i64)
+                &(__xlate_index(&(embed.fields), 1 as i64)
                     .get("value")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),
@@ -9103,7 +9103,7 @@ impl SuggestionSettingsTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(__xlate_index(&embed.fields, 2 as i64)
+                &(__xlate_index(&(embed.fields), 2 as i64)
                     .get("value")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null)),

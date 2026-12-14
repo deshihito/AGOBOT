@@ -1728,7 +1728,8 @@ pub fn _now_ms() -> i64 {
         * 1000.0) as i64)
 }
 
-pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
+pub fn parse_outbox_entry(raw: &Value) -> Option<Value> {
+    let mut raw = raw.clone();
     if (raw.is_string()) {
         {
             __xlate_install_exc_hook();
@@ -1787,36 +1788,36 @@ pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
         return { None };
     }
-    let mut entry_id = __get(&raw, "id");
-    let mut channel_id = __get(&raw, "channelId");
-    let mut name = __get(&raw, "name");
-    let mut text = __get(&raw, "text");
-    let mut at = __get(&raw, "at");
-    if !(entry_id.is_string()) || !(!(entry_id.as_str().unwrap().to_string()).is_empty()) {
+    let mut entry_id = (__get(&raw, "id")).clone();
+    let mut channel_id = (__get(&raw, "channelId")).clone();
+    let mut name = (__get(&raw, "name")).clone();
+    let mut text = (__get(&raw, "text")).clone();
+    let mut at = (__get(&raw, "at")).clone();
+    if (!(entry_id.is_string()) || !(!(entry_id.as_str().unwrap().to_string()).is_empty())) {
         return { None };
     }
-    if !(channel_id.is_string())
+    if (!(channel_id.is_string())
         || !((__data__CHANNEL_ID_RE().match_(&channel_id.as_str().unwrap().to_string()))
             .as_ref()
-            .is_some_and(|__x| true))
+            .is_some_and(|__x| true)))
     {
         return { None };
     }
-    if !(name.is_string())
+    if (!(name.is_string())
         || !(text.is_string())
-        || !(!(text.as_str().unwrap().to_string()).is_empty())
+        || !(!(text.as_str().unwrap().to_string()).is_empty()))
     {
         return { None };
     }
-    if !((at.is_boolean() || at.is_i64() || at.is_u64()) || at.is_f64())
-        || __xlate_value_compare("<=", &(at).clone(), &serde_json::to_value(&(0)).unwrap())
+    if (!((at.is_boolean() || at.is_i64() || at.is_u64()) || at.is_f64())
+        || __xlate_value_compare("<=", &at, &serde_json::to_value(&(0)).unwrap()))
     {
         return { None };
     }
-    let mut status = __get(&raw, "status");
+    let mut status = (__get(&raw, "status")).clone();
     if __xlate_value_compare(
         "not-in",
-        &(status).clone(),
+        &status,
         &serde_json::to_value(&(((), "pending".to_string(), "sending".to_string()))).unwrap(),
     ) {
         return { None };
@@ -1835,7 +1836,7 @@ pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
     } else {
         TEXT_MAX_CHAT
     };
-    let mut claim = __get(&raw, "claim");
+    let mut claim = (__get(&raw, "claim")).clone();
     Some(serde_json::Value::Object(
         vec![
             (
@@ -1872,7 +1873,7 @@ pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
             ),
             (
                 ("at").to_string(),
-                serde_json::to_value(&(__xlate_val_to_f64(at))).unwrap(),
+                serde_json::to_value(&(__xlate_val_to_f64(&at))).unwrap(),
             ),
             (("kind").to_string(), serde_json::to_value(&(kind)).unwrap()),
             (
@@ -1880,7 +1881,7 @@ pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
                 ({
                     let __v = (status).clone();
                     if __truthy(&(__v)) {
-                        (__v).clone()
+                        __v
                     } else {
                         serde_json::Value::String(("pending").to_string())
                     }
@@ -1891,7 +1892,7 @@ pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
                 ("claim").to_string(),
                 serde_json::to_value(
                     &(if (claim.is_object()) {
-                        (claim).clone()
+                        claim
                     } else {
                         {
                             let _ = (());
@@ -1911,23 +1912,23 @@ pub fn claim_is_fresh(claim: &Value, now_seconds: f64) -> bool {
     if !(claim.is_object()) {
         return false;
     }
-    let mut at = __get(&claim, "at");
-    if !((at.is_boolean() || at.is_i64() || at.is_u64()) || at.is_f64())
-        || __xlate_value_compare("<=", &(at).clone(), &serde_json::to_value(&(0)).unwrap())
+    let mut at = (__get(&claim, "at")).clone();
+    if (!((at.is_boolean() || at.is_i64() || at.is_u64()) || at.is_f64())
+        || __xlate_value_compare("<=", &at, &serde_json::to_value(&(0)).unwrap()))
     {
         return false;
     }
-    now_seconds * 1000.0 - __xlate_val_to_f64(at) < CLAIM_STALE_SECONDS * 1000.0
+    now_seconds * 1000.0 - __xlate_val_to_f64(&at) < CLAIM_STALE_SECONDS * 1000.0
 }
 
 pub fn is_stale_sending_claim(raw: &Value, now_seconds: f64) -> bool {
     let mut entry = parse_outbox_entry(raw);
-    if entry.is_none()
+    if (entry.is_none()
         || __xlate_value_compare(
             "!=",
             &(__get(&entry.clone().unwrap(), "status")).clone(),
             &serde_json::to_value(&("sending")).unwrap(),
-        )
+        ))
     {
         return false;
     }
@@ -1998,7 +1999,10 @@ pub fn select_pending(
     }
     chosen.sort_by_cached_key(|kv| {
         if ((*kv).1).as_ref().is_some_and(|__x| __truthy(__x)) {
-            (*kv).1["at"]
+            (((*kv).1).as_ref().expect("NoneType is not subscriptable"))
+                .get("at")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "at")))
+                .clone()
         } else {
             serde_json::to_value(&(0.0)).unwrap()
         }

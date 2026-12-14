@@ -4688,14 +4688,14 @@ pub fn history_text(game: crate::core::game::cipher::cipher::CipherGame) -> Stri
                     _ => __xlate_raise("IndexError", "tuple index out of range".to_string()),
                 }
             },
-            __xlate_index(&game.intercept_tokens, team as i64),
-            __xlate_index(&game.miscom_tokens, team as i64)
+            __xlate_index(&(game.intercept_tokens), team as i64),
+            __xlate_index(&(game.miscom_tokens), team as i64)
         ));
         for digit in {
             let __t = ((1, 2, 3, 4));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            let mut hints = slots
+            let mut hints = (slots)
                 .get(&digit)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", digit)))
                 .clone();
@@ -4753,7 +4753,12 @@ impl HintModal {
         __this.game = game.clone();
         __this.team = team;
         __this.inputs = vec![];
-        let mut code = game.codes[(team) as usize];
+        let mut code = ((game.codes)
+            .as_ref()
+            .expect("NoneType is not subscriptable"))
+        .get((team) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
         for (pos, digit) in {
             let __v = (code);
             let mut __items: Vec<Value> = Vec::new();
@@ -4773,11 +4778,10 @@ impl HintModal {
         .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
             let mut word = __xlate_index(
-                &game
-                    .keywords
+                &((game.keywords)
                     .get(&team)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", team)))
-                    .clone(),
+                    .clone()),
                 __xlate_value_binop("-", &digit, &serde_json::to_value(&(1)).unwrap()) as i64,
             );
             let mut field = {

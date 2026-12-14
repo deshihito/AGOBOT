@@ -2133,7 +2133,7 @@ impl AutoplayMixin {
                 let mut wolves = alive_ids
                     .iter()
                     .filter(|pid| {
-                        __xlate_value_compare(
+                        (__xlate_value_compare(
                             "in",
                             &(__get(
                                 &(game)
@@ -2146,7 +2146,7 @@ impl AutoplayMixin {
                             .clone(),
                             &serde_json::to_value(&(("人狼".to_string(), "デカ狼".to_string())))
                                 .unwrap(),
-                        ) && !(crate::core::game::jinrou::ai_fill::is_ai(game, (**pid)))
+                        ) && !(crate::core::game::jinrou::ai_fill::is_ai(game, (**pid))))
                     })
                     .map(|pid| (*pid).clone())
                     .collect::<Vec<_>>();
@@ -2181,7 +2181,7 @@ impl AutoplayMixin {
                     if !(targets).is_empty() {
                         let (mut result, mut t_id) = (self._autoplay_pick_target(
                             game,
-                            &(__xlate_index(&wolves, 0 as i64)),
+                            &(__xlate_index(&(wolves), 0 as i64)),
                             "night".to_string(),
                             targets,
                             ("人狼として今夜襲撃する相手を 1 人選んでください。").to_string(),
@@ -2192,23 +2192,23 @@ impl AutoplayMixin {
                         if result.is_none() {
                             return Some(());
                         }
-                        if t_id.is_some()
+                        if (t_id.is_some()
                             && __xlate_value_compare(
                                 "not-in",
-                                &__xlate_index(&wolves, 0 as i64),
+                                &__xlate_index(&(wolves), 0 as i64),
                                 &(game)
                                     .as_ref()
                                     .and_then(|__v| __v.get("night_actions"))
                                     .cloned()
                                     .unwrap_or(serde_json::Value::Null),
-                            )
+                            ))
                         {
                             (game)
                                 .as_ref()
                                 .and_then(|__v| __v.get("night_actions"))
                                 .cloned()
                                 .unwrap_or(serde_json::Value::Null)
-                                [__xlate_index(&wolves, 0 as i64)] =
+                                [__xlate_index(&(wolves), 0 as i64)] =
                                 serde_json::to_value(&(t_id.clone().unwrap())).unwrap();
                         }
                     }
@@ -2217,17 +2217,18 @@ impl AutoplayMixin {
                     if crate::core::game::jinrou::ai_fill::is_ai(game, pid) {
                         continue;
                     }
-                    let mut role = __get(
+                    let mut role = (__get(
                         &(game)
                             .as_ref()
                             .and_then(|__v| __v.get("roles"))
                             .cloned()
                             .unwrap_or(serde_json::Value::Null),
                         pid,
-                    );
-                    let mut is_wan = __xlate_value_compare(
+                    ))
+                    .clone();
+                    let mut is_wan = (__xlate_value_compare(
                         "==",
-                        &(role).clone(),
+                        &role,
                         &serde_json::to_value(&("ワンころ")).unwrap(),
                     ) && __xlate_value_compare(
                         "==",
@@ -2237,8 +2238,8 @@ impl AutoplayMixin {
                             .cloned()
                             .unwrap_or(serde_json::Value::Null),
                         &serde_json::to_value(&(1)).unwrap(),
-                    );
-                    if __xlate_value_compare(
+                    ));
+                    if (__xlate_value_compare(
                         "in",
                         &pid,
                         &(game)
@@ -2248,10 +2249,10 @@ impl AutoplayMixin {
                             .unwrap_or(serde_json::Value::Null),
                     ) || !(__xlate_value_compare(
                         "in",
-                        &(role).clone(),
+                        &role,
                         &serde_json::to_value(&(AutoplayMixin::__classvar_AUTOPLAY_NIGHT_ROLES()))
                             .unwrap(),
-                    ) || is_wan)
+                    ) || is_wan))
                     {
                         continue;
                     }
@@ -2276,7 +2277,7 @@ impl AutoplayMixin {
                     if result.is_none() {
                         return Some(());
                     }
-                    if t_id.is_none()
+                    if (t_id.is_none()
                         || __xlate_value_compare(
                             "in",
                             &pid,
@@ -2285,7 +2286,7 @@ impl AutoplayMixin {
                                 .and_then(|__v| __v.get("night_actions"))
                                 .cloned()
                                 .unwrap_or(serde_json::Value::Null),
-                        )
+                        ))
                     {
                         continue;
                     }
@@ -2295,7 +2296,8 @@ impl AutoplayMixin {
                         .cloned()
                         .unwrap_or(serde_json::Value::Null)[pid] =
                         serde_json::to_value(&(t_id.clone().unwrap())).unwrap();
-                    (self._notify_autoplay_night(game, &(pid), role, t_id.clone().unwrap())).await;
+                    (self._notify_autoplay_night(game, &(pid), &(role), t_id.clone().unwrap()))
+                        .await;
                 }
                 None
             })())
@@ -2448,7 +2450,7 @@ impl AutoplayMixin {
                     if result.is_none() {
                         return Some(());
                     }
-                    if __xlate_value_compare("is", &result.clone().unwrap().action, &{
+                    if (__xlate_value_compare("is", &result.clone().unwrap().action, &{
                         let _ = (());
                         serde_json::Value::Null
                     }) || __xlate_value_compare(
@@ -2459,7 +2461,7 @@ impl AutoplayMixin {
                             .and_then(|__v| __v.get("voted_count"))
                             .cloned()
                             .unwrap_or(serde_json::Value::Null),
-                    ) {
+                    )) {
                         continue;
                     }
                     (game)

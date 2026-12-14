@@ -7710,7 +7710,20 @@ impl HintTest {
             None,
         );
         let __ut_res_18 = __xlate_catch(|| {
-            game.give_hint("red".to_string(), __str_of(&(game.words[(0) as usize])), 1);
+            game.give_hint(
+                "red".to_string(),
+                __str_of(
+                    &(((game.words)
+                        .as_ref()
+                        .expect("NoneType is not subscriptable"))
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+                ),
+                1,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_18,

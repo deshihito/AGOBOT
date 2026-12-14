@@ -937,15 +937,15 @@ pub fn _clean_state(raw: &Value) -> Value {
     if !(raw.is_object()) {
         return state;
     }
-    let mut actors = __get(&raw, "actors");
+    let mut actors = (__get(&raw, "actors")).clone();
     if (actors.is_object()) {
         for (uid, entry) in actors.as_object().unwrap().iter() {
             if !(entry.is_object()) {
                 continue;
             }
-            let mut last = __get(&entry, "last");
-            let mut day = __get(&entry, "day");
-            let mut count = __get(&entry, "count");
+            let mut last = (__get(&entry, "last")).clone();
+            let mut day = (__get(&entry, "day")).clone();
+            let mut count = (__get(&entry, "count")).clone();
             (state)
                 .get("actors")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actors")))
@@ -985,7 +985,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("count").to_string(),
                             serde_json::to_value(
-                                &(if (count.is_boolean() || count.is_i64() || count.is_u64()) && {
+                                &(if ((count.is_boolean() || count.is_i64() || count.is_u64()) && {
                                     let __v = &(count);
                                     if let Some(__b) = __v.as_bool() {
                                         __b as i64
@@ -993,7 +993,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                         __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
                                     }
                                 }
-                                    > 0
+                                    > 0)
                                 {
                                     serde_json::to_value(
                                         &(({
@@ -1021,14 +1021,14 @@ pub fn _clean_state(raw: &Value) -> Value {
             .unwrap();
         }
     }
-    let mut targets = __get(&raw, "targets");
+    let mut targets = (__get(&raw, "targets")).clone();
     if (targets.is_object()) {
         for (uid, entry) in targets.as_object().unwrap().iter() {
-            if (entry.is_object())
+            if ((entry.is_object())
                 && ({
                     let __v = &(__get(&entry, "last"));
                     (__v.is_string())
-                })
+                }))
             {
                 (state)
                     .get("targets")

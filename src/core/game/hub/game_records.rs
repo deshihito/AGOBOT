@@ -1776,7 +1776,7 @@ pub fn _clean_sweeper(raw: &Value) -> Value {
         let mut cleaned = serde_json::Value::Object(vec![].into_iter().collect());
         for (key, entry) in difficulties.as_object().unwrap().iter() {
             if (entry.is_object()) {
-                let mut best = __get(&entry, "best_seconds");
+                let mut best = (__get(&entry, "best_seconds")).clone();
                 cleaned[format!("{}", key)] = serde_json::to_value(
                     &(serde_json::Value::Object(
                         vec![
@@ -1812,7 +1812,7 @@ pub fn _clean_sweeper(raw: &Value) -> Value {
                                 ("best_seconds").to_string(),
                                 serde_json::to_value(
                                     &(if __truthy(&(best)) {
-                                        serde_json::to_value(&(__xlate_val_to_f64(best))).unwrap()
+                                        serde_json::to_value(&(__xlate_val_to_f64(&best))).unwrap()
                                     } else {
                                         {
                                             let _ = (());
@@ -1987,7 +1987,7 @@ pub fn _clean_sudoku(raw: &Value) -> Value {
         let mut cleaned = serde_json::Value::Object(vec![].into_iter().collect());
         for (key, entry) in difficulties.as_object().unwrap().iter() {
             if (entry.is_object()) {
-                let mut best = __get(&entry, "best_seconds");
+                let mut best = (__get(&entry, "best_seconds")).clone();
                 cleaned[format!("{}", key)] = serde_json::to_value(
                     &(serde_json::Value::Object(
                         vec![
@@ -2023,7 +2023,7 @@ pub fn _clean_sudoku(raw: &Value) -> Value {
                                 ("best_seconds").to_string(),
                                 serde_json::to_value(
                                     &(if __truthy(&(best)) {
-                                        serde_json::to_value(&(__xlate_val_to_f64(best))).unwrap()
+                                        serde_json::to_value(&(__xlate_val_to_f64(&best))).unwrap()
                                     } else {
                                         {
                                             let _ = (());
@@ -2476,8 +2476,8 @@ impl GameRecordsStore {
         std::fs::rename(&tmp, &self._path).unwrap();
     }
     pub fn _maybe_flush(&self) {
-        if self._dirty >= self._flush_every
-            || (self._dirty > 0 && __xlate_monotonic() - self._last_flush >= self._flush_interval)
+        if (self._dirty >= self._flush_every
+            || (self._dirty > 0 && __xlate_monotonic() - self._last_flush >= self._flush_interval))
         {
             {
                 __xlate_install_exc_hook();
@@ -2545,7 +2545,7 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &__get_or(
                 &(self._data)
                     .get("flash")
@@ -2555,8 +2555,9 @@ impl GameRecordsStore {
                 serde_json::Value::Object(vec![].into_iter().collect()),
             ),
             &key,
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -2631,14 +2632,15 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &(self._data)
                 .get("highlow")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "highlow")))
                 .clone(),
             &format!("{}", user_id),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -2658,14 +2660,15 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &(self._data)
                 .get("g2048")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "g2048")))
                 .clone(),
             &format!("{}", user_id),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -2686,7 +2689,7 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &__get_or(
                 &(self._data)
                     .get("sudoku")
@@ -2696,8 +2699,9 @@ impl GameRecordsStore {
                 serde_json::Value::Object(vec![].into_iter().collect()),
             ),
             &format!("{}", difficulty),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -2717,7 +2721,7 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &__get_or(
                 &(self._data)
                     .get("nonogram")
@@ -2727,8 +2731,9 @@ impl GameRecordsStore {
                 serde_json::Value::Object(vec![].into_iter().collect()),
             ),
             &format!("{}", size),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -2748,14 +2753,15 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &(self._data)
                 .get("twochoice")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "twochoice")))
                 .clone(),
             &format!("{}", user_id),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -2775,7 +2781,7 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &__get_or(
                 &(self._data)
                     .get("sweeper")
@@ -2785,8 +2791,9 @@ impl GameRecordsStore {
                 serde_json::Value::Object(vec![].into_iter().collect()),
             ),
             &format!("{}", difficulty),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -2838,14 +2845,15 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &(self._data)
                 .get("guess")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guess")))
                 .clone(),
             &__str_of(&user_id),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -2927,14 +2935,15 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &(self._data)
                 .get("justone")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "justone")))
                 .clone(),
             &format!("{}", user_id),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -3053,14 +3062,15 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &(self._data)
                 .get("hanabi")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hanabi")))
                 .clone(),
             &format!("{}", user_id),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -3117,14 +3127,15 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &(self._data)
                 .get("wirecut")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wirecut")))
                 .clone(),
             &format!("{}", user_id),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -3206,14 +3217,15 @@ impl GameRecordsStore {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        let mut entry = __get(
+        let mut entry = (__get(
             &(self._data)
                 .get("yotsuba")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "yotsuba")))
                 .clone(),
             &format!("{}", user_id),
-        );
-        return if __xlate_value_compare("is-not", &(entry).clone(), &{
+        ))
+        .clone();
+        return if __xlate_value_compare("is-not", &entry, &{
             let _ = (());
             serde_json::Value::Null
         }) {
@@ -3359,9 +3371,9 @@ pub fn format_sweeper_line(entry: &Value, difficulty_label: String) -> String {
             serde_json::to_value(&(0)).unwrap()
         }
     });
-    let mut best = __get(&entry, "best_seconds");
+    let mut best = (__get(&entry, "best_seconds")).clone();
     let mut best_text = if __truthy(&(best)) {
-        format!("{}秒", __xlate_pyformat_value(&(best).clone(), ".1f"))
+        format!("{}秒", __xlate_pyformat_value(&best, ".1f"))
     } else {
         "―".to_string()
     };
@@ -3465,9 +3477,9 @@ pub fn format_timed_line(entry: &Value, label: String) -> String {
             serde_json::to_value(&(0)).unwrap()
         }
     });
-    let mut best = __get(&entry, "best_seconds");
+    let mut best = (__get(&entry, "best_seconds")).clone();
     let mut best_text = if __truthy(&(best)) {
-        format!("{}秒", __xlate_pyformat_value(&(best).clone(), ".1f"))
+        format!("{}秒", __xlate_pyformat_value(&best, ".1f"))
     } else {
         "―".to_string()
     };
