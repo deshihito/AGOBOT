@@ -7044,7 +7044,7 @@ impl FakeGuild {
     // UNIMPLEMENTED: function `get_role` has unannotated parameter(s): role_id (tests/test_server_assist_customreplies_match.py:97:4)
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMessage {
     pub content: Option<Value>,
     pub author: Option<Value>,

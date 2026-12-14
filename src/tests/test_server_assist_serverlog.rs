@@ -6647,7 +6647,7 @@ impl FakeMember {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -6689,7 +6689,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,

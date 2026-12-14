@@ -8175,8 +8175,6 @@ pub fn structure_signature(layout: __XlateView) -> Vec<String> {
                 item.children
                     .into_iter()
                     .map(|child| (r#type(child).__name__, getattr(child, "label", ())))
-                    .iter()
-                    .cloned()
                     .collect::<Vec<_>>(),
             );
         }
@@ -8920,8 +8918,6 @@ impl VoiceControlViewEmojiTest {
             .cloned()
             .filter(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|child| child)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_eq(
@@ -8956,7 +8952,6 @@ impl VoiceControlViewEmojiTest {
                     None
                 }
             })
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut row = children[idx + 1];

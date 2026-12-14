@@ -7010,7 +7010,7 @@ pub fn __data_NOW() -> __XlateDatetime {
     *DATA.get_or_init(|| __XlateDatetime::new(2026, 10, 26, 12, 0, 0, 0, Some(__data_JST())))
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeScheduledEvent {
     pub id: i64,
     pub delete: __XlateMock,
@@ -7037,7 +7037,7 @@ impl FakeScheduledEvent {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub scheduled: FakeScheduledEvent,

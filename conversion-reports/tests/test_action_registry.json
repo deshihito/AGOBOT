@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 795,
  "full": 731,
- "partial": 52,
+ "partial": 53,
  "unsupported": [
   {
    "src": "tests/test_action_registry.py:99:8",
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_registry.py:155:68",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "tests/test_action_registry.py:277:12",

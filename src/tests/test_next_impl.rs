@@ -12375,11 +12375,29 @@ impl MoneyPanelNextStepTest {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("状態").to_string()),
+            __XlatePyVal::Dict(
+                (fields)
+                    .iter()
+                    .map(|(__pyk_156, __pyv_157)| {
+                        (
+                            __xlate_py_from_json((__pyk_156)),
+                            __xlate_py_from_json((__pyv_157)),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        for value in fields.values() {
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        for value in fields.values().cloned().collect::<Vec<_>>() {
+            __xlate_assert_not_in(
+                __XlatePyVal::Str(("逮捕中").to_string()),
+                __xlate_py_from_json(&(value)),
+                self.__base.long_message,
+                None,
+            );
         }
         embed = status_embed(
             &(self._status(HashMap::from([
@@ -12401,7 +12419,7 @@ impl MoneyPanelNextStepTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("工房で受け取り").to_string()),
             match &(embed.description) {
-                Some(__pyv_155) => __XlatePyVal::Str((__pyv_155).to_string()),
+                Some(__pyv_159) => __XlatePyVal::Str((__pyv_159).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -12423,7 +12441,7 @@ impl MoneyPanelNextStepTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("スターター").to_string()),
             match &(embed.description) {
-                Some(__pyv_157) => __XlatePyVal::Str((__pyv_157).to_string()),
+                Some(__pyv_161) => __XlatePyVal::Str((__pyv_161).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -12445,7 +12463,7 @@ impl MoneyPanelNextStepTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("今日のボーナス").to_string()),
             match &(embed.description) {
-                Some(__pyv_159) => __XlatePyVal::Str((__pyv_159).to_string()),
+                Some(__pyv_163) => __XlatePyVal::Str((__pyv_163).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -12466,7 +12484,7 @@ impl MoneyPanelNextStepTest {
         );
         {
             let __v = match &(embed.description) {
-                Some(__pyv_161) => __XlatePyVal::Str((__pyv_161).to_string()),
+                Some(__pyv_165) => __XlatePyVal::Str((__pyv_165).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -12494,7 +12512,7 @@ impl MoneyPanelNextStepTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("採掘と宝くじ").to_string()),
             match &(embed.description) {
-                Some(__pyv_163) => __XlatePyVal::Str((__pyv_163).to_string()),
+                Some(__pyv_167) => __XlatePyVal::Str((__pyv_167).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -12541,9 +12559,44 @@ impl MoneyPanelNextStepTest {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("発動中の効果").to_string()),
+            __XlatePyVal::Dict(
+                (fields)
+                    .iter()
+                    .map(|(__pyk_170, __pyv_171)| {
+                        (
+                            __xlate_py_from_json((__pyk_170)),
+                            __xlate_py_from_json((__pyv_171)),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("落盤対策").to_string()),
+            __xlate_py_from_json(
+                &(fields
+                    .get("発動中の効果")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("約30分").to_string()),
+            __xlate_py_from_json(
+                &(fields
+                    .get("発動中の効果")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_party_count_field(&mut self) {
         let mut embed = status_embed(
@@ -12569,8 +12622,16 @@ impl MoneyPanelNextStepTest {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(fields
+                    .get("編成")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "編成")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("**3 体**").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -12652,7 +12713,7 @@ impl AssetRankingTest {
                     })
                     .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_165| __xlate_py_from_json((__pyv_165)))
+                .map(|__pyv_173| __xlate_py_from_json((__pyv_173)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -12669,7 +12730,7 @@ impl AssetRankingTest {
                     __XlatePyVal::List(
                         (ranking)
                             .iter()
-                            .map(|__pyv_169| __xlate_py_from_json((__pyv_169)))
+                            .map(|__pyv_177| __xlate_py_from_json((__pyv_177)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -12686,7 +12747,7 @@ impl AssetRankingTest {
                     __XlatePyVal::List(
                         (ranking)
                             .iter()
-                            .map(|__pyv_173| __xlate_py_from_json((__pyv_173)))
+                            .map(|__pyv_181| __xlate_py_from_json((__pyv_181)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -12703,7 +12764,7 @@ impl AssetRankingTest {
                     __XlatePyVal::List(
                         (ranking)
                             .iter()
-                            .map(|__pyv_177| __xlate_py_from_json((__pyv_177)))
+                            .map(|__pyv_185| __xlate_py_from_json((__pyv_185)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((1) as i128),
@@ -12725,7 +12786,7 @@ impl AssetRankingTest {
                     10,
                 ))
                 .iter()
-                .map(|__pyv_179| __xlate_py_from_json((__pyv_179)))
+                .map(|__pyv_187| __xlate_py_from_json((__pyv_187)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -12751,7 +12812,7 @@ impl AssetRankingTest {
                 vec![__XlatePyVal::List(
                     (ranking)
                         .iter()
-                        .map(|__pyv_182| __xlate_py_from_json((__pyv_182)))
+                        .map(|__pyv_190| __xlate_py_from_json((__pyv_190)))
                         .collect(),
                 )],
             ),
@@ -12765,7 +12826,7 @@ impl AssetRankingTest {
                     __XlatePyVal::List(
                         (ranking)
                             .iter()
-                            .map(|__pyv_186| __xlate_py_from_json((__pyv_186)))
+                            .map(|__pyv_194| __xlate_py_from_json((__pyv_194)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((0) as i128),
@@ -12852,7 +12913,7 @@ impl WiringTest {
             __XlatePyVal::List(
                 (money_values)
                     .iter()
-                    .map(|__pyv_188| __XlatePyVal::Str((__pyv_188).to_string()))
+                    .map(|__pyv_196| __XlatePyVal::Str((__pyv_196).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -12863,7 +12924,7 @@ impl WiringTest {
             __XlatePyVal::List(
                 (rta_values)
                     .iter()
-                    .map(|__pyv_190| __XlatePyVal::Str((__pyv_190).to_string()))
+                    .map(|__pyv_198| __XlatePyVal::Str((__pyv_198).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -12874,7 +12935,7 @@ impl WiringTest {
             __XlatePyVal::Set(
                 (crate::core::general::common::__data_MONEY_PRISON_BLOCKED_VALUES())
                     .iter()
-                    .map(|__pyv_192| __XlatePyVal::Str((__pyv_192).to_string()))
+                    .map(|__pyv_200| __XlatePyVal::Str((__pyv_200).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -12883,54 +12944,54 @@ impl WiringTest {
         let mut registry = crate::core::general::action_registry::default_registry();
         {
             let __v = match &(registry.get("general:bj_duel".to_string(), { None })) {
-                Some(__pyv_196) => {
-                    let __pyo_197 = (__pyv_196);
+                Some(__pyv_204) => {
+                    let __pyo_205 = (__pyv_204);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_197),
+                        format!("{:?}", __pyo_205),
                         "ActionSpec".to_string(),
                         vec![
                             (
                                 "id".to_string(),
-                                __XlatePyVal::Str((&__pyo_197.id).to_string()),
+                                __XlatePyVal::Str((&__pyo_205.id).to_string()),
                             ),
                             (
                                 "root".to_string(),
-                                __XlatePyVal::Str((&__pyo_197.root).to_string()),
+                                __XlatePyVal::Str((&__pyo_205.root).to_string()),
                             ),
                             (
                                 "value".to_string(),
-                                __XlatePyVal::Str((&__pyo_197.value).to_string()),
+                                __XlatePyVal::Str((&__pyo_205.value).to_string()),
                             ),
                             (
                                 "label".to_string(),
-                                __XlatePyVal::Str((&__pyo_197.label).to_string()),
+                                __XlatePyVal::Str((&__pyo_205.label).to_string()),
                             ),
                             (
                                 "genre".to_string(),
-                                __XlatePyVal::Str((&__pyo_197.genre).to_string()),
+                                __XlatePyVal::Str((&__pyo_205.genre).to_string()),
                             ),
                             (
                                 "genre_label".to_string(),
-                                __XlatePyVal::Str((&__pyo_197.genre_label).to_string()),
+                                __XlatePyVal::Str((&__pyo_205.genre_label).to_string()),
                             ),
                             (
                                 "description".to_string(),
-                                __XlatePyVal::Str((&__pyo_197.description).to_string()),
+                                __XlatePyVal::Str((&__pyo_205.description).to_string()),
                             ),
                             (
                                 "permission".to_string(),
-                                match (&__pyo_197.permission) {
-                                    Some(__pyv_198) => __XlatePyVal::Str((__pyv_198).to_string()),
+                                match (&__pyo_205.permission) {
+                                    Some(__pyv_206) => __XlatePyVal::Str((__pyv_206).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
                                 "risk".to_string(),
-                                __XlatePyVal::Str((&__pyo_197.risk).to_string()),
+                                __XlatePyVal::Str((&__pyo_205.risk).to_string()),
                             ),
                             (
                                 "executor".to_string(),
-                                __XlatePyVal::Str((&__pyo_197.executor).to_string()),
+                                __XlatePyVal::Str((&__pyo_205.executor).to_string()),
                             ),
                         ],
                         vec!["ActionSpec".to_string()],
@@ -12948,54 +13009,54 @@ impl WiringTest {
         };
         {
             let __v = match &(registry.get("general:asset_leaderboard".to_string(), { None })) {
-                Some(__pyv_202) => {
-                    let __pyo_203 = (__pyv_202);
+                Some(__pyv_210) => {
+                    let __pyo_211 = (__pyv_210);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_203),
+                        format!("{:?}", __pyo_211),
                         "ActionSpec".to_string(),
                         vec![
                             (
                                 "id".to_string(),
-                                __XlatePyVal::Str((&__pyo_203.id).to_string()),
+                                __XlatePyVal::Str((&__pyo_211.id).to_string()),
                             ),
                             (
                                 "root".to_string(),
-                                __XlatePyVal::Str((&__pyo_203.root).to_string()),
+                                __XlatePyVal::Str((&__pyo_211.root).to_string()),
                             ),
                             (
                                 "value".to_string(),
-                                __XlatePyVal::Str((&__pyo_203.value).to_string()),
+                                __XlatePyVal::Str((&__pyo_211.value).to_string()),
                             ),
                             (
                                 "label".to_string(),
-                                __XlatePyVal::Str((&__pyo_203.label).to_string()),
+                                __XlatePyVal::Str((&__pyo_211.label).to_string()),
                             ),
                             (
                                 "genre".to_string(),
-                                __XlatePyVal::Str((&__pyo_203.genre).to_string()),
+                                __XlatePyVal::Str((&__pyo_211.genre).to_string()),
                             ),
                             (
                                 "genre_label".to_string(),
-                                __XlatePyVal::Str((&__pyo_203.genre_label).to_string()),
+                                __XlatePyVal::Str((&__pyo_211.genre_label).to_string()),
                             ),
                             (
                                 "description".to_string(),
-                                __XlatePyVal::Str((&__pyo_203.description).to_string()),
+                                __XlatePyVal::Str((&__pyo_211.description).to_string()),
                             ),
                             (
                                 "permission".to_string(),
-                                match (&__pyo_203.permission) {
-                                    Some(__pyv_204) => __XlatePyVal::Str((__pyv_204).to_string()),
+                                match (&__pyo_211.permission) {
+                                    Some(__pyv_212) => __XlatePyVal::Str((__pyv_212).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
                                 "risk".to_string(),
-                                __XlatePyVal::Str((&__pyo_203.risk).to_string()),
+                                __XlatePyVal::Str((&__pyo_211.risk).to_string()),
                             ),
                             (
                                 "executor".to_string(),
-                                __XlatePyVal::Str((&__pyo_203.executor).to_string()),
+                                __XlatePyVal::Str((&__pyo_211.executor).to_string()),
                             ),
                         ],
                         vec!["ActionSpec".to_string()],
@@ -13016,7 +13077,7 @@ impl WiringTest {
             __XlatePyVal::Set(
                 (crate::core::general::action_registry::__data_AI_BLOCKED_IDS())
                     .iter()
-                    .map(|__pyv_206| __XlatePyVal::Str((__pyv_206).to_string()))
+                    .map(|__pyv_214| __XlatePyVal::Str((__pyv_214).to_string()))
                     .collect(),
             ),
             self.__base.long_message,

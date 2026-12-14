@@ -3434,8 +3434,6 @@ pub fn public_recipes() -> Vec<Value> {
             ))
         })
         .map(|recipe| recipe)
-        .iter()
-        .cloned()
         .collect::<Vec<_>>()
 }
 
@@ -3452,8 +3450,6 @@ pub fn hidden_recipes() -> Vec<Value> {
             )
         })
         .map(|recipe| recipe)
-        .iter()
-        .cloned()
         .collect::<Vec<_>>()
 }
 

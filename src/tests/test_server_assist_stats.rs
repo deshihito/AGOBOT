@@ -8662,7 +8662,7 @@ pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
 // UNIMPLEMENTED: class FakeMember: field `status` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_stats.py:25:0)
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeVoiceChannel {
     pub id: Option<Value>,
     pub name: Option<Value>,
@@ -8692,7 +8692,7 @@ impl FakeVoiceChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,

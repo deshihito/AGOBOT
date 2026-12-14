@@ -1958,8 +1958,6 @@ impl BingoCard {
                     })
                     .count() as i64
             })
-            .iter()
-            .cloned()
             .reduce(|__a: i64, __b: i64| {
                 if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) {
                     __b

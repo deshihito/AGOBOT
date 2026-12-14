@@ -1398,14 +1398,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -9009,8 +9009,22 @@ impl ListAllMembersTest {
             serde_json::Value::Null,
         );
         let mut result = (list_all_members(guild)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (result
+                    .iter()
+                    .map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_6| __xlate_py_from_json((__pyv_6)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((guild.fetch_calls) as i128),
@@ -9027,8 +9041,23 @@ impl ListAllMembersTest {
             serde_json::Value::Null,
         );
         let mut result = (list_all_members(guild)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (result
+                    .iter()
+                    .map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_8| __xlate_py_from_json((__pyv_8)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((guild.fetch_calls) as i128),
@@ -9045,8 +9074,19 @@ impl ListAllMembersTest {
             serde_json::to_value(&(RuntimeError("boom"))).unwrap(),
         );
         let mut result = (list_all_members(guild)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (result
+                    .iter()
+                    .map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_10| __xlate_py_from_json((__pyv_10)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_guild_without_fetch_returns_cache(&mut self) {
@@ -9061,8 +9101,19 @@ impl ListAllMembersTest {
             ),
         ]);
         let mut result = (list_all_members(guild)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (result
+                    .iter()
+                    .map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((9) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
 }

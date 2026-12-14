@@ -433,8 +433,14 @@ impl PostedEvents {
             self._state = Some(self._read());
         }
         return serde_json::Value::Object(
-            self._state
-                .items()
+            (self._state)
+                .as_ref()
+                .expect("NoneType has no attribute 'items'")
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
                 .iter()
                 .filter_map(|__comp_item| {
                     let (key, value) = __comp_item.clone();

@@ -4215,10 +4215,7 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
             .starts_with(&"image/")
         })
         .map(|item| item)
-        .iter()
-        .cloned()
-        .next()
-        .unwrap_or(());
+        .next();
     if image.is_some() {
         embed.set_image(
             {

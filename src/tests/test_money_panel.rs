@@ -9934,10 +9934,40 @@ impl StatusAggregationTest {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("12,345").to_string()),
+            __xlate_py_from_json(
+                &(fields
+                    .get("AGOコイン")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "AGOコイン")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(__XlatePyVal::Str((format!("{}", todo!("UNIMPLEMENTED: f-string format spec `,.2f` on a value whose type is not statically known is unsupported"))).to_string()), __xlate_py_from_json(&(fields.get("アゴトークン").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アゴトークン"))).clone())), self.__base.long_message, None);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("宝箱 **2 個**").to_string()),
+            __xlate_py_from_json(
+                &(fields
+                    .get("アイテム")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アイテム")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("1 台").to_string()),
+            __xlate_py_from_json(
+                &(fields
+                    .get("工房")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "工房")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __td_1.exit();
     }
     pub fn test_missing_cogs_degrade_to_balance_only(&mut self) {
@@ -9954,8 +9984,26 @@ impl StatusAggregationTest {
             None,
         );
         let mut embed = status_embed(&(status), false);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (embed
+                    .fields
+                    .iter()
+                    .map(|field| {
+                        ((*field)
+                            .get("name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null))
+                        .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("AGOコイン").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -10003,8 +10051,8 @@ impl ViewStructureTest {
         __errs
     }
     pub fn test_every_category_fits_component_limits(&mut self) {
-        let __td_2 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_2.name();
+        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_4.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         for (value, _label) in crate::core::general::money_panel::cog::__data_CATEGORIES() {
@@ -10051,11 +10099,11 @@ impl ViewStructureTest {
                     vec![__XlatePyVal::List(
                         (crate::core::general::money_panel::cog::__data_CATEGORIES())
                             .iter()
-                            .map(|__pyv_7| {
-                                let __pyt_8 = (__pyv_7);
+                            .map(|__pyv_9| {
+                                let __pyt_10 = (__pyv_9);
                                 __XlatePyVal::Tuple(vec![
-                                    __XlatePyVal::Str((&__pyt_8.0).to_string()),
-                                    __XlatePyVal::Str((&__pyt_8.1).to_string()),
+                                    __XlatePyVal::Str((&__pyt_10.0).to_string()),
+                                    __XlatePyVal::Str((&__pyt_10.1).to_string()),
                                 ])
                             })
                             .collect(),
@@ -10065,11 +10113,11 @@ impl ViewStructureTest {
                 Some(format!("{}", value)),
             );
         }
-        __td_2.exit();
+        __td_4.exit();
     }
     pub fn test_category_switch_rebuilds_and_edits(&mut self) {
-        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_9.name();
+        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_11.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         let mut interaction = _FakeInteraction::new(1);
@@ -10090,7 +10138,6 @@ impl ViewStructureTest {
                     todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                 })
                 .map(|child| child)
-                .into_iter()
                 .next()
                 .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
             (select.callback(interaction)).await;
@@ -10104,13 +10151,13 @@ impl ViewStructureTest {
         );
         {
             let __v = match &(interaction.response.edited) {
-                Some(__pyv_13) => __XlatePyVal::Dict(
-                    (__pyv_13)
+                Some(__pyv_15) => __XlatePyVal::Dict(
+                    (__pyv_15)
                         .iter()
-                        .map(|(__pyk_14, __pyv_15)| {
+                        .map(|(__pyk_16, __pyv_17)| {
                             (
-                                __XlatePyVal::Str((__pyk_14).to_string()),
-                                __xlate_py_from_json((__pyv_15)),
+                                __XlatePyVal::Str((__pyk_16).to_string()),
+                                __xlate_py_from_json((__pyv_17)),
                             )
                         })
                         .collect(),
@@ -10126,7 +10173,7 @@ impl ViewStructureTest {
             }
         };
         _button(view, "買う".to_string());
-        __td_9.exit();
+        __td_11.exit();
     }
 }
 
@@ -10199,8 +10246,8 @@ impl DispatchTest {
         (env, view)
     }
     pub fn test_market_buttons_dispatch_to_general(&mut self) {
-        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_16.name();
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
         let (mut env, mut view) = self._view(tmp, "market".to_string());
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(todo!(
@@ -10218,11 +10265,11 @@ impl DispatchTest {
             self.__base.long_message,
             None,
         );
-        __td_16.exit();
+        __td_18.exit();
     }
     pub fn test_play_buttons_dispatch_to_general(&mut self) {
-        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_17.name();
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
         let (mut env, mut view) = self._view(tmp, "play".to_string());
         let mut interaction = _FakeInteraction::new(1);
         for label in {
@@ -10261,11 +10308,11 @@ impl DispatchTest {
             self.__base.long_message,
             None,
         );
-        __td_17.exit();
+        __td_19.exit();
     }
     pub fn test_more_buttons_dispatch_to_general(&mut self) {
-        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_18.name();
+        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_20.name();
         let (mut env, mut view) = self._view(tmp, "more".to_string());
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(todo!(
@@ -10283,11 +10330,11 @@ impl DispatchTest {
             self.__base.long_message,
             None,
         );
-        __td_18.exit();
+        __td_20.exit();
     }
     pub fn test_item_sell_opens_items_modal(&mut self) {
-        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_19.name();
+        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_21.name();
         let (mut env, mut view) = self._view(tmp, "items".to_string());
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(todo!(
@@ -10296,7 +10343,7 @@ impl DispatchTest {
         let mut modal = interaction.response.modal;
         {
             let __v = match &(modal) {
-                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -10325,7 +10372,7 @@ impl DispatchTest {
             self.__base.long_message,
             None,
         );
-        __td_19.exit();
+        __td_21.exit();
     }
 }
 
@@ -10372,8 +10419,8 @@ impl DirectExecutionTest {
         __errs
     }
     pub fn test_mining_button_executes_and_refreshes_panel(&mut self) {
-        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_22.name();
+        let __td_24 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_24.name();
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut env = _build(tmp, wallet);
         env.get_attr("economy_store").add_loss(100000);
@@ -10394,7 +10441,7 @@ impl DirectExecutionTest {
                 vec![__XlatePyVal::List(
                     (interaction.followup.sent)
                         .iter()
-                        .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
+                        .map(|__pyv_27| __xlate_py_from_json((__pyv_27)))
                         .collect(),
                 )],
             ),
@@ -10435,11 +10482,11 @@ impl DirectExecutionTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_22.exit();
+        __td_24.exit();
     }
     pub fn test_claim_button_reports_and_refreshes(&mut self) {
-        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_26.name();
+        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_28.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         view.message = _FakeMessage::new();
@@ -10453,7 +10500,7 @@ impl DirectExecutionTest {
                 vec![__XlatePyVal::List(
                     (interaction.followup.sent)
                         .iter()
-                        .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
+                        .map(|__pyv_31| __xlate_py_from_json((__pyv_31)))
                         .collect(),
                 )],
             ),
@@ -10476,7 +10523,7 @@ impl DirectExecutionTest {
             self.__base.long_message,
             None,
         );
-        __td_26.exit();
+        __td_28.exit();
     }
 }
 

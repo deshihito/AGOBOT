@@ -4973,8 +4973,14 @@ pub fn fetch_token_balances(market_json: &PathBuf) -> HashMap<String, f64> {
     if !((balances).as_ref().map_or(false, |__v| (__v.is_object()))) {
         return HashMap::new();
     }
-    balances
-        .items()
+    (balances)
+        .as_ref()
+        .expect("NoneType has no attribute 'items'")
+        .as_object()
+        .unwrap()
+        .iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
         .iter()
         .filter_map(|__comp_item| {
             let (uid, amount) = __comp_item.clone();

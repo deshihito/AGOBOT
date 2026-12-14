@@ -8013,8 +8013,6 @@ pub fn _action_select(panel: crate::core::general::panel::GeneralPanel) -> __Xla
         .cloned()
         .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
         .map(|c| c)
-        .iter()
-        .cloned()
         .next()
         .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
 }

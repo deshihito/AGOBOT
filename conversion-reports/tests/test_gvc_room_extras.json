@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_room_extras.py",
  "from": "python",
  "to": "rust",
- "total": 332,
- "full": 273,
- "partial": 42,
+ "total": 340,
+ "full": 281,
+ "partial": 43,
  "unsupported": [
   {
    "src": "tests/test_gvc_room_extras.py:31:0",
@@ -41,12 +41,6 @@
    "node": "Assign",
    "rule": "py-global",
    "reason": "subscript assignment to a shared data global is unsupported"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:119:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gvc_room_extras.py:131:4",
@@ -211,6 +205,12 @@
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:119:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_gvc_room_extras.py:124:0",

@@ -9190,7 +9190,7 @@ pub fn __data_NOW() -> __XlateDatetime {
     })
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub send: __XlateMock,
@@ -9213,7 +9213,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub channel: FakeChannel,

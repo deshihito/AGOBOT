@@ -7589,17 +7589,35 @@ impl PanelTest {
                 .clone()
             })
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("support:bot_fixer").to_string()),
+            __XlatePyVal::List(
+                (values)
+                    .iter()
+                    .map(|__pyv_24| __xlate_py_from_json((__pyv_24)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("support:clear").to_string()),
+            __XlatePyVal::List(
+                (values)
+                    .iter()
+                    .map(|__pyv_26| __xlate_py_from_json((__pyv_26)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_cmp(
             __xlate_py_builtin(
                 "len",
                 vec![__XlatePyVal::List(
                     (_actions_of_root("game".to_string()))
                         .iter()
-                        .map(|__pyv_25| __xlate_py_from_json((__pyv_25)))
+                        .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
                         .collect(),
                 )],
             ),
@@ -7622,9 +7640,39 @@ impl PanelTest {
                 .clone()
             })
             .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str((IMAKITA_ACTION_ID).to_string()),
+            __XlatePyVal::List(
+                (general_ids)
+                    .iter()
+                    .map(|__pyv_31| __xlate_py_from_json((__pyv_31)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str((COMMENTGACHA_ACTION_ID).to_string()),
+            __XlatePyVal::List(
+                (general_ids)
+                    .iter()
+                    .map(|__pyv_33| __xlate_py_from_json((__pyv_33)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str((OMIKUJI_ACTION_ID).to_string()),
+            __XlatePyVal::List(
+                (general_ids)
+                    .iter()
+                    .map(|__pyv_35| __xlate_py_from_json((__pyv_35)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut labels = _action_labels();
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -7671,96 +7719,6 @@ impl PanelTest {
         let mut registry = crate::core::general::action_registry::default_registry();
         __xlate_assert_not_in(
             __XlatePyVal::Str((IMAKITA_ACTION_ID).to_string()),
-            {
-                let __pyo_31 = &(registry);
-                __XlatePyVal::Object(
-                    format!("{:?}", __pyo_31),
-                    "ActionRegistry".to_string(),
-                    vec![(
-                        "_by_id".to_string(),
-                        __XlatePyVal::Dict(
-                            (&__pyo_31._by_id)
-                                .iter()
-                                .map(|(__pyk_32, __pyv_33)| {
-                                    (__XlatePyVal::Str((__pyk_32).to_string()), {
-                                        let __pyo_34 = (__pyv_33);
-                                        __XlatePyVal::Object(
-                                            format!("{:?}", __pyo_34),
-                                            "ActionSpec".to_string(),
-                                            vec![
-                                                (
-                                                    "id".to_string(),
-                                                    __XlatePyVal::Str((&__pyo_34.id).to_string()),
-                                                ),
-                                                (
-                                                    "root".to_string(),
-                                                    __XlatePyVal::Str((&__pyo_34.root).to_string()),
-                                                ),
-                                                (
-                                                    "value".to_string(),
-                                                    __XlatePyVal::Str(
-                                                        (&__pyo_34.value).to_string(),
-                                                    ),
-                                                ),
-                                                (
-                                                    "label".to_string(),
-                                                    __XlatePyVal::Str(
-                                                        (&__pyo_34.label).to_string(),
-                                                    ),
-                                                ),
-                                                (
-                                                    "genre".to_string(),
-                                                    __XlatePyVal::Str(
-                                                        (&__pyo_34.genre).to_string(),
-                                                    ),
-                                                ),
-                                                (
-                                                    "genre_label".to_string(),
-                                                    __XlatePyVal::Str(
-                                                        (&__pyo_34.genre_label).to_string(),
-                                                    ),
-                                                ),
-                                                (
-                                                    "description".to_string(),
-                                                    __XlatePyVal::Str(
-                                                        (&__pyo_34.description).to_string(),
-                                                    ),
-                                                ),
-                                                (
-                                                    "permission".to_string(),
-                                                    match (&__pyo_34.permission) {
-                                                        Some(__pyv_35) => __XlatePyVal::Str(
-                                                            (__pyv_35).to_string(),
-                                                        ),
-                                                        None => __XlatePyVal::Null,
-                                                    },
-                                                ),
-                                                (
-                                                    "risk".to_string(),
-                                                    __XlatePyVal::Str((&__pyo_34.risk).to_string()),
-                                                ),
-                                                (
-                                                    "executor".to_string(),
-                                                    __XlatePyVal::Str(
-                                                        (&__pyo_34.executor).to_string(),
-                                                    ),
-                                                ),
-                                            ],
-                                            vec!["ActionSpec".to_string()],
-                                        )
-                                    })
-                                })
-                                .collect(),
-                        ),
-                    )],
-                    vec!["ActionRegistry".to_string()],
-                )
-            },
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_not_in(
-            __XlatePyVal::Str((COMMENTGACHA_ACTION_ID).to_string()),
             {
                 let __pyo_41 = &(registry);
                 __XlatePyVal::Object(
@@ -7849,8 +7807,8 @@ impl PanelTest {
             self.__base.long_message,
             None,
         );
-        __xlate_assert_in(
-            __XlatePyVal::Str((OMIKUJI_ACTION_ID).to_string()),
+        __xlate_assert_not_in(
+            __XlatePyVal::Str((COMMENTGACHA_ACTION_ID).to_string()),
             {
                 let __pyo_51 = &(registry);
                 __XlatePyVal::Object(
@@ -7939,6 +7897,96 @@ impl PanelTest {
             self.__base.long_message,
             None,
         );
+        __xlate_assert_in(
+            __XlatePyVal::Str((OMIKUJI_ACTION_ID).to_string()),
+            {
+                let __pyo_61 = &(registry);
+                __XlatePyVal::Object(
+                    format!("{:?}", __pyo_61),
+                    "ActionRegistry".to_string(),
+                    vec![(
+                        "_by_id".to_string(),
+                        __XlatePyVal::Dict(
+                            (&__pyo_61._by_id)
+                                .iter()
+                                .map(|(__pyk_62, __pyv_63)| {
+                                    (__XlatePyVal::Str((__pyk_62).to_string()), {
+                                        let __pyo_64 = (__pyv_63);
+                                        __XlatePyVal::Object(
+                                            format!("{:?}", __pyo_64),
+                                            "ActionSpec".to_string(),
+                                            vec![
+                                                (
+                                                    "id".to_string(),
+                                                    __XlatePyVal::Str((&__pyo_64.id).to_string()),
+                                                ),
+                                                (
+                                                    "root".to_string(),
+                                                    __XlatePyVal::Str((&__pyo_64.root).to_string()),
+                                                ),
+                                                (
+                                                    "value".to_string(),
+                                                    __XlatePyVal::Str(
+                                                        (&__pyo_64.value).to_string(),
+                                                    ),
+                                                ),
+                                                (
+                                                    "label".to_string(),
+                                                    __XlatePyVal::Str(
+                                                        (&__pyo_64.label).to_string(),
+                                                    ),
+                                                ),
+                                                (
+                                                    "genre".to_string(),
+                                                    __XlatePyVal::Str(
+                                                        (&__pyo_64.genre).to_string(),
+                                                    ),
+                                                ),
+                                                (
+                                                    "genre_label".to_string(),
+                                                    __XlatePyVal::Str(
+                                                        (&__pyo_64.genre_label).to_string(),
+                                                    ),
+                                                ),
+                                                (
+                                                    "description".to_string(),
+                                                    __XlatePyVal::Str(
+                                                        (&__pyo_64.description).to_string(),
+                                                    ),
+                                                ),
+                                                (
+                                                    "permission".to_string(),
+                                                    match (&__pyo_64.permission) {
+                                                        Some(__pyv_65) => __XlatePyVal::Str(
+                                                            (__pyv_65).to_string(),
+                                                        ),
+                                                        None => __XlatePyVal::Null,
+                                                    },
+                                                ),
+                                                (
+                                                    "risk".to_string(),
+                                                    __XlatePyVal::Str((&__pyo_64.risk).to_string()),
+                                                ),
+                                                (
+                                                    "executor".to_string(),
+                                                    __XlatePyVal::Str(
+                                                        (&__pyo_64.executor).to_string(),
+                                                    ),
+                                                ),
+                                            ],
+                                            vec!["ActionSpec".to_string()],
+                                        )
+                                    })
+                                })
+                                .collect(),
+                        ),
+                    )],
+                    vec!["ActionRegistry".to_string()],
+                )
+            },
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -7989,54 +8037,54 @@ impl RegistryTest {
         let mut spec = registry.get("support:bot_fixer".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_59) => {
-                    let __pyo_60 = (__pyv_59);
+                Some(__pyv_69) => {
+                    let __pyo_70 = (__pyv_69);
                     __XlatePyVal::Object(
-                        format!("{:?}", __pyo_60),
+                        format!("{:?}", __pyo_70),
                         "ActionSpec".to_string(),
                         vec![
                             (
                                 "id".to_string(),
-                                __XlatePyVal::Str((&__pyo_60.id).to_string()),
+                                __XlatePyVal::Str((&__pyo_70.id).to_string()),
                             ),
                             (
                                 "root".to_string(),
-                                __XlatePyVal::Str((&__pyo_60.root).to_string()),
+                                __XlatePyVal::Str((&__pyo_70.root).to_string()),
                             ),
                             (
                                 "value".to_string(),
-                                __XlatePyVal::Str((&__pyo_60.value).to_string()),
+                                __XlatePyVal::Str((&__pyo_70.value).to_string()),
                             ),
                             (
                                 "label".to_string(),
-                                __XlatePyVal::Str((&__pyo_60.label).to_string()),
+                                __XlatePyVal::Str((&__pyo_70.label).to_string()),
                             ),
                             (
                                 "genre".to_string(),
-                                __XlatePyVal::Str((&__pyo_60.genre).to_string()),
+                                __XlatePyVal::Str((&__pyo_70.genre).to_string()),
                             ),
                             (
                                 "genre_label".to_string(),
-                                __XlatePyVal::Str((&__pyo_60.genre_label).to_string()),
+                                __XlatePyVal::Str((&__pyo_70.genre_label).to_string()),
                             ),
                             (
                                 "description".to_string(),
-                                __XlatePyVal::Str((&__pyo_60.description).to_string()),
+                                __XlatePyVal::Str((&__pyo_70.description).to_string()),
                             ),
                             (
                                 "permission".to_string(),
-                                match (&__pyo_60.permission) {
-                                    Some(__pyv_61) => __XlatePyVal::Str((__pyv_61).to_string()),
+                                match (&__pyo_70.permission) {
+                                    Some(__pyv_71) => __XlatePyVal::Str((__pyv_71).to_string()),
                                     None => __XlatePyVal::Null,
                                 },
                             ),
                             (
                                 "risk".to_string(),
-                                __XlatePyVal::Str((&__pyo_60.risk).to_string()),
+                                __XlatePyVal::Str((&__pyo_70.risk).to_string()),
                             ),
                             (
                                 "executor".to_string(),
-                                __XlatePyVal::Str((&__pyo_60.executor).to_string()),
+                                __XlatePyVal::Str((&__pyo_70.executor).to_string()),
                             ),
                         ],
                         vec!["ActionSpec".to_string()],

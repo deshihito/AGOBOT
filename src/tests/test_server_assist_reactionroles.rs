@@ -6064,7 +6064,7 @@ impl FakeRole {
     // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_assist_reactionroles.py:32:4)
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMember {
     pub id: i64,
     pub bot: bool,
@@ -6084,7 +6084,7 @@ impl FakeMember {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub reactions: Vec<Value>,
@@ -6111,7 +6111,7 @@ impl FakeMessage {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -6145,7 +6145,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,

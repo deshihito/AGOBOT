@@ -5984,8 +5984,6 @@ impl WireCutGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut hit_num = __xlate_index(&game.rack(target), hit_pos as i64);
@@ -6025,8 +6023,6 @@ impl WireCutGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut real = __xlate_index(&game.rack(target2), pos2 as i64);
@@ -6036,8 +6032,6 @@ impl WireCutGameTest {
             .cloned()
             .filter(|n| n != real)
             .map(|n| n)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result2 = game.declare(actor2, target2, pos2, wrong);
@@ -6108,8 +6102,6 @@ impl WireCutGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         {
@@ -6135,8 +6127,6 @@ impl WireCutGameTest {
             .cloned()
             .filter(|uid| game.rack(uid).contains(&(RED)))
             .map(|uid| uid)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut red_pos = {
@@ -6255,8 +6245,6 @@ impl WireCutGameTest {
             .cloned()
             .filter(|u| u != actor)
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.use_info(actor, target, 0);
@@ -6267,8 +6255,6 @@ impl WireCutGameTest {
             .cloned()
             .filter(|u| u != actor)
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut pos = game
@@ -6287,8 +6273,6 @@ impl WireCutGameTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut wrong = (1..13)
@@ -6297,8 +6281,6 @@ impl WireCutGameTest {
             .cloned()
             .filter(|n| n != __xlate_index(&game.rack(target), pos as i64))
             .map(|n| n)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.declare(actor, target, pos, wrong);

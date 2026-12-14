@@ -1662,14 +1662,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -4915,7 +4915,6 @@ pub fn fronts_png(game: crate::core::game::mendou::mendou::MendouGame) -> Option
                 let (label, kinds) = __comp_item.clone();
                 Some((label, kinds.into_iter().collect::<Vec<_>>()))
             })
-            .into_iter()
             .collect::<Vec<_>>(),
     );
     Some(render_cached(key, || {

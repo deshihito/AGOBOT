@@ -10884,10 +10884,28 @@ impl MoneyPanelPrisonDisplayTest {
             .iter()
             .map(|f| ((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone())
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("状態").to_string()),
+            __XlatePyVal::List(
+                (field_names)
+                    .iter()
+                    .map(|__pyv_10| __xlate_py_from_json((__pyv_10)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("AGOコイン").to_string()),
+            __XlatePyVal::List(
+                (field_names)
+                    .iter()
+                    .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut fields = embed
             .fields
             .iter()
@@ -10900,7 +10918,17 @@ impl MoneyPanelPrisonDisplayTest {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("12,345").to_string()),
+            __xlate_py_from_json(
+                &(fields
+                    .get("AGOコイン")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "AGOコイン")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut all_text = format!(
             "{}{}",
             {
@@ -10933,8 +10961,8 @@ impl MoneyPanelPrisonDisplayTest {
         );
     }
     pub fn test_show_panel_notifies_prison_only_ephemerally(&mut self) {
-        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_9.name();
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())]
                 .into_iter()
@@ -10956,22 +10984,22 @@ impl MoneyPanelPrisonDisplayTest {
                 vec![__XlatePyVal::List(
                     (interaction.response.sent)
                         .iter()
-                        .map(|__pyv_20| {
-                            let __pyt_21 = (__pyv_20);
+                        .map(|__pyv_24| {
+                            let __pyt_25 = (__pyv_24);
                             __XlatePyVal::Tuple(vec![
                                 __XlatePyVal::List(
-                                    (&__pyt_21.0)
+                                    (&__pyt_25.0)
                                         .iter()
-                                        .map(|__pyv_22| __xlate_py_from_json((__pyv_22)))
+                                        .map(|__pyv_26| __xlate_py_from_json((__pyv_26)))
                                         .collect(),
                                 ),
                                 __XlatePyVal::Dict(
-                                    (&__pyt_21.1)
+                                    (&__pyt_25.1)
                                         .iter()
-                                        .map(|(__pyk_23, __pyv_24)| {
+                                        .map(|(__pyk_27, __pyv_28)| {
                                             (
-                                                __XlatePyVal::Str((__pyk_23).to_string()),
-                                                __xlate_py_from_json((__pyv_24)),
+                                                __XlatePyVal::Str((__pyk_27).to_string()),
+                                                __xlate_py_from_json((__pyv_28)),
                                             )
                                         })
                                         .collect(),
@@ -10991,10 +11019,10 @@ impl MoneyPanelPrisonDisplayTest {
             __XlatePyVal::Dict(
                 (kwargs)
                     .iter()
-                    .map(|(__pyk_27, __pyv_28)| {
+                    .map(|(__pyk_31, __pyv_32)| {
                         (
-                            __XlatePyVal::Str((__pyk_27).to_string()),
-                            __xlate_py_from_json((__pyv_28)),
+                            __XlatePyVal::Str((__pyk_31).to_string()),
+                            __xlate_py_from_json((__pyv_32)),
                         )
                     })
                     .collect(),
@@ -11008,22 +11036,22 @@ impl MoneyPanelPrisonDisplayTest {
                 vec![__XlatePyVal::List(
                     (interaction.followup.sent)
                         .iter()
-                        .map(|__pyv_39| {
-                            let __pyt_40 = (__pyv_39);
+                        .map(|__pyv_43| {
+                            let __pyt_44 = (__pyv_43);
                             __XlatePyVal::Tuple(vec![
                                 __XlatePyVal::List(
-                                    (&__pyt_40.0)
+                                    (&__pyt_44.0)
                                         .iter()
-                                        .map(|__pyv_41| __xlate_py_from_json((__pyv_41)))
+                                        .map(|__pyv_45| __xlate_py_from_json((__pyv_45)))
                                         .collect(),
                                 ),
                                 __XlatePyVal::Dict(
-                                    (&__pyt_40.1)
+                                    (&__pyt_44.1)
                                         .iter()
-                                        .map(|(__pyk_42, __pyv_43)| {
+                                        .map(|(__pyk_46, __pyv_47)| {
                                             (
-                                                __XlatePyVal::Str((__pyk_42).to_string()),
-                                                __xlate_py_from_json((__pyv_43)),
+                                                __XlatePyVal::Str((__pyk_46).to_string()),
+                                                __xlate_py_from_json((__pyv_47)),
                                             )
                                         })
                                         .collect(),
@@ -11043,10 +11071,10 @@ impl MoneyPanelPrisonDisplayTest {
                 __XlatePyVal::Dict(
                     (f_kwargs)
                         .iter()
-                        .map(|(__pyk_48, __pyv_49)| {
+                        .map(|(__pyk_52, __pyv_53)| {
                             (
-                                __XlatePyVal::Str((__pyk_48).to_string()),
-                                __xlate_py_from_json((__pyv_49)),
+                                __XlatePyVal::Str((__pyk_52).to_string()),
+                                __xlate_py_from_json((__pyv_53)),
                             )
                         })
                         .collect(),
@@ -11063,7 +11091,7 @@ impl MoneyPanelPrisonDisplayTest {
                 __XlatePyVal::List(
                     (f_args)
                         .iter()
-                        .map(|__pyv_52| __xlate_py_from_json((__pyv_52)))
+                        .map(|__pyv_56| __xlate_py_from_json((__pyv_56)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -11071,11 +11099,11 @@ impl MoneyPanelPrisonDisplayTest {
             self.__base.long_message,
             None,
         );
-        __td_9.exit();
+        __td_13.exit();
     }
     pub fn test_show_panel_no_ephemeral_when_not_imprisoned(&mut self) {
-        let __td_53 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_53.name();
+        let __td_57 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_57.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())]
                 .into_iter()
@@ -11094,22 +11122,22 @@ impl MoneyPanelPrisonDisplayTest {
             __XlatePyVal::List(
                 (interaction.followup.sent)
                     .iter()
-                    .map(|__pyv_59| {
-                        let __pyt_60 = (__pyv_59);
+                    .map(|__pyv_63| {
+                        let __pyt_64 = (__pyv_63);
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                (&__pyt_60.0)
+                                (&__pyt_64.0)
                                     .iter()
-                                    .map(|__pyv_61| __xlate_py_from_json((__pyv_61)))
+                                    .map(|__pyv_65| __xlate_py_from_json((__pyv_65)))
                                     .collect(),
                             ),
                             __XlatePyVal::Dict(
-                                (&__pyt_60.1)
+                                (&__pyt_64.1)
                                     .iter()
-                                    .map(|(__pyk_62, __pyv_63)| {
+                                    .map(|(__pyk_66, __pyv_67)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_62).to_string()),
-                                            __xlate_py_from_json((__pyv_63)),
+                                            __XlatePyVal::Str((__pyk_66).to_string()),
+                                            __xlate_py_from_json((__pyv_67)),
                                         )
                                     })
                                     .collect(),
@@ -11122,7 +11150,7 @@ impl MoneyPanelPrisonDisplayTest {
             self.__base.long_message,
             None,
         );
-        __td_53.exit();
+        __td_57.exit();
     }
 }
 
@@ -11191,22 +11219,22 @@ impl PayPrisonRecheckTest {
                 vec![__XlatePyVal::List(
                     (interaction.response.sent)
                         .iter()
-                        .map(|__pyv_74| {
-                            let __pyt_75 = (__pyv_74);
+                        .map(|__pyv_78| {
+                            let __pyt_79 = (__pyv_78);
                             __XlatePyVal::Tuple(vec![
                                 __XlatePyVal::List(
-                                    (&__pyt_75.0)
+                                    (&__pyt_79.0)
                                         .iter()
-                                        .map(|__pyv_76| __xlate_py_from_json((__pyv_76)))
+                                        .map(|__pyv_80| __xlate_py_from_json((__pyv_80)))
                                         .collect(),
                                 ),
                                 __XlatePyVal::Dict(
-                                    (&__pyt_75.1)
+                                    (&__pyt_79.1)
                                         .iter()
-                                        .map(|(__pyk_77, __pyv_78)| {
+                                        .map(|(__pyk_81, __pyv_82)| {
                                             (
-                                                __XlatePyVal::Str((__pyk_77).to_string()),
-                                                __xlate_py_from_json((__pyv_78)),
+                                                __XlatePyVal::Str((__pyk_81).to_string()),
+                                                __xlate_py_from_json((__pyv_82)),
                                             )
                                         })
                                         .collect(),
@@ -11227,7 +11255,7 @@ impl PayPrisonRecheckTest {
                 __XlatePyVal::List(
                     (args)
                         .iter()
-                        .map(|__pyv_81| __xlate_py_from_json((__pyv_81)))
+                        .map(|__pyv_85| __xlate_py_from_json((__pyv_85)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -11240,10 +11268,10 @@ impl PayPrisonRecheckTest {
                 __XlatePyVal::Dict(
                     (kwargs)
                         .iter()
-                        .map(|(__pyk_86, __pyv_87)| {
+                        .map(|(__pyk_90, __pyv_91)| {
                             (
-                                __XlatePyVal::Str((__pyk_86).to_string()),
-                                __xlate_py_from_json((__pyv_87)),
+                                __XlatePyVal::Str((__pyk_90).to_string()),
+                                __xlate_py_from_json((__pyv_91)),
                             )
                         })
                         .collect(),
@@ -11277,22 +11305,22 @@ impl PayPrisonRecheckTest {
                 vec![__XlatePyVal::List(
                     (interaction.followup.sent)
                         .iter()
-                        .map(|__pyv_98| {
-                            let __pyt_99 = (__pyv_98);
+                        .map(|__pyv_102| {
+                            let __pyt_103 = (__pyv_102);
                             __XlatePyVal::Tuple(vec![
                                 __XlatePyVal::List(
-                                    (&__pyt_99.0)
+                                    (&__pyt_103.0)
                                         .iter()
-                                        .map(|__pyv_100| __xlate_py_from_json((__pyv_100)))
+                                        .map(|__pyv_104| __xlate_py_from_json((__pyv_104)))
                                         .collect(),
                                 ),
                                 __XlatePyVal::Dict(
-                                    (&__pyt_99.1)
+                                    (&__pyt_103.1)
                                         .iter()
-                                        .map(|(__pyk_101, __pyv_102)| {
+                                        .map(|(__pyk_105, __pyv_106)| {
                                             (
-                                                __XlatePyVal::Str((__pyk_101).to_string()),
-                                                __xlate_py_from_json((__pyv_102)),
+                                                __XlatePyVal::Str((__pyk_105).to_string()),
+                                                __xlate_py_from_json((__pyv_106)),
                                             )
                                         })
                                         .collect(),
@@ -11423,7 +11451,7 @@ impl PayConfirmFlowTest {
             __XlatePyVal::List(
                 (wallet.pay_calls)
                     .iter()
-                    .map(|__pyv_104| __xlate_py_from_json((__pyv_104)))
+                    .map(|__pyv_108| __xlate_py_from_json((__pyv_108)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -11436,22 +11464,22 @@ impl PayConfirmFlowTest {
                 vec![__XlatePyVal::List(
                     (interaction.response.sent)
                         .iter()
-                        .map(|__pyv_115| {
-                            let __pyt_116 = (__pyv_115);
+                        .map(|__pyv_119| {
+                            let __pyt_120 = (__pyv_119);
                             __XlatePyVal::Tuple(vec![
                                 __XlatePyVal::List(
-                                    (&__pyt_116.0)
+                                    (&__pyt_120.0)
                                         .iter()
-                                        .map(|__pyv_117| __xlate_py_from_json((__pyv_117)))
+                                        .map(|__pyv_121| __xlate_py_from_json((__pyv_121)))
                                         .collect(),
                                 ),
                                 __XlatePyVal::Dict(
-                                    (&__pyt_116.1)
+                                    (&__pyt_120.1)
                                         .iter()
-                                        .map(|(__pyk_118, __pyv_119)| {
+                                        .map(|(__pyk_122, __pyv_123)| {
                                             (
-                                                __XlatePyVal::Str((__pyk_118).to_string()),
-                                                __xlate_py_from_json((__pyv_119)),
+                                                __XlatePyVal::Str((__pyk_122).to_string()),
+                                                __xlate_py_from_json((__pyv_123)),
                                             )
                                         })
                                         .collect(),
@@ -11471,10 +11499,10 @@ impl PayConfirmFlowTest {
                 __XlatePyVal::Dict(
                     (kwargs)
                         .iter()
-                        .map(|(__pyk_124, __pyv_125)| {
+                        .map(|(__pyk_128, __pyv_129)| {
                             (
-                                __XlatePyVal::Str((__pyk_124).to_string()),
-                                __xlate_py_from_json((__pyv_125)),
+                                __XlatePyVal::Str((__pyk_128).to_string()),
+                                __xlate_py_from_json((__pyv_129)),
                             )
                         })
                         .collect(),
@@ -11491,7 +11519,7 @@ impl PayConfirmFlowTest {
                 __XlatePyVal::List(
                     (args)
                         .iter()
-                        .map(|__pyv_128| __xlate_py_from_json((__pyv_128)))
+                        .map(|__pyv_132| __xlate_py_from_json((__pyv_132)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -11505,7 +11533,7 @@ impl PayConfirmFlowTest {
                 __XlatePyVal::List(
                     (args)
                         .iter()
-                        .map(|__pyv_131| __xlate_py_from_json((__pyv_131)))
+                        .map(|__pyv_135| __xlate_py_from_json((__pyv_135)))
                         .collect(),
                 ),
                 __XlatePyVal::Int((0) as i128),
@@ -11516,7 +11544,7 @@ impl PayConfirmFlowTest {
         let mut view = kwargs.get("view").cloned();
         __xlate_assert_is_instance(
             match &(view) {
-                Some(__pyv_133) => __xlate_py_from_json((__pyv_133)),
+                Some(__pyv_137) => __xlate_py_from_json((__pyv_137)),
                 None => __XlatePyVal::Null,
             },
             &["PayConfirmView"],
@@ -11549,7 +11577,7 @@ impl PayConfirmFlowTest {
                 vec![__XlatePyVal::List(
                     (wallet.pay_calls)
                         .iter()
-                        .map(|__pyv_136| __xlate_py_from_json((__pyv_136)))
+                        .map(|__pyv_140| __xlate_py_from_json((__pyv_140)))
                         .collect(),
                 )],
             ),
@@ -11584,7 +11612,7 @@ impl PayConfirmFlowTest {
             __XlatePyVal::List(
                 (wallet.pay_calls)
                     .iter()
-                    .map(|__pyv_138| __xlate_py_from_json((__pyv_138)))
+                    .map(|__pyv_142| __xlate_py_from_json((__pyv_142)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -11597,22 +11625,22 @@ impl PayConfirmFlowTest {
                 vec![__XlatePyVal::List(
                     (interaction.response.edited)
                         .iter()
-                        .map(|__pyv_149| {
-                            let __pyt_150 = (__pyv_149);
+                        .map(|__pyv_153| {
+                            let __pyt_154 = (__pyv_153);
                             __XlatePyVal::Tuple(vec![
                                 __XlatePyVal::List(
-                                    (&__pyt_150.0)
+                                    (&__pyt_154.0)
                                         .iter()
-                                        .map(|__pyv_151| __xlate_py_from_json((__pyv_151)))
+                                        .map(|__pyv_155| __xlate_py_from_json((__pyv_155)))
                                         .collect(),
                                 ),
                                 __XlatePyVal::Dict(
-                                    (&__pyt_150.1)
+                                    (&__pyt_154.1)
                                         .iter()
-                                        .map(|(__pyk_152, __pyv_153)| {
+                                        .map(|(__pyk_156, __pyv_157)| {
                                             (
-                                                __XlatePyVal::Str((__pyk_152).to_string()),
-                                                __xlate_py_from_json((__pyv_153)),
+                                                __XlatePyVal::Str((__pyk_156).to_string()),
+                                                __xlate_py_from_json((__pyv_157)),
                                             )
                                         })
                                         .collect(),
@@ -11634,22 +11662,22 @@ impl PayConfirmFlowTest {
                         __XlatePyVal::List(
                             (interaction.response.edited)
                                 .iter()
-                                .map(|__pyv_239| {
-                                    let __pyt_240 = (__pyv_239);
+                                .map(|__pyv_243| {
+                                    let __pyt_244 = (__pyv_243);
                                     __XlatePyVal::Tuple(vec![
                                         __XlatePyVal::List(
-                                            (&__pyt_240.0)
+                                            (&__pyt_244.0)
                                                 .iter()
-                                                .map(|__pyv_241| __xlate_py_from_json((__pyv_241)))
+                                                .map(|__pyv_245| __xlate_py_from_json((__pyv_245)))
                                                 .collect(),
                                         ),
                                         __XlatePyVal::Dict(
-                                            (&__pyt_240.1)
+                                            (&__pyt_244.1)
                                                 .iter()
-                                                .map(|(__pyk_242, __pyv_243)| {
+                                                .map(|(__pyk_246, __pyv_247)| {
                                                     (
-                                                        __XlatePyVal::Str((__pyk_242).to_string()),
-                                                        __xlate_py_from_json((__pyv_243)),
+                                                        __XlatePyVal::Str((__pyk_246).to_string()),
+                                                        __xlate_py_from_json((__pyv_247)),
                                                     )
                                                 })
                                                 .collect(),
@@ -11671,26 +11699,26 @@ impl PayConfirmFlowTest {
                                 __XlatePyVal::List(
                                     (interaction.response.edited)
                                         .iter()
-                                        .map(|__pyv_194| {
-                                            let __pyt_195 = (__pyv_194);
+                                        .map(|__pyv_198| {
+                                            let __pyt_199 = (__pyv_198);
                                             __XlatePyVal::Tuple(vec![
                                                 __XlatePyVal::List(
-                                                    (&__pyt_195.0)
+                                                    (&__pyt_199.0)
                                                         .iter()
-                                                        .map(|__pyv_196| {
-                                                            __xlate_py_from_json((__pyv_196))
+                                                        .map(|__pyv_200| {
+                                                            __xlate_py_from_json((__pyv_200))
                                                         })
                                                         .collect(),
                                                 ),
                                                 __XlatePyVal::Dict(
-                                                    (&__pyt_195.1)
+                                                    (&__pyt_199.1)
                                                         .iter()
-                                                        .map(|(__pyk_197, __pyv_198)| {
+                                                        .map(|(__pyk_201, __pyv_202)| {
                                                             (
                                                                 __XlatePyVal::Str(
-                                                                    (__pyk_197).to_string(),
+                                                                    (__pyk_201).to_string(),
                                                                 ),
-                                                                __xlate_py_from_json((__pyv_198)),
+                                                                __xlate_py_from_json((__pyv_202)),
                                                             )
                                                         })
                                                         .collect(),
@@ -11710,27 +11738,27 @@ impl PayConfirmFlowTest {
                                     __XlatePyVal::List(
                                         (interaction.response.edited)
                                             .iter()
-                                            .map(|__pyv_219| {
-                                                let __pyt_220 = (__pyv_219);
+                                            .map(|__pyv_223| {
+                                                let __pyt_224 = (__pyv_223);
                                                 __XlatePyVal::Tuple(vec![
                                                     __XlatePyVal::List(
-                                                        (&__pyt_220.0)
+                                                        (&__pyt_224.0)
                                                             .iter()
-                                                            .map(|__pyv_221| {
-                                                                __xlate_py_from_json((__pyv_221))
+                                                            .map(|__pyv_225| {
+                                                                __xlate_py_from_json((__pyv_225))
                                                             })
                                                             .collect(),
                                                     ),
                                                     __XlatePyVal::Dict(
-                                                        (&__pyt_220.1)
+                                                        (&__pyt_224.1)
                                                             .iter()
-                                                            .map(|(__pyk_222, __pyv_223)| {
+                                                            .map(|(__pyk_226, __pyv_227)| {
                                                                 (
                                                                     __XlatePyVal::Str(
-                                                                        (__pyk_222).to_string(),
+                                                                        (__pyk_226).to_string(),
                                                                     ),
                                                                     __xlate_py_from_json(
-                                                                        (__pyv_223),
+                                                                        (__pyv_227),
                                                                     ),
                                                                 )
                                                             })
@@ -11765,7 +11793,7 @@ impl PayConfirmFlowTest {
             __XlatePyVal::List(
                 (wallet.pay_calls)
                     .iter()
-                    .map(|__pyv_245| __xlate_py_from_json((__pyv_245)))
+                    .map(|__pyv_249| __xlate_py_from_json((__pyv_249)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -11778,14 +11806,14 @@ impl PayConfirmFlowTest {
                 vec![__XlatePyVal::List(
                     (message.edits)
                         .iter()
-                        .map(|__pyv_252| {
+                        .map(|__pyv_256| {
                             __XlatePyVal::Dict(
-                                (__pyv_252)
+                                (__pyv_256)
                                     .iter()
-                                    .map(|(__pyk_253, __pyv_254)| {
+                                    .map(|(__pyk_257, __pyv_258)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_253).to_string()),
-                                            __xlate_py_from_json((__pyv_254)),
+                                            __XlatePyVal::Str((__pyk_257).to_string()),
+                                            __xlate_py_from_json((__pyv_258)),
                                         )
                                     })
                                     .collect(),
@@ -11810,7 +11838,7 @@ impl PayConfirmFlowTest {
                         .map(|child| child.clone().get_disabled()))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_257| __XlatePyVal::Bool(*(__pyv_257)))
+                    .map(|__pyv_261| __XlatePyVal::Bool(*(__pyv_261)))
                     .collect(),
                 )],
             ),
@@ -11863,8 +11891,8 @@ impl FlushBeforeWalletTest {
         __errs
     }
     pub fn test_item_sell_flushes_before_credit(&mut self) {
-        let __td_258 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_258.name();
+        let __td_262 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_262.name();
         let mut events: Vec<String> = Vec::new();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
@@ -11913,7 +11941,7 @@ impl FlushBeforeWalletTest {
             __XlatePyVal::List(
                 (events)
                     .iter()
-                    .map(|__pyv_260| __XlatePyVal::Str((__pyv_260).to_string()))
+                    .map(|__pyv_264| __XlatePyVal::Str((__pyv_264).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -11937,11 +11965,11 @@ impl FlushBeforeWalletTest {
             self.__base.long_message,
             None,
         );
-        __td_258.exit();
+        __td_262.exit();
     }
     pub fn test_market_sell_flushes_before_credit(&mut self) {
-        let __td_261 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_261.name();
+        let __td_265 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_265.name();
         let mut events: Vec<String> = Vec::new();
         let mut store = crate::core::general::market::market::MarketStore::new(
             std::path::PathBuf::from(tmp).join("market.json"),
@@ -11992,7 +12020,7 @@ impl FlushBeforeWalletTest {
             __XlatePyVal::List(
                 (events)
                     .iter()
-                    .map(|__pyv_263| __XlatePyVal::Str((__pyv_263).to_string()))
+                    .map(|__pyv_267| __XlatePyVal::Str((__pyv_267).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -12014,7 +12042,7 @@ impl FlushBeforeWalletTest {
             self.__base.long_message,
             None,
         );
-        __td_261.exit();
+        __td_265.exit();
     }
 }
 
@@ -12121,7 +12149,7 @@ impl TradeModalFiniteTest {
                 let __t = (("buy".to_string(), "sell".to_string()));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
-                let __ut_label_265 = vec![
+                let __ut_label_269 = vec![
                     format!(
                         "raw={}",
                         __xlate_py_repr(&__XlatePyVal::Str((raw).to_string()))
@@ -12132,7 +12160,7 @@ impl TradeModalFiniteTest {
                     ),
                 ]
                 .join(", ");
-                let __ut_res_264 = __xlate_catch(|| {
+                let __ut_res_268 = __xlate_catch(|| {
                     let (mut modal, mut cog) = self._modal(side, raw);
                     let mut interaction = _FakeInteraction::new(1);
                     __xlate_block_on(modal.on_submit(interaction));
@@ -12142,26 +12170,26 @@ impl TradeModalFiniteTest {
                             vec![__XlatePyVal::List(
                                 (interaction.response.sent)
                                     .iter()
-                                    .map(|__pyv_276| {
-                                        let __pyt_277 = (__pyv_276);
+                                    .map(|__pyv_280| {
+                                        let __pyt_281 = (__pyv_280);
                                         __XlatePyVal::Tuple(vec![
                                             __XlatePyVal::List(
-                                                (&__pyt_277.0)
+                                                (&__pyt_281.0)
                                                     .iter()
-                                                    .map(|__pyv_278| {
-                                                        __xlate_py_from_json((__pyv_278))
+                                                    .map(|__pyv_282| {
+                                                        __xlate_py_from_json((__pyv_282))
                                                     })
                                                     .collect(),
                                             ),
                                             __XlatePyVal::Dict(
-                                                (&__pyt_277.1)
+                                                (&__pyt_281.1)
                                                     .iter()
-                                                    .map(|(__pyk_279, __pyv_280)| {
+                                                    .map(|(__pyk_283, __pyv_284)| {
                                                         (
                                                             __XlatePyVal::Str(
-                                                                (__pyk_279).to_string(),
+                                                                (__pyk_283).to_string(),
                                                             ),
-                                                            __xlate_py_from_json((__pyv_280)),
+                                                            __xlate_py_from_json((__pyv_284)),
                                                         )
                                                     })
                                                     .collect(),
@@ -12182,7 +12210,7 @@ impl TradeModalFiniteTest {
                             __XlatePyVal::List(
                                 (args)
                                     .iter()
-                                    .map(|__pyv_283| __xlate_py_from_json((__pyv_283)))
+                                    .map(|__pyv_287| __xlate_py_from_json((__pyv_287)))
                                     .collect(),
                             ),
                             __XlatePyVal::Int((0) as i128),
@@ -12196,10 +12224,10 @@ impl TradeModalFiniteTest {
                             __XlatePyVal::Dict(
                                 (kwargs)
                                     .iter()
-                                    .map(|(__pyk_288, __pyv_289)| {
+                                    .map(|(__pyk_292, __pyv_293)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_288).to_string()),
-                                            __xlate_py_from_json((__pyv_289)),
+                                            __XlatePyVal::Str((__pyk_292).to_string()),
+                                            __xlate_py_from_json((__pyv_293)),
                                         )
                                     })
                                     .collect(),
@@ -12218,11 +12246,11 @@ impl TradeModalFiniteTest {
                     cog.get_attr("execute_buy").assert_not_called();
                     cog.get_attr("execute_sell").assert_not_called();
                 });
-                if let Err((__kind, __msg)) = __ut_res_264 {
+                if let Err((__kind, __msg)) = __ut_res_268 {
                     if __kind == "AssertionError" {
                         self.__base
                             .sub_failures
-                            .push((__ut_label_265, __kind, __msg));
+                            .push((__ut_label_269, __kind, __msg));
                     } else {
                         __xlate_raise(&__kind, __msg);
                     }
@@ -12281,8 +12309,8 @@ impl ItemBuyRefundFailureTest {
         __errs
     }
     pub fn test_refund_none_reports_critical_and_contact(&mut self) {
-        let __td_290 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_290.name();
+        let __td_294 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_294.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             { None },
@@ -12327,18 +12355,18 @@ impl ItemBuyRefundFailureTest {
                         .map(|line| line.contains(&"返金に失敗")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_293| __XlatePyVal::Bool(*(__pyv_293)))
+                    .map(|__pyv_297| __XlatePyVal::Bool(*(__pyv_297)))
                     .collect(),
                 )],
             ),
             self.__base.long_message,
             None,
         );
-        __td_290.exit();
+        __td_294.exit();
     }
     pub fn test_refund_success_keeps_original_error(&mut self) {
-        let __td_294 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_294.name();
+        let __td_298 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_298.name();
         let mut store = crate::core::general::items::items::ItemStore::new(
             std::path::PathBuf::from(tmp).join("items.json"),
             { None },
@@ -12370,7 +12398,7 @@ impl ItemBuyRefundFailureTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        __td_294.exit();
+        __td_298.exit();
     }
 }
 

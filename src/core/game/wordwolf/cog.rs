@@ -7629,7 +7629,12 @@ impl WordWolfSession {
             (__seq[0].clone(), __seq[1].clone())
         };
         self.wolf = Some(serde_json::to_value(&(__data__RNG().choice(self.players))).unwrap());
-        self.alive_players = Some(self.players.copy());
+        self.alive_players = Some(
+            ((self.players)
+                .as_ref()
+                .expect("NoneType has no attribute 'copy'"))
+            .clone(),
+        );
         for p in self.players.into_iter() {
             self.player_words[p.id] = serde_json::to_value(
                 &(if p == self.wolf {

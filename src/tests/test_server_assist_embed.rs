@@ -8698,7 +8698,7 @@ impl FakeMessage {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -8747,7 +8747,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,
@@ -9403,8 +9403,6 @@ impl EmbedBuilderTest {
             .cloned()
             .filter(|item| (item).get_label() == "埋め込みを作成")
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![
@@ -9457,8 +9455,6 @@ impl EmbedBuilderTest {
             .cloned()
             .filter(|item| (item).get_label() == "埋め込みを作成")
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![

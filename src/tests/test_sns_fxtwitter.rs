@@ -10970,20 +10970,52 @@ impl FxFetcherTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ({
+                    let __v = ((found)
+                        .get("items")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items")))
+                        .clone());
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|i| i.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_98| __xlate_py_from_json((__pyv_98)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("1001").to_string()),
+                __XlatePyVal::Str(("1004").to_string()),
+                __XlatePyVal::Str(("1005").to_string()),
+                __XlatePyVal::Str(("1006").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_lookup_unknown_user_raises(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(
             serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(),
         ));
-        let __ut_res_97 = __xlate_catch_future(async {
+        let __ut_res_99 = __xlate_catch_future(async {
             (fetcher.lookup("x".to_string(), "@nope_nope".to_string())).await;
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_97,
+            __ut_res_99,
             "SnsError",
             "SnsError",
             None,
@@ -11024,7 +11056,7 @@ impl FxFetcherTest {
         .await;
         {
             let __v = match &(uid) {
-                Some(__pyv_99) => __XlatePyVal::Str((__pyv_99).to_string()),
+                Some(__pyv_101) => __XlatePyVal::Str((__pyv_101).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -11039,7 +11071,7 @@ impl FxFetcherTest {
             __XlatePyVal::List(
                 (items.iter().map(|i| ((*i).id).clone()).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_101| __XlatePyVal::Str((__pyv_101).to_string()))
+                    .map(|__pyv_103| __XlatePyVal::Str((__pyv_103).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -11076,12 +11108,12 @@ impl FxFetcherTest {
             )
             .unwrap(),
         ));
-        let __ut_res_102 = __xlate_catch_future(async {
+        let __ut_res_104 = __xlate_catch_future(async {
             (fetcher.x_fx_posts("jack".to_string())).await;
         })
         .await;
         let ctx = __xlate_check_raises(
-            __ut_res_102,
+            __ut_res_104,
             "SnsError",
             "SnsError",
             None,
@@ -11119,12 +11151,12 @@ impl FxFetcherTest {
             )
             .unwrap(),
         ));
-        let __ut_res_103 = __xlate_catch_future(async {
+        let __ut_res_105 = __xlate_catch_future(async {
             (fetcher.x_fx_lookup_user("jack".to_string())).await;
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_103,
+            __ut_res_105,
             "SnsError",
             "SnsError",
             None,
@@ -11186,9 +11218,9 @@ impl FxBaseTest {
         };
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_105: Option<()> = None;
-            let mut __try_pend_106: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_104 =
+            let mut __try_ret_107: Option<()> = None;
+            let mut __try_pend_108: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_106 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     __xlate_assert_eq(
                         __XlatePyVal::Str((_sns_fx_base()).to_string()),
@@ -11205,15 +11237,15 @@ impl FxBaseTest {
                     );
                     None
                 }));
-            match __try_res_104 {
+            match __try_res_106 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_105 = __r;
+                        __try_ret_107 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_106 = Some(__payload);
+                    __try_pend_108 = Some(__payload);
                 }
             }
             if old.is_none() {
@@ -11230,10 +11262,10 @@ impl FxBaseTest {
             } else {
                 std::env::set_var(&"FXTWITTER_API_BASE", &old);
             }
-            if let Some(__p) = __try_pend_106 {
+            if let Some(__p) = __try_pend_108 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_105 {
+            if let Some(__v) = __try_ret_107 {
                 return;
             }
         }

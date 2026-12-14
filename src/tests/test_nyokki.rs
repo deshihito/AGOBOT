@@ -8227,9 +8227,19 @@ impl SessionResolutionTest {
             __xlate_py_builtin(
                 "all",
                 vec![__XlatePyVal::List(
-                    ((s.outs.values().iter().cloned().map(|v| {
-                        __xlate_value_compare("==", &v, &serde_json::to_value(&(0)).unwrap())
-                    }))
+                    (((s.outs)
+                        .as_ref()
+                        .expect("NoneType has no attribute 'values'")
+                        .as_object()
+                        .unwrap()
+                        .values()
+                        .cloned()
+                        .collect::<Vec<serde_json::Value>>()
+                        .iter()
+                        .cloned()
+                        .map(|v| {
+                            __xlate_value_compare("==", &v, &serde_json::to_value(&(0)).unwrap())
+                        }))
                     .collect::<Vec<_>>())
                     .iter()
                     .map(|__pyv_55| __XlatePyVal::Bool(*(__pyv_55)))

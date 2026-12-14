@@ -2,8 +2,8 @@
  "source": "tests/test_general_money_unification.py",
  "from": "python",
  "to": "rust",
- "total": 564,
- "full": 483,
+ "total": 565,
+ "full": 485,
  "partial": 65,
  "unsupported": [
   {
@@ -95,12 +95,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_general_money_unification.py:234:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

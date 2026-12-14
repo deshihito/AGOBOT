@@ -8768,7 +8768,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMessage {
     pub id: i64,
     pub guild: Option<Value>,
@@ -9580,7 +9580,6 @@ impl AutoReactTest {
             .into_iter()
             .filter(|item| getattr(item, "label", ()) == "リアクションを設定")
             .map(|item| item)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![

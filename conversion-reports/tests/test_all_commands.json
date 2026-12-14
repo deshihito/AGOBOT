@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 1238,
  "full": 1022,
- "partial": 105,
+ "partial": 107,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:19:0",
@@ -577,22 +577,10 @@
    "reason": "discord transport method .walk_commands() is unsupported"
   },
   {
-   "src": "tests/test_all_commands.py:483:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
    "src": "tests/test_all_commands.py:484:12",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:485:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "tests/test_all_commands.py:486:12",

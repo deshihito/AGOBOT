@@ -7919,8 +7919,6 @@ impl AiProviderRouterTest {
                     })
                     .clone()
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_eq(

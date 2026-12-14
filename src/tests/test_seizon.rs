@@ -8977,7 +8977,17 @@ impl StatusEmbedTests {
                     )
                 })
                 .collect::<std::collections::HashMap<_, _>>();
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __xlate_py_from_json(
+                    &(fields
+                        .get("判定")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "判定")))
+                        .clone()),
+                ),
+                __XlatePyVal::Str((label).to_string()),
+                self.__base.long_message,
+                Some(format!("{}", format!("{}h", hours))),
+            );
         }
     }
     pub async fn test_unregistered_returns_none(&mut self) {
@@ -10079,15 +10089,66 @@ impl RankingAltitudeTests {
         }
         .map(|row| row.get("value").cloned().unwrap_or(serde_json::Value::Null))
         .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (values)
+                    .iter()
+                    .map(|__pyv_66| __xlate_py_from_json((__pyv_66)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("120 m").to_string()),
+                __XlatePyVal::Str(("30 m").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                ({
+                    let __v = (board_rows);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|row| {
+                    row.get("user_id")
+                        .cloned()
+                        .unwrap_or(serde_json::Value::Null)
+                })
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_68| __xlate_py_from_json((__pyv_68)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((7) as i128),
+                __XlatePyVal::Int((8) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("回").to_string()),
-            __XlatePyVal::Str((values.join(" ")).to_string()),
+            __xlate_py_method(
+                __XlatePyVal::Str((" ").to_string()),
+                "join",
+                vec![__XlatePyVal::List(
+                    (values)
+                        .iter()
+                        .map(|__pyv_71| __xlate_py_from_json((__pyv_71)))
+                        .collect(),
+                )],
+            ),
             self.__base.long_message,
             None,
         );
@@ -10663,7 +10724,7 @@ impl AnalysisActionTests {
             __mock.set_return_py(__XlatePyVal::List(
                 (records)
                     .iter()
-                    .map(|__pyv_67| __xlate_py_from_json((__pyv_67)))
+                    .map(|__pyv_74| __xlate_py_from_json((__pyv_74)))
                     .collect(),
             ));
             __mock

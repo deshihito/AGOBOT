@@ -2,8 +2,8 @@
  "source": "tests/test_blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 608,
- "full": 564,
+ "total": 610,
+ "full": 568,
  "partial": 34,
  "unsupported": [
   {
@@ -53,18 +53,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `BlackjackView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:202:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:203:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

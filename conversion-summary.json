@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "92d2c4de86590ec8d24738aa6c6ad3ecace07921",
+ "engine_commit": "298dcb32c2d7a66d78257a679f03b8fed1cf3b2a",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 351253,
- "full": 317953,
- "partial": 19719,
- "converted_nodes": 337672,
- "unsupported": 13581,
- "node_coverage_percent": 96.13,
+ "total_nodes": 351651,
+ "full": 318392,
+ "partial": 19785,
+ "converted_nodes": 338177,
+ "unsupported": 13474,
+ "node_coverage_percent": 96.17,
  "dependencies": [
   "regex = \"1\"",
   "serde = { version = \"1.0\", features = [\"derive\"] }",
@@ -24,7 +24,7 @@
  "unsupported_by_node": [
   [
    "Call",
-   5276
+   5191
   ],
   [
    "Function",
@@ -32,7 +32,7 @@
   ],
   [
    "MethodCall",
-   2530
+   2511
   ],
   [
    "Import",
@@ -87,10 +87,6 @@
    12
   ],
   [
-   "Subscript",
-   10
-  ],
-  [
    "GeneratorExp",
    10
   ],
@@ -101,6 +97,10 @@
   [
    "AsyncFor",
    10
+  ],
+  [
+   "Subscript",
+   7
   ],
   [
    "Stmt",
@@ -151,10 +151,10 @@
    1
   ]
  ],
- "unsupported_top_reasons": [
+ "unsupported_by_reason_top30": [
   [
    "argument type cannot be proven for assertion comparison",
-   2022
+   1937
   ],
   [
    "keyword arguments are not supported",
@@ -166,7 +166,7 @@
   ],
   [
    "method `get` has no rule",
-   192
+   191
   ],
   [
    "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)",

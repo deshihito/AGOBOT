@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 590,
- "full": 523,
+ "full": 524,
  "partial": 34,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/game/uno/cog.py:75:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `copy` has no rule"
   },
   {
    "src": "core/game/uno/cog.py:81:29",

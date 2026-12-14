@@ -6495,7 +6495,7 @@ impl FakeRole {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeAuthor {
     pub id: i64,
     pub bot: bool,
@@ -6640,7 +6640,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMessage {
     pub content: Option<Value>,
     pub author: Option<Value>,

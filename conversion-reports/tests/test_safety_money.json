@@ -2,8 +2,8 @@
  "source": "tests/test_safety_money.py",
  "from": "python",
  "to": "rust",
- "total": 1268,
- "full": 1140,
+ "total": 1273,
+ "full": 1148,
  "partial": 84,
  "unsupported": [
   {
@@ -47,24 +47,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `send_modal` has unannotated parameter `modal`"
-  },
-  {
-   "src": "tests/test_safety_money.py:220:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:221:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:223:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_money.py:269:8",

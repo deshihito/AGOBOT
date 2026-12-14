@@ -8639,7 +8639,6 @@ impl RatingShareWiringTest {
             .into_iter()
             .filter(|item| getattr(item, "custom_id", ()) == "panel:game:rating")
             .map(|item| item)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         (button.callback(interaction)).await;
@@ -8782,8 +8781,6 @@ impl ExpStatusShareTest {
             .cloned()
             .filter(|item| (item).get_label() == "公開で出す")
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
@@ -8916,8 +8913,6 @@ impl PublicRankingRefreshTest {
             .cloned()
             .filter(|item| (item).get_label() == "更新")
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;

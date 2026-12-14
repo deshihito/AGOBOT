@@ -8791,7 +8791,7 @@ pub fn make_author(name: String, bot: bool, user_id: i64) -> __XlateNamespace {
     ])
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeWebhook {
     pub send: __XlateMock,
 }
@@ -9526,8 +9526,6 @@ impl PanelTest {
             .cloned()
             .filter(|i| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|i| i)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_commentgacha_settings.py:355:8)

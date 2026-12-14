@@ -6648,8 +6648,28 @@ impl GameFooterTest {
             .iter()
             .map(|f| ((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone())
             .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("人数の目安").to_string()),
+            __XlatePyVal::List(
+                (field_names)
+                    .iter()
+                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("所要時間").to_string()),
+            __XlatePyVal::List(
+                (field_names)
+                    .iter()
+                    .map(|__pyv_19| __xlate_py_from_json((__pyv_19)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_ranking_embed_has_no_footer(&mut self) {
         let mut embed = __xlate_block_on(crate::core::game::hub::cog::ranking_embed(
@@ -6676,7 +6696,7 @@ impl GameFooterTest {
         __xlate_assert_true(
             __xlate_py_method(
                 match &(embed.title) {
-                    Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),
+                    Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()),
                     None => __XlatePyVal::Null,
                 },
                 "endswith",

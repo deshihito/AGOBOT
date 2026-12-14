@@ -4239,10 +4239,7 @@ pub fn _category(catalog: &Value, category_id: String) -> Option<Value> {
         )
     })
     .map(|c| c)
-    .iter()
-    .cloned()
     .next()
-    .unwrap_or(())
 }
 
 pub fn _permission_note(entry: &Value) -> String {

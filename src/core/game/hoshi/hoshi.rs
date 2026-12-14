@@ -2464,10 +2464,7 @@ impl HoshiGame {
                     None
                 }
             })
-            .iter()
-            .cloned()
-            .next()
-            .unwrap_or(());
+            .next();
         if flipped_idx.is_some() {
             {
                 let __i = flipped_idx.unwrap();

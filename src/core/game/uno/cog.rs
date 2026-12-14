@@ -4796,7 +4796,12 @@ impl UnoGame {
                 let mut top_card: Value = serde_json::Value::Null;
                 if ((self.discard_pile).len() as i64) > 1 {
                     top_card = self.discard_pile.pop();
-                    self.deck = Some(self.discard_pile.copy());
+                    self.deck = Some(
+                        ((self.discard_pile)
+                            .as_ref()
+                            .expect("NoneType has no attribute 'copy'"))
+                        .clone(),
+                    );
                     self.discard_pile = Some(serde_json::to_value(&(vec![top_card])).unwrap());
                     __xlate_rand_shuffle(&mut self.deck);
                 } else {

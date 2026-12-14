@@ -2527,8 +2527,6 @@ impl ActionRegistry {
             .cloned()
             .filter(|spec| spec.root == root)
             .map(|spec| spec)
-            .iter()
-            .cloned()
             .collect::<Vec<_>>()
     }
     pub fn for_surface(&self, surface: String) -> Vec<ActionSpec> {
@@ -2540,8 +2538,6 @@ impl ActionRegistry {
             .cloned()
             .filter(|spec| spec.surfaces.contains(&surface))
             .map(|spec| spec)
-            .iter()
-            .cloned()
             .collect::<Vec<_>>()
     }
 }

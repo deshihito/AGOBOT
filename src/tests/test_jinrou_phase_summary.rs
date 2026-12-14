@@ -8445,8 +8445,39 @@ impl ExileSummaryTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            {
+                let __pyb_6 = __xlate_py_from_json(&(game.get_attr("alive_players")));
+                if __xlate_py_truthy(&__pyb_6) {
+                    __XlatePyVal::Int((2) as i128)
+                } else {
+                    __pyb_6
+                }
+            },
+            __XlatePyVal::List(
+                ({
+                    let __v = (game.get_attr("alive_players"));
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|p| p.get("id").cloned().unwrap_or(serde_json::Value::Null))
+                .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_8| __xlate_py_from_json((__pyv_8)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_slave_substitution_and_partner_are_aggregated(&mut self) {
@@ -8492,7 +8523,7 @@ impl ExileSummaryTest {
                 vec![__XlatePyVal::List(
                     (channel.panel_texts())
                         .iter()
-                        .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                        .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
                         .collect(),
                 )],
             ),
@@ -8622,7 +8653,7 @@ impl VictorySummaryTest {
                 vec![__XlatePyVal::List(
                     (channel.panel_texts())
                         .iter()
-                        .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
+                        .map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string()))
                         .collect(),
                 )],
             ),

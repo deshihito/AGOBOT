@@ -7707,8 +7707,6 @@ impl LieQuizFlowTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut lie_a_idx = choices
@@ -7732,8 +7730,6 @@ impl LieQuizFlowTest {
                     None
                 }
             })
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_false(

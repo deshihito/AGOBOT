@@ -2543,8 +2543,6 @@ pub fn _heatmap_version(data: HeatmapImage) -> String {
                     .iter()
                     .cloned()
                     .map(|row| row.iter().cloned().collect::<Vec<_>>())
-                    .iter()
-                    .cloned()
                     .collect::<Vec<_>>()
             )
         )
@@ -2627,8 +2625,6 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
                     0
                 }
             })
-            .iter()
-            .cloned()
             .reduce(|__a: i64, __b: i64| {
                 if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
                     __b

@@ -1775,14 +1775,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -4603,10 +4603,8 @@ impl MemeMixin {
                         None
                     }
                 })
-                .iter()
-                .cloned()
                 .next()
-                .unwrap_or(());
+                .flatten();
             if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 return Some(path.clone().unwrap());
             }

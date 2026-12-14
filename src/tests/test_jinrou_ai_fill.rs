@@ -7757,8 +7757,6 @@ pub fn role_of(game: crate::core::game::jinrou::game::JinrouGame, role: String) 
             )
         })
         .map(|p| p)
-        .iter()
-        .cloned()
         .next()
         .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
 }
@@ -7848,12 +7846,14 @@ impl FillAndRolesTest {
             })
             .collect::<Vec<_>>();
         __xlate_assert_eq(
-            __XlatePyVal::Int(
-                ((names
-                    .into_iter()
-                    .copied()
-                    .collect::<std::collections::HashSet<_>>())
-                .len() as i64) as i128,
+            __xlate_py_builtin(
+                "len",
+                vec![__xlate_py_set_of(__XlatePyVal::List(
+                    (names)
+                        .iter()
+                        .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                        .collect(),
+                ))],
             ),
             __XlatePyVal::Int((7) as i128),
             self.__base.long_message,
@@ -7890,7 +7890,7 @@ impl FillAndRolesTest {
             __XlatePyVal::List(
                 (strengths)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -7955,7 +7955,7 @@ impl FillAndRolesTest {
                     Some(__XlateRandom::new_seeded(1)),
                 ))
                 .iter()
-                .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8044,8 +8044,6 @@ impl ContextIsolationTest {
                 )
             })
             .map(|p| p)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut ctx = crate::core::game::jinrou::ai_fill::build_context(
@@ -8061,7 +8059,7 @@ impl ContextIsolationTest {
             __XlatePyVal::Set(
                 (self._all_keys(ctx))
                     .iter()
-                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -8135,8 +8133,6 @@ impl ContextIsolationTest {
                     )
             })
             .map(|p| p)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut ctx_text =
@@ -8237,7 +8233,7 @@ impl ContextIsolationTest {
                     __XlatePyVal::List(
                         (wolves)
                             .iter()
-                            .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                            .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((1) as i128),
@@ -8260,7 +8256,7 @@ impl ContextIsolationTest {
                     __XlatePyVal::List(
                         (wolves)
                             .iter()
-                            .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
+                            .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
                             .collect(),
                     ),
                     __XlatePyVal::Int((1) as i128),
@@ -8337,7 +8333,7 @@ impl ParseResponseTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(out) {
-                    Some(__pyv_16) => __xlate_py_from_json((__pyv_16)),
+                    Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("speech").to_string()),
@@ -8366,7 +8362,7 @@ impl ParseResponseTest {
                 "len",
                 vec![__xlate_py_subscript(
                     match &(out) {
-                        Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
+                        Some(__pyv_24) => __xlate_py_from_json((__pyv_24)),
                         None => __XlatePyVal::Null,
                     },
                     __XlatePyVal::Str(("speech").to_string()),
@@ -8387,7 +8383,7 @@ impl ParseResponseTest {
                     serde_json::Value::String(("B").to_string()),
                 ],
             )) {
-                Some(__pyv_22) => __xlate_py_from_json((__pyv_22)),
+                Some(__pyv_26) => __xlate_py_from_json((__pyv_26)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -8409,7 +8405,7 @@ impl ParseResponseTest {
         __xlate_assert_eq(
             __xlate_py_subscript(
                 match &(out) {
-                    Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
+                    Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("target_name").to_string()),
@@ -8426,7 +8422,7 @@ impl ParseResponseTest {
                 "vote".to_string(),
                 vec![serde_json::Value::String(("A").to_string())],
             )) {
-                Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
+                Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -8443,7 +8439,7 @@ impl ParseResponseTest {
                 "vote".to_string(),
                 vec![serde_json::Value::String(("A").to_string())],
             )) {
-                Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
+                Some(__pyv_33) => __xlate_py_from_json((__pyv_33)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -8535,10 +8531,17 @@ impl FallbackTest {
             __xlate_py_builtin(
                 "any",
                 vec![__XlatePyVal::List(
-                    ((others.into_iter().map(|name| speech.contains(&name))).collect::<Vec<_>>())
-                        .iter()
-                        .map(|__pyv_32| __XlatePyVal::Bool(*(__pyv_32)))
-                        .collect(),
+                    ((others.iter().cloned().map(|name| {
+                        __xlate_value_compare(
+                            "in",
+                            &name,
+                            &serde_json::to_value(&(speech)).unwrap(),
+                        )
+                    }))
+                    .collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_36| __XlatePyVal::Bool(*(__pyv_36)))
+                    .collect(),
                 )],
             ),
             self.__base.long_message,
@@ -8736,7 +8739,7 @@ impl OrchestrationFallbackTest {
                     }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_35| __XlatePyVal::Bool(*(__pyv_35)))
+                    .map(|__pyv_39| __XlatePyVal::Bool(*(__pyv_39)))
                     .collect(),
                 )],
             ),
@@ -8800,7 +8803,23 @@ impl OrchestrationFallbackTest {
                         })
                         .clone(),
                 );
-                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+                __xlate_assert_in(
+                    __XlatePyVal::Int((voted) as i128),
+                    __XlatePyVal::Set(
+                        (game
+                            .alive_players
+                            .iter()
+                            .map(|q| {
+                                ((*q).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()
+                            })
+                            .collect::<std::collections::HashSet<_>>())
+                        .iter()
+                        .map(|__pyv_41| __xlate_py_from_json((__pyv_41)))
+                        .collect(),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
                 __xlate_assert_ne(
                     __XlatePyVal::Int((voted) as i128),
                     __xlate_py_attr(__xlate_py_from_json(&(p)), "id"),
@@ -8813,7 +8832,7 @@ impl OrchestrationFallbackTest {
             __XlatePyVal::List(
                 (game.ai_fallbacks)
                     .iter()
-                    .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
+                    .map(|__pyv_43| __xlate_py_from_json((__pyv_43)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -8864,7 +8883,7 @@ impl OrchestrationFallbackTest {
                 vec![__XlatePyVal::List(
                     (speeches)
                         .iter()
-                        .map(|__pyv_40| __xlate_py_from_json((__pyv_40)))
+                        .map(|__pyv_46| __xlate_py_from_json((__pyv_46)))
                         .collect(),
                 )],
             ),
@@ -8882,7 +8901,7 @@ impl OrchestrationFallbackTest {
                         .map(|c| __str_of(&c).contains("🤖")))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_43| __XlatePyVal::Bool(*(__pyv_43)))
+                    .map(|__pyv_49| __XlatePyVal::Bool(*(__pyv_49)))
                     .collect(),
                 )],
             ),
@@ -8895,7 +8914,7 @@ impl OrchestrationFallbackTest {
                 vec![__XlatePyVal::List(
                     (game.ai_public_log)
                         .iter()
-                        .map(|__pyv_46| __xlate_py_from_json((__pyv_46)))
+                        .map(|__pyv_52| __xlate_py_from_json((__pyv_52)))
                         .collect(),
                 )],
             ),
@@ -9075,7 +9094,7 @@ impl SnapshotAiTest {
             crate::core::game::jinrou::jinrou_snapshot::build_state(game, "day_start".to_string());
         {
             let __v = match &(state) {
-                Some(__pyv_48) => __xlate_py_from_json((__pyv_48)),
+                Some(__pyv_54) => __xlate_py_from_json((__pyv_54)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -9111,7 +9130,7 @@ impl SnapshotAiTest {
                 vec![__XlatePyVal::List(
                     (ai_refs)
                         .iter()
-                        .map(|__pyv_51| __xlate_py_from_json((__pyv_51)))
+                        .map(|__pyv_57| __xlate_py_from_json((__pyv_57)))
                         .collect(),
                 )],
             ),
@@ -9122,7 +9141,7 @@ impl SnapshotAiTest {
         __xlate_assert_true(
             __xlate_py_subscript(
                 match &(state) {
-                    Some(__pyv_54) => __xlate_py_from_json((__pyv_54)),
+                    Some(__pyv_60) => __xlate_py_from_json((__pyv_60)),
                     None => __XlatePyVal::Null,
                 },
                 __XlatePyVal::Str(("ai_fill").to_string()),
@@ -9191,7 +9210,7 @@ impl SnapshotAiTest {
                         }))
                     .collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_57| __XlatePyVal::Bool(*(__pyv_57)))
+                    .map(|__pyv_63| __XlatePyVal::Bool(*(__pyv_63)))
                     .collect(),
                 )],
             ),

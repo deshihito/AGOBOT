@@ -1686,14 +1686,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -11047,7 +11047,7 @@ impl FakeRole {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub mention: String,
     pub send: __XlateMock,
@@ -11091,7 +11091,7 @@ impl FakeChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeWebhook {
     pub user: Option<__XlateNamespace>,
     pub send: __XlateMock,
@@ -11123,7 +11123,7 @@ impl FakeWebhook {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub top: FakeRole,
@@ -11225,7 +11225,17 @@ impl FakeGuild {
         __this
     }
     pub fn text_channels(&mut self) -> Vec<Value> {
-        self.channels.values().iter().cloned().collect::<Vec<_>>()
+        (self.channels)
+            .as_ref()
+            .expect("NoneType has no attribute 'values'")
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
     }
     pub fn get_role<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
@@ -11235,7 +11245,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeResponse {
     pub edit_message: __XlateMock,
     pub send_message: __XlateMock,
@@ -11958,7 +11968,15 @@ impl WelcomeTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_no_writable_channel_sends_nothing(&mut self) {
-        for channel in self.guild.channels.values() {
+        for channel in (self.guild.channels)
+            .as_ref()
+            .expect("NoneType has no attribute 'values'")
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+        {
             channel.perms = NONE.clone();
         }
         {
@@ -11977,7 +11995,15 @@ impl WelcomeTest {
             }
         };
         (self.cog.on_guild_join(self.guild)).await;
-        for channel in self.guild.channels.values() {
+        for channel in (self.guild.channels)
+            .as_ref()
+            .expect("NoneType has no attribute 'values'")
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+        {
             channel
                 .get("send")
                 .cloned()

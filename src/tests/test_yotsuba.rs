@@ -7736,7 +7736,6 @@ impl YotsubaGameTest {
                     None
                 }
             })
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut solver = game
@@ -7751,8 +7750,6 @@ impl YotsubaGameTest {
                 )
             })
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result = game.place(solver, card_index, 0);
@@ -7799,7 +7796,6 @@ impl YotsubaGameTest {
                     None
                 }
             })
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut solver = game
@@ -7814,8 +7810,6 @@ impl YotsubaGameTest {
                 )
             })
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result = game.place(solver, card_index, 1);
@@ -7850,7 +7844,6 @@ impl YotsubaGameTest {
                     None
                 }
             })
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut solver = game
@@ -7865,8 +7858,6 @@ impl YotsubaGameTest {
                 )
             })
             .map(|u| u)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result = game.place(solver, card_index, 0);

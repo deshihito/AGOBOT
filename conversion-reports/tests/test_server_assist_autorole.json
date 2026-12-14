@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_autorole.py",
  "from": "python",
  "to": "rust",
- "total": 493,
- "full": 437,
- "partial": 46,
+ "total": 499,
+ "full": 442,
+ "partial": 48,
  "unsupported": [
   {
    "src": "tests/test_server_assist_autorole.py:36:4",
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `get_role` has unannotated parameter `role_id`"
-  },
-  {
-   "src": "tests/test_server_assist_autorole.py:95:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist_autorole.py:139:8",
@@ -139,6 +133,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_autorole.py:95:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": ":0:0",

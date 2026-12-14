@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 1532,
  "full": 1476,
- "partial": 37,
+ "partial": 38,
  "unsupported": [
   {
    "src": "tests/test_nyokki.py:16:0",
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:134:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_nyokki.py:285:0",

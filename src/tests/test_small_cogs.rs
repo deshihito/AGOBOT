@@ -7122,7 +7122,6 @@ impl AllStatsEmbedTests {
             .into_iter()
             .filter(|f| f.name == "Discord接続規模")
             .map(|f| f)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7140,7 +7139,6 @@ impl AllStatsEmbedTests {
             .into_iter()
             .filter(|f| f.name == "Discord接続規模")
             .map(|f| f)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

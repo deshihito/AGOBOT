@@ -2,8 +2,8 @@
  "source": "tests/test_game_hub.py",
  "from": "python",
  "to": "rust",
- "total": 998,
- "full": 893,
+ "total": 1050,
+ "full": 948,
  "partial": 60,
  "unsupported": [
   {
@@ -73,28 +73,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_hub.py:137:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_hub.py:138:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_game_hub.py:146:68",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_game_hub.py:147:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_game_hub.py:150:22",

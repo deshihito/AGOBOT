@@ -2,8 +2,8 @@
  "source": "core/game/jinrou/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 317,
- "full": 253,
+ "total": 313,
+ "full": 252,
  "partial": 53,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "core/game/jinrou/autoplay.py:46:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_autoplay_pick_target` has unannotated parameter(s): p_id, legal_ids, describe_verb, fallback"
+   "reason": "function `_autoplay_pick_target` has unannotated parameter(s): describe_verb, fallback"
   },
   {
    "src": "core/game/jinrou/autoplay.py:71:59",
@@ -37,28 +37,10 @@
    "reason": "unknown function `_is_wolf_side` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/jinrou/autoplay.py:74:30",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/game/jinrou/autoplay.py:78:44",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/game/jinrou/autoplay.py:79:43",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
    "src": "core/game/jinrou/autoplay.py:103:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_notify_autoplay_night` has unannotated parameter(s): pid, t_id"
+   "reason": "function `_notify_autoplay_night` has unannotated parameter(s): t_id"
   },
   {
    "src": "core/game/jinrou/autoplay.py:142:31",

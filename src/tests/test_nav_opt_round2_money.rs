@@ -3378,7 +3378,6 @@ impl MoneyPanelCleanupTest {
             .into_iter()
             .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             .map(|c| c)
-            .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!(

@@ -7101,7 +7101,7 @@ impl EscalationLogicTest {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMember {
     pub timeout: __XlateMock,
     pub kick: __XlateMock,

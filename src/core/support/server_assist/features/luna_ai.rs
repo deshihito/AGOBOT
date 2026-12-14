@@ -2658,14 +2658,14 @@ impl std::fmt::Display for __XlateDiscordObject {
         )
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 enum __XlateMentionSet {
     Default,
     All,
     None_,
     Ids(Vec<i64>),
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateAllowedMentions {
     everyone: Option<bool>,
     users: __XlateMentionSet,
@@ -7423,10 +7423,7 @@ pub async fn _deepai_output_budget(messages: Vec<Value>, max_tokens: i64, model:
             )
         })
         .map(|m| m)
-        .iter()
-        .cloned()
-        .next()
-        .unwrap_or(());
+        .next();
     _deepai_budget_from_catalog(
         {
             let _ = (entry);
@@ -10264,8 +10261,6 @@ pub async fn _integrate_memory(runtime: _Runtime, client: &Value) {
             }
         })
     })
-    .iter()
-    .cloned()
     .reduce(|__a: i64, __b: i64| {
         if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
             __b

@@ -11435,8 +11435,6 @@ impl WelcomeChannelSelectTest {
                     && item.field == field
             })
             .map(|item| item)
-            .iter()
-            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
     }

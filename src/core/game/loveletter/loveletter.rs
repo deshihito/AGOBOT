@@ -2159,8 +2159,6 @@ impl LoveLetterGame {
                 .alive
                 .into_iter()
                 .map(|pid| self.hands[pid])
-                .iter()
-                .cloned()
                 .reduce(|__a: Value, __b: Value| {
                     if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
                         __b
@@ -2258,9 +2256,14 @@ impl LoveLetterGame {
         if reached {
             self.game_winner = Some(serde_json::to_value(&(max(reached))).unwrap());
         } else if self.round_no >= MAX_ROUNDS {
-            let mut best = self
-                .tokens
+            let mut best = (self.tokens)
+                .as_ref()
+                .expect("NoneType has no attribute 'values'")
+                .as_object()
+                .unwrap()
                 .values()
+                .cloned()
+                .collect::<Vec<serde_json::Value>>()
                 .iter()
                 .cloned()
                 .reduce(|__a: Value, __b: Value| {

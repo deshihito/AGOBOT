@@ -5226,10 +5226,7 @@ pub fn match_reply(replies: Vec<Value>, content: String) -> Option<Value> {
                 )) == text
         })
         .map(|reply| reply)
-        .iter()
-        .cloned()
-        .next()
-        .unwrap_or(());
+        .next();
     if exact.is_some() {
         return Some(exact.clone().unwrap());
     }
@@ -7157,10 +7154,7 @@ impl CustomReplySettingsView {
             )
         })
         .map(|reply| reply)
-        .iter()
-        .cloned()
         .next()
-        .unwrap_or(())
     }
     // UNIMPLEMENTED: function `reopen` has unannotated parameter(s): interaction (core/support/server_assist/features/customreplies.py:582:4)
     pub fn embed(&self) -> __XlateEmbed {

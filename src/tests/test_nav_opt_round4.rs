@@ -6064,11 +6064,29 @@ impl MoneyPanelPrisonDedupTest {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("状態").to_string()),
+            __XlatePyVal::Dict(
+                (fields)
+                    .iter()
+                    .map(|(__pyk_4, __pyv_5)| {
+                        (
+                            __xlate_py_from_json((__pyk_4)),
+                            __xlate_py_from_json((__pyv_5)),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        for value in fields.values() {
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        for value in fields.values().cloned().collect::<Vec<_>>() {
+            __xlate_assert_not_in(
+                __XlatePyVal::Str(("逮捕中").to_string()),
+                __xlate_py_from_json(&(value)),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_next_step_still_shows_for_starter(&mut self) {
@@ -6093,7 +6111,7 @@ impl MoneyPanelPrisonDedupTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("スターター").to_string()),
             match &(embed.description) {
-                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6202,8 +6220,8 @@ impl EconomyPanelTrimTest {
             __XlatePyVal::List(
                 (labels)
                     .iter()
-                    .map(|__pyv_5| {
-                        let _ = (__pyv_5);
+                    .map(|__pyv_9| {
+                        let _ = (__pyv_9);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6216,8 +6234,8 @@ impl EconomyPanelTrimTest {
             __XlatePyVal::List(
                 (labels)
                     .iter()
-                    .map(|__pyv_7| {
-                        let _ = (__pyv_7);
+                    .map(|__pyv_11| {
+                        let _ = (__pyv_11);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6244,7 +6262,7 @@ impl EconomyPanelTrimTest {
         let mut embed = _steal_embed(cog, 1);
         {
             let __v = match &(embed.description) {
-                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -6282,7 +6300,7 @@ impl EconomyPanelTrimTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("罰金").to_string()),
             match &(_steal_rules_embed().description) {
-                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -6300,8 +6318,8 @@ impl EconomyPanelTrimTest {
             __XlatePyVal::List(
                 (labels)
                     .iter()
-                    .map(|__pyv_13| {
-                        let _ = (__pyv_13);
+                    .map(|__pyv_17| {
+                        let _ = (__pyv_17);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6324,8 +6342,8 @@ impl EconomyPanelTrimTest {
                 __XlatePyVal::List(
                     (labels)
                         .iter()
-                        .map(|__pyv_15| {
-                            let _ = (__pyv_15);
+                        .map(|__pyv_19| {
+                            let _ = (__pyv_19);
                             __XlatePyVal::Null
                         })
                         .collect(),
@@ -6358,9 +6376,27 @@ impl EconomyPanelTrimTest {
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("あと約30分").to_string()),
+            __xlate_py_from_json(
+                &(fields
+                    .get("発動中の効果")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("時間）").to_string()),
+            __xlate_py_from_json(
+                &(fields
+                    .get("発動中の効果")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }

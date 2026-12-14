@@ -6229,7 +6229,7 @@ impl GenreListTest {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct _FakeResponse {
     pub done: bool,
     pub modal: Option<Value>,
@@ -6268,7 +6268,7 @@ impl _FakeResponse {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct _FakeInteraction {
     pub guild: __XlateNamespace,
     pub guild_id: i64,

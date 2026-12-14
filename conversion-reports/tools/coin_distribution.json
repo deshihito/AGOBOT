@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 406,
  "full": 363,
- "partial": 38,
+ "partial": 39,
  "unsupported": [
   {
    "src": "tools/coin_distribution.py:97:20",
@@ -29,12 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tools/coin_distribution.py:118:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   }
  ],
  "partial_notes": [

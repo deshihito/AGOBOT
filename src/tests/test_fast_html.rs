@@ -9214,7 +9214,7 @@ impl _FakeChannel {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct _FakeMessage {
     pub author: _FakeUser,
     pub channel: _FakeChannel,
@@ -9253,7 +9253,7 @@ impl _FakeMessage {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct _FakeInteraction {
     pub user: _FakeUser,
     pub channel: _FakeChannel,
@@ -9882,7 +9882,7 @@ pub fn _find_button(
     __xlate_raise("LookupError", format!("{}", name));
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct _ButtonInteraction {
     pub user: _FakeUser,
     pub response: __XlateMock,

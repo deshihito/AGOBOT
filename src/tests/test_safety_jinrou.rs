@@ -10968,8 +10968,20 @@ impl RecruitCapTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((25) as i128),
+            __XlatePyVal::List(
+                (game
+                    .players
+                    .iter()
+                    .map(|p| ((*p).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone())
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -10999,7 +11011,7 @@ impl RecruitCapTest {
                 vec![__XlatePyVal::List(
                     (game.players)
                         .iter()
-                        .map(|__pyv_30| __xlate_py_from_json((__pyv_30)))
+                        .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
                         .collect(),
                 )],
             ),
@@ -11213,7 +11225,7 @@ impl SetupRolesTest {
             __XlatePyVal::List(
                 (self.game.excluded_roles)
                     .iter()
-                    .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
+                    .map(|__pyv_34| __xlate_py_from_json((__pyv_34)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -11731,8 +11743,8 @@ impl AssignRolesSystemRandomTest {
                     .map(|p| ((*p).id).clone())
                     .collect::<std::collections::HashSet<_>>())
                 .iter()
-                .map(|__pyv_35| match (__pyv_35) {
-                    Some(__pyv_36) => __xlate_py_from_json((__pyv_36)),
+                .map(|__pyv_37| match (__pyv_37) {
+                    Some(__pyv_38) => __xlate_py_from_json((__pyv_38)),
                     None => __XlatePyVal::Null,
                 })
                 .collect(),
@@ -11772,7 +11784,7 @@ impl AssignRolesSystemRandomTest {
                 vec![__XlatePyVal::List(
                     (wolves)
                         .iter()
-                        .map(|__pyv_39| __xlate_py_from_json((__pyv_39)))
+                        .map(|__pyv_41| __xlate_py_from_json((__pyv_41)))
                         .collect(),
                 )],
             ),
