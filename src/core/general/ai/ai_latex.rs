@@ -913,6 +913,7 @@ impl Drop for __XlateRLockGuard { fn drop(&mut self) { self.lock.release(); } }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
+    named: std::collections::HashMap<String, String>,
     start: i64,
     end: i64,
 }
@@ -923,6 +924,12 @@ impl __XlateMatch {
             .cloned()
             .flatten()
             .unwrap_or_default()
+    }
+    fn group_name(&self, __name: &str) -> Option<String> {
+        self.named.get(__name).cloned()
+    }
+    fn groupdict(&self) -> std::collections::HashMap<String, String> {
+        self.named.clone()
     }
     fn groups(&self) -> Vec<String> {
         self.groups
@@ -963,15 +970,33 @@ impl __XlatePattern {
         } else {
             self.re.captures(__text)?
         };
-        let __whole = __caps.get(0)?;
+        Some(self.__build_match(__text, &__caps))
+    }
+    fn __build_match(&self, __text: &str, __caps: &regex::Captures) -> __XlateMatch {
+        let __whole = __caps.get(0).unwrap();
         let __groups: Vec<Option<String>> = (0..__caps.len())
             .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
             .collect();
-        Some(__XlateMatch {
+        let mut __named = std::collections::HashMap::new();
+        for __opt_name in self.re.capture_names() {
+            if let Some(__name) = __opt_name {
+                if let Some(__m) = __caps.name(__name) {
+                    __named.insert(__name.to_string(), __m.as_str().to_string());
+                }
+            }
+        }
+        __XlateMatch {
             groups: __groups,
+            named: __named,
             start: __text[..__whole.start()].chars().count() as i64,
             end: __text[..__whole.end()].chars().count() as i64,
-        })
+        }
+    }
+    fn finditer(&self, __text: &str) -> Vec<__XlateMatch> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| self.__build_match(__text, &__c))
+            .collect()
     }
     fn search(&self, __text: &str) -> Option<__XlateMatch> {
         self.__captures(__text, false, false)
@@ -1051,6 +1076,67 @@ impl __XlatePattern {
             }
         }
         self.re.replace_all(__text, __translated.as_str()).into_owned()
+    }
+    fn sub_n(&self, __repl: &str, __text: &str, __count: i64) -> String {
+        if __count <= 0 {
+            return self.sub(__repl, __text);
+        }
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re.replacen(__text, __count as usize, __translated.as_str()).into_owned()
+    }
+    fn sub_fn<F: FnMut(&__XlateMatch) -> String>(&self, mut __f: F, __text: &str) -> String {
+        self.re
+            .replace_all(__text, |__caps: &regex::Captures| {
+                let __m = self.__build_match(__text, __caps);
+                __f(&__m)
+            })
+            .into_owned()
+    }
+    fn sub_fn_n<F: FnMut(&__XlateMatch) -> String>(&self, mut __f: F, __text: &str, __count: i64) -> String {
+        if __count <= 0 {
+            return self.sub_fn(__f, __text);
+        }
+        self.re
+            .replacen(__text, __count as usize, |__caps: &regex::Captures| {
+                let __m = self.__build_match(__text, __caps);
+                __f(&__m)
+            })
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -1224,7 +1310,7 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
     for (pattern, repl) in __data__PREPARE_SUBS() {
         s = pattern.sub(&repl, &s);
     }
-    s = __data__TEXT_RE().sub(&|m| format!("{}{}", format!("{}{}", "\\text{", m.group(1).replace(" ", "\\ ")), "}"), &s);
+    s = __data__TEXT_RE().sub_fn(|m: &__XlateMatch| format!("{}{}", format!("{}{}", "\\text{", m.group(1).replace(" ", "\\ ")), "}"), &s);
     s = __XlatePattern::new(&"\\\\begin\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}|\\\\end\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}").sub(&"", &s);
     s = s.replace("&", " ");
     let mut rows = __data__ROW_SPLIT_RE().split(&s).iter().map(|r| (*r).trim().to_string()).collect::<Vec<_>>();
@@ -1403,25 +1489,43 @@ pub fn _script(kind: String, mut body: String) -> String {
     if ((body).chars().count() as i64) == 1 { format!("{}{}", kind, body) } else { format!("{}({})", kind, body) }
 }
 
-// UNIMPLEMENTED: function `_command` has unannotated parameter(s): match (core/general/ai/ai_latex.py:237:0)
+pub fn _command(r#match: __XlateMatch) -> String {
+    let mut name = r#match.group(1);
+    if _GREEK.iter().any(|(__k, _)| *__k == name.as_str()) {
+        return _GREEK.iter().find(|(__k, _)| *__k == name).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name))).to_string();
+    }
+    if _SYMBOLS.iter().any(|(__k, _)| *__k == name.as_str()) {
+        return _SYMBOLS.iter().find(|(__k, _)| *__k == name).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name))).to_string();
+    }
+    if __data__FUNCS().contains(&name) {
+        return name;
+    }
+    if std::collections::HashSet::from([",".to_string(), ";".to_string(), ":".to_string(), "!".to_string(), " ".to_string()]).contains(&name) {
+        return (if name.as_str() != "!" { (" ").to_string() } else { "".to_string() }).to_string();
+    }
+    if name.as_str() == "|" {
+        return "‖".to_string();
+    }
+    r#match.group(0)
+}
 
 pub fn to_unicode(src: String) -> Option<String> {
     let mut s = src.trim().to_string();
     s = s.replace("\\{", "\0L").replace("\\}", "\0R").replace("\\$", "$").replace("\\%", "%").replace("\\&", "&");
     s = __XlatePattern::new(&"\\\\(?:left|right)\\s*\\.").sub(&"", &s);
     s = __XlatePattern::new(&"\\\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle)[lrm]?(?![a-zA-Z])").sub(&"", &s);
-    s = __data__BB_RE().sub(&|m| (m.group(1).into_iter().map(|c| _BLACKBOARD.iter().find(|(__k, _)| *__k == c).map(|(_, __v)| *__v).unwrap_or(c))).collect::<Vec<_>>().join(""), &s);
+    s = __data__BB_RE().sub_fn(|m: &__XlateMatch| (m.group(1).chars().map(|__c| __c.to_string()).map(|c| _BLACKBOARD.iter().find(|(__k, _)| *__k == c.as_str()).map(|(_, __v)| *__v).unwrap_or(c))).collect::<Vec<_>>().join(""), &s);
     for _ in 0..6 {
         let mut before = s;
         s = __data__WRAP_RE().sub(&"\\1", &s);
-        s = __data__SQRT_RE().sub(&|m| format!("{}{}", "√", _paren(m.group(1))), &s);
-        s = __data__FRAC_RE().sub(&|m| format!("{}/{}", _paren(m.group(1)), _paren(m.group(2))), &s);
+        s = __data__SQRT_RE().sub_fn(|m: &__XlateMatch| format!("{}{}", "√", _paren(m.group(1))), &s);
+        s = __data__FRAC_RE().sub_fn(|m: &__XlateMatch| format!("{}/{}", _paren(m.group(1)), _paren(m.group(2))), &s);
         if s == before {
             break;
         }
     }
-    s = __data__CMD_RE().sub(&_command, &s);
-    s = __data__SCRIPT_RE().sub(&|m| _script(m.group(1), m.group(2)), &s);
+    s = __data__CMD_RE().sub_fn(|__m: &__XlateMatch| _command(__m.clone()), &s);
+    s = __data__SCRIPT_RE().sub_fn(|m: &__XlateMatch| _script(m.group(1), m.group(2)), &s);
     s = s.replace("{", "").replace("}", "");
     s = s.replace("\0L", "{").replace("\0R", "}");
     if s.contains("\\") {
@@ -1492,13 +1596,13 @@ pub async fn _process(answer: String) -> LatexResult {
             continue;
         }
         let mut pos = 0;
-        for m in __data__MATH_RE().finditer(segment) {
+        for m in __data__MATH_RE().finditer(&segment) {
             if m.start() > pos {
                 parts.push(__xlate_slice_str(&segment, Some(pos as i64), Some(m.start() as i64), None));
             }
-            let mut body = (m.group("d1") || m.group("d2") || m.group("d3") || m.group("i1") || m.group("i2") || !("").is_empty());
-            let mut display = (m.group("d1") || m.group("d2") || m.group("d3"));
-            parts.push(_Formula::new(body.strip(), display, "".to_string()));
+            let mut body = { let __v = (m.group_name("d1")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (m.group_name("d2")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (m.group_name("d3")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (m.group_name("i1")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (m.group_name("i2")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } } } } } } } } } };
+            let mut display = ({ let __v = (m.group_name("d1")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { { let __v = (m.group_name("d2")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { m.group_name("d3") } } } }).as_ref().is_some_and(|__x| !__x.is_empty());
+            parts.push(_Formula::new(body.trim().to_string(), display, "".to_string()));
             pos = m.end();
         }
         if pos < ((segment).chars().count() as i64) {

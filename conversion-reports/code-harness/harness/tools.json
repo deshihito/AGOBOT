@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 1338,
-  "full": 1220,
+  "full": 1221,
   "partial": 69,
   "unsupported": [
     {
@@ -53,12 +53,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `relative_to` has no rule"
-    },
-    {
-      "src": "code-harness/harness/tools.py:159:21",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `replace` has no rule"
     },
     {
       "src": "code-harness/harness/tools.py:168:8",

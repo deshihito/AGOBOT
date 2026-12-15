@@ -340,6 +340,7 @@ impl __XlateLogger {
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
+    named: std::collections::HashMap<String, String>,
     start: i64,
     end: i64,
 }
@@ -350,6 +351,12 @@ impl __XlateMatch {
             .cloned()
             .flatten()
             .unwrap_or_default()
+    }
+    fn group_name(&self, __name: &str) -> Option<String> {
+        self.named.get(__name).cloned()
+    }
+    fn groupdict(&self) -> std::collections::HashMap<String, String> {
+        self.named.clone()
     }
     fn groups(&self) -> Vec<String> {
         self.groups
@@ -390,15 +397,33 @@ impl __XlatePattern {
         } else {
             self.re.captures(__text)?
         };
-        let __whole = __caps.get(0)?;
+        Some(self.__build_match(__text, &__caps))
+    }
+    fn __build_match(&self, __text: &str, __caps: &regex::Captures) -> __XlateMatch {
+        let __whole = __caps.get(0).unwrap();
         let __groups: Vec<Option<String>> = (0..__caps.len())
             .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
             .collect();
-        Some(__XlateMatch {
+        let mut __named = std::collections::HashMap::new();
+        for __opt_name in self.re.capture_names() {
+            if let Some(__name) = __opt_name {
+                if let Some(__m) = __caps.name(__name) {
+                    __named.insert(__name.to_string(), __m.as_str().to_string());
+                }
+            }
+        }
+        __XlateMatch {
             groups: __groups,
+            named: __named,
             start: __text[..__whole.start()].chars().count() as i64,
             end: __text[..__whole.end()].chars().count() as i64,
-        })
+        }
+    }
+    fn finditer(&self, __text: &str) -> Vec<__XlateMatch> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| self.__build_match(__text, &__c))
+            .collect()
     }
     fn search(&self, __text: &str) -> Option<__XlateMatch> {
         self.__captures(__text, false, false)
@@ -478,6 +503,67 @@ impl __XlatePattern {
             }
         }
         self.re.replace_all(__text, __translated.as_str()).into_owned()
+    }
+    fn sub_n(&self, __repl: &str, __text: &str, __count: i64) -> String {
+        if __count <= 0 {
+            return self.sub(__repl, __text);
+        }
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re.replacen(__text, __count as usize, __translated.as_str()).into_owned()
+    }
+    fn sub_fn<F: FnMut(&__XlateMatch) -> String>(&self, mut __f: F, __text: &str) -> String {
+        self.re
+            .replace_all(__text, |__caps: &regex::Captures| {
+                let __m = self.__build_match(__text, __caps);
+                __f(&__m)
+            })
+            .into_owned()
+    }
+    fn sub_fn_n<F: FnMut(&__XlateMatch) -> String>(&self, mut __f: F, __text: &str, __count: i64) -> String {
+        if __count <= 0 {
+            return self.sub_fn(__f, __text);
+        }
+        self.re
+            .replacen(__text, __count as usize, |__caps: &regex::Captures| {
+                let __m = self.__build_match(__text, __caps);
+                __f(&__m)
+            })
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -2415,8 +2501,8 @@ pub fn auth_settings(guild_id: i64) -> Value {
 
 pub fn sanitize_webhook_name(name: Option<String>) -> String {
     let mut text = { let __v = (name).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }.trim().to_string();
-    text = __XlatePattern::new(&"(?i)discord").sub(&|m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), &text);
-    text = __XlatePattern::new(&"(?i)clyde").sub(&|m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), &text);
+    text = __XlatePattern::new(&"(?i)discord").sub_fn(|m: &__XlateMatch| format!("{}{}", format!("{}{}", __xlate_slice_str(&m.group(0), None, Some(4 as i64), None), "​"), __xlate_slice_str(&m.group(0), Some(4 as i64), None, None)), &text);
+    text = __XlatePattern::new(&"(?i)clyde").sub_fn(|m: &__XlateMatch| format!("{}{}", format!("{}{}", __xlate_slice_str(&m.group(0), None, Some(3 as i64), None), "​"), __xlate_slice_str(&m.group(0), Some(3 as i64), None, None)), &text);
     if { let __in_lhs = text.to_lowercase(); let __in_t = ("everyone".to_string(), "here".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
         text = format!("{}さん", text);
     }

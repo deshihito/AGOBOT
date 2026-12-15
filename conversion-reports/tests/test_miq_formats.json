@@ -2,9 +2,9 @@
   "source": "tests/test_miq_formats.py",
   "from": "python",
   "to": "rust",
-  "total": 3292,
-  "full": 3061,
-  "partial": 125,
+  "total": 3297,
+  "full": 3065,
+  "partial": 127,
   "unsupported": [
     {
       "src": "tests/test_miq_formats.py:34:4",
@@ -317,12 +317,6 @@
       "node": "Function",
       "rule": "py-stdlib-unittest",
       "reason": "method `_dark_pixels` has unannotated parameter `img`"
-    },
-    {
-      "src": "tests/test_miq_formats.py:948:16",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     },
     {
       "src": "tests/test_miq_formats.py:957:12",

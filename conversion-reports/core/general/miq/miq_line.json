@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 1515,
-  "full": 1338,
-  "partial": 82,
+  "full": 1346,
+  "partial": 84,
   "unsupported": [
     {
       "src": "core/general/miq/miq_line.py:6:0",
@@ -349,48 +349,6 @@
       "reason": "function `miq_collect_line_chain` has unannotated parameter(s): message, channel_resolver"
     },
     {
-      "src": "core/general/miq/miq_line.py:851:13",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `finditer` has no rule"
-    },
-    {
-      "src": "core/general/miq/miq_line.py:852:11",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `start` has no rule"
-    },
-    {
-      "src": "core/general/miq/miq_line.py:853:61",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `start` has no rule"
-    },
-    {
-      "src": "core/general/miq/miq_line.py:854:18",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/miq/miq_line.py:857:54",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/miq/miq_line.py:859:57",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/miq/miq_line.py:860:14",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `end` has no rule"
-    },
-    {
       "src": "core/general/miq/miq_line.py:876:15",
       "node": "Call",
       "rule": null,
@@ -473,24 +431,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `replace` has no rule"
-    },
-    {
-      "src": "core/general/miq/miq_line.py:932:17",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `finditer` has no rule"
-    },
-    {
-      "src": "core/general/miq/miq_line.py:933:22",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/miq/miq_line.py:935:31",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
     },
     {
       "src": "core/general/miq/miq_line.py:936:41",

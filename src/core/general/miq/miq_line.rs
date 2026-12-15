@@ -1060,6 +1060,12 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 struct __XlateMt19937 { mt: [u32; 624], index: usize }
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
@@ -2979,6 +2985,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
+    named: std::collections::HashMap<String, String>,
     start: i64,
     end: i64,
 }
@@ -2989,6 +2996,12 @@ impl __XlateMatch {
             .cloned()
             .flatten()
             .unwrap_or_default()
+    }
+    fn group_name(&self, __name: &str) -> Option<String> {
+        self.named.get(__name).cloned()
+    }
+    fn groupdict(&self) -> std::collections::HashMap<String, String> {
+        self.named.clone()
     }
     fn groups(&self) -> Vec<String> {
         self.groups
@@ -3029,15 +3042,33 @@ impl __XlatePattern {
         } else {
             self.re.captures(__text)?
         };
-        let __whole = __caps.get(0)?;
+        Some(self.__build_match(__text, &__caps))
+    }
+    fn __build_match(&self, __text: &str, __caps: &regex::Captures) -> __XlateMatch {
+        let __whole = __caps.get(0).unwrap();
         let __groups: Vec<Option<String>> = (0..__caps.len())
             .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
             .collect();
-        Some(__XlateMatch {
+        let mut __named = std::collections::HashMap::new();
+        for __opt_name in self.re.capture_names() {
+            if let Some(__name) = __opt_name {
+                if let Some(__m) = __caps.name(__name) {
+                    __named.insert(__name.to_string(), __m.as_str().to_string());
+                }
+            }
+        }
+        __XlateMatch {
             groups: __groups,
+            named: __named,
             start: __text[..__whole.start()].chars().count() as i64,
             end: __text[..__whole.end()].chars().count() as i64,
-        })
+        }
+    }
+    fn finditer(&self, __text: &str) -> Vec<__XlateMatch> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| self.__build_match(__text, &__c))
+            .collect()
     }
     fn search(&self, __text: &str) -> Option<__XlateMatch> {
         self.__captures(__text, false, false)
@@ -3117,6 +3148,67 @@ impl __XlatePattern {
             }
         }
         self.re.replace_all(__text, __translated.as_str()).into_owned()
+    }
+    fn sub_n(&self, __repl: &str, __text: &str, __count: i64) -> String {
+        if __count <= 0 {
+            return self.sub(__repl, __text);
+        }
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re.replacen(__text, __count as usize, __translated.as_str()).into_owned()
+    }
+    fn sub_fn<F: FnMut(&__XlateMatch) -> String>(&self, mut __f: F, __text: &str) -> String {
+        self.re
+            .replace_all(__text, |__caps: &regex::Captures| {
+                let __m = self.__build_match(__text, __caps);
+                __f(&__m)
+            })
+            .into_owned()
+    }
+    fn sub_fn_n<F: FnMut(&__XlateMatch) -> String>(&self, mut __f: F, __text: &str, __count: i64) -> String {
+        if __count <= 0 {
+            return self.sub_fn(__f, __text);
+        }
+        self.re
+            .replacen(__text, __count as usize, |__caps: &regex::Captures| {
+                let __m = self.__build_match(__text, __caps);
+                __f(&__m)
+            })
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -3474,11 +3566,11 @@ pub fn _miq_line_split_segments(mut raw: String, emoji_images: &Value) -> Vec<Va
     raw = { let __v = (raw).clone(); if !(__v).is_empty() { __v } else { "".to_string() } };
     let mut segments: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut pos = 0;
-    for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(raw) {
+    for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(&raw) {
         if m.start() > pos {
             segments.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&(__xlate_slice_str(&raw, Some(pos as i64), Some(m.start() as i64), None))).unwrap())].into_iter().collect()));
         }
-        let mut eid = ((m.group(3)) as i64);
+        let mut eid = __xlate_parse_int(&m.group(3));
         let mut img = (__get(&{ let __v = (emoji_images).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, eid)).clone();
         if __truthy(&(img)) {
             segments.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("emoji")).unwrap()), (("name").to_string(), serde_json::to_value(&(m.group(2))).unwrap()), (("image").to_string(), (img).clone())].into_iter().collect()));
@@ -3675,10 +3767,10 @@ impl MiqLineMixin {
         }
         raw = serde_json::to_value(&(__XlatePattern::new(&"<@&?\\d+>").sub(&"", &raw))).unwrap();
         raw = serde_json::to_value(&(__XlatePattern::new(&"<#\\d+>").sub(&"", &raw))).unwrap();
-        for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(raw) {
-            let mut eid = ((m.group(3)) as i64);
+        for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(&raw) {
+            let mut eid = __xlate_parse_int(&m.group(3));
             if __xlate_value_compare("not-in", &serde_json::to_value(&(eid)).unwrap(), &emoji_cache) {
-                let mut ext = if m.group(1) { "gif" } else { "png" };
+                let mut ext = if !(m.group(1)).is_empty() { "gif" } else { "png" };
                 emoji_cache[eid] = serde_json::to_value(&((self._meme_fetch_url_image(format!("https://cdn.discordapp.com/emojis/{}.{}?size=64", eid, ext), limit)).await)).unwrap();
             }
         }
