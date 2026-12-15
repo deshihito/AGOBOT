@@ -3,57 +3,9 @@
   "from": "python",
   "to": "rust",
   "total": 351,
-  "full": 281,
+  "full": 289,
   "partial": 29,
   "unsupported": [
-    {
-      "src": "core/support/auth/cog.py:32:44",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/support/auth/cog.py:32:44",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "core/support/auth/cog.py:32:72",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/support/auth/cog.py:32:72",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "core/support/auth/cog.py:33:42",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/support/auth/cog.py:33:42",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "core/support/auth/cog.py:33:70",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/support/auth/cog.py:33:70",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
     {
       "src": "core/support/auth/cog.py:40:0",
       "node": "Function",

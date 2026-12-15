@@ -11069,7 +11069,7 @@ impl MiqBundledOnlyRenderTest {
         __xlate_assert_true(__XlatePyVal::List((fonts).iter().map(|__pyv_219| { let __pyt_220 = (__pyv_219); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_220.0).to_string()), __XlatePyVal::Str((&__pyt_220.1).to_string()), match (&__pyt_220.2) { Some(__pyv_221) => __XlatePyVal::Str((__pyv_221).to_string()), None => __XlatePyVal::Null }]) }).collect()), self.__base.long_message, None);
         for (_key, _label, path) in fonts {
             if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+                __xlate_assert_true(__XlatePyVal::Bool(((std::path::PathBuf::from(path.clone().unwrap())).starts_with(&std::path::PathBuf::from(ROOT)))), self.__base.long_message, None);
             }
         }
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese(((__xlate_index(&(fonts), 0 as i64)).2).unwrap()))), self.__base.long_message, None);

@@ -2,8 +2,8 @@
   "source": "core/general/commentgacha/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 417,
-  "full": 355,
+  "total": 415,
+  "full": 357,
   "partial": 52,
   "unsupported": [
     {
@@ -23,30 +23,6 @@
       "node": "AsyncFor",
       "rule": null,
       "reason": "statement AsyncFor is not supported in v1"
-    },
-    {
-      "src": "core/general/commentgacha/cog.py:160:31",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/commentgacha/cog.py:163:33",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/commentgacha/cog.py:166:29",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/commentgacha/cog.py:169:34",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
     },
     {
       "src": "core/general/commentgacha/cog.py:187:17",

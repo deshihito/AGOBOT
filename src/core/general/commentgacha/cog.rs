@@ -1042,6 +1042,12 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 struct __XlateMt19937 { mt: [u32; 624], index: usize }
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
@@ -2054,6 +2060,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
+    named: std::collections::HashMap<String, String>,
     start: i64,
     end: i64,
 }
@@ -2064,6 +2071,12 @@ impl __XlateMatch {
             .cloned()
             .flatten()
             .unwrap_or_default()
+    }
+    fn group_name(&self, __name: &str) -> Option<String> {
+        self.named.get(__name).cloned()
+    }
+    fn groupdict(&self) -> std::collections::HashMap<String, String> {
+        self.named.clone()
     }
     fn groups(&self) -> Vec<String> {
         self.groups
@@ -2104,15 +2117,33 @@ impl __XlatePattern {
         } else {
             self.re.captures(__text)?
         };
-        let __whole = __caps.get(0)?;
+        Some(self.__build_match(__text, &__caps))
+    }
+    fn __build_match(&self, __text: &str, __caps: &regex::Captures) -> __XlateMatch {
+        let __whole = __caps.get(0).unwrap();
         let __groups: Vec<Option<String>> = (0..__caps.len())
             .map(|__i| __caps.get(__i).map(|__m| __m.as_str().to_string()))
             .collect();
-        Some(__XlateMatch {
+        let mut __named = std::collections::HashMap::new();
+        for __opt_name in self.re.capture_names() {
+            if let Some(__name) = __opt_name {
+                if let Some(__m) = __caps.name(__name) {
+                    __named.insert(__name.to_string(), __m.as_str().to_string());
+                }
+            }
+        }
+        __XlateMatch {
             groups: __groups,
+            named: __named,
             start: __text[..__whole.start()].chars().count() as i64,
             end: __text[..__whole.end()].chars().count() as i64,
-        })
+        }
+    }
+    fn finditer(&self, __text: &str) -> Vec<__XlateMatch> {
+        self.re
+            .captures_iter(__text)
+            .map(|__c| self.__build_match(__text, &__c))
+            .collect()
     }
     fn search(&self, __text: &str) -> Option<__XlateMatch> {
         self.__captures(__text, false, false)
@@ -2192,6 +2223,67 @@ impl __XlatePattern {
             }
         }
         self.re.replace_all(__text, __translated.as_str()).into_owned()
+    }
+    fn sub_n(&self, __repl: &str, __text: &str, __count: i64) -> String {
+        if __count <= 0 {
+            return self.sub(__repl, __text);
+        }
+        let mut __translated = String::new();
+        let mut __chars = __repl.chars().peekable();
+        while let Some(__c) = __chars.next() {
+            if __c == '\\' {
+                match __chars.peek() {
+                    Some(__d) if __d.is_ascii_digit() => {
+                        __translated.push('$');
+                        __translated.push(__chars.next().unwrap());
+                    }
+                    Some('g') => {
+                        __chars.next();
+                        if __chars.peek() == Some(&'<') {
+                            __chars.next();
+                            __translated.push('$');
+                            while let Some(__n) = __chars.next() {
+                                if __n == '>' {
+                                    break;
+                                }
+                                __translated.push(__n);
+                            }
+                        } else {
+                            __translated.push_str("$$g");
+                        }
+                    }
+                    Some('\\') => {
+                        __chars.next();
+                        __translated.push_str("$$");
+                    }
+                    _ => __translated.push_str("$$"),
+                }
+            } else if __c == '$' {
+                __translated.push_str("$$");
+            } else {
+                __translated.push(__c);
+            }
+        }
+        self.re.replacen(__text, __count as usize, __translated.as_str()).into_owned()
+    }
+    fn sub_fn<F: FnMut(&__XlateMatch) -> String>(&self, mut __f: F, __text: &str) -> String {
+        self.re
+            .replace_all(__text, |__caps: &regex::Captures| {
+                let __m = self.__build_match(__text, __caps);
+                __f(&__m)
+            })
+            .into_owned()
+    }
+    fn sub_fn_n<F: FnMut(&__XlateMatch) -> String>(&self, mut __f: F, __text: &str, __count: i64) -> String {
+        if __count <= 0 {
+            return self.sub_fn(__f, __text);
+        }
+        self.re
+            .replacen(__text, __count as usize, |__caps: &regex::Captures| {
+                let __m = self.__build_match(__text, __caps);
+                __f(&__m)
+            })
+            .into_owned()
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
@@ -4160,22 +4252,22 @@ pub fn _neutralize_mentions(mut content: String, source: &Value) -> String {
     }
     let mut users = { let __v = ({ let __v = (source.get("mentions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|m| (m.get("id").cloned().unwrap_or(serde_json::Value::Null), m)).collect::<std::collections::HashMap<_, _>>();
     let mut roles = { let __v = ({ let __v = (source.get("role_mentions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|r| (r.get("id").cloned().unwrap_or(serde_json::Value::Null), r)).collect::<std::collections::HashMap<_, _>>();
-    let mut user_sub = |r#match: Match| -> String {
-        let mut member = users.get(&((r#match.group(1)) as i64)).cloned();
+    let mut user_sub = |r#match: __XlateMatch| -> String {
+        let mut member = users.get(&__xlate_parse_int(&r#match.group(1))).cloned();
         if member.is_some() {
             return format!("@{}", __str_of(&member.clone().unwrap().get("display_name").cloned().unwrap_or(serde_json::Value::Null)));
         }
         format!("<@{}{}>", _ZERO_WIDTH, r#match.group(1))
     };
-    let mut role_sub = |r#match: Match| -> String {
-        let mut role = roles.get(&((r#match.group(1)) as i64)).cloned();
+    let mut role_sub = |r#match: __XlateMatch| -> String {
+        let mut role = roles.get(&__xlate_parse_int(&r#match.group(1))).cloned();
         if role.is_some() {
             return format!("@{}", __str_of(&role.clone().unwrap().get("name").cloned().unwrap_or(serde_json::Value::Null)));
         }
         format!("<@&{}{}>", _ZERO_WIDTH, r#match.group(1))
     };
-    content = __data__USER_MENTION_RE().sub(&user_sub, &content);
-    content = __data__ROLE_MENTION_RE().sub(&role_sub, &content);
+    content = __data__USER_MENTION_RE().sub_fn(|__m: &__XlateMatch| user_sub(__m.clone()), &content);
+    content = __data__ROLE_MENTION_RE().sub_fn(|__m: &__XlateMatch| role_sub(__m.clone()), &content);
     content.replace("@everyone", &format!("@{}everyone", _ZERO_WIDTH)).replace("@here", &format!("@{}here", _ZERO_WIDTH))
 }
 

@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 3760,
-  "full": 3485,
+  "full": 3488,
   "partial": 152,
   "unsupported": [
     {
@@ -485,24 +485,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `isascii` has no rule"
-    },
-    {
-      "src": "core/support/server_assist/features/luna_ai.py:1249:51",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/support/server_assist/features/luna_ai.py:1250:43",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/support/server_assist/features/luna_ai.py:1250:62",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
     },
     {
       "src": "core/support/server_assist/features/luna_ai.py:1269:7",

@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 366,
-  "full": 297,
-  "partial": 30,
+  "full": 301,
+  "partial": 32,
   "unsupported": [
     {
       "src": "tests/test_emoji_component_guard.py:15:0",
@@ -61,24 +61,6 @@
       "reason": "isinstance target/class is not statically known"
     },
     {
-      "src": "tests/test_emoji_component_guard.py:75:33",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `finditer` has no rule"
-    },
-    {
-      "src": "tests/test_emoji_component_guard.py:76:27",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "tests/test_emoji_component_guard.py:79:37",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
       "src": "tests/test_emoji_component_guard.py:80:16",
       "node": "Call",
       "rule": null,
@@ -101,24 +83,6 @@
       "node": "Call",
       "rule": null,
       "reason": "unknown function `id` (no rule; not defined in this module)"
-    },
-    {
-      "src": "tests/test_emoji_component_guard.py:83:25",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `finditer` has no rule"
-    },
-    {
-      "src": "tests/test_emoji_component_guard.py:84:19",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "tests/test_emoji_component_guard.py:87:29",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
     },
     {
       "src": "tests/test_emoji_component_guard.py:88:11",

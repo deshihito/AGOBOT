@@ -19,7 +19,7 @@
 ## 変換元
 
 - deshihito/BOT main、コミット `efb87c4` の Python ファイル全 922 本。
-- 変換エンジン：deshihito/code-xlate main `41be096`（PR #56 マージ済み）、
+- 変換エンジン：deshihito/code-xlate main `bbafd00`（PR #58 マージ済み）、
   Rust コア版 `xlate 4.5.0` の `convert-project`（プロジェクト一括変換。
   プロジェクト内 import は mod ツリーへ解決される）。
 
@@ -42,7 +42,7 @@
 - 人手・生成による足場は `Cargo.toml`（エンジン生成）、本 README、
   `CONVERSION.md`、`.gitignore` のみ。
 
-## 整形とビルドの到達点（実測、2026-12-14）
+## 整形とビルドの到達点（実測、2026-12-15）
 
 - 変換率 **96.30%**（340,540 / 353,616 ノード）、未対応 **13,076** 件（LLM 穴埋め 0）。PR #55（batch40）でプロジェクト内 re-export 追跡・ネストタプル反復/添字強制・`Enum` サブクラス・`for` タプル分解を追加。
 - rustfmt：929 ファイル全て整形完了（失敗 0）。

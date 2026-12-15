@@ -2,22 +2,10 @@
   "source": "core/general/ai/ai_latex.py",
   "from": "python",
   "to": "rust",
-  "total": 1158,
-  "full": 1029,
-  "partial": 85,
+  "total": 1209,
+  "full": 1100,
+  "partial": 87,
   "unsupported": [
-    {
-      "src": "core/general/ai/ai_latex.py:121:43",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:121:43",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `replace` has no rule"
-    },
     {
       "src": "core/general/ai/ai_latex.py:140:8",
       "node": "Import",
@@ -43,130 +31,10 @@
       "reason": "`with` context manager is unsupported"
     },
     {
-      "src": "core/general/ai/ai_latex.py:237:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `_command` has unannotated parameter(s): match"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:258:68",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:262:50",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:263:45",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:263:66",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:267:41",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:267:53",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
       "src": "core/general/ai/ai_latex.py:290:4",
       "node": "AnnAssign",
       "rule": "py-type-unsupported",
       "reason": "annotated assignment `parts` has an unsupported type annotation"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:298:17",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `finditer` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:299:15",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `start` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:300:41",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `start` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:301:19",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:301:36",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:301:53",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:301:70",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:301:87",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:302:27",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:302:44",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:302:61",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `group` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:303:34",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
-      "src": "core/general/ai/ai_latex.py:304:18",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `end` has no rule"
     },
     {
       "src": "core/general/ai/ai_latex.py:310:15",
@@ -613,6 +481,12 @@
       "node": "Call",
       "rule": "py-import-stdlib",
       "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+    },
+    {
+      "src": "core/general/ai/ai_latex.py:245:15",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
     },
     {
       "src": "core/general/ai/ai_latex.py:282:8",
