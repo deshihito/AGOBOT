@@ -1027,6 +1027,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
@@ -1585,6 +1597,26 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+    }
+}
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
         0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -2137,7 +2169,7 @@ pub fn _clean_state(raw: &Value) -> Value {
             if (__xlate_value_compare("is-not", &(__get(&entry, "leader")).clone(), &{ let _ = (()); serde_json::Value::Null }) && __truthy(&(members))) {
                 let mut total = (__get(&entry, "total_points")).clone();
                 let mut announced = (__get(&entry, "level_announced")).clone();
-                state["clans"][(format!("{}", clan_id)).as_str()] = serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&entry, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }))).unwrap()), (("leader").to_string(), serde_json::to_value(&(__str_of(&(entry).get("leader").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "leader"))).clone()))).unwrap()), (("created_at").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&entry, "created_at")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }))).unwrap()), (("members").to_string(), (members).clone()), (("total_points").to_string(), serde_json::to_value(&(if (((total.is_boolean() || total.is_i64() || total.is_u64())) && { let __v = &(total); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { (({ let __v = &(total); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) as i64) } else { members.as_object().unwrap().values().map(|m| (m).get("points").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points"))).clone()).sum::<i64>() })).unwrap()), (("stats").to_string(), serde_json::to_value(&(_clean_stats(__get(&entry, "stats")))).unwrap()), (("invite_code").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&entry, "invite_code")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }))).unwrap()), (("level_announced").to_string(), serde_json::to_value(&(if (((announced.is_boolean() || announced.is_i64() || announced.is_u64())) && { let __v = &(announced); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { serde_json::to_value(&((({ let __v = &(announced); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) as i64))).unwrap() } else { serde_json::to_value(&(1)).unwrap() })).unwrap())].into_iter().collect());
+                state["clans"][(format!("{}", clan_id)).as_str()] = serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&entry, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }))).unwrap()), (("leader").to_string(), serde_json::to_value(&(__str_of(&(entry).get("leader").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "leader"))).clone()))).unwrap()), (("created_at").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&entry, "created_at")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }))).unwrap()), (("members").to_string(), (members).clone()), (("total_points").to_string(), serde_json::to_value(&(if (((total.is_boolean() || total.is_i64() || total.is_u64())) && { let __v = &(total); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { (({ let __v = &(total); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) as i64) } else { members.as_object().unwrap().values().map(|m| __xlate_val_to_i64(&((m).get("points").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points"))).clone()))).sum::<i64>() })).unwrap()), (("stats").to_string(), serde_json::to_value(&(_clean_stats(__get(&entry, "stats")))).unwrap()), (("invite_code").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&entry, "invite_code")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }))).unwrap()), (("level_announced").to_string(), serde_json::to_value(&(if (((announced.is_boolean() || announced.is_i64() || announced.is_u64())) && { let __v = &(announced); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { serde_json::to_value(&((({ let __v = &(announced); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) as i64))).unwrap() } else { serde_json::to_value(&(1)).unwrap() })).unwrap())].into_iter().collect());
             }
         }
     }

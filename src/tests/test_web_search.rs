@@ -5277,7 +5277,7 @@ impl ChunkedContent {
     pub fn __xlate_placeholder() -> Self { Self { _chunks: None } }
     pub fn new(chunks: Value) -> Self {
         let mut __this = Self { _chunks: None };
-        __this._chunks = Some(serde_json::to_value(&(({ let __v = (chunks); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
+        __this._chunks = Some(serde_json::to_value(&(({ let __v = &(chunks); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this
     }
     pub async fn read(&mut self, n: i64) -> Vec<u8> {
@@ -5299,7 +5299,7 @@ impl FakeSession {
     pub fn __xlate_placeholder() -> Self { Self { _responses: None, requested: Vec::new() } }
     pub fn new(responses: Value) -> Self {
         let mut __this = Self { _responses: None, requested: Vec::new() };
-        __this._responses = Some(serde_json::to_value(&(({ let __v = (responses); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
+        __this._responses = Some(serde_json::to_value(&(({ let __v = &(responses); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this.requested = Vec::<serde_json::Value>::new();
         __this
     }

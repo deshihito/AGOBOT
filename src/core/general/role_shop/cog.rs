@@ -2229,7 +2229,7 @@ pub const SHOP_FILENAME: &str = "role_shop.png";
 pub fn role_shop_rows(snapshot: &Value) -> Vec<crate::core::economy_image::PanelRow> {
     let mut grants = (snapshot).get("grants").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "grants"))).clone();
     let mut rows: Vec<PanelRow> = Vec::new();
-    for product in { let __v = ((snapshot).get("products").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "products"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for product in { let __v = &((snapshot).get("products").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "products"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let mut sub = ("").to_string();
         let mut until = (__get(&grants, ((product).get("role_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_id"))).clone()).as_str().unwrap_or(""))).clone();
         if __xlate_value_compare("is-not", &until, &{ let _ = (()); serde_json::Value::Null }) {

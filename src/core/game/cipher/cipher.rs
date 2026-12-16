@@ -1988,7 +1988,7 @@ pub const MAX_ROUNDS: i64 = 8;
 pub const LOSE_TOKENS: i64 = 2;
 
 pub fn code_label(code: &Value) -> String {
-    ({ let __v = (code); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|d| __str_of(&d))).collect::<Vec<_>>().join("-")
+    ({ let __v = &(code); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|d| __str_of(&d))).collect::<Vec<_>>().join("-")
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -2089,7 +2089,7 @@ impl CipherGame {
         if (__xlate_value_compare("!=", &serde_json::to_value(&(self.team_of(user_id))).unwrap(), &serde_json::to_value(&(team)).unwrap()) || __xlate_value_compare("in", &serde_json::to_value(&(team)).unwrap(), &self.decodes)) {
             return false;
         }
-        code = Some(serde_json::to_value(&({ let __v = ((code).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|d| __xlate_val_to_i64(&d)).collect::<Vec<_>>())).unwrap());
+        code = Some(serde_json::to_value(&({ let __v = &((code).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|d| __xlate_val_to_i64(&d)).collect::<Vec<_>>())).unwrap());
         if __xlate_value_compare("not-in", &code.clone().unwrap(), &serde_json::to_value(&(ALL_CODES)).unwrap()) {
             return false;
         }
@@ -2154,7 +2154,7 @@ impl CipherGame {
     pub fn hints_by_slot(&mut self, team: i64) -> HashMap<i64, Vec<String>> {
         let mut slots: HashMap<i64, Vec<String>> = HashMap::from([(1, Vec::<String>::new()), (2, Vec::<String>::new()), (3, Vec::<String>::new()), (4, Vec::<String>::new())]);
         for entry in (self.history).get(&team).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", team))).clone() {
-            for (digit, hint) in { let __v = ((entry).get("code").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "code"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip({ let __v = ((entry).get("hints").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hints"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
+            for (digit, hint) in { let __v = &((entry).get("code").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "code"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip({ let __v = &((entry).get("hints").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hints"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
                 (slots).get(&digit).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", digit))).clone().push(__str_of(&(hint.clone())));
             }
         }

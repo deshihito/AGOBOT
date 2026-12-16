@@ -6929,7 +6929,7 @@ impl ChessPageTurnTest {
         g.selected = Some(serde_json::to_value(&((4, 3))).unwrap());
         let mut destinations = queen_destinations(g.board);
         let mut labels = destinations.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, dest) = __comp_item.clone(); Some((move_label(i), dest)) }).collect::<Vec<_>>();
-        let mut board_before = { let __v = ((g.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| __xlate_slice_value(&row, None, None, None)).collect::<Vec<_>>();
+        let mut board_before = { let __v = &((g.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| __xlate_slice_value(&row, None, None, None)).collect::<Vec<_>>();
         let mut interaction = self.make_interaction();
         (cog.handle_select(interaction, g, labels, "destination".to_string(), PAGE_NEXT_VALUE, 0)).await;
         __xlate_assert_false(__XlatePyVal::Bool((g.acted)), self.__base.long_message, None);

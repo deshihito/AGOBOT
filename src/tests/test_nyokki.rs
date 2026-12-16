@@ -6553,7 +6553,7 @@ pub fn types_of(events: Vec<Value>) -> Vec<Value> {
 }
 
 pub fn make_session(players: &Value, cpus: HashSet<i64>, seed: i64, start: f64) -> crate::core::game::nyokki::nyokki::NyokkiSession {
-    let mut session = NyokkiSession::new(serde_json::to_value(&({ let __v = (players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap(), serde_json::to_value(&(cpus)).unwrap(), Some(__XlateRandom::new_seeded(seed)));
+    let mut session = NyokkiSession::new(serde_json::to_value(&({ let __v = &(players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap(), serde_json::to_value(&(cpus)).unwrap(), Some(__XlateRandom::new_seeded(seed)));
     session.start_round(start);
     session
 }
@@ -6638,7 +6638,7 @@ impl SessionResolutionTest {
         __errs
     }
     pub fn test_first_declaration_escapes_after_grace(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         __xlate_assert_eq(__XlatePyVal::List((types_of(s.declare(1, 1, 0.0))).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("first").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((s.tick(GRACE_SECONDS - 0.1)).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((types_of(s.tick(GRACE_SECONDS))).iter().map(|__pyv_11| __xlate_py_from_json((__pyv_11))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("escape").to_string())]), self.__base.long_message, None);
@@ -6646,7 +6646,7 @@ impl SessionResolutionTest {
         __xlate_assert_eq(__XlatePyVal::Int(((s.target)) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub fn test_collision_within_grace(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 1, 0.0);
         let mut events = s.declare(2, 1, GRACE_SECONDS - 0.5);
         __xlate_assert_eq(__XlatePyVal::List((types_of(events)).iter().map(|__pyv_15| __xlate_py_from_json((__pyv_15))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("collision").to_string()), __XlatePyVal::Str(("round_end").to_string())]), self.__base.long_message, None);
@@ -6656,7 +6656,7 @@ impl SessionResolutionTest {
         __xlate_assert_false(__XlatePyVal::Bool((s.finished)), self.__base.long_message, None);
     }
     pub fn test_same_number_after_grace_is_wrong_number(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 1, 0.0);
         s.tick(GRACE_SECONDS);
         let mut events = s.declare(2, 1, GRACE_SECONDS + 0.5);
@@ -6667,7 +6667,7 @@ impl SessionResolutionTest {
         __xlate_assert_true(__XlatePyVal::Bool((s.round_over)), self.__base.long_message, None);
     }
     pub fn test_wrong_number_out_and_round_continues(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         __xlate_assert_eq(__XlatePyVal::List((types_of(s.declare(1, 9, 0.0))).iter().map(|__pyv_33| __xlate_py_from_json((__pyv_33))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("wrong_number").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(match &(s.outs) { Some(__pyv_36) => __xlate_py_from_json((__pyv_36)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((s.round_over)), self.__base.long_message, None);
@@ -6677,7 +6677,7 @@ impl SessionResolutionTest {
         __xlate_assert_eq(__xlate_py_subscript(match &(s.outs) { Some(__pyv_41) => __xlate_py_from_json((__pyv_41)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn test_last_one_out_two_players(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 1, 0.0);
         let mut events = s.tick(GRACE_SECONDS);
         __xlate_assert_eq(__XlatePyVal::List((types_of(events)).iter().map(|__pyv_43| __xlate_py_from_json((__pyv_43))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("escape").to_string()), __XlatePyVal::Str(("last_one_out").to_string()), __XlatePyVal::Str(("round_end").to_string())]), self.__base.long_message, None);
@@ -6685,7 +6685,7 @@ impl SessionResolutionTest {
         __xlate_assert_true(__XlatePyVal::Bool((s.round_over)), self.__base.long_message, None);
     }
     pub fn test_window_extends_once_then_forced_end(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         __xlate_assert_eq(__XlatePyVal::List((types_of(s.tick(WINDOW_SECONDS))).iter().map(|__pyv_48| __xlate_py_from_json((__pyv_48))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("extended").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((s.tick(WINDOW_SECONDS * 2.0 - 0.1)).iter().map(|__pyv_50| __xlate_py_from_json((__pyv_50))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         let mut events = s.tick(WINDOW_SECONDS * 2.0);
@@ -6693,14 +6693,14 @@ impl SessionResolutionTest {
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List((((s.outs).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|v| __xlate_value_compare("==", &v, &serde_json::to_value(&(0)).unwrap()))).collect::<Vec<_>>()).iter().map(|__pyv_55| __XlatePyVal::Bool(*(__pyv_55))).collect())]), self.__base.long_message, None);
     }
     pub fn test_extension_resets_for_next_target(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 1, WINDOW_SECONDS - 1.0);
         s.tick(WINDOW_SECONDS - 1.0 + GRACE_SECONDS);
         let mut events = s.tick(WINDOW_SECONDS - 1.0 + GRACE_SECONDS + WINDOW_SECONDS);
         __xlate_assert_eq(__XlatePyVal::List((types_of(events)).iter().map(|__pyv_57| __xlate_py_from_json((__pyv_57))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("extended").to_string())]), self.__base.long_message, None);
     }
     pub fn test_ignored_declarations(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 1, 0.0);
         s.tick(GRACE_SECONDS);
         __xlate_assert_eq(__XlatePyVal::List((s.declare(1, 2, 3.0)).iter().map(|__pyv_59| __xlate_py_from_json((__pyv_59))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
@@ -6711,14 +6711,14 @@ impl SessionResolutionTest {
         __xlate_assert_eq(__XlatePyVal::List((s.declare(3, 2, 99.0)).iter().map(|__pyv_65| __xlate_py_from_json((__pyv_65))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_pending_users_own_declarations_ignored(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 1, 0.0);
         __xlate_assert_eq(__XlatePyVal::List((s.declare(1, 1, 0.5)).iter().map(|__pyv_67| __xlate_py_from_json((__pyv_67))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((s.declare(1, 2, 0.5)).iter().map(|__pyv_69| __xlate_py_from_json((__pyv_69))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(match &(s.outs) { Some(__pyv_72) => __xlate_py_from_json((__pyv_72)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
     }
     pub fn test_wrong_during_grace_then_escape_and_last_one(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 1, 0.0);
         let mut events = s.declare(2, 7, 0.5);
         __xlate_assert_eq(__XlatePyVal::List((types_of(events)).iter().map(|__pyv_74| __xlate_py_from_json((__pyv_74))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("wrong_number").to_string())]), self.__base.long_message, None);
@@ -6762,7 +6762,7 @@ impl MatchOutcomeTest {
         __errs
     }
     pub fn test_full_match_champion(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 1, 0.0);
         s.declare(2, 1, 0.5);
         __xlate_assert_true(__XlatePyVal::Bool((s.round_over)), self.__base.long_message, None);
@@ -6784,7 +6784,7 @@ impl MatchOutcomeTest {
         __xlate_assert_false(__XlatePyVal::Bool((s.draw)), self.__base.long_message, None);
     }
     pub fn test_draw_when_all_reach_three_together(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 1, 0.0);
         s.declare(2, 1, 0.5);
         s.start_round(100.0);
@@ -6805,7 +6805,7 @@ impl MatchOutcomeTest {
         __xlate_assert_in(__XlatePyVal::Str(("forced_end").to_string()), __XlatePyVal::List((types_of(events)).iter().map(|__pyv_100| __xlate_py_from_json((__pyv_100))).collect()), self.__base.long_message, None);
     }
     pub fn test_round_limit_fewest_outs_wins(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         s.declare(1, 9, 0.0);
         s.declare(2, 1, 0.5);
         s.tick(0.5 + GRACE_SECONDS);
@@ -6818,7 +6818,7 @@ impl MatchOutcomeTest {
         __xlate_assert_false(__XlatePyVal::Bool((s.draw)), self.__base.long_message, None);
     }
     pub fn test_round_limit_joint_champions(&mut self) {
-        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
+        let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), std::collections::HashSet::new(), 1, 0.0);
         for r in 2..MAX_ROUNDS + 1 {
             self._silent_round(s, ((r) as f64) * 100.0);
         }

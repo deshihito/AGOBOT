@@ -3275,7 +3275,7 @@ pub fn _normalized_votes(entry: &Value, count: i64) -> Vec<Vec<i64>> {
         if ((raw.is_array()) && index < ((raw.as_array().unwrap().clone()).len() as i64) && ({ let __v = &(__xlate_index(&(raw.as_array().unwrap().clone()), index as i64)); (__v.is_array()) })) {
             users = __xlate_index(&(raw.as_array().unwrap().clone()), index as i64);
         }
-        votes.push({ let __v = (users); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|user| ((user.is_boolean() || user.is_i64() || user.is_u64()))).map(|user| __xlate_val_to_i64(&user)).collect::<Vec<_>>());
+        votes.push({ let __v = &(users); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|user| ((user.is_boolean() || user.is_i64() || user.is_u64()))).map(|user| __xlate_val_to_i64(&user)).collect::<Vec<_>>());
     }
     votes
 }
@@ -3290,7 +3290,7 @@ pub fn _bar(count: i64, maximum: i64) -> String {
 }
 
 pub fn build_embed(entry: &Value) -> __XlateEmbed {
-    let mut options = { let __v = ({ let __v = (__get(&entry, "options")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+    let mut options = { let __v = &({ let __v = (__get(&entry, "options")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     let mut votes = _normalized_votes(entry, ((options).len() as i64));
     let mut maximum = votes.iter().cloned().map(|users| ((users).len() as i64)).reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| 0);
     let mut total = (({ let mut __out: std::collections::HashSet<_> = std::collections::HashSet::new(); for users in votes.iter() { for user in (*users).iter() { __out.insert((*user)); }} __out }).len() as i64);
@@ -3349,7 +3349,7 @@ impl PollVoteSelect {
         __this.cog = cog.clone();
         let mut options: Vec<__XlateSelectOption> = Vec::<__XlateSelectOption>::new();
         if entry.is_some() {
-            for (index, label) in __xlate_slice_vec(&{ let __v = ({ let __v = (__get(&entry.clone().unwrap(), "options")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(MAX_OPTIONS as i64), None).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+            for (index, label) in __xlate_slice_vec(&{ let __v = &({ let __v = (__get(&entry.clone().unwrap(), "options")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(MAX_OPTIONS as i64), None).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
                 options.push(__XlateSelectOption::new(__xlate_slice_str(&format!("{}. {}", index + 1, __str_of(&label)), None, Some(100 as i64), None), format!("{}", index), None, None, false));
             }
         }

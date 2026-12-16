@@ -1519,7 +1519,7 @@ pub fn pagerank(edges: HashMap<i64, HashMap<i64, i64>>, damping: f64, tol: f64, 
     let mut rank = nodes.iter().map(|u| ((*u), __truediv(1.0, ((n) as f64)))).collect::<std::collections::HashMap<_, _>>();
     let mut base = __truediv(1.0 - damping, ((n) as f64));
     for _ in 0..max_iter {
-        let mut dangling = nodes.iter().filter(|u| out_weight[(((**u)) as i64) as usize] == 0).map(|u| (rank).get(&(*u)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u)))).clone()).sum::<i64>();
+        let mut dangling = nodes.iter().filter(|u| out_weight[(((**u)) as i64) as usize] == 0).map(|u| (rank).get(&(*u)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u)))).clone()).sum::<f64>();
         let mut new = nodes.iter().map(|v| ((*v), base + __truediv(damping * dangling, ((n) as f64)))).collect::<std::collections::HashMap<_, _>>();
         for u in nodes {
             let mut weight = out_weight[((u) as i64) as usize];
@@ -1531,7 +1531,7 @@ pub fn pagerank(edges: HashMap<i64, HashMap<i64, i64>>, damping: f64, tol: f64, 
                 { let __v = share * w; let __slot = new.get_mut(&v).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
         }
-        let mut delta = nodes.iter().map(|v| ((new).get(&(*v)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v)))).clone() - (rank).get(&(*v)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v)))).clone()).abs()).sum::<i64>();
+        let mut delta = nodes.iter().map(|v| ((new).get(&(*v)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v)))).clone() - (rank).get(&(*v)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*v)))).clone()).abs()).sum::<f64>();
         rank = new;
         if delta < tol {
             break;

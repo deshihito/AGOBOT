@@ -2005,7 +2005,7 @@ pub fn _process_rss_mb() -> Option<i64> {
 }
 
 pub fn collect_snapshot(bot: &Value, started_at: Option<__XlateDatetime>, now: Option<__XlateDatetime>) -> Value {
-    let mut guilds = { let __v = ({ let __v = (bot.get("guilds").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+    let mut guilds = { let __v = &({ let __v = (bot.get("guilds").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     let mut member_count = guilds.iter().map(|guild| _as_count(&(guild.get("member_count").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap())))).sum::<i64>();
     let mut cached_member_count = 0;
     for guild in guilds {

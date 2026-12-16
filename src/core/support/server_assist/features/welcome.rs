@@ -1758,7 +1758,7 @@ impl __XlateSelectOption {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1899,7 +1899,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1944,7 +1944,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -2014,7 +2014,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -2080,7 +2080,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -4305,12 +4305,12 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
     let mut px = |v: f64| -> i64 {
         ((__xlate_round_f64(v * ((S) as f64), None) as i64) as i64)
     };
-    let mut bg = { let mut __star_14: Vec<serde_json::Value> = Vec::new(); __star_14.extend({ let __v = ((palette).get("bg").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bg"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_14.push(serde_json::to_value(&(255)).unwrap()); __star_14 };
-    let mut ink = { let mut __star_15: Vec<serde_json::Value> = Vec::new(); __star_15.extend({ let __v = ((palette).get("ink").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ink"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_15.push(serde_json::to_value(&(255)).unwrap()); __star_15 };
-    let mut mute = { let mut __star_16: Vec<serde_json::Value> = Vec::new(); __star_16.extend({ let __v = ((palette).get("mute").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mute"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_16.push(serde_json::to_value(&(255)).unwrap()); __star_16 };
-    let mut accent = { let mut __star_17: Vec<serde_json::Value> = Vec::new(); __star_17.extend({ let __v = ((palette).get("accent").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "accent"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_17.push(serde_json::to_value(&(255)).unwrap()); __star_17 };
-    let mut ring = { let mut __star_18: Vec<serde_json::Value> = Vec::new(); __star_18.extend({ let __v = ((palette).get("ring").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ring"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_18.push(serde_json::to_value(&(255)).unwrap()); __star_18 };
-    let mut line = { let mut __star_19: Vec<serde_json::Value> = Vec::new(); __star_19.extend({ let __v = ((palette).get("line").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "line"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_19.push(serde_json::to_value(&(255)).unwrap()); __star_19 };
+    let mut bg = { let mut __star_14: Vec<serde_json::Value> = Vec::new(); __star_14.extend({ let __v = &((palette).get("bg").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bg"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_14.push(serde_json::to_value(&(255)).unwrap()); __star_14 };
+    let mut ink = { let mut __star_15: Vec<serde_json::Value> = Vec::new(); __star_15.extend({ let __v = &((palette).get("ink").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ink"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_15.push(serde_json::to_value(&(255)).unwrap()); __star_15 };
+    let mut mute = { let mut __star_16: Vec<serde_json::Value> = Vec::new(); __star_16.extend({ let __v = &((palette).get("mute").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mute"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_16.push(serde_json::to_value(&(255)).unwrap()); __star_16 };
+    let mut accent = { let mut __star_17: Vec<serde_json::Value> = Vec::new(); __star_17.extend({ let __v = &((palette).get("accent").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "accent"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_17.push(serde_json::to_value(&(255)).unwrap()); __star_17 };
+    let mut ring = { let mut __star_18: Vec<serde_json::Value> = Vec::new(); __star_18.extend({ let __v = &((palette).get("ring").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ring"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_18.push(serde_json::to_value(&(255)).unwrap()); __star_18 };
+    let mut line = { let mut __star_19: Vec<serde_json::Value> = Vec::new(); __star_19.extend({ let __v = &((palette).get("line").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "line"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_19.push(serde_json::to_value(&(255)).unwrap()); __star_19 };
     let mut img = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     let mut d = __XlateImageDraw { img: (img).clone() };
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");

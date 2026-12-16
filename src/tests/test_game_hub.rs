@@ -1021,7 +1021,7 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1162,7 +1162,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1207,7 +1207,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -1277,7 +1277,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -1343,7 +1343,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -6462,7 +6462,7 @@ impl GameHubTest {
         self.daifugo = Some(serde_json::to_value(&(self.bot.add(crate::core::game::daifugo::cog::Daifugo::new(self.bot)))).unwrap());
     }
     pub async fn open_hub(&mut self) -> crate::tests::game_fakes::FakeMessage {
-        let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         ((self.hub).as_ref().and_then(|__v| __v.get("game")).cloned().unwrap_or(serde_json::Value::Null).callback(self.hub, inter)).await;
         let mut sent = inter.followup.sent[((0) as i64) as usize];
         let mut panel = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { sent.view.panel } else { sent.view };
@@ -6486,7 +6486,7 @@ impl GameHubTest {
                 for heading in { let __t = ((("## 概要").to_string(), ("## 人数").to_string(), ("## 所要時間").to_string(), ("## 遊び方").to_string(), ("## コマンド").to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
                     __xlate_assert_in(__XlatePyVal::Str((heading).to_string()), __xlate_py_subscript(__xlate_py_from_json((guide)), __XlatePyVal::Str(("guide").to_string())), self.__base.long_message, None);
                 }
-                for command in { let __v = ((guide).get("commands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+                for command in { let __v = &((guide).get("commands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                     __xlate_assert_in(__XlatePyVal::Str((format!("`{}`", __str_of(&command))).to_string()), __xlate_py_subscript(__xlate_py_from_json((guide)), __XlatePyVal::Str(("guide").to_string())), self.__base.long_message, None);
                 }
                 __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Str((crate::core::game::hub::game_guides::guide_for_discord(game_id.to_string(), 4096)).to_string())]), __XlatePyVal::Int(((4096)) as i128), "less_equal", self.__base.long_message, None);
@@ -6503,12 +6503,12 @@ impl GameHubTest {
         for (i, _chunk) in crate::core::game::hub::cog::game_select_pages({ None }).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             view.page = serde_json::to_value(&(i)).unwrap();
             view.refresh();
-            let mut select = { let __v = ((view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+            let mut select = { let __v = &((view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
             __xlate_assert_cmp(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(select.get("options").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
-            for option in { let __v = (select.get("options").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            for option in { let __v = &(select.get("options").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 __xlate_assert_true(__xlate_py_method(__xlate_py_from_json(&(option.get("label").cloned().unwrap_or(serde_json::Value::Null))), "startswith", vec![__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone())), __xlate_py_from_json(&(option.get("value").cloned().unwrap_or(serde_json::Value::Null)))), __XlatePyVal::Str(("name").to_string()))]), self.__base.long_message, None);
             }
-            seen.extend({ let __v = (select.get("options").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|o| o.get("value").cloned().unwrap_or(serde_json::Value::Null)));
+            seen.extend({ let __v = &(select.get("options").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|o| o.get("value").cloned().unwrap_or(serde_json::Value::Null)));
         }
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         for g in (GAME_ORDER).iter().cloned() {
@@ -6524,16 +6524,16 @@ impl GameHubTest {
                 let mut message = (self.open_detail(game_id)).await;
                 __xlate_assert_eq(__xlate_py_from_json(&((message.embed()).as_ref().and_then(|__v| __v.get("title")).cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone())), __XlatePyVal::Str((game_id).to_string())), __XlatePyVal::Str(("name").to_string())), self.__base.long_message, None);
                 __xlate_assert_is_instance(match &(message.view) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, &["GameDetailView"], false, self.__base.long_message, None);
-                let mut labels = { let __v = ((message.view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c.get("label").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>();
+                let mut labels = { let __v = &((message.view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c.get("label").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>();
                 __xlate_assert_eq(__XlatePyVal::List((labels).iter().map(|__pyv_18| __xlate_py_from_json((__pyv_18))).collect()), __xlate_py_binop("+", __xlate_py_binop("+", __xlate_py_binop("+", __xlate_py_binop("+", __XlatePyVal::List(vec![__XlatePyVal::Str(("ルール").to_string()), __XlatePyVal::Str(("募集する").to_string())]), if __xlate_py_truthy(&({ let __pyb_30 = __XlatePyVal::Bool({ let __pyc_26 = __XlatePyVal::Str((game_id).to_string()); let __pyc_29 = __XlatePyVal::Set((crate::core::game::hub::cog::__data_RANKED_GAMES()).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect()); __xlate_py_compare("in", &__pyc_26, &__pyc_29) }); if __xlate_py_truthy(&__pyb_30) { __pyb_30 } else { __XlatePyVal::Bool((crate::core::game::hub::party_ranking::is_ranked(game_id.to_string()))) } })) { __XlatePyVal::List(vec![__XlatePyVal::Str(("ランキング").to_string())]) } else { __XlatePyVal::List(vec![]) }), if __xlate_py_truthy(&(__XlatePyVal::Bool({ let __pyc_31 = __XlatePyVal::Str((game_id).to_string()); let __pyc_32 = __XlatePyVal::Str(("jinrou").to_string()); __xlate_py_compare("==", &__pyc_31, &__pyc_32) }))) { __XlatePyVal::List(vec![__XlatePyVal::Str(("レート").to_string())]) } else { __XlatePyVal::List(vec![]) }), if __xlate_py_truthy(&(__XlatePyVal::Bool({ let __pyc_33 = __XlatePyVal::Str((game_id).to_string()); let __pyc_34 = __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("jinrou").to_string()), __XlatePyVal::Str(("uno").to_string())]); __xlate_py_compare("in", &__pyc_33, &__pyc_34) }))) { __XlatePyVal::List(vec![__XlatePyVal::Str(("ゲームを終了").to_string())]) } else { __XlatePyVal::List(vec![]) }), __XlatePyVal::List(vec![__XlatePyVal::Str(("戻る").to_string())])), self.__base.long_message, None);
-                let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+                let mut inter = FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
                 (press(message.view, "rules", inter)).await;
                 let mut rules = inter.response.sent[((0) as i64) as usize];
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
                 embed_size_ok(self, rules.embed);
                 let mut back = FakeMessage::new(serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-                (press(message.view, "back", FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(back)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
+                (press(message.view, "back", FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(back)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
                 let mut back_panel = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { Some((back.view).as_ref().and_then(|__v| __v.get("panel")).cloned().unwrap_or(serde_json::Value::Null)) } else { back.view };
                 __xlate_assert_is_instance(match &(back_panel) { Some(__pyv_36) => __xlate_py_from_json((__pyv_36)), None => __XlatePyVal::Null }, &["GameHubView"], false, self.__base.long_message, None);
             }).await;
@@ -6543,16 +6543,16 @@ impl GameHubTest {
     pub async fn test_global_mode_only_on_jinrou(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
             let mut message = (self.open_detail(game_id)).await;
-            let mut selects = { let __v = ((message.view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
+            let mut selects = { let __v = &((message.view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
             __xlate_assert_eq(__xlate_py_builtin("bool", vec![__XlatePyVal::List((selects).iter().map(|__pyv_39| __xlate_py_from_json((__pyv_39))).collect())]), __XlatePyVal::Bool({ let __pyc_40 = __XlatePyVal::Str((game_id).to_string()); let __pyc_41 = __XlatePyVal::Str(("jinrou").to_string()); __xlate_py_compare("==", &__pyc_40, &__pyc_41) }), self.__base.long_message, Some(format!("{}", game_id)));
         }
     }
     pub async fn test_recruit_jinrou_global_from_hub(&mut self) {
         let mut message = (self.open_detail("jinrou")).await;
-        let mut mode = { let __v = ((message.view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        (choose(mode, "global", FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
+        let mut mode = { let __v = &((message.view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        (choose(mode, "global", FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
         __xlate_assert_eq(__xlate_py_from_json(&((message.view).as_ref().and_then(|__v| __v.get("jinrou_mode")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("global").to_string()), self.__base.long_message, None);
-        let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(message.view, "recruit", inter)).await;
         __xlate_assert_in(__XlatePyVal::Str(("global").to_string()), __xlate_py_from_json(&((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_from_json(&(((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)).get("global").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "global"))).clone().get("is_global").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
@@ -6560,23 +6560,23 @@ impl GameHubTest {
     pub async fn test_end_and_rating_buttons_only_where_needed(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
             let mut message = (self.open_detail(game_id)).await;
-            let mut ids = { let __v = ((message.view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| { let __v = (c.get("callback").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { c.get("label").cloned().unwrap_or(serde_json::Value::Null) } else { __v } }).collect::<std::collections::HashSet<_>>();
+            let mut ids = { let __v = &((message.view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| { let __v = (c.get("callback").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { c.get("label").cloned().unwrap_or(serde_json::Value::Null) } else { __v } }).collect::<std::collections::HashSet<_>>();
             __xlate_assert_eq(__XlatePyVal::Bool({ let __pyc_44 = __XlatePyVal::Str(("ゲームを終了").to_string()); let __pyc_49 = __XlatePyVal::Set((ids).iter().map(|__pyv_47| match (__pyv_47) { Some(__pyv_48) => __xlate_py_from_json((__pyv_48)), None => __XlatePyVal::Null }).collect()); __xlate_py_compare("in", &__pyc_44, &__pyc_49) }), __XlatePyVal::Bool({ let __pyc_50 = __XlatePyVal::Str((game_id).to_string()); let __pyc_51 = __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("jinrou").to_string()), __XlatePyVal::Str(("uno").to_string())]); __xlate_py_compare("in", &__pyc_50, &__pyc_51) }), self.__base.long_message, Some(format!("{}", game_id)));
             __xlate_assert_eq(__XlatePyVal::Bool({ let __pyc_54 = __XlatePyVal::Str(("レート").to_string()); let __pyc_59 = __XlatePyVal::Set((ids).iter().map(|__pyv_57| match (__pyv_57) { Some(__pyv_58) => __xlate_py_from_json((__pyv_58)), None => __XlatePyVal::Null }).collect()); __xlate_py_compare("in", &__pyc_54, &__pyc_59) }), __XlatePyVal::Bool({ let __pyc_60 = __XlatePyVal::Str((game_id).to_string()); let __pyc_61 = __XlatePyVal::Str(("jinrou").to_string()); __xlate_py_compare("==", &__pyc_60, &__pyc_61) }), self.__base.long_message, Some(format!("{}", game_id)));
         }
     }
     pub async fn test_jinrou_end_button_stops_game(&mut self) {
         let mut message = (self.open_detail("jinrou")).await;
-        (press(message.view, "recruit", FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+        (press(message.view, "recruit", FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         let mut g = { let __v = &((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (self.channel.id) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_true(__xlate_py_from_json(&(g.get("is_running").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
-        let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(message.view, "end_game", inter)).await;
         __xlate_assert_false(__xlate_py_from_json(&(g.get("is_running").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
     }
     pub async fn start_jinrou_for_end(&mut self) -> (crate::tests::game_fakes::FakeMessage, Value) {
         let mut message = (self.open_detail("jinrou")).await;
-        (press(message.view, "recruit", FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+        (press(message.view, "recruit", FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         let mut g = { let __v = &((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (self.channel.id) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         (message, g)
     }
@@ -6596,7 +6596,7 @@ impl GameHubTest {
                 } else {
                     user.guild_permissions = __XlatePermissions::new(0i64).with_flags(vec![("manage_guild", true)]);
                 }
-                (press(message.view, "end_game", FakeInteraction::new(user, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+                (press(message.view, "end_game", FakeInteraction::new(serde_json::to_value(&(user)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
                 __xlate_assert_false(__xlate_py_from_json(&(g.get("is_running").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
                 g.is_running = serde_json::to_value(&(false)).unwrap();
                 ((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)).as_object_mut().unwrap().shift_remove(&self.channel.id).unwrap_or(serde_json::to_value(&(())).unwrap());
@@ -6606,14 +6606,14 @@ impl GameHubTest {
     }
     pub async fn test_jinrou_end_refused_for_outsider(&mut self) {
         let (mut message, mut g) = (self.start_jinrou_for_end()).await;
-        let mut inter = FakeInteraction::new(self.plain_member(77), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(serde_json::to_value(&(self.plain_member(77))).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(message.view, "end_game", inter)).await;
         __xlate_assert_true(__xlate_py_from_json(&(g.get("is_running").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_uno_end_button_needs_member(&mut self) {
         let mut message = (self.open_detail("uno")).await;
-        (press(message.view, "end_game", FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+        (press(message.view, "end_game", FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         __xlate_assert_not_in(match &(self.channel.id) { Some(__pyv_65) => __xlate_py_from_json((__pyv_65)), None => __XlatePyVal::Null }, __xlate_py_from_json(&((self.uno).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
     }
     pub async fn test_guess_and_flash_open_forms(&mut self) {
@@ -6623,7 +6623,7 @@ impl GameHubTest {
     }
     pub async fn test_recruit_jinrou_opens_local_setup(&mut self) {
         let mut message = (self.open_detail("jinrou")).await;
-        let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(message.view, "recruit", inter)).await;
         let mut sent = inter.response.sent[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -6647,8 +6647,8 @@ impl GameHubTest {
     pub async fn test_recruit_wordwolf_with_selected_list(&mut self) {
         let mut message = (self.open_detail("wordwolf")).await;
         let mut view = message.view;
-        let mut wordlist = { let __v = ((view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        (choose(wordlist, "genshin", FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
+        let mut wordlist = { let __v = &((view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        (choose(wordlist, "genshin", FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
         __xlate_assert_eq(__xlate_py_from_json(&((view).as_ref().and_then(|__v| __v.get("wordlist")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("genshin").to_string()), self.__base.long_message, None);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_game_hub.py:286:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -6666,7 +6666,7 @@ impl GameHubTest {
     pub async fn test_missing_cog_is_reported(&mut self) {
         __xlate_value_delete(&mut self.bot.cogs, &serde_json::to_value(&("Uno")).unwrap());
         let mut message = (self.open_detail("uno")).await;
-        let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(message.view, "recruit", inter)).await;
         __xlate_assert_in(__XlatePyVal::Str(("現在利用できません").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_79| __XlatePyVal::Str((__pyv_79).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }

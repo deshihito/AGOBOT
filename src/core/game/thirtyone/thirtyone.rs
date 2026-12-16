@@ -1273,7 +1273,7 @@ impl ThirtyOneGame {
     pub fn __xlate_placeholder() -> Self { Self { players: None, alive: None, total: 0i64, turn_index: None, eliminated: Vec::new(), last_said: Vec::new(), finished: false, winner: None } }
     pub fn new(player_ids: Value) -> Self {
         let mut __this = Self { players: None, alive: None, total: 0i64, turn_index: None, eliminated: Vec::new(), last_said: Vec::new(), finished: false, winner: None };
-        let mut ids = { let __v = (player_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+        let mut ids = { let __v = &(player_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         if !({ let __cmp_0 = ((ids).len() as i64); (2 <= __cmp_0) && (__cmp_0 <= 8) }) {
             __xlate_raise("ValueError", format!("{}", "31ゲームは2〜8人です"));
         }

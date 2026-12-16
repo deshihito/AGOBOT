@@ -1686,7 +1686,7 @@ impl __XlateImageDraw {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1827,7 +1827,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1872,7 +1872,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -1942,7 +1942,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -2008,7 +2008,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -2666,7 +2666,7 @@ pub fn render_wirecut_board(players: Vec<Value>, remaining: i64, fuse_left: i64,
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         y += label_h;
         let mut x = PAD;
-        for (i, slot) in { let __v = ((player).get("slots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+        for (i, slot) in { let __v = &((player).get("slots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             if __xlate_value_compare("==", &{ let __v = &(slot); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, &serde_json::to_value(&("cut")).unwrap()) {
                 let (mut color, mut main, mut main_fill) = (WIRE_CUT, __str_of(&{ let __v = &(slot); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }), (20, 20, 20));
             } else {
@@ -2685,7 +2685,7 @@ pub fn render_wirecut_board(players: Vec<Value>, remaining: i64, fuse_left: i64,
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             _centered(draw, x + __floordiv(tile, 2), y + __floordiv(tile, 2) + 3, main, main_font, main_fill);
             if (__xlate_value_compare("==", &{ let __v = &(slot); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, &serde_json::to_value(&("hidden")).unwrap()) && __len(&slot) > 2 && __truthy(&({ let __v = &(slot); let __i: i64 = (2) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }))) {
-                let mut note = format!("{}{}", "≠", ({ let __v = ({ let __v = &(slot); let __i: i64 = (2) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|n| __str_of(&n))).collect::<Vec<_>>().join(","));
+                let mut note = format!("{}{}", "≠", ({ let __v = &({ let __v = &(slot); let __i: i64 = (2) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|n| __str_of(&n))).collect::<Vec<_>>().join(","));
                 _centered(draw, x + __floordiv(tile, 2), y + tile - 9, note, sub_font, (255, 213, 79));
             }
             x += tile + GAP;
@@ -2892,7 +2892,7 @@ pub fn render_hanafuda_rows(rows: Vec<Value>, title: Option<String>, card_w: i64
     let mut height = PAD + title_h + PAD;
     for __row_5 in rows {
         let (label, cards) = (__row_5.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_5.get(1).cloned().unwrap_or(serde_json::Value::Null));
-        cards = serde_json::to_value(&({ let __v = (cards); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap();
+        cards = serde_json::to_value(&({ let __v = &(cards); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap();
         let mut n_chunks = std::cmp::max(1, -(__floordiv(-__len(&cards), per_row)));
         chunks.push((label, cards, n_chunks));
         height += label_h + n_chunks * h + (n_chunks - 1) * GAP + GAP;
@@ -2944,7 +2944,7 @@ pub const BINGO_UNDRAWN: (i64, i64, i64) = (52, 56, 68);
 
 pub fn render_bingo_board(drawn: &Value, cell: i64) -> Vec<u8> {
     let mut drawn = drawn.clone();
-    drawn = serde_json::to_value(&({ let __v = (drawn); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|n| __xlate_val_to_i64(&n)).collect::<std::collections::HashSet<_>>())).unwrap();
+    drawn = serde_json::to_value(&({ let __v = &(drawn); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|n| __xlate_val_to_i64(&n)).collect::<std::collections::HashSet<_>>())).unwrap();
     let mut header_h = 34;
     let mut width = PAD * 2 + 5 * cell + 4 * GAP;
     let mut height = PAD * 2 + header_h + 15 * cell + 14 * GAP;
@@ -2992,7 +2992,7 @@ pub const MENDOU_TILE_H: i64 = 64;
 // UNIMPLEMENTED: function `_mendou_tiles_height` has unannotated parameter(s): rows (core/game/hub/board_image.py:1641:0)
 
 pub fn render_mendou_rows(mut rows: Vec<Value>, title: Option<String>, max_width: i64) -> Vec<u8> {
-    rows = { let __src: Vec<(String, Vec<(String, i64)>)> = (rows.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let label = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let kinds = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some((__str_of(&label), { let __v = (kinds); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let k = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let c = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); if __xlate_val_to_i64(&c) > 0 { Some((__str_of(&k), __xlate_val_to_i64(&c))) } else { None } }).collect::<Vec<_>>())) }).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
+    rows = { let __src: Vec<(String, Vec<(String, i64)>)> = (rows.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let label = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let kinds = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some((__str_of(&label), { let __v = &(kinds); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let k = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let c = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); if __xlate_val_to_i64(&c) > 0 { Some((__str_of(&k), __xlate_val_to_i64(&c))) } else { None } }).collect::<Vec<_>>())) }).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
     let mut per_row = std::cmp::max(1, __floordiv(max_width - PAD * 2 + GAP, MENDOU_TILE_W + GAP));
     let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) { 34 } else { 0 };
     let mut height = _mendou_tiles_height(rows, per_row) + title_h;
@@ -3011,7 +3011,7 @@ pub fn render_mendou_rows(mut rows: Vec<Value>, title: Option<String>, max_width
         y += 26;
         let mut x = PAD;
         let mut col = 0;
-        for __row_10 in { let __v = (kinds); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for __row_10 in { let __v = &(kinds); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             let (kind, count) = (__row_10.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_10.get(1).cloned().unwrap_or(serde_json::Value::Null));
             for _ in 0..count {
                 if col >= per_row {
@@ -3091,7 +3091,7 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         let mut x = PAD + label_w;
         let mut cy = y + __floordiv(row_h, 2);
-        for kind in { let __v = (__get_or(&row, "flipped", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for kind in { let __v = &(__get_or(&row, "flipped", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             if __xlate_value_compare("==", &kind, &serde_json::to_value(&("star")).unwrap()) {
                 todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
                 _draw_star(draw, &(serde_json::to_value(&(x + __floordiv(disc, 2))).unwrap()), &(serde_json::to_value(&(cy)).unwrap()), ((disc) as f64) * 0.3, (120, 84, 8));

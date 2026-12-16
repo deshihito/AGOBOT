@@ -1165,7 +1165,7 @@ impl __XlateSelectOption {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1306,7 +1306,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1351,7 +1351,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -1421,7 +1421,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -1487,7 +1487,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -9253,12 +9253,12 @@ impl WelcomeTest {
     }
     pub async fn test_falls_back_to_first_writable_channel(&mut self) {
         self.guild.system_channel = Some(serde_json::to_value(&(FakeChannel::new(serde_json::to_value(&(700)).unwrap(), serde_json::to_value(&("system")).unwrap(), 0, serde_json::to_value(&(NONE)).unwrap()))).unwrap());
-        self.guild.general.perms = __XlatePermissions::new(0i64).with_flags(vec![("view_channel", true), ("send_messages", true)]);
+        self.guild.general.perms = Some(serde_json::to_value(&(__XlatePermissions::new(0i64).with_flags(vec![("view_channel", true), ("send_messages", true)]))).unwrap());
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_no_writable_channel_sends_nothing(&mut self) {
         for channel in (self.guild.channels).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>() {
-            channel.perms = NONE.clone();
+            channel.perms = serde_json::to_value(&(NONE.clone())).unwrap();
         }
         { let __v = match &(crate::core::support::server_setup::cog::pick_welcome_channel(self.guild)) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         (self.cog.on_guild_join(self.guild)).await;
@@ -9267,7 +9267,7 @@ impl WelcomeTest {
         }
     }
     pub async fn test_v2_picker_allows_channel_without_embed_links(&mut self) {
-        self.guild.general.perms = __XlatePermissions::new(0i64).with_flags(vec![("view_channel", true), ("send_messages", true)]);
+        self.guild.general.perms = Some(serde_json::to_value(&(__XlatePermissions::new(0i64).with_flags(vec![("view_channel", true), ("send_messages", true)]))).unwrap());
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_on_guild_join_posts_welcome(&mut self) {

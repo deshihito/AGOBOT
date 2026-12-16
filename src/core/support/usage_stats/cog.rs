@@ -1239,8 +1239,8 @@ impl UsageStatsCog {
         let mut data = crate::core::support::usage_stats::usage_stats::get_store().snapshot();
         let mut commands_count = { let __v = (__get(&data, "commands")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
         let mut actions_count = { let __v = (__get(&data, "actions")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
-        let mut total_commands = commands_count.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().sum::<i64>();
-        let mut total_actions = actions_count.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().sum::<i64>();
+        let mut total_commands = commands_count.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|__x| __xlate_val_to_i64(&__x)).sum::<i64>();
+        let mut total_actions = actions_count.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|__x| __xlate_val_to_i64(&__x)).sum::<i64>();
         let mut today = __XlateDatetime::now(Some(crate::core::support::usage_stats::usage_stats::__data_JST())).date().isoformat();
         let mut today_bucket = { let __v = (__get(&{ let __v = (__get(&data, "daily")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &today)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
         let mut today_commands = __xlate_val_to_i64(&{ let __v = (__get(&today_bucket, "commands")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } });

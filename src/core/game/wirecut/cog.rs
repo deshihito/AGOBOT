@@ -249,7 +249,7 @@ impl __XlateSelectOption {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -390,7 +390,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -435,7 +435,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -505,7 +505,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -571,7 +571,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -2624,7 +2624,7 @@ pub fn board_png(game: crate::core::game::wirecut::wirecut::WireCutGame) -> Vec<
     let mut labels = player_labels(game);
     let mut players = game.players.iter().map(|uid| serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&(format!("{}（情報トークン {}）", (labels).get(&(*uid)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid)))).clone(), (game.info_left).get(&(*uid)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid)))).clone()))).unwrap()), (("slots").to_string(), serde_json::to_value(&(board_slots(game, (*uid)))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
     let mut fuse_left = game.max_miss - game.misses;
-    let mut key = ("wirecut".to_string(), players.iter().cloned().map(|p| ((p).get("label").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label"))).clone(), { let __v = ((p).get("slots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).collect::<Vec<_>>(), game.remaining_numbers(), fuse_left, game.max_miss);
+    let mut key = ("wirecut".to_string(), players.iter().cloned().map(|p| ((p).get("label").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label"))).clone(), { let __v = &((p).get("slots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "slots"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).collect::<Vec<_>>(), game.remaining_numbers(), fuse_left, game.max_miss);
     render_cached(key, || render_wirecut_board(players, game.remaining_numbers(), fuse_left, game.max_miss))
 }
 

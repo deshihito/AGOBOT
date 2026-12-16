@@ -2483,7 +2483,7 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
         }
         state["history"] = serde_json::to_value(&(cleaned)).unwrap();
     }
-    let mut held = (state).get("balances").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balances"))).clone().as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().sum::<i64>();
+    let mut held = (state).get("balances").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balances"))).clone().as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|__x| __xlate_val_to_i64(&__x)).sum::<i64>();
     if ((state).get("pool_token").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool_token"))).clone() + held - TOTAL_TOKEN_SUPPLY).abs() > 0.01 {
         state["pool_token"] = serde_json::to_value(&(f64::max(((0.0) as f64), ((TOTAL_TOKEN_SUPPLY - held) as f64)))).unwrap();
     }
@@ -2519,7 +2519,7 @@ pub fn moving_average(values: Vec<f64>, window: i64) -> Vec<Option<f64>> {
         if i + 1 < window {
             result.push({ let _ = (()); None });
         } else {
-            result.push(Some(__truediv(__xlate_slice_vec(&values, Some(i + 1 - window as i64), Some(i + 1 as i64), None).iter().cloned().sum::<i64>(), ((window) as f64))));
+            result.push(Some(__truediv(__xlate_slice_vec(&values, Some(i + 1 - window as i64), Some(i + 1 as i64), None).iter().cloned().sum::<f64>(), ((window) as f64))));
         }
     }
     result

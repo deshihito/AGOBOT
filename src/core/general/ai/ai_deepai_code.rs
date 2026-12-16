@@ -1094,7 +1094,7 @@ fn __xlate_parse_float(s: &str) -> f64 {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1235,7 +1235,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1280,7 +1280,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -1350,7 +1350,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -1416,7 +1416,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -2602,7 +2602,7 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
             continue;
         }
         let mut inputs = { let __v = (__get(&item, "input")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };
-        models.push({ let mut __dict_14 = serde_json::Map::new(); match &(item) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_14.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_14.insert(("id").to_string(), serde_json::to_value(&(model_id)).unwrap()); __dict_14.insert(("name").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&item, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(model_id)).unwrap() } }))).unwrap()); __dict_14.insert(("supports_images").to_string(), serde_json::to_value(&(if (inputs.is_array() || inputs.is_array() || false) { serde_json::to_value(&({ let __v = (inputs); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|value| std::collections::HashSet::from(["image".to_string(), "images".to_string(), "vision".to_string()]).contains(&__str_of(&value).to_lowercase())))).unwrap() } else { serde_json::to_value(&(false)).unwrap() })).unwrap()); __dict_14.insert(("free").to_string(), serde_json::to_value(&(true)).unwrap()); serde_json::Value::Object(__dict_14) });
+        models.push({ let mut __dict_14 = serde_json::Map::new(); match &(item) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_14.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_14.insert(("id").to_string(), serde_json::to_value(&(model_id)).unwrap()); __dict_14.insert(("name").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&item, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(model_id)).unwrap() } }))).unwrap()); __dict_14.insert(("supports_images").to_string(), serde_json::to_value(&(if (inputs.is_array() || inputs.is_array() || false) { serde_json::to_value(&({ let __v = &(inputs); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|value| std::collections::HashSet::from(["image".to_string(), "images".to_string(), "vision".to_string()]).contains(&__str_of(&value).to_lowercase())))).unwrap() } else { serde_json::to_value(&(false)).unwrap() })).unwrap()); __dict_14.insert(("free").to_string(), serde_json::to_value(&(true)).unwrap()); serde_json::Value::Object(__dict_14) });
     }
     { let __v = models.clone(); let __rev = false; let __kf = |__xlate_elem: Value| { let model = __xlate_elem; (model).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone().lower() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }
 }

@@ -1772,7 +1772,7 @@ pub fn count_recent_joins(events: &Value, now: __XlateDatetime, days: i64) -> i6
     }
     let mut cutoff = ((now ) - (__XlateTimedelta::from_parts(days, 0, 0, 0, 0, 0, 0)));
     let mut total = 0;
-    for event in { let __v = (events); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for event in { let __v = &(events); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if (!((event.is_object())) || __xlate_value_compare("!=", &(__get(&event, "event")).clone(), &serde_json::to_value(&("joined")).unwrap())) {
             continue;
         }
@@ -1793,7 +1793,7 @@ pub fn count_recent_joins(events: &Value, now: __XlateDatetime, days: i64) -> i6
 
 pub fn _structure(guild: &Value) -> Value {
     let mut channels: Vec<Value> = Vec::<serde_json::Value>::new();
-    for channel in { let __v = ({ let __v = (guild.get("channels").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for channel in { let __v = &({ let __v = (guild.get("channels").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let mut channel_id = channel.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         if (!(((channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64()))) || ({ let _ = &{ let __v = &(channel_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) {
             continue;
@@ -1803,7 +1803,7 @@ pub fn _structure(guild: &Value) -> Value {
     }
     channels.sort_by_cached_key(|item| (((*item)).get("position").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "position"))).clone(), __xlate_val_to_i64(&((*item)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())));
     let mut roles: Vec<Value> = Vec::<serde_json::Value>::new();
-    for role in { let __v = ({ let __v = (guild.get("roles").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for role in { let __v = &({ let __v = (guild.get("roles").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let mut role_id = role.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         if (!(((role_id.is_boolean() || role_id.is_i64() || role_id.is_u64()))) || ({ let _ = &{ let __v = &(role_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) {
             continue;
@@ -1812,7 +1812,7 @@ pub fn _structure(guild: &Value) -> Value {
     }
     roles.sort_by_cached_key(|item| (__xlate_value_unary("-", &((*item)).get("position").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "position"))).clone()), __xlate_val_to_i64(&((*item)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())));
     let mut bots: Vec<HashMap<String, String>> = Vec::<HashMap<String, String>>::new();
-    for member in { let __v = ({ let __v = (guild.get("members").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for member in { let __v = &({ let __v = (guild.get("members").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let mut member_id = member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         if !(__truthy(&(member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
             continue;
@@ -2082,7 +2082,7 @@ impl GuildRegistry {
             }
         }
         let mut seen: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
-        for guild in { let __v = (guilds); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for guild in { let __v = &(guilds); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             let mut guild_id = guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
             if (!(((guild_id.is_boolean() || guild_id.is_i64() || guild_id.is_u64()))) || ({ let _ = &{ let __v = &(guild_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) {
                 continue;
@@ -2090,7 +2090,7 @@ impl GuildRegistry {
             { seen.insert(format!("{}", { let __v = &(guild_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })); };
             (self.record(&(guild))).await;
         }
-        for key in { let __v = (current); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
+        for key in { let __v = &(current); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
             if !(key).as_str().is_some_and(|__s| seen.contains(__s)) {
                 (self.remove(__xlate_val_to_i64(&key))).await;
             }

@@ -1300,7 +1300,7 @@ pub fn _channel_mentions(channel_ids: &Value) -> String {
     if !(__truthy(&(channel_ids))) {
         return "なし".to_string();
     }
-    let mut shown = ({ let __v = (__xlate_slice_value(&channel_ids, None, Some(10 as i64), None)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|channel_id| format!("<#{}>", __str_of(&channel_id)))).collect::<Vec<_>>().join(" ");
+    let mut shown = ({ let __v = &(__xlate_slice_value(&channel_ids, None, Some(10 as i64), None)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|channel_id| format!("<#{}>", __str_of(&channel_id)))).collect::<Vec<_>>().join(" ");
     if __len(&channel_ids) > 10 {
         shown.push_str(&format!(" 他{}件", __len(&channel_ids) - 10));
     }

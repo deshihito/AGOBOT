@@ -3380,7 +3380,7 @@ pub fn rules_embed(game_id: String) -> __XlateEmbed {
     let mut embed = __XlateEmbed::new(Some(format!("{} のルール", __str_of(&(guide).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()))), Some(guide_for_discord(game_id, 4096)), None, Some(HUB_COLOR), None);
     embed.add_field("人数の目安".to_string(), __str_of(&(guide).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone()), true);
     embed.add_field("所要時間".to_string(), __str_of(&(guide).get("duration").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "duration"))).clone()), true);
-    embed.add_field("個別コマンド".to_string(), ({ let __v = ((guide).get("commands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|c| format!("`{}`", __str_of(&c)))).collect::<Vec<_>>().join(" / "), false);
+    embed.add_field("個別コマンド".to_string(), ({ let __v = &((guide).get("commands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|c| format!("`{}`", __str_of(&c)))).collect::<Vec<_>>().join(" / "), false);
     embed
 }
 
@@ -3470,7 +3470,7 @@ impl GameSelect {
                 }
             }
         }
-        let mut options = { let __v = (__xlate_index(&(pages), page as i64)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|g| __XlateSelectOption::new(select_label(__str_of(&(g))), __str_of(&g), None, None, __xlate_value_compare("==", &g, &serde_json::to_value(&(selected)).unwrap()))).collect::<Vec<_>>();
+        let mut options = { let __v = &(__xlate_index(&(pages), page as i64)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|g| __XlateSelectOption::new(select_label(__str_of(&(g))), __str_of(&g), None, None, __xlate_value_compare("==", &g, &serde_json::to_value(&(selected)).unwrap()))).collect::<Vec<_>>();
         let mut placeholder = "ゲームを選択してください";
         if ((pages).len() as i64) > 1 {
             placeholder = format!("ゲームを選択してください（{}/{}）", __str_of(&__xlate_value_binop("+", &serde_json::to_value(&(page)).unwrap(), &serde_json::to_value(&(1)).unwrap())), ((pages).len() as i64));

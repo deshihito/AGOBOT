@@ -1031,7 +1031,7 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1172,7 +1172,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1217,7 +1217,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -1287,7 +1287,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -1353,7 +1353,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -6400,7 +6400,7 @@ pub use crate::core::support::legacy::Responder;
 
 pub const BOT_ID: i64 = 1;
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMember {
     pub id: i64,
     pub name: String,
@@ -6483,8 +6483,8 @@ impl FakeVC {
         if todo!("UNIMPLEMENTED: object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported") {
             self.guild.voice_client = { let _ = (()); serde_json::Value::Null };
         }
-        if (self.channel.is_some() && { let __v = ((self.channel).as_ref().and_then(|__v| __v.get("members")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|m| m.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>().contains(&(serde_json::to_value(&(BOT_ID)).unwrap()))) {
-            self.channel.members = serde_json::to_value(&({ let __v = ((self.channel).as_ref().and_then(|__v| __v.get("members")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|m| __xlate_value_compare("!=", &m.get("id").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(BOT_ID)).unwrap())).map(|m| m).collect::<Vec<_>>())).unwrap();
+        if (self.channel.is_some() && { let __v = &((self.channel).as_ref().and_then(|__v| __v.get("members")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|m| m.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>().contains(&(serde_json::to_value(&(BOT_ID)).unwrap()))) {
+            self.channel.members = serde_json::to_value(&({ let __v = &((self.channel).as_ref().and_then(|__v| __v.get("members")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|m| __xlate_value_compare("!=", &m.get("id").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(BOT_ID)).unwrap())).map(|m| m).collect::<Vec<_>>())).unwrap();
         }
     }
     pub async fn move_to<__T0>(&mut self, __arg0: __T0) {
@@ -6528,7 +6528,7 @@ impl FakeVoiceChannel {
         __this.id = Some(channel_id);
         __this.guild = Some(guild);
         __this.name = format!("vc{}", __str_of(&channel_id));
-        __this.members = Some(serde_json::to_value(&(({ let __v = (members); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
+        __this.members = Some(serde_json::to_value(&(({ let __v = &(members); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this.connect_calls = 0;
         __this
     }
@@ -6695,7 +6695,7 @@ impl ManagerTest {
     }
     pub async fn test_registers_single_listener(&mut self) {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List(({ let __v = ((self.bot).as_ref().and_then(|__v| __v.get("listeners")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let name = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); Some(name) }).collect::<Vec<_>>()).iter().map(|__pyv_2| __xlate_py_from_json((__pyv_2))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("on_voice_state_update").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(({ let __v = &((self.bot).as_ref().and_then(|__v| __v.get("listeners")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let name = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); Some(name) }).collect::<Vec<_>>()).iter().map(|__pyv_2| __xlate_py_from_json((__pyv_2))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("on_voice_state_update").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_refuses_instead_of_kicking(&mut self) {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
@@ -6838,7 +6838,7 @@ impl ManagerTest {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
         self.manager.auto_leave_seconds = serde_json::to_value(&(0.1)).unwrap();
         (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        let mut members = { let __v = ((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).get("members").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+        let mut members = { let __v = &((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).get("members").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).members = serde_json::Value::Array(vec![]);
         (self.manager.on_voice_state_update((w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null), state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)), state(()))).await;
         { let __v = __xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("idle_task").cloned().unwrap_or(serde_json::Value::Null))); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };

@@ -7050,7 +7050,7 @@ impl FakeGuild {
         __this.online = FakeVoiceChannel::new(serde_json::to_value(&(31)).unwrap(), serde_json::to_value(&("オンライン: 0")).unwrap());
         __this.boost = FakeVoiceChannel::new(serde_json::to_value(&(32)).unwrap(), serde_json::to_value(&("ブースト: 0")).unwrap());
         __this.voice_channels = Some(serde_json::to_value(&(vec![__this.member, __this.online, __this.boost])).unwrap());
-        __this.channels = Some(serde_json::to_value(&(({ let __v = ((__this.voice_channels).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|channel| (channel.get("id").cloned().unwrap_or(serde_json::Value::Null), channel)).collect::<std::collections::HashMap<_, _>>()))).unwrap());
+        __this.channels = Some(serde_json::to_value(&(({ let __v = &((__this.voice_channels).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|channel| (channel.get("id").cloned().unwrap_or(serde_json::Value::Null), channel)).collect::<std::collections::HashMap<_, _>>()))).unwrap());
         __this
     }
     pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
@@ -7227,7 +7227,7 @@ impl StatsSettingsTest {
             let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("_feature_tasks".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
             crate::core::support::server_assist::features::stats::start_tasks(&(serde_json::to_value(&(cog)).unwrap()));
             self.assertEqual(__len(&cog.get_attr("_feature_tasks")), 1);
-            for task in { let __v = (cog.get_attr("_feature_tasks")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            for task in { let __v = &(cog.get_attr("_feature_tasks")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 task.cancel();
             }
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;

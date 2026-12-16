@@ -2999,7 +2999,7 @@ impl std::fmt::Display for _HlsFailed {
 
 pub fn _pick_video_source(info: &Value) -> (String, Value) {
     let mut candidates = { let __v = (__get(&info, "requested_formats")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(vec![info])).unwrap() } };
-    for fmt in { let __v = (candidates); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for fmt in { let __v = &(candidates); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let mut url = (__get(&fmt, "url")).clone();
         if (!((url.is_string())) || !(!(url.as_str().unwrap().to_string()).is_empty())) {
             continue;

@@ -4049,7 +4049,7 @@ impl EscrowLedger {
                             continue;
                         }
                         let mut wager = __xlate_val_to_i64(&__get_or(&entry, "wager", serde_json::to_value(&(0)).unwrap()));
-                        let mut users = { let __v = (__get_or(&entry, "users", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|u| __xlate_val_to_i64(&u) > 0).map(|u| __xlate_val_to_i64(&u)).collect::<Vec<_>>();
+                        let mut users = { let __v = &(__get_or(&entry, "users", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|u| __xlate_val_to_i64(&u) > 0).map(|u| __xlate_val_to_i64(&u)).collect::<Vec<_>>();
                         if (wager > 0 && !(users).is_empty()) {
                             __this.data[format!("{}", ch)] = serde_json::to_value(&(serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(__xlate_val_to_i64(&__get_or(&entry, "guild_id", serde_json::to_value(&(0)).unwrap())))).unwrap()), (("wager").to_string(), serde_json::to_value(&(wager)).unwrap()), (("users").to_string(), serde_json::to_value(&(users)).unwrap())].into_iter().collect()))).unwrap();
                         }
@@ -4169,7 +4169,7 @@ impl EscrowLedger {
         }
     }
     pub fn entries(&mut self) -> HashMap<i64, Value> {
-        self.data.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (ch, e) = __comp_item.clone(); if __truthy(&((e).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone())) { Some((__xlate_parse_int(&ch), serde_json::Value::Object(vec![(("guild_id").to_string(), ((e).get("guild_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id"))).clone()).clone()), (("wager").to_string(), ((e).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()).clone()), (("users").to_string(), serde_json::to_value(&({ let __v = ((e).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap())].into_iter().collect()))) } else { None } }).collect::<std::collections::HashMap<_, _>>()
+        self.data.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (ch, e) = __comp_item.clone(); if __truthy(&((e).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone())) { Some((__xlate_parse_int(&ch), serde_json::Value::Object(vec![(("guild_id").to_string(), ((e).get("guild_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id"))).clone()).clone()), (("wager").to_string(), ((e).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()).clone()), (("users").to_string(), serde_json::to_value(&({ let __v = &((e).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap())].into_iter().collect()))) } else { None } }).collect::<std::collections::HashMap<_, _>>()
     }
 }
 
@@ -4317,13 +4317,13 @@ impl Janken {
         if wallet.is_none() {
             return false;
         }
-        for uid in { let __v = (g.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for uid in { let __v = &(g.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             if (__xlate_value_compare("!=", &uid, &serde_json::to_value(&(BOT_ID)).unwrap()) && (crate::core::game::hub::prison::block_message(__str_of(&uid), { None }, { None })).as_ref().is_some_and(|__x| !__x.is_empty())) {
                 return false;
             }
         }
         let mut debited: Vec<Value> = Vec::new();
-        for uid in { let __v = (g.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for uid in { let __v = &(g.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             if __xlate_value_compare("==", &uid, &serde_json::to_value(&(BOT_ID)).unwrap()) {
                 continue;
             }
@@ -4417,13 +4417,13 @@ impl Janken {
             return;
         }
         let mut entries = self.escrow_ledger.entries();
-        let mut live = { let __v = (self.games); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
+        let mut live = { let __v = &(self.games); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
         self._refunded = true;
         for (channel_id, entry) in entries.iter() {
             if live.contains(&channel_id) {
                 continue;
             }
-            for uid in { let __v = ((entry).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            for uid in { let __v = &((entry).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_21: Option<()> = None;

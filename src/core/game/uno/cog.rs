@@ -4068,7 +4068,7 @@ impl UnoGame {
 
 pub fn _host_ref(host_id: Option<Value>) -> __XlateNamespace {
     // import types (SimpleNamespace mapped)
-    __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(host_id)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("")).unwrap()), ("mention".to_string(), serde_json::to_value(&(format!("<@{}>", host_id))).unwrap())])
+    __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(host_id)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("")).unwrap()), ("mention".to_string(), serde_json::to_value(&(format!("<@{}>", match &(host_id) { Some(__v) => __str_of(__v), None => "None".to_string() }))).unwrap())])
 }
 
 #[derive(Clone)]
@@ -4298,7 +4298,7 @@ impl Uno {
         if __xlate_value_compare("in", &serde_json::to_value(&(channel_id)).unwrap(), &self.games) {
             let mut game = { let __v = &(self.games); let __i: i64 = (channel_id) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
             let mut remains: Vec<String> = Vec::new();
-            for p_id in { let __v = (game.get("players").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            for p_id in { let __v = &(game.get("players").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 if __xlate_value_compare("!=", &p_id, &serde_json::to_value(&(winner_id)).unwrap()) {
                     let mut cards_str = (game.get("hands").cloned().unwrap_or(serde_json::Value::Null)).get((p_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p_id))).clone().join(", ");
                     remains.push(format!("<@{}>: {} ({}枚)", __str_of(&p_id), cards_str, __len(&(game.get("hands").cloned().unwrap_or(serde_json::Value::Null)).get((p_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p_id))).clone())));
