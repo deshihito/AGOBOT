@@ -2095,7 +2095,7 @@ pub fn _safe_name(name: String) -> String {
 // UNIMPLEMENTED: function `_centered` has unannotated parameter(s): font (core/game/uno/board.py:85:0)
 
 pub fn parse_card(card: String) -> (Option<String>, String) {
-    if { let __in_lhs = card; let __in_t = ("Wild".to_string(), "Wild+4".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+    if { let __in_lhs = (card).as_str(); let __in_t = (("Wild".to_string()).clone(), ("Wild+4".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
         return ({ None }, card);
     }
     if format!("{}", card).contains("の") {
@@ -2106,7 +2106,7 @@ pub fn parse_card(card: String) -> (Option<String>, String) {
 }
 
 pub fn _draw_glyph(draw: __XlateImageDraw, cx: f64, cy: f64, unit: f64, value: String, color: (i64, i64, i64)) {
-    if { let __in_lhs = value; let __in_t = ("Wild".to_string(), "Wild+4".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+    if { let __in_lhs = (value).as_str(); let __in_t = (("Wild".to_string()).clone(), ("Wild+4".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
         return;
     }
     if value.as_str() == "Skip" {
@@ -2138,7 +2138,7 @@ pub fn _oval_layer(w: i64, h: i64, card: String, color: (i64, i64, i64)) -> __Xl
     let (mut ew, mut eh) = (((w) as f64) * 0.8, ((h) as f64) * 0.54);
     let mut r#box = vec![__truediv(((w) as f64) - ew, 2.0), __truediv(((h) as f64) - eh, 2.0), __truediv(((w) as f64) + ew, 2.0), __truediv(((h) as f64) + eh, 2.0)];
     let (_, mut value) = parse_card(card);
-    if { let __in_lhs = value; let __in_t = ("Wild".to_string(), "Wild+4".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+    if { let __in_lhs = (value).as_str(); let __in_t = (("Wild".to_string()).clone(), ("Wild+4".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
         let mut mask = __XlateImage::new("L", (w), (h), __XlatePilColor::Int(0));
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         let mut quads = __XlateImage::new("RGBA", (w), (h), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
@@ -2189,7 +2189,7 @@ pub fn draw_card(img: __XlateImage, x: i64, y: i64, w: i64, h: i64, card: String
         } else if value.as_str() != "Wild" {
             _draw_glyph(d, cx, cy, ((W) as f64) * 0.52, value, base);
         }
-        if !{ let __in_lhs = value; let __in_t = ("Wild".to_string(),); __in_t.0 == __in_lhs } {
+        if !{ let __in_lhs = (value).as_str(); let __in_t = (("Wild".to_string()).clone(),); __in_t.0.as_str() == __in_lhs } {
             let mut small = if value.as_str() == "Wild+4" { "+4".to_string() } else { value };
             if ((small).chars().count() as i64) <= 2 {
                 _centered(d, ((W) as f64) * 0.17, ((H) as f64) * 0.115, small, _font(((((W) as f64) * 0.16) as i64), true), (255, 255, 255));

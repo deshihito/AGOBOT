@@ -1302,7 +1302,7 @@ pub fn _action_labels() -> HashMap<String, String> {
         *__global__label_cache().lock().unwrap() = Some(crate::core::general::action_registry::default_registry().all().iter().map(|spec| (((*spec).id).clone(), ((*spec).label).clone())).collect::<std::collections::HashMap<_, _>>());
         __global__label_cache().lock().unwrap().clone().update(crate::core::support::command_control::__data_MESSAGE_ONLY_ACTION_LABELS());
     }
-    (__global__label_cache().lock().unwrap().clone()).unwrap()
+    (__global__label_cache().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn _message_only_specs() -> Vec<Value> {
@@ -1310,7 +1310,7 @@ pub fn _message_only_specs() -> Vec<Value> {
 }
 
 pub fn _actions_of_root(root: String) -> Vec<Value> {
-    let mut specs = crate::core::general::action_registry::default_registry().by_root(root).iter().filter(|spec| !crate::core::support::command_control::__data_SELF_ACTION_IDS().contains(&(**spec).id)).map(|spec| ((*spec)).clone()).collect::<Vec<_>>();
+    let mut specs = crate::core::general::action_registry::default_registry().by_root(root).iter().filter(|spec| !crate::core::support::command_control::__data_SELF_ACTION_IDS().contains(((**spec).id).as_str())).map(|spec| ((*spec)).clone()).collect::<Vec<_>>();
     if root.as_str() == "general" {
         specs = (specs).iter().cloned().chain((_message_only_specs()).iter().cloned()).collect::<Vec<_>>();
     }

@@ -1767,7 +1767,7 @@ pub fn general_panel_genres(shortcut_mode: bool) -> Vec<String> {
     if shortcut_mode {
         return genres;
     }
-    genres.iter().filter(|g| !{ let __in_lhs = (**g); let __in_t = _MERGED_ECONOMY_GENRES; __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|g| ((*g)).clone()).collect::<Vec<_>>()
+    genres.iter().filter(|g| !{ let __in_lhs = ((**g)).clone(); let __in_t = &(_MERGED_ECONOMY_GENRES); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|g| ((*g)).clone()).collect::<Vec<_>>()
 }
 
 pub fn general_panel_actions(genre: String, shortcut_mode: bool) -> Vec<Value> {

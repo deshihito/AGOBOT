@@ -1431,7 +1431,7 @@ pub fn __global__primary_key_cache() -> &'static std::sync::Mutex<HashMap<String
 }
 
 pub fn _columns(conn: Connection, table: String) -> HashMap<String, String> {
-    if !__data_TABLES().contains(&table) {
+    if !__data_TABLES().contains((table).as_str()) {
         __xlate_raise("HTTPException", String::new());
     }
     let mut cached = __global__columns_cache().lock().unwrap().clone().get(&table).cloned();
@@ -1478,7 +1478,7 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
     let mut params: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut operators = serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("=")).unwrap()), (("neq").to_string(), serde_json::to_value(&("<>")).unwrap()), (("gt").to_string(), serde_json::to_value(&(">")).unwrap()), (("gte").to_string(), serde_json::to_value(&(">=")).unwrap()), (("lt").to_string(), serde_json::to_value(&("<")).unwrap()), (("lte").to_string(), serde_json::to_value(&("<=")).unwrap()), (("like").to_string(), serde_json::to_value(&("LIKE")).unwrap()), (("ilike").to_string(), serde_json::to_value(&("ILIKE")).unwrap())].into_iter().collect());
     for item in QueryRequest::__classvar_filters().iter().cloned() {
-        if !__data_FILTER_OPERATORS().contains(&item.op) {
+        if !__data_FILTER_OPERATORS().contains((item.op).as_str()) {
             __xlate_raise("HTTPException", String::new());
         }
         let mut col = _identifier(item.column, types);
@@ -1494,7 +1494,7 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
             } else {
                 __xlate_raise("HTTPException", String::new());
             }
-        } else if (std::collections::HashSet::from(["eq".to_string(), "neq".to_string()]).contains(&item.op) && __xlate_value_compare("is", &Filter::__classvar_value(), &{ let _ = (()); serde_json::Value::Null })) {
+        } else if (std::collections::HashSet::from(["eq".to_string(), "neq".to_string()]).contains((item.op).as_str()) && __xlate_value_compare("is", &Filter::__classvar_value(), &{ let _ = (()); serde_json::Value::Null })) {
             clauses.push(sql.SQL("{} IS {}NULL").format(col, if item.op.as_str() == "neq" { sql.SQL("NOT ") } else { sql.SQL("") }));
         } else if item.op.as_str() == "in" {
             if !(({ let __v = &(Filter::__classvar_value()); (__v.is_array()) })) {

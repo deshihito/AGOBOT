@@ -4462,7 +4462,7 @@ impl ItemsView {
                 let mut __try_ret_21: Option<Option<Vec<u8>>> = None;
                 let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Vec<u8>>> {
-                    self._png = Some(items_panel_png((self.cog.store).unwrap(), self.user_id));
+                    self._png = Some(items_panel_png((self.cog.store).clone().unwrap(), self.user_id));
                     None
                 }));
                 match __try_res_20 {
@@ -4559,7 +4559,7 @@ impl ItemsView {
         Some(vec![__XlateDiscordFile::from_bytesio(__XlateBytesIO::new(png.clone().unwrap()), Some(ITEMS_FILENAME.to_string()), None, None)])
     }
     pub fn embed(&self) -> __XlateEmbed {
-        _items_embed((self.cog.store).unwrap(), self.user_id, self.panel_png().is_some())
+        _items_embed((self.cog.store).clone().unwrap(), self.user_id, self.panel_png().is_some())
     }
     // UNIMPLEMENTED: function `buy` has unannotated parameter(s): interaction (core/general/items/cog.py:352:4)
     // UNIMPLEMENTED: function `sell` has unannotated parameter(s): interaction (core/general/items/cog.py:356:4)

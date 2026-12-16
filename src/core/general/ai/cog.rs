@@ -2705,10 +2705,10 @@ pub fn _as_bool(value: &Value) -> Option<bool> {
     }
     if (value.is_string()) {
         let mut lowered = value.as_str().unwrap().to_string().trim().to_string().to_lowercase();
-        if std::collections::HashSet::from(["true".to_string(), "yes".to_string(), "on".to_string(), "1".to_string()]).contains(&lowered) {
+        if std::collections::HashSet::from(["true".to_string(), "yes".to_string(), "on".to_string(), "1".to_string()]).contains((lowered).as_str()) {
             return Some(true);
         }
-        if std::collections::HashSet::from(["false".to_string(), "no".to_string(), "off".to_string(), "0".to_string()]).contains(&lowered) {
+        if std::collections::HashSet::from(["false".to_string(), "no".to_string(), "off".to_string(), "0".to_string()]).contains((lowered).as_str()) {
             return Some(false);
         }
         return { None };

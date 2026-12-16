@@ -1500,7 +1500,7 @@ pub fn _git_files(root: &PathBuf) -> Option<Vec<String>> {
 pub fn _walk_files(root: &PathBuf) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     for (dirpath, dirnames, filenames) in os.walk(root).iter().cloned() {
-        { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = (dirnames.iter().cloned().filter(|d| !crate::code_harness::harness::tools::__data_SKIP_DIRS().contains(&d)).map(|d| d)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
+        { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = (dirnames.iter().cloned().filter(|d| !crate::code_harness::harness::tools::__data_SKIP_DIRS().contains((d).as_str())).map(|d| d)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
         for name in { let mut __v = filenames.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             out.push(format!("{}", std::path::PathBuf::from(dirpath).join(&name).relative_to(root)));
         }
@@ -1711,7 +1711,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
         }
     }
     for (marker, note) in { let __t = ((("pyproject.toml".to_string(), ("python project (pyproject.toml)").to_string()), ("pytest.ini".to_string(), ("pytest configured (pytest.ini)").to_string()), ("setup.cfg".to_string(), ("python project (setup.cfg)").to_string()), ("Cargo.toml".to_string(), ("rust project (Cargo.toml)").to_string()), ("go.mod".to_string(), ("go project (go.mod)").to_string()), ("Makefile".to_string(), ("Makefile present").to_string()))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() } {
-        if files.contains(&marker) {
+        if files.contains((marker).as_str()) {
             found.push(note.clone());
         }
     }
@@ -1719,7 +1719,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
         found.push(("tests directory present").to_string());
     }
     for readme in { let __t = (("README.md".to_string(), "README.rst".to_string(), "README.txt".to_string(), "README".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-        if files.contains(&readme) {
+        if files.contains((readme).as_str()) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_13: Option<Vec<String>> = None;

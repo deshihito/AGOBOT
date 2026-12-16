@@ -2717,7 +2717,7 @@ impl KVStore {
         if lock.is_none() {
             // UNIMPLEMENTED: chained assignment with an unproven value type is unsupported (core/support/storage.py:229:12)
         }
-        (lock).unwrap()
+        (lock).clone().unwrap()
     }
     pub fn _spawn(&mut self, coro: Option<bool>) -> Task {
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");

@@ -3172,14 +3172,14 @@ pub fn _entry_store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
         *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    (__global__entries().lock().unwrap().clone()).unwrap()
+    (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub async fn _entries_cache() -> Value {
     if __global__cache().lock().unwrap().clone().is_none() {
         *__global__cache().lock().unwrap() = Some(serde_json::to_value(&((_entry_store().load_all()).await)).unwrap_or(serde_json::Value::Null));
     }
-    (__global__cache().lock().unwrap().clone()).unwrap()
+    (__global__cache().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub async fn _put_entry(channel_id: i64, entry: &Value) {
@@ -3594,7 +3594,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
     if action.as_str() == "limit" {
         { let _ = (interaction.get_attr("response").send_modal(TempVoiceLimitModal::new(cog, (interaction.get_attr("guild_id")).as_i64().unwrap(), channel))).await; return; }
     }
-    if std::collections::HashSet::from(["lock".to_string(), "unlock".to_string()]).contains(&action) {
+    if std::collections::HashSet::from(["lock".to_string(), "unlock".to_string()]).contains((action).as_str()) {
         let mut default_role = interaction.get_attr("guild").get("default_role").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         if __xlate_value_compare("is", &default_role, &{ let _ = (()); serde_json::Value::Null }) {
             { let _ = (interaction.get_attr("response").send_message("サーバーのロールを取得できませんでした。")).await; return; }

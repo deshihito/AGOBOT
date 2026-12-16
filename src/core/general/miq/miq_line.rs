@@ -3335,7 +3335,7 @@ pub fn __global__MIQ_AGO_CACHE() -> &'static std::sync::Mutex<Option<Vec<Value>>
 
 pub fn _miq_ago_images() -> Vec<Value> {
     if __global__MIQ_AGO_CACHE().lock().unwrap().clone().is_some() {
-        return (__global__MIQ_AGO_CACHE().lock().unwrap().clone()).unwrap();
+        return (__global__MIQ_AGO_CACHE().lock().unwrap().clone()).clone().unwrap();
     }
     // PIL import (subset mapped)
     let mut found = vec![];

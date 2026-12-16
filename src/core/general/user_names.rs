@@ -1306,7 +1306,7 @@ pub fn _cache_put(user_id: i64, name: String) {
 // UNIMPLEMENTED: function `resolve_display_names` has unannotated parameter(s): bot, user_ids (core/general/user_names.py:77:0)
 
 pub async fn display_name(bot: FakeBot, user_id: i64, stored: Option<String>) -> String {
-    let mut names = (resolve_display_names(bot, vec![user_id], (if (stored).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(serde_json::to_value(&(HashMap::from([(user_id, stored.clone().unwrap())]))).unwrap()) } else { { let _ = (()); None } }).map(|__x| serde_json::to_value(&(__x)).unwrap()))).await;
+    let mut names = (resolve_display_names(bot, vec![user_id], (if (stored).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(serde_json::to_value(&(HashMap::from([(user_id, stored.clone().unwrap())]))).unwrap()) } else { { let _ = (()); None } }).clone().map(|__x| serde_json::to_value(&(__x)).unwrap()))).await;
     {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<String> = None;

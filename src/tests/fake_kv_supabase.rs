@@ -1341,7 +1341,7 @@ impl _Query {
         if __xlate_value_compare("is-not", &(self.db).as_ref().and_then(|__v| __v.get("error")).cloned().unwrap_or(serde_json::Value::Null), &{ let _ = (()); serde_json::Value::Null }) {
             __xlate_raise("Exception", format!("{}", (self.db).as_ref().and_then(|__v| __v.get("error")).cloned().unwrap_or(serde_json::Value::Null)));
         }
-        if __xlate_value_compare("!=", &(self.table).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("bot_kv")).unwrap()) {
+        if __xlate_value_compare("!=", &(self.table).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("bot_kv")).unwrap()) {
             __xlate_raise("APIError|Exception|Exception", format!("{}", format!("Could not find the table 'public.{}'", match &(self.table) { Some(__v) => __str_of(__v), None => "None".to_string() })));
         }
         let mut rows = (self.db).as_ref().and_then(|__v| __v.get("rows")).cloned().unwrap_or(serde_json::Value::Null);
@@ -1363,7 +1363,7 @@ impl _Query {
         if self.op.as_str() == "upsert" {
             let mut key = (((self.payload).as_ref().expect("NoneType is not subscriptable")).get("namespace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "namespace"))).clone(), ((self.payload).as_ref().expect("NoneType is not subscriptable")).get("key").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key"))).clone());
             self.db.rows = { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| ((r).get("namespace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "namespace"))).clone(), (r).get("key").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key"))).clone()) != key).map(|r| r).collect::<Vec<_>>() + vec![dict(self.payload)];
-            return _Result::new(serde_json::to_value(&(serde_json::Value::Array(vec![(self.payload).unwrap()]))).unwrap());
+            return _Result::new(serde_json::to_value(&(serde_json::Value::Array(vec![(self.payload).clone().unwrap()]))).unwrap());
         }
         if self.op.as_str() == "delete" {
             self.db.rows = serde_json::to_value(&({ let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| !(self._match(&(r)))).map(|r| r).collect::<Vec<_>>())).unwrap();

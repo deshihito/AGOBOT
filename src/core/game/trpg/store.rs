@@ -1518,7 +1518,7 @@ pub fn get_store() -> CharacterStore {
     if __global__store().lock().unwrap().clone().is_none() {
         *__global__store().lock().unwrap() = Some(CharacterStore::new(serde_json::Value::Null));
     }
-    return (__global__store().lock().unwrap().clone()).unwrap();
+    return (__global__store().lock().unwrap().clone()).clone().unwrap();
     drop(__lock_12);
 }
 

@@ -5260,7 +5260,7 @@ impl Base {
         self.path = std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned();
     }
     pub fn store(&mut self, client: Option<crate::tests::fake_kv_supabase::FakeKVSupabase>, namespace: String) -> crate::core::support::storage::KVStore {
-        KVStore::new(namespace, serde_json::to_value(&((client).unwrap())).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)
+        KVStore::new(namespace, serde_json::to_value(&((client).clone().unwrap())).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)
     }
     pub fn local(&mut self) -> Value {
         let f = self.path.to_string();
@@ -5509,7 +5509,7 @@ impl RemoteTest {
         self.path = std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned();
     }
     pub fn store(&mut self, client: Option<crate::tests::fake_kv_supabase::FakeKVSupabase>, namespace: String) -> crate::core::support::storage::KVStore {
-        KVStore::new(namespace, serde_json::to_value(&((client).unwrap())).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)
+        KVStore::new(namespace, serde_json::to_value(&((client).clone().unwrap())).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)
     }
     pub fn local(&mut self) -> Value {
         let f = self.path.to_string();
@@ -5637,7 +5637,7 @@ impl FallbackTest {
         self.path = std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned();
     }
     pub fn store(&mut self, client: Option<crate::tests::fake_kv_supabase::FakeKVSupabase>, namespace: String) -> crate::core::support::storage::KVStore {
-        KVStore::new(namespace, serde_json::to_value(&((client).unwrap())).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)
+        KVStore::new(namespace, serde_json::to_value(&((client).clone().unwrap())).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)
     }
     pub fn local(&mut self) -> Value {
         let f = self.path.to_string();
@@ -5752,7 +5752,7 @@ impl RemoteOnlyTest {
         self.path = std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned();
     }
     pub fn __xlate_super_Base_store(&mut self, client: Option<crate::tests::fake_kv_supabase::FakeKVSupabase>, namespace: String) -> crate::core::support::storage::KVStore {
-        KVStore::new(namespace, serde_json::to_value(&((client).unwrap())).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)
+        KVStore::new(namespace, serde_json::to_value(&((client).clone().unwrap())).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)
     }
     pub fn local(&mut self) -> Value {
         let f = self.path.to_string();

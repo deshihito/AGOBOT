@@ -3891,7 +3891,7 @@ impl NGGame {
     pub fn __xlate_placeholder() -> Self { Self { minutes: 0i64, seconds: None, mode: String::new(), channel_id: 0i64, guild_id: 0i64, host_id: 0i64, players: serde_json::Value::Null, words: serde_json::Value::Null, out: Vec::new(), phase: String::new() } }
     pub fn new(channel_id: i64, guild_id: i64, host_id: i64, minutes: i64, mode: String) -> Self {
         let mut __this = Self { minutes: 0i64, seconds: None, mode: String::new(), channel_id: 0i64, guild_id: 0i64, host_id: 0i64, players: serde_json::Value::Null, words: serde_json::Value::Null, out: Vec::new(), phase: String::new() };
-        __this.minutes = if { let __in_lhs = minutes; let __in_t = TIME_CHOICES; __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } { minutes } else { DEFAULT_MINUTES };
+        __this.minutes = if { let __in_lhs = minutes; let __in_t = &(TIME_CHOICES); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } { minutes } else { DEFAULT_MINUTES };
         __this.seconds = Some(serde_json::to_value(&(__this.minutes * 60)).unwrap());
         __this.mode = if MODES.iter().any(|(__k, _)| *__k == mode.as_str()) { mode } else { "word".to_string() };
         __this.channel_id = channel_id;
@@ -3927,7 +3927,7 @@ impl PlayPanel {
     pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), cog: NGWord::__xlate_placeholder(), game: NGGame::__xlate_placeholder(), peek: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
     pub fn new(cog: NGWord, game: NGGame, body: String) -> Self {
         let mut __this = Self::__xlate_placeholder();
-        __this.__base = GamePanelView::new(("NGワード スタート！").to_string(), body, Some((__xlate_value_binop("+", &(game.seconds).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(30)).unwrap())).as_f64().unwrap()), { None });
+        __this.__base = GamePanelView::new(("NGワード スタート！").to_string(), body, Some((__xlate_value_binop("+", &(game.seconds).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(30)).unwrap())).as_f64().unwrap()), { None });
         __this.cog = cog.clone();
         __this.game = game.clone();
         __this.peek = { let __ui_1 = Some("みんなのNGワードを見る".to_string()); let __ui_2 = 1i64; __XlateButton::new(__ui_2, __ui_1, false, None, None, None, None, None, None) };

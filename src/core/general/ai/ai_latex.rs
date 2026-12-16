@@ -1487,10 +1487,10 @@ pub fn _command(r#match: __XlateMatch) -> String {
     if _SYMBOLS.iter().any(|(__k, _)| *__k == name.as_str()) {
         return _SYMBOLS.iter().find(|(__k, _)| *__k == name).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name))).to_string();
     }
-    if __data__FUNCS().contains(&name) {
+    if __data__FUNCS().contains((name).as_str()) {
         return name;
     }
-    if std::collections::HashSet::from([",".to_string(), ";".to_string(), ":".to_string(), "!".to_string(), " ".to_string()]).contains(&name) {
+    if std::collections::HashSet::from([",".to_string(), ";".to_string(), ":".to_string(), "!".to_string(), " ".to_string()]).contains((name).as_str()) {
         return (if name.as_str() != "!" { (" ").to_string() } else { "".to_string() }).to_string();
     }
     if name.as_str() == "|" {

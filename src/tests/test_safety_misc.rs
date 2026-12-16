@@ -7605,11 +7605,11 @@ impl RoleShopDefenseTest {
         let mut admin = _Member::new(serde_json::to_value(&(8)).unwrap(), true);
         message = (cog.register_product(guild, role, 1000, 30, admin)).await;
         __xlate_assert_in(__XlatePyVal::Str(("登録しました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
-        message = (cog.unregister_product(guild, ((role.id).unwrap()).as_i64().unwrap(), plain)).await;
+        message = (cog.unregister_product(guild, ((role.id).clone().unwrap()).as_i64().unwrap(), plain)).await;
         __xlate_assert_in(__XlatePyVal::Str(("ロール管理").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         snapshot = (cog.snapshot(guild, 8)).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("products").to_string()))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        message = (cog.unregister_product(guild, ((role.id).unwrap()).as_i64().unwrap(), admin)).await;
+        message = (cog.unregister_product(guild, ((role.id).clone().unwrap()).as_i64().unwrap(), admin)).await;
         __xlate_assert_in(__XlatePyVal::Str(("削除しました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __td_9.exit();
     }
@@ -7822,7 +7822,7 @@ impl JankenPrisonTest {
         let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, { let _ = (()); serde_json::Value::Null });
         let mut other = FakeMember::new(serde_json::to_value(&(2)).unwrap(), guild, { let _ = (()); serde_json::Value::Null });
         let mut cog = crate::core::game::janken::cog::Janken::new(__XlateNamespace::new(vec![]));
-        let mut game = crate::core::game::janken::cog::JankenGame::new(((channel.id).unwrap()).as_i64().unwrap(), guild.id, ((host.id).unwrap()).as_i64().unwrap());
+        let mut game = crate::core::game::janken::cog::JankenGame::new(((channel.id).clone().unwrap()).as_i64().unwrap(), guild.id, ((host.id).clone().unwrap()).as_i64().unwrap());
         game.wager = 100;
         game.players[host.id] = serde_json::to_value(&(host)).unwrap();
         let mut view = crate::core::game::janken::cog::JoinView::new(cog, game);
@@ -7874,7 +7874,7 @@ impl AIToolsRiskTest {
     pub fn test_candidates_exclude_message_shortcut_blocked(&mut self) {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
-        let mut candidates = registry.all().iter().filter(|spec| ((**spec).surfaces.contains("aitools") && (**spec).risk.as_str() != "blocked" && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&(**spec).id))).map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>();
+        let mut candidates = registry.all().iter().filter(|spec| ((**spec).surfaces.contains("aitools") && (**spec).risk.as_str() != "blocked" && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(((**spec).id).as_str()))).map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>();
         for action_id in crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().iter().cloned() {
             __xlate_assert_not_in(__XlatePyVal::Str((action_id).to_string()), __XlatePyVal::Set((candidates).iter().map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string())).collect()), self.__base.long_message, None);
         }

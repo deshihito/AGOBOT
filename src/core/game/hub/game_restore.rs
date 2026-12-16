@@ -294,14 +294,14 @@ pub fn get_store() -> GameRestoreStore {
     if __global__store().lock().unwrap().clone().is_none() {
         *__global__store().lock().unwrap() = Some(GameRestoreStore::new((), 5, 10.0));
     }
-    return (__global__store().lock().unwrap().clone()).unwrap();
+    return (__global__store().lock().unwrap().clone()).clone().unwrap();
     drop(__lock_0);
 }
 
 pub fn reset_store(path: Option<PathBuf>) -> GameRestoreStore {
     let __lock_1 = { let __l = (__data__store_lock()).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
     *__global__store().lock().unwrap() = Some(GameRestoreStore::new(path, 5, 10.0));
-    return (__global__store().lock().unwrap().clone()).unwrap();
+    return (__global__store().lock().unwrap().clone()).clone().unwrap();
     drop(__lock_1);
 }
 

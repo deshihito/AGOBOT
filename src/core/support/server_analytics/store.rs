@@ -2125,7 +2125,7 @@ pub fn get_store() -> ServerAnalyticsStore {
     if __global__default_store().lock().unwrap().clone().is_none() {
         *__global__default_store().lock().unwrap() = Some(ServerAnalyticsStore::new((), 100, 300.0));
     }
-    (__global__default_store().lock().unwrap().clone()).unwrap()
+    (__global__default_store().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn set_store(store: Option<ServerAnalyticsStore>) {

@@ -2242,7 +2242,7 @@ impl NyokkiSession {
     pub fn _plan_cpu(&mut self, now: f64) {
         self._cpu_plans = serde_json::Value::Object(vec![].into_iter().collect());
         for uid in self.remaining().iter().cloned() {
-            if __xlate_value_compare("not-in", &uid, &(self.cpu_ids).unwrap_or(serde_json::Value::Null)) {
+            if __xlate_value_compare("not-in", &uid, &(self.cpu_ids).clone().unwrap_or(serde_json::Value::Null)) {
                 continue;
             }
             if self.rng.random() < CPU_DECLARE_CHANCE {

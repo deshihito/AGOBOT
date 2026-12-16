@@ -3065,7 +3065,7 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
         parts.push(format!("## {}", embed.clone().unwrap().title));
     }
     if (embed.clone().unwrap().description).as_ref().is_some_and(|__x| !__x.is_empty()) {
-        parts.push((embed.clone().unwrap().description).unwrap());
+        parts.push((embed.clone().unwrap().description).clone().unwrap());
     }
     for field in embed.clone().unwrap().fields.iter().cloned() {
         parts.push(format!("**{}**\n{}", __str_of(&field.get("name").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&field.get("value").cloned().unwrap_or(serde_json::Value::Null))));

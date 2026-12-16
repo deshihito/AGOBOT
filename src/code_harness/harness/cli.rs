@@ -4276,16 +4276,16 @@ pub fn _cmd_models(args: __XlateArgs) -> i64 {
 
 pub fn _cmd_run(args: __XlateArgs) -> i64 {
     let (mut cfg, _) = load_config(args.clone().get_opt_string("config"));
-    let mut profile = if (args.clone().get_opt_string("profile")).as_ref().is_some_and(|__x| !__x.is_empty()) { cfg.profile((args.clone().get_opt_string("profile")).unwrap()) } else { Some(cfg.main) };
+    let mut profile = if (args.clone().get_opt_string("profile")).as_ref().is_some_and(|__x| !__x.is_empty()) { cfg.profile((args.clone().get_opt_string("profile")).clone().unwrap()) } else { Some(cfg.main) };
     if profile.is_none() {
         eprintln!("error: profile not found: {}", args.clone().get_opt_string("profile").as_deref().unwrap_or("None"));
         return 2;
     }
     if (args.clone().get_opt_string("model")).as_ref().is_some_and(|__x| !__x.is_empty()) {
-        profile.as_mut().unwrap().model = (args.clone().get_opt_string("model")).unwrap();
+        profile.as_mut().unwrap().model = (args.clone().get_opt_string("model")).clone().unwrap();
     }
     if (args.clone().get_opt_i64("max_steps")).as_ref().is_some_and(|__x| (*__x != 0)) {
-        profile.as_mut().unwrap().max_steps = (args.clone().get_opt_i64("max_steps")).unwrap();
+        profile.as_mut().unwrap().max_steps = (args.clone().get_opt_i64("max_steps")).clone().unwrap();
     }
     let mut session_id = args.clone().get_opt_string("session");
     if (args.clone().get_bool("resume") && !((session_id).as_ref().is_some_and(|__x| !__x.is_empty()))) {

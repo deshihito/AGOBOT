@@ -8533,7 +8533,7 @@ impl ResultViewDeleteTest {
 pub fn _ai_candidate_ids() -> HashSet<String> {
     // project import `core.general` resolved via crate::
     let mut registry = crate::core::general::action_registry::default_registry();
-    registry.all().iter().filter(|spec| ((**spec).surfaces.contains("aitools") && (**spec).risk.as_str() != "blocked" && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&(**spec).id))).map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>()
+    registry.all().iter().filter(|spec| ((**spec).surfaces.contains("aitools") && (**spec).risk.as_str() != "blocked" && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(((**spec).id).as_str()))).map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>()
 }
 
 pub struct RegistryTest {

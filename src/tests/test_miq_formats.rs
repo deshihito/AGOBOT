@@ -9975,44 +9975,44 @@ impl MiqRendererTest {
         todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:61:4)")
     }
     pub fn test_manga_renderer(&mut self) {
-        let mut data = crate::core::general::miq::miq_styles::render_miq_manga_png(Some(self.avatar), "これはテストのセリフです".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::miq::miq_styles::render_miq_manga_png(Some(self.avatar), "これはテストのセリフです".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         self._check_png(data);
     }
     pub fn test_manga_renderer_without_avatar(&mut self) {
-        let mut data = crate::core::general::miq::miq_styles::render_miq_manga_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::miq::miq_styles::render_miq_manga_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         self._check_png(data);
     }
     pub fn test_music_renderer(&mut self) {
-        let mut data = crate::core::general::miq::miq_styles::render_miq_music_png(Some(self.avatar), "再生中の曲みたいな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::miq::miq_styles::render_miq_music_png(Some(self.avatar), "再生中の曲みたいな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         self._check_png(data);
     }
     pub fn test_music_renderer_is_deterministic(&mut self) {
-        let mut a = crate::core::general::miq::miq_styles::render_miq_music_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
-        let mut b = crate::core::general::miq::miq_styles::render_miq_music_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut a = crate::core::general::miq::miq_styles::render_miq_music_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
+        let mut b = crate::core::general::miq::miq_styles::render_miq_music_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         __xlate_assert_eq(__XlatePyVal::Bytes((a).clone()), __XlatePyVal::Bytes((b).clone()), self.__base.long_message, None);
     }
     pub fn test_line_renderer_single(&mut self) {
-        let mut data = crate::core::general::miq::miq_line::render_miq_line_png(vec![_entry("一人".to_string(), "ひとりだけのメッセージ".to_string(), 1, 39, ())], (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::miq::miq_line::render_miq_line_png(vec![_entry("一人".to_string(), "ひとりだけのメッセージ".to_string(), 1, 39, ())], (self.font_path).clone().map(|__x| __str_of(&(__x))));
         self._check_png(data);
     }
     pub fn test_line_renderer_two_authors_has_green_bubble(&mut self) {
         let mut entries = vec![_entry("相手".to_string(), "質問のメッセージです".to_string(), 1, 39, ()), _entry("対象".to_string(), "返事のメッセージです".to_string(), 2, 40, ())];
-        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
         let mut raw = img.convert("RGB").tobytes();
         let mut green = { let __t = ((131, 226, 79)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|__x| { let __v = __x as i64; if !(0..256).contains(&__v) { __xlate_raise("ValueError", "bytes must be in range(0, 256)".to_string()); } __v as u8 }).collect::<Vec<u8>>();
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == green)).collect::<Vec<_>>()).iter().map(|__pyv_3| __XlatePyVal::Bool(*(__pyv_3))).collect())]), self.__base.long_message, None);
     }
     pub fn test_line_renderer_four_entries(&mut self) {
         let mut entries = vec![_entry("A".to_string(), "1件目".to_string(), 1, 36, ()), _entry("B".to_string(), "2件目".to_string(), 2, 37, ()), _entry("A".to_string(), "3件目".to_string(), 1, 38, ()), _entry("B".to_string(), ("4件目 (対象)").to_string(), 2, 39, ())];
-        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_line_renderer_dataclass_entry(&mut self) {
         let mut entry = crate::core::general::miq::miq_line::MiqLineEntry::new("データクラス".to_string(), ("dataclass でも描ける").to_string(), __XlateDatetime::new(2026, 11, 5, 3, 39, 0, 0, Some(__XlateTimezone::utc())), Some(self.avatar), (), 9, (), (), ());
-        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_line_renderer_long_conversation_fits(&mut self) {
         let mut entries = (0..4).collect::<Vec<i64>>().iter().map(|i| _entry(format!("作者{}", (*i)), ("長い会話のテストです。").repeat(((4)).max(0) as usize), __pymod((*i), 2), 30 + (*i), ())).collect::<Vec<_>>();
-        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
 }
 
@@ -10218,30 +10218,30 @@ impl MiqNewRendererTest {
         todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:245:4)")
     }
     pub fn test_news_renderer(&mut self) {
-        let mut data = crate::core::general::miq::miq_styles::render_miq_news_png(Some(self.avatar), "大きなニュースが入りました".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::miq::miq_styles::render_miq_news_png(Some(self.avatar), "大きなニュースが入りました".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         let mut img = self._check_png(data);
         let mut raw = img.convert("RGB").tobytes();
         let mut red = { let __t = ((208, 28, 38)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|__x| { let __v = __x as i64; if !(0..256).contains(&__v) { __xlate_raise("ValueError", "bytes must be in range(0, 256)".to_string()); } __v as u8 }).collect::<Vec<u8>>();
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") == red)).collect::<Vec<_>>()).iter().map(|__pyv_42| __XlatePyVal::Bool(*(__pyv_42))).collect())]), self.__base.long_message, None);
     }
     pub fn test_news_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_news_png({ None }, "アバターなし速報".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_news_png({ None }, "アバターなし速報".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_xpost_renderer(&mut self) {
-        let mut data = crate::core::general::miq::miq_styles::render_miq_xpost_png(Some(self.avatar), "これはX投稿風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::miq::miq_styles::render_miq_xpost_png(Some(self.avatar), "これはX投稿風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         self._check_png(data);
     }
     pub fn test_xpost_renderer_is_deterministic(&mut self) {
-        let mut a = crate::core::general::miq::miq_styles::render_miq_xpost_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
-        let mut b = crate::core::general::miq::miq_styles::render_miq_xpost_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut a = crate::core::general::miq::miq_styles::render_miq_xpost_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
+        let mut b = crate::core::general::miq::miq_styles::render_miq_xpost_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         __xlate_assert_eq(__XlatePyVal::Bytes((a).clone()), __XlatePyVal::Bytes((b).clone()), self.__base.long_message, None);
     }
     pub fn test_rpg_renderer(&mut self) {
-        let mut data = crate::core::general::miq::miq_styles::render_miq_rpg_png(Some(self.avatar), ("ぼうけんの しょを開いた").to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::miq::miq_styles::render_miq_rpg_png(Some(self.avatar), ("ぼうけんの しょを開いた").to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         self._check_png(data);
     }
     pub fn test_rpg_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_rpg_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_rpg_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
 }
 
@@ -10299,57 +10299,57 @@ impl MiqExtraRendererTest {
         todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:292:4)")
     }
     pub fn test_blueprint_renderer(&mut self) {
-        let mut data = crate::core::general::miq::miq_styles::render_miq_blueprint_png(Some(self.avatar), "設計図風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))), Some("2026.11.05".to_string()));
+        let mut data = crate::core::general::miq::miq_styles::render_miq_blueprint_png(Some(self.avatar), "設計図風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))), Some("2026.11.05".to_string()));
         let mut img = self._check_png(data);
         __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, (27, 90, 190)))), self.__base.long_message, None);
     }
     pub fn test_blueprint_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_blueprint_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x))), { None }));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_blueprint_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))), { None }));
     }
     pub fn test_pixel_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_pixel_png(Some(self.avatar), "レトロな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_pixel_png(Some(self.avatar), "レトロな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_pixel_renderer_is_deterministic(&mut self) {
-        let mut a = crate::core::general::miq::miq_styles::render_miq_pixel_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
-        let mut b = crate::core::general::miq::miq_styles::render_miq_pixel_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut a = crate::core::general::miq::miq_styles::render_miq_pixel_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
+        let mut b = crate::core::general::miq::miq_styles::render_miq_pixel_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         __xlate_assert_eq(__XlatePyVal::Bytes((a).clone()), __XlatePyVal::Bytes((b).clone()), self.__base.long_message, None);
     }
     pub fn test_card_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_card_png(Some(self.avatar), "トレカ風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))), Some("2026.11.05".to_string())));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_card_png(Some(self.avatar), "トレカ風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))), Some("2026.11.05".to_string())));
     }
     pub fn test_card_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_card_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x))), { None }));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_card_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))), { None }));
     }
     pub fn test_neon_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_neon_png(Some(self.avatar), "ネオンな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_neon_png(Some(self.avatar), "ネオンな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_dark_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_dark_png(Some(self.avatar), "ダークな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_dark_png(Some(self.avatar), "ダークな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_dark_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_dark_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_dark_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_pop_renderer(&mut self) {
-        let mut img = self._check_png(crate::core::general::miq::miq_cards::render_miq_pop_png(Some(self.avatar), "ポップな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        let mut img = self._check_png(crate::core::general::miq::miq_cards::render_miq_pop_png(Some(self.avatar), "ポップな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
         __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, (255, 208, 40)))), self.__base.long_message, None);
     }
     pub fn test_pastel_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_pastel_png(Some(self.avatar), "パステルな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_pastel_png(Some(self.avatar), "パステルな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_ticket_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_ticket_png(Some(self.avatar), "チケット風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))), Some("2026.11.05".to_string())));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_ticket_png(Some(self.avatar), "チケット風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))), Some("2026.11.05".to_string())));
     }
     pub fn test_ticket_renderer_is_deterministic(&mut self) {
-        let mut a = crate::core::general::miq::miq_cards::render_miq_ticket_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))), { None });
-        let mut b = crate::core::general::miq::miq_cards::render_miq_ticket_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))), { None });
+        let mut a = crate::core::general::miq::miq_cards::render_miq_ticket_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))), { None });
+        let mut b = crate::core::general::miq::miq_cards::render_miq_ticket_png(Some(self.avatar), "同じ本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))), { None });
         self._check_png(a);
         self._check_png(b);
     }
     pub fn test_note_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_note_png(Some(self.avatar), "ノート風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_note_png(Some(self.avatar), "ノート風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_note_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_note_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_note_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_renderer_table_covers_all_single_formats(&mut self) {
         __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(crate::core::general::miq::miq_line::__data__MIQ_FORMAT_RENDERERS()))), __xlate_py_binop("-", __xlate_py_set_of(__xlate_py_from_json(&(crate::core::general::miq::miq::__data_MIQ_FORMATS()))), __XlatePyVal::Set(vec![__XlatePyVal::Str(("random").to_string()), __XlatePyVal::Str(("quote").to_string()), __XlatePyVal::Str(("line").to_string()), __XlatePyVal::Str(("pair").to_string()), __XlatePyVal::Str(("versus").to_string())])), self.__base.long_message, None);
@@ -10428,30 +10428,30 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_pair_renderer_two_entries(&mut self) {
         let mut entries = vec![self._pair_entry("あな".to_string(), "anag2bgod".to_string(), "人間の作り方を教えて".to_string(), 1, 39), self._pair_entry("いる科のCちゃん".to_string(), "ciajo08".to_string(), "おしえてあげよっか".to_string(), 2, 40)];
-        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_pair_renderer_single_entry(&mut self) {
         let mut entries = vec![self._pair_entry("ひとり".to_string(), "solo".to_string(), "単独モードの発言です".to_string(), 1, 39)];
-        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_pair_renderer_uses_latest_two_of_chain(&mut self) {
         let mut entries = vec![self._pair_entry("A".to_string(), "a".to_string(), "古い発言".to_string(), 1, 36), self._pair_entry("B".to_string(), "b".to_string(), "前の発言".to_string(), 2, 37), self._pair_entry("A".to_string(), "a".to_string(), "対象の発言".to_string(), 1, 38)];
-        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_pair_renderer_empty_text_omits_bubble(&mut self) {
         let mut entries = vec![self._pair_entry("あな".to_string(), "anag2bgod".to_string(), "".to_string(), 1, 39), self._pair_entry("いる科のCちゃん".to_string(), "ciajo08".to_string(), "テキストあり".to_string(), 2, 40)];
-        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_pair_renderer_without_avatar(&mut self) {
         let mut entries = vec![self._pair_entry("あな".to_string(), "anag2bgod".to_string(), "アバターなし".to_string(), 1, 39), self._pair_entry("Cちゃん".to_string(), "ciajo08".to_string(), "こちらもなし".to_string(), 2, 40)];
         for entry in entries.iter().cloned() {
             entry["avatar_bytes"] = serde_json::to_value(&(())).unwrap();
         }
-        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_versus_renderer_two_entries(&mut self) {
         let mut entries = vec![self._pair_entry("StudioYebisu".to_string(), "studioyebisu_71733".to_string(), "モテる漢は辛いンゴねぇ…".to_string(), 1, 39), self._pair_entry("きのこの山".to_string(), "fafrotski_es".to_string(), ("しっし どっかいけ").to_string(), 2, 40)];
-        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
         let mut px = img.convert("RGB");
         let (mut lr, mut _lg, mut lb) = px.getpixel((10, 660));
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
@@ -10462,56 +10462,56 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_versus_renderer_single_entry(&mut self) {
         let mut entries = vec![self._pair_entry("ひとり".to_string(), "solo".to_string(), "単独モードの発言です".to_string(), 1, 39)];
-        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_versus_renderer_uses_latest_two_of_chain(&mut self) {
         let mut entries = vec![self._pair_entry("A".to_string(), "a".to_string(), "古い発言".to_string(), 1, 36), self._pair_entry("B".to_string(), "b".to_string(), "前の発言".to_string(), 2, 37), self._pair_entry("A".to_string(), "a".to_string(), "対象の発言".to_string(), 1, 38)];
-        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_versus_renderer_empty_text_omits_bubble(&mut self) {
         let mut entries = vec![self._pair_entry("あな".to_string(), "anag2bgod".to_string(), "".to_string(), 1, 39), self._pair_entry("いる科のCちゃん".to_string(), "ciajo08".to_string(), "テキストあり".to_string(), 2, 40)];
-        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_versus_renderer_without_avatar(&mut self) {
         let mut entries = vec![self._pair_entry("あな".to_string(), "anag2bgod".to_string(), "アバターなし".to_string(), 1, 39), self._pair_entry("Cちゃん".to_string(), "ciajo08".to_string(), "こちらもなし".to_string(), 2, 40)];
         for entry in entries.iter().cloned() {
             entry["avatar_bytes"] = serde_json::to_value(&(())).unwrap();
         }
-        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_luxury_renderer(&mut self) {
-        let mut img = self._check_png(crate::core::general::miq::miq_styles::render_miq_luxury_png(Some(self.avatar), ("あっ イク あう").to_string(), "sahen".to_string(), "lln_hen".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        let mut img = self._check_png(crate::core::general::miq::miq_styles::render_miq_luxury_png(Some(self.avatar), ("あっ イク あう").to_string(), "sahen".to_string(), "lln_hen".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
         __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, (232, 201, 128)))), self.__base.long_message, None);
     }
     pub fn test_luxury_renderer_long_text(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_luxury_png(Some(self.avatar), ("長い文章も縦書きで収まるはずです。").repeat(((6)).max(0) as usize), "sahen".to_string(), "lln_hen".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_luxury_png(Some(self.avatar), ("長い文章も縦書きで収まるはずです。").repeat(((6)).max(0) as usize), "sahen".to_string(), "lln_hen".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_luxury_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_luxury_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_luxury_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_tate_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_tate_png(Some(self.avatar), "オイシマサヨシにもたまねこさんにも負けた".to_string(), "いる科のCちゃん".to_string(), "ciajo08".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_tate_png(Some(self.avatar), "オイシマサヨシにもたまねこさんにも負けた".to_string(), "いる科のCちゃん".to_string(), "ciajo08".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_tate_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_tate_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_tate_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_novel_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png(Some(self.avatar), "ちいかわの世界で草むしり検定に落ち続けて、滑るのが得意、ということからフィギュアスケーターを志すも、オリンピック出場のかかった選手権でオイシマサヨシがトリプルアクセルを成功させてスタンディングオベーションが起きるって夢を見ました".to_string(), "いる科のCちゃん".to_string(), "ciajo08".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png(Some(self.avatar), "ちいかわの世界で草むしり検定に落ち続けて、滑るのが得意、ということからフィギュアスケーターを志すも、オリンピック出場のかかった選手権でオイシマサヨシがトリプルアクセルを成功させてスタンディングオベーションが起きるって夢を見ました".to_string(), "いる科のCちゃん".to_string(), "ciajo08".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_novel_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_glass_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png(Some(self.avatar), "イクぅぅぅ❤️❤️❤️❤️".to_string(), "sahen".to_string(), "karld114514".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png(Some(self.avatar), "イクぅぅぅ❤️❤️❤️❤️".to_string(), "sahen".to_string(), "karld114514".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_glass_renderer_without_avatar(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_glass_renderer_long_text(&mut self) {
-        self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png(Some(self.avatar), ("長い本文でもカードの中に収まります。").repeat(((8)).max(0) as usize), "sahen".to_string(), "karld114514".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png(Some(self.avatar), ("長い本文でもカードの中に収まります。").repeat(((8)).max(0) as usize), "sahen".to_string(), "karld114514".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_vertical_columns_split_into_columns(&mut self) {
-        let mut font = crate::core::general::miq::miq::_miq_load_font((self.font_path).map(|__x| __str_of(&(__x))), 40);
+        let mut font = crate::core::general::miq::miq::_miq_load_font((self.font_path).clone().map(|__x| __str_of(&(__x))), 40);
         let mut text = "あいうえおかきくけこさしすせそたちつてと";
         let (mut columns, mut adv) = crate::core::general::miq::miq_styles::_miq_vertical_columns(text.to_string(), font, 200);
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((columns).iter().map(|__pyv_45| __xlate_py_from_json((__pyv_45))).collect())]), __XlatePyVal::Int(((2)) as i128), "greater_equal", self.__base.long_message, None);
@@ -10521,12 +10521,12 @@ impl MiqMoreFormatsTest {
         }
     }
     pub fn test_vertical_columns_newline_breaks_column(&mut self) {
-        let mut font = crate::core::general::miq::miq::_miq_load_font((self.font_path).map(|__x| __str_of(&(__x))), 40);
+        let mut font = crate::core::general::miq::miq::_miq_load_font((self.font_path).clone().map(|__x| __str_of(&(__x))), 40);
         let (mut columns, mut _adv) = crate::core::general::miq::miq_styles::_miq_vertical_columns("あっ\nイク\nあう".to_string(), font, 1000);
         __xlate_assert_eq(__XlatePyVal::List((columns.iter().map(|col| (*col).join("")).collect::<Vec<_>>()).iter().map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("あっ").to_string()), __XlatePyVal::Str(("イク").to_string()), __XlatePyVal::Str(("あう").to_string())]), self.__base.long_message, None);
     }
     pub fn test_fit_vertical_fits_width(&mut self) {
-        let (mut font, mut columns, mut adv_y, mut adv_x, mut _size) = crate::core::general::miq::miq_styles::_miq_fit_vertical(("長い文章を縦書きにすると列が増えていきます").repeat(((4)).max(0) as usize), (self.font_path).map(|__x| __str_of(&(__x))), 300, 400, 50, 20);
+        let (mut font, mut columns, mut adv_y, mut adv_x, mut _size) = crate::core::general::miq::miq_styles::_miq_fit_vertical(("長い文章を縦書きにすると列が増えていきます").repeat(((4)).max(0) as usize), (self.font_path).clone().map(|__x| __str_of(&(__x))), 300, 400, 50, 20);
         todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
     }
 }
@@ -10623,7 +10623,7 @@ impl MiqAgoOverlayTest {
     pub fn setUp(&mut self) {
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
         { let __v = None; *crate::core::general::miq::miq_line::__global__MIQ_AGO_CACHE().lock().unwrap() = __v; }
-        self.base = crate::core::general::miq::miq_cards::render_miq_dark_png(Some(_avatar_bytes((200, 80, 120))), "テスト本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        self.base = crate::core::general::miq::miq_cards::render_miq_dark_png(Some(_avatar_bytes((200, 80, 120))), "テスト本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
     }
     pub fn test_assets_are_five_transparent_pngs(&mut self) {
         todo!("UNIMPLEMENTED: decorator `@_needs_ago_assets` on method `test_assets_are_five_transparent_pngs` is unsupported (mock patching is not modelled)")
@@ -10709,30 +10709,30 @@ impl MiqLineMediaTest {
         let mut color = (255, 0, 128);
         let mut entry = _entry("写真家".to_string(), "".to_string(), 1, 39, ());
         entry["images"] = serde_json::to_value(&(vec![_solid_bytes(color, (120, 90))])).unwrap();
-        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).map(|__x| __str_of(&(__x)))));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).clone().map(|__x| __str_of(&(__x)))));
         __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, color))), self.__base.long_message, None);
     }
     pub fn test_custom_emoji_segment_renders_inline(&mut self) {
         let mut color = (10, 200, 90);
         let mut entry = _entry("絵文字".to_string(), "".to_string(), 1, 39, ());
         entry["segments"] = serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&("すごい")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("emoji")).unwrap()), (("name").to_string(), serde_json::to_value(&("party")).unwrap()), (("image").to_string(), serde_json::to_value(&(_solid_bytes(color, (64, 64)))).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&("！")).unwrap())].into_iter().collect())])).unwrap();
-        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).map(|__x| __str_of(&(__x)))));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).clone().map(|__x| __str_of(&(__x)))));
         __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, color))), self.__base.long_message, None);
     }
     pub fn test_sticker_entry_renders_without_bubble(&mut self) {
         let mut color = (255, 140, 0);
         let mut entry = _entry("スタンプ".to_string(), "".to_string(), 1, 39, ());
         entry["stickers"] = serde_json::to_value(&(vec![_solid_bytes(color, (160, 160))])).unwrap();
-        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).map(|__x| __str_of(&(__x)))));
+        let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).clone().map(|__x| __str_of(&(__x)))));
         __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, color))), self.__base.long_message, None);
     }
     pub fn test_mixed_conversation_with_media(&mut self) {
         let mut entries = vec![_entry("相手".to_string(), "写真送るね".to_string(), 1, 36, ()), { let mut __dict_171 = serde_json::Map::new(); match &(_entry("相手".to_string(), "".to_string(), 1, 37, ())) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_171.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_171.insert(("images").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_solid_bytes((0, 128, 255), (120, 90)))).unwrap()]))).unwrap()); serde_json::Value::Object(__dict_171) }, { let mut __dict_172 = serde_json::Map::new(); match &(_entry("自分".to_string(), "".to_string(), 2, 38, ())) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_172.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_172.insert(("stickers").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_solid_bytes((255, 0, 0), (160, 160)))).unwrap()]))).unwrap()); serde_json::Value::Object(__dict_172) }, _entry("自分".to_string(), "ありがとう！".to_string(), 2, 39, ())];
-        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_unicode_emoji_text_renders(&mut self) {
         let mut entry = _entry("絵文字".to_string(), "テスト😀です🎉".to_string(), 1, 39, ());
-        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).map(|__x| __str_of(&(__x)))));
+        self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_split_segments_with_and_without_image(&mut self) {
         let mut raw = "前<:party:123>後<a:live:456>";
@@ -10965,7 +10965,7 @@ impl MiqFontPathRegressionTest {
         let mut found = crate::core::general::miq::miq_styles::_miq_special_font_path(vec!["DelaGothicOne".to_string()]);
         { let __v = match &(found) { Some(__pyv_205) => __XlatePyVal::Str((__pyv_205).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_true(__XlatePyVal::Bool((std::path::PathBuf::from(found).is_file())), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese((found).unwrap()))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese((found).clone().unwrap()))), self.__base.long_message, None);
     }
     pub fn test_emoji_font_path_prefers_bundled(&mut self) {
         let mut orig = crate::core::general::miq::miq::__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone();
@@ -11083,7 +11083,7 @@ impl MiqBundledOnlyRenderTest {
                 __xlate_assert_true(__XlatePyVal::Bool(((std::path::PathBuf::from(path.clone().unwrap())).starts_with(&std::path::PathBuf::from(ROOT)))), self.__base.long_message, None);
             }
         }
-        __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese(((__xlate_index(&(fonts), 0 as i64)).2).unwrap()))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese(((__xlate_index(&(fonts), 0 as i64)).2).clone().unwrap()))), self.__base.long_message, None);
     }
     pub fn test_unit_chain_covers_japanese_text(&mut self) {
         let mut font_path = (__xlate_index(&(crate::core::general::miq::miq::_miq_available_fonts()), 0 as i64)).2;
@@ -11101,11 +11101,11 @@ impl MiqBundledOnlyRenderTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(__XlatePyVal::Int(((self._dark_pixels(img, (60, 110, 760, 590)))) as i128), __XlatePyVal::Int(((300)) as i128), "greater", self.__base.long_message, None);
         __xlate_assert_cmp(__XlatePyVal::Int(((self._dark_pixels(img, (860, 428, 1128, 476)))) as i128), __XlatePyVal::Int(((50)) as i128), "greater", self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese((font_path).unwrap()))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese((font_path).clone().unwrap()))), self.__base.long_message, None);
     }
     pub fn test_quote_renders_japanese(&mut self) {
         let mut font_path = (__xlate_index(&(crate::core::general::miq::miq::_miq_available_fonts()), 0 as i64)).2;
-        let mut data = crate::core::general::miq::miq::render_miq_png(Some(_avatar_bytes((200, 80, 120))), "アミノともうします".to_string(), "アミノ".to_string(), "amino".to_string(), HashMap::from([("font_path".to_string(), serde_json::to_value(&((font_path).unwrap())).unwrap())]));
+        let mut data = crate::core::general::miq::miq::render_miq_png(Some(_avatar_bytes((200, 80, 120))), "アミノともうします".to_string(), "アミノ".to_string(), "amino".to_string(), HashMap::from([("font_path".to_string(), serde_json::to_value(&((font_path).clone().unwrap())).unwrap())]));
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }

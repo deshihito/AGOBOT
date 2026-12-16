@@ -3655,7 +3655,7 @@ pub fn render_story54_png(text: String) -> Vec<u8> {
         let mut row = __pymod(i, STORY54_ROWS);
         let mut cx = _GRID_X + (STORY54_COLS - 1 - col) * cell_w + __floordiv(cell_w, 2);
         let mut cy = _GRID_Y + row * cell_h + __floordiv(cell_h, 2);
-        if { let __in_lhs = ch; let __in_t = _PUNCT_TOP_RIGHT; __in_t.0 == __in_lhs.as_str() || __in_t.1 == __in_lhs.as_str() } {
+        if { let __in_lhs = (ch).as_str(); let __in_t = &(_PUNCT_TOP_RIGHT); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
             cx += __floordiv(cell_w, 6);
             cy -= __floordiv(cell_h, 6);
         }

@@ -4653,14 +4653,14 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
         }
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             for kw in node.keywords {
-                if ({ let __in_lhs = kw.arg; let __in_t = ("label".to_string(), "placeholder".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } && _value_uses_emoji(kw.value, emoji_names)) {
+                if ({ let __in_lhs = (kw.arg).clone(); let __in_t = (("label".to_string()).clone(), ("placeholder".to_string()).clone()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } && _value_uses_emoji(kw.value, emoji_names)) {
                     found.push(format!("{}:{} {}= にアプリ絵文字が埋め込まれている", path.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), node.lineno, kw.arg));
                 }
             }
         }
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             for target in node.targets {
-                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && { let __in_lhs = target.attr; let __in_t = ("label".to_string(), "placeholder".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } && _value_uses_emoji(node.value, emoji_names)) {
+                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && { let __in_lhs = (target.attr).clone(); let __in_t = (("label".to_string()).clone(), ("placeholder".to_string()).clone()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } && _value_uses_emoji(node.value, emoji_names)) {
                     found.push(format!("{}:{} .{} 代入にアプリ絵文字が埋め込まれている", path.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), node.lineno, target.attr));
                 }
             }

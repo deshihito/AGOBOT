@@ -2542,7 +2542,7 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
     }
     let mut discovered: Vec<(String, String, String)> = Vec::<(String, String, String)>::new();
     for entry in { let __v = std::fs::read_dir(&__data__MIQ_ASSET_FONTS()).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().clone(); let __rev = false; let __kf = |__xlate_elem: PathBuf| { let p = __xlate_elem; p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }.iter().cloned() {
-        if (!(entry.is_file()) || !{ let __in_lhs = entry.extension().map(|__s| format!(".{}", __s.to_string_lossy())).unwrap_or_default().to_lowercase(); let __in_t = (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs }) {
+        if (!(entry.is_file()) || !{ let __in_lhs = (entry.extension().map(|__s| format!(".{}", __s.to_string_lossy())).unwrap_or_default().to_lowercase()).as_str(); let __in_t = ((".ttf".to_string()).clone(), (".otf".to_string()).clone(), (".ttc".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs || __in_t.2.as_str() == __in_lhs }) {
             continue;
         }
         let mut path = entry.to_string_lossy().into_owned();
@@ -2602,7 +2602,7 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
 
 pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
     if __global__MIQ_FONTS_CACHE().lock().unwrap().clone().is_some() {
-        return (__global__MIQ_FONTS_CACHE().lock().unwrap().clone()).unwrap();
+        return (__global__MIQ_FONTS_CACHE().lock().unwrap().clone()).clone().unwrap();
     }
     // PIL import (subset mapped)
     let mut found: Vec<(String, String, Option<String>)> = Vec::<(String, String, Option<String>)>::new();
@@ -2666,7 +2666,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
     let mut _seen_paths = found.iter().filter_map(|__comp_item| { let (_k, _l, path) = __comp_item.clone(); if (path).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(path) } else { None } }).collect::<std::collections::HashSet<_>>();
     let mut _seen_keys = found.iter().filter_map(|__comp_item| { let (key, _l, _p) = __comp_item.clone(); Some(key) }).collect::<std::collections::HashSet<_>>();
     for (key, label, path) in _miq_discover_asset_fonts().iter().cloned() {
-        if (_seen_paths.contains(&path) || _seen_keys.contains(&key)) {
+        if (_seen_paths.contains(&path) || _seen_keys.contains((key).as_str())) {
             continue;
         }
         found.push({ let __t = ((key, label, path)); (__t.0, __t.1, Some(__t.2)) });
@@ -3264,7 +3264,7 @@ pub fn _miq_lock() -> Lock {
     if __global__MIQ_LOCK().lock().unwrap().clone().is_none() {
         *__global__MIQ_LOCK().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
     }
-    (__global__MIQ_LOCK().lock().unwrap().clone()).unwrap()
+    (__global__MIQ_LOCK().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn _miq_read_file() -> Value {
@@ -3431,7 +3431,7 @@ pub fn _miq_root() -> Value {
         }
         *__global__MIQ_DATA().lock().unwrap() = Some(data);
     }
-    (__global__MIQ_DATA().lock().unwrap().clone()).unwrap()
+    (__global__MIQ_DATA().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn miq_get_prefs(user_id: i64) -> Value {

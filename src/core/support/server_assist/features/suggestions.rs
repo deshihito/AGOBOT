@@ -3100,14 +3100,14 @@ pub fn _entry_store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
         *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    (__global__entries().lock().unwrap().clone()).unwrap()
+    (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub async fn _entries_cache() -> Value {
     if __global__cache().lock().unwrap().clone().is_none() {
         *__global__cache().lock().unwrap() = Some(serde_json::to_value(&((_entry_store().load_all()).await)).unwrap_or(serde_json::Value::Null));
     }
-    (__global__cache().lock().unwrap().clone()).unwrap()
+    (__global__cache().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub async fn _put_entry(message_id: i64, entry: &Value) {

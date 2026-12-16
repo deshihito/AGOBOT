@@ -8757,7 +8757,7 @@ impl RenderTest {
         self.event = crate::core::support::earthquake::feed::parse_report(make_report(((now ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0))), now, "DetailScale".to_string(), "橘湾".to_string(), serde_json::to_value(&(3.3)).unwrap(), 10, 20, "Watch".to_string(), (), 551));
     }
     pub fn test_post_lines(&mut self) {
-        let mut text = crate::core::support::earthquake::render::post_lines((self.event).unwrap()).join("\n");
+        let mut text = crate::core::support::earthquake::render::post_lines((self.event).clone().unwrap()).join("\n");
         __xlate_assert_in(__XlatePyVal::Str(("地震情報").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("最大震度 **2**").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("震源: 橘湾").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
@@ -8766,7 +8766,7 @@ impl RenderTest {
         __xlate_assert_in(__XlatePyVal::Str(("津波注意報").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
     }
     pub fn test_areas_text(&mut self) {
-        let mut text = crate::core::support::earthquake::render::areas_text((self.event).unwrap());
+        let mut text = crate::core::support::earthquake::render::areas_text((self.event).clone().unwrap());
         __xlate_assert_in(__XlatePyVal::Str(("震度2").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("長崎市元町").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
     }
@@ -8776,7 +8776,7 @@ impl RenderTest {
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Bytes((png).clone())]), __XlatePyVal::Int(((1000)) as i128), "greater", self.__base.long_message, None);
     }
     pub fn test_post_view_accent_matches_jma_color(&mut self) {
-        let mut view = crate::core::support::earthquake::render::build_post_view((self.event).unwrap(), Some(vec![112u8, 110u8, 103u8]), { None });
+        let mut view = crate::core::support::earthquake::render::build_post_view((self.event).clone().unwrap(), Some(vec![112u8, 110u8, 103u8]), { None });
         let mut container = __xlate_index(&(view.clone().get_children()), 0 as i64);
         let mut color = crate::core::support::earthquake::feed::scale_color(20);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

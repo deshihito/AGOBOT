@@ -1455,7 +1455,7 @@ pub fn get_store() -> GuildSettings {
     if __global__store().lock().unwrap().clone().is_none() {
         *__global__store().lock().unwrap() = Some(GuildSettings::new(None));
     }
-    (__global__store().lock().unwrap().clone()).unwrap()
+    (__global__store().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn set_store(store: Option<GuildSettings>) {

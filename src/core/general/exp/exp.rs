@@ -245,7 +245,7 @@ pub fn _exp_lock() -> Lock {
     if __global__EXP_LOCK().lock().unwrap().clone().is_none() {
         *__global__EXP_LOCK().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"));
     }
-    (__global__EXP_LOCK().lock().unwrap().clone()).unwrap()
+    (__global__EXP_LOCK().lock().unwrap().clone()).clone().unwrap()
 }
 
 // UNIMPLEMENTED: function `_store_fetch` has unannotated parameter(s): store (core/general/exp/exp.py:91:0)
@@ -458,7 +458,7 @@ pub fn _exp_root() -> Value {
         }
         *__global__EXP_DATA().lock().unwrap() = Some(data);
     }
-    (__global__EXP_DATA().lock().unwrap().clone()).unwrap()
+    (__global__EXP_DATA().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub async fn _exp_load() -> Value {
@@ -493,9 +493,9 @@ pub fn _merge_exp(dst: &Value, src: &Value) {
                 continue;
             }
             for (k, v) in u.as_object().unwrap().iter() {
-                if { let __in_lhs = k; let __in_t = ("chat_exp".to_string(), "vc_exp".to_string()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
+                if { let __in_lhs = k; let __in_t = (("chat_exp".to_string()).clone(), ("vc_exp".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
                     du[k] = serde_json::to_value(&(std::cmp::max(_as_int(__get(&du, k), 0), _as_int(v, 0)))).unwrap();
-                } else if { let __in_lhs = k; let __in_t = ("last_chat_grant".to_string(), "vc_last_tick".to_string(), "vc_accum_sec".to_string()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs || __in_t.2.as_str() == __in_lhs } {
+                } else if { let __in_lhs = k; let __in_t = (("last_chat_grant".to_string()).clone(), ("vc_last_tick".to_string()).clone(), ("vc_accum_sec".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs || __in_t.2.as_str() == __in_lhs } {
                     du[k] = serde_json::to_value(&(f64::max(((_as_float(__get(&du, k), 0.0)) as f64), ((_as_float(v, 0.0)) as f64)))).unwrap();
                 }
             }

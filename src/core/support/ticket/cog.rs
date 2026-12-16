@@ -4262,7 +4262,7 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
             continue;
         }
         let mut name = __xlate_slice_str(&__str_of(&{ let __v = (__get(&item, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(20 as i64), None);
-        if (!(!(name).is_empty()) || seen_names.contains(&__xlate_casefold(&name))) {
+        if (!(!(name).is_empty()) || seen_names.contains((__xlate_casefold(&name)).as_str())) {
             continue;
         }
         { seen_names.insert(__xlate_casefold(&name)); };

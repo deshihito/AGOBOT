@@ -1607,9 +1607,9 @@ impl GameRecordsStore {
     }
     pub fn _read_raw(&self) -> Value {
         if self._path == _DEFAULT_PATH {
-            return (crate::core::support::data_paths::load_migrated(&(self._path), &(_STRAY_PATH), true)).unwrap();
+            return (crate::core::support::data_paths::load_migrated(&(self._path), &(_STRAY_PATH), true)).clone().unwrap();
         }
-        (crate::core::support::data_paths::read_json(&(self._path))).unwrap()
+        (crate::core::support::data_paths::read_json(&(self._path))).clone().unwrap()
     }
     pub fn flush(&mut self) {
         let __lock_0 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
@@ -1875,7 +1875,7 @@ pub fn shared() -> GameRecordsStore {
     if __global__shared().lock().unwrap().clone().is_none() {
         *__global__shared().lock().unwrap() = Some(GameRecordsStore::new((), 20, 60.0));
     }
-    (__global__shared().lock().unwrap().clone()).unwrap()
+    (__global__shared().lock().unwrap().clone()).clone().unwrap()
 }
 
 // UNIMPLEMENTED: function `record_flash_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:607:0)

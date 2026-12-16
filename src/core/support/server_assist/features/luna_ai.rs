@@ -5592,10 +5592,10 @@ pub fn integration_model_name() -> String {
 
 pub fn provider_name() -> String {
     let mut raw = std::env::var(&"LUNA_AI_PROVIDER").unwrap_or_else(|_| DEFAULT_PROVIDER.to_string()).trim().to_string().to_lowercase();
-    if { let __in_lhs = raw; let __in_t = ("deepai".to_string(), "deepaicode".to_string(), "deepai_code".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } {
+    if { let __in_lhs = (raw).as_str(); let __in_t = (("deepai".to_string()).clone(), ("deepaicode".to_string()).clone(), ("deepai_code".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs || __in_t.2.as_str() == __in_lhs } {
         return "deepai".to_string();
     }
-    if { let __in_lhs = raw; let __in_t = ("kiosapi".to_string(), "sarashina".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+    if { let __in_lhs = (raw).as_str(); let __in_t = (("kiosapi".to_string()).clone(), ("sarashina".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
         return raw;
     }
     DEFAULT_PROVIDER.to_string()
@@ -5686,7 +5686,7 @@ pub fn _sarashina_key_order() -> Vec<(i64, String)> {
 
 pub fn _sarashina_payload(messages: Vec<Value>, max_tokens: i64, model: String) -> Value {
     let mut payload: Value = serde_json::Value::Object(vec![(("model").to_string(), serde_json::to_value(&(model)).unwrap()), (("messages").to_string(), serde_json::to_value(&(messages)).unwrap()), (("stream").to_string(), serde_json::to_value(&(true)).unwrap()), (("max_completion_tokens").to_string(), serde_json::to_value(&(max_tokens)).unwrap())].into_iter().collect());
-    if __data_SARASHINA_THINKING_MODELS().contains(&model) {
+    if __data_SARASHINA_THINKING_MODELS().contains((model).as_str()) {
         payload["max_completion_tokens"] = serde_json::to_value(&(std::cmp::max(max_tokens, SARASHINA_MIN_COMPLETION_TOKENS))).unwrap();
         payload["reasoning_effort"] = serde_json::to_value(&(SARASHINA_REASONING_EFFORT)).unwrap();
     }
@@ -6120,7 +6120,7 @@ pub fn effective_persona(custom: &Value) -> Value {
 }
 
 pub async fn _save_channel(guild_id: i64, channel_id: Option<i64>) {
-    (update_settings(guild_id, KEY.to_string(), HashMap::from([("channel_id".to_string(), serde_json::to_value(&((channel_id).unwrap())).unwrap())]))).await;
+    (update_settings(guild_id, KEY.to_string(), HashMap::from([("channel_id".to_string(), serde_json::to_value(&((channel_id).clone().unwrap())).unwrap())]))).await;
 }
 
 pub fn classify_message(enabled: bool, target_channel_id: &Value, channel_id: &Value, is_bot: bool, is_webhook: bool, content: &Value, has_attachment: bool) -> String {
@@ -6311,7 +6311,7 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
         }
         name = sanitize_speaker_name(&(serde_json::to_value(&(name)).unwrap()), "不明".to_string());
         let mut author_id = (__get(&turn, "author_id")).clone();
-        if (!(__truthy(&(__get(&turn, "is_luna")))) && dup_names.contains(&name) && ((author_id.is_boolean() || author_id.is_i64() || author_id.is_u64())) && !(({ let _ = &{ let __v = &(author_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false }))) {
+        if (!(__truthy(&(__get(&turn, "is_luna")))) && dup_names.contains((name).as_str()) && ((author_id.is_boolean() || author_id.is_i64() || author_id.is_u64())) && !(({ let _ = &{ let __v = &(author_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false }))) {
             name = format!("{}#{}", name, __xlate_slice_str(&format!("{}", { let __v = &(author_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }), Some(-4 as i64), None, None));
         }
         let mut content = __str_of(&{ let __v = (__get(&turn, "content")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string();
@@ -6362,7 +6362,7 @@ pub fn prune_keep_from_id(recent_ids_desc: &Value) -> Option<i64> {
 
 pub fn _client() -> Value {
     // project import `core.support` resolved via crate::
-    serde_json::to_value(&((crate::core::support::api_client::get_client()).unwrap())).unwrap()
+    serde_json::to_value(&((crate::core::support::api_client::get_client()).clone().unwrap())).unwrap()
 }
 
 pub fn _log_db_error(action: String, exc: BaseException) {
@@ -6506,7 +6506,7 @@ pub fn __global__rag_corpus() -> &'static std::sync::Mutex<Option<Vec<Value>>> {
 
 pub fn build_rag_corpus() -> Vec<Value> {
     if __global__rag_corpus().lock().unwrap().clone().is_some() {
-        return (__global__rag_corpus().lock().unwrap().clone()).unwrap();
+        return (__global__rag_corpus().lock().unwrap().clone()).clone().unwrap();
     }
     let mut chunks: Vec<Value> = Vec::<serde_json::Value>::new();
     for (game_id, guide) in crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone().as_object().unwrap().iter() {
@@ -6937,7 +6937,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     let mut runtime = __global__runtimes().lock().unwrap().clone().get(&channel_id).cloned();
     if runtime.is_none() {
         runtime = Some(_Runtime::new());
-        { let __k = channel_id; let __v = (runtime).unwrap(); __global__runtimes().lock().unwrap().insert(__k, __v); }
+        { let __k = channel_id; let __v = (runtime).clone().unwrap(); __global__runtimes().lock().unwrap().insert(__k, __v); }
     }
     runtime.channel = channel.clone();
     (runtime).as_ref().expect("NoneType has no attribute").pending.clone().push((message.clone()).clone());
@@ -6946,7 +6946,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     runtime.last_turn_at = Some(now);
     runtime.append_tasks = (runtime).as_ref().expect("NoneType has no attribute").append_tasks.iter().filter(|task| !((**task).done())).map(|task| ((*task)).clone()).collect::<Vec<_>>();
     (runtime).as_ref().expect("NoneType has no attribute").append_tasks.push(todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"));
-    _touch_idle_timer((runtime).unwrap());
+    _touch_idle_timer((runtime).clone().unwrap());
     if ((runtime).as_ref().expect("NoneType has no attribute").task.is_none() || (runtime).as_ref().expect("NoneType has no attribute").task.done()) {
         runtime.task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     }

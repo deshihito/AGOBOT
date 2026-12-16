@@ -2041,7 +2041,7 @@ pub fn shared_store() -> PrisonStore {
         }
         drop(__lock_0);
     }
-    (__global__shared_store().lock().unwrap().clone()).unwrap()
+    (__global__shared_store().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn format_remaining(mut seconds: f64) -> String {

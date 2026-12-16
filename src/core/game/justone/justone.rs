@@ -1453,7 +1453,7 @@ impl JustOneSession {
     }
     pub fn answer(&mut self, text: String) -> bool {
         self.guess = Some(format!("{}", { let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }));
-        let mut ok = normalize((self.guess).unwrap()) == normalize(self.word());
+        let mut ok = normalize((self.guess).clone().unwrap()) == normalize(self.word());
         if ok {
             self.successes += 1;
         }

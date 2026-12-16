@@ -1862,7 +1862,7 @@ impl YotsubaGame {
         __this
     }
     pub fn submit_hints(&mut self, user_id: i64, hints: Vec<String>) -> bool {
-        if (__xlate_value_compare("not-in", &serde_json::to_value(&(user_id)).unwrap(), &(self.boards).unwrap_or(serde_json::Value::Null)) || self.hints.contains_key(&user_id)) {
+        if (__xlate_value_compare("not-in", &serde_json::to_value(&(user_id)).unwrap(), &(self.boards).clone().unwrap_or(serde_json::Value::Null)) || self.hints.contains_key(&user_id)) {
             return false;
         }
         let mut cleaned = hints.iter().map(|h| format!("{}", { let __v = ((*h)).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }).trim().to_string()).collect::<Vec<_>>();

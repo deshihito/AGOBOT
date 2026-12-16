@@ -1945,7 +1945,7 @@ impl DeepAIClient {
     }
     pub fn _resolve_lane(&mut self) -> String {
         if (self._lane).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            return (self._lane).unwrap();
+            return (self._lane).clone().unwrap();
         }
         for cand in { let __t = (LANE_CANDIDATES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone()].into_iter() } {
             let (mut status, mut _body, mut _h) = self._call("/models".to_string(), cand.to_string(), { None }, Some(((30) as f64)));
@@ -2035,7 +2035,7 @@ impl DeepAIClient {
             let mut raw = __get_or(&body, "data", __get_or(&body, "models", serde_json::Value::Array(vec![])));
             self._catalog = Some(if (raw.is_array()) { Some(raw.as_array().unwrap().clone().iter().filter(|m| ({ let __v = &((**m)); (__v.is_object()) })).map(|m| ((*m)).clone()).collect::<Vec<_>>()) } else { Some({ let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }) });
         }
-        (self._catalog).unwrap()
+        (self._catalog).clone().unwrap()
     }
     pub fn free_models(&mut self) -> Vec<Value> {
         let mut out: Vec<Value> = Vec::new();
@@ -2284,7 +2284,7 @@ impl GatewayClient {
             let mut req = urllib.request.Request(format!("{}{}", self.base_url, "/internal/model/models"));
             // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/deepai.py:324:12)
         }
-        (self._models_cache).unwrap()
+        (self._models_cache).clone().unwrap()
     }
     pub fn _catalog_int(&mut self, model: String, field: String) -> Option<i64> {
         for m in self.free_models().iter().cloned() {

@@ -2378,7 +2378,7 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
         }
         let mut title = __str_of(&{ let __v = (__get(&entry, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string();
         let mut link = __str_of(&{ let __v = (__get(&entry, "url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string();
-        if (!(!(title).is_empty()) || !(!(link).is_empty()) || seen_links.contains(&link)) {
+        if (!(!(title).is_empty()) || !(!(link).is_empty()) || seen_links.contains((link).as_str())) {
             continue;
         }
         { seen_links.insert(link); };
@@ -2400,7 +2400,7 @@ pub fn select_new(items: Vec<NewsItem>, seen_links: Vec<String>, cap: i64) -> (V
         return (Vec::<NewsItem>::new(), true);
     }
     let mut seen = seen_links.iter().cloned().collect::<std::collections::HashSet<_>>();
-    let mut fresh = items.iter().filter(|item| !seen.contains(&(**item).link)).map(|item| ((*item)).clone()).collect::<Vec<_>>();
+    let mut fresh = items.iter().filter(|item| !seen.contains(((**item).link).as_str())).map(|item| ((*item)).clone()).collect::<Vec<_>>();
     fresh.reverse();
     if ((fresh).len() as i64) > cap {
         fresh = __xlate_slice_vec(&fresh, Some(-cap as i64), None, None);

@@ -1299,7 +1299,7 @@ pub fn next_theme(current: Option<String>) -> String {
     if __xlate_value_compare("not-in", &serde_json::to_value(&(current)).unwrap(), &serde_json::to_value(&(keys)).unwrap()) {
         return __str_of(&(if ((keys).len() as i64) > 1 { __str_of(&(__xlate_index(&(keys), 1 as i64))) } else { DEFAULT_THEME.to_string() }));
     }
-    __str_of(&(__xlate_index(&(keys), __pymod({ let __v = serde_json::to_value(&((current).unwrap())).unwrap(); match keys.iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } } + 1, ((keys).len() as i64)) as i64)))
+    __str_of(&(__xlate_index(&(keys), __pymod({ let __v = serde_json::to_value(&((current).clone().unwrap())).unwrap(); match keys.iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } } + 1, ((keys).len() as i64)) as i64)))
 }
 
 pub fn get_theme(user_id: i64) -> String {

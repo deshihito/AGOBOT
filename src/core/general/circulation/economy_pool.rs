@@ -311,7 +311,7 @@ pub fn shared_store() -> EconomyPoolStore {
         }
         drop(__lock_0);
     }
-    (__global__shared_store().lock().unwrap().clone()).unwrap()
+    (__global__shared_store().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn main() {

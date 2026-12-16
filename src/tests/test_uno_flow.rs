@@ -5259,7 +5259,7 @@ impl UnoFlowTest {
     }
     pub fn new_game(&mut self, hands: Vec<Vec<String>>, top: String) -> crate::core::game::uno::cog::UnoGame {
         let mut game = crate::core::game::uno::cog::UnoGame::new(self.channel.id, __xlate_index(&(self.players), 0 as i64).id);
-        game.players = { let __src: Vec<Option<Value>> = (self.players.iter().map(|p| ((*p).id).clone()).collect::<Vec<_>>()); __src.into_iter().map(|__x| (__x).unwrap()).collect::<Vec<Value>>() };
+        game.players = { let __src: Vec<Option<Value>> = (self.players.iter().map(|p| ((*p).id).clone()).collect::<Vec<_>>()); __src.into_iter().map(|__x| (__x).clone().unwrap()).collect::<Vec<Value>>() };
         game.hands = serde_json::to_value(&(self.players.iter().zip(hands.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (p, h) = __comp_item.clone(); Some((p.id, h.iter().cloned().collect::<Vec<_>>())) }).collect::<std::collections::HashMap<_, _>>())).unwrap();
         game.deck = Some(serde_json::to_value(&({ let __seq = (vec!["黄の9".to_string()]); let __n = ((30)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() })).unwrap());
         game.discard_pile = Some(serde_json::to_value(&(vec![top])).unwrap());

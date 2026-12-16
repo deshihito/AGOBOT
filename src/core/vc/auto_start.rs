@@ -1469,7 +1469,7 @@ pub fn plan_auto_start(settings: &Value, active_session_features: HashSet<String
         if !(__truthy(&(__get(&settings, &key)))) {
             continue;
         }
-        if (key.as_str() != "music_panel" && active_session_features.contains(&session_feature)) {
+        if (key.as_str() != "music_panel" && active_session_features.contains((session_feature).as_str())) {
             continue;
         }
         if (key.as_str() == "global" && !(__truthy(&(__get(&settings, "global_room"))))) {

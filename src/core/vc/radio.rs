@@ -2019,7 +2019,7 @@ impl RadioCog {
         if state.is_none() {
             // UNIMPLEMENTED: chained assignment with an unproven value type is unsupported (core/vc/radio.py:133:12)
         }
-        (state).unwrap()
+        (state).clone().unwrap()
     }
     pub fn session_has_radio(&self, guild_id: i64) -> bool {
         let mut session = self.manager.get(guild_id);

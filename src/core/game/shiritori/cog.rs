@@ -1075,6 +1075,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+    }
+}
 struct __XlateMt19937 { mt: [u32; 624], index: usize }
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
@@ -2192,6 +2204,26 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+    }
 }
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
@@ -4140,7 +4172,7 @@ pub fn normalize(text: String) -> String {
 }
 
 pub fn loose(c: String) -> String {
-    __xlate_unicode_normalize(&"NFC", &(__xlate_unicode_normalize(&"NFD", &c).chars().map(|__c| __c.to_string()).filter(|ch| !{ let __in_lhs = ch; let __in_t = ("゙".to_string(), "゚".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|ch| ch)).collect::<Vec<_>>().join(""))
+    __xlate_unicode_normalize(&"NFC", &(__xlate_unicode_normalize(&"NFD", &c).chars().map(|__c| __c.to_string()).filter(|ch| !{ let __in_lhs = (ch).as_str(); let __in_t = (("゙".to_string()).clone(), ("゚".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs }).map(|ch| ch)).collect::<Vec<_>>().join(""))
 }
 
 pub fn first_kana(word: String) -> String {
@@ -4198,14 +4230,14 @@ impl ShiritoriGame {
         if !(!(alive).is_empty()) {
             return { None };
         }
-        let mut uid = __xlate_index(&(alive), __xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(((alive).len() as i64))).unwrap()) as i64);
+        let mut uid = __xlate_index(&(alive), __xlate_val_to_i64(&(__xlate_value_binop("%", &(self.turn_index).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(((alive).len() as i64))).unwrap()))));
         Some(uid)
     }
     pub fn eliminate(&mut self, uid: Option<Value>) {
         let mut alive = self.alive();
-        let mut idx = { let __v = (uid).unwrap(); match alive.iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } };
-        self.out.push((uid.clone()).unwrap());
-        if __xlate_value_compare("<", &serde_json::to_value(&(idx)).unwrap(), &__xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(((alive).len() as i64))).unwrap())) {
+        let mut idx = { let __v = (uid).clone().unwrap(); match alive.iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } };
+        self.out.push((uid.clone()).clone().unwrap());
+        if __xlate_value_compare("<", &serde_json::to_value(&(idx)).unwrap(), &__xlate_value_binop("%", &(self.turn_index).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(((alive).len() as i64))).unwrap())) {
             // UNIMPLEMENTED: augmented assignment to dynamically typed field `turn_index` is unsupported (core/game/shiritori/cog.py:153:12)
         }
         let mut remaining = ((self.alive()).len() as i64);
@@ -4215,9 +4247,9 @@ impl ShiritoriGame {
     }
     pub fn accept(&mut self, uid: Option<Value>, word: Option<Value>) {
         self.last_word = word;
-        { self.used.insert(serde_json::to_value(&(normalize(__str_of(&((word).unwrap()))))).unwrap()); };
+        { self.used.insert(serde_json::to_value(&(normalize(__str_of(&((word).clone().unwrap()))))).unwrap()); };
         self.history.push(serde_json::to_value(&((uid, word))).unwrap());
-        self.turn_index = Some(serde_json::to_value(&(__pymod({ let __v = (uid).unwrap(); match self.alive().iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } } + 1, ((self.alive()).len() as i64)))).unwrap());
+        self.turn_index = Some(serde_json::to_value(&(__pymod({ let __v = (uid).clone().unwrap(); match self.alive().iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } } + 1, ((self.alive()).len() as i64)))).unwrap());
     }
 }
 
@@ -4329,7 +4361,7 @@ impl OdaiShiritori {
         if g.phase.as_str() != "playing" {
             return;
         }
-        let mut state = serde_json::Value::Object(vec![(("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), serde_json::to_value(&(g.players.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, m) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(uid)).unwrap(), (if __xlate_value_compare("is-not", &m, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(m) } else { { let _ = (()); serde_json::Value::Null } }).unwrap()])) }).collect::<Vec<_>>())).unwrap()), (("out").to_string(), serde_json::to_value(&(g.out.iter().cloned().collect::<Vec<_>>())).unwrap()), (("topic").to_string(), serde_json::to_value(&(g.topic)).unwrap()), (("last_word").to_string(), serde_json::to_value(&(g.last_word)).unwrap()), (("used").to_string(), serde_json::to_value(&({ let mut __v = g.used.iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v })).unwrap()), (("history").to_string(), serde_json::to_value(&(g.history.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let uid = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let word = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(serde_json::Value::Array(vec![uid, word])) }).collect::<Vec<_>>())).unwrap()), (("turn_index").to_string(), serde_json::to_value(&(g.turn_index)).unwrap())].into_iter().collect());
+        let mut state = serde_json::Value::Object(vec![(("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), serde_json::to_value(&(g.players.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, m) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(uid)).unwrap(), (if __xlate_value_compare("is-not", &m, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(m) } else { { let _ = (()); serde_json::Value::Null } }).clone().unwrap()])) }).collect::<Vec<_>>())).unwrap()), (("out").to_string(), serde_json::to_value(&(g.out.iter().cloned().collect::<Vec<_>>())).unwrap()), (("topic").to_string(), serde_json::to_value(&(g.topic)).unwrap()), (("last_word").to_string(), serde_json::to_value(&(g.last_word)).unwrap()), (("used").to_string(), serde_json::to_value(&({ let mut __v = g.used.iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v })).unwrap()), (("history").to_string(), serde_json::to_value(&(g.history.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let uid = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let word = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(serde_json::Value::Array(vec![uid, word])) }).collect::<Vec<_>>())).unwrap()), (("turn_index").to_string(), serde_json::to_value(&(g.turn_index)).unwrap())].into_iter().collect());
         crate::core::game::hub::game_restore::save_session("shiritori".to_string(), g.channel_id, Some(g.guild_id), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/shiritori/cog.py:362:4)

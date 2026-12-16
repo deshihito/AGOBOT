@@ -1461,9 +1461,9 @@ impl EloStore {
     }
     pub fn _read_raw(&mut self) -> Value {
         if self._path == _DEFAULT_PATH {
-            return (crate::core::support::data_paths::load_migrated(&(self._path), &(_STRAY_PATH), true)).unwrap();
+            return (crate::core::support::data_paths::load_migrated(&(self._path), &(_STRAY_PATH), true)).clone().unwrap();
         }
-        (crate::core::support::data_paths::read_json(&(self._path))).unwrap()
+        (crate::core::support::data_paths::read_json(&(self._path))).clone().unwrap()
     }
     pub fn _flush(&mut self) {
         { let __r = if true { std::fs::create_dir_all(&self._path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&self._path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
@@ -1500,7 +1500,7 @@ pub fn shared() -> EloStore {
     if __global__shared().lock().unwrap().clone().is_none() {
         *__global__shared().lock().unwrap() = Some(EloStore::new(serde_json::Value::Null));
     }
-    (__global__shared().lock().unwrap().clone()).unwrap()
+    (__global__shared().lock().unwrap().clone()).clone().unwrap()
 }
 
 // UNIMPLEMENTED: function `record_match_safely` has unannotated parameter(s): guild_id, winner_id, loser_id (core/game/hub/elo.py:163:0)

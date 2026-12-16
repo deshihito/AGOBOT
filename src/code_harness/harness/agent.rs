@@ -1999,7 +1999,7 @@ pub fn describe_action(name: String, args: &Value, failed: bool) -> String {
     let mut path = __str_of(&{ let __v = (__get(&args, "path")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
     let mut query = _short_text(__get(&args, "query"), 40);
     if name.as_str() == "list_files" {
-        let mut ok = if { let __in_lhs = path; let __in_t = ("".to_string(), ".".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } { "プロジェクトのファイル一覧を見た".to_string() } else { format!("{} のファイル一覧を見た", path) };
+        let mut ok = if { let __in_lhs = (path).as_str(); let __in_t = (("".to_string()).clone(), (".".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } { "プロジェクトのファイル一覧を見た".to_string() } else { format!("{} のファイル一覧を見た", path) };
         let mut ng = "ファイル一覧の取得に失敗した";
     } else if name.as_str() == "read_file" {
         let mut offset = (__get(&args, "offset")).clone();

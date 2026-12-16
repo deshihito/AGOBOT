@@ -4352,7 +4352,7 @@ impl PersonAnalysisView {
         let mut avatar_ids = vec![self.center_id, todo!("UNIMPLEMENTED: starred unpacking expression is unsupported")];
         let mut avatars = (fetch_avatar_bytes(self.cog.bot, avatar_ids)).await;
         let mut card = crate::core::support::person_analysis::render::PersonCard::new(display_name, username, Some(self.center_id), result.cluster_label, result.cluster_size, result.received, result.sent, result.pagerank, result.betweenness, hours, peaks, result.partners.into_iter().filter_map(|__comp_item| { let (uid, sent, received) = __comp_item.clone(); Some(crate::core::support::person_analysis::render::PartnerRow::new(__str_of(&(__get_or(&names, uid, serde_json::to_value(&(crate::core::general::user_names::fallback_name(uid))).unwrap()))), uid, sent, received)) }).collect::<Vec<_>>());
-        self._partner_options = { let __src: Vec<(String, Option<i64>, i64, i64)> = (card.partners.iter().map(|partner| ((*partner).name, (*partner).user_id, (*partner).sent, (*partner).received)).collect::<Vec<_>>()); __src.into_iter().map(|__x| { let __t = (__x); (__t.0, (__t.1).unwrap(), __t.2, __t.3) }).collect::<Vec<(String, i64, i64, i64)>>() };
+        self._partner_options = { let __src: Vec<(String, Option<i64>, i64, i64)> = (card.partners.iter().map(|partner| ((*partner).name, (*partner).user_id, (*partner).sent, (*partner).received)).collect::<Vec<_>>()); __src.into_iter().map(|__x| { let __t = (__x); (__t.0, (__t.1).clone().unwrap(), __t.2, __t.3) }).collect::<Vec<(String, i64, i64, i64)>>() };
         self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         self._sync_controls();
     }

@@ -1743,12 +1743,12 @@ pub fn build_directory_entry(channels: Vec<Value>, global_channel_ids: HashSet<S
     for ch in channels.iter().cloned() {
         let mut cid = (__get(&ch, "id")).clone();
         let mut name = (__get(&ch, "name")).clone();
-        if (!((cid.is_string())) || !((__data__CHANNEL_ID_RE().match_(&cid.as_str().unwrap().to_string())).as_ref().is_some_and(|__x| true)) || seen.contains(&cid.as_str().unwrap().to_string())) {
+        if (!((cid.is_string())) || !((__data__CHANNEL_ID_RE().match_(&cid.as_str().unwrap().to_string())).as_ref().is_some_and(|__x| true)) || seen.contains((cid.as_str().unwrap().to_string()).as_str())) {
             continue;
         }
         { seen.insert(cid.as_str().unwrap().to_string()); };
         result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(cid.as_str().unwrap().to_string())).unwrap()), (("name").to_string(), serde_json::to_value(&(if ((name.is_string()) && !(name.as_str().unwrap().to_string()).is_empty()) { serde_json::to_value(&(__xlate_slice_str(&name.as_str().unwrap().to_string(), None, Some(100 as i64), None))).unwrap() } else { serde_json::to_value(&(cid.as_str().unwrap().to_string())).unwrap() })).unwrap())].into_iter().collect()));
-        if (global_id.is_none() && global_channel_ids.contains(&cid.as_str().unwrap().to_string())) {
+        if (global_id.is_none() && global_channel_ids.contains((cid.as_str().unwrap().to_string()).as_str())) {
             global_id = Some(cid.as_str().unwrap().to_string());
         }
         if ((result).len() as i64) >= MAX_CHANNELS {

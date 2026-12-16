@@ -1994,7 +1994,7 @@ impl RuinsGame {
         }
         self.decisions = HashMap::new();
         self.phase = "decide".to_string();
-        (self.last_event).unwrap()
+        (self.last_event).clone().unwrap()
     }
     pub fn decide(&mut self, user_id: i64, go_further: bool) -> bool {
         if (self.phase.as_str() != "decide" || !self.in_ruin.contains(&user_id)) {

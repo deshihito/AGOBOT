@@ -1886,9 +1886,9 @@ impl UsageStatsStore {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/support/usage_stats/usage_stats.py:105:4)
     pub fn _read_raw(&self) -> Value {
         if self._path != _DEFAULT_PATH {
-            return (crate::core::support::data_paths::read_json(&(self._path))).unwrap();
+            return (crate::core::support::data_paths::read_json(&(self._path))).clone().unwrap();
         }
-        (crate::core::support::data_paths::load_migrated(&(self._path), &(_STRAY_PATH), true)).unwrap()
+        (crate::core::support::data_paths::load_migrated(&(self._path), &(_STRAY_PATH), true)).clone().unwrap()
     }
     pub fn _load(&self) -> Value {
         let mut raw = self._read_raw();
@@ -2049,7 +2049,7 @@ pub fn get_store() -> UsageStatsStore {
     if __global__default_store().lock().unwrap().clone().is_none() {
         *__global__default_store().lock().unwrap() = Some(UsageStatsStore::new((), 100, 300.0));
     }
-    (__global__default_store().lock().unwrap().clone()).unwrap()
+    (__global__default_store().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn record_command_safely(name: String) {

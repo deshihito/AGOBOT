@@ -273,7 +273,7 @@ pub fn __global__warned_strays() -> &'static std::sync::Mutex<HashSet<String>> {
 
 pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
     let mut key = std::path::PathBuf::from(stray).to_string_lossy().into_owned();
-    if __global__warned_strays().lock().unwrap().clone().contains(&key) {
+    if __global__warned_strays().lock().unwrap().clone().contains((key).as_str()) {
         return;
     }
     { let __ga0 = key; let mut __g = __global__warned_strays().lock().unwrap(); __g.add(__ga0) };

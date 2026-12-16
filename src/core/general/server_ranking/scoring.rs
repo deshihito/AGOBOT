@@ -2038,7 +2038,7 @@ pub fn rival_info(rows: Vec<Value>, guild_id: i64) -> Option<Value> {
     if __xlate_value_compare("==", &rank, &serde_json::to_value(&(1)).unwrap()) {
         return Some(serde_json::Value::Object(vec![(("rank").to_string(), serde_json::to_value(&(1)).unwrap()), (("above_guild_id").to_string(), serde_json::to_value(&(())).unwrap()), (("gap").to_string(), serde_json::to_value(&(0)).unwrap()), (("points").to_string(), ((me.clone().unwrap()).get("points").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points"))).clone()).clone())].into_iter().collect()));
     }
-    let mut above = __xlate_index(&(rows), __xlate_value_binop("-", &rank, &serde_json::to_value(&(2)).unwrap()) as i64);
+    let mut above = __xlate_index(&(rows), __xlate_val_to_i64(&(__xlate_value_binop("-", &rank, &serde_json::to_value(&(2)).unwrap()))));
     Some(serde_json::Value::Object(vec![(("rank").to_string(), (rank).clone()), (("above_guild_id").to_string(), ((above).get("guild_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id"))).clone()).clone()), (("gap").to_string(), (__xlate_value_binop("-", &(above).get("points").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points"))).clone(), &(me.clone().unwrap()).get("points").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points"))).clone())).clone()), (("points").to_string(), ((me.clone().unwrap()).get("points").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points"))).clone()).clone())].into_iter().collect()))
 }
 

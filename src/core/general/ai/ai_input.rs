@@ -1799,7 +1799,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
         if declared_size > __data_MAX_ATTACHMENT_BYTES() {
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
         }
-        if __data_IMAGE_TYPES().contains(&mime) {
+        if __data_IMAGE_TYPES().contains((mime).as_str()) {
             let mut data = (item.read()).await;
             if ((data).len() as i64) > __data_MAX_ATTACHMENT_BYTES() {
                 __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
@@ -1815,7 +1815,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
         let mut suffix = if __xlate_value_compare("in", &serde_json::to_value(&(".")).unwrap(), &filename) { format!("{}{}", ".", filename.rsplit(".", 1)[((-1) as i64) as usize].lower()) } else { "".to_string() };
         let mut is_pdf = (suffix.as_str() == ".pdf" || mime.as_str() == "application/pdf");
         let mut is_docx = (suffix.as_str() == ".docx" || mime.as_str() == DOCX_MIME);
-        if (!__data_TEXT_EXTENSIONS().contains(&suffix) && !(mime.starts_with(&"text/")) && !(is_pdf) && !(is_docx)) {
+        if (!__data_TEXT_EXTENSIONS().contains((suffix).as_str()) && !(mime.starts_with(&"text/")) && !(is_pdf) && !(is_docx)) {
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 対応形式はJPG/PNG/WEBP画像、PDF、DOCX、テキスト系ファイルです。", __str_of(&filename))));
         }
         let mut data = (item.read()).await;

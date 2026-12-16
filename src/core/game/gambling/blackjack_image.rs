@@ -2109,7 +2109,7 @@ pub fn _draw_suit(draw: __XlateImageDraw, suit: String, cx: f64, cy: f64, s: f64
 pub fn _draw_card_face(draw: __XlateImageDraw, x: i64, y: i64, value: i64, index: i64) {
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     let mut suit = card_suit(value, index);
-    let mut color = if __data__RED_SUITS().contains(&suit) { SUIT_RED } else { INK };
+    let mut color = if __data__RED_SUITS().contains((suit).as_str()) { SUIT_RED } else { INK };
     let mut label = card_rank_label(value);
     let mut rank_font = _font(34);
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");

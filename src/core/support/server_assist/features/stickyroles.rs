@@ -3054,14 +3054,14 @@ pub fn _store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
         *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    (__global__entries().lock().unwrap().clone()).unwrap()
+    (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub async fn _cache_data() -> HashMap<String, Vec<i64>> {
     if __global__cache().lock().unwrap().clone().is_none() {
         *__global__cache().lock().unwrap() = Some(serde_json::to_value(&((_store().load_all()).await)).unwrap_or(serde_json::Value::Null));
     }
-    (__global__cache().lock().unwrap().clone()).unwrap()
+    (__global__cache().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn _key(guild_id: i64, user_id: i64) -> String {

@@ -2641,7 +2641,7 @@ impl ToolExecutor {
             }
         } else {
             for (dirpath, dirnames, filenames) in os.walk(base).iter().cloned() {
-                { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = (dirnames.iter().cloned().filter(|d| !__data_SKIP_DIRS().contains(&d)).map(|d| d)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
+                { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = (dirnames.iter().cloned().filter(|d| !__data_SKIP_DIRS().contains((d).as_str())).map(|d| d)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
                 let mut rel_dir = std::path::PathBuf::from(dirpath).relative_to(base);
                 for r#fn in { let mut __v = filenames.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
                     let mut fp = std::path::PathBuf::from(dirpath).join(&r#fn);
@@ -2737,7 +2737,7 @@ impl ToolExecutor {
         let mut out: Vec<String> = Vec::new();
         let mut pattern = if (glob).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(glob.clone().unwrap().replace("*", ".*")) } else { { let _ = (()); None } };
         for (dirpath, dirnames, filenames) in os.walk(self.root).iter().cloned() {
-            { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, dirnames.iter().filter(|d| !__data_SKIP_DIRS().contains(&(**d))).map(|d| ((*d)).clone()).collect::<Vec<_>>()); }
+            { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, dirnames.iter().filter(|d| !__data_SKIP_DIRS().contains(((**d)).as_str())).map(|d| ((*d)).clone()).collect::<Vec<_>>()); }
             for r#fn in filenames.iter().cloned() {
                 let mut fp = std::path::PathBuf::from(dirpath).join(&r#fn);
                 if (is_denied(&(fp)) || (((pattern).as_ref().is_some_and(|__x| !__x.is_empty()) && !((__XlatePattern::new(&pattern.clone().unwrap()).search(&r#fn)).as_ref().is_some_and(|__x| true))))) {
@@ -2816,7 +2816,7 @@ impl ToolExecutor {
                 }
             }
         }
-        let mut env = std::env::vars().collect::<Vec<(String, String)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if (!__data_SCRUB_ENV_KEYS().contains(&k) && !(k.ends_with(&"_API_KEY")) && !(k.ends_with(&"_TOKEN"))) { Some((k, v)) } else { None } }).collect::<std::collections::HashMap<_, _>>();
+        let mut env = std::env::vars().collect::<Vec<(String, String)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if (!__data_SCRUB_ENV_KEYS().contains((k).as_str()) && !(k.ends_with(&"_API_KEY")) && !(k.ends_with(&"_TOKEN"))) { Some((k, v)) } else { None } }).collect::<std::collections::HashMap<_, _>>();
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope (code-harness/harness/tools.py:227:8)
         let mut out = format!("{}{}", __XlateOrStr::__xlate_or_str((proc.stdout).clone(), || ("").to_string()), if proc.stderr { format!("{}{}", "\n[stderr]\n", proc.stderr) } else { "".to_string() });
         let mut tail = __xlate_slice_vec(&__xlate_splitlines(&out), Some(-100 as i64), None, None).join("\n");
@@ -2845,7 +2845,7 @@ impl ToolExecutor {
             return ("ERROR: web access is disabled in the harness settings").to_string();
         }
         let mut parsed = urllib.parse.urlparse(url);
-        if (!{ let __in_lhs = parsed.scheme; let __in_t = ("http".to_string(), "https".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } || !(parsed.hostname)) {
+        if (!{ let __in_lhs = (parsed.scheme).clone(); let __in_t = (("http".to_string()).clone(), ("https".to_string()).clone()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } || !(parsed.hostname)) {
             return ("ERROR: only http/https URLs are allowed").to_string();
         }
         let mut host = parsed.hostname;

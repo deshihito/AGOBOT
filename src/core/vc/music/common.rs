@@ -2833,7 +2833,7 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
     }
     for part in filter_text.split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().cloned() {
         let mut name = __xlate_index(&({ let __m = 1; if __m < 0 { part.split(&"=").map(|__s| __s.to_string()).collect::<Vec<String>>() } else { part.splitn((__m + 1) as usize, &"=").map(|__s| __s.to_string()).collect::<Vec<String>>() } }), 0 as i64).trim().to_string();
-        if !__data_SAFE_CUSTOM_AUDIO_FILTERS().contains(&name) {
+        if !__data_SAFE_CUSTOM_AUDIO_FILTERS().contains((name).as_str()) {
             return false;
         }
     }

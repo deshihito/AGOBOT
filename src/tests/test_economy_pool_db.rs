@@ -6777,7 +6777,7 @@ impl _TableQuery {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `column`")
     }
     pub fn execute(&mut self) -> _Response {
-        if !(__xlate_value_compare("==", &(self._table).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("economy_pool_state")).unwrap())) { __xlate_raise("AssertionError", String::new()); }
+        if !(__xlate_value_compare("==", &(self._table).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("economy_pool_state")).unwrap())) { __xlate_raise("AssertionError", String::new()); }
         let mut row = (self._client).as_ref().and_then(|__v| __v.get("row")).cloned().unwrap_or(serde_json::Value::Null);
         if self._values.is_none() {
             return _Response::new(serde_json::to_value(&(if __xlate_value_compare("is-not", &row, &{ let _ = (()); serde_json::Value::Null }) { serde_json::to_value(&(vec![serde_json::to_value(&(row)).unwrap_or(serde_json::Value::Null)])).unwrap() } else { serde_json::Value::Array(vec![]) })).unwrap());

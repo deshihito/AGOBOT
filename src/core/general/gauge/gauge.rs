@@ -1932,7 +1932,7 @@ impl GaugeGame {
         if (self.guess.is_none() || self.center.is_none()) {
             __xlate_raise("ValueError", format!("{}", "予想がまだ決まっていません"));
         }
-        let mut gained = points_for((self.center).unwrap(), (self.guess).unwrap());
+        let mut gained = points_for((self.center).clone().unwrap(), (self.guess).clone().unwrap());
         { let __v = gained; let __slot = &mut self.scores[self.turn_team()]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         let mut counter_point = 0;
         if (gained < 4 && __xlate_value_compare("in", &serde_json::to_value(&(counter)).unwrap(), &serde_json::to_value(&(("left".to_string(), "right".to_string()))).unwrap())) {

@@ -2480,7 +2480,7 @@ pub fn _global_semaphore() -> Semaphore {
         *__global__semaphore().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"));
         *__global__semaphore_loop().lock().unwrap() = r#loop;
     }
-    (__global__semaphore().lock().unwrap().clone()).unwrap()
+    (__global__semaphore().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub async fn _pick_model() -> Option<String> {
@@ -2659,7 +2659,7 @@ pub fn parse_response(text: Option<String>, scene: String, legal_names: Vec<Valu
         out["memo"] = serde_json::to_value(&(__xlate_slice_str(&memo.as_str().unwrap().to_string().trim().to_string(), None, Some(MEMO_MAX_CHARS as i64), None))).unwrap();
     }
     let mut target = (__get(&data, "target_name")).clone();
-    if { let __in_lhs = scene; let __in_t = ("night".to_string(), "vote".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+    if { let __in_lhs = (scene).as_str(); let __in_t = (("night".to_string()).clone(), ("vote".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
         if __xlate_value_compare("not-in", &target, &serde_json::to_value(&(legal_names)).unwrap()) {
             return { None };
         }

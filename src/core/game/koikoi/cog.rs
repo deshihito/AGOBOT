@@ -2868,17 +2868,17 @@ impl Koikoi {
         let mut members = self._members_for_text(&(session));
         session["turn_events"] = serde_json::Value::Array(vec![]);
         let mut current = r#match.current;
-        let mut is_cpu_turn = (__xlate_value_compare("==", &(session).get("mode").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode"))).clone(), &serde_json::to_value(&("cpu")).unwrap()) && __xlate_value_compare("==", &(current).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(CPU_ID)).unwrap()));
+        let mut is_cpu_turn = (__xlate_value_compare("==", &(session).get("mode").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode"))).clone(), &serde_json::to_value(&("cpu")).unwrap()) && __xlate_value_compare("==", &(current).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(CPU_ID)).unwrap()));
         let mut note = "";
         while true {
             let mut phase = r#match.phase;
-            if { let __in_lhs = phase; let __in_t = ("round_end".to_string(), "match_end".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+            if { let __in_lhs = (phase).as_str(); let __in_t = (("round_end".to_string()).clone(), ("match_end".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
                 break;
             }
             if is_cpu_turn {
                 (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
                 self._auto_action(&(session));
-                if !{ let __in_lhs = r#match.phase; let __in_t = ("choose_hand_capture".to_string(), "choose_draw_capture".to_string(), "decision".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } {
+                if !{ let __in_lhs = (r#match.phase).as_str(); let __in_t = (("choose_hand_capture".to_string()).clone(), ("choose_draw_capture".to_string()).clone(), ("decision".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs || __in_t.2.as_str() == __in_lhs } {
                     break;
                 }
                 continue;
@@ -2960,7 +2960,7 @@ impl Koikoi {
             let mut event = r#match.play_hand(pid, cpu_choose_play(r#match, pid));
             { let __v = (event).clone(); if let Some(__a) = (session["turn_events"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         }
-        if { let __in_lhs = r#match.phase; let __in_t = ("choose_hand_capture".to_string(), "choose_draw_capture".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+        if { let __in_lhs = (r#match.phase).as_str(); let __in_t = (("choose_hand_capture".to_string()).clone(), ("choose_draw_capture".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
             let mut event = r#match.choose_capture(pid, cpu_choose_capture(r#match, pid, (r#match.pending).get("candidates").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "candidates"))).clone()));
             { let __v = (event).clone(); if let Some(__a) = (session["turn_events"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         }

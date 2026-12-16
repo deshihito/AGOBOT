@@ -2742,7 +2742,7 @@ pub fn _slash_root(command: Command) -> Command {
 
 pub fn _clean_description(mut text: Option<String>) -> String {
     text = Some({ let __v = (text).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }.trim().to_string());
-    if { let __in_lhs = text.clone().unwrap(); let __in_t = ("…".to_string(), "...".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } { "".to_string() } else { text.clone().unwrap() }
+    if { let __in_lhs = (text.clone().unwrap()).as_str(); let __in_t = (("…".to_string()).clone(), ("...".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } { "".to_string() } else { text.clone().unwrap() }
 }
 
 // UNIMPLEMENTED: function `_slash_option` has unannotated parameter(s): parameter (core/help/help/command_catalog.py:138:0)

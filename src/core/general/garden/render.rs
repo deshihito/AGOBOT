@@ -2735,7 +2735,7 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
         }
         return;
     }
-    let mut band_index = { let __v = (status.form_band).unwrap(); match crate::core::general::garden::garden::__data_BONSAI_FORM_BANDS().iter().filter_map(|__comp_item| { let (_t, label) = __comp_item.clone(); Some(label) }).collect::<Vec<_>>().iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } };
+    let mut band_index = { let __v = (status.form_band).clone().unwrap(); match crate::core::general::garden::garden::__data_BONSAI_FORM_BANDS().iter().filter_map(|__comp_item| { let (_t, label) = __comp_item.clone(); Some(label) }).collect::<Vec<_>>().iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } };
     let mut width = 13 - band_index;
     let mut height = 92;
     let mut points = _bonsai_trunk_points({ let __v = (status.r#trait).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "直幹".to_string() } }, cx, ((SOIL_Y - 2) as f64), ((height) as f64));

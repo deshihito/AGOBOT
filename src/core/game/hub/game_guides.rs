@@ -133,7 +133,7 @@ pub fn __data_PREVIEW_GAMES() -> &'static HashSet<String> {
 }
 
 pub fn is_preview_game(game_id: String) -> bool {
-    __data_PREVIEW_GAMES().contains(&game_id)
+    __data_PREVIEW_GAMES().contains((game_id).as_str())
 }
 
 pub fn preview_notice_line(game_id: String) -> Option<String> {

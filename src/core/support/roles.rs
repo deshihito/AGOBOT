@@ -3059,7 +3059,7 @@ impl RoleSupportMixin {
             let mut total = if (((member_count.is_boolean() || member_count.is_i64() || member_count.is_u64())) && { let __v = &(member_count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { { let __v = &(member_count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } } else { __len(&guild.attrs.iter().find(|(k, _)| k == "members").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())) };
             return (0, 0, serde_json::to_value(&(total)).unwrap());
         }
-        if !std::collections::HashSet::from(["humans".to_string(), "all".to_string(), "bots".to_string()]).contains(&target_mode) {
+        if !std::collections::HashSet::from(["humans".to_string(), "all".to_string(), "bots".to_string()]).contains((target_mode).as_str()) {
             target_mode = "humans".to_string();
         }
         let __chain_6 = 0;

@@ -1996,7 +1996,7 @@ pub const RANK_GOLD: (i64, i64, i64) = (184, 134, 11);
 // UNIMPLEMENTED: function `_row_from` has unannotated parameter(s): user_id (core/general/exp/exp_board.py:42:0)
 
 pub fn build_rows(data: &Value, mut axis: String, guild_id: Option<i64>) -> Vec<Value> {
-    if !{ let __in_lhs = axis; let __in_t = AXES; __in_t.0 == __in_lhs.as_str() || __in_t.1 == __in_lhs.as_str() || __in_t.2 == __in_lhs.as_str() } {
+    if !{ let __in_lhs = (axis).as_str(); let __in_t = &(AXES); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } {
         axis = "general".to_string();
     }
     let mut totals: HashMap<i64, (i64, i64)> = HashMap::new();

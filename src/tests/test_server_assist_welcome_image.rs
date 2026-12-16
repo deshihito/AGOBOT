@@ -8933,7 +8933,7 @@ impl WelcomeCardFontTest {
         let mut picked = crate::core::support::server_assist::features::welcome::_pick_card_font_path();
         { let __v = match &(picked) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_true(__xlate_py_method(__xlate_py_builtin("str", vec![match &(picked) { Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()), None => __XlatePyVal::Null }]), "startswith", vec![__xlate_py_builtin("str", vec![__XlatePyVal::Path((welcome._REPO_ROOT).display().to_string())])]), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::server_assist::features::welcome::_font_covers_japanese((picked).unwrap()))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::server_assist::features::welcome::_font_covers_japanese((picked).clone().unwrap()))), self.__base.long_message, None);
         let mut font = crate::core::support::server_assist::features::welcome::_card_font(40);
         // PIL import (subset mapped)
         let mut glyph = |ch: String| -> Vec<u8> {

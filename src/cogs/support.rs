@@ -855,7 +855,7 @@ pub fn __data__ALLSTATS_NAMES() -> &'static HashSet<String> {
 }
 
 pub fn __getattr__(name: String) -> Value {
-    if __data__ALLSTATS_NAMES().contains(&name) {
+    if __data__ALLSTATS_NAMES().contains((name).as_str()) {
         let mut _module = importlib.import_module("core.support.allstats.cog");
         return getattr(_module, name);
     }

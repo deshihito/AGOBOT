@@ -2013,7 +2013,7 @@ pub fn _extract_answer(data: &Value) -> Value {
         return { let _ = (()); serde_json::Value::Null };
     }
     if (data.is_array()) {
-        return (if !(data.as_array().unwrap().clone()).is_empty() { _extract_answer(&(__xlate_index(&(data.as_array().unwrap().clone()), 0 as i64))) } else { { let _ = (()); serde_json::Value::Null } }).unwrap();
+        return (if !(data.as_array().unwrap().clone()).is_empty() { _extract_answer(&(__xlate_index(&(data.as_array().unwrap().clone()), 0 as i64))) } else { { let _ = (()); serde_json::Value::Null } }).clone().unwrap();
     }
     (data).clone()
 }
@@ -2024,7 +2024,7 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
     }
     let mut labels = legal_actions.iter().map(|a| _label(&((*a)))).collect::<Vec<_>>();
     if ((answer.is_boolean() || answer.is_i64() || answer.is_u64())) {
-        return { let __t = (if { let __cmp_1 = { let __v = &(answer); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; (0 <= __cmp_1) && (__cmp_1 < ((legal_actions).len() as i64)) } { (true, __xlate_index(&(legal_actions), { let __v = &(answer); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } as i64)) } else { { let __t = ((false, ())); (__t.0, { let _ = (__t.1); serde_json::Value::Null }) } }); (__t.0, (__t.1).unwrap()) };
+        return { let __t = (if { let __cmp_1 = { let __v = &(answer); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; (0 <= __cmp_1) && (__cmp_1 < ((legal_actions).len() as i64)) } { (true, __xlate_index(&(legal_actions), { let __v = &(answer); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } as i64)) } else { { let __t = ((false, ())); (__t.0, { let _ = (__t.1); serde_json::Value::Null }) } }); (__t.0, (__t.1).clone().unwrap()) };
     }
     let mut text = { let __chars = "\"「」'` "; __str_of(&answer).trim().to_string().trim_matches(|__c: char| __chars.contains(__c)).to_string() }.trim().to_string();
     if labels.contains(&(text)) {

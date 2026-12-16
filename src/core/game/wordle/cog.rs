@@ -4506,7 +4506,7 @@ impl Wordle {
             return;
         }
         let mut state = serde_json::Value::Object(vec![(("host").to_string(), (crate::core::game::hub::game_restore::member_ref(g.host)).clone()), (("answer").to_string(), serde_json::to_value(&(g.answer)).unwrap()), (("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("daily").to_string(), serde_json::to_value(&(g.daily)).unwrap()), (("date_key").to_string(), serde_json::to_value(&(g.date_key)).unwrap()), (("guesses").to_string(), serde_json::to_value(&(g.guesses.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let u = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let word = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let colors = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); Some(serde_json::Value::Array(vec![crate::core::game::hub::game_restore::member_ref(u), word, serde_json::to_value(&({ let __v = &(colors); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap()])) }).collect::<Vec<_>>())).unwrap()), (("message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.message).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone()), (("started_at").to_string(), serde_json::to_value(&(g.started_at)).unwrap())].into_iter().collect());
-        crate::core::game::hub::game_restore::save_session("wordle".to_string(), ((g.channel_id).unwrap()).as_i64().unwrap(), (g.guild_id).map(|__x| (__x).as_i64().unwrap()), &(state));
+        crate::core::game::hub::game_restore::save_session("wordle".to_string(), ((g.channel_id).clone().unwrap()).as_i64().unwrap(), (g.guild_id).clone().map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/wordle/cog.py:273:4)
     pub async fn restore_after_restart(&self) {
@@ -4575,9 +4575,9 @@ impl Wordle {
             }
         }
         for user in guessers.iter().cloned() {
-            crate::core::game::hub::game_records::record_wordle_daily_safely(user.id, g.guild_id, __str_of(&((g.date_key).unwrap())), attempts, g.winner.is_some(), (g.winner.is_some() && user.id == (g.winner).as_ref().and_then(|__v| __v.get("id")).cloned().unwrap_or(serde_json::Value::Null)));
+            crate::core::game::hub::game_records::record_wordle_daily_safely(user.id, g.guild_id, __str_of(&((g.date_key).clone().unwrap())), attempts, g.winner.is_some(), (g.winner.is_some() && user.id == (g.winner).as_ref().and_then(|__v| __v.get("id")).cloned().unwrap_or(serde_json::Value::Null)));
         }
-        let mut rows = crate::core::game::hub::game_records::shared().wordle_daily_for(__str_of(&((g.date_key).unwrap())), g.guild_id);
+        let mut rows = crate::core::game::hub::game_records::shared().wordle_daily_for(__str_of(&((g.date_key).clone().unwrap())), g.guild_id);
         if !(!(rows).is_empty()) {
             return "".to_string();
         }

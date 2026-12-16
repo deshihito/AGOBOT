@@ -1345,7 +1345,7 @@ pub fn win_condition(role: String) -> String {
     if WIN_OVERRIDES.iter().any(|(__k, _)| *__k == role.as_str()) {
         return WIN_OVERRIDES.iter().find(|(__k, _)| *__k == role).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", role))).to_string();
     }
-    if __data_WOLF_SIDE().contains(&role) {
+    if __data_WOLF_SIDE().contains((role).as_str()) {
         return "人狼の数が村人と同じ以上になれば、人狼陣営の勝ちです。".to_string();
     }
     if team_of(role).as_str() == "第三者陣営" {
