@@ -2050,7 +2050,7 @@ impl CipherGame {
             self._finish_by_score();
             return false;
         }
-        self.codes = Some(serde_json::to_value(&(({ let __t = ((0, 1)); vec![__t.0.clone(), __t.1.clone()].into_iter() }.map(|t| (t, self.rng.sample(vec![1, 2, 3, 4], 3).into_iter().collect::<Vec<_>>())).collect::<std::collections::HashMap<_, _>>()))).unwrap());
+        self.codes = Some(serde_json::to_value(&(({ let __t = ((0, 1)); vec![__t.0.clone(), __t.1.clone()].into_iter() }.map(|t| (t, todo!("UNIMPLEMENTED: method `sample` has no rule").into_iter().collect::<Vec<_>>())).collect::<std::collections::HashMap<_, _>>()))).unwrap());
         self.hints = HashMap::new();
         self.intercepts = serde_json::Value::Object(vec![].into_iter().collect());
         self.decodes = serde_json::Value::Object(vec![].into_iter().collect());

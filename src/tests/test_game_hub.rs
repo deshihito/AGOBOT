@@ -6463,7 +6463,7 @@ impl GameHubTest {
     }
     pub async fn open_hub(&mut self) -> crate::tests::game_fakes::FakeMessage {
         let mut inter = FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        ((self.hub).as_ref().and_then(|__v| __v.get("game")).cloned().unwrap_or(serde_json::Value::Null).callback(self.hub, inter)).await;
+        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
         let mut sent = inter.followup.sent[((0) as i64) as usize];
         let mut panel = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { sent.view.panel } else { sent.view };
         FakeMessage::new(serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, panel.embed(), { let _ = (()); serde_json::Value::Null }, panel)
@@ -6502,7 +6502,7 @@ impl GameHubTest {
         let mut seen = vec![];
         for (i, _chunk) in crate::core::game::hub::cog::game_select_pages({ None }).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             view.page = serde_json::to_value(&(i)).unwrap();
-            view.refresh();
+            todo!("UNIMPLEMENTED: method `refresh` has no rule");
             let mut select = { let __v = &((view).as_ref().and_then(|__v| __v.get("children")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
             __xlate_assert_cmp(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(select.get("options").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
             for option in { let __v = &(select.get("options").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {

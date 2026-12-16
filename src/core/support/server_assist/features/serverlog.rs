@@ -1568,7 +1568,7 @@ pub async fn _send(guild: &Value, current: &Value, embed: __XlateEmbed) {
     if (!(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()))) || __xlate_value_compare("is", &(current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone(), &{ let _ = (()); serde_json::Value::Null })) {
         return;
     }
-    let mut channel = guild.get_channel((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone());
+    let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
     if channel.is_none() {
         return;
     }
@@ -1663,7 +1663,7 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
     let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     embed.add_field("投稿者".to_string(), format!("{} / ID {}", __str_of(&author.get("mention").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())), __str_of(&author.get("id").cloned().unwrap_or(serde_json::to_value(&("")).unwrap()))), false);
     embed.add_field("チャンネル".to_string(), format!("<#{}>", __str_of(&message.get("channel").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap()))), false);
-    let mut content = { let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.strip();
+    let mut content = todo!("UNIMPLEMENTED: method `strip` has no rule");
     embed.add_field("内容".to_string(), __XlateOrStr::__xlate_or_str((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).clone(), || ("*本文なし*").to_string()), false);
     let mut attachments = { let __v = &({ let __v = (message.get("attachments").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     if !(attachments).is_empty() {

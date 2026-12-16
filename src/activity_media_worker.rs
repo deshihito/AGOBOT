@@ -2960,8 +2960,8 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                             let exc: String = __exc.msg.clone();
                             let mut detail = __xlate_slice_str(&format!("{}", exc), None, Some(400 as i64), None);
                             __data_logger().error(&format!("Activity HLS worker failed for {}: {}", video_id, detail));
-                            if ((process).as_ref().is_some_and(|__x| true) && process.poll().is_none()) {
-                                process.terminate();
+                            if ((process).as_ref().is_some_and(|__x| true) && todo!("UNIMPLEMENTED: method `poll` has no rule").is_none()) {
+                                todo!("UNIMPLEMENTED: method `terminate` has no rule");
                             }
                             let __lock_12 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
                             { let __k = video_id; let __v = "error".to_string(); __global__status().lock().unwrap().insert(__k, __v); }
@@ -3004,12 +3004,12 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
         if __xlate_monotonic() - failed_at < ((ERROR_COOLDOWN_SECONDS) as f64) {
             __xlate_raise("HlsFailed|RuntimeError|Exception", format!("{}", detail));
         }
-        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__errors().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-        status = { let _ = (()); None };
+        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0) };
+        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__errors().lock().unwrap(); __g.remove(&__ga0) };
+        status = None;
     }
     if (__xlate_value_compare("==", &serde_json::to_value(&(status)).unwrap(), &serde_json::to_value(&("ready")).unwrap()) && process.is_some() && manifest.exists()) {
-        let mut code = process.poll();
+        let mut code = todo!("UNIMPLEMENTED: method `poll` has no rule");
         if code.is_none() {
             return Some(directory);
         }
@@ -3018,12 +3018,12 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
         }
     }
     if __xlate_value_compare("==", &serde_json::to_value(&(status)).unwrap(), &serde_json::to_value(&("ready")).unwrap()) {
-        if (process.is_some() && process.poll().is_none()) {
-            process.terminate();
+        if (process.is_some() && todo!("UNIMPLEMENTED: method `poll` has no rule").is_none()) {
+            todo!("UNIMPLEMENTED: method `terminate` has no rule");
         }
-        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__processes().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-        status = { let _ = (()); None };
+        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0) };
+        { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__processes().lock().unwrap(); __g.remove(&__ga0) };
+        status = None;
     }
     if status.is_none() {
         { let __r = if true { std::fs::create_dir_all(&directory) } else { std::fs::create_dir(&directory) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
@@ -3053,9 +3053,9 @@ pub fn _cleanup_worker() {
             if process.poll().is_none() {
                 process.terminate();
             }
-            { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__processes().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-            { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-            { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__errors().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+            { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__processes().lock().unwrap(); __g.remove(&__ga0) };
+            { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0) };
+            { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__errors().lock().unwrap(); __g.remove(&__ga0) };
         }
         drop(__lock_15);
         if CACHE_DIR.exists() {

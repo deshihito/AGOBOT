@@ -2753,7 +2753,7 @@ impl TTSCog {
             task.cancel();
         }
         if (self._session.is_some() && !(self._session.closed)) {
-            (self._session.close()).await;
+            (todo!("UNIMPLEMENTED: method `close` has no rule")).await;
         }
     }
     pub fn _load_settings(&mut self) {
@@ -3128,7 +3128,7 @@ impl TTSCog {
             return Some("サーバーの中で実行してください。".to_string());
         }
         let mut vc = guild.get("voice_client").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-        let mut channel = if (__xlate_value_compare("is-not", &vc, &{ let _ = (()); serde_json::Value::Null }) && vc.is_connected()) { Some(vc.get("channel").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())) } else { { let _ = (()); None } };
+        let mut channel = if (__xlate_value_compare("is-not", &vc, &{ let _ = (()); serde_json::Value::Null }) && todo!("UNIMPLEMENTED: method `is_connected` has no rule")) { Some(vc.get("channel").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())) } else { { let _ = (()); None } };
         if channel.is_none() {
             let mut voice = r.user().get("voice").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
             channel = Some(voice.get("channel").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()));
@@ -3199,13 +3199,13 @@ impl TTSCog {
         let mut was_active = self.read_channels.remove(&guild_id).map(|__v| Some(__v)).unwrap_or({ let _ = (()); None }).is_some();
         let mut queue = self.queues.get(&guild_id).cloned();
         if queue.is_some() {
-            while !(queue.empty()) {
-                queue.get_nowait();
+            while !(todo!("UNIMPLEMENTED: method `empty` has no rule")) {
+                todo!("UNIMPLEMENTED: method `get_nowait` has no rule");
             }
         }
         let mut worker = self.workers.get(&guild_id).cloned();
-        if (worker.is_some() && !(worker.done())) {
-            worker.cancel();
+        if (worker.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+            todo!("UNIMPLEMENTED: method `cancel` has no rule");
             was_active = true;
         }
         let mut guild = r.guild();

@@ -2550,7 +2550,7 @@ pub fn render_miq_gif(avatar_bytes: Option<Vec<u8>>, text: String, name: String,
     let mut data = Vec::<u8>::new();
     for width in { let __t = ((800, 600, 420)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
         let mut height = ((__xlate_round_f64(__truediv(((width * MIQ_H) as f64), ((MIQ_W) as f64)), None) as i64) as i64);
-        let mut small = frames.iter().map(|f| (*f).resize((width, height), Image.LANCZOS)).collect::<Vec<_>>();
+        let mut small = frames.iter().map(|f| todo!("UNIMPLEMENTED: method `resize` has no rule")).collect::<Vec<_>>();
         let mut buf = __XlateBytesIO::new(Vec::new());
         if ((small).len() as i64) == 1 {
             small[((0) as i64) as usize].save(buf, "GIF");
@@ -2574,8 +2574,8 @@ pub fn render_miq_manga_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut av = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
     av = todo!("UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)");
     av = todo!("UNIMPLEMENTED: PIL ImageOps.autocontrast is unsupported (operation is not proven pixel-identical)");
-    av = todo!("UNIMPLEMENTED: PIL ImageEnhance.Contrast is unsupported (enhancement rounding is not proven pixel-identical)").enhance(1.55);
-    av = todo!("UNIMPLEMENTED: PIL ImageOps.posterize is unsupported (operation is not proven pixel-identical)").convert("RGB");
+    av = todo!("UNIMPLEMENTED: method `enhance` has no rule");
+    av = todo!("UNIMPLEMENTED: method `convert` has no rule");
     todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
     let (mut cx, mut cy) = (__floordiv(left_w + W, 2), __floordiv(H, 2));
     let mut lines_layer = __XlateImage::new("RGB", (W), (H), __XlatePilColor::Tuple(vec![(255), (255), (255)]));
@@ -2624,7 +2624,7 @@ pub fn render_miq_music_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut avg = art_src.resize((1, 1), Image.BILINEAR).getpixel((0, 0));
     let mut bg = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
     bg = bg.filter(todo!("UNIMPLEMENTED: PIL ImageFilter.GaussianBlur is unsupported (filter kernel is not proven pixel-identical)"));
-    bg = todo!("UNIMPLEMENTED: PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)").enhance(0.55);
+    bg = todo!("UNIMPLEMENTED: method `enhance` has no rule");
     bg = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
     let mut img = bg;
     let mut d = __XlateImageDraw { img: (img).clone() };
@@ -2692,7 +2692,7 @@ pub fn render_miq_news_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut art_src = src.convert("RGB");
     let mut bg = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
     bg = bg.filter(todo!("UNIMPLEMENTED: PIL ImageFilter.GaussianBlur is unsupported (filter kernel is not proven pixel-identical)"));
-    bg = todo!("UNIMPLEMENTED: PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)").enhance(0.62);
+    bg = todo!("UNIMPLEMENTED: method `enhance` has no rule");
     bg = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
     let mut img = bg;
     let mut d = __XlateImageDraw { img: (img).clone() };
@@ -2796,7 +2796,7 @@ pub fn render_miq_rpg_png(avatar_bytes: Option<Vec<u8>>, text: String, name: Str
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut bg = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
-    bg = todo!("UNIMPLEMENTED: PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)").enhance(0.5);
+    bg = todo!("UNIMPLEMENTED: method `enhance` has no rule");
     bg = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
     let mut img = bg;
     let mut d = __XlateImageDraw { img: (img).clone() };
@@ -2941,7 +2941,7 @@ pub fn render_miq_blueprint_png(avatar_bytes: Option<Vec<u8>>, text: String, nam
     for gy in (0..H + 1).step_by(120 as usize) {
         (gd).line(&vec![((0), (gy)), ((W), (gy))], __XlatePilColor::Tuple(vec![(255), (255), (255), (64)]));
     }
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut shown_name = { let __v = (_miq_display_text(Some(name))).clone(); if !(__v).is_empty() { __v } else { { let __v = (_miq_display_text(Some(username))).clone(); if !(__v).is_empty() { __v } else { "unknown".to_string() } } } };
     let mut shown_user = _miq_display_text(Some(username));

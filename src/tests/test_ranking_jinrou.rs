@@ -2682,16 +2682,16 @@ impl JinrouRankingTest {
         todo!("UNIMPLEMENTED: return type of `top` cannot be determined uniquely from its return statements (tests/test_ranking_jinrou.py:27:4)")
     }
     pub async fn test_village_win_whole_team(&mut self) {
-        (self.cog._record_team_win(self.game)).await;
+        (todo!("UNIMPLEMENTED: method `_record_team_win` has no rule")).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_wolf_win_whole_team(&mut self) {
         self.game.set_attr("alive_players", serde_json::to_value(&(vec![player(3), player(7)])).unwrap());
-        (self.cog._record_team_win(self.game)).await;
+        (todo!("UNIMPLEMENTED: method `_record_team_win` has no rule")).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_hage_win(&mut self) {
-        (self.cog._record_wins(self.game, vec![5, 5])).await;
+        (todo!("UNIMPLEMENTED: method `_record_wins` has no rule")).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::game::hub::party_ranking::is_ranked("jinrou".to_string()))), self.__base.long_message, None);
     }

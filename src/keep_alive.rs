@@ -2963,7 +2963,7 @@ pub async fn _fetch_activity_music_snapshot(guild_id: i64, channel_id: i64, user
     if __global__bot().lock().unwrap().clone().is_none() {
         return { None };
     }
-    let mut guild = __global__bot().lock().unwrap().clone().get_guild(guild_id);
+    let mut guild = todo!("UNIMPLEMENTED: method `get_guild` has no rule");
     if guild.is_none() {
         return { None };
     }
@@ -2975,10 +2975,10 @@ pub async fn _fetch_activity_music_snapshot(guild_id: i64, channel_id: i64, user
     }
     let mut voice_client = getattr(guild, "voice_client", ());
     let mut voice_channel = { let _ = &{ let _ = &voice_client; () }; () };
-    if ({ let _ = (voice_client); true } || !(voice_client.is_connected()) || voice_channel != channel_id) {
+    if ({ let _ = (voice_client); true } || !(todo!("UNIMPLEMENTED: method `is_connected` has no rule")) || voice_channel != channel_id) {
         return Some(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("idle")).unwrap()), (("serverTime").to_string(), serde_json::to_value(&(__xlate_round_f64(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(), Some(3)))).unwrap())].into_iter().collect()));
     }
-    let mut cog = __global__bot().lock().unwrap().clone().get_cog("VoiceCog");
+    let mut cog = todo!("UNIMPLEMENTED: method `get_cog` has no rule");
     if cog.is_none() {
         return Some(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("idle")).unwrap()), (("serverTime").to_string(), serde_json::to_value(&(__xlate_round_f64(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(), Some(3)))).unwrap())].into_iter().collect()));
     }
@@ -3080,8 +3080,8 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                             let e: String = __exc.msg.clone();
                             let mut detail = __xlate_slice_str(&format!("{}", e), None, Some(400 as i64), None);
                             __data_logger().error(&format!("[ActivityVideo] HLS background task failed video_id={} error={}", video_id, detail));
-                            if (process.is_some() && process.poll().is_none()) {
-                                process.terminate();
+                            if (process.is_some() && todo!("UNIMPLEMENTED: method `poll` has no rule").is_none()) {
+                                todo!("UNIMPLEMENTED: method `terminate` has no rule");
                             }
                             let __lock_12 = { let __l = (_video_lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
                             { let __k = video_id; let __v = "error".to_string(); __global__video_status().lock().unwrap().insert(__k, __v); }
@@ -3137,9 +3137,9 @@ pub fn _hls_cleanup_worker() {
             if proc.poll().is_none() {
                 proc.terminate();
             }
-            { let __ga0 = vid; let __ga1 = (); let mut __g = __global__hls_processes().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-            { let __ga0 = vid; let __ga1 = (); let mut __g = __global__video_status().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-            { let __ga0 = vid; let __ga1 = (); let mut __g = __global__video_errors().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+            { let __ga0 = vid; let __ga1 = (); let mut __g = __global__hls_processes().lock().unwrap(); __g.remove(&__ga0) };
+            { let __ga0 = vid; let __ga1 = (); let mut __g = __global__video_status().lock().unwrap(); __g.remove(&__ga0) };
+            { let __ga0 = vid; let __ga1 = (); let mut __g = __global__video_errors().lock().unwrap(); __g.remove(&__ga0) };
         }
         drop(__lock_13);
         if _HLS_CACHE_DIR.exists() {

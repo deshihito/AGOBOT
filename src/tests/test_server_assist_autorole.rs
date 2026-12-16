@@ -7210,7 +7210,7 @@ impl AutoRoleSettingsTest {
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autorole.py:150:8)
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "user".to_string(), 999, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_select_rejects_role_above_actor(&mut self) {
         let mut guild = FakeGuild::new();
@@ -7220,7 +7220,7 @@ impl AutoRoleSettingsTest {
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autorole.py:166:8)
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "user".to_string(), 5, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
 }
 

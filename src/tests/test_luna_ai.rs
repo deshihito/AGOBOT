@@ -9616,7 +9616,7 @@ impl FakePostgrestQuery {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `column`")
     }
     pub fn execute(&mut self) -> __XlateNamespace {
-        let mut rows = self.store.setdefault(self.table, vec![]);
+        let mut rows = todo!("UNIMPLEMENTED: method `setdefault` has no rule");
         let mut matched = { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self.filters.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().all(|(k, v)| __get(&r, k) == v)).map(|r| r).collect::<Vec<_>>();
         if self.op.as_str() == "upsert" {
             let mut keys = self.conflict.split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().filter(|k| !((**k).trim().to_string()).is_empty()).map(|k| (*k).trim().to_string()).collect::<Vec<_>>();

@@ -2150,7 +2150,7 @@ pub fn prefix_usage(command: Option<Command>, prefix: String) -> Option<String> 
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
-                            usage = { let _ = (()); None };
+                            usage = None;
                             None
                         }));
                         match __h_res_3 {
@@ -2253,7 +2253,7 @@ pub fn _cog_overrides(cog: (), name: String) -> bool {
 
 pub fn prefix_has_local_handler(ctx: __XlateContext) -> bool {
     let mut command = getattr(ctx, "command", ());
-    if ({ let _ = (command); false } && command.has_error_handler()) {
+    if ({ let _ = (command); false } && todo!("UNIMPLEMENTED: method `has_error_handler` has no rule")) {
         return true;
     }
     _cog_overrides(getattr(ctx, "cog", ()), "cog_command_error".to_string())

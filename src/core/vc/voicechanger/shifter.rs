@@ -318,7 +318,7 @@ impl AdaptiveWSOLAPitchShifter {
             self.reset_tail = false;
         }
         if resampled.shape[((0) as i64) as usize] >= self.win_size {
-            self.prev_tail = Some({ let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").copy()); serde_json::Value::Null });
+            self.prev_tail = Some({ let _ = (todo!("UNIMPLEMENTED: method `copy` has no rule")); serde_json::Value::Null });
         }
         let mut out_len = resampled.shape[((0) as i64) as usize];
         if out_len >= n_samples {

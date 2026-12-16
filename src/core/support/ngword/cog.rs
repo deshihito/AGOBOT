@@ -3863,7 +3863,7 @@ pub fn __data_NG_CHARS() -> &'static Vec<String> {
 
 pub fn normalize_kana(text: String) -> String {
     let mut out = ({ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.chars().map(|__c| __c.to_string()).map(|c| if { let __cmp_0 = c; ("ァ" <= __cmp_0.as_str()) && (__cmp_0.as_str() <= "ヶ") } { __xlate_chr(__xlate_ord(&c) - 96) } else { c })).collect::<Vec<_>>().join("");
-    out.translate(_SMALL)
+    todo!("UNIMPLEMENTED: method `translate` has no rule")
 }
 
 pub fn contains_ng_char(text: String, char: String) -> bool {

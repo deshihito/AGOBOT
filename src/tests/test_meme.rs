@@ -6713,8 +6713,8 @@ impl RenderMemeTest {
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut rendered = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
-        let mut base_img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
+        let mut rendered = todo!("UNIMPLEMENTED: method `convert` has no rule");
+        let mut base_img = todo!("UNIMPLEMENTED: method `convert` has no rule");
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
         let mut px = rendered.load();
         let mut whites = { let mut __sum: i64 = 0; for y in (0..120).collect::<Vec<i64>>().iter() { for x in { let __start = 0; let __stop = 800; let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter() { if px[((*x), (*y))] == (255, 255, 255) { __sum += 1; }}} __sum };

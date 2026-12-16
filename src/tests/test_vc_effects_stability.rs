@@ -4967,7 +4967,7 @@ impl EchoSinkTest {
         let mut tasks = sink._echo_tasks.iter().cloned().collect::<Vec<_>>();
         sink.cleanup();
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        __xlate_assert_true(__XlatePyVal::Bool((tasks.iter().all(|t| ((*t).cancelled() || (*t).done())))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((tasks.iter().all(|t| (todo!("UNIMPLEMENTED: method `cancelled` has no rule") || todo!("UNIMPLEMENTED: method `done` has no rule"))))), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((sink._echo_tasks).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_recording_sink_has_no_echo_loop(&mut self) {
@@ -5198,7 +5198,7 @@ impl ShifterTest {
         __xlate_assert_eq(__XlatePyVal::Bytes((out).clone()), __xlate_py_binop("*", __XlatePyVal::Bytes((vec![0u8]).clone()), __XlatePyVal::Int(((CHUNK)) as i128)), self.__base.long_message, None);
     }
     pub fn test_pitch_shift_preserves_frame_length(&mut self) {
-        let mut pcm = (0..__floordiv(CHUNK, 2)).collect::<Vec<i64>>().iter().cloned().map(|i| ((10000.0 * (__truediv(((__pymod(i, 48)) as f64), 48.0) - 0.5)) as i64).to_bytes(2, "little")).join(&Vec::<u8>::new());
+        let mut pcm = (0..__floordiv(CHUNK, 2)).collect::<Vec<i64>>().iter().cloned().map(|i| todo!("UNIMPLEMENTED: method `to_bytes` has no rule")).join(&Vec::<u8>::new());
         let mut out_up = self.shifter.process(pcm, 12.0);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Bytes((out_up).clone())]), __XlatePyVal::Int(((CHUNK)) as i128), self.__base.long_message, None);
         let mut out_down = self.shifter.process(pcm, -12.0);

@@ -6974,10 +6974,10 @@ impl AnnounceRecordTest {
     pub async fn test_record_announces_embed_with_ranks(&mut self) {
         let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
-        let mut records = self.store.section(1)["records"];
+        let mut records = todo!("UNIMPLEMENTED: method `section` has no rule")["records"];
         __xlate_assert_eq(__XlatePyVal::Int(((((records).len() as i64))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        self.channel.get_attr("send").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut kwargs = self.channel.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         let mut embed = (kwargs).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("ぬけお").to_string()), __xlate_py_from_json(&(embed.get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
@@ -6992,16 +6992,16 @@ impl AnnounceRecordTest {
         self.member.get_attr("guild").system_channel = { let _ = (()); serde_json::Value::Null };
         let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
-        let mut records = self.store.section(1)["records"];
+        let mut records = todo!("UNIMPLEMENTED: method `section` has no rule")["records"];
         __xlate_assert_eq(__XlatePyVal::Int(((((records).len() as i64))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
-        self.channel.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_measurement_disabled_records_nothing(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_sokunuke_rta_improvements.py:163:8)
         let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((((self.store.section(1)["records"]).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        self.channel.get_attr("send").assert_not_awaited();
+        __xlate_assert_eq(__XlatePyVal::Int(((((todo!("UNIMPLEMENTED: method `section` has no rule")["records"]).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 
@@ -7293,7 +7293,7 @@ impl SokunukeBoardDispatchTest {
         cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("自分")).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sokunuke_rta_improvements.py:298:8)
-        interaction.get_attr("response").get("defer").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut kwargs = interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         let mut view = (kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("panel").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_is_instance(__xlate_py_from_json(&(view)), &["SokunukeBoardView"], false, self.__base.long_message, None);
@@ -7432,15 +7432,15 @@ impl AnnounceChannelTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_sokunuke_rta_improvements.py:376:8)
         let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
-        self.custom.get_attr("send").assert_awaited_once();
-        self.system.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_missing_designated_channel_falls_back_to_system(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_sokunuke_rta_improvements.py:383:8)
         let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
-        self.system.get_attr("send").assert_awaited_once();
-        self.custom.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 
@@ -7549,7 +7549,7 @@ impl SettingsPanelTest {
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("計測: **オフ**").to_string()), match &(view.embed().description) { Some(__pyv_79) => __XlatePyVal::Str((__pyv_79).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_eq(match &(self.button(view, "計測をオンにする".to_string()).get_label()) { Some(__pyv_81) => __XlatePyVal::Str((__pyv_81).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("計測をオンにする").to_string()), self.__base.long_message, None);
-        interaction.get_attr("edit_original_response").assert_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited` has no rule");
     }
     pub async fn test_toggle_vc_saves(&mut self) {
         let mut view = self.make_view({ let _ = (()); &serde_json::Value::Null });
@@ -7665,7 +7665,7 @@ impl VoiceAutoJoinTimeoutTest {
         let mut before = __XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(())).unwrap())]);
         let mut after = __XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(channel)).unwrap())]);
         (self.cog.on_voice_state_update(member, before, after)).await;
-        channel.get_attr("connect").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
 }
 

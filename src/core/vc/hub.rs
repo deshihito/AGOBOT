@@ -1166,7 +1166,7 @@ impl VoiceHub {
             let mut __try_ret_8: Option<()> = None;
             let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_7 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported").defer()).await;
+                (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
                 None
             })()).await;
             match __try_res_7 {
@@ -1186,7 +1186,7 @@ impl VoiceHub {
                                     __xlate_raise(&__exc.kind, __exc.msg.clone());
                                 }
                                 deferred = false;
-                                __data_logger().warning(&format!("/vc の応答が期限切れでした。パネルを通常メッセージで出します（ユーザー {}）", todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id));
+                                __data_logger().warning(&format!("/vc の応答が期限切れでした。パネルを通常メッセージで出します（ユーザー {}）", todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported")));
                                 None
                             }));
                             match __h_res_10 {
@@ -1213,15 +1213,15 @@ impl VoiceHub {
             // project import `core.support` resolved via crate::
             let mut store = crate::core::support::guild_settings::get_store();
             (store.ensure_loaded()).await;
-            history_specs = crate::core::general::action_usage::history_panel_specs(store, todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported"), todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id, "vc".to_string(), 10, { None });
+            history_specs = crate::core::general::action_usage::history_panel_specs(store, todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported"), todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported"), "vc".to_string(), 10, { None });
         }
-        let mut view = VoicePanelView::new(self, { None }, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id, history_specs);
+        let mut view = VoicePanelView::new(self, { None }, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported"), history_specs);
         let mut panel = as_panel_v2(view);
         if deferred {
-            let mut message = (todo!("UNIMPLEMENTED: discord transport attribute .followup is unsupported").send()).await;
+            let mut message = (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
             track_panel_message(panel, message);
         } else if todo!("UNIMPLEMENTED: discord transport attribute .channel is unsupported").is_some() {
-            let mut message = (todo!("UNIMPLEMENTED: discord transport attribute .channel is unsupported").send()).await;
+            let mut message = (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
             track_panel_message(panel, message);
         }
     }

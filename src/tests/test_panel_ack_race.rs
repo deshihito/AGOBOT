@@ -6530,8 +6530,8 @@ impl PanelLayoutViewOnErrorTest {
                 let mut interaction = fake_interaction(done);
                 let mut error = discord.InteractionResponded(interaction);
                 (self.view.on_error(interaction, error, ())).await;
-                interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
-                interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+                todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+                todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
             }).await;
             if let Err((__kind, __msg)) = __ut_res_1 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_2, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
@@ -6539,7 +6539,7 @@ impl PanelLayoutViewOnErrorTest {
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {
         let mut interaction = fake_interaction(true);
         (self.view.on_error(interaction, RuntimeError("boom"), ())).await;
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let (mut args, mut kwargs) = { let __seq = &(interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null)); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
         __xlate_assert_in(__XlatePyVal::Str(("内部エラー").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_method(__xlate_py_from_json(&(kwargs)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
@@ -6547,7 +6547,7 @@ impl PanelLayoutViewOnErrorTest {
     pub async fn test_normal_error_is_shown_via_response_when_not_done(&mut self) {
         let mut interaction = fake_interaction(false);
         (self.view.on_error(interaction, RuntimeError("boom"), ())).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let (mut args, mut kwargs) = { let __seq = &(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null)); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
         __xlate_assert_in(__XlatePyVal::Str(("内部エラー").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_method(__xlate_py_from_json(&(kwargs)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
@@ -6609,8 +6609,8 @@ impl ReportCallbackErrorTest {
                 let mut interaction = fake_interaction(done);
                 let mut error = discord.InteractionResponded(interaction);
                 (report_callback_error(interaction, "テスト用", error)).await;
-                interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
-                interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+                todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+                todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
             }).await;
             if let Err((__kind, __msg)) = __ut_res_3 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_4, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
@@ -6619,7 +6619,7 @@ impl ReportCallbackErrorTest {
         // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): report_callback_error (tests/test_panel_ack_race.py:106:8)
         let mut interaction = fake_interaction(true);
         (report_callback_error(interaction, "テスト用", RuntimeError("boom"))).await;
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let (mut args, mut _kwargs) = { let __seq = &(interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null)); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
         __xlate_assert_in(__XlatePyVal::Str(("処理中にエラーが発生しました").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
@@ -6766,7 +6766,7 @@ impl ExpAckOrderTest {
         let mut view_class = getattr(general_module, view_class_name);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_ack_race.py:185:8)
         __xlate_assert_eq(__XlatePyVal::List((events).iter().map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("defer").to_string()), __XlatePyVal::Str(("load").to_string()), __XlatePyVal::Str(("followup").to_string())]), self.__base.long_message, None);
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_exp_status_defers_before_loading(&mut self) {
         (self.run_dispatch("exp_status".to_string(), "ExpStatusView".to_string())).await;
@@ -6835,7 +6835,7 @@ impl LotteryAckOrderTest {
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_ack_race.py:225:8)
         __xlate_assert_eq(__XlatePyVal::List((events).iter().map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("defer").to_string()), __XlatePyVal::Str(("settle").to_string())]), self.__base.long_message, None);
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
 }
 

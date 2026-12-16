@@ -2544,7 +2544,7 @@ impl EarthquakeCog {
     pub async fn cog_unload(&self) {
         self.poll_loop.cancel();
         if (self._http.is_some() && !(self._http.closed)) {
-            (self._http.close()).await;
+            (todo!("UNIMPLEMENTED: method `close` has no rule")).await;
         }
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=POLL_SECONDS)` is unsupported by default (core/support/earthquake/cog.py:216:4)

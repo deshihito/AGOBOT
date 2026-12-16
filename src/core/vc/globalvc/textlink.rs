@@ -315,7 +315,7 @@ pub fn _persist_text_links() {
 // UNIMPLEMENTED: function `_restore_text_links` has unannotated parameter(s): bot (core/vc/globalvc/textlink.py:75:0)
 
 pub async fn _remove_text_link(channel_id: i64, delete_webhook: bool) -> Option<String> {
-    let mut room_name = { let __ga0 = channel_id; let __ga1 = (); let mut __g = __global_CHANNEL_TO_ROOM().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+    let mut room_name = { let __ga0 = channel_id; let __ga1 = (); let mut __g = __global_CHANNEL_TO_ROOM().lock().unwrap(); __g.remove(&__ga0) };
     if room_name.is_none() {
         return { None };
     }
@@ -370,7 +370,7 @@ pub async fn _remove_text_link(channel_id: i64, delete_webhook: bool) -> Option<
         }
     }
     if !(links) {
-        { let __ga0 = room_name.clone().unwrap(); let __ga1 = (); let mut __g = __global_ROOM_TEXT_LINKS().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+        { let __ga0 = room_name.clone().unwrap(); let __ga1 = (); let mut __g = __global_ROOM_TEXT_LINKS().lock().unwrap(); __g.remove(&__ga0) };
     }
     _persist_text_links();
     Some(room_name.clone().unwrap())

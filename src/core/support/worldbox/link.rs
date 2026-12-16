@@ -1696,7 +1696,7 @@ pub fn build_union_settings_record(mode: String, channel_id: Option<String>, now
         }
         let mut stored_id: Option<String> = channel_id;
     } else {
-        stored_id = { let _ = (()); None };
+        stored_id = None;
     }
     let mut payload: Value = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(mode)).unwrap()), (("channelId").to_string(), serde_json::to_value(&(stored_id)).unwrap()), (("updatedAt").to_string(), serde_json::to_value(&(((now_ms) as i64))).unwrap())].into_iter().collect());
     if events == false {
@@ -1714,7 +1714,7 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
     if !((inner.is_object())) {
         return { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
     }
-    { let __src: HashSet<Value> = ({ let __v = &(inner); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|key| ((key.is_string()) && key.isdigit())).map(|key| key).collect::<std::collections::HashSet<_>>()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() }
+    { let __src: HashSet<Value> = ({ let __v = &(inner); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|key| ((key.is_string()) && todo!("UNIMPLEMENTED: method `isdigit` has no rule"))).map(|key| key).collect::<std::collections::HashSet<_>>()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() }
 }
 
 pub fn global_reuse_channel_id(guild_channel_ids: Vec<i64>, global_channel_ids: Option<HashSet<Value>>) -> Option<i64> {

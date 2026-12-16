@@ -3518,7 +3518,7 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
         let mut hc = hrng.choice(&vec![(244, 114, 182, 110), (249, 168, 212, 130), (236, 72, 153, 80), (255, 255, 255, 120)]);
         _miq_heart(hd, serde_json::to_value(&(hx)).unwrap(), hy, hs, hc);
     }
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut pink = (219, 39, 119);
     let mut ink = (74, 34, 54);
@@ -3564,7 +3564,7 @@ pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> 
         let (mut x1, mut y1) = (((cx) as f64) + 900.0 * (rad as f64).cos(), ((cy) as f64) + 900.0 * (rad as f64).sin());
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     }
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut bolt_pts = vec![];
     let mut step = 84;
@@ -3575,7 +3575,7 @@ pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> 
     let mut glow_layer = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
     let mut glow = todo!("UNIMPLEMENTED: PIL Image.filter is unsupported (operation is not proven pixel-identical)");
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
     let mut ink = (30, 30, 34);
@@ -3806,7 +3806,7 @@ impl MiqLineMixin {
         let mut raw = { let __v = (msg.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } };
         for user in { let __v = &({ let __v = (msg.get("mentions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             let mut uname = { let __v = (user.get("display_name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { { let __v = (user.get("name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } } } };
-            raw = raw.replace(format!("<@{}>", __str_of(&user.get("id").cloned().unwrap_or(serde_json::Value::Null))), format!("@{}", __str_of(&uname))).replace(format!("<@!{}>", __str_of(&user.get("id").cloned().unwrap_or(serde_json::Value::Null))), format!("@{}", __str_of(&uname)));
+            raw = todo!("UNIMPLEMENTED: method `replace` has no rule");
         }
         raw = serde_json::to_value(&(__XlatePattern::new(&"<@&?\\d+>").sub(&"", &raw))).unwrap();
         raw = serde_json::to_value(&(__XlatePattern::new(&"<#\\d+>").sub(&"", &raw))).unwrap();

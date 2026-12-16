@@ -2077,7 +2077,7 @@ pub fn collect_snapshot(bot: &Value, started_at: Option<__XlateDatetime>, now: O
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "TypeError") {
                             let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                cached_user_count = { let _ = (()); None };
+                                cached_user_count = None;
                                 None
                             }));
                             match __h_res_19 {

@@ -1717,21 +1717,21 @@ impl RestoreMixin {
         if __truthy(&(__get(&info, "text_channel_id"))) {
             text_channel = self.bot.get_channel((info).get("text_channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text_channel_id"))).clone());
         }
-        let mut user = ();
+        let mut user: Option<__XlateNamespace> = None;
         let mut user_id = (__get(&info, "user_id")).clone();
         if __truthy(&(user_id)) {
             let mut get_member = getattr(guild, "get_member", ());
             user = if { let _ = &get_member; false } { get_member(user_id) } else { () };
         }
-        if { let _ = (user); true } {
-            user = __XlateNamespace::new(vec![("id".to_string(), { let __v = (user_id).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }), ("name".to_string(), { let __v = (__get(&info, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } }), ("display_name".to_string(), { let __v = (__get(&info, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } })]);
+        if user.is_none() {
+            user = Some(__XlateNamespace::new(vec![("id".to_string(), { let __v = (user_id).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }), ("name".to_string(), { let __v = (__get(&info, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } }), ("display_name".to_string(), { let __v = (__get(&info, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } })]));
         }
         {
             __xlate_install_exc_hook();
             let mut __try_ret_22: Option<bool> = None;
             let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_21 = __xlate_catch_future((async || -> Option<bool> {
-                (self._connect_room(guild, channel, user, { let __v = (text_channel).clone(); if { let _ = (__v); false } { __v } else { channel } }, room_name)).await;
+                (self._connect_room(guild, channel, user.clone().unwrap(), { let __v = (text_channel).clone(); if { let _ = (__v); false } { __v } else { channel } }, room_name)).await;
                 None
             })()).await;
             match __try_res_21 {

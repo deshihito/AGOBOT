@@ -3283,7 +3283,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         let mut __try_ret_6: Option<()> = None;
         let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
-            (channel.send(text)).await;
+            (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
             None
         })()).await;
         match __try_res_5 {

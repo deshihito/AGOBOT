@@ -5215,9 +5215,9 @@ impl VcPanelFallbackTest {
     pub async fn test_normal_path_uses_followup(&mut self) {
         let mut interaction = make_interaction(());
         (self.run_vc(interaction)).await;
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_method(__xlate_py_from_json(&(interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null))), "get", vec![__XlatePyVal::Str(("view").to_string())]), __XlatePyVal::Str(("PANEL").to_string()), self.__base.long_message, None);
-        interaction.get_attr("channel").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_unknown_interaction_falls_back_to_channel_message(&mut self) {
         let mut interaction = make_interaction(not_found(10062));
@@ -5228,9 +5228,9 @@ impl VcPanelFallbackTest {
         let __ut_records_1 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(__ut_res_0, __ut_records_1, "cogs.sio_voice".to_string(), 30i64, false, self.__base.long_message);
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("期限切れ"))).collect::<Vec<_>>()).iter().map(|__pyv_4| __XlatePyVal::Bool(*(__pyv_4))).collect())]), self.__base.long_message, None);
-        interaction.get_attr("channel").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_method(__xlate_py_from_json(&(interaction.get_attr("channel").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null))), "get", vec![__XlatePyVal::Str(("view").to_string())]), __XlatePyVal::Str(("PANEL").to_string()), self.__base.long_message, None);
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_other_not_found_still_raises(&mut self) {
         let mut interaction = make_interaction(not_found(10008));
@@ -5238,8 +5238,8 @@ impl VcPanelFallbackTest {
             (self.run_vc(interaction)).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_5, "NotFound", "NotFound", None, self.__base.long_message, None);
-        interaction.get_attr("channel").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 

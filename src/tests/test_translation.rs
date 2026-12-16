@@ -4846,19 +4846,19 @@ impl TranslationTest {
     pub async fn test_update_settings_uses_user_id_as_storage_key(&mut self) {
         let mut store = __XlateNamespace::new(vec![("load_local".to_string(), serde_json::Value::Null), ("set".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_translation.py:42:8)
-        store.get_attr("set").assert_awaited_once_with("42", serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("target_locale").to_string(), serde_json::to_value(&("en")).unwrap())].into_iter().collect()));
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
     pub async fn test_translate_message_uses_source_and_target(&mut self) {
         let mut client = __XlateNamespace::new(vec![("translate".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Str(("hello").to_string())); __mock })).unwrap())]);
         let mut result = (crate::core::general::translation_settings::translate_message("こんにちは".to_string(), "ja".to_string(), "en".to_string(), client)).await;
         __xlate_assert_eq(__XlatePyVal::Str((result).to_string()), __XlatePyVal::Str(("hello").to_string()), self.__base.long_message, None);
-        client.get_attr("translate").assert_awaited_once_with("こんにちは");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
     pub async fn test_same_explicit_source_and_target_skips_api(&mut self) {
         let mut client = __XlateNamespace::new(vec![("translate".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut result = (crate::core::general::translation_settings::translate_message("hello".to_string(), "en".to_string(), "en".to_string(), client)).await;
         __xlate_assert_eq(__XlatePyVal::Str((result).to_string()), __XlatePyVal::Str(("hello").to_string()), self.__base.long_message, None);
-        client.get_attr("translate").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub fn test_supported_locales_are_valid_translation_targets(&mut self) {
         for locale in { let __t = (crate::core::support::localization::localization::SUPPORTED_LOCALES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone()].into_iter() } {

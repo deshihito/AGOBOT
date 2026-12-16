@@ -8070,7 +8070,7 @@ impl MoneyPanelImageTest {
     pub fn test_rows_match_legacy_embed(&mut self) {
         let mut status = _status();
         let mut embed = crate::core::general::money_panel::cog::status_embed(&(status), false);
-        let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), (*f).get("value").cloned().unwrap_or(serde_json::Value::Null).replace("**", ""))).collect::<std::collections::HashMap<_, _>>();
+        let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), todo!("UNIMPLEMENTED: method `replace` has no rule"))).collect::<std::collections::HashMap<_, _>>();
         let (mut hero, mut _banner, mut sections) = crate::core::general::money_panel::cog::status_panel_content(&(status), { None }, "".to_string());
         let mut rows = { let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new(); for __comp_item in sections.iter() { let __arr = __comp_item.as_array(); let _t = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let rs = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); for row in { let __v = &(rs); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { __out.insert(row.get("label").cloned().unwrap_or(serde_json::Value::Null), row); }} __out };
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -8211,11 +8211,11 @@ impl WorkshopImageTest {
         let mut by_title = sections.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let t = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let rs = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some((t, rs)) }).collect::<std::collections::HashMap<_, _>>();
         let mut machine_rows = (by_title).get(&serde_json::to_value(&("所有加工機")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "所有加工機"))).clone();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(machine_rows))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        let mut legacy_line = (fields).get(&serde_json::to_value(&("所有加工機")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "所有加工機"))).clone().split("\n")[((0) as i64) as usize];
+        let mut legacy_line = todo!("UNIMPLEMENTED: method `split` has no rule")[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut tier_rows = (by_title).get(&serde_json::to_value(&("加工機（購入）")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "加工機（購入）"))).clone();
-        let mut legacy_tiers = (fields).get(&serde_json::to_value(&("加工機（購入）")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "加工機（購入）"))).clone().split("\n");
+        let mut legacy_tiers = todo!("UNIMPLEMENTED: method `split` has no rule");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(tier_rows))]), __XlatePyVal::Int(((((legacy_tiers).len() as i64))) as i128), self.__base.long_message, None);
         for (row, line) in { let __v = &(tier_rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip(legacy_tiers.into_iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
             todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -8274,7 +8274,7 @@ impl LotteryImageTest {
         let tmp = __td_51.name();
         let (mut cog, mut store) = self._cog(tmp);
         let mut embed = crate::core::general::circulation::cog::_lottery_embed(cog, 1, false);
-        let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), (*f).get("value").cloned().unwrap_or(serde_json::Value::Null).replace("**", ""))).collect::<std::collections::HashMap<_, _>>();
+        let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), todo!("UNIMPLEMENTED: method `replace` has no rule"))).collect::<std::collections::HashMap<_, _>>();
         let (mut hero, mut sections) = crate::core::general::circulation::cog::lottery_panel_content(cog, 1);
         let mut pool_name = fields.into_iter().next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_true(__xlate_py_method(__XlatePyVal::Str((hero.label).to_string()), "startswith", vec![__XlatePyVal::Str(("第").to_string())]), self.__base.long_message, None);
@@ -8292,7 +8292,7 @@ impl LotteryImageTest {
         let (mut cog, mut store) = self._cog(tmp);
         store.last_result = || serde_json::Value::Object(vec![(("round_id").to_string(), serde_json::to_value(&(7)).unwrap()), (("winners").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(42)).unwrap()), (("prize").to_string(), serde_json::to_value(&(5000)).unwrap()), (("tickets").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())]))).unwrap()), (("boost").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect());
         let mut embed = crate::core::general::circulation::cog::_lottery_embed(cog, 1, false);
-        let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), (*f).get("value").cloned().unwrap_or(serde_json::Value::Null).replace("**", ""))).collect::<std::collections::HashMap<_, _>>();
+        let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), todo!("UNIMPLEMENTED: method `replace` has no rule"))).collect::<std::collections::HashMap<_, _>>();
         let (mut _hero, mut sections) = crate::core::general::circulation::cog::lottery_panel_content(cog, 1);
         let mut result = (sections.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let t = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let rs = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some((t, rs)) }).collect::<std::collections::HashMap<_, _>>()).get(&serde_json::to_value(&("前回（第7回）の結果")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "前回（第7回）の結果"))).clone();
         let mut legacy_line = fields["前回（第7回）の結果"].split("\n")[((0) as i64) as usize];

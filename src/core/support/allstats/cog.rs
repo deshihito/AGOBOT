@@ -847,7 +847,7 @@ pub const FIELD_VALUE_LIMIT: i64 = 1024;
 // project import `core.support.terminal.cog` resolved via crate::
 
 pub async fn is_all_stats_allowed(ctx: __XlateContext) -> bool {
-    crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id)
+    crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported"))
 }
 
 pub fn _limit_field_value(value: String, limit: i64) -> String {

@@ -6874,7 +6874,7 @@ impl FakeBot {
         self.ready
     }
     pub async fn wait_until_ready(&mut self) {
-        (self._never.wait()).await;
+        (todo!("UNIMPLEMENTED: method `wait` has no rule")).await;
     }
 }
 

@@ -1579,7 +1579,7 @@ pub fn _is_gateway_html_error(exc: Exception) -> bool {
         return true;
     }
     let mut details = getattr(exc, "details", ());
-    if (({ let _ = &details; false }) && details.lower().contains(&"<html")) {
+    if (({ let _ = &details; false }) && todo!("UNIMPLEMENTED: method `lower` has no rule").contains(&"<html")) {
         return true;
     }
     false
@@ -1643,7 +1643,7 @@ pub fn _record_dt(record: &Value) -> Option<__XlateDatetime> {
         return Some(_parse_ts(raw.as_str().unwrap().to_string()));
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return if __truthy(&(raw.get("tzinfo").cloned().unwrap_or(serde_json::Value::Null))) { raw } else { raw.replace() };
+        return if __truthy(&(raw.get("tzinfo").cloned().unwrap_or(serde_json::Value::Null))) { raw } else { todo!("UNIMPLEMENTED: method `replace` has no rule") };
     }
     { None }
 }

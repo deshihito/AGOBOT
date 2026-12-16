@@ -1526,7 +1526,7 @@ pub fn _selected_columns(value: &Value, types: HashMap<String, String>) -> Compo
         return sql.SQL("*");
     }
     let mut names = if (value.is_string()) { serde_json::to_value(&(value.as_str().unwrap().to_string().split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>())).unwrap() } else { (value).clone() };
-    names = { let __v = &(names); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|name| name.strip()).collect::<Vec<_>>();
+    names = { let __v = &(names); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|name| todo!("UNIMPLEMENTED: method `strip` has no rule")).collect::<Vec<_>>();
     if (!(names) || names.into_iter().any(|name| !(name))) {
         __xlate_raise("HTTPException", String::new());
     }

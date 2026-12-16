@@ -6434,7 +6434,7 @@ impl ImportBotKVTest {
         let mut connection = _Connection::new();
         let mut dsn = "postgresql://bot_api:secret@127.0.0.1:5432/botdb";
         // UNIMPLEMENTED: unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven) (tests/test_import_bot_kv_json.py:81:8)
-        let mut sql = connection.statements.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let statement = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let _params = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(statement.lstrip().upper()) }).collect::<Vec<_>>();
+        let mut sql = connection.statements.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let statement = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let _params = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(todo!("UNIMPLEMENTED: method `upper` has no rule")) }).collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_false(__XlatePyVal::Bool((sql.into_iter().any(|statement| statement.startswith(("INSERT".to_string(), "UPDATE".to_string(), "DELETE".to_string()))))), self.__base.long_message, None);
     }
@@ -6442,7 +6442,7 @@ impl ImportBotKVTest {
         let mut connection = _Connection::new();
         let mut dsn = "postgresql://bot_api:secret@127.0.0.1:5432/botdb";
         // UNIMPLEMENTED: unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven) (tests/test_import_bot_kv_json.py:90:8)
-        let mut dml = connection.statements.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let statement = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let _params = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); if statement.lstrip().upper().startswith(("INSERT".to_string(), "DELETE".to_string())) { Some(statement) } else { None } }).collect::<Vec<_>>();
+        let mut dml = connection.statements.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let statement = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let _params = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); if todo!("UNIMPLEMENTED: method `startswith` has no rule") { Some(statement) } else { None } }).collect::<Vec<_>>();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((dml).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect())]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List(((dml.iter().cloned().map(|statement| __xlate_value_compare("in", &serde_json::to_value(&("ON CONFLICT (namespace, key) DO NOTHING")).unwrap(), &statement))).collect::<Vec<_>>()).iter().map(|__pyv_16| __XlatePyVal::Bool(*(__pyv_16))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List(((dml.iter().cloned().map(|statement| __xlate_value_compare("in", &serde_json::to_value(&("DO UPDATE")).unwrap(), &statement))).collect::<Vec<_>>()).iter().map(|__pyv_19| __XlatePyVal::Bool(*(__pyv_19))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);

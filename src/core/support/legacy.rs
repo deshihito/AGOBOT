@@ -1350,7 +1350,7 @@ pub async fn _delete_message_later(message: &Value, delay: f64) {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            (message.delete()).await;
+            (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
             None
         })()).await;
         match __try_res_0 {
@@ -1428,11 +1428,11 @@ impl Responder {
         if !(self.is_interaction) { { let __v = &({ let __v = (message.get("attachments").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } }
     }
     pub fn is_done(&mut self) -> bool {
-        (self.is_interaction && (self.source).as_ref().and_then(|__v| __v.get("response")).cloned().unwrap_or(serde_json::Value::Null).is_done())
+        (self.is_interaction && todo!("UNIMPLEMENTED: method `is_done` has no rule"))
     }
     pub async fn defer(&mut self, ephemeral: bool) {
-        if (self.is_interaction && !((self.source).as_ref().and_then(|__v| __v.get("response")).cloned().unwrap_or(serde_json::Value::Null).is_done())) {
-            ((self.source).as_ref().and_then(|__v| __v.get("response")).cloned().unwrap_or(serde_json::Value::Null).defer()).await;
+        if (self.is_interaction && !(todo!("UNIMPLEMENTED: method `is_done` has no rule"))) {
+            (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
         }
     }
     pub async fn send<__T0, __T1, __T2, __T3, __T4, __T5, __T6, __T7>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3, __arg4: __T4, __arg5: __T5, __arg6: __T6, __arg7: __T7) {

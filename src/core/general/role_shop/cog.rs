@@ -2233,7 +2233,7 @@ pub fn role_shop_rows(snapshot: &Value) -> Vec<crate::core::economy_image::Panel
         let mut sub = ("").to_string();
         let mut until = (__get(&grants, ((product).get("role_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_id"))).clone()).as_str().unwrap_or(""))).clone();
         if __xlate_value_compare("is-not", &until, &{ let _ = (()); serde_json::Value::Null }) {
-            sub = format!("所持中（{} まで）", until.strftime("%m/%d %H:%M"));
+            sub = format!("所持中（{} まで）", todo!("UNIMPLEMENTED: method `strftime` has no rule"));
         }
         rows.push(PanelRow::new(__str_of(&((product).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("{} AGO／{}日", __xlate_pyformat_value(&(product).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone(), ","), __str_of(&(product).get("days").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days"))).clone())), sub, { None }));
     }
@@ -2300,7 +2300,7 @@ impl RoleShopCog {
         if !(self.sweep_loop.is_running()) {
             self.sweep_loop.start();
         }
-        todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported").create_task(self._startup_sweep());
+        todo!("UNIMPLEMENTED: method `create_task` has no rule");
     }
     pub async fn cog_unload(&self) {
         if self.sweep_loop.is_running() {
@@ -2387,7 +2387,7 @@ impl RoleShopCog {
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
                 (self.sweep_expired({ None })).await;
-                self.store.maybe_flush();
+                todo!("UNIMPLEMENTED: method `maybe_flush` has no rule");
                 None
             })()).await;
             match __try_res_4 {

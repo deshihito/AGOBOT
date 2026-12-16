@@ -8076,7 +8076,7 @@ impl WelcomeListenerTest {
         let mut interaction = fake_interaction(77, "welcome:language".to_string(), Some(vec!["zh".to_string()]), true, (), ());
         (self.cog.on_interaction(interaction)).await;
         (set_locale).assert_awaited_once_with(vec![__XlatePyVal::Int(((77)) as i128), __XlatePyVal::Str(("zh").to_string())], vec![]);
-        interaction.get_attr("response").get("edit_message").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
         let mut note = { let __v = &(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_in(__XlatePyVal::Str(("语言已更改为").to_string()), __xlate_py_from_json(&(note)), self.__base.long_message, None);
     }
@@ -8098,7 +8098,7 @@ impl WelcomeListenerTest {
     pub async fn test_unrelated_custom_id_is_ignored(&mut self) {
         let mut interaction = fake_interaction(77, "panel:game:select".to_string(), { None }, false, (), ());
         (self.cog.on_interaction(interaction)).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 

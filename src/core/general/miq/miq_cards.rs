@@ -1369,7 +1369,7 @@ pub fn render_miq_card_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
         _miq_star4(sd, sx, sy, srng.choice(&vec![4, 6, 8]), (255, 255, 255, srng.choice(&vec![90, 140, 190])), (), 2);
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     }
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let (mut cx0, mut cy0, mut cw, mut ch) = (40, 30, 368, 615);
     let mut grad = __XlateImage::new("RGB", (cw), (ch), __XlatePilColor::Int(0));
@@ -1423,7 +1423,7 @@ pub fn render_miq_card_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
             let mut fx_y = fx.randrange(30, H - 30, 1);
             _miq_star4(fd, fx_x, fx_y, fx.choice(&vec![6, 9, 12]), (245, 197, 66, 200), (), 2);
         }
-        img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+        img = todo!("UNIMPLEMENTED: method `convert` has no rule");
         d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     }
     if frame_key == "ultra" {
@@ -1432,7 +1432,7 @@ pub fn render_miq_card_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
         for sx in (-ch..cw + ch).step_by(54 as usize) {
             todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
         }
-        img.paste(todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB"), (cx0, cy0), cmask);
+        img.paste(todo!("UNIMPLEMENTED: method `convert` has no rule"), (cx0, cy0), cmask);
         d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     }
     let mut serif = { let __v = (_miq_special_font_path(vec!["ZenOldMincho".to_string()])).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { font_path } };
@@ -1468,7 +1468,7 @@ pub fn render_miq_neon_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     glow = todo!("UNIMPLEMENTED: PIL Image.filter is unsupported (operation is not proven pixel-identical)");
     img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut av = _miq_circle_avatar(avatar_bytes, r * 2);
     img.paste(av, (ccx - r, ccy - r), av);
     d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
@@ -1498,8 +1498,8 @@ pub fn render_miq_dark_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut img = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
     img = (todo!("UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)")).convert("RGB");
-    img = todo!("UNIMPLEMENTED: PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)").enhance(0.85);
-    img = todo!("UNIMPLEMENTED: PIL ImageEnhance.Contrast is unsupported (enhancement rounding is not proven pixel-identical)").enhance(1.06);
+    img = todo!("UNIMPLEMENTED: method `enhance` has no rule");
+    img = todo!("UNIMPLEMENTED: method `enhance` has no rule");
     let mut shade = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     let mut shd = __XlateImageDraw { img: (shade).clone() };
     for yy in 0..H {
@@ -1509,7 +1509,7 @@ pub fn render_miq_dark_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
         let mut alpha = ((__truediv(((238 * (yy - 260)) as f64), ((std::cmp::max(1, H - 260)) as f64))) as i64);
         (shd).line(&vec![((0), (yy)), ((W), (yy))], __XlatePilColor::Tuple(vec![(0), (0), (0), (alpha)]));
     }
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 830, 290, 64, 24, 1.34);
     let mut ty = 472 - ((lines).len() as i64) * lh;
@@ -1598,7 +1598,7 @@ pub fn render_miq_pastel_png(avatar_bytes: Option<Vec<u8>>, text: String, name: 
             todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         }
     }
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     _miq_heart(d, serde_json::to_value(&(676)).unwrap(), 108, 46, (248, 130, 175));
     _miq_heart(d, serde_json::to_value(&(796)).unwrap(), 74, 26, (250, 205, 80));
@@ -1779,7 +1779,7 @@ pub fn render_miq_glass_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     img.paste(region.convert("RGB"), (__xlate_index(&(card), 0 as i64), __xlate_index(&(card), 1 as i64)), mask);
     let mut frame = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut av_size = 92;
     let (mut ax, mut ay) = (__xlate_index(&(card), 0 as i64) + 52, __xlate_index(&(card), 1 as i64) + 46);
@@ -1792,7 +1792,7 @@ pub fn render_miq_glass_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     if !(shown_user).is_empty() {
         _miq_draw_name_units(img, d, ax + av_size + 26, ay + 52, format!("@{}", shown_user), 23, font_path, (235, 238, 250), "la", 0);
     }
-    let mut emoji_path = ();
+    let mut emoji_path: Option<String> = None;
     {
         __xlate_install_exc_hook();
         let mut __try_ret_3: Option<Vec<u8>> = None;
@@ -1817,7 +1817,7 @@ pub fn render_miq_glass_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
                             crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: Unicode絵文字対応の判定に失敗しました"));
-                            emoji_path = ();
+                            emoji_path = None;
                             None
                         }));
                         match __h_res_5 {

@@ -6597,7 +6597,7 @@ impl NotifyLevelupRoutingTests {
         let mut fallback = fake_channel(200, true, true, false);
         let mut guild = fake_guild({ None });
         (self._notify(FakeStore::new(serde_json::Value::Null), guild, fallback)).await;
-        fallback.get_attr("send").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut content = (fallback.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("content").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "content"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("Lv.3 → Lv.4").to_string()), __xlate_py_from_json(&(content)), self.__base.long_message, None);
     }
@@ -6607,16 +6607,16 @@ impl NotifyLevelupRoutingTests {
         let mut guild = fake_guild(Some(HashMap::from([(555, custom)])));
         let mut store = store_with(&(serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(555)).unwrap())].into_iter().collect())));
         (self._notify(store, guild, fallback)).await;
-        custom.get_attr("send").assert_not_awaited();
-        fallback.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_custom_channel_receives_only(&mut self) {
         let mut custom = fake_channel(555, true, true, false);
         let mut fallback = fake_channel(200, true, true, false);
         let mut guild = fake_guild(Some(HashMap::from([(555, custom)])));
         (self._notify(store_with(&(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(555)).unwrap())].into_iter().collect()))), guild, fallback)).await;
-        custom.get_attr("send").assert_awaited_once();
-        fallback.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_deleted_custom_channel_falls_back_with_warning(&mut self) {
         let mut fallback = fake_channel(200, true, true, false);
@@ -6627,7 +6627,7 @@ impl NotifyLevelupRoutingTests {
         }).await;
         let __ut_records_1 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(__ut_res_0, __ut_records_1, "cogs.general".to_string(), 30i64, false, self.__base.long_message);
-        fallback.get_attr("send").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("指定チャンネル"))).collect::<Vec<_>>()).iter().map(|__pyv_4| __XlatePyVal::Bool(*(__pyv_4))).collect())]), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("EXPが入った場所へ通知します"))).collect::<Vec<_>>()).iter().map(|__pyv_7| __XlatePyVal::Bool(*(__pyv_7))).collect())]), self.__base.long_message, None);
     }
@@ -6641,8 +6641,8 @@ impl NotifyLevelupRoutingTests {
         }).await;
         let __ut_records_9 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(__ut_res_8, __ut_records_9, "cogs.general".to_string(), 30i64, false, self.__base.long_message);
-        custom.get_attr("send").assert_not_awaited();
-        fallback.get_attr("send").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("指定チャンネル"))).collect::<Vec<_>>()).iter().map(|__pyv_12| __XlatePyVal::Bool(*(__pyv_12))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_no_postable_channel_sends_nothing_and_warns(&mut self) {
@@ -6655,8 +6655,8 @@ impl NotifyLevelupRoutingTests {
         }).await;
         let __ut_records_14 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(__ut_res_13, __ut_records_14, "cogs.general".to_string(), 30i64, false, self.__base.long_message);
-        custom.get_attr("send").assert_not_awaited();
-        fallback.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("通知をスキップします"))).collect::<Vec<_>>()).iter().map(|__pyv_17| __XlatePyVal::Bool(*(__pyv_17))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_unset_without_postable_fallback_sends_nothing_silently(&mut self) {
@@ -6668,7 +6668,7 @@ impl NotifyLevelupRoutingTests {
         }).await;
         let __ut_records_19 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(__ut_res_18, __ut_records_19, "cogs.general".to_string(), 30i64, true, self.__base.long_message);
-        fallback.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 
@@ -6744,7 +6744,7 @@ impl LevelUpPanelTests {
         let mut denied = fake_panel_interaction();
         denied.get_attr("user").guild_permissions = serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap();
         __xlate_assert_false(__XlatePyVal::Bool(((panel.interaction_check(denied)).await)), self.__base.long_message, None);
-        denied.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(denied.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
         let mut allowed = fake_panel_interaction();
         __xlate_assert_true(__XlatePyVal::Bool(((panel.interaction_check(allowed)).await)), self.__base.long_message, None);

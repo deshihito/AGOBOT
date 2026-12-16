@@ -167,7 +167,7 @@ impl SpeechDetector {
         if usable < 2 {
             return false;
         }
-        let mut stereo = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").reshape(-1, 2).astype(np.float32);
+        let mut stereo = todo!("UNIMPLEMENTED: method `astype` has no rule");
         let mut mono = stereo.mean();
         let mut mono_16k = np.clip(resample_poly(mono, 1, 3), -32768, 32767).astype(np.int16);
         self._pending.extend(mono_16k.tobytes());
@@ -175,7 +175,7 @@ impl SpeechDetector {
         while ((self._pending).len() as i64) >= __data_FRAME_BYTES() {
             let mut frame = (__xlate_slice_vec(&self._pending, None, Some(__data_FRAME_BYTES() as i64), None)).clone();
             { let __lo = 0usize; let __hi = if (__data_FRAME_BYTES()) < 0 { ((__data_FRAME_BYTES()) + self._pending.len() as i64).max(0) as usize } else { (__data_FRAME_BYTES()).min(self._pending.len() as i64) as usize }.max(__lo); self._pending.drain(__lo..__hi); }
-            detected = (self._vad.is_speech(frame, SAMPLE_RATE) || detected);
+            detected = (todo!("UNIMPLEMENTED: method `is_speech` has no rule") || detected);
         }
         detected
     }

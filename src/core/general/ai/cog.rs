@@ -2670,7 +2670,7 @@ pub fn _first_json_object(text: String) -> Option<Value> {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
                             let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                                start = text.find("{", start + 1);
+                                start = todo!("UNIMPLEMENTED: method `find` has no rule");
                                 { __try_jump_0 = 2; return None; }
                                 None
                             }));

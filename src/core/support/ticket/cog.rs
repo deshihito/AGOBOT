@@ -4284,10 +4284,10 @@ pub fn parse_ticket_types(text: String) -> Vec<Value> {
         }
         let mut parts = line.split(&"|").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().map(|part| (*part).trim().to_string()).collect::<Vec<_>>();
         let mut name = __xlate_index(&(parts), 0 as i64);
-        let mut category_id = ();
+        let mut category_id: Option<i64> = None;
         let mut role_ids: Vec<i64> = Vec::<i64>::new();
         if (((parts).len() as i64) > 1 && (!__xlate_index(&(parts), 1 as i64).is_empty() && __xlate_index(&(parts), 1 as i64).chars().all(|__c| __c.is_numeric()))) {
-            category_id = __xlate_parse_int(&__xlate_index(&(parts), 1 as i64));
+            category_id = Some(__xlate_parse_int(&__xlate_index(&(parts), 1 as i64)));
         }
         if ((parts).len() as i64) > 2 {
             for token in __xlate_index(&(parts), 2 as i64).replace("、", ",").split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().cloned() {
@@ -4332,7 +4332,7 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
     let mut lines = vec![format!("チケット {} の記録（{}件）", room_id, ((messages).len() as i64))];
     for message in messages.iter().cloned() {
         let mut created = message.get("created_at").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-        let mut stamp = if __truthy(&(created)) { created.astimezone(__XlateTimezone::utc()).strftime("%Y-%m-%d %H:%M UTC") } else { "----" };
+        let mut stamp = if __truthy(&(created)) { todo!("UNIMPLEMENTED: method `strftime` has no rule") } else { "----" };
         let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         let mut name = { let __v = (author.get("display_name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { { let __v = (author.get("name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(__str_of(&author.get("id").cloned().unwrap_or(serde_json::to_value(&("?")).unwrap())))).unwrap() } } } };
         let mut content = __str_of(&{ let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } });

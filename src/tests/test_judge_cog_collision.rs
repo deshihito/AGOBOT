@@ -3165,7 +3165,7 @@ impl JudgeCogCollisionTest {
                     let mut comment = bot.get_cog_meta("JudgeCommentCog");
                     self.assertIsInstance(judge, judgement.JudgeCog);
                     self.assertIsInstance(comment, crate::core::general::judge_comment::cog::JudgeCommentCog);
-                    let mut listener_names = comment.get_listeners().into_iter().filter_map(|__comp_item| { let (name, _) = __comp_item.clone(); Some(name) }).collect::<Vec<_>>();
+                    let mut listener_names = todo!("UNIMPLEMENTED: method `get_listeners` has no rule").into_iter().filter_map(|__comp_item| { let (name, _) = __comp_item.clone(); Some(name) }).collect::<Vec<_>>();
                     self.assertIn("on_message", listener_names);
                     None
                 }));

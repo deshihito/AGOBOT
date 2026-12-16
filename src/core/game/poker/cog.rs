@@ -2936,7 +2936,7 @@ impl Poker {
         if wallet.is_none() {
             return (false, Some("コイン機能が読み込まれていません。".to_string()));
         }
-        let mut result = (wallet.clone().unwrap()._change_balance(__str_of(&user.get_attr("id")), -amount)).await;
+        let mut result = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
         if result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
             return (false, Some(format!("残高が不足しています（{} AGO 必要です）。", __xlate_pyformat_i64(amount, ","))));
         }
@@ -2971,7 +2971,7 @@ impl Poker {
                     let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
                     let mut __try_jump_16: u8 = 0;
                     let __try_res_17 = __xlate_catch_future((async || -> Option<()> {
-                        let mut result = (wallet.clone().unwrap()._change_balance(format!("{}", uid), amount)).await;
+                        let mut result = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
                         if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                             __data_logger().critical(&format!("poker: 未精算チップの返金に失敗しました。手動対応が必要です user={} amount={}", uid, amount));
                             { __try_jump_16 = 2; return None; }

@@ -339,7 +339,7 @@ pub fn _request_playback(mut vc: VoiceRecvClient) {
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-            r#loop.call_soon_threadsafe(_ensure_playing, vc);
+            todo!("UNIMPLEMENTED: method `call_soon_threadsafe` has no rule");
             None
         }));
         match __try_res_0 {

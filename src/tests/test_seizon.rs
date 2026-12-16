@@ -6728,7 +6728,7 @@ impl StreakUpdateTests {
         let (mut user, mut updates) = (self._run(&(serde_json::Value::Object(vec![(("streak_count").to_string(), serde_json::to_value(&(2)).unwrap()), (("is_frozen").to_string(), serde_json::to_value(&(false)).unwrap()), (("last_streak_date").to_string(), serde_json::to_value(&(today.isoformat())).unwrap()), (("last_pester_level").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())))).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(user)), __XlatePyVal::Str(("streak_count").to_string())), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(user)), __XlatePyVal::Str(("last_pester_level").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((updates.iter().cloned().map(|u| u.get("last_pester_level") == 0)).collect::<Vec<_>>()).iter().map(|__pyv_7| __XlatePyVal::Bool(*(__pyv_7))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((updates.iter().cloned().map(|u| todo!("UNIMPLEMENTED: method `get` has no rule") == 0)).collect::<Vec<_>>()).iter().map(|__pyv_7| __XlatePyVal::Bool(*(__pyv_7))).collect())]), self.__base.long_message, None);
     }
 }
 
@@ -7176,7 +7176,7 @@ impl HourlyProfileTests {
         for _ in 0..2 {
             records.push(self._rec(__XlateDatetime::new(2026, 11, 4, 9, 15, 0, 0, Some(__data_JST()))));
         }
-        let mut profile = a.average_hourly_profile(records, self.now);
+        let mut profile = todo!("UNIMPLEMENTED: method `average_hourly_profile` has no rule");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7194,7 +7194,7 @@ impl HourlyProfileTests {
         records.extend((0..2).collect::<Vec<i64>>().iter().map(|_| self._rec(__XlateDatetime::new(2026, 11, 6, 10, 0, 0, 0, Some(__data_JST())))).collect::<Vec<_>>());
         records.extend(vec![self._rec(__XlateDatetime::new(2026, 11, 5, 10, 0, 0, 0, Some(__data_JST())))]);
         records.extend(vec![self._rec(__XlateDatetime::new(2026, 11, 4, 10, 0, 0, 0, Some(__data_JST())))]);
-        let mut profile = a.average_hourly_profile(records, self.now);
+        let mut profile = todo!("UNIMPLEMENTED: method `average_hourly_profile` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
@@ -7205,7 +7205,7 @@ impl HourlyProfileTests {
         for day in { let __t = ((3, 4, 5)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             records.push(serde_json::Value::Object(vec![(("detected_at").to_string(), serde_json::to_value(&(__XlateDatetime::new(2026, 11, day, 16, 0, 0, 0, Some(__XlateTimezone::utc())).isoformat())).unwrap())].into_iter().collect()));
         }
-        let mut profile = a.average_hourly_profile(records, self.now);
+        let mut profile = todo!("UNIMPLEMENTED: method `average_hourly_profile` has no rule");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
@@ -7232,8 +7232,8 @@ impl HourlyProfileTests {
                 records.push(self._rec(__XlateDatetime::new(2026, 11, day, 22, 45, 0, 0, Some(__data_JST()))));
             }
         }
-        let mut profile = a.average_hourly_profile(records, self.now);
-        let mut png = a.render_hourly_chart(profile);
+        let mut profile = todo!("UNIMPLEMENTED: method `average_hourly_profile` has no rule");
+        let mut png = todo!("UNIMPLEMENTED: method `render_hourly_chart` has no rule");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(__XlatePyVal::Int(((((png).len() as i64))) as i128), __XlatePyVal::Int(((1000)) as i128), "greater", self.__base.long_message, None);
     }

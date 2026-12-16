@@ -2682,19 +2682,19 @@ impl SendMessageFallbackTest {
     pub async fn test_expired_interaction_sends_via_channel(&mut self) {
         let (mut interaction, mut channel) = make_interaction(20.0, { None });
         (make_mixin()._send_message(interaction, Some(("now playing").to_string()), { None })).await;
-        channel.get_attr("send").assert_awaited_once();
-        interaction.followup.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_401_falls_back_to_channel(&mut self) {
         let (mut interaction, mut channel) = make_interaction(0.0, Some({ let __mock = __XlateMock::new("AsyncMock"); { let _ = (http_error(401)); } __mock }));
         (make_mixin()._send_message(interaction, Some(("now playing").to_string()), { None })).await;
-        channel.get_attr("send").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_fresh_interaction_uses_followup(&mut self) {
         let (mut interaction, mut channel) = make_interaction(0.0, { None });
         (make_mixin()._send_message(interaction, Some(("now playing").to_string()), { None })).await;
-        interaction.followup.get_attr("send").assert_awaited_once();
-        channel.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 

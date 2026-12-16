@@ -4665,25 +4665,25 @@ pub fn is_exempt(path: String) -> bool {
 
 pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
     let mut deleted: Vec<(i64, String)> = Vec::<(i64, String)>::new();
-    let mut base_lineno = ();
+    let mut base_lineno: Option<i64> = None;
     for line in __xlate_splitlines(&diff_text).iter().cloned() {
         if line.starts_with(&"@@") {
             let mut m = __XlatePattern::new(&"-(\\d+)(?:,(\\d+))?").search(&line);
             base_lineno = if (m).as_ref().is_some_and(|__x| true) { Some(__xlate_parse_int(&m.clone().unwrap().group(1))) } else { { let _ = (()); None } };
             continue;
         }
-        if { let _ = (base_lineno); true } {
+        if base_lineno.is_none() {
             continue;
         }
         if (line.starts_with(&"-") && !(line.starts_with(&"---"))) {
-            deleted.push((base_lineno, __xlate_slice_str(&line, Some(1 as i64), None, None)));
-            base_lineno += 1;
+            deleted.push((base_lineno.unwrap(), __xlate_slice_str(&line, Some(1 as i64), None, None)));
+            (*base_lineno.as_mut().unwrap()) += 1;
         } else if (line.starts_with(&"+") && !(line.starts_with(&"+++"))) {
             continue;
         } else if line.starts_with(&"\\") {
             continue;
         } else {
-            base_lineno += 1;
+            (*base_lineno.as_mut().unwrap()) += 1;
         }
     }
     deleted
@@ -4710,7 +4710,7 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
             (info_by_sha).get((sha).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[1 as usize] = serde_json::to_value(&(__xlate_parse_int(&__xlate_slice_str(&line, Some((("author-time ").chars().count() as i64) as i64), None, None)))).unwrap();
         } else if line.starts_with(&"\t") {
             let (mut author, mut author_time) = { let __seq = &(info_by_sha.get(&sha).cloned().unwrap_or(vec![serde_json::Value::String(("").to_string()), serde_json::to_value(&(0)).unwrap()])); (__seq[0].clone(), __seq[1].clone()) };
-            result.insert(lineno, (sha, author.lower(), (author_time).as_i64().unwrap()));
+            result.insert(lineno, (sha, todo!("UNIMPLEMENTED: method `lower` has no rule"), (author_time).as_i64().unwrap()));
         }
     }
     result

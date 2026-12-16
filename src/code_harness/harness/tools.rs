@@ -2799,13 +2799,13 @@ impl ToolExecutor {
         if self.git_backend.is_none() {
             return ("ERROR: git publishing is not available in this run").to_string();
         }
-        self.git_backend.push(self.root)
+        todo!("UNIMPLEMENTED: method `push` has no rule")
     }
     pub fn create_pull_request(&mut self, title: Option<String>, body: Option<String>, repo: Option<String>) -> String {
         if self.git_backend.is_none() {
             return ("ERROR: git publishing is not available in this run").to_string();
         }
-        self.git_backend.pull_request(self.root)
+        todo!("UNIMPLEMENTED: method `pull_request` has no rule")
     }
     pub fn run_command(&mut self, command: String, timeout: Option<i64>) -> String {
         let mut lowered = command.to_lowercase();

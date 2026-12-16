@@ -5849,13 +5849,13 @@ impl ClearTest {
     }
     pub fn test_rejected_without_manage_messages(&mut self) {
         let mut interaction = self.invoke(5, __XlatePermissions::new(0i64).with_flags(vec![("send_messages", true), ("read_message_history", true)]), { None }, { None });
-        interaction.get_attr("channel").get("purge").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
         __xlate_assert_in(__XlatePyVal::Str(("メッセージの管理").to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("_sent"))), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("content").to_string())), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("_sent"))), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
     }
     pub fn test_allowed_with_manage_messages(&mut self) {
         let mut interaction = self.invoke(5, __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]), { None }, { None });
-        interaction.get_attr("channel").get("purge").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("channel").get("purge").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("limit").to_string())), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("5 件削除しました").to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("_sent"))), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("content").to_string())), self.__base.long_message, None);
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("_sent"))), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
@@ -5865,7 +5865,7 @@ impl ClearTest {
             let __ut_label_17 = vec![format!("amount={}", __xlate_py_repr(&__XlatePyVal::Int(((amount)) as i128)))].join(", ");
             let __ut_res_16 = __xlate_catch(|| {
                 let mut interaction = self.invoke(amount, __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]), { None }, { None });
-                interaction.get_attr("channel").get("purge").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+                todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
                 __xlate_assert_in(__XlatePyVal::Str((format!("1〜{}", MAX_CLEAR)).to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("_sent"))), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("content").to_string())), self.__base.long_message, None);
             });
             if let Err((__kind, __msg)) = __ut_res_16 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_17, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
@@ -5875,7 +5875,7 @@ impl ClearTest {
     }
     pub fn test_bot_without_permission_gets_friendly_message(&mut self) {
         let mut interaction = self.invoke(5, __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]), Some(__XlatePermissions::new(0i64).with_flags(vec![("send_messages", true)])), { None });
-        interaction.get_attr("channel").get("purge").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
         __xlate_assert_in(__XlatePyVal::Str(("Bot に").to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("_sent"))), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("content").to_string())), self.__base.long_message, None);
     }
     pub fn test_forbidden_during_purge_gets_friendly_message(&mut self) {

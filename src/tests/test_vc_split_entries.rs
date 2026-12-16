@@ -5056,9 +5056,9 @@ impl DispatchTest {
         for (value, r#impl) in cases.as_object().unwrap().iter() {
             let __ut_label_14 = vec![format!("value={}", __xlate_py_repr(&__XlatePyVal::Str((value).to_string())))].join(", ");
             let __ut_res_13 = __xlate_catch_future(async {
-                r#impl.reset_mock();
+                todo!("UNIMPLEMENTED: method `reset_mock` has no rule");
                 (self._dispatch(hub, _FakeInteraction::new(1, 10), value, HashMap::new())).await;
-                r#impl.assert_awaited_once();
+                todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
             }).await;
             if let Err((__kind, __msg)) = __ut_res_13 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_14, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
@@ -5079,8 +5079,8 @@ impl DispatchTest {
         __xlate_assert_is_instance(match &(modal) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, &["MusicSearchModal"], false, self.__base.long_message, None);
         (modal).as_ref().and_then(|__v| __v.get("keyword")).cloned().unwrap_or(serde_json::Value::Null)._value = serde_json::Value::String(("テスト曲").to_string());
         let mut submit_interaction = _FakeInteraction::new(1, 10);
-        (modal.on_submit(submit_interaction)).await;
-        music.get_attr("_search_impl").assert_awaited_once();
+        (todo!("UNIMPLEMENTED: method `on_submit` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut args = music.get_attr("_search_impl").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("テスト曲").to_string()), self.__base.long_message, None);
     }
@@ -5088,7 +5088,7 @@ impl DispatchTest {
         let mut global_cog = __XlateNamespace::new(vec![("_text_chat_toggle_impl".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut hub = _hub(HashMap::from([("GlobalVCCog".to_string(), global_cog)]));
         (self._dispatch(hub, _FakeInteraction::new(1, 10), "gvc_auto_connect", HashMap::from([("name".to_string(), serde_json::Value::String(("room1").to_string()))]))).await;
-        global_cog.get_attr("_text_chat_toggle_impl").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut args = global_cog.get_attr("_text_chat_toggle_impl").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("room1").to_string()), self.__base.long_message, None);
     }

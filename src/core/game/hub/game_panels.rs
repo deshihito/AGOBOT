@@ -198,7 +198,7 @@ pub async fn _delete(message: Option<Value>) {
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-            (message.clone().unwrap().delete()).await;
+            (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
             None
         })()).await;
         match __try_res_0 {

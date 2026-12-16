@@ -2895,7 +2895,7 @@ pub use crate::core::support::common::*;
 
 pub fn binjou_emoji_key(mut value: String) -> String {
     value = format!("{}", { let __v = (value).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }).trim().to_string();
-    if value.isdecimal() {
+    if todo!("UNIMPLEMENTED: method `isdecimal` has no rule") {
         return format!("id:{}", value);
     }
     let mut parsed = if value.starts_with(&"<") { Some(__XlatePartialEmoji::from_str(value.clone())) } else { { let _ = (()); None } };

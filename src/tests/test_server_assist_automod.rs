@@ -5048,7 +5048,7 @@ impl AutoModSettingsTest {
         let mut guild = FakeGuild::new();
         let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "https://example.com".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null);
         (crate::core::support::server_assist::features::automod::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
-        (message.author).as_ref().and_then(|__v| __v.get("timeout")).cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub fn test_settings_view_controls(&mut self) {
         let mut guild = FakeGuild::new();

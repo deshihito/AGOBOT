@@ -5922,7 +5922,7 @@ pub fn validate_custom(name: &Value, persona: &Value, icon_url: &Value) -> (Opti
     if __len(&name) > CUSTOM_NAME_MAX_CHARS {
         return ({ None }, Some(format!("名前は{}文字以内にしてください。", CUSTOM_NAME_MAX_CHARS)));
     }
-    let mut lowered = name.lower();
+    let mut lowered = todo!("UNIMPLEMENTED: method `lower` has no rule");
     if { let __t = (FORBIDDEN_NAME_WORDS); vec![__t.0.clone(), __t.1.clone()].into_iter() }.any(|word| lowered.contains(&word)) {
         return ({ None }, Some("名前に「discord」「clyde」は使用できません（Discordの制限）。".to_string()));
     }
@@ -5933,7 +5933,7 @@ pub fn validate_custom(name: &Value, persona: &Value, icon_url: &Value) -> (Opti
         return ({ None }, Some(format!("人格テキストは{}文字以内にしてください。", CUSTOM_PERSONA_MAX_CHARS)));
     }
     if __truthy(&(icon_url)) {
-        if (__len(&icon_url) > CUSTOM_ICON_URL_MAX_CHARS || !(icon_url.startswith(("https://".to_string(), "http://".to_string())))) {
+        if (__len(&icon_url) > CUSTOM_ICON_URL_MAX_CHARS || !(todo!("UNIMPLEMENTED: method `startswith` has no rule"))) {
             return ({ None }, Some(("アイコンURLは http(s):// から始まるURLにしてください（空欄なら既定アイコン）。").to_string()));
         }
     }
@@ -6082,7 +6082,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
                         let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                            channel_id = { let _ = (()); None };
+                            channel_id = None;
                             None
                         }));
                         match __h_res_20 {
@@ -6375,7 +6375,7 @@ pub fn _log_db_error(action: String, exc: BaseException) {
 }
 
 pub fn _load_memory_sync(client: &Value, guild_id: i64, key: String) -> String {
-    let mut rows = client.table("luna_ai_memories").select("memory_text").eq("guild_id", guild_id).eq("persona_key", key).execute().data;
+    let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
     if rows {
         return format!("{}", __XlateOrStr::__xlate_or_str((rows[((0) as i64) as usize].get("memory_text")).clone(), || ("").to_string()));
     }
@@ -6383,49 +6383,49 @@ pub fn _load_memory_sync(client: &Value, guild_id: i64, key: String) -> String {
 }
 
 pub fn _save_memory_sync(client: &Value, guild_id: i64, key: String, memory_text: String) {
-    client.table("luna_ai_memories").upsert(serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(guild_id)).unwrap()), (("persona_key").to_string(), serde_json::to_value(&(key)).unwrap()), (("memory_text").to_string(), serde_json::to_value(&(__xlate_slice_str(&memory_text, None, Some(MEMORY_MAX_CHARS as i64), None))).unwrap()), (("updated_at").to_string(), serde_json::to_value(&(__XlateDatetime::now(Some(__XlateTimezone::utc())).isoformat())).unwrap())].into_iter().collect())).execute();
+    todo!("UNIMPLEMENTED: method `execute` has no rule");
 }
 
 pub fn _delete_memory_sync(client: &Value, guild_id: i64, key: String) {
-    client.table("luna_ai_memories").delete().eq("guild_id", guild_id).eq("persona_key", key).execute();
+    todo!("UNIMPLEMENTED: method `execute` has no rule");
 }
 
 pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &Value) {
     let mut raw_id = (__get(&turn, "author_id")).clone();
-    client.table("luna_ai_turns").insert(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(channel_id)).unwrap()), (("guild_id").to_string(), serde_json::to_value(&(guild_id)).unwrap()), (("author_name").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&turn, "author_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("不明").to_string()) } }))).unwrap()), (("author_id").to_string(), serde_json::to_value(&(if (((raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64())) && !(({ let _ = &{ let __v = &(raw_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false }))) { serde_json::to_value(&({ let __v = &(raw_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("is_luna").to_string(), serde_json::to_value(&(__truthy(&(__get(&turn, "is_luna"))))).unwrap()), (("content").to_string(), serde_json::to_value(&(__xlate_slice_str(&__str_of(&{ let __v = (__get(&turn, "content")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), None, Some(TURN_MAX_CHARS as i64), None))).unwrap())].into_iter().collect())).execute();
+    todo!("UNIMPLEMENTED: method `execute` has no rule");
 }
 
 pub fn _load_recent_turns_sync(client: &Value, channel_id: i64, limit: i64) -> Vec<Value> {
-    let mut rows = client.table("luna_ai_turns").select("id, author_name, author_id, is_luna, content").eq("channel_id", channel_id).order("id").limit(limit).execute().data;
+    let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
     { let mut __v = (rows || !(vec![]).is_empty()).clone(); __v.reverse(); __v }.into_iter().collect::<Vec<_>>()
 }
 
 pub fn _load_unintegrated_sync(client: &Value, channel_id: i64, limit: i64) -> Vec<Value> {
-    let mut rows = client.table("luna_ai_turns").select("id, author_name, author_id, is_luna, content").eq("channel_id", channel_id).eq("integrated", false).order("id").limit(limit).execute().data;
+    let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
     (rows || !(vec![]).is_empty()).into_iter().collect::<Vec<_>>()
 }
 
 pub fn _count_unintegrated_sync(client: &Value, channel_id: i64) -> i64 {
-    let mut rows = client.table("luna_ai_turns").select("id").eq("channel_id", channel_id).eq("integrated", false).limit(MEMORY_INTEGRATE_TURNS + 1).execute().data;
+    let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
     (((rows || !(vec![]).is_empty())).len() as i64)
 }
 
 pub fn _mark_integrated_and_prune_sync(client: &Value, channel_id: i64, up_to_id: i64) {
-    client.table("luna_ai_turns").update(serde_json::Value::Object(vec![(("integrated").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).eq("channel_id", channel_id).eq("integrated", false).lte("id", up_to_id).execute();
-    let mut recent = client.table("luna_ai_turns").select("id").eq("channel_id", channel_id).order("id").limit(RECENT_TURNS_CONTEXT).execute().data;
+    todo!("UNIMPLEMENTED: method `execute` has no rule");
+    let mut recent = todo!("UNIMPLEMENTED: method `execute` has no rule");
     let mut keep_from = prune_keep_from_id((recent || !(vec![]).is_empty()).into_iter().map(|row| row.get("id")).collect::<Vec<_>>());
     if keep_from.is_some() {
-        client.table("luna_ai_turns").delete().eq("channel_id", channel_id).eq("integrated", true).lt("id", keep_from.unwrap()).execute();
+        todo!("UNIMPLEMENTED: method `execute` has no rule");
     }
 }
 
 pub fn _has_any_turns_sync(client: &Value, channel_id: i64) -> bool {
-    let mut rows = client.table("luna_ai_turns").select("id").eq("channel_id", channel_id).limit(1).execute().data;
+    let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
     rows
 }
 
 pub fn _clear_turns_sync(client: &Value, channel_id: i64) {
-    client.table("luna_ai_turns").delete().eq("channel_id", channel_id).execute();
+    todo!("UNIMPLEMENTED: method `execute` has no rule");
 }
 
 pub async fn _db_call(action: String, r#fn: &Value) -> (bool, Value) {
@@ -6574,7 +6574,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
 }
 
 pub fn _is_content_term(term: String) -> bool {
-    term.chars().map(|__c| __c.to_string()).any(|char| ({ let __cmp_37 = char; ("一" <= __cmp_37.as_str()) && (__cmp_37.as_str() <= "龥") } || { let __cmp_38 = char; ("ァ" <= __cmp_38.as_str()) && (__cmp_38.as_str() <= "ヶ") } || ((char.isascii() && (!char.is_empty() && char.chars().all(|__c| __c.is_alphanumeric()))))))
+    term.chars().map(|__c| __c.to_string()).any(|char| ({ let __cmp_37 = char; ("一" <= __cmp_37.as_str()) && (__cmp_37.as_str() <= "龥") } || { let __cmp_38 = char; ("ァ" <= __cmp_38.as_str()) && (__cmp_38.as_str() <= "ヶ") } || ((todo!("UNIMPLEMENTED: method `isascii` has no rule") && (!char.is_empty() && char.chars().all(|__c| __c.is_alphanumeric()))))))
 }
 
 pub fn _query_terms(query: String) -> HashSet<String> {
@@ -6897,13 +6897,13 @@ pub fn __global__runtimes() -> &'static std::sync::Mutex<HashMap<i64, _Runtime>>
 }
 
 pub fn _cancel(task: Option<Task>) {
-    if (task.is_some() && !(task.done())) {
-        task.cancel();
+    if (task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+        todo!("UNIMPLEMENTED: method `cancel` has no rule");
     }
 }
 
 pub fn reset_runtime(channel_id: i64) -> bool {
-    let mut runtime = { let __ga0 = channel_id; let __ga1 = (); let mut __g = __global__runtimes().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+    let mut runtime = { let __ga0 = channel_id; let __ga1 = (); let mut __g = __global__runtimes().lock().unwrap(); __g.remove(&__ga0) };
     if runtime.is_none() {
         return false;
     }
@@ -6947,7 +6947,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     runtime.append_tasks = (runtime).as_ref().expect("NoneType has no attribute").append_tasks.iter().filter(|task| !((**task).done())).map(|task| ((*task)).clone()).collect::<Vec<_>>();
     (runtime).as_ref().expect("NoneType has no attribute").append_tasks.push(todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"));
     _touch_idle_timer((runtime).clone().unwrap());
-    if ((runtime).as_ref().expect("NoneType has no attribute").task.is_none() || (runtime).as_ref().expect("NoneType has no attribute").task.done()) {
+    if ((runtime).as_ref().expect("NoneType has no attribute").task.is_none() || todo!("UNIMPLEMENTED: method `done` has no rule")) {
         runtime.task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
     }
 }
@@ -7228,7 +7228,7 @@ pub async fn _send_loading(channel: &Value) -> Option<Value> {
         let mut __try_ret_56: Option<Option<Value>> = None;
         let mut __try_pend_57: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_55 = __xlate_catch_future((async || -> Option<Option<Value>> {
-            return Some((channel.send(LOADING_TEXT)).await);
+            return Some((todo!("UNIMPLEMENTED: method `send` has no rule")).await);
             None
         })()).await;
         match __try_res_55 {
@@ -7277,7 +7277,7 @@ pub async fn _delete_loading(message: Option<Value>) {
         let mut __try_ret_60: Option<()> = None;
         let mut __try_pend_61: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_59 = __xlate_catch_future((async || -> Option<()> {
-            (message.clone().unwrap().delete()).await;
+            (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
             None
         })()).await;
         match __try_res_59 {
@@ -7345,7 +7345,7 @@ pub async fn _ensure_webhook_avatar(webhook: &Value, avatar: Option<Vec<u8>>) {
         let mut __try_ret_64: Option<()> = None;
         let mut __try_pend_65: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_63 = __xlate_catch_future((async || -> Option<()> {
-            (webhook.edit()).await;
+            (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
             None
         })()).await;
         match __try_res_63 {
@@ -7434,7 +7434,7 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "aiohttp.ClientError|asyncio.TimeoutError") {
                         let __h_res_70 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Vec<u8>>> {
-                            data = { let _ = (()); None };
+                            data = None;
                             None
                         }));
                         match __h_res_70 {

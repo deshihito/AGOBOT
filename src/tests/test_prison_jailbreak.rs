@@ -5661,7 +5661,7 @@ impl _ScriptedRandom {
         __this
     }
     pub fn random(&mut self) -> Value {
-        if (self._values).as_ref().is_some_and(|__x| __truthy(__x)) { self._values.pop(0) } else { serde_json::to_value(&(0.99)).unwrap() }
+        if (self._values).as_ref().is_some_and(|__x| __truthy(__x)) { todo!("UNIMPLEMENTED: method `pop` has no rule") } else { serde_json::to_value(&(0.99)).unwrap() }
     }
 }
 

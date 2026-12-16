@@ -1769,7 +1769,7 @@ impl std::fmt::Display for AttachmentInputError {
 }
 
 pub fn attachment_mime(attachment: &Value) -> String {
-    let mut content_type = { let __v = (attachment.get("content_type").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.split(";", 1)[((0) as i64) as usize].lower();
+    let mut content_type = todo!("UNIMPLEMENTED: method `lower` has no rule");
     if content_type {
         return content_type;
     }
@@ -1800,7 +1800,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
         }
         if __data_IMAGE_TYPES().contains((mime).as_str()) {
-            let mut data = (item.read()).await;
+            let mut data = (todo!("UNIMPLEMENTED: method `read` has no rule")).await;
             if ((data).len() as i64) > __data_MAX_ATTACHMENT_BYTES() {
                 __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
             }
@@ -1812,13 +1812,13 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
             image_parts.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("image_url")).unwrap()), (("image_url").to_string(), (serde_json::Value::Object(vec![(("url").to_string(), serde_json::to_value(&(format!("data:{};base64,{}", mime, encoded))).unwrap())].into_iter().collect())).clone())].into_iter().collect()));
             continue;
         }
-        let mut suffix = if __xlate_value_compare("in", &serde_json::to_value(&(".")).unwrap(), &filename) { format!("{}{}", ".", filename.rsplit(".", 1)[((-1) as i64) as usize].lower()) } else { "".to_string() };
+        let mut suffix = if __xlate_value_compare("in", &serde_json::to_value(&(".")).unwrap(), &filename) { format!("{}{}", ".", todo!("UNIMPLEMENTED: method `lower` has no rule")) } else { "".to_string() };
         let mut is_pdf = (suffix.as_str() == ".pdf" || mime.as_str() == "application/pdf");
         let mut is_docx = (suffix.as_str() == ".docx" || mime.as_str() == DOCX_MIME);
         if (!__data_TEXT_EXTENSIONS().contains((suffix).as_str()) && !(mime.starts_with(&"text/")) && !(is_pdf) && !(is_docx)) {
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 対応形式はJPG/PNG/WEBP画像、PDF、DOCX、テキスト系ファイルです。", __str_of(&filename))));
         }
-        let mut data = (item.read()).await;
+        let mut data = (todo!("UNIMPLEMENTED: method `read` has no rule")).await;
         if ((data).len() as i64) > __data_MAX_ATTACHMENT_BYTES() {
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
         }

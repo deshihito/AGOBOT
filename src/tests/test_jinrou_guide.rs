@@ -7843,7 +7843,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 // project import `core.game.jinrou` resolved via crate::
 
 pub fn view_text(view: &Value) -> String {
-    (view.walk_children().into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n")
+    (todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n")
 }
 
 pub fn __data_SLUG() -> &'static __XlatePattern {
@@ -7982,8 +7982,8 @@ impl GuideTextTest {
                     __try_pend_19 = Some(__payload);
                 }
             }
-            { let __ga0 = "新しい役職".to_string(); let __ga1 = (); let mut __g = crate::core::game::jinrou::jinrou_guide::__global__roles().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
-            { let __ga0 = "新しい役職".to_string(); let __ga1 = (); let mut __g = crate::core::game::jinrou::jinrou_guide::__global_ROLE_IDS().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+            { let __ga0 = "新しい役職".to_string(); let __ga1 = (); let mut __g = crate::core::game::jinrou::jinrou_guide::__global__roles().lock().unwrap(); __g.remove(&__ga0) };
+            { let __ga0 = "新しい役職".to_string(); let __ga1 = (); let mut __g = crate::core::game::jinrou::jinrou_guide::__global_ROLE_IDS().lock().unwrap(); __g.remove(&__ga0) };
             if let Some(__p) = __try_pend_19 {
                 std::panic::resume_unwind(__p);
             }
@@ -8062,7 +8062,7 @@ impl RoleNoticeTest {
         let mut it = interaction(1);
         let mut view = crate::core::game::jinrou::views::RoleCheckView::new(game, cog);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        it.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut kwargs = it.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
         let mut text = view_text(&((kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone()));

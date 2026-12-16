@@ -3495,7 +3495,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ValueError") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
-                            color = { let _ = (()); None };
+                            color = None;
                             None
                         }));
                         match __h_res_3 {

@@ -6623,7 +6623,7 @@ impl GamePanelV2Test {
     pub fn test_button_limits(&mut self) {
         let mut panel = GamePanelView::new("t".to_string(), "b".to_string(), Some(((600) as f64)), { None });
         let mut buttons = (0..5).collect::<Vec<i64>>().iter().map(|i| { let __ui_4 = Some(format!("{}", __xlate_pyformat_i64((*i), "02d"))); __XlateButton::new(2i64, __ui_4, false, None, None, None, None, None, None) }).collect::<Vec<_>>();
-        panel.add_row(buttons.clone());
+        panel.add_row(todo!("UNIMPLEMENTED: method `clone` has no rule"));
         __xlate_assert_eq(__XlatePyVal::Int(((count_buttons(panel))) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         assert_within_limits(panel);
     }

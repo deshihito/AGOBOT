@@ -4310,7 +4310,7 @@ pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
         let mut __try_ret_5: Option<()> = None;
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
-            (author.add_roles(role)).await;
+            (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
             None
         })()).await;
         match __try_res_4 {
@@ -4408,7 +4408,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     if (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return;
     }
-    if content.lstrip().startswith(("/".to_string(), "!".to_string())) {
+    if todo!("UNIMPLEMENTED: method `startswith` has no rule") {
         return;
     }
     let mut current = settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
@@ -4437,7 +4437,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         let mut __try_ret_13: Option<()> = None;
         let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_12 = __xlate_catch_future((async || -> Option<()> {
-            (message.reply(response)).await;
+            (todo!("UNIMPLEMENTED: method `reply` has no rule")).await;
             None
         })()).await;
         match __try_res_12 {
@@ -4457,7 +4457,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                                 let mut __try_ret_17: Option<()> = None;
                                 let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
                                 let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
-                                    (message.get("channel").cloned().unwrap_or(serde_json::Value::Null).send(response)).await;
+                                    (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
                                     None
                                 })()).await;
                                 match __try_res_16 {

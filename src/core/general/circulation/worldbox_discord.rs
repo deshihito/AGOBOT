@@ -1767,7 +1767,7 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
     if !((inner.is_object())) {
         return { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
     }
-    { let __src: HashSet<Value> = ({ let __v = &(inner); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|k| ((k.is_string()) && k.isdigit())).map(|k| k).collect::<std::collections::HashSet<_>>()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() }
+    { let __src: HashSet<Value> = ({ let __v = &(inner); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|k| ((k.is_string()) && todo!("UNIMPLEMENTED: method `isdigit` has no rule"))).map(|k| k).collect::<std::collections::HashSet<_>>()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() }
 }
 
 pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {

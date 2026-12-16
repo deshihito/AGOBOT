@@ -2647,7 +2647,7 @@ impl ResponderTest {
         let mut source = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut responder = Responder::new(serde_json::to_value(&(source)).unwrap());
         (responder.send(&(serde_json::Value::String(("ユーザー入力").to_string())), (), (), { None }, false, false, true, { None })).await;
-        source.get_attr("send").assert_awaited_once_with();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
 }
 

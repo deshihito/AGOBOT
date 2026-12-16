@@ -3175,7 +3175,7 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
     let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
     for (key, label) in labels.as_object().unwrap().iter() {
         let mut channel_id = (__get(&current, &format!("{}_channel_id", key))).clone();
-        let mut channel = if __truthy(&(channel_id)) { guild.get_channel(channel_id) } else { () };
+        let mut channel = if __truthy(&(channel_id)) { todo!("UNIMPLEMENTED: method `get_channel` has no rule") } else { () };
         if channel.is_none() {
             continue;
         }
@@ -3258,7 +3258,7 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
 }
 
 pub async fn _runner(cog: &Value) {
-    (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).wait_until_ready()).await;
+    (todo!("UNIMPLEMENTED: method `wait_until_ready` has no rule")).await;
     while true {
         for guild in { let __v = &({ let __v = (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).get("guilds").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().cloned() {
             let mut current = settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());

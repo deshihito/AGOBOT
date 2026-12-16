@@ -6808,7 +6808,7 @@ impl LogicTest {
         g.phase = "playing".to_string();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(match &(g.target_of(1)) { Some(__pyv_27) => __xlate_py_from_json((__pyv_27)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        let (mut card, mut pairs) = g.draw(1, { let __v = &(g.hands); let __i: i64 = (2) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.index("H5"), __XlateRandom::new_seeded(0));
+        let (mut card, mut pairs) = g.draw(1, todo!("UNIMPLEMENTED: method `index` has no rule"), __XlateRandom::new_seeded(0));
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__xlate_py_from_json(&(card)), __XlatePyVal::List((pairs).iter().map(|__pyv_30| __XlatePyVal::Str((__pyv_30).to_string())).collect())]), __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("H5").to_string()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Str(("S5").to_string()), __XlatePyVal::Str(("H5").to_string())])])]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((g.finished).iter().map(|__pyv_32| __xlate_py_from_json((__pyv_32))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

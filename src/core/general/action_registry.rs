@@ -2099,7 +2099,7 @@ pub fn build_support_actions(support_actions: Vec<Value>, actions_by_genre: &Val
         if (value).as_str().is_some_and(|__s| __data_SUPPORT_AI_EXCLUDED_VALUES().contains(__s)) {
             kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
         }
-        if value.startswith("assist_") {
+        if todo!("UNIMPLEMENTED: method `startswith` has no rule") {
             kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
             if assist_descriptions.is_none() {
                 use crate::core::support::server_assist::discover_features;

@@ -1842,7 +1842,7 @@ pub fn _clean_counts(raw: &Value) -> HashMap<String, i64> {
     if !((raw.is_object())) {
         return HashMap::new();
     }
-    raw.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if (((v.is_boolean() || v.is_i64() || v.is_u64())) || (((v.is_string()) && v.isdigit()))) { Some((format!("{}", k), __xlate_val_to_i64(&v))) } else { None } }).collect::<std::collections::HashMap<_, _>>()
+    raw.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if (((v.is_boolean() || v.is_i64() || v.is_u64())) || (((v.is_string()) && todo!("UNIMPLEMENTED: method `isdigit` has no rule")))) { Some((format!("{}", k), __xlate_val_to_i64(&v))) } else { None } }).collect::<std::collections::HashMap<_, _>>()
 }
 
 pub fn _clean_hourly(raw: &Value) -> HashMap<String, HashMap<String, i64>> {

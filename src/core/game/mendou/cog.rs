@@ -3825,10 +3825,10 @@ impl Mendou {
     pub async fn _panel(&self, game: crate::core::game::mendou::mendou::MendouGame) -> (crate::core::game::hub::game_v2::GamePanelView, Option<__XlateDiscordFile>) {
         let mut panel = GamePanelView::new(("📨 めんどうパス").to_string(), status_text(game), Some(((600) as f64)), { None });
         let mut fronts = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        let mut board = ();
+        let mut board: Option<__XlateDiscordFile> = None;
         if fronts.is_some() {
             panel.add_extra((__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new("attachment://mendou_fronts.png".to_string(), None, false)], None)).into_item());
-            board = __XlateDiscordFile::from_bytesio(io.BytesIO(fronts), Some("mendou_fronts.png".to_string()), None, None);
+            board = Some(__XlateDiscordFile::from_bytesio(io.BytesIO(fronts), Some("mendou_fronts.png".to_string()), None, None));
         }
         // UNIMPLEMENTED: function `on_hand` has unannotated parameter(s): inter (core/game/mendou/cog.py:232:8)
         // UNIMPLEMENTED: function `on_pass` has unannotated parameter(s): inter (core/game/mendou/cog.py:245:8)
@@ -3852,7 +3852,7 @@ impl Mendou {
             // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/mendou/cog.py:283:12)
             panel.add_row(vec![(peek_btn).into_item(), (true_btn).into_item(), (false_btn).into_item(), (passon_btn).into_item()]);
         }
-        (panel, { let _ = (board); None })
+        (panel, board)
     }
     // UNIMPLEMENTED: function `_refresh` has unannotated parameter(s): channel (core/game/mendou/cog.py:287:4)
     // UNIMPLEMENTED: function `apply_start` has unannotated parameter(s): interaction (core/game/mendou/cog.py:297:4)

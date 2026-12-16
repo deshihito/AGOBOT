@@ -1638,7 +1638,7 @@ pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
     // PIL import (subset mapped)
     let mut font_path = mpl.get_data_path() + "/fonts/ttf/DejaVuSans.ttf";
     let mut font = todo!("UNIMPLEMENTED: PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut rows = images.iter().map(|img| todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB")).collect::<Vec<_>>();
+    let mut rows = images.iter().map(|img| todo!("UNIMPLEMENTED: method `convert` has no rule")).collect::<Vec<_>>();
     let mut labels = images.iter().map(|img| format!("({})", (*img).number)).collect::<Vec<_>>();
     let mut label_w = ((max(labels.iter().cloned().map(|t| font.getlength(t)))) as i64) + 16;
     let mut width = label_w + max(rows.into_iter().map(|r| r.width));

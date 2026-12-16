@@ -7168,7 +7168,7 @@ impl EmbedBuilderTest {
         __xlate_assert_eq(((__xlate_py_attr((embed).clone(), "description"))).clone(), __XlatePyVal::Str(("本文です").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(((__xlate_py_attr((__xlate_py_attr((embed).clone(), "color")).clone(), "value"))).clone(), __XlatePyVal::Int(((5793266)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(((__xlate_py_attr((__xlate_py_attr((embed).clone(), "footer")).clone(), "text"))).clone(), __XlatePyVal::Str(("フッター").to_string()), self.__base.long_message, None);
-        interaction.get_attr("response").get("defer").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_invalid_color_is_rejected(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::embedbuilder::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap())]))).await;
@@ -7179,7 +7179,7 @@ impl EmbedBuilderTest {
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:116:8)
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (modal.on_submit(interaction)).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         (guild.channel.send).assert_not_awaited();
     }
     pub async fn test_settings_view_and_create_button(&mut self) {
@@ -7196,7 +7196,7 @@ impl EmbedBuilderTest {
         let mut create = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "埋め込みを作成").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_create_button_requires_enabled_state(&mut self) {
         let mut guild = FakeGuild::new();
@@ -7205,8 +7205,8 @@ impl EmbedBuilderTest {
         let mut create = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "埋め込みを作成").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
-        interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_modal_rejects_non_manager(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::embedbuilder::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap())]))).await;
@@ -7218,7 +7218,7 @@ impl EmbedBuilderTest {
         user.guild_permissions = __XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(false)).unwrap())]);
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(user)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (modal.on_submit(interaction)).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         (guild.channel.send).assert_not_awaited();
     }
     pub async fn test_create_cooldown_rejects_rapid_repeat(&mut self) {
@@ -7229,8 +7229,8 @@ impl EmbedBuilderTest {
         let mut second = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::embedbuilder::handle_create(first)).await;
         (crate::core::support::server_assist::features::embedbuilder::handle_create(second)).await;
-        first.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
-        second.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_embed_total_length_limit(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::embedbuilder::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap())]))).await;
@@ -7244,7 +7244,7 @@ impl EmbedBuilderTest {
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_embed.py:215:8)
         let mut rejected = interaction();
         (too_long.on_submit(rejected)).await;
-        rejected.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_in(__XlatePyVal::Str(("6000").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(rejected.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         (guild.channel.send).assert_not_awaited();
         let mut exactly = crate::core::support::server_assist::features::embedbuilder::EmbedCreateModal::new(1);
@@ -7273,7 +7273,7 @@ impl EmbedBuilderTest {
         (modal().on_submit(first)).await;
         (modal().on_submit(second)).await;
         (guild.channel.send).assert_awaited_once();
-        second.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
 }
 

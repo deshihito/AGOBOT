@@ -4214,7 +4214,7 @@ pub fn detect_spam(content: String, current: &Value, guild_id: i64, user_id: i64
     now = Some(if now.is_none() { __xlate_monotonic() } else { now.unwrap() });
     if ((__global__spam_events().lock().unwrap().clone()).len() as i64) > 5000 {
         for key in __global__spam_events().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, events) = __comp_item.clone(); if (!(!(events).is_empty()) || (__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &{ let __v = &((events).get(-1 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } })).as_f64().unwrap() > SPAM_DUP_WINDOW_SECONDS) { Some(k) } else { None } }).collect::<Vec<_>>().iter().cloned() {
-            { let __ga0 = key; let __ga1 = (); let mut __g = __global__spam_events().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+            { let __ga0 = key; let __ga1 = (); let mut __g = __global__spam_events().lock().unwrap(); __g.remove(&__ga0) };
         }
     }
     let mut events = { let __ga0 = (guild_id, user_id); let __ga1 = __XlateDeque::<Value>::new(Some(32)); let mut __g = __global__spam_events().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() };
@@ -4249,7 +4249,7 @@ pub fn detect_cross_spam(content: String, current: &Value, guild_id: i64, user_i
     now = Some(if now.is_none() { __xlate_monotonic() } else { now.unwrap() });
     if ((__global__cross_events().lock().unwrap().clone()).len() as i64) > 5000 {
         for key in __global__cross_events().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, events) = __comp_item.clone(); if (!(!(events).is_empty()) || (__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &{ let __v = &((events).get(-1 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } })).as_f64().unwrap() > CROSS_WINDOW_SECONDS) { Some(k) } else { None } }).collect::<Vec<_>>().iter().cloned() {
-            { let __ga0 = key; let __ga1 = (); let mut __g = __global__cross_events().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+            { let __ga0 = key; let __ga1 = (); let mut __g = __global__cross_events().lock().unwrap(); __g.remove(&__ga0) };
         }
     }
     let mut events = { let __ga0 = (guild_id, normalized); let __ga1 = __XlateDeque::<Value>::new(Some(64)); let mut __g = __global__cross_events().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() };
@@ -4261,14 +4261,14 @@ pub fn detect_cross_spam(content: String, current: &Value, guild_id: i64, user_i
         let mut mine = (events).to_vec().into_iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let stamp = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let uid = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let ch = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); if __xlate_value_compare("==", &uid, &serde_json::to_value(&(user_id)).unwrap()) { Some((stamp, ch)) } else { None } }).collect::<Vec<_>>();
         let mut channels = mine.iter().filter_map(|__comp_item| { let (_, ch) = __comp_item.clone(); Some(ch) }).collect::<std::collections::HashSet<_>>();
         if (((mine).len() as i64) >= cross_limit && ((channels).len() as i64) >= 2) {
-            { let __ga0 = (guild_id, normalized); let __ga1 = (); let mut __g = __global__cross_events().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+            { let __ga0 = (guild_id, normalized); let __ga1 = (); let mut __g = __global__cross_events().lock().unwrap(); __g.remove(&__ga0) };
             return Some(format!("横断連投（{}チャンネルに同一内容{}件）", ((channels).len() as i64), ((mine).len() as i64)));
         }
     }
     if (raid_limit != 0) {
         let mut users = (events).to_vec().into_iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let uid = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(uid) }).collect::<std::collections::HashSet<_>>();
         if ((users).len() as i64) >= raid_limit {
-            { let __ga0 = (guild_id, normalized); let __ga1 = (); let mut __g = __global__cross_events().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+            { let __ga0 = (guild_id, normalized); let __ga1 = (); let mut __g = __global__cross_events().lock().unwrap(); __g.remove(&__ga0) };
             return Some(format!("コピペ荒らし（同一内容を{}人が投稿）", ((users).len() as i64)));
         }
     }
@@ -4312,7 +4312,7 @@ pub fn _log_embed(message: &Value, reason: String, timeout_minutes: i64) -> __Xl
     let mut embed = __XlateEmbed::new(Some("AutoMod".to_string()), Some(format!("理由: **{}**", reason)), None, Some(16777215), None);
     embed.add_field("ユーザー".to_string(), format!("{} / ID {}", __str_of(&message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("mention").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())), __str_of(&message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&("")).unwrap()))), false);
     embed.add_field("チャンネル".to_string(), format!("<#{}>", __str_of(&message.get("channel").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap()))), false);
-    let mut content = { let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.strip();
+    let mut content = todo!("UNIMPLEMENTED: method `strip` has no rule");
     embed.add_field("内容".to_string(), __XlateOrStr::__xlate_or_str((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).clone(), || ("*本文なし*").to_string()), false);
     if (timeout_minutes != 0) {
         embed.set_footer(Some(format!("{}分のタイムアウトも適用", timeout_minutes)), None);
@@ -4343,10 +4343,10 @@ pub async fn on_message(cog: &Value, message: &Value) {
         let mut __try_ret_25: Option<()> = None;
         let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_24 = __xlate_catch_future((async || -> Option<()> {
-            if (__xlate_value_compare("is", &me, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &channel, &{ let _ = (()); serde_json::Value::Null }) || !(channel.permissions_for(me).manage_messages)) {
+            if (__xlate_value_compare("is", &me, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &channel, &{ let _ = (()); serde_json::Value::Null }) || !(todo!("UNIMPLEMENTED: method `permissions_for` has no rule"))) {
                 return Some(());
             }
-            (message.delete()).await;
+            (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
             None
         })()).await;
         match __try_res_24 {
@@ -4393,7 +4393,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             let __try_res_28 = __xlate_catch_future((async || -> Option<()> {
                 let mut permissions = me.get("guild_permissions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
                 if __truthy(&(permissions.get("moderate_members").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))) {
-                    (message.get("author").cloned().unwrap_or(serde_json::Value::Null).timeout(__XlateTimedelta::from_parts(0, 0, 0, 0, timeout_minutes, 0, 0))).await;
+                    (todo!("UNIMPLEMENTED: method `timeout` has no rule")).await;
                 }
                 None
             })()).await;
@@ -4432,7 +4432,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             }
         }
     }
-    let mut log_channel = if __truthy(&((current).get("log_channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_channel_id"))).clone())) { guild.get_channel((current).get("log_channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_channel_id"))).clone()) } else { () };
+    let mut log_channel = if __truthy(&((current).get("log_channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_channel_id"))).clone())) { todo!("UNIMPLEMENTED: method `get_channel` has no rule") } else { () };
     if log_channel.is_some() {
         {
             __xlate_install_exc_hook();

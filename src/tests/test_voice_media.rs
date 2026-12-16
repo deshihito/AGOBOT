@@ -4880,11 +4880,11 @@ impl SharedAudioSourceTest {
         add_audio_source(vc, "tts", tts, ());
         __xlate_assert_eq(__XlatePyVal::Int(((vc.play_calls)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut mixed = array.array("h");
-        mixed.frombytes(vc.source.read());
+        mixed.frombytes(todo!("UNIMPLEMENTED: method `read` has no rule"));
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((mixed.into_iter().map(|value| value == 1414)).collect::<Vec<_>>()).iter().map(|__pyv_11| __XlatePyVal::Bool(*(__pyv_11))).collect())]), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((remove_audio_source(vc, "tts", (), false))), self.__base.long_message, None);
         let mut remaining = array.array("h");
-        remaining.frombytes(vc.source.read());
+        remaining.frombytes(todo!("UNIMPLEMENTED: method `read` has no rule"));
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((remaining.into_iter().map(|value| value == 1000)).collect::<Vec<_>>()).iter().map(|__pyv_14| __XlatePyVal::Bool(*(__pyv_14))).collect())]), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((music.cleaned)), self.__base.long_message, None);
     }

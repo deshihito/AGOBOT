@@ -3997,7 +3997,7 @@ impl ShinkeiGame {
         __this.guild_id = Some(guild_id);
         __this.host_id = Some(host_id);
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.cards = Some(({ let __v = (cards).clone(); if __truthy(&(__v)) { __v } else { { let _ = (todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")); serde_json::Value::Null } } }));
+        __this.cards = Some(({ let __v = (cards).clone(); if __truthy(&(__v)) { __v } else { todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature") } }));
         __this.matched = serde_json::Value::Object(vec![].into_iter().collect());
         __this.face_up = Vec::<serde_json::Value>::new();
         __this.scores = serde_json::Value::Object(vec![].into_iter().collect());
@@ -4065,7 +4065,7 @@ impl BoardView {
                 row.push(button);
                 index += 1;
             }
-            __this.__base.add_row(row.clone());
+            __this.__base.add_row(todo!("UNIMPLEMENTED: method `clone` has no rule"));
         }
         __this
     }
@@ -4143,7 +4143,7 @@ impl Shinkei {
     }
     pub async fn refresh(&self, g: ShinkeiGame, note: String) {
         if g.message.is_some() {
-            (g.message.edit()).await;
+            (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
         }
     }
     // UNIMPLEMENTED: function `_notice` has unannotated parameter(s): channel (core/game/shinkei/cog.py:221:4)

@@ -7228,7 +7228,7 @@ impl StatsSettingsTest {
             crate::core::support::server_assist::features::stats::start_tasks(&(serde_json::to_value(&(cog)).unwrap()));
             self.assertEqual(__len(&cog.get_attr("_feature_tasks")), 1);
             for task in { let __v = &(cog.get_attr("_feature_tasks")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-                task.cancel();
+                todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         }

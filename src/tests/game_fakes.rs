@@ -4372,7 +4372,7 @@ pub fn _view_texts(view: Option<Value>) -> Vec<String> {
         let mut __try_ret_1: Option<Vec<String>> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
-            for item in view.clone().unwrap().walk_children() {
+            for item in todo!("UNIMPLEMENTED: method `walk_children` has no rule") {
                 if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                     texts.push(__XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()));
                 }

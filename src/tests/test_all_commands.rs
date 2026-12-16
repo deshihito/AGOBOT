@@ -7777,7 +7777,7 @@ impl FakeQuery {
         if { let __in_lhs = (self.action).as_str(); let __in_t = (("insert".to_string()).clone(), ("upsert".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
             let mut payloads = if (self.payload).as_ref().map_or(false, |__v| (__v.is_array())) { self.payload } else { Some(serde_json::to_value(&(vec![self.payload])).unwrap()) };
             let mut out = vec![];
-            let mut keys = if (self.on_conflict).as_ref().is_some_and(|__x| __truthy(__x)) { { let __v = (self.on_conflict).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }.split(",") } else { () };
+            let mut keys = if (self.on_conflict).as_ref().is_some_and(|__x| __truthy(__x)) { todo!("UNIMPLEMENTED: method `split` has no rule") } else { () };
             for payload in { let __v = &((payloads).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 let mut existing = ();
                 if self.action.as_str() == "upsert" {
@@ -7785,7 +7785,7 @@ impl FakeQuery {
                     existing = { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| (match_keys && match_keys.into_iter().all(|k| __xlate_value_compare("==", &(__get(&r, k)).clone(), &(__get(&payload, k)).clone())))).map(|r| r).next();
                 }
                 if { let _ = (existing); false } {
-                    existing.update(payload);
+                    todo!("UNIMPLEMENTED: method `update` has no rule");
                     out.push(dict(existing));
                 } else {
                     let mut row = { let mut __dict_0 = serde_json::Map::new(); __dict_0.insert(("id").to_string(), serde_json::to_value(&(__len(&rows) + 1)).unwrap()); match &(payload) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_0.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } serde_json::Value::Object(__dict_0) };
@@ -7804,7 +7804,7 @@ impl FakeQuery {
         }
         if self.action.as_str() == "delete" {
             for row in matched.iter().cloned() {
-                rows.remove(row);
+                todo!("UNIMPLEMENTED: method `remove` has no rule");
             }
             return FakeResponse::new(serde_json::to_value(&(matched.iter().map(|r| serde_json::to_value(&((*r))).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>())).unwrap(), serde_json::Value::Null);
         }
@@ -8091,7 +8091,7 @@ impl AllCommandsTest {
             let mut __try_ret_17: Option<()> = None;
             let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                AllCommandsTest::__classvar_loop().lock().unwrap().clone().run_until_complete({ let _ = &AllCommandsTest; AllCommandsTest::_run_all() });
+                todo!("UNIMPLEMENTED: method `run_until_complete` has no rule");
                 None
             }));
             match __try_res_16 {
@@ -8131,7 +8131,7 @@ impl AllCommandsTest {
         }
     }
     pub fn tearDownClass() {
-        if ((AllCommandsTest::__classvar_loop().lock().unwrap().clone()).as_ref().is_some_and(|__x| __truthy(__x)) && !(AllCommandsTest::__classvar_loop().lock().unwrap().clone().is_closed())) {
+        if ((AllCommandsTest::__classvar_loop().lock().unwrap().clone()).as_ref().is_some_and(|__x| __truthy(__x)) && !(todo!("UNIMPLEMENTED: method `is_closed` has no rule"))) {
             for task in todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported") {
                 task.cancel();
             }
@@ -8140,7 +8140,7 @@ impl AllCommandsTest {
                 let mut __try_ret_21: Option<()> = None;
                 let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    AllCommandsTest::__classvar_loop().lock().unwrap().clone().run_until_complete(todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"));
+                    todo!("UNIMPLEMENTED: method `run_until_complete` has no rule");
                     None
                 }));
                 match __try_res_20 {
@@ -8176,7 +8176,7 @@ impl AllCommandsTest {
                     return;
                 }
             }
-            AllCommandsTest::__classvar_loop().lock().unwrap().clone().close();
+            todo!("UNIMPLEMENTED: method `close` has no rule");
         }
         for item in { let mut __v = AllCommandsTest.patches.clone(); __v.reverse(); __v }.iter().cloned() {
             {
@@ -8184,7 +8184,7 @@ impl AllCommandsTest {
                 let mut __try_ret_25: Option<()> = None;
                 let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    item.stop();
+                    todo!("UNIMPLEMENTED: method `stop` has no rule");
                     None
                 }));
                 match __try_res_24 {

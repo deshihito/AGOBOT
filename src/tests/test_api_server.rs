@@ -2657,10 +2657,10 @@ impl APIServerSecurityTest {
         self.pool_patch = todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)");
         (self.pool_patch).start();
         self.client = Some(serde_json::to_value(&(TestClient(app))).unwrap());
-        self.client.__enter__();
+        todo!("UNIMPLEMENTED: method `__enter__` has no rule");
     }
     pub fn tearDown(&mut self) {
-        self.client.__exit__((), (), ());
+        todo!("UNIMPLEMENTED: method `__exit__` has no rule");
         (self.pool_patch).stop();
         (self.env).stop();
     }
@@ -2670,44 +2670,44 @@ impl APIServerSecurityTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_query_requires_bearer_key(&mut self) {
-        let mut response = self.client.post("/v1/query");
+        let mut response = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_query_rejects_tables_outside_public_allowlist(&mut self) {
-        let mut response = self.client.post("/v1/query");
+        let mut response = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_query_binds_filter_values_as_parameters(&mut self) {
         let mut injected = "x'); DROP TABLE public.users; --";
-        let mut response = self.client.post("/v1/query");
+        let mut response = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str((injected).to_string()), { let _ = (_FakeConnection::__classvar_last_params()); __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_is_instance({ let _ = (_FakeConnection::__classvar_last_statement()); __XlatePyVal::Null }, &["str"], true, self.__base.long_message, None);
     }
     pub fn test_rpc_rejects_unlisted_functions(&mut self) {
-        let mut response = self.client.post("/v1/rpc");
+        let mut response = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_query_allows_economy_pool_state_table(&mut self) {
-        let mut response = self.client.post("/v1/query");
+        let mut response = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_rpc_allows_economy_pool_pay_house(&mut self) {
-        let mut response = self.client.post("/v1/rpc");
+        let mut response = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_rpc_economy_pool_pay_is_scalar(&mut self) {
-        let mut response = self.client.post("/v1/rpc");
+        let mut response = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_rpc_economy_pool_rejects_unknown_arguments(&mut self) {
-        let mut response = self.client.post("/v1/rpc");
+        let mut response = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }

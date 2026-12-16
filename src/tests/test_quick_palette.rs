@@ -7603,7 +7603,7 @@ impl AutocompleteFilterTest {
     pub fn test_genre_match(&mut self) {
         let mut values = crate::core::general::quick::cog::autocomplete_choices("モデレーション".to_string(), { None }).iter().map(|c| ((*c).value).clone()).collect::<Vec<_>>();
         __xlate_assert_in(__XlatePyVal::Str(("support:muted").to_string()), __XlatePyVal::List((values).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((values.iter().all(|v| (*v).startswith("support:")))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((values.iter().all(|v| todo!("UNIMPLEMENTED: method `startswith` has no rule")))), self.__base.long_message, None);
     }
     pub fn test_choice_display_format_is_genre_slash_label(&mut self) {
         let mut choices = crate::core::general::quick::cog::autocomplete_choices("翻訳".to_string(), { None });
@@ -7682,7 +7682,7 @@ impl DispatchDelegationTest {
         let mut spec = registry().by_id("general:status".to_string());
         let mut result = (crate::core::general::quick::cog::dispatch_action(bot, fake_interaction(42), spec, { None })).await;
         __xlate_assert_eq(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("ok").to_string()), self.__base.long_message, None);
-        general.get_attr("dispatch_general").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut args = general.get_attr("dispatch_general").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("status").to_string()), self.__base.long_message, None);
     }
@@ -7691,7 +7691,7 @@ impl DispatchDelegationTest {
         let mut bot = fake_bot(HashMap::from([("VoiceHub".to_string(), serde_json::to_value(&(hub)).unwrap())]));
         let mut spec = registry().by_id("vc:changer_status".to_string());
         (crate::core::general::quick::cog::dispatch_action(bot, fake_interaction(42), spec, Some(serde_json::Value::Object(vec![(("pitch").to_string(), serde_json::to_value(&(3.0)).unwrap()), (("not_a_param").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())))).await;
-        hub.get_attr("dispatch_voice_action").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut kwargs = hub.get_attr("dispatch_voice_action").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_eq(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("pitch").to_string()), __XlatePyVal::Float((3.0)))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(hub.get_attr("dispatch_voice_action").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("changer_status").to_string()), self.__base.long_message, None);
@@ -7701,7 +7701,7 @@ impl DispatchDelegationTest {
         let mut bot = fake_bot(HashMap::from([("SupportCog".to_string(), serde_json::to_value(&(support)).unwrap())]));
         let mut spec = registry().by_id("support:muted".to_string());
         (crate::core::general::quick::cog::dispatch_action(bot, fake_interaction(42), spec, { None })).await;
-        support.get_attr("dispatch").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(support.get_attr("dispatch").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("muted").to_string()), self.__base.long_message, None);
     }
     pub async fn test_game_delegates_with_bare_game_id(&mut self) {
@@ -7709,14 +7709,14 @@ impl DispatchDelegationTest {
         let mut bot = fake_bot(HashMap::from([("GameHub".to_string(), serde_json::to_value(&(hub)).unwrap())]));
         let mut spec = registry().by_id("game:game:uno".to_string());
         (crate::core::general::quick::cog::dispatch_action(bot, fake_interaction(42), spec, { None })).await;
-        hub.get_attr("start_game").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(hub.get_attr("start_game").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("uno").to_string()), self.__base.long_message, None);
     }
     pub async fn test_help_points_to_help_command(&mut self) {
         let mut interaction = fake_interaction(42);
         let mut spec = registry().by_id("help:overview".to_string());
         (crate::core::general::quick::cog::dispatch_action(fake_bot(HashMap::new()), interaction, spec, { None })).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut text = { let __v = &(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_in(__XlatePyVal::Str(("/help").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
     }
@@ -7796,7 +7796,7 @@ impl QuickCommandFlowTest {
         let mut cog = self.make_cog(HashMap::new());
         let mut interaction = fake_interaction(42);
         (self.run_quick(cog, interaction, "general:no_such_action".to_string())).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_true(__xlate_py_method(__xlate_py_from_json(&(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null))), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_simple_action_dispatches_directly(&mut self) {
@@ -7804,15 +7804,15 @@ impl QuickCommandFlowTest {
         let mut cog = self.make_cog(HashMap::from([("GeneralCog".to_string(), serde_json::to_value(&(general)).unwrap())]));
         let mut interaction = fake_interaction(42);
         (self.run_quick(cog, interaction, "general:status".to_string())).await;
-        general.get_attr("dispatch_general").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_required_param_action_enters_completion_flow(&mut self) {
         let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut cog = self.make_cog(HashMap::from([("VoiceHub".to_string(), serde_json::to_value(&(hub)).unwrap())]));
         let mut interaction = fake_interaction(42);
         (self.run_quick(cog, interaction, "vc:karaoke_start".to_string())).await;
-        hub.get_attr("dispatch_voice_action").assert_not_awaited();
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut kwargs = interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_is_instance(__xlate_py_method(__xlate_py_from_json(&(kwargs)), "get", vec![__XlatePyVal::Str(("view").to_string())]), &["QuickParamPromptView"], false, self.__base.long_message, None);
         __xlate_assert_false(__xlate_py_method(__xlate_py_from_json(&(kwargs)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
@@ -7834,7 +7834,7 @@ impl QuickCommandFlowTest {
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_quick_palette.py:180:8)
         let mut interaction = fake_interaction(42);
         (modal.on_submit(interaction)).await;
-        hub.get_attr("dispatch_voice_action").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut kwargs = hub.get_attr("dispatch_voice_action").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_eq(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("lyrics").to_string()), __XlatePyVal::Str(("サンプル歌詞").to_string()))]), self.__base.long_message, None);
     }

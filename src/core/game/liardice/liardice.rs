@@ -1946,7 +1946,7 @@ impl LiarDiceGame {
         out
     }
     pub fn _roll_all(&mut self) {
-        self.hands = self.alive().iter().map(|uid| ((*uid), (0..(self.dice_count).get(&(*uid)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid)))).clone()).collect::<Vec<i64>>().iter().map(|_| self.rng.randint(1, 6)).collect::<Vec<_>>())).collect::<std::collections::HashMap<_, _>>();
+        self.hands = self.alive().iter().map(|uid| ((*uid), (0..(self.dice_count).get(&(*uid)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid)))).clone()).collect::<Vec<i64>>().iter().map(|_| todo!("UNIMPLEMENTED: method `randint` has no rule")).collect::<Vec<_>>())).collect::<std::collections::HashMap<_, _>>();
     }
     pub fn _set_turn_to(&mut self, user_id: i64) {
         self.turn_index = Some(serde_json::to_value(&(({ let __v = user_id; match self.players.iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } }))).unwrap());

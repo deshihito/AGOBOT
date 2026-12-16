@@ -2912,7 +2912,7 @@ impl PanelMixin {
     // UNIMPLEMENTED: function `_eq_impl` has unannotated parameter(s): interaction (core/vc/music/panel.py:173:4)
     pub fn _eq_choices(current: String) -> Vec<__XlateChoice> {
         let mut choices = crate::core::vc::music::common::__data_EQ_SETTINGS().as_object().unwrap().keys().cloned().collect::<Vec<String>>().iter().map(|key| __XlateChoice::new(format!("プリセット: {}", (*key)), serde_json::to_value(&((*key))).unwrap())).collect::<Vec<_>>();
-        __xlate_slice_vec(&choices.iter().filter(|choice| ((**choice).name.to_lowercase().contains(&current.to_lowercase()) || (**choice).value.lower().contains(&current.to_lowercase()))).map(|choice| ((*choice)).clone()).collect::<Vec<_>>(), None, Some(25 as i64), None)
+        __xlate_slice_vec(&choices.iter().filter(|choice| ((**choice).name.to_lowercase().contains(&current.to_lowercase()) || todo!("UNIMPLEMENTED: method `lower` has no rule").contains(&current.to_lowercase()))).map(|choice| ((*choice)).clone()).collect::<Vec<_>>(), None, Some(25 as i64), None)
     }
     // UNIMPLEMENTED: return type of `_volume_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:206:4)
     // UNIMPLEMENTED: return type of `_speed_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:217:4)

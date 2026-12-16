@@ -7141,7 +7141,7 @@ impl IdleExemptTest {
         let (mut manager, mut guild, mut session) = self.make_manager();
         manager._evaluate_idle(session);
         { let __v = &(session.idle_task); if __v.is_none() { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
-        session.idle_task.cancel();
+        todo!("UNIMPLEMENTED: method `cancel` has no rule");
     }
     pub async fn test_idle_exempt_blocks_timer(&mut self) {
         let (mut manager, mut guild, mut session) = self.make_manager();

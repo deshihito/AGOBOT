@@ -2144,7 +2144,7 @@ pub fn top_clan(clans: Vec<Value>) -> Option<Value> {
         if !((clan.is_object())) {
             continue;
         }
-        if ({ let _ = (best); true } || _as_int(__get(&clan, "total_points"), 0) > _as_int(best.get("total_points"), 0)) {
+        if ({ let _ = (best); true } || _as_int(__get(&clan, "total_points"), 0) > _as_int(todo!("UNIMPLEMENTED: method `get` has no rule"), 0)) {
             best = clan;
         }
     }

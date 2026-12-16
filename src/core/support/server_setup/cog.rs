@@ -3856,7 +3856,7 @@ impl WelcomeView {
         if stats.is_none() {
             stats = welcome_stats();
         }
-        let mut heading = vec![(texts).get("title").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "title"))).clone().format(), (texts).get("catchphrase").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "catchphrase"))).clone()];
+        let mut heading = vec![todo!("UNIMPLEMENTED: method `format` has no rule"), (texts).get("catchphrase").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "catchphrase"))).clone()];
         if (stats).as_ref().is_some_and(|__x| __truthy(__x)) {
             heading.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
         }
@@ -3994,7 +3994,7 @@ impl ServerSetup {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                                raw = { let _ = (()); None };
+                                raw = None;
                                 None
                             }));
                             match __h_res_13 {

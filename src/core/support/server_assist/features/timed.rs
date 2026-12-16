@@ -4284,7 +4284,7 @@ pub async fn send_due(guild: &Value, current: &Value, mut now: Option<__XlateDat
     if !(!(due).is_empty()) {
         return;
     }
-    let mut channel = guild.get_channel((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone());
+    let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
     if channel.is_none() {
         return;
     }
@@ -4380,7 +4380,7 @@ pub async fn send_due_reminders(guild: &Value, current: &Value, mut now: Option<
             continue;
         }
         let mut channel_id = ({ let __v = (__get(&reminder, "channel_id")).clone(); if __truthy(&(__v)) { __v } else { __get(&current, "channel_id") } }).clone();
-        let mut channel = if __truthy(&(channel_id)) { guild.get_channel(channel_id) } else { () };
+        let mut channel = if __truthy(&(channel_id)) { todo!("UNIMPLEMENTED: method `get_channel` has no rule") } else { () };
         if channel.is_none() {
             continue;
         }
@@ -4443,7 +4443,7 @@ pub async fn send_due_reminders(guild: &Value, current: &Value, mut now: Option<
 }
 
 pub async fn _runner(cog: &Value) {
-    (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).wait_until_ready()).await;
+    (todo!("UNIMPLEMENTED: method `wait_until_ready` has no rule")).await;
     while true {
         let mut now = if TIMEZONE.is_some() { __XlateDatetime::now(Some(TIMEZONE)) } else { __XlateDatetime::now(None) };
         for guild in { let __v = &({ let __v = (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).get("guilds").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().cloned() {

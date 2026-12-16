@@ -1481,7 +1481,7 @@ pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
                 let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
                 let mut __try_jump_4: u8 = 0;
                 let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
-                    let mut perms = channel.permissions_for(me);
+                    let mut perms = todo!("UNIMPLEMENTED: method `permissions_for` has no rule");
                     if !((perms.view_channel && perms.send_messages)) {
                         { __try_jump_4 = 2; return None; }
                     }
@@ -1540,7 +1540,7 @@ pub fn can_assign_roles(interaction: &Value, guild: &Value, role_ids: Vec<i64>) 
         return true;
     }
     for role_id in role_ids.iter().cloned() {
-        let mut role = if __xlate_value_compare("is-not", &(guild).clone(), &{ let _ = (()); serde_json::Value::Null }) { guild.get_role(((role_id) as i64)) } else { () };
+        let mut role = if __xlate_value_compare("is-not", &(guild).clone(), &{ let _ = (()); serde_json::Value::Null }) { todo!("UNIMPLEMENTED: method `get_role` has no rule") } else { () };
         if role.is_none() {
             continue;
         }

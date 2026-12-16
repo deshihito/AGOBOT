@@ -1300,7 +1300,7 @@ pub fn __global__label_cache() -> &'static std::sync::Mutex<Option<HashMap<Strin
 pub fn _action_labels() -> HashMap<String, String> {
     if __global__label_cache().lock().unwrap().clone().is_none() {
         *__global__label_cache().lock().unwrap() = Some(crate::core::general::action_registry::default_registry().all().iter().map(|spec| (((*spec).id).clone(), ((*spec).label).clone())).collect::<std::collections::HashMap<_, _>>());
-        __global__label_cache().lock().unwrap().clone().update(crate::core::support::command_control::__data_MESSAGE_ONLY_ACTION_LABELS());
+        todo!("UNIMPLEMENTED: method `update` has no rule");
     }
     (__global__label_cache().lock().unwrap().clone()).clone().unwrap()
 }

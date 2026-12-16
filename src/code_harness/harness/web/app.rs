@@ -2777,12 +2777,12 @@ pub fn _env_int(name: String, default: i64) -> i64 {
 
 pub fn _http_json(url: String, method: String, token: Option<String>, data: Option<Value>, form: Option<Value>, accept: String) -> (i64, Value) {
     let mut headers = serde_json::Value::Object(vec![(("Accept").to_string(), serde_json::to_value(&(accept)).unwrap()), (("User-Agent").to_string(), serde_json::to_value(&("AGO-CODE-HARNESS")).unwrap())].into_iter().collect());
-    let mut body = ();
+    let mut body: Option<Vec<u8>> = None;
     if (token).as_ref().is_some_and(|__x| !__x.is_empty()) {
         headers["Authorization"] = serde_json::to_value(&(format!("Bearer {}", token.clone().unwrap()))).unwrap();
     }
     if data.is_some() {
-        body = serde_json::to_string(&data.clone().unwrap()).unwrap().as_bytes().to_vec();
+        body = Some(serde_json::to_string(&data.clone().unwrap()).unwrap().as_bytes().to_vec());
         headers["Content-Type"] = serde_json::to_value(&("application/json")).unwrap();
     } else if form.is_some() {
         body = urllib.parse.urlencode(form.clone().unwrap()).encode();
@@ -2810,7 +2810,7 @@ pub fn _http_json(url: String, method: String, token: Option<String>, data: Opti
                     if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
                         let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
                             let exc: String = __exc.msg.clone();
-                            let mut raw = exc.read().decode("utf-8");
+                            let mut raw = todo!("UNIMPLEMENTED: method `decode` has no rule");
                             {
                                 __xlate_install_exc_hook();
                                 let mut __try_ret_13: Option<(i64, Value)> = None;
@@ -2971,7 +2971,7 @@ impl WebApp {
         { let __r = if true { std::fs::create_dir_all(&job_dir) } else { std::fs::create_dir(&job_dir) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
         let mut branch = format!("harness/{}", __str_of(&(job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()));
         let mut units = { let __v = (self.repo_units(&(serde_json::to_value(&(project)).unwrap()))).clone(); if !(__v).is_empty() { __v } else { vec![serde_json::Value::Object(vec![(("dir").to_string(), serde_json::to_value(&(workspace)).unwrap()), (("full").to_string(), (match &(project) { Some(__xlate_dict) => __get(&__xlate_dict, "github_full_name"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone())].into_iter().collect())] } };
-        let mut git_units = units.iter().filter(|u| __xlate_value_binop("/", &((**u)).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone(), &serde_json::to_value(&(".git")).unwrap()).exists()).map(|u| ((*u)).clone()).collect::<Vec<_>>();
+        let mut git_units = units.iter().filter(|u| todo!("UNIMPLEMENTED: method `exists` has no rule")).map(|u| ((*u)).clone()).collect::<Vec<_>>();
         let mut run_workspace = workspace;
         if !(git_units).is_empty() {
             let mut wt_root = job_dir.join("wt");
@@ -3178,7 +3178,7 @@ impl WebApp {
         if !((project).as_ref().is_some_and(|__x| __truthy(__x))) {
             return false;
         }
-        self.repo_units(&(project.clone().unwrap())).iter().any(|u| __xlate_value_binop("/", &((*u)).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone(), &serde_json::to_value(&(".git")).unwrap()).exists())
+        self.repo_units(&(project.clone().unwrap())).iter().any(|u| todo!("UNIMPLEMENTED: method `exists` has no rule"))
     }
     pub fn _job_units(&mut self, job: &Value, project: &Value) -> Vec<Value> {
         let mut wt = self.data.join("jobs").join(((job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_str().unwrap_or("")).join("wt");
@@ -3306,7 +3306,7 @@ impl WebApp {
         let mut units = self._job_units(&(serde_json::to_value(&(job)).unwrap()), &(project.clone().unwrap())).iter().filter(|u| __truthy(&(((**u)).get("full").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "full"))).clone()))).map(|u| ((*u)).clone()).collect::<Vec<_>>();
         let mut want = (__get(&payload, "repo")).clone();
         if __truthy(&(want)) {
-            units = units.iter().filter(|u| (__xlate_value_compare("==", &((**u)).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone().get("name").cloned().unwrap_or(serde_json::Value::Null), &want) || { let __v = (((**u)).get("full").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "full"))).clone()).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.split("/")[((-1) as i64) as usize] == want)).map(|u| ((*u)).clone()).collect::<Vec<_>>();
+            units = units.iter().filter(|u| (__xlate_value_compare("==", &((**u)).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone().get("name").cloned().unwrap_or(serde_json::Value::Null), &want) || todo!("UNIMPLEMENTED: method `split` has no rule")[((-1) as i64) as usize] == want)).map(|u| ((*u)).clone()).collect::<Vec<_>>();
             if !(!(units).is_empty()) {
                 return (400, serde_json::Value::Object(vec![(("error").to_string(), serde_json::to_value(&(format!("repository not in this project: {}", __str_of(&want)))).unwrap())].into_iter().collect()));
             }

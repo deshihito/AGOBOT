@@ -2605,7 +2605,7 @@ impl RestoreMixin {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (b62_id, filename, is_yt, target_input) escape into enclosing scope (core/vc/music/restore.py:78:12)
             queue_items.push(vec![target_input, filename, b62_id, is_yt]);
         }
-        let mut current = ();
+        let mut current: Option<Value> = None;
         let mut track = state.get("current_track");
         if track {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (b62_id, duration, filename, is_yt, stream_url) escape into enclosing scope (core/vc/music/restore.py:86:12)
@@ -2617,19 +2617,19 @@ impl RestoreMixin {
                 if duration {
                     elapsed = f64::min(((elapsed) as f64), ((((duration) as f64)) as f64));
                 }
-                current = serde_json::Value::Object(vec![(("filename").to_string(), serde_json::to_value(&(filename)).unwrap()), (("duration").to_string(), serde_json::to_value(&(duration)).unwrap()), (("b62_id").to_string(), serde_json::to_value(&(b62_id)).unwrap()), (("is_yt").to_string(), serde_json::to_value(&(is_yt)).unwrap()), (("page_url").to_string(), serde_json::to_value(&(state.get("current_yt_page_url"))).unwrap()), (("stream_url").to_string(), serde_json::to_value(&(if is_yt { () } else { stream_url })).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(f64::max(((0.0) as f64), ((elapsed) as f64)))).unwrap())].into_iter().collect());
+                current = Some(serde_json::Value::Object(vec![(("filename").to_string(), serde_json::to_value(&(filename)).unwrap()), (("duration").to_string(), serde_json::to_value(&(duration)).unwrap()), (("b62_id").to_string(), serde_json::to_value(&(b62_id)).unwrap()), (("is_yt").to_string(), serde_json::to_value(&(is_yt)).unwrap()), (("page_url").to_string(), serde_json::to_value(&(state.get("current_yt_page_url"))).unwrap()), (("stream_url").to_string(), serde_json::to_value(&(if is_yt { () } else { stream_url })).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(f64::max(((0.0) as f64), ((elapsed) as f64)))).unwrap())].into_iter().collect()));
             }
         }
-        if ({ let _ = (current); true } && !(!(queue_items).is_empty()) && !(state.get("autoplay_enabled"))) {
+        if (current.is_none() && !(!(queue_items).is_empty()) && !(state.get("autoplay_enabled"))) {
             return { None };
         }
         let mut session = self.voice_sessions.get(guild_id);
         let mut panel = state.get("panel_message");
-        let mut panel_ref = ();
+        let mut panel_ref: Option<Value> = None;
         if (panel.is_some() && { let _ = (getattr(panel, "id", ())); false }) {
             let mut panel_channel = getattr(panel, "channel", ());
             if { let _ = (panel_channel); false } {
-                panel_ref = serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&({ let _ = &panel_channel; () })).unwrap()), (("message_id").to_string(), serde_json::to_value(&(panel.id)).unwrap())].into_iter().collect());
+                panel_ref = Some(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&({ let _ = &panel_channel; () })).unwrap()), (("message_id").to_string(), serde_json::to_value(&(panel.id)).unwrap())].into_iter().collect()));
             }
         }
         Some(serde_json::Value::Object(vec![(("voice_channel_id").to_string(), serde_json::to_value(&(if session { session.channel_id } else { () })).unwrap()), (("text_channel_id").to_string(), serde_json::to_value(&(if session { { let _ = (getattr(session.text_channel, "id", ())); serde_json::Value::Null } } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("user_id").to_string(), serde_json::to_value(&(if session { session.user_id } else { () })).unwrap()), (("user_name").to_string(), serde_json::to_value(&(if session { session.user_name } else { () })).unwrap()), (("queue").to_string(), serde_json::to_value(&(queue_items)).unwrap()), (("current").to_string(), serde_json::to_value(&(current)).unwrap()), (("is_paused").to_string(), serde_json::to_value(&(state.get("is_paused"))).unwrap()), (("volume").to_string(), serde_json::to_value(&(state.get("volume", self.default_volume))).unwrap()), (("speed").to_string(), serde_json::to_value(&(state.get("speed", self.default_speed))).unwrap()), (("eq").to_string(), serde_json::to_value(&(state.get("eq", self.default_eq))).unwrap()), (("custom_eq_filter").to_string(), serde_json::to_value(&(state.get("custom_eq_filter"))).unwrap()), (("loop_mode").to_string(), serde_json::to_value(&(state.get("loop_mode", "off"))).unwrap()), (("shuffle_enabled").to_string(), serde_json::to_value(&(state.get("shuffle_enabled"))).unwrap()), (("autoplay_enabled").to_string(), serde_json::to_value(&(state.get("autoplay_enabled"))).unwrap()), (("panel").to_string(), serde_json::to_value(&(panel_ref)).unwrap()), (("saved_at").to_string(), serde_json::to_value(&(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64())).unwrap())].into_iter().collect()))
@@ -2928,21 +2928,21 @@ impl RestoreMixin {
         if __truthy(&(__get(&snapshot, "text_channel_id"))) {
             text_channel = self.bot.get_channel((snapshot).get("text_channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text_channel_id"))).clone());
         }
-        let mut user = ();
+        let mut user: Option<__XlateNamespace> = None;
         let mut user_id = (__get(&snapshot, "user_id")).clone();
         if __truthy(&(user_id)) {
             let mut get_member = getattr(guild, "get_member", ());
             user = if { let _ = &get_member; false } { get_member(user_id) } else { () };
         }
-        if { let _ = (user); true } {
-            user = __XlateNamespace::new(vec![("id".to_string(), { let __v = (user_id).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }), ("name".to_string(), { let __v = (__get(&snapshot, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } }), ("display_name".to_string(), { let __v = (__get(&snapshot, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } })]);
+        if user.is_none() {
+            user = Some(__XlateNamespace::new(vec![("id".to_string(), { let __v = (user_id).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }), ("name".to_string(), { let __v = (__get(&snapshot, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } }), ("display_name".to_string(), { let __v = (__get(&snapshot, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } })]));
         }
         {
             __xlate_install_exc_hook();
             let mut __try_ret_31: Option<bool> = None;
             let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_30 = __xlate_catch_future((async || -> Option<bool> {
-                (self._acquire_music(guild, channel, user, ({ let _ = (text_channel); false } || channel))).await;
+                (self._acquire_music(guild, channel, user.clone().unwrap(), ({ let _ = (text_channel); false } || channel))).await;
                 None
             })()).await;
             match __try_res_30 {
@@ -3079,7 +3079,7 @@ impl RestoreMixin {
                 state["current_yt_headers"] = serde_json::to_value(&(info["http_headers"])).unwrap();
                 state["current_track"] = serde_json::to_value(&((info["stream_url"], (__truthy(&(filename)) || info["title"]), info["duration"], b62_id, true))).unwrap();
             } else {
-                (state).get("queue").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue"))).clone().get("_queue").cloned().unwrap_or(serde_json::Value::Null).appendleft((page_url, filename, b62_id, true));
+                todo!("UNIMPLEMENTED: method `appendleft` has no rule");
             }
         } else {
             let mut url = (__get(&current, "stream_url")).clone();
@@ -3098,7 +3098,7 @@ impl RestoreMixin {
                 state["current_yt_headers"] = serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect()))).unwrap();
                 state["current_track"] = serde_json::to_value(&((url, filename, __get(&current, "duration"), b62_id, false))).unwrap();
             } else {
-                (state).get("queue").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue"))).clone().get("_queue").cloned().unwrap_or(serde_json::Value::Null).appendleft((url, filename, b62_id, false));
+                todo!("UNIMPLEMENTED: method `appendleft` has no rule");
             }
         }
         state["elapsed_offset"] = serde_json::to_value(&(elapsed)).unwrap();

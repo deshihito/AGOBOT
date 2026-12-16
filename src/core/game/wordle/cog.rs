@@ -4353,7 +4353,7 @@ pub fn score(mut guess: String, mut answer: String) -> Vec<Value> {
 
 pub fn check_guess(word: String) -> (String, Option<String>) {
     let mut w = { let __v = (word).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string().to_lowercase();
-    if (((w).chars().count() as i64) != WORD_LEN || !(w.isascii()) || !((!w.is_empty() && w.chars().all(|__c| __c.is_alphabetic())))) {
+    if (((w).chars().count() as i64) != WORD_LEN || !(todo!("UNIMPLEMENTED: method `isascii` has no rule")) || !((!w.is_empty() && w.chars().all(|__c| __c.is_alphabetic())))) {
         return (w, Some(format!("英字{}文字で入力してください。", WORD_LEN)));
     }
     if !VALID.contains(&w) {
@@ -4428,10 +4428,10 @@ impl WordleGame {
         format!("Wordle（{}）", mode)
     }
     pub fn board_body(&mut self, reveal: bool) -> String {
-        let mut lines = self.guesses.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let u = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let w = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let cols = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); Some(format!("{}　`{}`　{}", cols.join(""), w.upper(), __str_of(&u.get("display_name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())))) }).collect::<Vec<_>>();
+        let mut lines = self.guesses.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let u = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let w = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let cols = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); Some(format!("{}　`{}`　{}", cols.join(""), todo!("UNIMPLEMENTED: method `upper` has no rule"), __str_of(&u.get("display_name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())))) }).collect::<Vec<_>>();
         lines.extend({ let __seq = (vec!["⬜⬜⬜⬜⬜".to_string()]); let __n = ((MAX_GUESSES - ((self.guesses).len() as i64))).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
         let mut st = self.letter_status();
-        let mut used = { let __v = (({ let mut __v = st.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().map(|c| format!("{}{}", c.upper(), __str_of(&(st).get((c).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", c))).clone())))).collect::<Vec<_>>().join(" ")).clone(); if !(__v).is_empty() { __v } else { "まだありません".to_string() } };
+        let mut used = { let __v = (({ let mut __v = st.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().map(|c| format!("{}{}", todo!("UNIMPLEMENTED: method `upper` has no rule"), __str_of(&(st).get((c).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", c))).clone())))).collect::<Vec<_>>().join(" ")).clone(); if !(__v).is_empty() { __v } else { "まだありません".to_string() } };
         lines.push(format!("\n## 使った文字\n{}", __xlate_slice_str(&used, None, Some(1024 as i64), None)));
         if reveal {
             lines.push(format!("\n## 答え\n**{}**", self.answer.to_uppercase()));

@@ -2566,7 +2566,7 @@ pub fn parse_forecast(payload: &Value, office_code: String, fetched_at: __XlateD
         let mut _tmin = if __xlate_value_compare("is-not", &(__get(&slot, "min")).clone(), &{ let _ = (()); serde_json::Value::Null }) { Some((__get(&slot, "min")).clone()) } else { (if ((fill).as_ref().is_some_and(|__x| true) && __xlate_value_compare("!=", &serde_json::to_value(&(date)).unwrap(), &serde_json::to_value(&(_today)).unwrap())) { fill.clone().unwrap().temp_min } else { { let _ = (()); None } }).clone().map(|__x| serde_json::to_value(&(__x)).unwrap()) };
         let mut _tmax = if __xlate_value_compare("is-not", &(__get(&slot, "max")).clone(), &{ let _ = (()); serde_json::Value::Null }) { Some((__get(&slot, "max")).clone()) } else { (if (fill).as_ref().is_some_and(|__x| true) { fill.clone().unwrap().temp_max } else { { let _ = (()); None } }).clone().map(|__x| serde_json::to_value(&(__x)).unwrap()) };
         if (_tmin.is_some() && _tmax.is_some() && __xlate_value_compare(">", &_tmin.clone().unwrap(), &_tmax.clone().unwrap())) {
-            _tmin = { let _ = (()); None };
+            _tmin = None;
         }
         days.push(DayForecast::new(date, if index < __len(&codes) { __str_of(&{ let __v = &(codes); let __i: i64 = (index) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }) } else { "".to_string() }, if index < __len(&texts) { __str_of(&{ let __v = &(texts); let __i: i64 = (index) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }) } else { "".to_string() }, if pops.get(&date).cloned().is_some() { pops.get(&date).cloned() } else { if (fill).as_ref().is_some_and(|__x| true) { fill.clone().unwrap().pop } else { { let _ = (()); None } } }, (_tmin).clone().map(|__x| (__x).as_i64().unwrap()), (_tmax).clone().map(|__x| (__x).as_i64().unwrap())));
     }
@@ -2601,7 +2601,7 @@ pub fn _parse_weekly(report: &Value, area_code: String) -> Vec<WeeklyDay> {
 
 pub async fn fetch_forecast(office_code: String, mut session: Option<ClientSession>, now: Option<__XlateDatetime>) -> AreaForecast {
     let mut fetched_at = { let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(__data_JST())) } };
-    let mut url = FORECAST_URL.format();
+    let mut url = todo!("UNIMPLEMENTED: method `format` has no rule");
     let mut owns_session = session.is_none();
     if owns_session {
         session = aiohttp.ClientSession();
@@ -2652,7 +2652,7 @@ pub async fn fetch_forecast(office_code: String, mut session: Option<ClientSessi
             }
         }
         if (owns_session && session.is_some()) {
-            (session.close()).await;
+            (todo!("UNIMPLEMENTED: method `close` has no rule")).await;
         }
         if let Some(__p) = __try_pend_10 {
             std::panic::resume_unwind(__p);

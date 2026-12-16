@@ -1633,8 +1633,8 @@ pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
         let mut __try_ret_1: Option<Vec<Creative>> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<Vec<Creative>> {
-            let mut records = (_get_kv(PARTNER_NAMESPACE.to_string()).load_all()).await;
-            let mut registry = (_get_kv(REGISTRY_NAMESPACE.to_string()).load_all()).await;
+            let mut records = (todo!("UNIMPLEMENTED: method `load_all` has no rule")).await;
+            let mut registry = (todo!("UNIMPLEMENTED: method `load_all` has no rule")).await;
             creatives = partner_creatives_from_records(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { records } else { serde_json::Value::Object(vec![].into_iter().collect()) }, if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { registry.keys().into_iter().collect::<std::collections::HashSet<_>>() } else { std::collections::HashSet::new() });
             None
         })()).await;
@@ -1683,7 +1683,7 @@ pub fn _schedule_refresh() {
     if (__global__partner_loaded_at().lock().unwrap().clone().is_some() && (__xlate_value_binop("-", &serde_json::to_value(&(__xlate_monotonic())).unwrap(), &serde_json::to_value(&(__global__partner_loaded_at().lock().unwrap().clone())).unwrap())).as_f64().unwrap() < CACHE_TTL_SECONDS) {
         return;
     }
-    if (__global__partner_refresh_task().lock().unwrap().clone().is_some() && !(__global__partner_refresh_task().lock().unwrap().clone().done())) {
+    if (__global__partner_refresh_task().lock().unwrap().clone().is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
         return;
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/ads.py:182:4)

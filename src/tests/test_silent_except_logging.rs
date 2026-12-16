@@ -6745,7 +6745,7 @@ impl SupportBulkRoleLoggingTests {
         let mut me = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap())]);
         let mut member = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("roles".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("add_roles".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); __mock })).unwrap()), ("remove_roles".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut guild = __XlateNamespace::new(vec![("me".to_string(), serde_json::to_value(&(me)).unwrap()), ("members".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(member)).unwrap()]))).unwrap())]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (affected, skipped, failed) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.into_iter().map(|line| line.contains(&"一括ロール操作"))).collect::<Vec<_>>()).iter().map(|__pyv_23| __XlatePyVal::Bool(*(__pyv_23))).collect())]), self.__base.long_message, None);
     }
@@ -6799,7 +6799,7 @@ impl SupportEditAuthPanelLoggingTests {
     pub async fn test_edit_failure_logs_debug_and_falls_back_to_send(&mut self) {
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); { let _ = (_http_exception()); } __mock })).unwrap()), ("is_done".to_string(), serde_json::Value::Null), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_silent_except_logging.py:152:8)
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.into_iter().map(|line| line.contains(&"認証パネルの編集"))).collect::<Vec<_>>()).iter().map(|__pyv_26| __XlatePyVal::Bool(*(__pyv_26))).collect())]), self.__base.long_message, None);
     }
 }

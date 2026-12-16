@@ -7737,7 +7737,7 @@ impl ShortcutTest {
         let mut wrapper = as_panel_v2(panel);
         let mut back = { let mut __next = None; '__xlate_gen_10: { for row in __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children.into_iter() { for item in getattr(row, "children", vec![]).iter() { if { let _ = &(*item); () } == "戻る" { __next = Some(((*item)).clone()); break '__xlate_gen_10; }}} } __next }.unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
-        (back.callback(interaction)).await;
+        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
         let mut next_view = (interaction.get_attr("response").get("edit_message").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone();
         __xlate_assert_is_instance(__xlate_py_from_json(&(next_view.get("panel").cloned().unwrap_or(serde_json::Value::Null))), &["GameHubView"], false, self.__base.long_message, None);
     }

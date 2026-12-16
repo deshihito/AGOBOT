@@ -4330,23 +4330,23 @@ impl HighLowTieFlowTest {
     pub async fn test_tie_continue_resumes_play(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
         let mut inter = FakeInteraction::new(serde_json::to_value(&(self.owner)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null });
-        ((tie_panel).as_ref().and_then(|__v| __v.get("keep_going")).cloned().unwrap_or(serde_json::Value::Null).callback(inter)).await;
+        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
         __xlate_assert_eq(__xlate_py_from_json(&((message.view).as_ref().and_then(|__v| __v.get("mode")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("play").to_string()), self.__base.long_message, None);
         let mut inter2 = FakeInteraction::new(serde_json::to_value(&(self.owner)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null });
-        ((message.view).as_ref().and_then(|__v| __v.get("high")).cloned().unwrap_or(serde_json::Value::Null).callback(inter2)).await;
+        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
         __xlate_assert_eq(__XlatePyVal::Int(((game.streak)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_tie_stop_here_finishes(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
         let mut inter = FakeInteraction::new(serde_json::to_value(&(self.owner)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null });
-        ((tie_panel).as_ref().and_then(|__v| __v.get("stop_here")).cloned().unwrap_or(serde_json::Value::Null).callback(inter)).await;
+        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
         __xlate_assert_eq(__xlate_py_from_json(&((message.view).as_ref().and_then(|__v| __v.get("mode")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("done").to_string()), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((game.finished)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("ここでやめました").to_string()), __XlatePyVal::Str((message.text()).to_string()), self.__base.long_message, None);
     }
     pub async fn test_tie_timeout_finishes_as_stop(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
-        (tie_panel.on_timeout()).await;
+        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
         __xlate_assert_true(__XlatePyVal::Bool((game.finished)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((message.view).as_ref().and_then(|__v| __v.get("mode")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("done").to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("時間切れ").to_string()), __XlatePyVal::Str((message.text()).to_string()), self.__base.long_message, None);

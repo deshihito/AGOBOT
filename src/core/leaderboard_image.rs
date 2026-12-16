@@ -1002,20 +1002,20 @@ pub fn placeholder_avatar(user_id: Option<i64>, name: String, size: i64) -> __Xl
 }
 
 pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Vec<u8>>, size: i64) -> __XlateImage {
-    let mut img = ();
+    let mut img: Option<__XlateImage> = None;
     if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_2: Option<__XlateImage> = None;
             let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<__XlateImage> {
-                let mut src = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
+                let mut src = todo!("UNIMPLEMENTED: method `convert` has no rule");
                 src.thumbnail((size * 2, size * 2), Image.LANCZOS);
                 let mut canvas = __XlateImage::new("RGBA", (size), (size), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
                 let mut scale = std::cmp::max(__truediv(((size) as f64), ((src.width) as f64)), __truediv(((size) as f64), ((src.height) as f64)));
                 let mut resized = src.resize((std::cmp::max(1, ((src.width * scale) as i64)), std::cmp::max(1, ((src.height * scale) as i64))), Image.LANCZOS);
                 todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
-                img = canvas;
+                img = Some(canvas);
                 None
             }));
             match __try_res_1 {
@@ -1030,7 +1030,7 @@ pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Ve
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<__XlateImage> {
-                                img = ();
+                                img = None;
                                 None
                             }));
                             match __h_res_4 {
@@ -1053,13 +1053,13 @@ pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Ve
             }
         }
     }
-    if { let _ = (img); true } {
-        img = (placeholder_avatar(user_id, name, size)).convert("RGBA");
+    if img.is_none() {
+        img = Some((placeholder_avatar(user_id, name, size)).convert("RGBA"));
     }
     let mut mask = __XlateImage::new("L", (size), (size), __XlatePilColor::Int(0));
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     let mut out = __XlateImage::new("RGBA", (size), (size), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
-    todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
+    (out).paste(&(img.clone().unwrap()), (0), (0), Some(&(mask)));
     out
 }
 

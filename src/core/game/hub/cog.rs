@@ -3597,11 +3597,11 @@ impl GameHubView {
     pub fn refresh(&mut self) {
         self.clone().clear_items();
         let mut offset = 0;
-        let mut history_select = ();
+        let mut history_select: Option<GameHistorySelect> = None;
         if !(self.history_specs).is_empty() {
-            history_select = GameHistorySelect::new(self.history_specs, 0);
-            if history_select.options {
-                todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
+            history_select = Some(GameHistorySelect::new(self.history_specs, 0));
+            if !(history_select.clone().unwrap().clone().get_options()).is_empty() {
+                self.clone().add_item(history_select.clone().unwrap().into_item());
                 offset = 1;
             }
         }
@@ -4110,18 +4110,18 @@ impl GameHub {
     pub fn get_qualified_name(&self) -> String { "GameHub".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn game(&self, interaction: __XlateInteraction) {
-        (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported").defer()).await;
+        (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
         let mut history_specs = vec![];
         if todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported").is_some() {
             // project import `core.support` resolved via crate::
             // project import `core.general` resolved via crate::
             let mut store = crate::core::support::guild_settings::get_store();
             (store.ensure_loaded()).await;
-            history_specs = crate::core::general::action_usage::history_panel_specs(store, todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported"), todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id, "game".to_string(), 10, { None });
+            history_specs = crate::core::general::action_usage::history_panel_specs(store, todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported"), todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported"), "game".to_string(), 10, { None });
         }
-        let mut view = GameHubView::new(self, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id, history_specs, 0);
+        let mut view = GameHubView::new(self, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported"), history_specs, 0);
         let mut panel = as_panel_v2(view);
-        let mut message = (todo!("UNIMPLEMENTED: discord transport attribute .followup is unsupported").send()).await;
+        let mut message = (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
         track_panel_message(panel, message);
     }
     // UNIMPLEMENTED: function `start_game` has unannotated parameter(s): interaction (core/game/hub/cog.py:804:4)

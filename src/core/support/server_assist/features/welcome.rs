@@ -4320,14 +4320,14 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
     let mut R = __floordiv(D, 2) + px(8.0) + ring_w;
     let (mut acx, mut acy) = (ax + __floordiv(D, 2), ay + __floordiv(D, 2));
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-    let mut avatar = ();
+    let mut avatar: Option<__XlateImage> = None;
     if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_21: Option<Vec<u8>> = None;
             let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
-                avatar = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA").resize((D, D), Image.LANCZOS);
+                avatar = todo!("UNIMPLEMENTED: method `resize` has no rule");
                 None
             }));
             match __try_res_20 {
@@ -4343,7 +4343,7 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
                                 __data_logger().debug(&format!("{}", "ウェルカムカード: アバターの取得に失敗しました"));
-                                avatar = ();
+                                avatar = None;
                                 None
                             }));
                             match __h_res_23 {
@@ -4366,15 +4366,15 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
             }
         }
     }
-    if { let _ = (avatar); true } {
-        avatar = __XlateImage::new("RGBA", (D), (D), __XlatePilColor::Tuple(vec![(235), (238), (245), (255)]));
-        let mut ad = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+    if avatar.is_none() {
+        avatar = Some(__XlateImage::new("RGBA", (D), (D), __XlatePilColor::Tuple(vec![(235), (238), (245), (255)])));
+        let mut ad = __XlateImageDraw { img: (avatar.clone().unwrap()).clone() };
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     }
     let mut amask = __XlateImage::new("L", (D), (D), __XlatePilColor::Int(0));
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
+    (img).paste(&(avatar.clone().unwrap()), (ax), (ay), Some(&(amask)));
     let mut TX = ax + D + px(52.0);
     let mut right = W - px(56.0);
     let mut shown = _card_safe_name(name);
@@ -4563,7 +4563,7 @@ pub async fn _welcome_image_file(member: &Value, guild: &Value, settings_value: 
             let mut __try_ret_34: Option<Option<__XlateDiscordFile>> = None;
             let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_33 = __xlate_catch_future((async || -> Option<Option<__XlateDiscordFile>> {
-                avatar_bytes = (avatar.replace().read()).await;
+                avatar_bytes = (todo!("UNIMPLEMENTED: method `read` has no rule")).await;
                 None
             })()).await;
             match __try_res_33 {
@@ -4617,7 +4617,7 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
     if !(__truthy(&(channel_id))) {
         return false;
     }
-    let mut channel = guild.get_channel(channel_id);
+    let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
     if channel.is_none() {
         __data_logger().warning(&format!("参加・退出メッセージの送信先チャンネルが見つかりません: guild={} channel={} kind={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), __str_of(&(channel_id)), kind));
         return false;
@@ -4670,16 +4670,16 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
         }
     }
     let mut embed = build_embed(member, guild, template, kind);
-    let mut file = ();
+    let mut file: Option<__XlateDiscordFile> = None;
     if (kind.as_str() == "welcome" && __truthy(&(__get(&settings_value, "welcome_image_enabled")))) {
         file = (_welcome_image_file(member, guild, settings_value)).await;
-        if { let _ = (file); false } {
+        if file.is_some() {
             embed.set_image("attachment://welcome.png".to_string());
         }
     }
     let mut send_kwargs: Value = serde_json::Value::Object(vec![(("embed").to_string(), serde_json::to_value(&(embed)).unwrap()), (("allowed_mentions").to_string(), serde_json::to_value(&(__XlateAllowedMentions::new(Some(false), if true { __XlateMentionSet::All } else { __XlateMentionSet::None_ }, if false { __XlateMentionSet::All } else { __XlateMentionSet::None_ }, None))).unwrap())].into_iter().collect());
-    if { let _ = (file); false } {
-        send_kwargs["file"] = serde_json::to_value(&(file)).unwrap();
+    if file.is_some() {
+        send_kwargs["file"] = serde_json::to_value(&(file.clone().unwrap())).unwrap();
     }
     {
         __xlate_install_exc_hook();

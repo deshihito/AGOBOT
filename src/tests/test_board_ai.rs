@@ -5002,8 +5002,8 @@ impl ShogiMoveFlowTest {
         cog._update_board_msg = __XlateMock::new("AsyncMock");
         let mut session = ShogiSession::new(serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), "cpu".to_string(), 5);
         session.phase = "playing".to_string();
-        let mut source = session.game.get_selectable_pieces()[((0) as i64) as usize];
-        let mut destination = session.game._generate_moves(todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"))[((0) as i64) as usize];
+        let mut source = todo!("UNIMPLEMENTED: method `get_selectable_pieces` has no rule")[((0) as i64) as usize];
+        let mut destination = todo!("UNIMPLEMENTED: method `_generate_moves` has no rule")[((0) as i64) as usize];
         let mut labels = vec![("A".to_string(), source), ("B".to_string(), destination)];
         #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {
@@ -5093,12 +5093,12 @@ impl ShogiMoveFlowTest {
         let mut interaction = self.make_interaction(channel);
         (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("A").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(4)).unwrap()]))).unwrap())].into_iter().collect()), "A", 0)).await;
         __xlate_assert_eq(__XlatePyVal::Str((session.state).to_string()), __XlatePyVal::Str(("select_dest").to_string()), self.__base.long_message, None);
-        interaction.get_attr("followup").reset_mock();
+        todo!("UNIMPLEMENTED: method `reset_mock` has no rule");
         (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("B").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(3)).unwrap()]))).unwrap())].into_iter().collect()), "B", 0)).await;
         __xlate_assert_false(__XlatePyVal::Bool((session.acted)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((session.state).to_string()), __XlatePyVal::Str(("select_dest").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((session.game).as_ref().and_then(|__v| __v.get("turn")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Repr(format!("{:?}", (Color::SENTE)), "Color".to_string()), self.__base.long_message, None);
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let (_, mut kwargs) = { let __seq = &(interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null)); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
         __xlate_assert_true(__xlate_py_method(__xlate_py_from_json(&(kwargs)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
     }
@@ -5232,7 +5232,7 @@ impl ShogiPageTurnTest {
         game.turn = serde_json::to_value(&(Color::SENTE)).unwrap();
         session.state = "select_drop_dest".to_string();
         session.selected_drop = Some(serde_json::to_value(&(PieceType::ROOK)).unwrap());
-        let mut drops = game.get_drop_squares(PieceType::ROOK);
+        let mut drops = todo!("UNIMPLEMENTED: method `get_drop_squares` has no rule");
         let mut labels = make_labels(drops);
         #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {

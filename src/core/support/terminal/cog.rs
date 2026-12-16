@@ -2254,14 +2254,14 @@ impl TerminalCog {
     pub fn get_qualified_name(&self) -> String { "TerminalCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn send_panel(&self, ctx: __XlateContext) {
-        if !__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id) {
+        if !__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")) {
             return;
         }
         let mut embed = __XlateEmbed::new(Some("ラズパイ 擬似ターミナル (対話対応)".to_string()), Some("実行モードを選択してボタンを押してください。\n• **BOTディレクトリ (venv)**: `~/BOT` へ移動し `venv` を有効化して実行\n• **ノーマルターミナル**: 事前処理なしでそのまま実行\n\n実行時に作成されるスレッド内で入力応答が可能です。".to_string()), None, Some(__XlateColor::blue().value), None);
         (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
     }
     pub async fn guild_list(&self, ctx: __XlateContext) {
-        if !__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id) {
+        if !__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")) {
             return;
         }
         for chunk in guild_list_messages(self.bot.guilds, 1900).iter().cloned() {

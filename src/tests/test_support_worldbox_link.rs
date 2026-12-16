@@ -7958,7 +7958,7 @@ impl ViewTest {
         let mut interaction = _interaction(true);
         (view.on_use_global(interaction)).await;
         __xlate_assert_not_in(__XlatePyVal::Str((GID).to_string()), match &(store.records) { Some(__pyv_104) => __xlate_py_from_json((__pyv_104)), None => __XlatePyVal::Null }, self.__base.long_message, None);
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited` has no rule");
     }
     pub async fn test_unlink_saves_none_record(&mut self) {
         let mut record = serde_json::to_string(&serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("channel")).unwrap()), (("channelId").to_string(), serde_json::to_value(&(CID)).unwrap()), (("updatedAt").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).unwrap();
@@ -7973,7 +7973,7 @@ impl ViewTest {
         let mut interaction = _interaction(false);
         (view.save_link(interaction, "none".to_string(), { None }, "notice".to_string())).await;
         __xlate_assert_not_in(__XlatePyVal::Str((GID).to_string()), match &(store.records) { Some(__pyv_110) => __xlate_py_from_json((__pyv_110)), None => __XlatePyVal::Null }, self.__base.long_message, None);
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited` has no rule");
     }
 }
 

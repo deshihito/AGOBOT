@@ -1340,7 +1340,7 @@ pub fn __data_VALID_LEVELS() -> &'static HashSet<String> {
 }
 
 pub async fn is_log_allowed(ctx: __XlateContext) -> bool {
-    crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id)
+    crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported"))
 }
 
 #[derive(Clone)]
@@ -1374,14 +1374,14 @@ impl LogViewer {
             (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
             return;
         }
-        let mut filter_level = ();
+        let mut filter_level: Option<String> = None;
         if !(level).is_empty() {
-            filter_level = level.to_uppercase();
-            if !__data_VALID_LEVELS().contains(&filter_level) {
+            filter_level = Some(level.to_uppercase());
+            if !__data_VALID_LEVELS().contains((filter_level.clone().unwrap()).as_str()) {
                 (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
                 return;
             }
-            let mut search_tag = format!("[{}]", filter_level);
+            let mut search_tag = format!("[{}]", filter_level.clone().unwrap());
             let mut filtered_lines = all_lines.into_iter().filter(|line| line.contains(&search_tag)).map(|line| line).collect::<Vec<_>>();
         } else {
             let mut filtered_lines = all_lines;
@@ -1394,10 +1394,10 @@ impl LogViewer {
         let mut requested_text = requested_lines.join("\n");
         let mut all_text = filtered_lines.join("\n");
         let mut timestamp = __XlateDatetime::now(None).strftime(&"%Y%m%d_%H%M%S");
-        let mut prefix = if { let _ = (filter_level); false } { format!("{}_", filter_level) } else { "".to_string() };
+        let mut prefix = if (filter_level).as_ref().is_some_and(|__x| !__x.is_empty()) { format!("{}_", filter_level.clone().unwrap()) } else { "".to_string() };
         let mut all_file = __XlateDiscordFile::from_bytesio(__XlateBytesIO::new(all_text.as_bytes().to_vec()), Some(format!("{}all_logs_{}.txt", prefix, timestamp)), None, None);
         let mut safe_requested_text = requested_text.replace("```", "｀｀｀");
-        let mut level_info = if { let _ = (filter_level); false } { format!(" (重要度: {})", filter_level) } else { "".to_string() };
+        let mut level_info = if (filter_level).as_ref().is_some_and(|__x| !__x.is_empty()) { format!(" (重要度: {})", filter_level.clone().unwrap()) } else { "".to_string() };
         let mut content = format!("📜 ログ{}（最新 {} 件 / 保持 {} 件）\n```log\n{}\n```", level_info, ((requested_lines).len() as i64), ((filtered_lines).len() as i64), safe_requested_text);
         if ((content).chars().count() as i64) <= 2000 {
             (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;

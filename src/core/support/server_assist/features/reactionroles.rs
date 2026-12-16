@@ -3454,7 +3454,7 @@ pub fn _emoji(value: String) -> Value {
 }
 
 pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
-    let mut channel = if __truthy(&((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone())) { guild.get_channel((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()) } else { () };
+    let mut channel = if __truthy(&((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone())) { todo!("UNIMPLEMENTED: method `get_channel` has no rule") } else { () };
     if (channel.is_none() || __xlate_value_compare("is", &(current).get("message_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id"))).clone(), &{ let _ = (()); serde_json::Value::Null })) {
         return { None };
     }
@@ -3519,7 +3519,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
             let mut __try_ret_18: Option<i64> = None;
             let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_17 = __xlate_catch_future((async || -> Option<i64> {
-                (message.clone().unwrap().add_reaction(_emoji(__str_of(&(emoji))))).await;
+                (todo!("UNIMPLEMENTED: method `add_reaction` has no rule")).await;
                 added += 1;
                 None
             })()).await;
@@ -3562,7 +3562,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
 }
 
 pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
-    let mut member = guild.get_member(user_id);
+    let mut member = todo!("UNIMPLEMENTED: method `get_member` has no rule");
     if member.is_some() {
         return member;
     }
@@ -3571,7 +3571,7 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
         let mut __try_ret_22: Option<Option<Value>> = None;
         let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_21 = __xlate_catch_future((async || -> Option<Option<Value>> {
-            return Some((guild.fetch_member(user_id)).await);
+            return Some((todo!("UNIMPLEMENTED: method `fetch_member` has no rule")).await);
             None
         })()).await;
         match __try_res_21 {
@@ -3694,9 +3694,9 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
         let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
             if adding {
-                (member.clone().unwrap().add_roles(role)).await;
+                (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
             } else {
-                (member.clone().unwrap().remove_roles(role)).await;
+                (todo!("UNIMPLEMENTED: method `remove_roles` has no rule")).await;
             }
             None
         })()).await;

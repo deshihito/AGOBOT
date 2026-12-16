@@ -1883,7 +1883,7 @@ impl MendouGame {
         __this.players = players.iter().cloned().collect::<Vec<_>>();
         __this.rng = Some(serde_json::to_value(&(if __xlate_value_compare("is-not", &rng, &{ let _ = (()); serde_json::Value::Null }) { rng } else { todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch") })).unwrap());
         let mut deck = { let mut __out: Vec<_> = Vec::new(); for k in (KINDS).iter().cloned() { for _ in (0..COPIES).collect::<Vec<i64>>().iter() { __out.push(k.to_string()); }} __out };
-        __this.rng.shuffle(deck);
+        todo!("UNIMPLEMENTED: method `shuffle` has no rule");
         __this.dealt_total = std::cmp::min(((deck).len() as i64), DEAL_PER_PLAYER * ((__this.players).len() as i64));
         __this.excluded_total = Some(serde_json::to_value(&(((deck).len() as i64) - __this.dealt_total)).unwrap());
         __this.hands = __this.players.iter().map(|uid| ((*uid), Vec::<(String, i64)>::new())).collect::<std::collections::HashMap<_, _>>();

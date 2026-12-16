@@ -6516,7 +6516,7 @@ impl TransientLogDeleteAfterTest {
     pub async fn test_responder_passes_delete_after_to_ctx(&mut self) {
         let mut source = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         (Responder::new(serde_json::to_value(&(source)).unwrap()).send(&(serde_json::Value::String(("ログ").to_string())), (), (), { None }, false, false, false, Some(((15) as f64)))).await;
-        source.get_attr("send").assert_awaited_once_with();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
     pub async fn test_responder_passes_delete_after_to_followup(&mut self) {
         let mut sent_message = __XlateNamespace::new(vec![("delete".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
@@ -6524,13 +6524,13 @@ impl TransientLogDeleteAfterTest {
         let mut response = __XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null)]);
         let mut source = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(response)).unwrap()), ("followup".to_string(), serde_json::to_value(&(followup)).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_transient_log_and_panel_autodelete.py:99:8)
-        followup.get_attr("send").assert_awaited_once_with();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
         schedule.assert_called_once_with(sent_message, 15);
     }
     pub async fn test_responder_omits_delete_after_by_default(&mut self) {
         let mut source = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         (Responder::new(serde_json::to_value(&(source)).unwrap()).send(&(serde_json::Value::String(("通常").to_string())), (), (), { None }, false, false, false, { None })).await;
-        source.get_attr("send").assert_awaited_once_with();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
 }
 
@@ -6722,28 +6722,28 @@ impl RootPanelTimeoutDeleteTest {
         let mut message = _message();
         wrapper.track_message(message);
         (wrapper.on_timeout()).await;
-        message.get_attr("delete").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_plain_panel_deleted_on_timeout_by_default(&mut self) {
         let mut wrapper = as_panel_v2(_PlainPanel::new());
         let mut message = _message();
         wrapper.track_message(message);
         (wrapper.on_timeout()).await;
-        message.get_attr("delete").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_opt_out_panel_not_deleted_on_timeout(&mut self) {
         let mut wrapper = as_panel_v2(_OptOutPanel::new());
         let mut message = _message();
         wrapper.track_message(message);
         (wrapper.on_timeout()).await;
-        message.get_attr("delete").assert_not_called();
+        todo!("UNIMPLEMENTED: method `assert_not_called` has no rule");
     }
     pub async fn test_own_timeout_panel_not_deleted_on_timeout(&mut self) {
         let mut wrapper = as_panel_v2(_OwnTimeoutPanel::new());
         let mut message = _message();
         wrapper.track_message(message);
         (wrapper.on_timeout()).await;
-        message.get_attr("delete").assert_not_called();
+        todo!("UNIMPLEMENTED: method `assert_not_called` has no rule");
     }
     pub async fn test_flagged_panel_without_message_is_noop(&mut self) {
         let mut wrapper = as_panel_v2(_FlaggedPanel::new());
