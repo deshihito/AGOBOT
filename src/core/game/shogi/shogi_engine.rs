@@ -417,7 +417,7 @@ impl ShogiGame {
                 { let __v = 1; let __slot = (self.hands).get(&self.turn).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.turn))).clone().get_mut(&cap_type).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
             self.board[tr as usize][tf as usize] = piece;
-            self.board[fr as usize][ff as usize] = { let _ = (()); None };
+            self.board[fr as usize][ff as usize] = { None };
             let mut force = false;
             if ((piece).as_ref().expect("NoneType has no attribute").r#type.clone() == PieceType::PAWN && !((piece).as_ref().expect("NoneType has no attribute").promoted)) {
                 if ((((piece).as_ref().expect("NoneType has no attribute").color.clone() == Color::SENTE && tr == 0)) || (((piece).as_ref().expect("NoneType has no attribute").color.clone() == Color::GOTE && tr == 8))) {

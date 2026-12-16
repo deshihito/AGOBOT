@@ -1763,7 +1763,7 @@ pub fn select_pending(records: &Value, now_seconds: f64, limit: i64) -> Vec<(Str
             chosen.push({ let __t = ((key.to_string(), ())); (__t.0, { let _ = (__t.1); None }) });
             continue;
         }
-        if now_seconds - (__xlate_value_binop("/", &(entry.clone().unwrap()).get("at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "at"))).clone(), &serde_json::to_value(&(1000.0)).unwrap())).as_f64().unwrap() > (__data_ENTRY_MAX_AGE_SECONDS() as f64) {
+        if now_seconds - (__xlate_value_binop("/", &(entry.clone().unwrap()).get("at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "at"))).clone(), &serde_json::to_value(&(1000.0)).unwrap())).as_f64().unwrap() > ((__data_ENTRY_MAX_AGE_SECONDS()) as f64) {
             chosen.push({ let __t = ((key.to_string(), ())); (__t.0, { let _ = (__t.1); None }) });
             continue;
         }

@@ -6810,7 +6810,7 @@ impl MatchOutcomeTest {
         s.declare(2, 1, 0.5);
         s.tick(0.5 + GRACE_SECONDS);
         for r in 2..MAX_ROUNDS + 1 {
-            self._silent_round(s, (r as f64) * 100.0);
+            self._silent_round(s, ((r) as f64) * 100.0);
         }
         __xlate_assert_true(__XlatePyVal::Bool((s.finished)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((s.round_no)) as i128), __XlatePyVal::Int(((MAX_ROUNDS)) as i128), self.__base.long_message, None);
@@ -6820,7 +6820,7 @@ impl MatchOutcomeTest {
     pub fn test_round_limit_joint_champions(&mut self) {
         let mut s = make_session(&(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), (), 1, 0.0);
         for r in 2..MAX_ROUNDS + 1 {
-            self._silent_round(s, (r as f64) * 100.0);
+            self._silent_round(s, ((r) as f64) * 100.0);
         }
         __xlate_assert_true(__XlatePyVal::Bool((s.finished)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List((s.champions).iter().map(|__pyv_105| __xlate_py_from_json((__pyv_105))).collect())), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);

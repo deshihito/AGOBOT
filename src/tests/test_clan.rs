@@ -6564,7 +6564,7 @@ impl ContributionHookTest {
         let mut store = crate::core::game::clan::clan::ClanStore::new(std::path::PathBuf::from(tmp).join("clans.json"), 20, 60.0);
         let mut clan = store.create("1".to_string(), "貢献団".to_string(), { None });
         let mut original = crate::core::game::clan::clan::__global__shared_store().lock().unwrap().clone();
-        { let __v = store; *crate::core::game::clan::clan::__global__shared_store().lock().unwrap() = __v; }
+        { let __v = Some(store); *crate::core::game::clan::clan::__global__shared_store().lock().unwrap() = __v; }
         {
             __xlate_install_exc_hook();
             let mut __try_ret_44: Option<()> = None;

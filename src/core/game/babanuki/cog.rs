@@ -4008,13 +4008,13 @@ impl BabanukiGame {
         todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
     }
     pub fn active(&mut self) -> Vec<Value> {
-        { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|uid| __truthy(&(__get(&self.hands, uid)))).map(|uid| uid).collect::<Vec<_>>()
+        { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|uid| __truthy(&(__get(&self.hands, (uid).as_str().unwrap_or(""))))).map(|uid| uid).collect::<Vec<_>>()
     }
     pub fn current(&mut self) -> Option<Value> {
         let mut order = { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         for k in 0..((order).len() as i64) {
             let mut uid = __xlate_index(&(order), __pymod(self.turn_index + k, ((order).len() as i64)) as i64);
-            if __truthy(&(__get(&self.hands, uid))) {
+            if __truthy(&(__get(&self.hands, (uid).as_str().unwrap_or("")))) {
                 return Some(uid);
             }
         }
@@ -4031,7 +4031,7 @@ impl BabanukiGame {
     }
     pub fn _check_done(&mut self) {
         for uid in { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-            if (!(__truthy(&(__get(&self.hands, uid)))) && __xlate_value_compare("not-in", &uid, &serde_json::to_value(&(self.finished)).unwrap())) {
+            if (!(__truthy(&(__get(&self.hands, (uid).as_str().unwrap_or(""))))) && __xlate_value_compare("not-in", &uid, &serde_json::to_value(&(self.finished)).unwrap())) {
                 self.finished.push(uid.clone());
             }
         }
@@ -4096,7 +4096,7 @@ impl Babanuki {
     pub fn get_description(&self) -> String { "".to_string() }
     // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/babanuki/cog.py:242:4)
     pub fn counts_text(&self, g: BabanukiGame) -> String {
-        ({ let __v = (g.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|uid| format!("{}{}", format!("{}: {}枚", g.name(uid), __len(&__get_or(&g.hands, uid, serde_json::Value::Array(vec![])))), if __xlate_value_compare("in", &uid, &serde_json::to_value(&(g.finished)).unwrap()) { "（上がり）" } else { "" }))).collect::<Vec<_>>().join("\n")
+        ({ let __v = (g.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|uid| format!("{}{}", format!("{}: {}枚", g.name(uid), __len(&__get_or(&g.hands, (uid).as_str().unwrap_or(""), serde_json::Value::Array(vec![])))), if __xlate_value_compare("in", &uid, &serde_json::to_value(&(g.finished)).unwrap()) { "（上がり）" } else { "" }))).collect::<Vec<_>>().join("\n")
     }
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, rng (core/game/babanuki/cog.py:270:4)
     // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel, rng (core/game/babanuki/cog.py:282:4)

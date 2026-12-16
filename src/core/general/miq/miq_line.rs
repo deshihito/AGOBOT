@@ -3434,7 +3434,7 @@ pub fn __global__MIQ_UNICODE_EMOJI_SUPPORTED() -> &'static std::sync::Mutex<()> 
 }
 
 pub fn _miq_unicode_emoji_supported() -> bool {
-    if __global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone().is_some() {
+    if { let _ = (__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone()); false } {
         return __global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap().clone();
     }
     *__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap() = false;
@@ -3489,9 +3489,9 @@ pub fn _miq_line_wrap_atoms(atoms: String, draw: __XlateImageDraw, chain: Vec<St
 
 pub fn _miq_line_fit_media(image: String, max_w: i64, max_h: i64, scale: f64) -> (i64, i64) {
     let mut w = std::cmp::min(max_w, image.width);
-    let mut h = __truediv((image.height * w as f64), (std::cmp::max(1, image.width) as f64));
+    let mut h = __truediv(((image.height * w) as f64), ((std::cmp::max(1, image.width)) as f64));
     if h > max_h {
-        w = ((__truediv((w * max_h as f64), (h as f64))) as i64);
+        w = ((__truediv(((w * max_h) as f64), ((h) as f64))) as i64);
         h = max_h;
     }
     (std::cmp::max(1, ((w * scale) as i64)), std::cmp::max(1, ((h * scale) as i64)))
@@ -3505,7 +3505,7 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
     let mut items = __xlate_slice_vec(&{ let __v = (entries).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().cloned().collect::<Vec<_>>(), Some(-2 as i64), None, None);
     let mut grad = __XlateImage::new("RGB", (1), (H), __XlatePilColor::Int(0));
     for yy in 0..H {
-        (grad).putpixel((0), (yy), __XlatePilColor::Tuple(_miq_mix((253, 221, 234), (247, 178, 205), __truediv((yy as f64), (std::cmp::max(1, H - 1) as f64)))));
+        (grad).putpixel((0), (yy), __XlatePilColor::Tuple(_miq_mix((253, 221, 234), (247, 178, 205), __truediv(((yy) as f64), ((std::cmp::max(1, H - 1)) as f64)))));
     }
     let mut img = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)");
     let mut seed_text = (items.iter().cloned().map(|e| format!("{}", __XlateOrStr::__xlate_or_str((_miq_line_field(e, "text".to_string(), ())).clone(), || ("").to_string())))).collect::<Vec<_>>().join("");
@@ -3558,10 +3558,10 @@ pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> 
     let (mut cx, mut cy) = (__floordiv(W, 2), __floordiv(H, 2));
     for deg in (0..360).step_by(9 as usize) {
         let mut jitter = lrng.uniform(-3.5, 3.5);
-        let mut rad = ((deg as f64) + jitter as f64).to_radians();
+        let mut rad = (((deg) as f64) + jitter as f64).to_radians();
         let mut r0 = lrng.uniform((120 as f64), (210 as f64));
-        let (mut x0, mut y0) = ((cx as f64) + r0 * (rad as f64).cos(), (cy as f64) + r0 * (rad as f64).sin());
-        let (mut x1, mut y1) = ((cx as f64) + 900.0 * (rad as f64).cos(), (cy as f64) + 900.0 * (rad as f64).sin());
+        let (mut x0, mut y0) = (((cx) as f64) + r0 * (rad as f64).cos(), ((cy) as f64) + r0 * (rad as f64).sin());
+        let (mut x1, mut y1) = (((cx) as f64) + 900.0 * (rad as f64).cos(), ((cy) as f64) + 900.0 * (rad as f64).sin());
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     }
     img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
@@ -3614,7 +3614,7 @@ pub fn _miq_line_split_segments(mut raw: String, emoji_images: &Value) -> Vec<Va
             segments.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&(__xlate_slice_str(&raw, Some(pos as i64), Some(m.start() as i64), None))).unwrap())].into_iter().collect()));
         }
         let mut eid = __xlate_parse_int(&m.group(3));
-        let mut img = (__get(&{ let __v = (emoji_images).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, eid)).clone();
+        let mut img = (__get(&{ let __v = (emoji_images).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &(eid).to_string())).clone();
         if __truthy(&(img)) {
             segments.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("emoji")).unwrap()), (("name").to_string(), serde_json::to_value(&(m.group(2))).unwrap()), (("image").to_string(), (img).clone())].into_iter().collect()));
         } else {

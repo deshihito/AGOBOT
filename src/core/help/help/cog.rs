@@ -3979,7 +3979,7 @@ impl HelpCog {
     }
     pub fn catalog(&mut self) -> Value {
         let mut signature = { let mut __v = registered_commands(self.bot).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().collect::<Vec<_>>();
-        if (self._cache.is_none() || self._cache[((0) as i64) as usize] != signature) {
+        if ({ let _ = (self._cache); true } || self._cache[((0) as i64) as usize] != signature) {
             self._cache = (signature, build_catalog(self.bot, { None }, { None }, { None }));
         }
         self._cache[((1) as i64) as usize]

@@ -2465,7 +2465,7 @@ pub async fn chat(messages: Vec<Value>, max_tokens: i64) -> Answer {
     if !(!(configured).is_empty()) {
         __xlate_raise("RuntimeError", format!("{}", "利用可能なAIプロバイダーが設定されていません"));
     }
-    let mut deadline = __xlate_monotonic() + (REQUEST_BUDGET_SECONDS as f64);
+    let mut deadline = __xlate_monotonic() + ((REQUEST_BUDGET_SECONDS) as f64);
     for route in configured {
         if __data__cooldown_until().get(&route.name).cloned().unwrap_or(((0) as f64)) > __xlate_monotonic() {
             continue;

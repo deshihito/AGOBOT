@@ -4954,7 +4954,7 @@ impl ItemsCog {
                 for (item_id, count) in { let mut __v = (result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v } {
                     lines.push(format!("・{} ×{}", _item_name(item_id), __str_of(&count)));
                 }
-                if balance.is_some() {
+                if { let _ = (balance); false } {
                     lines.push(format!("コイン残高: {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
                 }
                 if (coins <= 0 && !(__truthy(&((result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone())))) {

@@ -143,8 +143,8 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 pub fn __py_main(spec_path: String) -> i64 {
     let mut spec = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&std::path::PathBuf::from(spec_path)).unwrap()).unwrap();
-    let mut log_path = std::path::PathBuf::from((spec).get("log_path").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_path"))).clone());
-    let mut result_path = std::path::PathBuf::from((spec).get("result_path").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result_path"))).clone());
+    let mut log_path = std::path::PathBuf::from(((spec).get("log_path").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_path"))).clone()).as_str().unwrap_or(""));
+    let mut result_path = std::path::PathBuf::from(((spec).get("result_path").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result_path"))).clone()).as_str().unwrap_or(""));
     { let __r = if true { std::fs::create_dir_all(&log_path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&log_path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
     let mut _log = |line: String| {
         let mut fh = std::fs::OpenOptions::new().create(true).append(true).open(&log_path).unwrap();

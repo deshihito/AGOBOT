@@ -1586,7 +1586,7 @@ pub fn __global__kv_factory() -> &'static std::sync::Mutex<()> {
 }
 
 pub fn _get_kv(namespace: String) -> Value {
-    if __global__kv_factory().lock().unwrap().clone().is_some() {
+    if { let _ = (__global__kv_factory().lock().unwrap().clone()); false } {
         return _kv_factory(namespace);
     }
     use crate::core::support::storage::KVStore;
@@ -1607,7 +1607,7 @@ pub fn partner_creatives_from_records(records: &Value, registry_guild_ids: HashS
         }
         let mut guild_id = (__get(&record, "guild_id")).clone();
         guild_id = serde_json::to_value(&(if __xlate_value_compare("is-not", &guild_id, &{ let _ = (()); serde_json::Value::Null }) { __str_of(&guild_id) } else { "".to_string() })).unwrap();
-        if (!(__truthy(&(guild_id))) || !registry_guild_ids.contains(&guild_id)) {
+        if (!(__truthy(&(guild_id))) || !(guild_id).as_str().is_some_and(|__s| registry_guild_ids.contains(__s))) {
             continue;
         }
         let mut text = (__get(&record, "text")).clone();

@@ -3401,7 +3401,7 @@ pub fn render_meme_png(image_bytes: Option<Vec<u8>>, top_text: String, bottom_te
     if img.width * img.height > 60000000 {
         __xlate_raise("ValueError", format!("{}", "画像のピクセル数が大きすぎます"));
     }
-    let mut scale = std::cmp::min(__truediv((MEME_MAX_EDGE as f64), (img.width as f64)), __truediv((MEME_MAX_EDGE as f64), (img.height as f64)));
+    let mut scale = std::cmp::min(__truediv(((MEME_MAX_EDGE) as f64), ((img.width) as f64)), __truediv(((MEME_MAX_EDGE) as f64), ((img.height) as f64)));
     if scale < 1.0 {
         let mut img = img.resize((std::cmp::max(1, ((img.width * scale) as i64)), std::cmp::max(1, ((img.height * scale) as i64))), Image.LANCZOS);
     } else if scale > 2.0 {

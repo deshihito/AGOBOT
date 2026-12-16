@@ -1897,7 +1897,7 @@ pub fn child_repos(root: &PathBuf) -> Vec<PathBuf> {
     if !(root.is_dir()) {
         return Vec::<PathBuf>::new();
     }
-    { let mut __v = std::fs::read_dir(root).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned().filter(|p| (p.is_dir() && p.join(".git").exists())).map(|p| p).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }
+    { let mut __v = (std::fs::read_dir(root).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned().filter(|p| (p.is_dir() && p.join(".git").exists())).map(|p| p)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }
 }
 
 pub fn git_diff(root: &PathBuf) -> (String, String) {

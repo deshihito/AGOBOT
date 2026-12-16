@@ -7146,7 +7146,7 @@ impl SuggestionSettingsTest {
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::suggestions::reset_cache();
-        { let __v = KVStore::new("server_assist_suggestions".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"suggestions.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false); *crate::core::support::server_assist::features::suggestions::__global__entries().lock().unwrap() = __v; }
+        { let __v = Some(KVStore::new("server_assist_suggestions".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"suggestions.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)); *crate::core::support::server_assist::features::suggestions::__global__entries().lock().unwrap() = __v; }
     }
     pub fn test_feature_is_discovered(&mut self) {
         let mut keys = discover_features(true).iter().map(|feature| ((*feature).key).clone()).collect::<Vec<_>>();

@@ -2187,10 +2187,10 @@ pub fn levelup_xp_info(chat_exp: i64, vc_exp: i64) -> (f64, i64, i64) {
     let (_, mut vcur, mut vneed) = level_from_exp((({ let __v = (vc_exp).clone(); if (__v != 0) { __v } else { 0 } }) as i64), VC_EXP_BASE, VC_EXP_RATIO);
     let mut frac = 0.0;
     if cneed > 0 {
-        frac += __truediv((ccur as f64), (cneed as f64));
+        frac += __truediv(((ccur) as f64), ((cneed) as f64));
     }
     if vneed > 0 {
-        frac += __truediv((vcur as f64), (vneed as f64));
+        frac += __truediv(((vcur) as f64), ((vneed) as f64));
     }
     (f64::min(((1.0) as f64), ((__truediv(frac, 2.0)) as f64)), std::cmp::max(0, cneed - ccur), std::cmp::max(0, vneed - vcur))
 }
@@ -2201,7 +2201,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
     let (mut W, mut H) = (LEVELUP_CARD_W * S, LEVELUP_CARD_H * S);
     let (_, mut can_cjk) = _levelup_pick_font();
     let mut px = |v: f64| -> i64 {
-        ((__xlate_round_f64(v * (S as f64), None) as i64) as i64)
+        ((__xlate_round_f64(v * ((S) as f64), None) as i64) as i64)
     };
     let mut pal = crate::core::general::exp::levelup_card::palette(Some(theme));
     let mut BG = { let mut __star_11: Vec<serde_json::Value> = Vec::new(); __star_11.extend({ let __v = ((pal).get("bg").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bg"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_11.push(serde_json::to_value(&(255)).unwrap()); __star_11 };
@@ -2265,7 +2265,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
             }
         }
     }
-    if avatar.is_none() {
+    if { let _ = (avatar); true } {
         avatar = __XlateImage::new("RGBA", (D), (D), __XlatePilColor::Tuple(vec![(235), (238), (245), (255)]));
         let mut ad = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
@@ -2296,7 +2296,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
     let mut up_text = "LEVEL UP";
     let mut up_size = px(64.0);
     let mut up_font = _levelup_display_font(up_size);
-    let mut max_up_w = ((right - TX as f64)) * 0.58;
+    let mut max_up_w = (((right - TX) as f64)) * 0.58;
     while (up_size > px(30.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > max_up_w) {
         up_size -= px(2.0);
         up_font = _levelup_display_font(up_size);
@@ -2306,7 +2306,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
     let (mut prev_text, mut new_text) = (format!("{}", before), format!("{}", after));
     let mut arrow_w = px(56.0);
     let mut arrow_h = px(26.0);
-    let mut shaft_h = std::cmp::max(px(4.0), (((arrow_h as f64) * 0.18) as i64));
+    let mut shaft_h = std::cmp::max(px(4.0), ((((arrow_h) as f64) * 0.18) as i64));
     let mut gap_before = px(20.0);
     let mut gap_after = px(16.0);
     let (mut p_size, mut n_size) = (px(42.0), px(72.0));
@@ -2361,7 +2361,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
         let mut track = (0..3).collect::<Vec<i64>>().iter().cloned().map(|i| (((__xlate_value_binop("*", &__xlate_index(&(BG), i as i64), &serde_json::to_value(&(0.35)).unwrap())).as_f64().unwrap() + (__xlate_value_binop("*", &__xlate_index(&(LINE), i as i64), &serde_json::to_value(&(0.65)).unwrap())).as_f64().unwrap()) as i64)).collect::<Vec<_>>() + (255,);
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         if prog > 0.0 {
-            let mut fill_w = std::cmp::max(px(16.0), ((((right - TX as f64)) * prog) as i64));
+            let mut fill_w = std::cmp::max(px(16.0), (((((right - TX) as f64)) * prog) as i64));
             todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         }
     }

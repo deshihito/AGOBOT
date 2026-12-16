@@ -3696,7 +3696,7 @@ pub fn get_auth_settings(store: crate::core::support::guild_settings::GuildSetti
     }
     let mut enabled = if ({ let __v = &(__get(&raw, "enabled")); (__v.is_boolean()) }) { (__get(&raw, "enabled")).clone() } else { serde_json::to_value(&(true)).unwrap() };
     let mut mode = (__get(&raw, "mode")).clone();
-    if !std::collections::HashSet::from([AUTH_MODE_SIMPLE.to_string(), AUTH_MODE_FORM.to_string()]).contains(&mode) {
+    if !(mode).as_str().is_some_and(|__s| std::collections::HashSet::from([AUTH_MODE_SIMPLE.to_string(), AUTH_MODE_FORM.to_string()]).contains(__s)) {
         mode = serde_json::Value::String((AUTH_MODE_FORM).to_string());
     }
     let mut role_id = _support_int(__get(&raw, "role_id"));
@@ -3780,7 +3780,7 @@ pub fn get_voice_trigger_settings(store: crate::core::support::guild_settings::G
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
     let mut permission = (__get(&raw, "permission")).clone();
-    if !std::collections::HashSet::from(["admin".to_string(), "everyone".to_string()]).contains(&permission) {
+    if !(permission).as_str().is_some_and(|__s| std::collections::HashSet::from(["admin".to_string(), "everyone".to_string()]).contains(__s)) {
         permission = serde_json::Value::String(("admin").to_string());
     }
     serde_json::Value::Object(vec![(("permission").to_string(), (permission).clone())].into_iter().collect())

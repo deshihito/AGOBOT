@@ -1932,7 +1932,7 @@ pub fn create_character(name: String, occupation: String, background: String, pa
     let mut occupation_skills = __get_or(&__get_or(&pack, "occupations", serde_json::Value::Object(vec![].into_iter().collect())), &occupation, serde_json::Value::Array(vec![]));
     for skill in { let __v = (occupation_skills); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if __xlate_value_compare("in", &skill, &serde_json::to_value(&(skills)).unwrap()) {
-            skills.insert(__str_of(&(skill)), std::cmp::min(SKILL_CAP, (skills).get(&skill).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", skill))).clone() + OCCUPATION_BONUS));
+            skills.insert(__str_of(&(skill)), std::cmp::min(SKILL_CAP, (skills).get((skill).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", skill))).clone() + OCCUPATION_BONUS));
         }
     }
     for skill in interest_skills {

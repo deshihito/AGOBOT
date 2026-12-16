@@ -2157,7 +2157,7 @@ pub fn install_discord_localization() {
     let mut targets = ((discord.abc.Messageable, "send".to_string()), (discord.InteractionResponse, "send_message".to_string()), (discord.InteractionResponse, "edit_message".to_string()), (discord.InteractionResponse, "send_modal".to_string()), (discord.Webhook, "send".to_string()), (discord.Webhook, "edit_message".to_string()), (discord.Message, "edit".to_string()), (discord.Interaction, "edit_original_response".to_string()));
     for (cls, method_name) in targets {
         let mut original = getattr(cls, method_name, ());
-        if (original.is_none() || { let _ = &original; false }) {
+        if ({ let _ = (original); true } || { let _ = &original; false }) {
             continue;
         }
         // UNIMPLEMENTED: function `localized` has unannotated parameter(s): self, __original (core/support/localization/cog.py:43:8)

@@ -4892,9 +4892,9 @@ impl FakeGuild {
         __this.reaction = FakeRole::new(50, "reaction".to_string(), 10, false, false);
         __this.default_role = FakeRole::new(1, "everyone".to_string(), 10, false, true);
         __this.roles = Some(serde_json::to_value(&(vec![__this.default_role, __this.normal, __this.reaction])).unwrap());
-        __this.text = FakeChannel::new(100, "text", __this);
-        __this.voice = FakeChannel::new(30, "voice", __this);
-        __this.join = FakeChannel::new(10, "join", __this);
+        __this.text = FakeChannel::new(100, "text".to_string(), __this);
+        __this.voice = FakeChannel::new(30, "voice".to_string(), __this);
+        __this.join = FakeChannel::new(10, "join".to_string(), __this);
         __this.text_channels = Some(serde_json::to_value(&(vec![__this.text])).unwrap());
         __this.voice_channels = Some(serde_json::to_value(&(vec![__this.join, __this.voice])).unwrap());
         __this.members = vec![__XlateNamespace::new(vec![("status".to_string(), serde_json::to_value(&("online".to_string())).unwrap()), ("bot".to_string(), serde_json::to_value(&(false)).unwrap())])];

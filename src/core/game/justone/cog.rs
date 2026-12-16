@@ -3990,7 +3990,7 @@ impl JustOne {
             return;
         }
         { self.revealed.insert(channel_id); };
-        let mut channel = (__get(&self.messages, channel_id)).clone();
+        let mut channel = (__get(&self.messages, &(channel_id).to_string())).clone();
         if __xlate_value_compare("is", &channel, &{ let _ = (()); serde_json::Value::Null }) {
             return;
         }

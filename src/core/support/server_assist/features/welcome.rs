@@ -4303,7 +4303,7 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
     let mut S = _CARD_SS;
     let (mut W, mut H) = (CARD_W * S, CARD_H * S);
     let mut px = |v: f64| -> i64 {
-        ((__xlate_round_f64(v * (S as f64), None) as i64) as i64)
+        ((__xlate_round_f64(v * ((S) as f64), None) as i64) as i64)
     };
     let mut bg = { let mut __star_14: Vec<serde_json::Value> = Vec::new(); __star_14.extend({ let __v = ((palette).get("bg").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bg"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_14.push(serde_json::to_value(&(255)).unwrap()); __star_14 };
     let mut ink = { let mut __star_15: Vec<serde_json::Value> = Vec::new(); __star_15.extend({ let __v = ((palette).get("ink").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ink"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }); __star_15.push(serde_json::to_value(&(255)).unwrap()); __star_15 };
@@ -4366,7 +4366,7 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
             }
         }
     }
-    if avatar.is_none() {
+    if { let _ = (avatar); true } {
         avatar = __XlateImage::new("RGBA", (D), (D), __XlatePilColor::Tuple(vec![(235), (238), (245), (255)]));
         let mut ad = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
@@ -4381,7 +4381,7 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
     let mut guild_shown = _card_safe_name(guild_name);
     let mut head_font = _card_font(px(54.0));
     let mut head = "WELCOME";
-    while (head_font.size > px(28.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > ((right - TX as f64)) * 0.62) {
+    while (head_font.size > px(28.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > (((right - TX) as f64)) * 0.62) {
         head_font = _card_font(head_font.size - px(2.0));
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -4673,12 +4673,12 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
     let mut file = ();
     if __truthy(&({ let __v = (kind.as_str() == "welcome").clone(); if __v { (__get(&settings_value, "welcome_image_enabled")).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
         file = (_welcome_image_file(member, guild, settings_value)).await;
-        if file.is_some() {
+        if { let _ = (file); false } {
             embed.set_image("attachment://welcome.png".to_string());
         }
     }
     let mut send_kwargs: Value = serde_json::Value::Object(vec![(("embed").to_string(), serde_json::to_value(&(embed)).unwrap()), (("allowed_mentions").to_string(), serde_json::to_value(&(__XlateAllowedMentions::new(Some(false), if true { __XlateMentionSet::All } else { __XlateMentionSet::None_ }, if false { __XlateMentionSet::All } else { __XlateMentionSet::None_ }, None))).unwrap())].into_iter().collect());
-    if file.is_some() {
+    if { let _ = (file); false } {
         send_kwargs["file"] = serde_json::to_value(&(file)).unwrap();
     }
     {

@@ -1500,7 +1500,7 @@ pub fn _git_files(root: &PathBuf) -> Option<Vec<String>> {
 pub fn _walk_files(root: &PathBuf) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     for (dirpath, dirnames, filenames) in os.walk(root) {
-        { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = dirnames.iter().cloned().filter(|d| !crate::code_harness::harness::tools::__data_SKIP_DIRS().contains(&d)).map(|d| d).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
+        { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = (dirnames.iter().cloned().filter(|d| !crate::code_harness::harness::tools::__data_SKIP_DIRS().contains(&d)).map(|d| d)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
         for name in { let mut __v = filenames.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
             out.push(format!("{}", std::path::PathBuf::from(dirpath).join(&name).relative_to(root)));
         }
@@ -1514,7 +1514,7 @@ pub fn _child_repos(root: &PathBuf) -> Vec<PathBuf> {
         let mut __try_ret_1: Option<Vec<PathBuf>> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<PathBuf>> {
-            return Some({ let mut __v = std::fs::read_dir(root).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned().filter(|p| (p.is_dir() && p.join(".git").exists())).map(|p| p).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v });
+            return Some({ let mut __v = (std::fs::read_dir(root).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned().filter(|p| (p.is_dir() && p.join(".git").exists())).map(|p| p)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v });
             None
         }));
         match __try_res_0 {
@@ -1619,7 +1619,7 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     let mut lines_by_file: HashMap<String, i64> = HashMap::new();
     let mut binary = 0;
     for rel in files.clone().unwrap() {
-        let mut n = _count_lines(root.join(&rel));
+        let mut n = _count_lines(&(root.join(&rel)));
         if n.is_none() {
             binary += 1;
         } else {
@@ -1664,7 +1664,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
             let mut __try_ret_9: Option<Vec<String>> = None;
             let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
-                let mut pkg = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(root.join("package.json")).unwrap()).unwrap();
+                let mut pkg = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&root.join("package.json")).unwrap()).unwrap();
                 let mut scripts = { let __v = (__get(&pkg, "scripts")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
                 for key in { let __t = (("test".to_string(), "build".to_string(), "lint".to_string(), "typecheck".to_string(), "dev".to_string(), "start".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() } {
                     if __xlate_value_compare("in", &serde_json::to_value(&(key)).unwrap(), &scripts) {
@@ -1725,7 +1725,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
                 let mut __try_ret_13: Option<Vec<String>> = None;
                 let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
-                    for line in __xlate_splitlines(&__xlate_bytes_decode_replace(&std::fs::read(root.join(&readme)).unwrap())) {
+                    for line in __xlate_splitlines(&__xlate_bytes_decode_replace(&std::fs::read(&root.join(&readme)).unwrap())) {
                         if !(line.trim().to_string()).is_empty() {
                             found.push(format!("README: {}", __xlate_slice_str(&line.trim().to_string(), None, Some(100 as i64), None)));
                             break;

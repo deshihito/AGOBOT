@@ -5502,7 +5502,7 @@ impl CogConnectionTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.saved = crate::core::game::hub::game_records::__global__shared().lock().unwrap().clone();
-        { let __v = crate::core::game::hub::game_records::GameRecordsStore::new(std::path::PathBuf::from(self.tmp.name()).join("records.json"), 20, 60.0); *crate::core::game::hub::game_records::__global__shared().lock().unwrap() = __v; }
+        { let __v = Some(crate::core::game::hub::game_records::GameRecordsStore::new(std::path::PathBuf::from(self.tmp.name()).join("records.json"), 20, 60.0)); *crate::core::game::hub::game_records::__global__shared().lock().unwrap() = __v; }
         self.guild = FakeGuild::new(7);
         self.channel = FakeChannel::new(serde_json::to_value(&(401)).unwrap(), self.guild, "game".to_string());
         self.member = FakeMember::new(serde_json::to_value(&(42)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });

@@ -2424,7 +2424,7 @@ pub fn default_path() -> PathBuf {
 }
 
 pub fn quantize_tokens(amount: f64) -> f64 {
-    __truediv((((((amount) as f64) * 100.0 as f64).floor() as i64) as f64), 100.0)
+    __truediv(((((((amount) as f64) * 100.0 as f64).floor() as i64)) as f64), 100.0)
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -2519,7 +2519,7 @@ pub fn moving_average(values: Vec<f64>, window: i64) -> Vec<Option<f64>> {
         if i + 1 < window {
             result.push({ let _ = (()); None });
         } else {
-            result.push(Some(__truediv(__xlate_slice_vec(&values, Some(i + 1 - window as i64), Some(i + 1 as i64), None).iter().cloned().sum::<i64>(), (window as f64))));
+            result.push(Some(__truediv(__xlate_slice_vec(&values, Some(i + 1 - window as i64), Some(i + 1 as i64), None).iter().cloned().sum::<i64>(), ((window) as f64))));
         }
     }
     result

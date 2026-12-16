@@ -7077,8 +7077,8 @@ impl FakeGuild {
         let mut __this = Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), source: FakeChannel::__xlate_placeholder(), board: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null, text_channels: None };
         __this.id = 1;
         __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]);
-        __this.source = FakeChannel::new(10, "一般", ());
-        __this.board = FakeChannel::new(20, "starboard", FakeMessage::new(900, (), "こんにちは".to_string(), 0, ()));
+        __this.source = FakeChannel::new(10, "一般".to_string(), ());
+        __this.board = FakeChannel::new(20, "starboard".to_string(), FakeMessage::new(900, (), "こんにちは".to_string(), 0, ()));
         __this.channels = serde_json::to_value(&(serde_json::Value::Object(vec![((10).to_string(), serde_json::to_value(&(__this.source)).unwrap()), ((20).to_string(), serde_json::to_value(&(__this.board)).unwrap())].into_iter().collect()))).unwrap();
         __this.text_channels = Some(serde_json::to_value(&(vec![__this.source, __this.board])).unwrap());
         __this
@@ -7189,7 +7189,7 @@ impl StarboardSettingsTest {
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::starboard::reset_cache();
-        { let __v = KVStore::new("server_assist_starboard".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"starboard.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false); *crate::core::support::server_assist::features::starboard::__global__entries().lock().unwrap() = __v; }
+        { let __v = Some(KVStore::new("server_assist_starboard".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"starboard.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)); *crate::core::support::server_assist::features::starboard::__global__entries().lock().unwrap() = __v; }
     }
     pub fn test_feature_is_discovered(&mut self) {
         let mut keys = discover_features(true).iter().map(|feature| ((*feature).key).clone()).collect::<Vec<_>>();

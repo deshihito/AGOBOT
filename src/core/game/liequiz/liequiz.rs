@@ -2024,7 +2024,7 @@ impl LieQuizSession {
                 { let __v = POINTS_TRUTH; let __slot = gained.get_mut(&voter).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             } else {
                 { let __v = POINTS_FOOL; let __slot = gained.get_mut(&(choice).get("author").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author"))).clone()).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
-                (fooled_by).as_object_mut().unwrap().entry((choice).get("author").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author"))).clone()).or_insert(serde_json::Value::Array(vec![])).clone().push(voter);
+                (fooled_by).as_object_mut().unwrap().entry(((choice).get("author").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author"))).clone()).as_str().unwrap_or("").to_string()).or_insert(serde_json::Value::Array(vec![])).clone().push(voter);
             }
         }
         for (uid, pts) in gained.iter() {

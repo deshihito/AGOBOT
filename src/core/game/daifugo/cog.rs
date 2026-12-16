@@ -2458,7 +2458,7 @@ impl DaifugoGame {
         todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
     }
     pub fn active(&mut self) -> Vec<Value> {
-        { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|u| __truthy(&(__get(&self.hands, u)))).map(|u| u).collect::<Vec<_>>()
+        { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|u| __truthy(&(__get(&self.hands, (u).as_str().unwrap_or(""))))).map(|u| u).collect::<Vec<_>>()
     }
     pub fn next_active<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `next_active` has unannotated parameter `uid`")
@@ -2488,11 +2488,11 @@ impl DaifugoGame {
         if !(!(humans).is_empty()) {
             return;
         }
-        if !(humans.iter().all(|u| __xlate_value_compare(">=", &__get_or(&self.human_pass_streak, (*u), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(DaifugoGame::AUTO_END_HUMAN_PASSES)).unwrap()))) {
+        if !(humans.iter().all(|u| __xlate_value_compare(">=", &__get_or(&self.human_pass_streak, ((*u)).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(DaifugoGame::AUTO_END_HUMAN_PASSES)).unwrap()))) {
             return;
         }
         let mut order = { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
-        let mut rest = { let __v = active.clone(); let __rev = false; let __kf = |__xlate_elem: Value| { let u = __xlate_elem; (__len(&__get_or(&self.hands, u, serde_json::Value::Array(vec![]))), { let __v = u; match order.iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } }) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
+        let mut rest = { let __v = active.clone(); let __rev = false; let __kf = |__xlate_elem: Value| { let u = __xlate_elem; (__len(&__get_or(&self.hands, (u).as_str().unwrap_or(""), serde_json::Value::Array(vec![]))), { let __v = u; match order.iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } }) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
         self.finished.extend(rest);
         self.auto_ended = true;
         self.phase = "done".to_string();
@@ -2554,7 +2554,7 @@ impl Daifugo {
     pub fn get_description(&self) -> String { "".to_string() }
     // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/daifugo/cog.py:360:4)
     pub fn counts_text(&self, g: DaifugoGame) -> String {
-        ({ let __v = (g.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|u| format!("{}{}", format!("{}: {}枚", g.name(u), __len(&__get_or(&g.hands, u, serde_json::Value::Array(vec![])))), if __xlate_value_compare("in", &u, &serde_json::to_value(&(g.finished)).unwrap()) { "（上がり）" } else { "" }))).collect::<Vec<_>>().join("\n")
+        ({ let __v = (g.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|u| format!("{}{}", format!("{}: {}枚", g.name(u), __len(&__get_or(&g.hands, (u).as_str().unwrap_or(""), serde_json::Value::Array(vec![])))), if __xlate_value_compare("in", &u, &serde_json::to_value(&(g.finished)).unwrap()) { "（上がり）" } else { "" }))).collect::<Vec<_>>().join("\n")
     }
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, rng (core/game/daifugo/cog.py:400:4)
     // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel, rng (core/game/daifugo/cog.py:414:4)

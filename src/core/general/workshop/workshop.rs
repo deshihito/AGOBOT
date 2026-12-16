@@ -1993,26 +1993,26 @@ pub fn _material_value(item_id: String) -> f64 {
 pub fn production_expected_value(tier_id: String) -> f64 {
     let mut tier = (__data_MACHINE_TIERS()).get(tier_id.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id.as_str()))).clone();
     let mut total_weight = { let __v = ((tier).get("production").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|(_item, weight)| weight).sum::<i64>();
-    let mut normal_ev = { let __v = ((tier).get("production").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|(item_id, weight)| __truediv((weight as f64), (total_weight as f64)) * _material_value(item_id)).sum::<i64>();
+    let mut normal_ev = { let __v = ((tier).get("production").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|(item_id, weight)| __truediv(((weight) as f64), ((total_weight) as f64)) * _material_value(item_id)).sum::<i64>();
     let mut rare_rate = __xlate_val_to_f64(&(tier).get("rare_rate").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_rate"))).clone());
     (1.0 - rare_rate) * normal_ev + rare_rate * _material_value(__str_of(&((tier).get("rare_item").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rare_item"))).clone())))
 }
 
 pub fn lifetime_expected_value(tier_id: String) -> f64 {
     let mut tier = (__data_MACHINE_TIERS()).get(tier_id.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id.as_str()))).clone();
-    production_expected_value(tier_id) * (__xlate_val_to_i64(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone()) as f64)
+    production_expected_value(tier_id) * ((__xlate_val_to_i64(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone())) as f64)
 }
 
 pub fn lifetime_days(tier_id: String) -> f64 {
     let mut tier = (__data_MACHINE_TIERS()).get(tier_id.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id.as_str()))).clone();
-    __truediv((__xlate_val_to_i64(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone()) as f64) * __xlate_val_to_f64(&(tier).get("cycle_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))).clone()), 24.0)
+    __truediv(((__xlate_val_to_i64(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone())) as f64) * __xlate_val_to_f64(&(tier).get("cycle_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))).clone()), 24.0)
 }
 
 pub fn streak_bonus_rate(streak_days: i64) -> f64 {
     if streak_days <= 1 {
         return 0.0;
     }
-    f64::min(((((streak_days - 1 as f64)) * STREAK_BONUS_PER_DAY) as f64), ((STREAK_BONUS_CAP) as f64))
+    f64::min((((((streak_days - 1) as f64)) * STREAK_BONUS_PER_DAY) as f64), ((STREAK_BONUS_CAP) as f64))
 }
 
 pub fn _empty_state() -> Value {

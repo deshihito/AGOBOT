@@ -293,7 +293,7 @@ impl AdaptiveWSOLAPitchShifter {
                 return pcm_bytes;
             }
         }
-        let mut audio = __truediv((np.frombuffer(pcm_bytes).astype(np.float32) as f64), 32768.0);
+        let mut audio = __truediv(((np.frombuffer(pcm_bytes).astype(np.float32)) as f64), 32768.0);
         let mut audio_stereo = audio.reshape(-1, CHANNELS);
         let mut n_samples = audio_stereo.shape[((0) as i64) as usize];
         if semitones == 0.0 {

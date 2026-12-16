@@ -822,7 +822,7 @@ impl ServerAssistCog {
         }
         for (key, module) in self.modules.as_object().unwrap().iter() {
             let mut callback = getattr(module, hook, ());
-            if callback.is_none() {
+            if { let _ = (callback); true } {
                 continue;
             }
             {

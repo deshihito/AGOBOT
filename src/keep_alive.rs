@@ -2903,7 +2903,7 @@ pub fn _authorized(expected_path: String) -> bool {
             return __v;
         }
     }
-    if (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - (signed_at as f64)).abs() > (_SIGNATURE_TTL_SECONDS as f64) {
+    if (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - ((signed_at) as f64)).abs() > ((_SIGNATURE_TTL_SECONDS) as f64) {
         return false;
     }
     let mut body_hash = __XlateHash::new("sha256", &request.get_data()).hexdigest();
@@ -2925,7 +2925,7 @@ pub fn _authorized(expected_path: String) -> bool {
     if __global__used_nonces().lock().unwrap().clone().contains_key(&nonce) {
         return false;
     }
-    { let __k = nonce; let __v = now + (_SIGNATURE_TTL_SECONDS as f64); __global__used_nonces().lock().unwrap().insert(__k, __v); }
+    { let __k = nonce; let __v = now + ((_SIGNATURE_TTL_SECONDS) as f64); __global__used_nonces().lock().unwrap().insert(__k, __v); }
     drop(__lock_4);
     true
 }
@@ -2933,7 +2933,7 @@ pub fn _authorized(expected_path: String) -> bool {
 pub fn _within_rate_limit(user_id: String) -> bool {
     let mut now = __xlate_monotonic();
     let mut requests = (_recent_requests).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone();
-    while __truthy(&({ let __v = (requests).clone(); if !(__v).is_empty() { serde_json::to_value(&(now - (requests).get(0 as i64) >= (_WINDOW_SECONDS as f64))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    while __truthy(&({ let __v = (requests).clone(); if !(__v).is_empty() { serde_json::to_value(&(now - (requests).get(0 as i64) >= ((_WINDOW_SECONDS) as f64))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
         requests.popleft();
     }
     if ((requests).len() as i64) >= _MAX_REQUESTS_PER_WINDOW {
@@ -2948,7 +2948,7 @@ pub fn _within_activity_rate_limit(user_id: String, guild_id: String, channel_id
     let mut key = (user_id, guild_id, channel_id);
     let __lock_5 = { let __l = (_activity_rate_lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
     let mut requests = (_activity_requests).get(&key).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))).clone();
-    while __truthy(&({ let __v = (requests).clone(); if !(__v).is_empty() { serde_json::to_value(&(now - (requests).get(0 as i64) >= (_WINDOW_SECONDS as f64))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    while __truthy(&({ let __v = (requests).clone(); if !(__v).is_empty() { serde_json::to_value(&(now - (requests).get(0 as i64) >= ((_WINDOW_SECONDS) as f64))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
         requests.popleft();
     }
     if ((requests).len() as i64) >= _ACTIVITY_MAX_REQUESTS_PER_WINDOW {
@@ -2975,7 +2975,7 @@ pub async fn _fetch_activity_music_snapshot(guild_id: i64, channel_id: i64, user
     }
     let mut voice_client = getattr(guild, "voice_client", ());
     let mut voice_channel = { let _ = &{ let _ = &voice_client; () }; () };
-    if (voice_client.is_none() || !(voice_client.is_connected()) || voice_channel != channel_id) {
+    if ({ let _ = (voice_client); true } || !(voice_client.is_connected()) || voice_channel != channel_id) {
         return Some(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("idle")).unwrap()), (("serverTime").to_string(), serde_json::to_value(&(__xlate_round_f64(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(), Some(3)))).unwrap())].into_iter().collect()));
     }
     let mut cog = __global__bot().lock().unwrap().clone().get_cog("VoiceCog");
@@ -3047,7 +3047,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                 }
             }
             Thread().start();
-            let mut deadline = __xlate_monotonic() + (_HLS_MANIFEST_WAIT_SECONDS as f64);
+            let mut deadline = __xlate_monotonic() + ((_HLS_MANIFEST_WAIT_SECONDS) as f64);
             while (!(manifest.exists()) && process.poll().is_none() && __xlate_monotonic() < deadline) {
                 __xlate_time_sleep(0.25);
             }
@@ -3131,7 +3131,7 @@ pub fn _hls_cleanup_worker() {
         let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
         let __lock_13 = { let __l = (_video_lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         for (vid, proc) in __global__hls_processes().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
-            if now - __global__hls_last_access().lock().unwrap().clone().get(&vid).cloned().unwrap_or(((0) as f64)) <= (__data__HLS_CACHE_TTL_SECONDS() as f64) {
+            if now - __global__hls_last_access().lock().unwrap().clone().get(&vid).cloned().unwrap_or(((0) as f64)) <= ((__data__HLS_CACHE_TTL_SECONDS()) as f64) {
                 continue;
             }
             if proc.poll().is_none() {

@@ -1159,7 +1159,7 @@ impl Muted {
     // UNIMPLEMENTED: decorator `@check_mute_expiry.before_loop` is unsupported by default (core/support/muted/cog.py:130:4)
     pub async fn before_check_mute_expiry(&self) {
         let mut wait = getattr(self.bot, "wait_until_ready", ());
-        if wait.is_some() {
+        if { let _ = (wait); false } {
             (wait()).await;
         }
         {

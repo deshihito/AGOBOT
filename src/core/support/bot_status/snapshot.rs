@@ -1922,7 +1922,7 @@ pub fn _process_rss_mb() -> Option<i64> {
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
             // UNIMPLEMENTED: import `psutil` has no Rust mapping (core/support/bot_status/snapshot.py:78:8)
-            return Some(Some(__xlate_round_f64(__truediv((psutil.Process().memory_info().rss as f64), (1024 * 1024 as f64)), None) as i64));
+            return Some(Some(__xlate_round_f64(__truediv(((psutil.Process().memory_info().rss) as f64), ((1024 * 1024) as f64)), None) as i64));
             None
         }));
         match __try_res_4 {
@@ -1964,7 +1964,7 @@ pub fn _process_rss_mb() -> Option<i64> {
         let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
             // UNIMPLEMENTED: import `resource` has no Rust mapping (core/support/bot_status/snapshot.py:84:8)
-            return Some(Some(__xlate_round_f64(__truediv((resource.getrusage(resource.RUSAGE_SELF).ru_maxrss as f64), 1024.0), None) as i64));
+            return Some(Some(__xlate_round_f64(__truediv(((resource.getrusage(resource.RUSAGE_SELF).ru_maxrss) as f64), 1024.0), None) as i64));
             None
         }));
         match __try_res_8 {
@@ -2139,7 +2139,7 @@ pub fn build_history(previous: &Value, snapshot: &Value, cmd_hours: &Value, mut 
         }
     }
     if ((hours).len() as i64) > CMD_HOURS_KEEP {
-        hours = __xlate_slice_vec(&{ let mut __v = hours.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }, Some(-CMD_HOURS_KEEP as i64), None, None).iter().map(|k| (((*k)).clone(), (hours).get(&(*k)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*k)))).clone())).collect::<std::collections::HashMap<_, _>>();
+        hours = __xlate_slice_vec(&{ let mut __v = hours.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }, Some(-CMD_HOURS_KEEP as i64), None, None).iter().map(|k| (((*k)).clone(), (hours).get(&(*k)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*k)))).clone())).collect::<std::collections::HashMap<_, _>>();
     }
     serde_json::Value::Object(vec![(("days").to_string(), serde_json::to_value(&(days)).unwrap()), (("cmd_hours").to_string(), serde_json::to_value(&(hours)).unwrap())].into_iter().collect())
 }

@@ -4032,7 +4032,7 @@ impl ShinkeiGame {
             return Vec::<serde_json::Value>::new();
         }
         let mut best = self.scores.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
-        self.order().iter().filter(|uid| __xlate_value_compare("==", &__get_or(&self.scores, (**uid), serde_json::to_value(&(0)).unwrap()), &best)).map(|uid| ((*uid)).clone()).collect::<Vec<_>>()
+        self.order().iter().filter(|uid| __xlate_value_compare("==", &__get_or(&self.scores, ((**uid)).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap()), &best)).map(|uid| ((*uid)).clone()).collect::<Vec<_>>()
     }
     pub fn score_text(&mut self) -> String {
         (self.players.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().filter_map(|__comp_item| { let (uid, m) = __comp_item.clone(); Some(format!("{}{}: {}ペア", if (__xlate_value_compare("==", &serde_json::to_value(&(uid)).unwrap(), &(self.current()).unwrap_or(serde_json::Value::Null)) && self.phase.as_str() == "playing") { "> " } else { "" }, __str_of(&m.get("mention").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&__get_or(&self.scores, &uid, serde_json::to_value(&(0)).unwrap())))) })).collect::<Vec<_>>().join("\n")

@@ -2580,9 +2580,9 @@ pub fn card_value(card: &Value) -> i64 {
 }
 
 pub fn evaluate(hand: &Value) -> (Value, String) {
-    let mut vals = { let mut __v = { let __v = (hand); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|c| card_value(&(c))).clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
+    let mut vals = { let mut __v = ({ let __v = (hand); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|c| card_value(&(c)))).collect::<Vec<_>>(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
     let mut counts = Counter(vals);
-    let mut groups = { let mut __v = counts.clone().iter().cloned().filter_map(|__comp_item| { let (v, n) = __comp_item.clone(); Some((n, v)) }).clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
+    let mut groups = { let mut __v = (counts.clone().iter().cloned().filter_map(|__comp_item| { let (v, n) = __comp_item.clone(); Some((n, v)) })).collect::<Vec<_>>(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
     let mut flush = (({ let __v = (hand); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|c| (c).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).collect::<std::collections::HashSet<_>>()).len() as i64) == 1;
     let mut unique = { let mut __v = vals.iter().cloned().collect::<std::collections::HashSet<_>>().iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
     let mut straight_high = if (((unique).len() as i64) == 5 && __xlate_index(&(unique), -1 as i64) - __xlate_index(&(unique), 0 as i64) == 4) { __xlate_index(&(unique), -1 as i64) } else { if unique == vec![2, 3, 4, 5, 14] { 5 } else { 0 } };
@@ -2602,16 +2602,16 @@ pub fn evaluate(hand: &Value) -> (Value, String) {
         return (serde_json::Value::Array(vec![serde_json::to_value(&(4)).unwrap(), serde_json::to_value(&(straight_high)).unwrap()]), "ストレート".to_string());
     }
     if (__xlate_index(&(groups), 0 as i64)).0 == 3 {
-        return ({ let mut __star_1: Vec<serde_json::Value> = Vec::new(); __star_1.push(serde_json::to_value(&(3)).unwrap()); __star_1.push(serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap()); __star_1.extend({ let mut __v = vals.iter().cloned().filter(|v| v != (__xlate_index(&(groups), 0 as i64)).1).map(|v| v).clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().map(|__se| serde_json::to_value(&(__se)).unwrap())); __star_1 }, "スリーカード".to_string());
+        return ({ let mut __star_1: Vec<serde_json::Value> = Vec::new(); __star_1.push(serde_json::to_value(&(3)).unwrap()); __star_1.push(serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap()); __star_1.extend({ let mut __v = (vals.iter().cloned().filter(|v| v != (__xlate_index(&(groups), 0 as i64)).1).map(|v| v)).collect::<Vec<_>>(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().map(|__se| serde_json::to_value(&(__se)).unwrap())); __star_1 }, "スリーカード".to_string());
     }
     if groups.iter().map(|x| ((*x)).0).collect::<Vec<_>>() == vec![2, 2, 1] {
-        let mut pairs = { let mut __v = groups.iter().cloned().filter_map(|__comp_item| { let (n, v) = __comp_item.clone(); if n == 2 { Some(v) } else { None } }).clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
+        let mut pairs = { let mut __v = (groups.iter().cloned().filter_map(|__comp_item| { let (n, v) = __comp_item.clone(); if n == 2 { Some(v) } else { None } })).collect::<Vec<_>>(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
         let mut kicker = groups.iter().cloned().filter_map(|__comp_item| { let (n, v) = __comp_item.clone(); if n == 1 { Some(v) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         return ({ let mut __star_2: Vec<serde_json::Value> = Vec::new(); __star_2.push(serde_json::to_value(&(2)).unwrap()); __star_2.extend(pairs.iter().cloned().map(|__se| serde_json::to_value(&(__se)).unwrap())); __star_2.push(serde_json::to_value(&(kicker)).unwrap()); __star_2 }, "ツーペア".to_string());
     }
     if (__xlate_index(&(groups), 0 as i64)).0 == 2 {
         let mut pair = (__xlate_index(&(groups), 0 as i64)).1;
-        return ({ let mut __star_3: Vec<serde_json::Value> = Vec::new(); __star_3.push(serde_json::to_value(&(1)).unwrap()); __star_3.push(serde_json::to_value(&(pair)).unwrap()); __star_3.extend({ let mut __v = vals.iter().cloned().filter(|v| v != pair).map(|v| v).clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().map(|__se| serde_json::to_value(&(__se)).unwrap())); __star_3 }, "ワンペア".to_string());
+        return ({ let mut __star_3: Vec<serde_json::Value> = Vec::new(); __star_3.push(serde_json::to_value(&(1)).unwrap()); __star_3.push(serde_json::to_value(&(pair)).unwrap()); __star_3.extend({ let mut __v = (vals.iter().cloned().filter(|v| v != pair).map(|v| v)).collect::<Vec<_>>(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().map(|__se| serde_json::to_value(&(__se)).unwrap())); __star_3 }, "ワンペア".to_string());
     }
     ({ let mut __star_4: Vec<serde_json::Value> = Vec::new(); __star_4.push(serde_json::to_value(&(0)).unwrap()); __star_4.extend(vals.iter().cloned().map(|__se| serde_json::to_value(&(__se)).unwrap())); __star_4 }, "ハイカード".to_string())
 }
@@ -2716,7 +2716,7 @@ impl ChipCustodyStore {
     pub fn __xlate_placeholder() -> Self { Self { path: std::path::PathBuf::new(), data: serde_json::Value::Null } }
     pub fn new(path: Value) -> Self {
         let mut __this = Self { path: std::path::PathBuf::new(), data: serde_json::Value::Null };
-        __this.path = if __truthy(&(path)) { std::path::PathBuf::from(path) } else { chips_path() };
+        __this.path = if __truthy(&(path)) { std::path::PathBuf::from((path).as_str().unwrap_or("")) } else { chips_path() };
         __this.data = serde_json::Value::Object(vec![].into_iter().collect());
         {
             __xlate_install_exc_hook();
@@ -2923,10 +2923,10 @@ impl Poker {
         if !{ let __in_lhs = amount; let __in_t = BUYIN_OPTIONS; __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } {
             return (false, Some("バイイン額が不正です。".to_string()));
         }
-        if (t.phase.as_str() == "buyin" && __xlate_value_compare(">", &__get_or(&t.stacks, user.get_attr("id"), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(0)).unwrap())) {
+        if (t.phase.as_str() == "buyin" && __xlate_value_compare(">", &__get_or(&t.stacks, (user.get_attr("id")).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(0)).unwrap())) {
             return (false, Some("すでにバイイン済みです。".to_string()));
         }
-        if (t.phase.as_str() == "continue" && __xlate_value_compare(">=", &__get_or(&t.stacks, user.get_attr("id"), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(REBUY_MAX_STACK)).unwrap())) {
+        if (t.phase.as_str() == "continue" && __xlate_value_compare(">=", &__get_or(&t.stacks, (user.get_attr("id")).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(REBUY_MAX_STACK)).unwrap())) {
             return (false, Some(format!("リバイインはスタックが {} 未満のときだけできます。", REBUY_MAX_STACK)));
         }
         if !{ let __in_lhs = t.phase; let __in_t = ("buyin".to_string(), "continue".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
@@ -2944,7 +2944,7 @@ impl Poker {
             return (false, Some("バイインの処理に失敗しました。もう一度お試しください。".to_string()));
         }
         (self._record_history(__str_of(&user.get_attr("id")), POKER_HOUSE_ID, amount, "poker_buyin")).await;
-        { let __vk_14 = user.get_attr("id"); let __vv_15 = serde_json::to_value(&(__xlate_value_binop("+", &__get_or(&t.stacks, user.get_attr("id"), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(amount)).unwrap()))).unwrap(); match &__vk_14 { serde_json::Value::String(__ks) => t.stacks[__ks.as_str()] = __vv_15, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { t.stacks[__ki as usize] = __vv_15; } else { t.stacks[__kn.to_string().as_str()] = __vv_15; }, __other => { t.stacks[__other.to_string().as_str()] = __vv_15; } } }
+        { let __vk_14 = user.get_attr("id"); let __vv_15 = serde_json::to_value(&(__xlate_value_binop("+", &__get_or(&t.stacks, (user.get_attr("id")).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(amount)).unwrap()))).unwrap(); match &__vk_14 { serde_json::Value::String(__ks) => t.stacks[__ks.as_str()] = __vv_15, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { t.stacks[__ki as usize] = __vv_15; } else { t.stacks[__kn.to_string().as_str()] = __vv_15; }, __other => { t.stacks[__other.to_string().as_str()] = __vv_15; } } }
         self.custody.set(t.channel_id, user.get_attr("id"), &((t.stacks).get((user.get_attr("id")).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", user.get_attr("id")))).clone()));
         (true, Some(format!("{} チップをバイインしました（残りスタック {}）。", __xlate_pyformat_i64(amount, ","), __xlate_pyformat_value(&(t.stacks).get((user.get_attr("id")).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", user.get_attr("id")))).clone(), ","))))
     }

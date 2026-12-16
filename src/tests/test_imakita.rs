@@ -4879,10 +4879,10 @@ impl ImakitaSummaryTest {
         __XlateNamespace::new(vec![("choices".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&(text)).unwrap())]))).unwrap())]))).unwrap()]))).unwrap())])
     }
     pub async fn test_trigger_summarizes_recent_non_bot_chat_in_chronological_order(&mut self) {
-        let mut trigger = FakeMessage::new(3, "今北産業", "asker".to_string(), false);
-        let mut newest = FakeMessage::new(2, "新しい話題", "alice".to_string(), false);
-        let mut oldest = FakeMessage::new(1, "最初の話題", "bob".to_string(), false);
-        let mut bot_message = FakeMessage::new(4, "bot output", "bot".to_string(), true);
+        let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "asker".to_string(), false);
+        let mut newest = FakeMessage::new(2, "新しい話題".to_string(), "alice".to_string(), false);
+        let mut oldest = FakeMessage::new(1, "最初の話題".to_string(), "bob".to_string(), false);
+        let mut bot_message = FakeMessage::new(4, ("bot output").to_string(), "bot".to_string(), true);
         let mut channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(newest)).unwrap(), serde_json::to_value(&(oldest)).unwrap(), serde_json::to_value(&(bot_message)).unwrap()]))).unwrap());
         trigger.channel = channel.clone();
         let (mut client, mut create) = self.make_client(Some(self.completion("・話題は最初の話題から新しい話題へ移行。\n・決定事項なし。".to_string())), ());
@@ -4901,8 +4901,8 @@ impl ImakitaSummaryTest {
         __xlate_assert_in(__XlatePyVal::Str(("・話題は最初").to_string()), __xlate_py_subscript(((((trigger.reply).await_args()).args_pyval())).clone(), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_api_error_details_are_not_sent_to_the_channel(&mut self) {
-        let mut trigger = FakeMessage::new(3, "今北産業", "user".to_string(), false);
-        trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, "最近の会話", "user".to_string(), false))).unwrap()]))).unwrap());
+        let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
+        trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, "最近の会話".to_string(), "user".to_string(), false))).unwrap()]))).unwrap());
         let (mut client, _) = self.make_client({ None }, RuntimeError("HTTP 429 rate limit details"));
         let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), client, || 100);
         __xlate_log_capture_begin(Some("cogs.imakita".to_string()), 40i64);
@@ -4920,7 +4920,7 @@ impl ImakitaSummaryTest {
         }
     }
     pub async fn test_messages_without_trigger_are_ignored(&mut self) {
-        let mut message = FakeMessage::new(5, "普通のメッセージ", "user".to_string(), false);
+        let mut message = FakeMessage::new(5, "普通のメッセージ".to_string(), "user".to_string(), false);
         message.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         let (mut client, mut create) = self.make_client(Some(self.completion("unused".to_string())), ());
         let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), client, || 100);
@@ -4929,7 +4929,7 @@ impl ImakitaSummaryTest {
         (message.reply).assert_not_awaited();
     }
     pub async fn test_missing_api_key_uses_generic_message(&mut self) {
-        let mut trigger = FakeMessage::new(3, "今北産業", "user".to_string(), false);
+        let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
         trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), (), || 100);
         cog.client = ();
@@ -4937,8 +4937,8 @@ impl ImakitaSummaryTest {
         (trigger.reply).assert_awaited_once_with(vec![__XlatePyVal::Str((FAILURE_MESSAGE).to_string())], vec![("mention_author".to_string(), __XlatePyVal::Bool((false)))]);
     }
     pub async fn test_english_server_does_not_run_japanese_summary(&mut self) {
-        let mut trigger = FakeMessage::new(3, "今北産業", "user".to_string(), false);
-        trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, "recent English chat", "user".to_string(), false))).unwrap()]))).unwrap());
+        let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
+        trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, ("recent English chat").to_string(), "user".to_string(), false))).unwrap()]))).unwrap());
         trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]);
         let (mut client, mut create) = self.make_client(Some(self.completion(("should not be used").to_string())), ());
         let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), client, || 100);
@@ -4947,8 +4947,8 @@ impl ImakitaSummaryTest {
         (trigger.reply).assert_not_awaited();
     }
     pub async fn test_bot_fixer_blocked_guild_does_not_summarize(&mut self) {
-        let mut trigger = FakeMessage::new(3, "今北産業", "user".to_string(), false);
-        trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, "最近の会話", "user".to_string(), false))).unwrap()]))).unwrap());
+        let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
+        trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, "最近の会話".to_string(), "user".to_string(), false))).unwrap()]))).unwrap());
         trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]);
         let (mut client, mut create) = self.make_client(Some(self.completion("要約".to_string())), ());
         let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), client, || 100);

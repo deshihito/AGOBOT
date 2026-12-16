@@ -6902,7 +6902,7 @@ impl ShinkeiFlowTest {
         todo!("UNIMPLEMENTED: method `wait_current` has unannotated parameter `g`")
     }
     pub async fn test_two_player_game_records_winner(&mut self) {
-        let mut before = __get_or(&__get_or(&crate::core::game::hub::party_ranking::shared().memory, (99, "shinkei".to_string()), serde_json::Value::Object(vec![].into_iter().collect())), 1, serde_json::to_value(&(0)).unwrap());
+        let mut before = __get_or(&__get_or(&crate::core::game::hub::party_ranking::shared().memory, (99, "shinkei".to_string()), serde_json::Value::Object(vec![].into_iter().collect())), &(1).to_string(), serde_json::to_value(&(0)).unwrap());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shinkei_flow.py:101:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("勝者: <@1>").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);

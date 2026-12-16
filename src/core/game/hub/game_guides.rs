@@ -158,7 +158,7 @@ pub fn guide_for_discord(game_id: String, limit: i64) -> String {
     let (mut sections, mut current, mut title) = (vec![], vec![], ());
     for line in ((__global_GAME_GUIDES().lock().unwrap().clone()).get(game_id.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str()))).clone()).get("guide").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide"))).clone().strip().splitlines() {
         if line.startswith("## ") {
-            if __truthy(&({ let __v = (title.is_some()).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { serde_json::to_value(&(current)).unwrap() } })) {
+            if __truthy(&({ let __v = ({ let _ = (title); false }).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { serde_json::to_value(&(current)).unwrap() } })) {
                 sections.push((title, current));
             }
             let (mut title, mut current) = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").strip(), vec![]);

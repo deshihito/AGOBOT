@@ -7727,16 +7727,16 @@ impl GameHubPagerTest {
         use crate::core::game::hub::cog::GameHubView;
         let mut view = GameHubView::new({ let _ = (()); serde_json::Value::Null }, false, { None }, { None }, { None }, 0);
         let mut buttons = self.pager_buttons(view);
-        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get("panel:game:page_prev").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev"))).clone().get_disabled())), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool(((buttons).get("panel:game:page_next").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next"))).clone().get_disabled())), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get("panel:game:page_indicator").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))).clone().get_disabled())), self.__base.long_message, None);
-        __xlate_assert_eq(match &((buttons).get("panel:game:page_indicator").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))).clone().get_label()) { Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1 / 2ページ").to_string()), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get(&Some("panel:game:page_prev".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev"))).clone().get_disabled())), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool(((buttons).get(&Some("panel:game:page_next".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next"))).clone().get_disabled())), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get(&Some("panel:game:page_indicator".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))).clone().get_disabled())), self.__base.long_message, None);
+        __xlate_assert_eq(match &((buttons).get(&Some("panel:game:page_indicator".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))).clone().get_label()) { Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1 / 2ページ").to_string()), self.__base.long_message, None);
         view.page = 1;
         view.refresh();
         buttons = self.pager_buttons(view);
-        __xlate_assert_false(__XlatePyVal::Bool(((buttons).get("panel:game:page_prev").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev"))).clone().get_disabled())), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get("panel:game:page_next").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next"))).clone().get_disabled())), self.__base.long_message, None);
-        __xlate_assert_eq(match &((buttons).get("panel:game:page_indicator").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))).clone().get_label()) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("2 / 2ページ").to_string()), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool(((buttons).get(&Some("panel:game:page_prev".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev"))).clone().get_disabled())), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get(&Some("panel:game:page_next".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next"))).clone().get_disabled())), self.__base.long_message, None);
+        __xlate_assert_eq(match &((buttons).get(&Some("panel:game:page_indicator".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))).clone().get_label()) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("2 / 2ページ").to_string()), self.__base.long_message, None);
     }
     pub async fn test_next_button_switches_select_options(&mut self) {
         use crate::core::game::hub::cog::GameHubView;
@@ -7746,7 +7746,7 @@ impl GameHubPagerTest {
         let mut view = GameHubView::new({ let _ = (()); serde_json::Value::Null }, false, { None }, { None }, { None }, 0);
         let mut pages = game_select_pages({ None });
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((pages).iter().map(|__pyv_26| __xlate_py_from_json((__pyv_26))).collect())]), __XlatePyVal::Int(((1)) as i128), "greater", self.__base.long_message, None);
-        let mut next_button = (self.pager_buttons(view)).get("panel:game:page_next").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next"))).clone();
+        let mut next_button = (self.pager_buttons(view)).get(&Some("panel:game:page_next".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next"))).clone();
         let mut interaction = fake_interaction();
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         __xlate_assert_eq(__XlatePyVal::Int(((view.page)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -7758,14 +7758,14 @@ impl GameHubPagerTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(match &(select.clone().get_custom_id()) { Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("panel:game:select").to_string()), self.__base.long_message, None);
         let mut buttons = self.pager_buttons(view);
-        __xlate_assert_eq(match &((buttons).get("panel:game:page_indicator").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))).clone().get_label()) { Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("2 / 2ページ").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &((buttons).get(&Some("panel:game:page_indicator".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_indicator"))).clone().get_label()) { Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("2 / 2ページ").to_string()), self.__base.long_message, None);
     }
     pub async fn test_prev_button_returns_to_first_page(&mut self) {
         use crate::core::game::hub::cog::GameHubView;
         use crate::core::game::hub::cog::GameSelect;
         use crate::core::game::hub::cog::game_select_pages;
         let mut view = GameHubView::new({ let _ = (()); serde_json::Value::Null }, false, { None }, { None }, { None }, 1);
-        let mut prev_button = (self.pager_buttons(view)).get("panel:game:page_prev").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev"))).clone();
+        let mut prev_button = (self.pager_buttons(view)).get(&Some("panel:game:page_prev".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev"))).clone();
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         __xlate_assert_eq(__XlatePyVal::Int(((view.page)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         let mut select = view.clone().get_children().iter().cloned().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));

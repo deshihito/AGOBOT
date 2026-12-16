@@ -2743,7 +2743,7 @@ impl PanelMixin {
         }
         let mut author = message.clone().unwrap().attrs.iter().find(|(k, _)| k == "author").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());
         let mut bot_user = { let _ = &{ let _ = &self; () }; () };
-        if (__xlate_value_compare("is-not", &author, &{ let _ = (()); serde_json::Value::Null }) && bot_user.is_some() && __xlate_value_compare("!=", &author.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &{ let _ = ({ let _ = &bot_user; () }); serde_json::Value::Null })) {
+        if (__xlate_value_compare("is-not", &author, &{ let _ = (()); serde_json::Value::Null }) && { let _ = (bot_user); false } && __xlate_value_compare("!=", &author.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &{ let _ = ({ let _ = &bot_user; () }); serde_json::Value::Null })) {
             return;
         }
         {
@@ -2815,7 +2815,7 @@ impl PanelMixin {
             elapsed = if duration { std::cmp::min(elapsed, duration) } else { elapsed };
             let (mut elapsed_m, mut elapsed_s) = __xlate_divmod_i64(((elapsed) as i64), 60);
             if duration {
-                let mut ratio = f64::min(((1.0) as f64), ((__truediv((elapsed as f64), (duration as f64))) as f64));
+                let mut ratio = f64::min(((1.0) as f64), ((__truediv(((elapsed) as f64), ((duration) as f64))) as f64));
                 let mut filled = __xlate_round_f64(ratio * 16, None) as i64;
                 let mut progress_bar = format!("{}{}", ("█").repeat(((filled)).max(0) as usize), ("░").repeat(((16 - filled)).max(0) as usize));
                 progress_info = format!("`{}:{}` {} `{}`", elapsed_m, __xlate_pyformat_i64(elapsed_s, "02d"), progress_bar, duration_str);

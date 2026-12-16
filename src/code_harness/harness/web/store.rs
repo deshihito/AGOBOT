@@ -521,7 +521,7 @@ impl Store {
     pub fn __xlate_placeholder() -> Self { Self { db_path: std::path::PathBuf::new(), _lock: None, conn: None } }
     pub fn new(db_path: Value) -> Self {
         let mut __this = Self { db_path: std::path::PathBuf::new(), _lock: None, conn: None };
-        __this.db_path = std::path::PathBuf::from(db_path);
+        __this.db_path = std::path::PathBuf::from((db_path).as_str().unwrap_or(""));
         { let __r = if true { std::fs::create_dir_all(&__this.db_path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&__this.db_path.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
         __this._lock = Some(serde_json::to_value(&(__import__("threading").Lock())).unwrap());
         __this.conn = Some(serde_json::to_value(&(sqlite3.connect(__this.db_path.to_string_lossy().into_owned()))).unwrap());

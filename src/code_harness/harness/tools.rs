@@ -2557,7 +2557,7 @@ impl ToolExecutor {
     pub fn __xlate_placeholder() -> Self { Self { root: std::path::PathBuf::new(), command_timeout: 0i64, web_enabled: false, git_backend: None } }
     pub fn new(root: Value, command_timeout: i64, web_enabled: bool, git_backend: Value) -> Self {
         let mut __this = Self { root: std::path::PathBuf::new(), command_timeout: 0i64, web_enabled: false, git_backend: None };
-        __this.root = std::path::PathBuf::from(root).canonicalize().unwrap_or_else(|_| std::path::PathBuf::from(root).to_path_buf());
+        __this.root = std::path::PathBuf::from((root).as_str().unwrap_or("")).canonicalize().unwrap_or_else(|_| std::path::PathBuf::from((root).as_str().unwrap_or("")).to_path_buf());
         __this.command_timeout = command_timeout;
         __this.web_enabled = web_enabled;
         __this.git_backend = Some(git_backend);
@@ -2641,14 +2641,14 @@ impl ToolExecutor {
             }
         } else {
             for (dirpath, dirnames, filenames) in os.walk(base) {
-                { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = dirnames.iter().cloned().filter(|d| !__data_SKIP_DIRS().contains(&d)).map(|d| d).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
+                { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = (dirnames.iter().cloned().filter(|d| !__data_SKIP_DIRS().contains(&d)).map(|d| d)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
                 let mut rel_dir = std::path::PathBuf::from(dirpath).relative_to(base);
                 for r#fn in { let mut __v = filenames.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
                     let mut fp = std::path::PathBuf::from(dirpath).join(&r#fn);
                     if is_denied(&(fp)) {
                         continue;
                     }
-                    entries.push(if format!("{}", rel_dir).as_str() != "." { format!("{}", __truediv((rel_dir as f64), (r#fn as f64))) } else { r#fn });
+                    entries.push(if format!("{}", rel_dir).as_str() != "." { format!("{}", __truediv(((rel_dir) as f64), ((r#fn) as f64))) } else { r#fn });
                     if ((entries).len() as i64) >= MAX_LIST_ENTRIES {
                         break;
                     }

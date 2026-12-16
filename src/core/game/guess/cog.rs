@@ -2732,18 +2732,18 @@ pub fn resolve_guess(bet: i64, selected: i64, answer: i64) -> (bool, i64) {
     if (!{ let __in_lhs = selected; let __in_t = (1, 2, 3); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } || !{ let __in_lhs = answer; let __in_t = (1, 2, 3); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs }) {
         __xlate_raise("ValueError", format!("{}", "choice must be between 1 and 3"));
     }
-    (selected == answer, (((bet as f64) * (if selected == answer { WIN_MULTIPLIER } else { -LOSS_MULTIPLIER })) as i64))
+    (selected == answer, ((((bet) as f64) * (if selected == answer { WIN_MULTIPLIER } else { -LOSS_MULTIPLIER })) as i64))
 }
 
 pub fn max_loss(bet: i64) -> i64 {
-    (((bet as f64) * LOSS_MULTIPLIER) as i64)
+    ((((bet) as f64) * LOSS_MULTIPLIER) as i64)
 }
 
 pub fn max_bet(balance: i64) -> i64 {
     if balance <= 0 {
         return 0;
     }
-    let mut bet = ((__truediv((balance as f64), LOSS_MULTIPLIER) as f64).floor() as i64);
+    let mut bet = ((__truediv(((balance) as f64), LOSS_MULTIPLIER) as f64).floor() as i64);
     while max_loss(bet + 1) <= balance {
         bet += 1;
     }

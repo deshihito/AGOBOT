@@ -2018,7 +2018,7 @@ pub fn share_percent(count: i64, total: i64) -> f64 {
     if total <= 0 {
         return 0.0;
     }
-    __truediv((count as f64) * 100.0, (total as f64))
+    __truediv(((count) as f64) * 100.0, ((total) as f64))
 }
 
 pub fn format_top_lines(counts: HashMap<String, i64>, limit: i64, label_for: &Value) -> String {

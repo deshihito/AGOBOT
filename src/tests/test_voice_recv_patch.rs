@@ -4853,11 +4853,11 @@ impl DaveMethodBehaviorTest {
     pub fn setUp(&mut self) {
         crate::core::vc::voice_recv_patch::patch_voice_recv_client();
         { let __v = crate::core::vc::voice_recv_patch::__data__UNSET(); *crate::core::vc::voice_recv_patch::__global__media_type_audio().lock().unwrap() = __v; }
-        { let __v = vec![]; *crate::core::vc::voice_recv_patch::__global__candidates_cache().lock().unwrap() = __v; }
+        { let __v = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }; *crate::core::vc::voice_recv_patch::__global__candidates_cache().lock().unwrap() = __v; }
     }
     pub fn tearDown(&mut self) {
         { let __v = crate::core::vc::voice_recv_patch::__data__UNSET(); *crate::core::vc::voice_recv_patch::__global__media_type_audio().lock().unwrap() = __v; }
-        { let __v = vec![]; *crate::core::vc::voice_recv_patch::__global__candidates_cache().lock().unwrap() = __v; }
+        { let __v = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }; *crate::core::vc::voice_recv_patch::__global__candidates_cache().lock().unwrap() = __v; }
     }
     pub fn test_no_session_passthrough(&mut self) {
         let mut client = _make_client({ None }, { let _ = (()); serde_json::Value::Null });

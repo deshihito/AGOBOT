@@ -5334,7 +5334,7 @@ impl InsiderGameTest {
     }
     pub fn test_citizens_win(&mut self) {
         let mut g = make_game(1);
-        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.1.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_true(__XlatePyVal::Bool((g.guess_topic(citizen, "ねこ".to_string()))), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((g.phase).to_string()), __XlatePyVal::Str(("vote").to_string()), self.__base.long_message, None);
         for p in g.players {
@@ -5344,8 +5344,8 @@ impl InsiderGameTest {
     }
     pub fn test_wrong_vote_insider_wins(&mut self) {
         let mut g = make_game(1);
-        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut other = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider, citizen); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.1.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut other = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider, citizen); __in_t.0.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.1.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.2 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         g.guess_topic(citizen, "ねこ".to_string());
         for p in g.players {
             g.vote(p, other);
@@ -5354,7 +5354,7 @@ impl InsiderGameTest {
     }
     pub fn test_master_cannot_be_voted(&mut self) {
         let mut g = make_game(1);
-        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.1.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         g.guess_topic(citizen, "ねこ".to_string());
         __xlate_assert_false(__XlatePyVal::Bool((g.vote(citizen, ((g.master).unwrap()).as_i64().unwrap()))), self.__base.long_message, None);
     }
@@ -5369,7 +5369,7 @@ impl InsiderGameTest {
     }
     pub fn test_wrong_guess_stays_in_question_phase(&mut self) {
         let mut g = make_game(1);
-        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.1.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_false(__XlatePyVal::Bool((g.guess_topic(citizen, "いぬ".to_string()))), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((g.phase).to_string()), __XlatePyVal::Str(("question").to_string()), self.__base.long_message, None);
     }

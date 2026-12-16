@@ -4342,7 +4342,7 @@ impl PersonAnalysisView {
         let mut snapshot = self.cog.store.guild_snapshot(self.guild_id);
         self._started_at = __str_of(&((snapshot).get("started_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at"))).clone()));
         let mut edges = (snapshot).get("edges").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "edges"))).clone();
-        let mut hours = __get_or(&(snapshot).get("hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hours"))).clone(), self.center_id, serde_json::to_value(&({ let __seq = (vec![0]); let __n = ((24)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() })).unwrap());
+        let mut hours = __get_or(&(snapshot).get("hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hours"))).clone(), &(self.center_id).to_string(), serde_json::to_value(&({ let __seq = (vec![0]); let __n = ((24)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() })).unwrap());
         let (mut result, mut peaks) = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         self._has_center_data = (result.sent || result.received || { let __v = (hours); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|__x| __x));
         let (mut display_name, mut username) = (self._resolve_center()).await;

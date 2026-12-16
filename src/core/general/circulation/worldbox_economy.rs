@@ -1583,7 +1583,7 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
     if (!((op_id.is_string())) || !(!(op_id.as_str().unwrap().to_string()).is_empty())) {
         return { None };
     }
-    if !__data_OP_KINDS().contains(&kind) {
+    if !(kind).as_str().is_some_and(|__s| __data_OP_KINDS().contains(__s)) {
         return { None };
     }
     if !(_is_discord_id(&(discord_id))) {
@@ -1690,7 +1690,7 @@ pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, 
         let mut claim = (__get(&value, "claim")).clone();
         if (claim.is_object()) {
             let mut claimed_at = (__get(&claim, "at")).clone();
-            if (((claimed_at.is_boolean() || claimed_at.is_i64() || claimed_at.is_u64()) || claimed_at.is_f64()) && (now_ms - __xlate_val_to_i64(&claimed_at) as f64) < CLAIM_STALE_SECONDS * 1000.0) {
+            if (((claimed_at.is_boolean() || claimed_at.is_i64() || claimed_at.is_u64()) || claimed_at.is_f64()) && ((now_ms - __xlate_val_to_i64(&claimed_at)) as f64) < CLAIM_STALE_SECONDS * 1000.0) {
                 continue;
             }
         }

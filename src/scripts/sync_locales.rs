@@ -4424,7 +4424,7 @@ pub fn save_json(path: &PathBuf, data: HashMap<String, String>) {
 
 pub async fn sync_target(client: crate::core::general::libretranslate::LibreTranslateClient, source: HashMap<String, String>, target: String, output_dir: &PathBuf, overwrite: bool) -> Option<PathBuf> {
     let mut path = output_dir.join(&format!("{}.json", target));
-    let mut existing = load_json(path);
+    let mut existing = load_json(&(path));
     let mut pending = (source).keys().cloned().collect::<Vec<_>>().into_iter().filter(|key| (overwrite || !existing.contains_key(&key))).map(|key| key).collect::<Vec<_>>();
     if !(!(pending).is_empty()) {
         println!("{}: up to date ({} keys)", target, ((existing).len() as i64));
@@ -4441,8 +4441,8 @@ pub async fn sync_target(client: crate::core::general::libretranslate::LibreTran
         existing.insert(key, translated);
         println!("  [{}/{}] {}", index, ((pending).len() as i64), key);
     }
-    save_json(path, existing);
-    Some((path).clone())
+    save_json(&(path), existing);
+    Some(path)
 }
 
 // UNIMPLEMENTED: function git: return type annotation has no Rust equivalent in v1 (scripts/sync_locales.py:79:0)

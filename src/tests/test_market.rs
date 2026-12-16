@@ -6399,7 +6399,7 @@ impl TradeTest {
         store._state["pool_token"] = serde_json::to_value(&(crate::core::general::market::market::TOTAL_TOKEN_SUPPLY * 0.01)).unwrap();
         { let __v = match &(store.side_halt("buy".to_string(), __XlateDatetime::now(Some(crate::core::general::market::market::__data_JST())))) { Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         store._state["pool_token"] = serde_json::to_value(&(crate::core::general::market::market::TOTAL_TOKEN_SUPPLY)).unwrap();
-        store._state["pool_aga"] = serde_json::to_value(&((((crate::core::general::market::market::POOL_SEED_AGA as f64) * 0.01) as i64))).unwrap();
+        store._state["pool_aga"] = serde_json::to_value(&(((((crate::core::general::market::market::POOL_SEED_AGA) as f64) * 0.01) as i64))).unwrap();
         { let __v = match &(store.side_halt("sell".to_string(), __XlateDatetime::now(Some(crate::core::general::market::market::__data_JST())))) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __td_19.exit();
     }

@@ -3260,7 +3260,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     if !(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()))) {
         return;
     }
-    let mut state = (__get(&(current).get("channels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels"))).clone(), channel.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))).clone();
+    let mut state = (__get(&(current).get("channels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels"))).clone(), (channel.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).as_str().unwrap_or(""))).clone();
     if __xlate_value_compare("is", &state, &{ let _ = (()); serde_json::Value::Null }) {
         return;
     }
@@ -3481,7 +3481,7 @@ impl ShiritoriResidentSettingsView {
             lines.push(format!("{}<#{}> — {} / 現在 {} 連 / 最長 {} 連", mark, channel_id, last, __str_of(&(state).get("chain").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain"))).clone()), __str_of(&(state).get("best").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best"))).clone())));
         }
         let mut ranking = ("").to_string();
-        let mut selected = (__get(&(self.settings).get("channels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels"))).clone(), { let __v = (self.selected_channel_id).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { 0 } })).clone();
+        let mut selected = (__get(&(self.settings).get("channels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels"))).clone(), &({ let __v = (self.selected_channel_id).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { 0 } }).to_string())).clone();
         if __truthy(&({ let __v = (selected).clone(); if __truthy(&(__v)) { (selected).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone() } else { __v } })) {
             let mut top = __xlate_slice_vec(&{ let __v = (selected).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; let __kf = |__xlate_elem: (String, Value)| { let item = __xlate_elem; __xlate_value_unary("-", &(item).1) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(5 as i64), None);
             ranking = format!("{}{}", "\n\n**参加者ランキング（選択中チャンネル）**\n", (top.iter().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x.clone())).collect::<Vec<_>>().iter().cloned().filter_map(|__comp_item| { let (index, (user_id, count)) = __comp_item.clone(); Some(format!("{}. {} — {}回", index, cached_display_name(self.__base.cog.get("bot").cloned().unwrap_or(serde_json::Value::Null), user_id, ()), count)) })).collect::<Vec<_>>().join("\n"));

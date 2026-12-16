@@ -6934,7 +6934,7 @@ impl CastTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((gacha_core.CHARACTERS).iter().map(|__pyv_2| __xlate_py_from_json((__pyv_2))).collect())]), __XlatePyVal::Int(((30)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Set((gacha_core.CHARACTERS.iter().map(|c| ((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_4| __xlate_py_from_json((__pyv_4))).collect()), __xlate_py_set_of(__XlatePyVal::Dict((help_by_id).iter().map(|(__pyk_11, __pyv_12)| (__XlatePyVal::Str((__pyk_11).to_string()), { let __pyt_13 = (__pyv_12); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_13.0).to_string()), __XlatePyVal::Str((&__pyt_13.1).to_string()), __XlatePyVal::Str((&__pyt_13.2).to_string()), __XlatePyVal::Str((&__pyt_13.3).to_string()), __XlatePyVal::Str((&__pyt_13.4).to_string())]) })).collect())), self.__base.long_message, None);
         for character in gacha_core.CHARACTERS {
-            let mut row = (help_by_id).get(&(character).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (character).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()))).clone();
+            let mut row = (help_by_id).get(((character).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (character).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()))).clone();
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(character)), __XlatePyVal::Str(("name").to_string())), __xlate_py_subscript({ let __pyt_16 = (row).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_16.0).to_string()), __XlatePyVal::Str((&__pyt_16.1).to_string()), __XlatePyVal::Str((&__pyt_16.2).to_string()), __XlatePyVal::Str((&__pyt_16.3).to_string()), __XlatePyVal::Str((&__pyt_16.4).to_string())]) }, __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, Some(__str_of(&(character).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())));
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(character)), __XlatePyVal::Str(("faction").to_string())), __xlate_py_subscript({ let __pyt_19 = (row).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_19.0).to_string()), __XlatePyVal::Str((&__pyt_19.1).to_string()), __XlatePyVal::Str((&__pyt_19.2).to_string()), __XlatePyVal::Str((&__pyt_19.3).to_string()), __XlatePyVal::Str((&__pyt_19.4).to_string())]) }, __XlatePyVal::Int(((1)) as i128)), self.__base.long_message, Some(__str_of(&(character).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())));
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(character)), __XlatePyVal::Str(("desc").to_string())), __xlate_py_subscript({ let __pyt_22 = (row).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_22.0).to_string()), __XlatePyVal::Str((&__pyt_22.1).to_string()), __XlatePyVal::Str((&__pyt_22.2).to_string()), __XlatePyVal::Str((&__pyt_22.3).to_string()), __XlatePyVal::Str((&__pyt_22.4).to_string())]) }, __XlatePyVal::Int(((2)) as i128)), self.__base.long_message, Some(__str_of(&(character).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())));
@@ -7122,7 +7122,7 @@ impl PullTest {
         let __td_51 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_51.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()));
-        let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer"));
+        let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer".to_string()));
         let mut message = __xlate_block_on(cog.execute_pull(1, 1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7133,7 +7133,7 @@ impl PullTest {
         let __td_55 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_55.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()));
-        let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer"));
+        let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer".to_string()));
         __xlate_block_on(cog.execute_pull(1, 1));
         let mut message = __xlate_block_on(cog.execute_pull(1, 1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7145,7 +7145,7 @@ impl PullTest {
         let __td_67 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_67.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect()));
-        let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer"));
+        let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer".to_string()));
         let mut message = __xlate_block_on(cog.execute_pull(1, 1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7167,11 +7167,11 @@ impl PullTest {
         let __td_69 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_69.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()));
-        let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer"));
+        let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer".to_string()));
         let mut shared = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
         shared.imprison("1".to_string(), 30.0, 0.0, "".to_string(), { None });
         let mut original = crate::core::game::hub::prison::__global__shared_store().lock().unwrap().clone();
-        { let __v = shared; *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
+        { let __v = Some(shared); *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (message) escape into enclosing scope (tests/test_gacha.py:193:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_72) => __xlate_py_from_json((__pyv_72)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __XlatePyVal::Int(((10000)) as i128), self.__base.long_message, None);

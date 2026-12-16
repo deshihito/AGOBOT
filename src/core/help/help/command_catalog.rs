@@ -2734,7 +2734,7 @@ pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
 
 pub fn _slash_root(command: Command) -> Command {
     let mut root = command;
-    while getattr(root, "parent", ()).is_some() {
+    while { let _ = (getattr(root, "parent", ())); false } {
         root = root.parent;
     }
     root
@@ -2761,7 +2761,7 @@ pub fn _slash_entry(command: Command) -> Value {
     let mut permissions: Vec<String> = _flag_names(root.default_permissions);
     let mut guild_only = getattr(root, "guild_only", false);
     let mut contexts = getattr(root, "allowed_contexts", ());
-    if (contexts.is_some() && contexts.guild && !((contexts.dm_channel || contexts.private_channel))) {
+    if ({ let _ = (contexts); false } && contexts.guild && !((contexts.dm_channel || contexts.private_channel))) {
         guild_only = true;
     }
     let mut node = command;
@@ -2832,7 +2832,7 @@ pub fn _apply_meta(entry: &Value, meta: &Value) -> Value {
     }
     let mut option_notes = { let __v = (__get(&meta, "options")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
     for option in { let __v = ((entry).get("options").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "options"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-        if __truthy(&({ let __v = (!(__truthy(&((option).get("description").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "description"))).clone())))).clone(); if __v { (__get(&option_notes, (option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if __truthy(&({ let __v = (!(__truthy(&((option).get("description").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "description"))).clone())))).clone(); if __v { (__get(&option_notes, ((option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).as_str().unwrap_or(""))).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
             option["description"] = serde_json::to_value(&((option_notes).get(((option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()))).clone())).unwrap();
         }
     }

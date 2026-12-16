@@ -2996,7 +2996,7 @@ impl TTSCog {
             // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/vc/tts.py:316:12)
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         }
-        if audio.is_none() {
+        if { let _ = (audio); true } {
             __xlate_raise("TTSError|Exception|Exception", format!("{}", "音声ファイルを取得できませんでした。"));
         }
         let (mut fd, mut path) = __xlate_mkstemp(Some(".mp3"), Some("tts_"), None, false);

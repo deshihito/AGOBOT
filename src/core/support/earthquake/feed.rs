@@ -1886,7 +1886,7 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
                 }
             }
         }
-        if (when.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"()\")) is unsupported") > keep) {
+        if ({ let _ = (when); false } && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"()\")) is unsupported") > keep) {
             continue;
         }
         result[key] = serde_json::to_value(&(value)).unwrap();
@@ -1904,7 +1904,7 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
     }
     let mut top_scale = (by_scale).keys().cloned().collect::<Vec<_>>().into_iter().reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
     let mut groups: Vec<(i64, Vec<String>, i64)> = Vec::<(i64, Vec<String>, i64)>::new();
-    for scale in { let mut __v = by_scale.clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+    for scale in { let mut __v = by_scale.keys().cloned().collect::<Vec<_>>(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
         let mut members = (by_scale).get(&scale).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", scale))).clone();
         let mut names: Vec<String> = Vec::<String>::new();
         let mut seen: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };

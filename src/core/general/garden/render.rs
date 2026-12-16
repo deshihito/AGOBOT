@@ -2644,7 +2644,7 @@ pub fn _draw_seed(draw: __XlateImageDraw, cx: f64) {
 pub fn _draw_sprout(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom) {
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     for side in { let __t = ((-1, 1)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-        let mut tip_x = cx + (side * 16 as f64);
+        let mut tip_x = cx + ((side * 16) as f64);
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
@@ -2656,15 +2656,15 @@ pub fn _draw_grass(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, mature: 
         let mut bx = cx + rng.uniform((-46 as f64), (46 as f64));
         let mut height = if mature { rng.uniform((64 as f64), (108 as f64)) } else { rng.uniform((34 as f64), (62 as f64)) };
         let mut lean = rng.uniform((-16 as f64), (16 as f64));
-        let (mut mid_x, mut mid_y) = (bx + lean * 0.4, (SOIL_Y as f64) - height * 0.55);
-        let (mut tip_x, mut tip_y) = (bx + lean, (SOIL_Y as f64) - height);
+        let (mut mid_x, mut mid_y) = (bx + lean * 0.4, ((SOIL_Y) as f64) - height * 0.55);
+        let (mut tip_x, mut tip_y) = (bx + lean, ((SOIL_Y) as f64) - height);
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     }
     if mature {
         for _ in 0..3 {
             let mut fx = cx + rng.uniform((-40 as f64), (40 as f64));
-            let mut fy = (SOIL_Y as f64) - rng.uniform((74 as f64), (104 as f64));
+            let mut fy = ((SOIL_Y) as f64) - rng.uniform((74 as f64), (104 as f64));
             todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         }
@@ -2678,7 +2678,7 @@ pub fn _draw_tree(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, mature: b
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
     let mut r = if mature { 52 } else { 34 };
     let mut cy = top_y - r + 14;
-    let mut offsets = vec![((-r as f64) * 0.7, 6.0), ((r as f64) * 0.7, 6.0), (0.0, (-r as f64) * 0.55), ((-r as f64) * 0.35, (-r as f64) * 0.2), ((r as f64) * 0.35, (-r as f64) * 0.2)];
+    let mut offsets = vec![(((-r) as f64) * 0.7, 6.0), (((r) as f64) * 0.7, 6.0), (0.0, ((-r) as f64) * 0.55), (((-r) as f64) * 0.35, ((-r) as f64) * 0.2), (((r) as f64) * 0.35, ((-r) as f64) * 0.2)];
     for (i, (ox, oy)) in offsets.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         let mut color = if __pymod(i, 2) == 0 { _LEAF } else { _LEAF_DARK };
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
@@ -2687,8 +2687,8 @@ pub fn _draw_tree(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, mature: b
     if fruit {
         for _ in 0..6 {
             let mut ang = rng.uniform(0, math.tau);
-            let mut rad = rng.uniform((6 as f64), (r as f64) * 0.8);
-            let (mut fx, mut fy) = (cx + (ang as f64).cos() * rad, (cy as f64) + (ang as f64).sin() * rad * 0.8);
+            let mut rad = rng.uniform((6 as f64), ((r) as f64) * 0.8);
+            let (mut fx, mut fy) = (cx + (ang as f64).cos() * rad, ((cy) as f64) + (ang as f64).sin() * rad * 0.8);
             todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         }
@@ -2699,7 +2699,7 @@ pub fn _bonsai_trunk_points(r#trait: String, cx: f64, base_y: f64, height: f64) 
     let mut steps = 24;
     let mut points = vec![];
     for i in 0..steps + 1 {
-        let mut t = __truediv((i as f64), (steps as f64));
+        let mut t = __truediv(((i) as f64), ((steps) as f64));
         let mut y = base_y - height * t;
         if r#trait.as_str() == "斜幹" {
             let mut x = cx + 34.0 * t;
@@ -2730,7 +2730,7 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
         todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
         let mut pads = if status.stage == crate::core::general::garden::garden::STAGE_SPROUT { 1 } else { 2 };
         for i in 0..pads {
-            let mut ox = ((i as f64) - __truediv((pads - 1 as f64), 2.0)) * 30.0;
+            let mut ox = (((i) as f64) - __truediv(((pads - 1) as f64), 2.0)) * 30.0;
             todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         }
         return;
@@ -2740,12 +2740,12 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
     let mut height = 92;
     let mut points = _bonsai_trunk_points({ let __v = (status.r#trait).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "直幹".to_string() } }, cx, ((SOIL_Y - 2) as f64), ((height) as f64));
     for i in 0..((points).len() as i64) - 1 {
-        let mut w = std::cmp::max(3, (((width as f64) * (1.0 - __truediv((i as f64), (((points).len() as i64) as f64))) + 3.0) as i64));
+        let mut w = std::cmp::max(3, ((((width) as f64) * (1.0 - __truediv(((i) as f64), ((((points).len() as i64)) as f64))) + 3.0) as i64));
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     }
     let mut pads = 2 + 4 - band_index;
     let mut pad_r = 20 + (4 - band_index) * 3;
-    let mut anchors = __xlate_slice_vec(&{ let __t = ((0.45, 0.65, 0.82, 0.93, 1.0)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|f| __xlate_index(&(points), std::cmp::min(((points).len() as i64) - 1, (((((points).len() as i64) as f64) * f) as i64)) as i64)).collect::<Vec<_>>(), None, Some(pads as i64), None);
+    let mut anchors = __xlate_slice_vec(&{ let __t = ((0.45, 0.65, 0.82, 0.93, 1.0)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|f| __xlate_index(&(points), std::cmp::min(((points).len() as i64) - 1, ((((((points).len() as i64)) as f64) * f) as i64)) as i64)).collect::<Vec<_>>(), None, Some(pads as i64), None);
     anchors.extend(vec![((__xlate_index(&(points), -1 as i64)).0, (__xlate_index(&(points), -1 as i64)).1)]);
     let mut seen: Vec<(f64, f64)> = Vec::<(f64, f64)>::new();
     for (ax, ay) in anchors {

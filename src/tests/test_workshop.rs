@@ -7523,7 +7523,7 @@ impl StreakTest {
         for day in 0..6 {
             result = store.claim_production("1".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(day, 0, 0, 0, 0, 4, 0)))), 1.0);
         }
-        if !(result.is_some()) { __xlate_raise("AssertionError", String::new()); }
+        if !({ let _ = (result); false }) { __xlate_raise("AssertionError", String::new()); }
         __xlate_assert_eq(__xlate_py_subscript({ let _ = (result); __XlatePyVal::Null }, __XlatePyVal::Str(("streak_days").to_string())), __XlatePyVal::Int(((6)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript({ let _ = (result); __XlatePyVal::Null }, __XlatePyVal::Str(("bonus_rate").to_string())), __XlatePyVal::Float((0.25)), self.__base.long_message, None);
         let mut total_items = result["items"].values().into_iter().sum::<i64>();
@@ -7703,7 +7703,7 @@ impl DurabilityTest {
         }
         __xlate_assert_eq(__XlatePyVal::Int(((settled)) as i128), __xlate_py_from_json(&(lifespan)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((store.machines("1".to_string())).iter().map(|__pyv_43| __xlate_py_from_json((__pyv_43))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        if !(result.is_some()) { __xlate_raise("AssertionError", String::new()); }
+        if !({ let _ = (result); false }) { __xlate_raise("AssertionError", String::new()); }
         __xlate_assert_eq(__xlate_py_subscript({ let _ = (result); __XlatePyVal::Null }, __XlatePyVal::Str(("exhausted").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Str(("small").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.total_pending("1".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(365, 0, 0, 0, 0, 0, 0)))), 1.0))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.commission_slots("1".to_string()))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -7736,7 +7736,7 @@ impl DurabilityTest {
             result = store.claim_production("1".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(day, 0, 0, 0, 0, 4, 0)))), 1.0);
             total_cycles += result["cycles"];
         }
-        if !(result.is_some()) { __xlate_raise("AssertionError", String::new()); }
+        if !({ let _ = (result); false }) { __xlate_raise("AssertionError", String::new()); }
         __xlate_assert_cmp(__xlate_py_builtin("sum", vec![__xlate_py_method(__xlate_py_subscript({ let _ = (result); __XlatePyVal::Null }, __XlatePyVal::Str(("items").to_string())), "values", vec![])]), __xlate_py_subscript({ let _ = (result); __XlatePyVal::Null }, __XlatePyVal::Str(("cycles").to_string())), "greater", self.__base.long_message, None);
         let mut lifespan = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS()).get("small").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small"))).clone()).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone();
         let mut remaining = store.machines("1".to_string()).iter().map(|m| (m).get("cycles_left").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycles_left"))).clone()).sum::<i64>();

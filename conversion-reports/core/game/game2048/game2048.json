@@ -2,8 +2,8 @@
   "source": "core/game/game2048/game2048.py",
   "from": "python",
   "to": "rust",
-  "total": 334,
-  "full": 310,
+  "total": 332,
+  "full": 308,
   "partial": 23,
   "unsupported": [
     {

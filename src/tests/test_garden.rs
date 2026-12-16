@@ -7424,8 +7424,8 @@ impl GrowthStageTest {
     pub fn test_grass_stages(&mut self) {
         let mut plant = crate::core::general::garden::garden::new_plant("grass".to_string(), T0, { None });
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::garden::garden::stage_of(&(plant), T0)).to_string()), __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_SEED).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::garden::garden::stage_of(&(plant), T0 + ((0.12 * 12.0 * (HOUR as f64)) as i64))).to_string()), __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_SPROUT).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::garden::garden::stage_of(&(plant), T0 + ((0.45 * 12.0 * (HOUR as f64)) as i64))).to_string()), __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_GROWING).to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::garden::garden::stage_of(&(plant), T0 + ((0.12 * 12.0 * ((HOUR) as f64)) as i64))).to_string()), __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_SPROUT).to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::garden::garden::stage_of(&(plant), T0 + ((0.45 * 12.0 * ((HOUR) as f64)) as i64))).to_string()), __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_GROWING).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::garden::garden::stage_of(&(plant), T0 + 12 * HOUR - 1)).to_string()), __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_GROWING).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::garden::garden::stage_of(&(plant), T0 + 12 * HOUR)).to_string()), __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_MATURE).to_string()), self.__base.long_message, None);
     }

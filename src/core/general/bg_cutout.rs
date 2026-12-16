@@ -3525,7 +3525,7 @@ pub const BG_CUTOUT_POLL_SECONDS: f64 = 30.0;
 
 pub fn __data_BG_CUTOUT_RESULT_TTL_SECONDS() -> f64 {
     static DATA: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
-    *DATA.get_or_init(|| (__data_BG_CUTOUT_TTL_SECONDS() as f64) + 300.0)
+    *DATA.get_or_init(|| ((__data_BG_CUTOUT_TTL_SECONDS()) as f64) + 300.0)
 }
 
 pub const BG_CUTOUT_RESULTS_NAMESPACE: &str = "bgcut_results";
@@ -3545,12 +3545,12 @@ pub fn __global__kv_factory() -> &'static std::sync::Mutex<()> {
 
 pub fn _fmt_bytes(n: i64) -> String {
     if n >= 1024 * 1024 {
-        return format!("{} MB", __xlate_pyformat_f64(__truediv((n as f64), (1024 * 1024 as f64)), ".1f"));
+        return format!("{} MB", __xlate_pyformat_f64(__truediv(((n) as f64), ((1024 * 1024) as f64)), ".1f"));
     }
     if n >= 10 * 1024 {
-        return format!("{} KB", __xlate_pyformat_f64(__truediv((n as f64), 1024.0), ".0f"));
+        return format!("{} KB", __xlate_pyformat_f64(__truediv(((n) as f64), 1024.0), ".0f"));
     }
-    format!("{} KB", __xlate_pyformat_f64(__truediv((n as f64), 1024.0), ".1f"))
+    format!("{} KB", __xlate_pyformat_f64(__truediv(((n) as f64), 1024.0), ".1f"))
 }
 
 pub fn bgcut_result_text(meta: &Value) -> String {
@@ -3714,7 +3714,7 @@ pub fn bgcut_result_post_plan(records: &Value, now: f64) -> (Vec<(String, Value)
         }
         posts.push({ let __t = ((key, record)); (__str_of(&(__t.0)), __t.1) });
     }
-    posts.sort_by_cached_key(|item| __xlate_val_to_f64(&(((*item)).1).get("created_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at"))).clone()));
+    posts.sort_by_cached_key(|item| { let __k: f64 = __xlate_val_to_f64(&(((*item)).1).get("created_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at"))).clone()); let __k = if __k == 0.0 { 0.0f64 } else { __k }; let __b = __k.to_bits(); if (__b >> 63) != 0 { !__b } else { __b ^ (1u64 << 63) } });
     (posts, discards)
 }
 

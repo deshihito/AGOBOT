@@ -1114,7 +1114,7 @@ impl std::fmt::Display for VoiceTriggerError {
 }
 
 pub fn _get_encodec_model() {
-    if __global__ENCODEC_MODEL().lock().unwrap().clone().is_none() {
+    if { let _ = (__global__ENCODEC_MODEL().lock().unwrap().clone()); true } {
         if !(VOICE_TRIGGER_AVAILABLE) {
             __xlate_raise("VoiceTriggerError|Exception|Exception", format!("{}", "EnCodec が利用できません。"));
         }

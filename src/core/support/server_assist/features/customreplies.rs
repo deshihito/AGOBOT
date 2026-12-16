@@ -4425,7 +4425,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     }
     let mut key = format!("{}:{}:{}", __str_of(&guild.get("id").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&author.get("id").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap())), __str_of(&(reply.clone().unwrap()).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()));
     let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
-    if now - __global__last_sent().lock().unwrap().clone().get(&key).cloned().unwrap_or(0.0) < (COOLDOWN_SECONDS as f64) {
+    if now - __global__last_sent().lock().unwrap().clone().get(&key).cloned().unwrap_or(0.0) < ((COOLDOWN_SECONDS) as f64) {
         return;
     }
     { let __k = key; let __v = now; __global__last_sent().lock().unwrap().insert(__k, __v); }

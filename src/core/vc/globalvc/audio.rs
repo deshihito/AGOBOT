@@ -331,7 +331,7 @@ pub fn _request_playback(mut vc: VoiceRecvClient) {
     }
     vc._gvc_last_kick = now;
     let mut r#loop = getattr(vc, "loop", ());
-    if r#loop.is_none() {
+    if { let _ = (r#loop); true } {
         return;
     }
     {

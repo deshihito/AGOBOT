@@ -150,7 +150,7 @@ pub fn __data_BYTES_PER_SECOND() -> i64 {
 
 pub fn __data_MIN_SAVE_BYTES() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    *DATA.get_or_init(|| ((0.2 * (__data_BYTES_PER_SECOND() as f64)) as i64))
+    *DATA.get_or_init(|| ((0.2 * ((__data_BYTES_PER_SECOND()) as f64)) as i64))
 }
 
 pub const STATUS_UPDATE_INTERVAL: f64 = 5.0;

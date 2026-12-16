@@ -2490,7 +2490,7 @@ pub fn _version_of(card: PersonCard, avatars: &Value) -> String {
     let mut h = __XlateHash::new("sha1", b"");
     h.update(&format!("{:?}", (card.name, card.username, card.user_id, card.cluster_label, card.cluster_size, card.received, card.sent, card.pagerank, card.betweenness, card.hours.iter().cloned().collect::<Vec<_>>(), card.peaks.iter().cloned().collect::<Vec<_>>(), card.partners.iter().cloned().map(|p| (p.name, p.user_id, p.sent, p.received)).collect::<Vec<_>>())).as_bytes().to_vec());
     for user_id in { let __v = avatars.clone(); let __rev = false; let __kf = |__xlate_elem: Value| __str_of(&__xlate_elem); let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() } {
-        let mut data = (__get(&avatars, user_id)).clone();
+        let mut data = (__get(&avatars, (user_id).as_str().unwrap_or(""))).clone();
         if __truthy(&(data)) {
             h.update(&__XlateHash::new("sha1", &data).digest());
         }
@@ -2575,7 +2575,7 @@ pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, mut y: i64) -> i64 
     let mut chart_x0 = MARGIN + 4;
     let mut chart_w = BOARD_W - MARGIN * 2 - 8;
     let mut bar_area_h = HISTOGRAM_H - 34;
-    let mut slot = __truediv((chart_w as f64), 24.0);
+    let mut slot = __truediv(((chart_w) as f64), 24.0);
     let mut bar_w = std::cmp::max(6, ((slot * 0.58) as i64));
     let mut baseline = y + bar_area_h;
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
@@ -2584,15 +2584,15 @@ pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, mut y: i64) -> i64 
         if (count <= 0 || peak_value <= 0) {
             continue;
         }
-        let mut bar_h = std::cmp::max(4, ((__truediv((bar_area_h * count as f64), (peak_value as f64))) as i64));
-        let mut x0 = (((chart_x0 as f64) + (hour as f64) * slot + __truediv(slot - (bar_w as f64), 2.0)) as i64);
+        let mut bar_h = std::cmp::max(4, ((__truediv(((bar_area_h * count) as f64), ((peak_value) as f64))) as i64));
+        let mut x0 = ((((chart_x0) as f64) + ((hour) as f64) * slot + __truediv(slot - ((bar_w) as f64), 2.0)) as i64);
         let mut color = if peak_hours.contains(&hour) { serde_json::to_value(&(_darken(__data_ACCENT(), 0.8))).unwrap() } else { serde_json::to_value(&(__data_ACCENT())).unwrap() };
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     }
     let mut axis_font = _font(20);
     for hour in { let __t = ((0, 6, 12, 18, 23)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
         let mut label = format!("{}時", hour);
-        let mut x = (chart_x0 as f64) + (hour as f64) * slot + __truediv(slot, 2.0);
+        let mut x = ((chart_x0) as f64) + ((hour) as f64) * slot + __truediv(slot, 2.0);
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     }
     baseline + 34

@@ -328,7 +328,7 @@ impl RestoreMixin {
         if __truthy(&(__get(&snapshot, "text_channel_id"))) {
             text_channel = self.bot.get_channel((snapshot).get("text_channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text_channel_id"))).clone());
         }
-        if text_channel.is_none() {
+        if { let _ = (text_channel); true } {
             __data_logger().info(&format!("guild {}: 告知先のテキストチャンネルが見つからないため録音を再開しません", guild_id));
             return false;
         }

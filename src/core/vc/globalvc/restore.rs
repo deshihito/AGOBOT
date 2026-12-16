@@ -1696,7 +1696,7 @@ impl RestoreMixin {
             return false;
         }
         let mut room_name = (__get(&info, "room_name")).clone();
-        if (!(__truthy(&(room_name))) || !crate::core::vc::globalvc::rooms::__global_ROOMS().lock().unwrap().clone().contains_key(&room_name)) {
+        if (!(__truthy(&(room_name))) || !(room_name).as_str().is_some_and(|__s| crate::core::vc::globalvc::rooms::__global_ROOMS().lock().unwrap().clone().contains_key(__s))) {
             __data_logger().info(&format!("グローバルVC: guild {} のルーム {} は存在しないため復旧しません", guild_id, __str_of(&(room_name))));
             return false;
         }
@@ -1704,7 +1704,7 @@ impl RestoreMixin {
         if __truthy(&(__get(&info, "voice_channel_id"))) {
             channel = guild.get_channel((info).get("voice_channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "voice_channel_id"))).clone());
         }
-        if channel.is_none() {
+        if { let _ = (channel); true } {
             __data_logger().info(&format!("グローバルVC: guild {} の復旧先 VC が見つからないため復旧しません", guild_id));
             return false;
         }
@@ -1723,7 +1723,7 @@ impl RestoreMixin {
             let mut get_member = getattr(guild, "get_member", ());
             user = if { let _ = &get_member; false } { get_member(user_id) } else { () };
         }
-        if user.is_none() {
+        if { let _ = (user); true } {
             user = __XlateNamespace::new(vec![("id".to_string(), { let __v = (user_id).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }), ("name".to_string(), { let __v = (__get(&info, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } }), ("display_name".to_string(), { let __v = (__get(&info, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } })]);
         }
         {

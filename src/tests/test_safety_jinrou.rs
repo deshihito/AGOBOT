@@ -8745,7 +8745,7 @@ impl SnapshotRoundtripTest {
     }
     pub fn _reset_singleton() {
         let __lock_0 = { let __l = (crate::core::game::hub::game_restore::__data__store_lock()).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
-        { let __v = (); *crate::core::game::hub::game_restore::__global__store().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::game::hub::game_restore::__global__store().lock().unwrap() = __v; }
         drop(__lock_0);
     }
     pub fn test_jinrou_in_game_ids(&mut self) {

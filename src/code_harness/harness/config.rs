@@ -1416,7 +1416,7 @@ pub fn config_path(explicit: Option<String>) -> PathBuf {
     if (env).as_ref().is_some_and(|__x| !__x.is_empty()) {
         return std::path::PathBuf::from(env.clone().unwrap());
     }
-    __truediv((Path.cwd() as f64), ("ago-harness.config.json" as f64))
+    __truediv(((Path.cwd()) as f64), (("ago-harness.config.json") as f64))
 }
 
 pub fn load_config(explicit: Option<String>) -> (HarnessConfig, PathBuf) {

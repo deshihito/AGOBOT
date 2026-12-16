@@ -3708,7 +3708,7 @@ pub fn channel_list_text(channel_ids: Vec<i64>, limit: i64) -> String {
         }
         best = candidate;
     }
-    if best.is_some() {
+    if { let _ = (best); false } {
         return best;
     }
     format!("{}件のチャンネル", ((ids).len() as i64))

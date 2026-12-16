@@ -1940,7 +1940,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
     if !(!(image_parts).is_empty()) {
         return serde_json::to_value(&(text_content)).unwrap();
     }
-    { let mut __star_8: Vec<serde_json::Value> = Vec::new(); __star_8.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&(text_content)).unwrap())].into_iter().collect())); __star_8.extend(image_parts.iter().cloned()); __star_8 }
+    serde_json::Value::Array({ let mut __star_8: Vec<serde_json::Value> = Vec::new(); __star_8.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&(text_content)).unwrap())].into_iter().collect())); __star_8.extend(image_parts.iter().cloned()); __star_8 })
 }
 
 fn main() {}

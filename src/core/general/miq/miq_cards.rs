@@ -1359,7 +1359,7 @@ pub fn render_miq_card_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut img = __XlateImage::new("RGB", (W), (H), __XlatePilColor::Tuple(vec![(26), (10), (46)]));
     let mut bd = __XlateImageDraw { img: (img).clone() };
     for yy in 0..H {
-        (bd).line(&vec![((0), (yy)), ((W), (yy))], __XlatePilColor::Tuple(_miq_mix((30, 12, 54), (16, 6, 30), __truediv((yy as f64), (std::cmp::max(1, H - 1) as f64)))));
+        (bd).line(&vec![((0), (yy)), ((W), (yy))], __XlatePilColor::Tuple(_miq_mix((30, 12, 54), (16, 6, 30), __truediv(((yy) as f64), ((std::cmp::max(1, H - 1)) as f64)))));
     }
     let mut sparkle_layer = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     let mut sd = __XlateImageDraw { img: (sparkle_layer).clone() };
@@ -1376,10 +1376,10 @@ pub fn render_miq_card_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut gstops = _MIQ_CARD_FRAME_STOPS.iter().find(|(__k, _)| *__k == frame_key).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", frame_key)));
     let mut gdraw = __XlateImageDraw { img: (grad).clone() };
     for gx in 0..cw {
-        let mut t = __truediv((gx as f64), (std::cmp::max(1, cw - 1) as f64));
-        let mut pos = t * ((((gstops).len() as i64) - 1 as f64));
+        let mut t = __truediv(((gx) as f64), ((std::cmp::max(1, cw - 1)) as f64));
+        let mut pos = t * (((((gstops).len() as i64) - 1) as f64));
         let mut i0 = std::cmp::min(((gstops).len() as i64) - 2, ((pos) as i64));
-        (gdraw).line(&vec![((gx), (0)), ((gx), (ch))], __XlatePilColor::Tuple(_miq_mix(gstops.iter().find(|(__k, _)| *__k == i0).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", i0))), gstops.iter().find(|(__k, _)| *__k == i0 + 1).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", i0 + 1))), pos - (i0 as f64))));
+        (gdraw).line(&vec![((gx), (0)), ((gx), (ch))], __XlatePilColor::Tuple(_miq_mix(gstops.iter().find(|(__k, _)| *__k == i0).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", i0))), gstops.iter().find(|(__k, _)| *__k == i0 + 1).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", i0 + 1))), pos - ((i0) as f64))));
     }
     let mut cmask = __XlateImage::new("L", (cw), (ch), __XlatePilColor::Int(0));
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
@@ -1460,7 +1460,7 @@ pub fn render_miq_neon_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut img = __XlateImage::new("RGB", (W), (H), __XlatePilColor::Tuple(vec![(8), (4), (16)]));
     let mut bd = __XlateImageDraw { img: (img).clone() };
     for yy in 0..H {
-        (bd).line(&vec![((0), (yy)), ((W), (yy))], __XlatePilColor::Tuple(_miq_mix((10, 5, 20), (30, 7, 42), __truediv((yy as f64), (std::cmp::max(1, H - 1) as f64)))));
+        (bd).line(&vec![((0), (yy)), ((W), (yy))], __XlatePilColor::Tuple(_miq_mix((10, 5, 20), (30, 7, 42), __truediv(((yy) as f64), ((std::cmp::max(1, H - 1)) as f64)))));
     }
     let mut d = __XlateImageDraw { img: (img).clone() };
     let (mut ccx, mut ccy, mut r) = (884, 330, 186);
@@ -1506,7 +1506,7 @@ pub fn render_miq_dark_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
         if yy < 260 {
             continue;
         }
-        let mut alpha = ((__truediv((238 * (yy - 260) as f64), (std::cmp::max(1, H - 260) as f64))) as i64);
+        let mut alpha = ((__truediv(((238 * (yy - 260)) as f64), ((std::cmp::max(1, H - 260)) as f64))) as i64);
         (shd).line(&vec![((0), (yy)), ((W), (yy))], __XlatePilColor::Tuple(vec![(0), (0), (0), (alpha)]));
     }
     img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
@@ -1582,7 +1582,7 @@ pub fn render_miq_pastel_png(avatar_bytes: Option<Vec<u8>>, text: String, name: 
     let mut bd = __XlateImageDraw { img: (img).clone() };
     let mut stops = vec![(253, 216, 233), (216, 206, 245), (188, 226, 250)];
     for gx in 0..W {
-        let mut t = __truediv((gx as f64), (std::cmp::max(1, W - 1) as f64));
+        let mut t = __truediv(((gx) as f64), ((std::cmp::max(1, W - 1)) as f64));
         let mut c: Vec<i64> = Vec::new();
         if t < 0.5 {
             c = _miq_mix(__xlate_index(&(stops), 0 as i64), __xlate_index(&(stops), 1 as i64), t * 2.0);
@@ -1615,7 +1615,7 @@ pub fn render_miq_pastel_png(avatar_bytes: Option<Vec<u8>>, text: String, name: 
     let mut name_font = _miq_load_font(font_path, 24);
     let mut pill_name = _miq_truncate_units(d, shown_name, font_path, 24, 300, true);
     let mut tw = _miq_units_width(d, pill_name, font_path, 24);
-    let mut pill = vec![(ccx as f64) - __truediv(tw, 2.0) - 26.0, 506.0, (ccx as f64) + __truediv(tw, 2.0) + 26.0, 552.0];
+    let mut pill = vec![((ccx) as f64) - __truediv(tw, 2.0) - 26.0, 506.0, ((ccx) as f64) + __truediv(tw, 2.0) + 26.0, 552.0];
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     _miq_draw_name_units(img, d, ccx, 529, pill_name, 24, font_path, (238, 108, 160), "mm", 0);
     if !(shown_user).is_empty() {
@@ -1845,7 +1845,7 @@ pub fn render_miq_glass_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     while true {
         let mut chain = _miq_fallback_fonts(font_path, size);
         let mut lines = _miq_glass_wrap(d, shown_text, chain, size, emoji_path, ((body_w) as f64));
-        let mut lh = (((size as f64) * 1.42) as i64);
+        let mut lh = ((((size) as f64) * 1.42) as i64);
         if (((lines).len() as i64) * lh <= body_h || size <= 24) {
             break;
         }
