@@ -6703,7 +6703,7 @@ impl Round4RegistrationTest {
     }
     pub fn test_total_47_games(&mut self) {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List(((GAME_ORDER)).iter().map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string())).collect())]), __XlatePyVal::Int(((48)) as i128), self.__base.long_message, None);
-        for game in (Round4RegistrationTest::__classvar_NEW()).iter().cloned().chain((Round4RegistrationTest::__classvar_NEW_R5()).iter().cloned()).collect::<Vec<_>>() {
+        for game in (Round4RegistrationTest::__classvar_NEW()).iter().cloned().chain((Round4RegistrationTest::__classvar_NEW_R5()).iter().cloned()).collect::<Vec<_>>().iter().cloned() {
             __xlate_assert_in(__XlatePyVal::Str((game).to_string()), __XlatePyVal::List(((GAME_ORDER)).iter().map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string())).collect()), self.__base.long_message, None);
             __xlate_assert_in(__XlatePyVal::Str((game).to_string()), __xlate_py_from_json(&(crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone())), self.__base.long_message, None);
         }

@@ -2587,7 +2587,7 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
         raw = serde_json::Value::Array(Vec::new());
     }
     let mut models: Vec<Value> = Vec::new();
-    for item in if (raw.is_array()) { raw.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } {
+    for item in if (raw.is_array()) { raw.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } }.iter().cloned() {
         if !((item.is_object())) {
             continue;
         }
@@ -2720,7 +2720,7 @@ pub async fn model_choices() -> Vec<HashMap<String, String>> {
 
 pub fn model_name(model_id: Option<String>) -> String {
     let mut bare = { let __s = &{ let __v = (model_id).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }; __s.strip_prefix(&PREFIX).unwrap_or(__s).to_string() };
-    for model in __global__models_cache().lock().unwrap().clone() {
+    for model in __global__models_cache().lock().unwrap().clone().iter().cloned() {
         if __xlate_value_compare("==", &(model).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone(), &serde_json::to_value(&(bare)).unwrap()) {
             return __str_of(&(model).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone());
         }

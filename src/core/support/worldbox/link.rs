@@ -1719,7 +1719,7 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
 
 pub fn global_reuse_channel_id(guild_channel_ids: Vec<i64>, global_channel_ids: Option<HashSet<Value>>) -> Option<i64> {
     let mut global_set = ({ let __v = (global_channel_ids).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { { let _ = (()); None } } }).as_ref().expect("NoneType is not iterable").iter().cloned().map(|cid| __str_of(&cid)).collect::<std::collections::HashSet<_>>();
-    for channel_id in guild_channel_ids {
+    for channel_id in guild_channel_ids.iter().cloned() {
         if global_set.contains(&format!("{}", channel_id)) {
             return Some(((channel_id) as i64));
         }

@@ -1207,7 +1207,7 @@ pub fn generate(rng: __XlateRandom, difficulty: String) -> (Vec<Vec<i64>>, Vec<V
     let mut cells = { let mut __out: Vec<_> = Vec::new(); for r in (0..SIZE).collect::<Vec<i64>>().iter() { for c in (0..SIZE).collect::<Vec<i64>>().iter() { __out.push(((*r), (*c))); }} __out };
     rng.shuffle(&mut cells);
     let mut removed = 0;
-    for (r, c) in cells {
+    for (r, c) in cells.iter().cloned() {
         if removed >= target {
             break;
         }

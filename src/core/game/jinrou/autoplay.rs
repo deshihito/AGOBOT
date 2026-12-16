@@ -1964,7 +1964,7 @@ impl AutoplayMixin {
                         }
                     }
                 }
-                for pid in alive_ids {
+                for pid in alive_ids.iter().cloned() {
                     if crate::core::game::jinrou::ai_fill::is_ai(game, pid) {
                         continue;
                     }
@@ -2031,7 +2031,7 @@ impl AutoplayMixin {
             let mut __try_ret_9: Option<()> = None;
             let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
-                for p in { let __v = &((game).as_ref().and_then(|__v| __v.get("alive_players")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
+                for p in { let __v = &((game).as_ref().and_then(|__v| __v.get("alive_players")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().cloned() {
                     if crate::core::game::jinrou::ai_fill::is_ai(game, p.get("id").cloned().unwrap_or(serde_json::Value::Null)) {
                         continue;
                     }
@@ -2040,7 +2040,7 @@ impl AutoplayMixin {
                     }
                     let mut legal = { let __v = &((game).as_ref().and_then(|__v| __v.get("alive_players")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|t| __xlate_value_compare("!=", &t.get("id").cloned().unwrap_or(serde_json::Value::Null), &p.get("id").cloned().unwrap_or(serde_json::Value::Null))).map(|t| t.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>();
                     let mut names = serde_json::Value::Object(vec![].into_iter().collect());
-                    for t in legal {
+                    for t in legal.iter().cloned() {
                         let mut n = self._member_name(game, t);
                         names[__str_of(&t)] = serde_json::to_value(&(if !names.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().contains(&(serde_json::to_value(&(n)).unwrap())) { n } else { format!("{} ({})", n, __str_of(&t)) })).unwrap();
                     }

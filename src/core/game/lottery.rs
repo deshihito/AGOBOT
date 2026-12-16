@@ -2408,7 +2408,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
     if !((raw.is_array())) {
         return history;
     }
-    for entry in raw.as_array().unwrap().clone() {
+    for entry in raw.as_array().unwrap().clone().iter().cloned() {
         if !((entry.is_object())) {
             continue;
         }

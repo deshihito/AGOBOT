@@ -4753,7 +4753,7 @@ impl MendouGameTest {
     pub fn test_deck_composition_and_deal(&mut self) {
         let mut game = MendouGame::new(vec![1, 2, 3], { let _ = (()); serde_json::Value::Null });
         let mut total = Vec::<(String, i64)>::new();
-        for hand in game.hands.values().cloned().collect::<Vec<_>>() {
+        for hand in game.hands.values().cloned().collect::<Vec<_>>().iter().cloned() {
             total.update(hand);
             __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((hand.iter().map(|(_, __v)| *__v).collect::<Vec<i64>>()).iter().map(|__pyv_2| __XlatePyVal::Int((*(__pyv_2)) as i128)).collect())]), __XlatePyVal::Int(((DEAL_PER_PLAYER)) as i128), self.__base.long_message, None);
         }
@@ -4767,7 +4767,7 @@ impl MendouGameTest {
     pub fn test_deal_five_each_for_all_player_counts(&mut self) {
         for n in 2..7 {
             let mut game = MendouGame::new((1..n + 1).collect::<Vec<i64>>().iter().cloned().collect::<Vec<_>>(), { let _ = (()); serde_json::Value::Null });
-            for hand in game.hands.values().cloned().collect::<Vec<_>>() {
+            for hand in game.hands.values().cloned().collect::<Vec<_>>().iter().cloned() {
                 __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((hand.iter().map(|(_, __v)| *__v).collect::<Vec<i64>>()).iter().map(|__pyv_10| __XlatePyVal::Int((*(__pyv_10)) as i128)).collect())]), __XlatePyVal::Int(((DEAL_PER_PLAYER)) as i128), self.__base.long_message, None);
             }
             __xlate_assert_eq(__XlatePyVal::Int(((game.dealt_total)) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((DEAL_PER_PLAYER)) as i128), __XlatePyVal::Int(((n)) as i128)), self.__base.long_message, None);

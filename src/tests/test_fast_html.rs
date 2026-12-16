@@ -8409,7 +8409,7 @@ impl FlowTest {
 }
 
 pub fn _find_button(view: crate::core::general::fast_html::FastHtmlResultView, name: String) -> __XlateUiItem {
-    for child in view.clone().get_children() {
+    for child in view.clone().get_children().iter().cloned() {
         let mut callback = getattr(child, "callback", ());
         let mut func = { let __v = ({ let _ = &callback; () }).clone(); if { let _ = (__v); false } { __v } else { { let __v = ({ let _ = &callback; () }).clone(); if { let _ = (__v); false } { __v } else { callback } } } };
         if (getattr(func, "__name__", ()) == name || getattr(getattr(callback, "__func__", ()), "__name__", ()) == name) {

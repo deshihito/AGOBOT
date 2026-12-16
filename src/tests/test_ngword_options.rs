@@ -8162,7 +8162,7 @@ impl CharLogicTest {
         for c in "のはにてたいかしるとをぬへゐゑん".chars().map(|__c| __c.to_string()) {
             __xlate_assert_not_in(__XlatePyVal::Str((c).to_string()), __XlatePyVal::List((pool).iter().map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string())).collect()), self.__base.long_message, None);
         }
-        for c in pool {
+        for c in pool.iter().cloned() {
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Str((c).to_string())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
             __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_12 = __XlatePyVal::Str(("あ").to_string()); let __pyc_13 = __XlatePyVal::Str((c).to_string()); __xlate_py_compare("<=", &__pyc_12, &__pyc_13) && { let __pyc_14 = __XlatePyVal::Str(("ゖ").to_string()); __xlate_py_compare("<=", &__pyc_13, &__pyc_14) } }), self.__base.long_message, None);
         }

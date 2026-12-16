@@ -3321,7 +3321,7 @@ pub fn settings(guild_id: i64) -> Value {
 pub fn _reward_for_level(rewards: HashMap<String, i64>, level: i64) -> Option<i64> {
     let mut chosen = ();
     let mut chosen_level = 0;
-    for (raw_level, role_id) in rewards.iter() {
+    for (raw_level, role_id) in rewards.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         let mut value: i64 = 0i64;
         {
             __xlate_install_exc_hook();
@@ -3489,7 +3489,7 @@ pub async fn handle_level_rewards(cog: &Value, guild: &Value, member: &Value, ol
 
 pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
     let mut rewards: HashMap<String, i64> = HashMap::new();
-    for token in __XlatePattern::new(&"[\\n,]+").split(&{ let __v = (value).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }) {
+    for token in __XlatePattern::new(&"[\\n,]+").split(&{ let __v = (value).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }).iter().cloned() {
         token = token.trim().to_string();
         if !(!(token).is_empty()) {
             continue;

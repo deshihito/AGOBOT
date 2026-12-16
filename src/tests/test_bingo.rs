@@ -8176,7 +8176,7 @@ impl SessionTest {
         }
         __xlate_assert_true(__XlatePyVal::Bool((session.finished)), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::List((session.winners).iter().map(|__pyv_17| __xlate_py_from_json((__pyv_17))).collect()), self.__base.long_message, None);
-        for uid in session.winners {
+        for uid in session.winners.iter().cloned() {
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
     }
@@ -8323,7 +8323,7 @@ impl DrawCycleTest {
         __xlate_assert_not_in(__XlatePyVal::Str(("embed").to_string()), ((kwargs)).clone(), self.__base.long_message, None);
         let mut gallery_urls: Vec<()> = Vec::new();
         for child in __xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("view").to_string())).walk_children() {
-            for item in { let __v = (getattr(child, "items", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } } {
+            for item in { let __v = (getattr(child, "items", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned() {
                 gallery_urls.push({ let _ = &{ let _ = &item; () }; () });
             }
         }

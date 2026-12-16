@@ -7634,7 +7634,7 @@ impl FakeChannel {
     }
     pub fn panel_texts(&mut self) -> Vec<String> {
         let mut texts: Vec<String> = Vec::new();
-        for __row_0 in self.sent {
+        for __row_0 in self.sent.iter().cloned() {
             let (_c, kwargs) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
             let mut view = (__get(&kwargs, "view")).clone();
             if __xlate_value_compare("is-not", &view, &{ let _ = (()); serde_json::Value::Null }) {

@@ -1374,12 +1374,12 @@ impl HarnessConfig {
             let mut known = todo!("UNIMPLEMENTED: attribute `__dataclass_fields__` of class `GlobalSettings` is not a proven associated item (nested classes are not emitted as Rust types)").into_iter().map(|f| f).collect::<std::collections::HashSet<_>>();
             cfg.settings = todo!("UNIMPLEMENTED: keyword arguments are not supported");
         }
-        for prof in { let mut __star_0: Vec<AgentProfile> = Vec::new(); __star_0.push(cfg.main); __star_0.extend(cfg.subagents.iter().cloned()); __star_0 } {
+        for prof in { let mut __star_0: Vec<AgentProfile> = Vec::new(); __star_0.push(cfg.main); __star_0.extend(cfg.subagents.iter().cloned()); __star_0 }.iter().cloned() {
             if !prof.tools.contains(&("list_files".to_string())) {
                 prof.tools = { let mut __star_1: Vec<String> = Vec::new(); __star_1.push("list_files".to_string()); __star_1.extend(prof.tools.iter().cloned()); __star_1 };
             }
         }
-        for prof in cfg.subagents {
+        for prof in cfg.subagents.iter().cloned() {
             if (prof.name.as_str() == "reviewer" && prof.system_prompt_extra.as_str() == _OLD_REVIEWER_EXTRA) {
                 prof.system_prompt_extra = __data_REVIEWER_EXTRA().clone();
             }
@@ -1393,7 +1393,7 @@ impl HarnessConfig {
         if name == self.main.name {
             return Some(self.main);
         }
-        for s in self.subagents {
+        for s in self.subagents.iter().cloned() {
             if s.name == name {
                 return Some(s);
             }

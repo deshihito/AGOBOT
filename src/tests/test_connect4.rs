@@ -4718,7 +4718,7 @@ pub fn __data_Y() -> &'static String {
 
 pub fn drop_many(board: Vec<Vec<String>>, cols: Vec<i64>, players: (String, String)) -> Vec<Vec<String>> {
     let mut turn = 0;
-    for col in cols {
+    for col in cols.iter().cloned() {
         if !(drop(board, col, { let __tup = players; match (__pymod(turn, 2) as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), -2 => __tup.0.clone(), -1 => __tup.1.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } })) { __xlate_raise("AssertionError", String::new()); }
         turn += 1;
     }

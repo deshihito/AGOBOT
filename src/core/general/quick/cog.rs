@@ -2248,7 +2248,7 @@ impl QuickParamModal {
         __this.spec = spec.clone();
         __this.missing = missing.clone();
         __this.inputs = serde_json::Value::Object(vec![].into_iter().collect());
-        for param in __xlate_slice_vec(&missing, None, Some(5 as i64), None) {
+        for param in __xlate_slice_vec(&missing, None, Some(5 as i64), None).iter().cloned() {
             let mut text_input = { let __ui_2 = Some(__xlate_slice_str(&{ let __v = (param.label).clone(); if !(__v).is_empty() { __v } else { param.name } }, None, Some(45 as i64), None)); let __ui_3 = true; let __ui_4 = Some(__xlate_slice_str(&{ let __v = (param.help).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }, None, Some(100 as i64), None)); let __ui_5 = Some(200); __XlateTextInput::new(__ui_2, 1i64, None, __ui_4, None, __ui_3, None, __ui_5, None, None) };
             __this.inputs.insert(param.name, text_input);
             __this.clone().add_item(text_input.clone().into_item());

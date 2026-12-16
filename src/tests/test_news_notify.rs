@@ -8391,7 +8391,7 @@ impl ParseDocTest {
     }
     pub fn test_topic_table(&mut self) {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Dict((crate::core::general::news::feeds::__data_TOPICS()).iter().map(|(__pyk_16, __pyv_17)| (__XlatePyVal::Str((__pyk_16).to_string()), { let __pyt_18 = (__pyv_17); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_18.0).to_string()), __XlatePyVal::Str((&__pyt_18.1).to_string())]) })).collect())]), __XlatePyVal::Int(((6)) as i128), self.__base.long_message, None);
-        for (key, (_label, query)) in crate::core::general::news::feeds::__data_TOPICS().iter() {
+        for (key, (_label, query)) in crate::core::general::news::feeds::__data_TOPICS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_in(__XlatePyVal::Str(("sourcelang:japanese").to_string()), __XlatePyVal::Str((query).to_string()), self.__base.long_message, Some(format!("{}", key)));
         }
         __xlate_assert_in(__XlatePyVal::Str(("api.gdeltproject.org").to_string()), __XlatePyVal::Str((crate::core::general::news::feeds::API_URL).to_string()), self.__base.long_message, None);

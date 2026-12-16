@@ -3300,7 +3300,7 @@ pub fn _duel_embed(cog: GamblingCog, user_id: i64, result: Option<String>, balan
         let mut opens = (store).as_mut().expect("NoneType has no attribute").open_duels();
         if !(opens).is_empty() {
             lines.push("**募集中の対決**".to_string());
-            for duel in opens {
+            for duel in opens.iter().cloned() {
                 lines.push(format!("・<@{}> — ベット **{} AGO**", __str_of(&(duel).get("creator").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "creator"))).clone()), __xlate_pyformat_value(&(duel).get("bet").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bet"))).clone(), ",")));
             }
             lines.push("参加ボタンから同じ額をベットして対決できます。".to_string());

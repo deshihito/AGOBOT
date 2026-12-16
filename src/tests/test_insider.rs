@@ -5337,7 +5337,7 @@ impl InsiderGameTest {
         let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.1.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_true(__XlatePyVal::Bool((g.guess_topic(citizen, "ねこ".to_string()))), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((g.phase).to_string()), __XlatePyVal::Str(("vote").to_string()), self.__base.long_message, None);
-        for p in g.players {
+        for p in g.players.iter().cloned() {
             __xlate_assert_true(__XlatePyVal::Bool((g.vote(p, ((g.insider).unwrap()).as_i64().unwrap()))), self.__base.long_message, None);
         }
         __xlate_assert_eq(__XlatePyVal::Str((g.settle()).to_string()), __XlatePyVal::Str(("citizens").to_string()), self.__base.long_message, None);
@@ -5347,7 +5347,7 @@ impl InsiderGameTest {
         let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.1.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut other = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider, citizen); __in_t.0.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.1.as_ref() == Some(&serde_json::to_value(&__in_lhs).unwrap()) || __in_t.2 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         g.guess_topic(citizen, "ねこ".to_string());
-        for p in g.players {
+        for p in g.players.iter().cloned() {
             g.vote(p, other);
         }
         __xlate_assert_eq(__XlatePyVal::Str((g.settle()).to_string()), __XlatePyVal::Str(("insider").to_string()), self.__base.long_message, None);

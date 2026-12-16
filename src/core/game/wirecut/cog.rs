@@ -2635,7 +2635,7 @@ pub fn board_file(game: crate::core::game::wirecut::wirecut::WireCutGame) -> __X
 pub fn status_text(game: crate::core::game::wirecut::wirecut::WireCutGame) -> String {
     let mut labels = player_labels(game);
     let mut lines = vec![format!("残り数字ワイヤー: **{}本**／ヒューズ: **{}/{}**", game.remaining_numbers(), game.max_miss - game.misses, game.max_miss)];
-    for uid in game.players {
+    for uid in game.players.iter().cloned() {
         let mut cut_count = (0..((game.rack(uid)).len() as i64)).collect::<Vec<i64>>().iter().filter(|i| game.is_cut(uid, (**i))).count() as i64;
         lines.push(format!("{} <@{}>（情報 {}／カット済み {}枚）", (labels).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone(), uid, (game.info_left).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone(), cut_count));
     }

@@ -1297,7 +1297,7 @@ pub fn _prepare_rows(src: String) -> Vec<String> {
     if ((s).chars().count() as i64) > MAX_FORMULA_CHARS {
         __xlate_raise("LatexRenderError|Exception|Exception", format!("{}", "式が長すぎる"));
     }
-    for (pattern, repl) in __data__PREPARE_SUBS() {
+    for (pattern, repl) in __data__PREPARE_SUBS().iter().cloned() {
         s = pattern.sub(&repl, &s);
     }
     s = __data__TEXT_RE().sub_fn(|m: &__XlateMatch| format!("{}{}", format!("{}{}", "\\text{", m.group(1).replace(" ", "\\ ")), "}"), &s);
@@ -1577,7 +1577,7 @@ pub async fn _process(answer: String) -> LatexResult {
         return LatexResult::new(answer, Vec::new());
     }
     // UNIMPLEMENTED: annotated assignment `parts` has an unsupported type annotation (core/general/ai/ai_latex.py:290:4)
-    for segment in __data__CODE_RE().split(&answer) {
+    for segment in __data__CODE_RE().split(&answer).iter().cloned() {
         if !(!(segment).is_empty()) {
             continue;
         }
@@ -1586,7 +1586,7 @@ pub async fn _process(answer: String) -> LatexResult {
             continue;
         }
         let mut pos = 0;
-        for m in __data__MATH_RE().finditer(&segment) {
+        for m in __data__MATH_RE().finditer(&segment).iter().cloned() {
             if m.start() > pos {
                 parts.push(__xlate_slice_str(&segment, Some(pos as i64), Some(m.start() as i64), None));
             }

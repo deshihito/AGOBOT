@@ -7421,7 +7421,7 @@ impl AggregationTest {
     }
     pub fn test_progress_within_unit_interval(&mut self) {
         for axis in { let __t = (crate::core::general::exp::exp_board::AXES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            for row in crate::core::general::exp::exp_board::build_rows(&(sample_data()), axis.to_string(), Some(100)) {
+            for row in crate::core::general::exp::exp_board::build_rows(&(sample_data()), axis.to_string(), Some(100)).iter().cloned() {
                 __xlate_assert_cmp(__xlate_py_subscript(__xlate_py_from_json(&(row)), __XlatePyVal::Str(("progress").to_string())), __XlatePyVal::Float((0.0)), "greater_equal", self.__base.long_message, None);
                 __xlate_assert_cmp(__xlate_py_subscript(__xlate_py_from_json(&(row)), __XlatePyVal::Str(("progress").to_string())), __XlatePyVal::Float((1.0)), "less_equal", self.__base.long_message, None);
             }

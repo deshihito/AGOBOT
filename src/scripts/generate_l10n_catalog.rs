@@ -462,7 +462,7 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut ROOT = __xlate_index(&(pathlib.Path(std::path::PathBuf::from(file!())).canonicalize().unwrap_or_else(|_| pathlib.Path(std::path::PathBuf::from(file!())).to_path_buf()).ancestors().skip(1).map(|__p| __p.to_path_buf()).collect::<Vec<std::path::PathBuf>>()), 1 as i64);
         for folder in { let __t = ((ROOT.join("cogs"), ROOT.join("core"))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            for path in __xlate_glob(&folder, &"*.py", true) {
+            for path in __xlate_glob(&folder, &"*.py", true).iter().cloned() {
                 // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (tree) escape into enclosing scope (scripts/generate_l10n_catalog.py:12:8)
                 for node in ast.walk(tree) {
                     if (!(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))) {

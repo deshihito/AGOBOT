@@ -6785,7 +6785,7 @@ impl _TableQuery {
         if __xlate_value_compare("is", &row, &{ let _ = (()); serde_json::Value::Null }) {
             return _Response::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         }
-        for (column, value) in self._filters {
+        for (column, value) in self._filters.iter().cloned() {
             if column.as_str() == "id" {
                 continue;
             }

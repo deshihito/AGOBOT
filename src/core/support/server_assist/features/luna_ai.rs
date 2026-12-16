@@ -5651,7 +5651,7 @@ pub fn _sarashina_api_keys() -> Vec<String> {
     candidates.extend((2..11).collect::<Vec<i64>>().iter().cloned().map(|i| std::env::var(&format!("SARASHINA_API_KEY_{}", i)).ok()));
     candidates.extend(std::env::var(&"SARASHINA_API_KEYS").unwrap_or_else(|_| "".to_string()).split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>());
     let mut keys: Vec<String> = Vec::<String>::new();
-    for candidate in candidates {
+    for candidate in candidates.iter().cloned() {
         if candidate.is_none() {
             continue;
         }
@@ -6287,7 +6287,7 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
 
 pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
     let mut ids_by_name: HashMap<String, HashSet<i64>> = HashMap::new();
-    for turn in turns {
+    for turn in turns.iter().cloned() {
         if (!((turn.is_object())) || __truthy(&(__get(&turn, "is_luna")))) {
             continue;
         }
@@ -6304,7 +6304,7 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
     let mut rows = { let __v = &({ let __v = (turns).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     let mut dup_names = _dup_speaker_names(rows);
     let mut lines: Vec<String> = Vec::<String>::new();
-    for turn in rows {
+    for turn in rows.iter().cloned() {
         let mut name = __str_of(&{ let __v = (__get(&turn, "author_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string();
         if !(!(name).is_empty()) {
             name = if __truthy(&(__get(&turn, "is_luna"))) { luna_name } else { "不明".to_string() };
@@ -6480,7 +6480,7 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
     let mut sections: Vec<(String, String)> = Vec::<(String, String)>::new();
     let mut heading = ("概要").to_string();
     let mut body: Vec<String> = Vec::<String>::new();
-    for line in __xlate_splitlines(&format!("{}", { let __v = (guide).clone(); if !(__v).is_empty() { __v } else { "".to_string() } })) {
+    for line in __xlate_splitlines(&format!("{}", { let __v = (guide).clone(); if !(__v).is_empty() { __v } else { "".to_string() } })).iter().cloned() {
         if line.starts_with(&"## ") {
             if !(body).is_empty() {
                 sections.push((heading, body.join("\n").trim().to_string()));
@@ -6516,7 +6516,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
             let mut meta = format!("（人数: {} / 所要時間: {}）", __str_of(&__get(&guide, "players")), __str_of(&__get(&guide, "duration")));
             chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(name)).unwrap()), (("text").to_string(), serde_json::to_value(&(format!("{}: {}{}", name, summary, meta))).unwrap()), (("keys").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(name)).unwrap(), serde_json::to_value(&(format!("{}", game_id))).unwrap()]))).unwrap()), (("source").to_string(), serde_json::to_value(&("guide")).unwrap())].into_iter().collect()));
         }
-        for (heading, body) in _split_sections(__str_of(&{ let __v = (__get(&guide, "guide")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })) {
+        for (heading, body) in _split_sections(__str_of(&{ let __v = (__get(&guide, "guide")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })).iter().cloned() {
             chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(format!("{}｜{}", name, heading))).unwrap()), (("text").to_string(), serde_json::to_value(&(format!("{}の{}\n{}", name, heading, body))).unwrap()), (("keys").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(name)).unwrap(), serde_json::to_value(&(format!("{}", game_id))).unwrap()]))).unwrap()), (("source").to_string(), serde_json::to_value(&("guide")).unwrap())].into_iter().collect()));
         }
     }
@@ -6526,7 +6526,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
         let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
             use crate::core::general::action_registry::default_action_specs;
-            for spec in default_action_specs() {
+            for spec in default_action_specs().iter().cloned() {
                 if !(!(spec.description).is_empty()) {
                     continue;
                 }
@@ -6580,10 +6580,10 @@ pub fn _is_content_term(term: String) -> bool {
 pub fn _query_terms(query: String) -> HashSet<String> {
     let mut text = query.to_lowercase();
     let mut terms: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
-    for word in __XlatePattern::new(&"[a-z0-9_]{2,}").findall(&text) {
+    for word in __XlatePattern::new(&"[a-z0-9_]{2,}").findall(&text).iter().cloned() {
         { terms.insert(word); };
     }
-    for seq in __XlatePattern::new(&"[ぁ-んァ-ヶ一-龥]+").findall(&text) {
+    for seq in __XlatePattern::new(&"[ぁ-んァ-ヶ一-龥]+").findall(&text).iter().cloned() {
         if ((seq).chars().count() as i64) >= 2 {
             for index in 0..((seq).chars().count() as i64) - 1 {
                 let mut bigram = __xlate_slice_str(&seq, Some(index as i64), Some(index + 2 as i64), None);
@@ -6634,7 +6634,7 @@ pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> Str
     scored.sort_by_cached_key(|item| (-((*item)).0, ((*item)).1));
     let mut out: Vec<String> = Vec::<String>::new();
     let mut used = 0;
-    for (_score, _index, chunk) in scored {
+    for (_score, _index, chunk) in scored.iter().cloned() {
         let mut piece = __str_of(&{ let __v = (__get(&chunk, "text")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
         if !(!(piece).is_empty()) {
             continue;
@@ -6802,7 +6802,7 @@ pub fn build_system_prompt(persona_prompt: String, has_materials: bool) -> Strin
 
 pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
     let mut units: Vec<String> = Vec::<String>::new();
-    for line in __xlate_splitlines(&__str_of(&{ let __v = (text).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })) {
+    for line in __xlate_splitlines(&__str_of(&{ let __v = (text).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })).iter().cloned() {
         let mut unit = line.trim().to_string();
         if !(!(unit).is_empty()) {
             continue;
@@ -6828,7 +6828,7 @@ pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
     }
     let mut packed: Vec<String> = Vec::<String>::new();
     let mut current = ("").to_string();
-    for unit in units {
+    for unit in units.iter().cloned() {
         let mut candidate = if !(!(current).is_empty()) { unit } else { format!("{}\n{}", current, unit) };
         if (((candidate).chars().count() as i64) <= limit || !(!(current).is_empty())) {
             current = candidate;
@@ -6909,14 +6909,14 @@ pub fn reset_runtime(channel_id: i64) -> bool {
     }
     _cancel((runtime).as_ref().expect("NoneType has no attribute").task);
     _cancel((runtime).as_ref().expect("NoneType has no attribute").idle_task);
-    for task in (runtime).as_ref().expect("NoneType has no attribute").append_tasks {
+    for task in (runtime).as_ref().expect("NoneType has no attribute").append_tasks.iter().cloned() {
         _cancel(Some(task));
     }
     true
 }
 
 pub fn shutdown(cog: &Value) {
-    for channel_id in (__global__runtimes().lock().unwrap().clone()).keys().cloned().collect::<Vec<_>>().into_iter().collect::<Vec<_>>() {
+    for channel_id in (__global__runtimes().lock().unwrap().clone()).keys().cloned().collect::<Vec<_>>().into_iter().collect::<Vec<_>>().iter().cloned() {
         reset_runtime(channel_id);
     }
 }
@@ -7065,7 +7065,7 @@ pub async fn _seed_if_needed(mut runtime: _Runtime, client: &Value) {
             return;
         }
     }
-    for message in { let mut __v = messages.clone(); __v.reverse(); __v } {
+    for message in { let mut __v = messages.clone(); __v.reverse(); __v }.iter().cloned() {
         let mut author = { let _ = &message; () };
         if ({ let _ = &author; false } && { let _ = &author; "" } != PERSONA_NAME) {
             continue;

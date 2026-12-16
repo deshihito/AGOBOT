@@ -7038,7 +7038,7 @@ impl CreativeRotationTest {
         __xlate_assert_not_in(__XlatePyVal::Str(("https://oneprompter.agobot.app").to_string()), __XlatePyVal::Set((urls).iter().map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string())).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("https://agobot.app/dashboard/ads").to_string()), __XlatePyVal::Set((urls).iter().map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string())).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("https://agobot.app").to_string()), __XlatePyVal::Set((urls).iter().map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string())).collect()), self.__base.long_message, None);
-        for creative in crate::core::ads::__data_CREATIVES() {
+        for creative in crate::core::ads::__data_CREATIVES().iter().cloned() {
             __xlate_assert_true(__XlatePyVal::Str((creative.text).to_string()), self.__base.long_message, None);
             __xlate_assert_true(__XlatePyVal::Str((creative.name).to_string()), self.__base.long_message, None);
         }

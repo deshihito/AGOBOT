@@ -5201,7 +5201,7 @@ impl RankAndSuitTest {
         let mut before = hand.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (i, v) = __comp_item.clone(); Some(crate::core::game::gambling::blackjack_image::card_suit(v, i)) }).collect::<Vec<_>>();
         let mut after = (hand).iter().cloned().chain((vec![4, 1]).iter().cloned()).collect::<Vec<_>>().iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (i, v) = __comp_item.clone(); Some(crate::core::game::gambling::blackjack_image::card_suit(v, i)) }).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::List((before).iter().map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string())).collect()), __xlate_py_slice(__XlatePyVal::List((after).iter().map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string())).collect()), None, Some(__xlate_py_builtin("len", vec![__XlatePyVal::List((before).iter().map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string())).collect())])), None), self.__base.long_message, None);
-        for suit in after {
+        for suit in after.iter().cloned() {
             __xlate_assert_in(__XlatePyVal::Str((suit).to_string()), __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("spade").to_string()), __XlatePyVal::Str(("heart").to_string()), __XlatePyVal::Str(("diamond").to_string()), __XlatePyVal::Str(("club").to_string())]), self.__base.long_message, None);
         }
     }

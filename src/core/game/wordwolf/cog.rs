@@ -6403,7 +6403,7 @@ impl CustomWordWolf {
             } else {
                 winners = if session.wolf.is_some() { vec![session.wolf] } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| Some(serde_json::to_value(&(__x)).unwrap())).collect::<Vec<Option<Value>>>() } };
             }
-            for p in winners {
+            for p in winners.iter().cloned() {
                 (crate::core::game::hub::party_ranking::shared().record_win(guild.id, (p).as_ref().and_then(|__v| __v.get("id")).cloned().unwrap_or(serde_json::Value::Null), "wordwolf".to_string())).await;
             }
         }

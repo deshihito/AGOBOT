@@ -659,7 +659,7 @@ pub fn _extract_result(stdout: String) -> (String, String) {
     let mut status = ("").to_string();
     let mut run_dir = ("").to_string();
     let mut body_lines: Vec<String> = Vec::<String>::new();
-    for line in __xlate_splitlines(&section) {
+    for line in __xlate_splitlines(&section).iter().cloned() {
         let mut stripped = line.trim().to_string();
         if stripped.starts_with(&"status:") {
             status = if stripped.contains(":") { __xlate_index(&(__xlate_index(&({ let __m = 1; if __m < 0 { stripped.split(&":").map(|__s| __s.to_string()).collect::<Vec<String>>() } else { stripped.splitn((__m + 1) as usize, &":").map(|__s| __s.to_string()).collect::<Vec<String>>() } }), 1 as i64).split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>()), 0 as i64) } else { "".to_string() };

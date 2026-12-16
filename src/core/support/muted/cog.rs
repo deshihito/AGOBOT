@@ -1025,7 +1025,7 @@ impl Muted {
                 if __try_jump_0 == 1 { break; } else if __try_jump_0 == 2 { continue; }
             }
             let (mut mutes, mut role_id) = parse_guild(value);
-            for (user_id, expire) in mutes.iter() {
+            for (user_id, expire) in mutes.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
                 self.mute_tasks.insert((guild_id, user_id), expire);
             }
             if role_id.is_some() {
@@ -1208,7 +1208,7 @@ impl Muted {
     pub async fn unmute_expired(&self, mut now: Option<__XlateDatetime>) -> Vec<(i64, i64)> {
         now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(__XlateTimezone::utc())) } });
         let mut done: Vec<(i64, i64)> = Vec::new();
-        for (key, expire_time) in self.mute_tasks.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+        for (key, expire_time) in self.mute_tasks.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
             if now.clone().unwrap() < expire_time {
                 continue;
             }
@@ -1263,7 +1263,7 @@ impl Muted {
                 { let __k = key; if self.mute_tasks.remove(&__k).is_none() { __xlate_raise("KeyError", format!("{:?}", __k)); } }
             }
         }
-        for guild_id in { let mut __v = done.iter().filter_map(|__comp_item| { let (gid, _) = __comp_item.clone(); Some(gid) }).collect::<std::collections::HashSet<_>>().iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+        for guild_id in { let mut __v = done.iter().filter_map(|__comp_item| { let (gid, _) = __comp_item.clone(); Some(gid) }).collect::<std::collections::HashSet<_>>().iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             (self.save(guild_id)).await;
         }
         done

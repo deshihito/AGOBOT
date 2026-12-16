@@ -5318,7 +5318,7 @@ impl _MigrationBase {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -5541,7 +5541,7 @@ impl ItemsMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -5601,7 +5601,7 @@ impl MarketMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -5666,7 +5666,7 @@ impl EconomyPoolMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -5725,7 +5725,7 @@ impl GamblingMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -5784,7 +5784,7 @@ impl EloMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -5844,7 +5844,7 @@ impl GameRecordsMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -5904,7 +5904,7 @@ impl GameRestoreMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -5976,7 +5976,7 @@ impl LotteryMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -6035,7 +6035,7 @@ impl MiningMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -6095,7 +6095,7 @@ impl PrisonMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -6167,7 +6167,7 @@ impl UsageStatsMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -6227,7 +6227,7 @@ impl VoiceRestoreMigrationTest {
         self.canon = root.join("data").join("store.json");
         self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }
@@ -6280,7 +6280,7 @@ impl ZetaMigrationTest {
         self.canon = root.join("data").join("zetamodoki_custom.json");
         self.stray = root.join("stray").join("zetamodoki_custom.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
-        for patcher in patchers {
+        for patcher in patchers.iter().cloned() {
             (patcher).start();
             { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         }

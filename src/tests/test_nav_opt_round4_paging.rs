@@ -6405,7 +6405,7 @@ impl EconomyGenreSplitTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((values).iter().map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string())).collect())]), __xlate_py_builtin("len", vec![__XlatePyVal::Set((__data__OLD_MONEY_VALUES()).iter().map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string())).collect())]), self.__base.long_message, None);
     }
     pub fn test_all_genres_fit_single_page(&mut self) {
-        for (genre, actions) in GENERAL_ACTIONS.iter() {
+        for (genre, actions) in GENERAL_ACTIONS.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List(((actions)).iter().map(|__pyv_42| { let __pyt_43 = (__pyv_42); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_43.0).to_string()), __XlatePyVal::Str((&__pyt_43.1).to_string())]) }).collect())]), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, Some(format!("{}", genre)));
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((general_action_pages(genre.to_string(), false)).iter().map(|__pyv_46| __xlate_py_from_json((__pyv_46))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, Some(format!("{}", genre)));
         }

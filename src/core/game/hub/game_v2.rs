@@ -1923,11 +1923,11 @@ impl GamePanelView {
             text = if !(self._title).is_empty() { format!("## {}\n{}", self._title, self._body) } else { self._body };
         }
         let mut container = __XlateContainer::new(vec![__XlateTextDisplay::new({ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "​".to_string() } }, None).into_item()], None, false, None);
-        for extra in self._extra {
+        for extra in self._extra.iter().cloned() {
             container.clone().add_item(extra.clone().into_item());
         }
         self.clone().add_item(container.clone().into_item());
-        for row in self._rows {
+        for row in self._rows.iter().cloned() {
             self.clone().add_item(row.clone().into_item());
         }
     }

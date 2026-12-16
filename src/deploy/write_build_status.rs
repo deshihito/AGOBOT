@@ -5067,7 +5067,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
     }
     let mut prs: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut seen: HashSet<i64> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() };
-    for record in log.split(&"").map(|__s| __s.to_string()).collect::<Vec<String>>() {
+    for record in log.split(&"").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().cloned() {
         record = { let __chars = "\n"; record.trim_matches(|__c: char| __chars.contains(__c)).to_string() };
         if !(!(record.trim().to_string()).is_empty()) {
             continue;

@@ -2264,7 +2264,7 @@ impl TerminalCog {
         if !__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id) {
             return;
         }
-        for chunk in guild_list_messages(self.bot.guilds, 1900) {
+        for chunk in guild_list_messages(self.bot.guilds, 1900).iter().cloned() {
             (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
         }
     }

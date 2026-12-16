@@ -4879,7 +4879,7 @@ impl FakeQuery {
             return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![row]))).unwrap())]);
         }
         if self.op.as_str() == "update" {
-            for r in r#match {
+            for r in r#match.iter().cloned() {
                 { let __src = serde_json::to_value(&(self.values)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (r).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
             }
             return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(r#match)).unwrap())]);

@@ -1841,7 +1841,7 @@ pub fn aggregate_guild(snapshot: &Value, period: String, today: __XlateDate) -> 
     let mut vc_total = 0;
     // UNIMPLEMENTED: annotated assignment `active_union` has an unsupported type annotation (core/general/server_ranking/scoring.py:88:4)
     if (raw_days).as_ref().map_or(false, |__v| (__v.is_object())) {
-        for (key, day) in raw_days.iter() {
+        for (key, day) in raw_days.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (day_date) escape into enclosing scope (core/general/server_ranking/scoring.py:91:12)
             if (day_date < start || day_date > today) {
                 continue;
@@ -1861,7 +1861,7 @@ pub fn aggregate_guild(snapshot: &Value, period: String, today: __XlateDate) -> 
 
 pub fn build_rows(snapshots: &Value, period: String, today: __XlateDate, opted_out: Vec<Value>) -> Vec<Value> {
     let mut excluded = std::collections::HashSet::new();
-    for guild_id in opted_out {
+    for guild_id in opted_out.iter().cloned() {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_7: Option<Vec<Value>> = None;
@@ -2021,7 +2021,7 @@ pub fn find_row(rows: Vec<Value>, guild_id: i64) -> Option<Value> {
             return __v;
         }
     }
-    for row in rows {
+    for row in rows.iter().cloned() {
         if __xlate_value_compare("==", &(row).get("guild_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id"))).clone(), &serde_json::to_value(&(gid)).unwrap()) {
             return Some(row);
         }

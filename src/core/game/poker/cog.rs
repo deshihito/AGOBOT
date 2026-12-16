@@ -2960,11 +2960,11 @@ impl Poker {
         let mut entries = self.custody.entries();
         let mut live = { let __v = &(self.games); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
         self._refunded = true;
-        for (channel_id, users) in entries.iter() {
+        for (channel_id, users) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if live.contains(&channel_id) {
                 continue;
             }
-            for (uid, amount) in users.iter() {
+            for (uid, amount) in users.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_18: Option<()> = None;

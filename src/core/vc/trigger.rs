@@ -1286,7 +1286,7 @@ impl VoiceTriggerCog {
                 return;
             }
         }
-        for guild_dir in entries {
+        for guild_dir in entries.iter().cloned() {
             if !(guild_dir.is_dir()) {
                 continue;
             }

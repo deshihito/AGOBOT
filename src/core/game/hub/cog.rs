@@ -3627,7 +3627,7 @@ impl GameHubView {
         self.clone().add_item(monthly.clone().into_item());
         use crate::core::panel_warps::warps_from;
         // UNIMPLEMENTED: project import `core.panel_warps` has unresolved symbol(s): make_warp_button (core/game/hub/cog.py:458:8)
-        for warp in __xlate_slice_vec(&warps_from("game".to_string(), { None }, "genre".to_string()), None, Some(2 as i64), None) {
+        for warp in __xlate_slice_vec(&warps_from("game".to_string(), { None }, "genre".to_string()), None, Some(2 as i64), None).iter().cloned() {
             todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
         }
         if self.shortcut_mode {

@@ -9440,7 +9440,7 @@ impl PrisonBlockTest {
         let mut embed = status_embed(&(serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(100)).unwrap()), (("prison_remaining").to_string(), serde_json::to_value(&(30.0 * 60.0)).unwrap())].into_iter().collect())), false);
         let mut fields = embed.fields.iter().map(|field| (((*field).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*field).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_not_in(__XlatePyVal::Str(("状態").to_string()), __XlatePyVal::Dict((fields).iter().map(|(__pyk_70, __pyv_71)| (__xlate_py_from_json((__pyk_70)), __xlate_py_from_json((__pyv_71)))).collect()), self.__base.long_message, None);
-        for value in fields.values().cloned().collect::<Vec<_>>() {
+        for value in fields.values().cloned().collect::<Vec<_>>().iter().cloned() {
             __xlate_assert_not_in(__XlatePyVal::Str(("逮捕中").to_string()), __xlate_py_from_json(&(value)), self.__base.long_message, None);
         }
         __xlate_assert_not_in(__XlatePyVal::Str(("逮捕中").to_string()), { let __pyb_75 = match &(embed.description) { Some(__pyv_74) => __XlatePyVal::Str((__pyv_74).to_string()), None => __XlatePyVal::Null }; if __xlate_py_truthy(&__pyb_75) { __pyb_75 } else { __XlatePyVal::Str(("").to_string()) } }, self.__base.long_message, None);

@@ -2370,13 +2370,13 @@ pub fn card_label(card: String) -> String {
 
 pub fn legal_plays(hand: Vec<Value>, table: Option<Value>, revolution: bool, spade3: bool) -> Vec<Value> {
     let mut groups = serde_json::Value::Object(vec![].into_iter().collect());
-    for c in sort_hand(hand) {
+    for c in sort_hand(hand).iter().cloned() {
         { let __v = (c).clone(); if let Some(__a) = ((groups).as_object_mut().unwrap().entry(rank(__str_of(&(c)))).or_insert(serde_json::Value::Array(vec![])).clone()).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
     }
     let mut plays = vec![];
     for (r, cards) in groups.as_object().unwrap().iter() {
         let mut sizes = if r == JOKER { vec![1] } else { (1..__len(&cards) + 1).collect::<Vec<i64>>() };
-        for n in sizes {
+        for n in sizes.iter().cloned() {
             plays.push({ let __v = &(__xlate_slice_value(&cards, None, Some(n as i64), None)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>());
         }
     }
@@ -2577,7 +2577,7 @@ impl Daifugo {
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/daifugo/cog.py:570:4)
     pub async fn restore_after_restart(&self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("daifugo".to_string());
-        for (channel_id, entry) in entries.iter() {
+        for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;
             {
                 __xlate_install_exc_hook();

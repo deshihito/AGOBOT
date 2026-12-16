@@ -2831,7 +2831,7 @@ pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
     if (!(!(filter_text).is_empty()) || { let __t = (("\n".to_string(), "\r".to_string(), ";".to_string(), "|".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.any(|char| filter_text.contains(&char))) {
         return false;
     }
-    for part in filter_text.split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>() {
+    for part in filter_text.split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().cloned() {
         let mut name = __xlate_index(&({ let __m = 1; if __m < 0 { part.split(&"=").map(|__s| __s.to_string()).collect::<Vec<String>>() } else { part.splitn((__m + 1) as usize, &"=").map(|__s| __s.to_string()).collect::<Vec<String>>() } }), 0 as i64).trim().to_string();
         if !__data_SAFE_CUSTOM_AUDIO_FILTERS().contains(&name) {
             return false;

@@ -5987,8 +5987,8 @@ impl GenreDescriptionPolicyTest {
     }
     pub fn test_no_genre_description_enumerates_action_labels(&mut self) {
         let mut cases = vec![(GENERAL_GENRES, serde_json::Value::Object((GENERAL_ACTIONS).iter().map(|(__k, __v)| (__k.to_string(), serde_json::to_value(__v).unwrap())).collect())), (SUPPORT_GENRES, SUPPORT_ACTIONS_BY_GENRE), (VOICE_GENRES, crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE().clone())];
-        for (genres, actions_by_genre) in cases {
-            for (genre, (_label, description)) in genres.iter() {
+        for (genres, actions_by_genre) in cases.iter().cloned() {
+            for (genre, (_label, description)) in genres.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
                 if !(!(description).is_empty()) {
                     continue;
                 }

@@ -561,7 +561,7 @@ impl ServerAssistCog {
         __this.by_key = __this.features.iter().map(|feature| (((*feature).key).clone(), ((*feature)).clone())).collect::<std::collections::HashMap<_, _>>();
         __this.modules = serde_json::Value::Object(vec![].into_iter().collect());
         __this._feature_tasks = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
-        for feature in __this.features {
+        for feature in __this.features.iter().cloned() {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_1: Option<()> = None;
@@ -704,7 +704,7 @@ impl ServerAssistCog {
         }
     }
     pub async fn cog_unload(&self) {
-        for task in self._feature_tasks {
+        for task in self._feature_tasks.iter().cloned() {
             task.cancel();
         }
         for (key, module) in self.modules.as_object().unwrap().iter() {

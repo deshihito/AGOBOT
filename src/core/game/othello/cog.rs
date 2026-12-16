@@ -2417,7 +2417,7 @@ impl Othello {
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/othello/cog.py:409:4)
     pub async fn restore_after_restart(&self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("othello".to_string());
-        for (channel_id, entry) in entries.iter() {
+        for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;
             {
                 __xlate_install_exc_hook();

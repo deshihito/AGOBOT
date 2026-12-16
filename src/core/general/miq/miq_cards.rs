@@ -1439,7 +1439,7 @@ pub fn render_miq_card_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut tx = cx0 + cw + 46;
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, serif, W - tx - 50, 300, 56, 22, 1.34);
     let mut ty = 150;
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, tx, ty, line, _size, serif, (255, 255, 255), 0);
         }
@@ -1513,7 +1513,7 @@ pub fn render_miq_dark_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 830, 290, 64, 24, 1.34);
     let mut ty = 472 - ((lines).len() as i64) * lh;
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, 56, ty, line, _size, font_path, (255, 255, 255), 2);
         }
@@ -1548,7 +1548,7 @@ pub fn render_miq_pop_png(avatar_bytes: Option<Vec<u8>>, text: String, name: Str
     let mut dela = { let __v = (_miq_special_font_path(vec!["DelaGothicOne".to_string()])).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { font_path } };
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, dela, 684, 420, 54, 22, 1.34);
     let mut ty = __floordiv(__xlate_index(&(card), 1 as i64) + __xlate_index(&(card), 3 as i64), 2) - __floordiv(((lines).len() as i64) * lh, 2);
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, 74, ty, line, _size, dela, (10, 10, 10), 0);
         }
@@ -1623,7 +1623,7 @@ pub fn render_miq_pastel_png(avatar_bytes: Option<Vec<u8>>, text: String, name: 
     }
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 576, 380, 47, 20, 1.34);
     let mut ty = __floordiv(H - ((lines).len() as i64) * lh, 2);
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, 60, ty, line, _size, font_path, (76, 74, 98), 0);
         }
@@ -1667,7 +1667,7 @@ pub fn render_miq_ticket_png(avatar_bytes: Option<Vec<u8>>, text: String, name: 
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 786, 176, 50, 21, 1.34);
     let mut ty = 226;
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, 94, ty, line, _size, font_path, ink, 1);
         }
@@ -1678,7 +1678,7 @@ pub fn render_miq_ticket_png(avatar_bytes: Option<Vec<u8>>, text: String, name: 
     let mut value_font = _miq_load_font(font_path, 22);
     let mut seat = format!("{}-{}", __xlate_chr(__xlate_ord(&"A") + __pymod(_miq_hash_int(shown_text, "ticket-seat".to_string()), 26)), 1 + __pymod(_miq_hash_int(shown_text, "ticket-seat2".to_string()), 20));
     let mut cols = vec![(94, "GUEST".to_string(), _miq_truncate_units(d, shown_name, font_path, 22, 240, true)), (380, "DATE".to_string(), { let __v = (date_str).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { _miq_date_str({ None }) } }), (640, "SEAT".to_string(), seat)];
-    for (col_x, label, value) in cols {
+    for (col_x, label, value) in cols.iter().cloned() {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         _miq_draw_name_units(img, d, col_x, 482, value, 22, font_path, ink, "la", 0);
     }
@@ -1721,7 +1721,7 @@ pub fn render_miq_note_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut hand = { let __v = (_miq_special_font_path(vec!["YuseiMagic".to_string()])).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { font_path } };
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, hand, 586, 340, 46, 20, 1.34);
     let mut ty = __floordiv(H - ((lines).len() as i64) * lh, 2);
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, 150, ty, line, _size, hand, (40, 54, 112), 0);
         }

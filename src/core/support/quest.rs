@@ -3915,7 +3915,7 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
         __xlate_raise("QuestError|Exception|Exception", format!("{}", "リージョン情報の形式を認識できませんでした。"));
     }
     let mut result: HashMap<String, QuestRegion> = HashMap::new();
-    for row in rows.as_array().unwrap().clone() {
+    for row in rows.as_array().unwrap().clone().iter().cloned() {
         if !((row.is_object())) {
             continue;
         }
@@ -4016,7 +4016,7 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
     let mut orbs = 0;
     let mut names: Vec<String> = Vec::<String>::new();
     let mut reward_type = ("").to_string();
-    for r in rewards {
+    for r in rewards.iter().cloned() {
         let mut qty = (__get(&r, "orb_quantity")).clone();
         if (__xlate_value_compare("==", &(__get(&r, "type")).clone(), &serde_json::to_value(&(4)).unwrap()) || ((((qty.is_boolean() || qty.is_i64() || qty.is_u64())) && !(({ let _ = &{ let __v = &(qty); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && { let __v = &(qty); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0))) {
             reward_type = "orbs".to_string();
@@ -4092,7 +4092,7 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
             __xlate_raise("QuestError|Exception|Exception", format!("{}", "JSONは配列、または {\"quests\": [...]} の形式にしてください。"));
         }
         let mut items: Vec<QuestItem> = Vec::<QuestItem>::new();
-        for row in rows.as_array().unwrap().clone() {
+        for row in rows.as_array().unwrap().clone().iter().cloned() {
             if !((row.is_object())) {
                 continue;
             }
@@ -4497,7 +4497,7 @@ impl QuestSupportMixin {
         }
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (items) escape into enclosing scope (core/support/quest.py:837:8)
-        for (guild, settings) in targets {
+        for (guild, settings) in targets.iter().cloned() {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_32: Option<()> = None;

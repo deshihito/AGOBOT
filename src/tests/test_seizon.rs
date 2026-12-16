@@ -6860,7 +6860,7 @@ impl StatusEmbedTests {
     }
     pub async fn test_status_thresholds(&mut self) {
         let mut cases = vec![(1, "良好".to_string()), (24, "注意".to_string()), (100, "警戒".to_string()), (300, "霊体化".to_string()), (1000, "化石化".to_string())];
-        for (hours, label) in cases {
+        for (hours, label) in cases.iter().cloned() {
             let mut embed = (self._embed_for_age_hours(hours)).await;
             let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*f).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
             __xlate_assert_eq(__xlate_py_from_json(&((fields).get(&serde_json::to_value(&("判定")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "判定"))).clone())), __XlatePyVal::Str((label).to_string()), self.__base.long_message, Some(format!("{}", format!("{}h", hours))));

@@ -4813,7 +4813,7 @@ impl FakeResponse {
 // UNIMPLEMENTED: function `walk` has unannotated parameter(s): view (tests/test_support_pager.py:34:0)
 
 pub fn find_by_custom_id(view: crate::core::support::panel_v2::PanelLayoutView, custom_id: String) -> Option<String> {
-    for item in walk(view) {
+    for item in walk(view).iter().cloned() {
         if { let _ = &item; () } == custom_id {
             return Some(item);
         }

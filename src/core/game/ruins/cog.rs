@@ -1714,7 +1714,7 @@ pub const HAZARD_TILE: &[(&str, (&str, &[i64]))] = &[("落石", ("落", &[121, 8
 
 pub fn path_png(game: crate::core::game::ruins::ruins::RuinsGame) -> Vec<u8> {
     let mut tiles = vec![];
-    for __row_0 in game.path {
+    for __row_0 in game.path.iter().cloned() {
         let (kind, value) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
         if __xlate_value_compare("==", &kind, &serde_json::to_value(&("treasure")).unwrap()) {
             tiles.push((__str_of(&value), (0, 150, 136)));

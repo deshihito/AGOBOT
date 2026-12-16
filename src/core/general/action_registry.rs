@@ -2003,7 +2003,7 @@ impl ActionRegistry {
         spec
     }
     pub fn register_many(&self, specs: Vec<ActionSpec>) {
-        for spec in specs {
+        for spec in specs.iter().cloned() {
             self.register(spec);
         }
     }
@@ -2071,7 +2071,7 @@ pub fn __data_VC_ACTION_PARAMS() -> &'static HashMap<String, Vec<ParamSpec>> {
 
 pub fn build_vc_actions() -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
-    for (label, value) in __data_VC_SHORTCUT_ACTIONS() {
+    for (label, value) in __data_VC_SHORTCUT_ACTIONS().iter().cloned() {
         let mut kwargs: Value = serde_json::Value::Object(vec![(("params").to_string(), serde_json::to_value(&(__data_VC_ACTION_PARAMS().get(&value).cloned().map(|__v| Some(__v)).unwrap_or({ let _ = (()); None }))).unwrap())].into_iter().collect());
         if __data_VC_FORM_ACTION_VALUES().contains(&value) {
             kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
@@ -2091,7 +2091,7 @@ pub fn build_support_actions(support_actions: Vec<Value>, actions_by_genre: &Val
     let mut genre_by_value = { let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new(); for __comp_item in actions_by_genre.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter() { let (genre, items) = __comp_item.clone(); for __comp_item in { let __v = &(items); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { let __arr = __comp_item.as_array(); let _label = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let value = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); __out.insert(value, genre); }} __out };
     let mut assist_descriptions: Option<HashMap<String, String>> = { None };
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
-    for choice in support_actions {
+    for choice in support_actions.iter().cloned() {
         let mut value = choice.get("value").cloned().unwrap_or(serde_json::Value::Null);
         let mut genre = genre_by_value.get(&value).cloned().unwrap_or("".to_string());
         let (mut genre_label, mut genre_desc) = { let __seq = &(__get_or(&support_genres, &genre, serde_json::to_value(&(("".to_string(), "".to_string()))).unwrap())); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
@@ -2148,7 +2148,7 @@ pub fn build_shortcut_roots(mut specs: Option<Vec<ActionSpec>>) -> HashMap<Strin
         specs = Some(default_registry().all());
     }
     let mut by_root: HashMap<String, Vec<Value>> = { let __t = (ROOT_ORDER); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|root| (root.to_string(), vec![])).collect::<std::collections::HashMap<_, _>>();
-    for spec in specs.clone().unwrap() {
+    for spec in specs.clone().unwrap().iter().cloned() {
         if (spec.surfaces.contains("shortcut") && by_root.contains_key((spec.root).as_str())) {
             (by_root).get((spec.root).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root))).clone().push(serde_json::to_value(&((spec.label, spec.value))).unwrap());
         }

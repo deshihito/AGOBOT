@@ -5583,7 +5583,7 @@ impl CogTest {
     }
     pub async fn test_rate_limit_notifies_once(&mut self) {
         let mut msgs = (0..8).collect::<Vec<i64>>().iter().map(|i| self.msg(format!("m{}", (*i)), 7)).collect::<Vec<_>>();
-        for m in msgs {
+        for m in msgs.iter().cloned() {
             (self.cog.on_message(m)).await;
         }
         __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_45| __xlate_py_from_json((__pyv_45))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((5)) as i128)]), self.__base.long_message, None);

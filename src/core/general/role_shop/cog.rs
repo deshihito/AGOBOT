@@ -2258,7 +2258,7 @@ pub fn shop_embed(snapshot: &Value, image: bool) -> __XlateEmbed {
         embed.set_image(format!("attachment://{}", SHOP_FILENAME));
         return embed;
     }
-    for row in role_shop_rows(snapshot) {
+    for row in role_shop_rows(snapshot).iter().cloned() {
         let mut value = row.value;
         if !(row.sub).is_empty() {
             value.push_str(&format!("\n{}", row.sub));
@@ -2432,7 +2432,7 @@ impl RoleShopCog {
     pub async fn sweep_expired(&mut self, mut now: Option<__XlateDatetime>) -> i64 {
         now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(crate::config::__data_JST())) } });
         let mut processed = 0;
-        for (guild_id, user_id, role_id) in (self.store).as_ref().expect("NoneType has no attribute").expired(Some(now.clone().unwrap())) {
+        for (guild_id, user_id, role_id) in (self.store).as_ref().expect("NoneType has no attribute").expired(Some(now.clone().unwrap())).iter().cloned() {
             let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
             if guild.is_none() {
                 (self.store).as_ref().expect("NoneType has no attribute").remove(guild_id, user_id, role_id);

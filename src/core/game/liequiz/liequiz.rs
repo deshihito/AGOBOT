@@ -2018,7 +2018,7 @@ impl LieQuizSession {
     pub fn tally(&mut self) -> Value {
         let mut gained = self.players.iter().map(|uid| ((*uid), 0)).collect::<std::collections::HashMap<_, _>>();
         let mut fooled_by = serde_json::Value::Object(vec![].into_iter().collect());
-        for (voter, idx) in self.votes.iter() {
+        for (voter, idx) in self.votes.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut choice = __xlate_index(&(self.choices), idx as i64);
             if __xlate_value_compare("is", &(choice).get("author").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author"))).clone(), &{ let _ = (()); serde_json::Value::Null }) {
                 { let __v = POINTS_TRUTH; let __slot = gained.get_mut(&voter).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
@@ -2027,7 +2027,7 @@ impl LieQuizSession {
                 { let __v = serde_json::to_value(&(voter)).unwrap(); if let Some(__a) = ((fooled_by).as_object_mut().unwrap().entry(((choice).get("author").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author"))).clone()).as_str().unwrap_or("").to_string()).or_insert(serde_json::Value::Array(vec![])).clone()).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
             }
         }
-        for (uid, pts) in gained.iter() {
+        for (uid, pts) in gained.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             { let __v = pts; let __slot = self.scores.get_mut(&uid).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
         }
         serde_json::Value::Object(vec![(("gained").to_string(), serde_json::to_value(&(gained)).unwrap()), (("fooled_by").to_string(), (fooled_by).clone())].into_iter().collect())

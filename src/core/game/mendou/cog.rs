@@ -3760,7 +3760,7 @@ pub fn labels(game: crate::core::game::mendou::mendou::MendouGame) -> HashMap<i6
 pub fn status_text(game: crate::core::game::mendou::mendou::MendouGame) -> String {
     let mut names = labels(game);
     let mut lines: Vec<String> = Vec::new();
-    for uid in game.players {
+    for uid in game.players.iter().cloned() {
         let mut front_total = (game.fronts).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone().iter().map(|(_, __n)| *__n).sum::<i64>();
         lines.push(format!("{} <@{}>: 手札{}枚／場{}枚", (names).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone(), uid, game.hand_size(uid), front_total));
     }
@@ -3783,7 +3783,7 @@ pub fn status_text(game: crate::core::game::mendou::mendou::MendouGame) -> Strin
 pub fn fronts_png(game: crate::core::game::mendou::mendou::MendouGame) -> Option<Vec<u8>> {
     let mut names = labels(game);
     let mut rows = vec![];
-    for uid in game.players {
+    for uid in game.players.iter().cloned() {
         let mut kinds = (game.fronts).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone().clone().iter().filter_map(|__comp_item| { let (k, n) = __comp_item.clone(); if n > 0 { Some((k, n)) } else { None } }).collect::<Vec<_>>();
         if !(kinds).is_empty() {
             rows.push((format!("{} の場", (names).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone()), kinds));

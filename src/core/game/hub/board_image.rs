@@ -2529,9 +2529,9 @@ pub fn render_tiles(rows: Vec<Vec<(String, (i64, i64, i64))>>, tile: i64, title:
         y += title_h;
     }
     let mut font = _font(22);
-    for row in rows {
+    for row in rows.iter().cloned() {
         let mut x = PAD;
-        for (label, color) in row {
+        for (label, color) in row.iter().cloned() {
             todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
             if !(label).is_empty() {
                 let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2662,7 +2662,7 @@ pub fn render_wirecut_board(players: Vec<Value>, remaining: i64, fuse_left: i64,
     let mut main_font = _font(((((tile) as f64) * 0.44) as i64));
     let mut sub_font = _font(std::cmp::max(11, __floordiv(tile, 4)));
     let mut y = PAD + title_h;
-    for player in players {
+    for player in players.iter().cloned() {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         y += label_h;
         let mut x = PAD;
@@ -2890,7 +2890,7 @@ pub fn render_hanafuda_rows(rows: Vec<Value>, title: Option<String>, card_w: i64
     let mut per_row = std::cmp::max(1, __floordiv(max_width - PAD * 2 + GAP, w + GAP));
     let mut chunks = vec![];
     let mut height = PAD + title_h + PAD;
-    for __row_5 in rows {
+    for __row_5 in rows.iter().cloned() {
         let (label, cards) = (__row_5.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_5.get(1).cloned().unwrap_or(serde_json::Value::Null));
         cards = serde_json::to_value(&({ let __v = &(cards); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap();
         let mut n_chunks = std::cmp::max(1, -(__floordiv(-__len(&cards), per_row)));
@@ -2905,7 +2905,7 @@ pub fn render_hanafuda_rows(rows: Vec<Value>, title: Option<String>, card_w: i64
     }
     let mut label_font = _font(19);
     let mut y = PAD + title_h;
-    for (label, cards, n_chunks) in chunks {
+    for (label, cards, n_chunks) in chunks.iter().cloned() {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         y += label_h;
         for ci in 0..n_chunks {
@@ -3005,7 +3005,7 @@ pub fn render_mendou_rows(mut rows: Vec<Value>, title: Option<String>, max_width
     }
     let mut label_font = _font(19);
     let mut tile_font = _font(20);
-    for __row_9 in rows {
+    for __row_9 in rows.iter().cloned() {
         let (label, kinds) = (__row_9.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_9.get(1).cloned().unwrap_or(serde_json::Value::Null));
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         y += 26;
@@ -3084,7 +3084,7 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
         y += title_h;
     }
     let mut label_font = _font(19);
-    for row in rows {
+    for row in rows.iter().cloned() {
         let mut label = format!("{}", __get_str(&row, "label", ""));
         let mut font = _fit_font(draw, label, label_w - 10, 19, 10);
         let mut color = if __truthy(&(__get(&row, "active"))) { (250, 204, 21) } else { FG };

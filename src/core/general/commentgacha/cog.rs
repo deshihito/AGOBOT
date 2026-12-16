@@ -4287,7 +4287,7 @@ pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
     let mut guild = message.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut name = r#match.clone().unwrap().group(1);
     let mut candidates = ({ let __v = &({ let __v = (guild.get("text_channels").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()).iter().cloned().chain(({ let __v = &({ let __v = (guild.get("threads").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()).iter().cloned()).collect::<Vec<_>>();
-    for candidate in candidates {
+    for candidate in candidates.iter().cloned() {
         if __xlate_value_compare("==", &candidate.get("name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &serde_json::to_value(&(name)).unwrap()) {
             return Some(candidate);
         }

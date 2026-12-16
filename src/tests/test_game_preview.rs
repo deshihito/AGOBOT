@@ -8281,7 +8281,7 @@ impl HubDisplayTest {
         let mut pages = game_select_pages({ None });
         for i in 0..((pages).len() as i64) {
             let mut select = GameSelect::new({ None }, (), Some(i));
-            for option in select.clone().get_options() {
+            for option in select.clone().get_options().iter().cloned() {
                 options[option.value] = serde_json::to_value(&(option.label)).unwrap();
             }
         }

@@ -1542,7 +1542,7 @@ impl SettingsMixin {
         if !(!(shown).is_empty()) {
             lines.push("まだ記録がありません。".to_string());
         }
-        for event_type in shown {
+        for event_type in shown.iter().cloned() {
             lines.push(format!("{}: このサーバー {} / 全サーバー {}", SERVICE_LABELS.iter().find(|(__k, _)| *__k == event_type).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", event_type))), fmt(local_by_type, event_type), fmt(global_by_type, event_type)));
         }
         _white_embed(lines.join("\n"), ())

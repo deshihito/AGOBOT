@@ -2241,7 +2241,7 @@ impl NyokkiSession {
     }
     pub fn _plan_cpu(&mut self, now: f64) {
         self._cpu_plans = serde_json::Value::Object(vec![].into_iter().collect());
-        for uid in self.remaining() {
+        for uid in self.remaining().iter().cloned() {
             if __xlate_value_compare("not-in", &uid, &(self.cpu_ids).unwrap_or(serde_json::Value::Null)) {
                 continue;
             }
@@ -2255,7 +2255,7 @@ impl NyokkiSession {
             return Vec::<serde_json::Value>::new();
         }
         let mut due = self._cpu_plans.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, at) = __comp_item.clone(); if __xlate_value_compare("<=", &at, &serde_json::to_value(&(now)).unwrap()) { Some(uid) } else { None } }).collect::<Vec<_>>();
-        for uid in due {
+        for uid in due.iter().cloned() {
             (self._cpu_plans).as_object_mut().unwrap().shift_remove(&uid).unwrap_or(serde_json::to_value(&(())).unwrap());
         }
         { let __src: Vec<String> = (due.iter().filter(|uid| self.remaining().contains(&(serde_json::to_value(&((**uid))).unwrap()))).map(|uid| ((*uid)).clone()).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }

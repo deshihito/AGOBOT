@@ -6096,7 +6096,7 @@ impl DoubtFlowTest {
         let mut hand = vec!["[C-10]".to_string(), "[JK-1]".to_string(), "[S-2]".to_string(), "[H-1]".to_string(), "[C-2]".to_string(), "[D-13]".to_string()];
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut engine = crate::core::game::doubt::cog::DoubtEngine::new(vec![1, 2, 3]);
-        for hand in (engine.hands).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>() {
+        for hand in (engine.hands).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned() {
             __xlate_assert_eq(__xlate_py_from_json(&(hand)), __XlatePyVal::List(({ let __v = hand.clone(); let __rev = false; let __kf = |__xlate_elem: Value| crate::core::game::doubt::cog::card_sort_key(__str_of(&(__xlate_elem))); let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }).iter().map(|__pyv_51| __xlate_py_from_json((__pyv_51))).collect()), self.__base.long_message, None);
         }
         __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((((engine.hands).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|h| __len(&h))).collect::<Vec<_>>()).iter().map(|__pyv_54| __XlatePyVal::Int((*(__pyv_54)) as i128)).collect())]), __XlatePyVal::Int(((54)) as i128), self.__base.long_message, None);

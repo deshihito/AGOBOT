@@ -2039,7 +2039,7 @@ impl DeepAIClient {
     }
     pub fn free_models(&mut self) -> Vec<Value> {
         let mut out: Vec<Value> = Vec::new();
-        for m in self.catalog(false) {
+        for m in self.catalog(false).iter().cloned() {
             if __xlate_value_compare("==", &(__get(&m, "api")).clone(), &serde_json::to_value(&("openai-responses")).unwrap()) {
                 continue;
             }
@@ -2050,7 +2050,7 @@ impl DeepAIClient {
         out
     }
     pub fn ensure_free(&mut self, model: String) {
-        for m in self.catalog(false) {
+        for m in self.catalog(false).iter().cloned() {
             if __xlate_value_compare("==", &(__get(&m, "id")).clone(), &serde_json::to_value(&(model)).unwrap()) {
                 if __xlate_value_compare("==", &(__get(&m, "api")).clone(), &serde_json::to_value(&("openai-responses")).unwrap()) {
                     __xlate_raise("NotFreeModelError|DeepAIError|RuntimeError|Exception", format!("{}", format!("{} is a Responses-only model, not supported", model)));
@@ -2064,7 +2064,7 @@ impl DeepAIClient {
         __xlate_raise("NotFreeModelError|DeepAIError|RuntimeError|Exception", format!("{}", format!("{} not found in catalog; refusing (fail closed)", model)));
     }
     pub fn _catalog_int(&mut self, model: String, field: String) -> Option<i64> {
-        for m in self.catalog(false) {
+        for m in self.catalog(false).iter().cloned() {
             if __xlate_value_compare("==", &(__get(&m, "id")).clone(), &serde_json::to_value(&(model)).unwrap()) {
                 let mut value: i64 = 0i64;
                 {
@@ -2287,7 +2287,7 @@ impl GatewayClient {
         (self._models_cache).unwrap()
     }
     pub fn _catalog_int(&mut self, model: String, field: String) -> Option<i64> {
-        for m in self.free_models() {
+        for m in self.free_models().iter().cloned() {
             if __xlate_value_compare("==", &(__get(&m, "id")).clone(), &serde_json::to_value(&(model)).unwrap()) {
                 let mut value: i64 = 0i64;
                 {

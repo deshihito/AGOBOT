@@ -6588,7 +6588,7 @@ impl RankWeightsTest {
     }
     pub fn test_rank_boundaries(&mut self) {
         let mut boundaries = vec![(1, "大吉".to_string()), (12, "大吉".to_string()), (13, "中吉".to_string()), (30, "中吉".to_string()), (31, "小吉".to_string()), (46, "小吉".to_string()), (47, "吉".to_string()), (66, "吉".to_string()), (67, "半吉".to_string()), (72, "半吉".to_string()), (73, "末吉".to_string()), (81, "末吉".to_string()), (82, "末小吉".to_string()), (84, "末小吉".to_string()), (85, "凶".to_string()), (92, "凶".to_string()), (93, "小凶".to_string()), (95, "小凶".to_string()), (96, "半凶".to_string()), (97, "半凶".to_string()), (98, "末凶".to_string()), (99, "末凶".to_string()), (100, "大凶".to_string())];
-        for (roll, expected) in boundaries {
+        for (roll, expected) in boundaries.iter().cloned() {
             let __ut_label_10 = vec![format!("roll={}", __xlate_py_repr(&__XlatePyVal::Int(((roll)) as i128)))].join(", ");
             let __ut_res_9 = __xlate_catch(|| {
                 __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::omikuji::fortunes::pick_rank(_FixedRoll::new(serde_json::to_value(&(roll)).unwrap()), "normal".to_string())).to_string()), __XlatePyVal::Str((expected).to_string()), self.__base.long_message, None);
@@ -6629,14 +6629,14 @@ impl PoolCoverageTest {
         __errs
     }
     pub fn test_all_ranks_have_full_pools(&mut self) {
-        for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
+        for rank in crate::core::general::omikuji::fortunes::__data_RANKS().iter().cloned() {
             let __ut_label_12 = vec![format!("rank={}", __xlate_py_repr(&__XlatePyVal::Str((rank).to_string())))].join(", ");
             let __ut_res_11 = __xlate_catch(|| {
                 __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List(((crate::core::general::omikuji::fortunes::__data_WAKA()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone()).iter().map(|__pyv_17| { let __pyt_18 = (__pyv_17); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_18.0).to_string()), __XlatePyVal::Str((&__pyt_18.1).to_string())]) }).collect())]), __XlatePyVal::Int(((3)) as i128), "greater_equal", self.__base.long_message, None);
                 __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List(((crate::core::general::omikuji::fortunes::__data_SUMMARIES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone()).iter().map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string())).collect())]), __XlatePyVal::Int(((3)) as i128), "greater_equal", self.__base.long_message, None);
                 let mut pools = (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone();
                 __xlate_assert_eq(__xlate_py_set_of(__XlatePyVal::Dict((pools).iter().map(|(__pyk_29, __pyv_30)| (__XlatePyVal::Str((__pyk_29).to_string()), __XlatePyVal::List((__pyv_30).iter().map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string())).collect()))).collect())), __xlate_py_set_of(__XlatePyVal::List((crate::core::general::omikuji::fortunes::__data_ITEMS()).iter().map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string())).collect())), self.__base.long_message, None);
-                for name in crate::core::general::omikuji::fortunes::__data_ITEMS() {
+                for name in crate::core::general::omikuji::fortunes::__data_ITEMS().iter().cloned() {
                     __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List(((pools).get((name).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name))).clone()).iter().map(|__pyv_38| __XlatePyVal::Str((__pyv_38).to_string())).collect())]), __XlatePyVal::Int(((3)) as i128), "greater_equal", self.__base.long_message, None);
                 }
             });
@@ -6644,19 +6644,19 @@ impl PoolCoverageTest {
         }
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
-        for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
-            for (name, texts) in (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone().iter() {
-                for text in texts {
+        for rank in crate::core::general::omikuji::fortunes::__data_RANKS().iter().cloned() {
+            for (name, texts) in (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
+                for text in texts.iter().cloned() {
                     __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Str((text).to_string())]), __XlatePyVal::Int(((15)) as i128), "less_equal", self.__base.long_message, Some(format!("{}", (rank, name, text))));
                 }
             }
-            for (kami, shimo) in (crate::core::general::omikuji::fortunes::__data_WAKA()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone() {
+            for (kami, shimo) in (crate::core::general::omikuji::fortunes::__data_WAKA()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone().iter().cloned() {
                 for part in { let __t = ((kami, shimo)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
                     let mut visible = part.replace(" ", "").replace("　", "");
                     __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Str((visible).to_string())]), __XlatePyVal::Int(((16)) as i128), "less_equal", self.__base.long_message, Some(format!("{}", (rank, part))));
                 }
             }
-            for summary in (crate::core::general::omikuji::fortunes::__data_SUMMARIES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone() {
+            for summary in (crate::core::general::omikuji::fortunes::__data_SUMMARIES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone().iter().cloned() {
                 __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Str((summary).to_string())]), __XlatePyVal::Int(((45)) as i128), "less_equal", self.__base.long_message, Some(format!("{}", (rank, summary))));
             }
         }
@@ -6664,8 +6664,8 @@ impl PoolCoverageTest {
     pub fn test_bad_ranks_have_no_contradictory_texts(&mut self) {
         let mut bad_ranks = ("凶".to_string(), "小凶".to_string(), "半凶".to_string(), "末凶".to_string(), "大凶".to_string());
         for rank in { let __t = (bad_ranks); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
-            for (name, texts) in (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone().iter() {
-                for text in texts {
+            for (name, texts) in (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
+                for text in texts.iter().cloned() {
                     __xlate_assert_not_in(__XlatePyVal::Str(("絶好").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, Some(format!("{}", (rank, name, text))));
                     __xlate_assert_not_in(__XlatePyVal::Str(("大いに良し").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, Some(format!("{}", (rank, name, text))));
                     __xlate_assert_not_in(__XlatePyVal::Str(("大いに利").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, Some(format!("{}", (rank, name, text))));
@@ -6676,8 +6676,8 @@ impl PoolCoverageTest {
     }
     pub fn test_daikichi_has_no_negative_texts(&mut self) {
         let mut negatives = ("叶わない".to_string(), "来ない".to_string(), "出ない".to_string(), "控えよ".to_string(), "諦め".to_string());
-        for (name, texts) in (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get("大吉").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大吉"))).clone().iter() {
-            for text in texts {
+        for (name, texts) in (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get("大吉").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大吉"))).clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
+            for text in texts.iter().cloned() {
                 for word in { let __t = (negatives); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
                     __xlate_assert_not_in(__XlatePyVal::Str((word).to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, Some(format!("{}", (name, text))));
                 }
@@ -6870,7 +6870,7 @@ impl RenderTest {
     }
     pub fn test_kanji_numbers(&mut self) {
         let mut cases = HashMap::from([(1, ("一").to_string()), (7, ("七").to_string()), (10, ("十").to_string()), (11, ("十一").to_string()), (20, ("二十").to_string()), (23, ("二十三").to_string()), (99, ("九十九").to_string()), (100, ("百").to_string())]);
-        for (number, expected) in cases.iter() {
+        for (number, expected) in cases.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let __ut_label_147 = vec![format!("number={}", __xlate_py_repr(&__XlatePyVal::Int(((number)) as i128)))].join(", ");
             let __ut_res_146 = __xlate_catch(|| {
                 __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::omikuji::render::kanji_number(number)).to_string()), __XlatePyVal::Str((expected).to_string()), self.__base.long_message, None);
@@ -6879,7 +6879,7 @@ impl RenderTest {
         }
     }
     pub fn test_render_every_rank(&mut self) {
-        for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
+        for rank in crate::core::general::omikuji::fortunes::__data_RANKS().iter().cloned() {
             let mut pools = (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone();
             let mut fortune = crate::core::general::omikuji::fortunes::Fortune::new(100, rank, __xlate_index(&((crate::core::general::omikuji::fortunes::__data_WAKA()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone()), 0 as i64), __xlate_index(&((crate::core::general::omikuji::fortunes::__data_SUMMARIES()).get((rank).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))).clone()), 0 as i64), crate::core::general::omikuji::fortunes::__data_ITEMS().iter().cloned().map(|name| (name.clone(), __xlate_index(&((pools).get((name).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name))).clone()), 0 as i64))).collect::<Vec<_>>(), "normal".to_string());
             let mut data = crate::core::general::omikuji::render::render_omikuji_png(fortune);
@@ -7193,7 +7193,7 @@ impl FormatWeightsTest {
     }
     pub fn test_format_boundaries(&mut self) {
         let mut boundaries = vec![(1, "normal".to_string()), (55, "normal".to_string()), (56, "luxury".to_string()), (70, "luxury".to_string()), (71, "spicy".to_string()), (95, "spicy".to_string()), (96, "gaming".to_string()), (100, "gaming".to_string())];
-        for (roll, expected) in boundaries {
+        for (roll, expected) in boundaries.iter().cloned() {
             let __ut_label_192 = vec![format!("roll={}", __xlate_py_repr(&__XlatePyVal::Int(((roll)) as i128)))].join(", ");
             let __ut_res_191 = __xlate_catch(|| {
                 __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::omikuji::fortunes::pick_format(_FixedRoll::new(serde_json::to_value(&(roll)).unwrap()))).to_string()), __XlatePyVal::Str((expected).to_string()), self.__base.long_message, None);
@@ -7203,7 +7203,7 @@ impl FormatWeightsTest {
     }
     pub fn test_each_format_rank_table_sums_to_100(&mut self) {
         __xlate_assert_eq(__xlate_py_set_of(__XlatePyVal::Dict((crate::core::general::omikuji::fortunes::__data_FORMAT_RANK_WEIGHTS()).iter().map(|(__pyk_199, __pyv_200)| (__XlatePyVal::Str((__pyk_199).to_string()), __XlatePyVal::List((__pyv_200).iter().map(|__pyv_201| __XlatePyVal::Int((*(__pyv_201)) as i128)).collect()))).collect())), __xlate_py_set_of(__XlatePyVal::List((crate::core::general::omikuji::fortunes::__data_FORMATS()).iter().map(|__pyv_204| __XlatePyVal::Str((__pyv_204).to_string())).collect())), self.__base.long_message, None);
-        for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS() {
+        for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS().iter().cloned() {
             let mut weights = (crate::core::general::omikuji::fortunes::__data_FORMAT_RANK_WEIGHTS()).get((fmt).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", fmt))).clone();
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((weights).iter().map(|__pyv_207| __XlatePyVal::Int((*(__pyv_207)) as i128)).collect())]), __xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::omikuji::fortunes::__data_RANKS()).iter().map(|__pyv_210| __XlatePyVal::Str((__pyv_210).to_string())).collect())]), self.__base.long_message, Some(format!("{}", fmt)));
             __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((weights).iter().map(|__pyv_213| __XlatePyVal::Int((*(__pyv_213)) as i128)).collect())]), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, Some(format!("{}", fmt)));
@@ -7212,7 +7212,7 @@ impl FormatWeightsTest {
     }
     pub fn test_luxury_rank_boundaries(&mut self) {
         let mut boundaries = vec![(1, "大吉".to_string()), (22, "大吉".to_string()), (23, "中吉".to_string()), (44, "中吉".to_string()), (45, "小吉".to_string()), (62, "小吉".to_string()), (63, "吉".to_string()), (84, "吉".to_string()), (85, "半吉".to_string()), (89, "半吉".to_string()), (90, "末吉".to_string()), (95, "末吉".to_string()), (96, "末小吉".to_string()), (97, "末小吉".to_string()), (98, "凶".to_string()), (99, "凶".to_string()), (100, "小凶".to_string())];
-        for (roll, expected) in boundaries {
+        for (roll, expected) in boundaries.iter().cloned() {
             let __ut_label_218 = vec![format!("roll={}", __xlate_py_repr(&__XlatePyVal::Int(((roll)) as i128)))].join(", ");
             let __ut_res_217 = __xlate_catch(|| {
                 __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::omikuji::fortunes::pick_rank(_FixedRoll::new(serde_json::to_value(&(roll)).unwrap()), "luxury".to_string())).to_string()), __XlatePyVal::Str((expected).to_string()), self.__base.long_message, None);
@@ -7227,7 +7227,7 @@ impl FormatWeightsTest {
     }
     pub fn test_gaming_rank_boundaries(&mut self) {
         let mut boundaries = vec![(1, "大吉".to_string()), (18, "大吉".to_string()), (19, "中吉".to_string()), (38, "中吉".to_string()), (39, "小吉".to_string()), (54, "小吉".to_string()), (55, "吉".to_string()), (76, "吉".to_string()), (77, "半吉".to_string()), (82, "半吉".to_string()), (83, "末吉".to_string()), (90, "末吉".to_string()), (91, "末小吉".to_string()), (93, "末小吉".to_string()), (94, "凶".to_string()), (97, "凶".to_string()), (98, "小凶".to_string()), (99, "半凶".to_string()), (100, "大凶".to_string())];
-        for (roll, expected) in boundaries {
+        for (roll, expected) in boundaries.iter().cloned() {
             let __ut_label_220 = vec![format!("roll={}", __xlate_py_repr(&__XlatePyVal::Int(((roll)) as i128)))].join(", ");
             let __ut_res_219 = __xlate_catch(|| {
                 __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::omikuji::fortunes::pick_rank(_FixedRoll::new(serde_json::to_value(&(roll)).unwrap()), "gaming".to_string())).to_string()), __XlatePyVal::Str((expected).to_string()), self.__base.long_message, None);
@@ -7242,7 +7242,7 @@ impl FormatWeightsTest {
     }
     pub fn test_spicy_rank_boundaries(&mut self) {
         let mut boundaries = vec![(1, "大吉".to_string()), (4, "大吉".to_string()), (5, "中吉".to_string()), (12, "中吉".to_string()), (13, "小吉".to_string()), (22, "小吉".to_string()), (23, "吉".to_string()), (38, "吉".to_string()), (39, "半吉".to_string()), (46, "半吉".to_string()), (47, "末吉".to_string()), (58, "末吉".to_string()), (59, "末小吉".to_string()), (64, "末小吉".to_string()), (65, "凶".to_string()), (80, "凶".to_string()), (81, "小凶".to_string()), (87, "小凶".to_string()), (88, "半凶".to_string()), (92, "半凶".to_string()), (93, "末凶".to_string()), (96, "末凶".to_string()), (97, "大凶".to_string()), (100, "大凶".to_string())];
-        for (roll, expected) in boundaries {
+        for (roll, expected) in boundaries.iter().cloned() {
             let __ut_label_222 = vec![format!("roll={}", __xlate_py_repr(&__XlatePyVal::Int(((roll)) as i128)))].join(", ");
             let __ut_res_221 = __xlate_catch(|| {
                 __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::omikuji::fortunes::pick_rank(_FixedRoll::new(serde_json::to_value(&(roll)).unwrap()), "spicy".to_string())).to_string()), __XlatePyVal::Str((expected).to_string()), self.__base.long_message, None);
@@ -7296,7 +7296,7 @@ impl FormatStorageTest {
         __xlate_assert_eq(__XlatePyVal::Set((seen).iter().map(|__pyv_226| __XlatePyVal::Str((__pyv_226).to_string())).collect()), __xlate_py_set_of(__XlatePyVal::List((crate::core::general::omikuji::fortunes::__data_FORMATS()).iter().map(|__pyv_229| __XlatePyVal::Str((__pyv_229).to_string())).collect())), self.__base.long_message, None);
     }
     pub fn test_round_trip_preserves_format(&mut self) {
-        for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS() {
+        for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS().iter().cloned() {
             let mut fortune = self._fortune(fmt);
             __xlate_assert_eq({ let __pyo_234 = &((crate::core::general::omikuji::fortunes::Fortune::from_dict(&(fortune.to_dict())))); __XlatePyVal::Object(format!("{:?}", __pyo_234), "Fortune".to_string(), vec![("number".to_string(), __XlatePyVal::Int((*(&__pyo_234.number)) as i128)), ("rank".to_string(), __XlatePyVal::Str((&__pyo_234.rank).to_string())), ("waka".to_string(), { let __pyt_235 = (&__pyo_234.waka); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_235.0).to_string()), __XlatePyVal::Str((&__pyt_235.1).to_string())]) }), ("summary".to_string(), __XlatePyVal::Str((&__pyo_234.summary).to_string())), ("items".to_string(), __XlatePyVal::List((&__pyo_234.items).iter().map(|__pyv_236| { let __pyt_237 = (__pyv_236); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_237.0).to_string()), __XlatePyVal::Str((&__pyt_237.1).to_string())]) }).collect())), ("format".to_string(), __XlatePyVal::Str((&__pyo_234.format).to_string()))], vec!["Fortune".to_string()]) }, { let __pyo_242 = &((fortune)); __XlatePyVal::Object(format!("{:?}", __pyo_242), "Fortune".to_string(), vec![("number".to_string(), __XlatePyVal::Int((*(&__pyo_242.number)) as i128)), ("rank".to_string(), __XlatePyVal::Str((&__pyo_242.rank).to_string())), ("waka".to_string(), { let __pyt_243 = (&__pyo_242.waka); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_243.0).to_string()), __XlatePyVal::Str((&__pyt_243.1).to_string())]) }), ("summary".to_string(), __XlatePyVal::Str((&__pyo_242.summary).to_string())), ("items".to_string(), __XlatePyVal::List((&__pyo_242.items).iter().map(|__pyv_244| { let __pyt_245 = (__pyv_244); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_245.0).to_string()), __XlatePyVal::Str((&__pyt_245.1).to_string())]) }).collect())), ("format".to_string(), __XlatePyVal::Str((&__pyo_242.format).to_string()))], vec!["Fortune".to_string()]) }, self.__base.long_message, None);
         }
@@ -7409,7 +7409,7 @@ impl RenderFormatTest {
     }
     pub fn test_render_every_format(&mut self) {
         let mut expected_paper = serde_json::Value::Object(vec![(("normal").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(247)).unwrap(), serde_json::to_value(&(242)).unwrap(), serde_json::to_value(&(231)).unwrap()]))).unwrap()), (("luxury").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(36)).unwrap(), serde_json::to_value(&(28)).unwrap(), serde_json::to_value(&(20)).unwrap()]))).unwrap()), (("spicy").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(252)).unwrap(), serde_json::to_value(&(252)).unwrap(), serde_json::to_value(&(250)).unwrap()]))).unwrap()), (("gaming").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(247)).unwrap(), serde_json::to_value(&(242)).unwrap(), serde_json::to_value(&(231)).unwrap()]))).unwrap())].into_iter().collect());
-        for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS() {
+        for fmt in crate::core::general::omikuji::fortunes::__data_FORMATS().iter().cloned() {
             for rank in { let __t = (("大吉".to_string(), "大凶".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
                 let mut data = crate::core::general::omikuji::render::render_omikuji_png(self._fortune(fmt, rank));
                 let __ut_label_266 = vec![format!("format={}", __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string()))), format!("rank={}", __xlate_py_repr(&__XlatePyVal::Str((rank).to_string())))].join(", ");

@@ -1908,7 +1908,7 @@ impl LiarDiceGame {
     }
     pub fn all_dice(&mut self) -> Vec<i64> {
         let mut out: Vec<i64> = Vec::<i64>::new();
-        for uid in self.alive() {
+        for uid in self.alive().iter().cloned() {
             out.extend(self.hands.get(&uid).cloned().map(|__v| { let __src: Vec<i64> = (__v); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }).unwrap_or({ let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }));
         }
         out

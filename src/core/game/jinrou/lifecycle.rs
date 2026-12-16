@@ -2032,7 +2032,7 @@ impl LifecycleMixin {
         let __chain_9 = __chain_8.clone();
         let mut kizoku_id = __chain_9;
         let mut dorei_id = __chain_8;
-        for p in game.players {
+        for p in game.players.iter().cloned() {
             let mut role = (game.roles).get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p.get("id").cloned().unwrap_or(serde_json::Value::Null)))).clone();
             if __xlate_value_compare("==", &role, &serde_json::to_value(&("リア充")).unwrap()) {
                 riacchu_ids.push(p.get("id").cloned().unwrap_or(serde_json::Value::Null));

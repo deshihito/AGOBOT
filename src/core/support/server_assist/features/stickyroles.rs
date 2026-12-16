@@ -3076,7 +3076,7 @@ pub fn settings(guild_id: i64) -> Value {
 pub fn _assignable_roles(guild: &Value, roles: Vec<Value>) -> Vec<Value> {
     let mut top = guild.get("me").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("top_role").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut result: Vec<Value> = Vec::new();
-    for role in roles {
+    for role in roles.iter().cloned() {
         if (__xlate_value_compare("is", &role, &{ let _ = (()); serde_json::Value::Null }) || (role.get("is_default").cloned().unwrap_or(serde_json::Value::Null))() || __truthy(&(role.get("managed").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
             continue;
         }

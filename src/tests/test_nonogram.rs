@@ -5348,7 +5348,7 @@ impl PatternTest {
         }
     }
     pub fn test_pattern_shapes(&mut self) {
-        for (key, entries) in PATTERNS.iter() {
+        for (key, entries) in PATTERNS.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut n = __xlate_parse_int(&__xlate_index(&(key.split(&"x").map(|__s| __s.to_string()).collect::<Vec<String>>()), 0 as i64));
             for (name, rows) in (entries).iter().cloned() {
                 let __ut_label_19 = vec![format!("size={}", __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))), format!("name={}", __xlate_py_repr(&__XlatePyVal::Str((name).to_string())))].join(", ");

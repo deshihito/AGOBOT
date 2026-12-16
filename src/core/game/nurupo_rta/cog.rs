@@ -2448,7 +2448,7 @@ pub fn _settings(store: crate::core::support::guild_settings::GuildSettings, gui
 
 pub fn _pair_records(records: Vec<Value>, slowest: bool) -> Vec<Value> {
     let mut best: HashMap<(String, String), Value> = HashMap::new();
-    for row in { let __v = (records).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } } {
+    for row in { let __v = (records).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().cloned() {
         let mut pair = _pair_of(row);
         let mut elapsed = _elapsed_ms_or_none(row);
         if (pair.is_none() || elapsed.is_none()) {

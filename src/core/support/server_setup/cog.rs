@@ -3698,7 +3698,7 @@ pub fn channel_list_text(channel_ids: Vec<i64>, limit: i64) -> String {
     }
     let mut shown: Vec<String> = Vec::<String>::new();
     let mut best = ();
-    for cid in ids {
+    for cid in ids.iter().cloned() {
         shown.push(cid);
         let mut remaining = ((ids).len() as i64) - ((shown).len() as i64);
         let mut suffix = if (remaining != 0) { format!(" …他{}件", remaining) } else { "".to_string() };
@@ -3922,7 +3922,7 @@ pub fn _welcomed_recently(onboarding: &Value, now: Option<__XlateDatetime>) -> b
 
 pub fn format_permission_report(results: Vec<Value>) -> String {
     let mut lines: Vec<String> = Vec::new();
-    for r in results {
+    for r in results.iter().cloned() {
         if __truthy(&((r).get("skipped").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skipped"))).clone())) {
             lines.push(format!("➖ **{}**: 確認していません（{}）", __str_of(&(r).get("label").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label"))).clone()), (r).get("notes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes"))).clone().join("・")));
         } else if (__truthy(&((r).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone())) || __truthy(&((r).get("notes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes"))).clone()))) {

@@ -5261,7 +5261,7 @@ pub use crate::core::game::hoshi::hoshi::FLOWER;
 pub use crate::core::game::hoshi::hoshi::HoshiGame;
 
 pub fn place_all(game: crate::core::game::hoshi::hoshi::HoshiGame, kinds: HashMap<i64, String>) {
-    for _ in game.players {
+    for _ in game.players.iter().cloned() {
         let mut uid = game.current();
         game.place(uid, (kinds).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone());
     }

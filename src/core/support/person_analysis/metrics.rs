@@ -1495,7 +1495,7 @@ pub const BETWEENNESS_MAX_NODES: i64 = 2000;
 
 pub fn nodes_of(edges: HashMap<i64, HashMap<i64, i64>>) -> HashSet<i64> {
     let mut nodes: HashSet<i64> = (edges).keys().cloned().collect::<Vec<_>>().into_iter().collect::<std::collections::HashSet<_>>();
-    for outs in edges.values().cloned().collect::<Vec<_>>() {
+    for outs in edges.values().cloned().collect::<Vec<_>>().iter().cloned() {
         nodes.extend(outs.iter().cloned());
     }
     nodes
@@ -1521,13 +1521,13 @@ pub fn pagerank(edges: HashMap<i64, HashMap<i64, i64>>, damping: f64, tol: f64, 
     for _ in 0..max_iter {
         let mut dangling = nodes.iter().filter(|u| out_weight[(((**u)) as i64) as usize] == 0).map(|u| (rank).get(&(*u)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u)))).clone()).sum::<f64>();
         let mut new = nodes.iter().map(|v| ((*v), base + __truediv(damping * dangling, ((n) as f64)))).collect::<std::collections::HashMap<_, _>>();
-        for u in nodes {
+        for u in nodes.iter().cloned() {
             let mut weight = out_weight[((u) as i64) as usize];
             if weight == 0 {
                 continue;
             }
             let mut share = __truediv(damping * (rank).get(&u).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u))).clone(), ((weight) as f64));
-            for (v, w) in edges.get(&u).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).iter() {
+            for (v, w) in edges.get(&u).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
                 { let __v = share * w; let __slot = new.get_mut(&v).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
         }
@@ -1547,7 +1547,7 @@ pub fn betweenness(edges: HashMap<i64, HashMap<i64, i64>>, max_nodes: i64) -> Op
     }
     let mut adjacency = nodes.iter().map(|u| ((*u), { let mut __v = edges.get(&(*u)).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v })).collect::<std::collections::HashMap<_, _>>();
     let mut centrality = nodes.iter().map(|v| ((*v), 0.0)).collect::<std::collections::HashMap<_, _>>();
-    for s in { let mut __v = nodes.iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+    for s in { let mut __v = nodes.iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
         let mut stack: Vec<i64> = Vec::<i64>::new();
         let mut predecessors: HashMap<i64, Vec<i64>> = nodes.iter().map(|w| ((*w), vec![])).collect::<std::collections::HashMap<_, _>>();
         let mut sigma = nodes.iter().cloned().map(|__k| (__k.clone(), (0).clone())).collect::<std::collections::HashMap<i64, i64>>();
@@ -1572,7 +1572,7 @@ pub fn betweenness(edges: HashMap<i64, HashMap<i64, i64>>, max_nodes: i64) -> Op
         let mut delta = nodes.iter().cloned().map(|__k| (__k.clone(), (0.0).clone())).collect::<std::collections::HashMap<i64, f64>>();
         while !(stack).is_empty() {
             let mut w = stack.pop().unwrap();
-            for v in (predecessors).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone() {
+            for v in (predecessors).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone().iter().cloned() {
                 { let __v = __truediv((((sigma).get(&v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v))).clone()) as f64), (((sigma).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone()) as f64)) * (1.0 + (delta).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone()); let __slot = delta.get_mut(&v).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
             if w != s {
@@ -1590,7 +1590,7 @@ pub fn betweenness(edges: HashMap<i64, HashMap<i64, i64>>, max_nodes: i64) -> Op
 
 pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (String, i64)> {
     let mut undirected: HashMap<i64, HashSet<i64>> = HashMap::new();
-    for (src, outs) in edges.iter() {
+    for (src, outs) in edges.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         undirected.entry(src).or_insert({ let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() }).clone();
         for dst in (outs).keys().cloned().collect::<Vec<_>>().into_iter() {
             undirected.entry(dst).or_insert({ let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() }).clone();
@@ -1600,7 +1600,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
     }
     let mut seen: HashSet<i64> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() };
     let mut groups: Vec<HashSet<i64>> = Vec::<HashSet<i64>>::new();
-    for start in { let mut __v = undirected.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+    for start in { let mut __v = undirected.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
         if seen.contains(&start) {
             continue;
         }
@@ -1631,12 +1631,12 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
 
 pub fn top_partners(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64, limit: i64) -> Vec<(i64, i64, i64)> {
     let mut partners: HashMap<i64, Vec<i64>> = HashMap::new();
-    for (other, sent) in edges.get(&user_id).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).iter() {
+    for (other, sent) in edges.get(&user_id).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         if other != user_id {
             partners.entry(other).or_insert(vec![0, 0]).clone()[0 as usize] = sent;
         }
     }
-    for (other, outs) in edges.iter() {
+    for (other, outs) in edges.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         if other == user_id {
             continue;
         }

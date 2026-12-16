@@ -4927,7 +4927,7 @@ impl BoardAiTest {
         let mut candidates = _shogi_candidates(game);
         __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((3)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), __XlatePyVal::Bool((false)), __XlatePyVal::Null]), __XlatePyVal::List((candidates).iter().map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string())).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((3)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), __XlatePyVal::Bool((true)), __XlatePyVal::Null]), __XlatePyVal::List((candidates).iter().map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string())).collect()), self.__base.long_message, None);
-        for (source, dest, promote, drop_type) in candidates {
+        for (source, dest, promote, drop_type) in candidates.iter().cloned() {
             // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_board_ai.py:101:12)
         }
     }

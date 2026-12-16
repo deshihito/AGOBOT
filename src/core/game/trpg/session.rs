@@ -1924,7 +1924,7 @@ impl TrpgSession {
     }
     pub fn set_pending_checks(&mut self, requests: Vec<Value>) -> Vec<Value> {
         let mut accepted: Vec<Value> = Vec::new();
-        for req in { let __v = (requests).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } } {
+        for req in { let __v = (requests).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().cloned() {
             if !((req.is_object())) {
                 continue;
             }
@@ -2006,7 +2006,7 @@ impl TrpgSession {
     }
     pub fn apply_deltas(&mut self, deltas: Vec<Value>) -> Vec<String> {
         let mut applied: Vec<String> = Vec::new();
-        for delta in { let __v = (deltas).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } } {
+        for delta in { let __v = (deltas).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().cloned() {
             if !((delta.is_object())) {
                 continue;
             }

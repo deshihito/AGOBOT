@@ -6430,7 +6430,7 @@ impl BankTest {
     }
     pub fn test_bank_has_at_least_30_questions_with_4_choices(&mut self) {
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::game::quiz::quiz_bank::__data_QUESTIONS()).iter().map(|__pyv_2| __xlate_py_from_json((__pyv_2))).collect())]), __XlatePyVal::Int(((30)) as i128), "greater_equal", self.__base.long_message, None);
-        for q in crate::core::game::quiz::quiz_bank::__data_QUESTIONS() {
+        for q in crate::core::game::quiz::quiz_bank::__data_QUESTIONS().iter().cloned() {
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("choices").to_string()))]), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
             __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("answer").to_string())), __XlatePyVal::List(((0..4).collect::<Vec<i64>>()).iter().map(|__pyv_4| __XlatePyVal::Int((*(__pyv_4)) as i128)).collect()), self.__base.long_message, None);
         }
@@ -6440,7 +6440,7 @@ impl BankTest {
         let mut picked = source.get_questions(10, __XlateRandom::new_seeded(7));
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((picked).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect())]), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
         let mut bank_texts = crate::core::game::quiz::quiz_bank::__data_QUESTIONS().iter().map(|q| ((*q)).get("q").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "q"))).clone()).collect::<std::collections::HashSet<_>>();
-        for q in picked {
+        for q in picked.iter().cloned() {
             __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("q").to_string())), __XlatePyVal::Set((bank_texts).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), self.__base.long_message, None);
             let mut original = crate::core::game::quiz::quiz_bank::__data_QUESTIONS().iter().cloned().filter(|o| __xlate_value_compare("==", &(o).get("q").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "q"))).clone(), &(q).get("q").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "q"))).clone())).map(|o| o).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("choices").to_string())), __xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("answer").to_string()))), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(original)), __XlatePyVal::Str(("choices").to_string())), __xlate_py_subscript(__xlate_py_from_json(&(original)), __XlatePyVal::Str(("answer").to_string()))), self.__base.long_message, None);

@@ -2121,7 +2121,7 @@ pub fn stage_of(plant: &Value, now: i64) -> String {
         return STAGE_MATURE.to_string();
     }
     let mut ratio = if cap > 0.0 { __truediv(growth, cap) } else { 1.0 };
-    for (threshold, stage) in __data__STAGE_THRESHOLDS() {
+    for (threshold, stage) in __data__STAGE_THRESHOLDS().iter().cloned() {
         if ratio >= threshold {
             return stage;
         }

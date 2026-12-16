@@ -1903,7 +1903,7 @@ pub fn hidden_recipes() -> Vec<Value> {
 
 pub fn craftable_item_ids() -> HashSet<String> {
     let mut ids: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
-    for recipe in __data_RECIPES() {
+    for recipe in __data_RECIPES().iter().cloned() {
         ids.extend((recipe).get("inputs").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inputs"))).clone().iter().cloned());
     }
     ids.iter().cloned().collect::<std::collections::HashSet<_>>()
@@ -1913,7 +1913,7 @@ pub const RARE_BOOST_CAP: f64 = 3.0;
 
 pub fn combine_rare_boost(factors: Vec<f64>) -> f64 {
     let mut boost = 1.0;
-    for factor in factors {
+    for factor in factors.iter().cloned() {
         boost *= ((factor) as f64);
     }
     f64::min(((boost) as f64), ((RARE_BOOST_CAP) as f64))
@@ -1928,7 +1928,7 @@ pub fn roll_outcome(recipe: &Value, rng: __XlateRandom, rare_boost: f64) -> (Str
     let mut total = weights.iter().cloned().sum::<f64>();
     let mut pick = rng.random() * total;
     let mut cumulative = 0.0;
-    for ((item_id, count, _weight, _rare), effective) in { let __v = &((recipe).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip(weights.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
+    for ((item_id, count, _weight, _rare), effective) in { let __v = &((recipe).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip(weights.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().cloned() {
         cumulative += effective;
         if pick < cumulative {
             return (__str_of(&(item_id)), (count).as_i64().unwrap());
@@ -1975,7 +1975,7 @@ pub fn consume_inputs(mut store: crate::core::general::items::items::ItemStore, 
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ItemError") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            for item_id in removed {
+                            for item_id in removed.iter().cloned() {
                                 store.add(user_id, item_id, 1, { None }, now);
                             }
                             __xlate_raise(&__exc.kind, __exc.msg.clone());

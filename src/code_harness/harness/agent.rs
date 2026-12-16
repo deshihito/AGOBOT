@@ -1903,7 +1903,7 @@ pub fn child_repos(root: &PathBuf) -> Vec<PathBuf> {
 pub fn git_diff(root: &PathBuf) -> (String, String) {
     if !(is_git_repo(root)) {
         let (mut stats, mut diffs) = (vec![], vec![]);
-        for sub in child_repos(root) {
+        for sub in child_repos(root).iter().cloned() {
             let (mut s, mut d) = git_diff(&(sub));
             if (!(s).is_empty() || !(d).is_empty()) {
                 stats.push(format!("== {} ==\n{}", sub.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), s));
@@ -2035,7 +2035,7 @@ pub fn describe_action(name: String, args: &Value, failed: bool) -> String {
 
 pub fn _brief(args: &Value) -> String {
     let mut items: Vec<String> = Vec::new();
-    for (k, v) in __xlate_slice_vec(&args.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().collect::<Vec<_>>(), None, Some(3 as i64), None) {
+    for (k, v) in __xlate_slice_vec(&args.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().collect::<Vec<_>>(), None, Some(3 as i64), None).iter().cloned() {
         let mut s = __str_of(&v);
         items.push(format!("{}={}", k, __xlate_repr_str(&__xlate_slice_str(&s, None, Some(60 as i64), None))));
     }

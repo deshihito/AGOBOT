@@ -2542,7 +2542,7 @@ impl WorldBoxMarketBridge {
             return 0;
         }
         let mut handled = 0;
-        for (key, raw) in records.iter() {
+        for (key, raw) in records.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if handled >= limit {
                 break;
             }

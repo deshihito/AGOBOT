@@ -2764,7 +2764,7 @@ impl GameGenreDescriptionTest {
     }
     pub fn test_genre_descriptions_empty(&mut self) {
         use crate::core::game::hub::cog::GAME_GENRES;
-        for (key, (_label, description)) in GAME_GENRES.iter() {
+        for (key, (_label, description)) in GAME_GENRES.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_eq(__XlatePyVal::Str((description).to_string()), __XlatePyVal::Str(("").to_string()), self.__base.long_message, Some(format!("{}", key)));
         }
     }

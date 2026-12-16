@@ -6973,7 +6973,7 @@ impl MoneyGenreDisplayTest {
         __xlate_assert_eq(__XlatePyVal::List((crate::core::general::panel::__data_MONEY_PANEL_ENTRIES().iter().filter_map(|__comp_item| { let (_label, value) = __comp_item.clone(); Some(value) }).collect::<Vec<_>>()).iter().map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string())).collect()), __xlate_py_list_of(__XlatePyVal::Dict(MONEY_PANEL_CATEGORY_VALUES.iter().map(|__pyv_14| (__XlatePyVal::Str((&__pyv_14.0).to_string()), __XlatePyVal::Str((&__pyv_14.1).to_string()))).collect())), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((crate::core::general::panel::__data_MONEY_PANEL_ENTRIES().iter().filter_map(|__comp_item| { let (_label, value) = __comp_item.clone(); Some(MONEY_PANEL_CATEGORY_VALUES.iter().find(|(__k, _)| *__k == value).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value)))) }).collect::<Vec<_>>()).iter().map(|__pyv_17| { let __pyt_18 = (__pyv_17); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_18.0).to_string()), __XlatePyVal::Str((&__pyt_18.1).to_string())]) }).collect()), __XlatePyVal::List((crate::core::general::money_panel::cog::__data_CATEGORIES().iter().filter_map(|__comp_item| { let (value, _label) = __comp_item.clone(); Some(value) }).collect::<Vec<_>>()).iter().map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string())).collect()), self.__base.long_message, None);
         let mut panel_labels = crate::core::general::money_panel::cog::__data_CATEGORIES().into_iter().collect::<std::collections::HashMap<_, _>>();
-        for (label, value) in crate::core::general::panel::__data_MONEY_PANEL_ENTRIES() {
+        for (label, value) in crate::core::general::panel::__data_MONEY_PANEL_ENTRIES().iter().cloned() {
             let mut category = MONEY_PANEL_CATEGORY_VALUES.iter().find(|(__k, _)| *__k == value).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value)));
             if category == "home" {
                 __xlate_assert_eq(__XlatePyVal::Str((label).to_string()), __XlatePyVal::Str(("マネーパネル").to_string()), self.__base.long_message, None);
@@ -7108,7 +7108,7 @@ impl MoneyCategoryDispatchTest {
         __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())])
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
-        for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
+        for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let __ut_label_60 = vec![format!("value={}", __xlate_py_repr(&__XlatePyVal::Str((value).to_string())))].join(", ");
             let __ut_res_59 = __xlate_catch_future(async {
                 let mut calls: Vec<&str> = Vec::new();

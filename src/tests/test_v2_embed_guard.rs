@@ -4895,8 +4895,8 @@ impl V2EmbedGuardTest {
     }
     pub fn test_no_embed_with_v2_view_in_same_call(&mut self) {
         let mut violations: Vec<String> = Vec::new();
-        for base in __data_TARGET_DIRS() {
-            for path in { let mut __v = __xlate_glob(&base, &"*.py", true).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+        for base in __data_TARGET_DIRS().iter().cloned() {
+            for path in { let mut __v = __xlate_glob(&base, &"*.py", true).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
                 violations.extend(_violations(&(path)));
             }
         }

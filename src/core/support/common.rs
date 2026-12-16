@@ -3667,7 +3667,7 @@ pub fn normalize_auth_questions(value: &Value) -> Vec<Value> {
         return Vec::<serde_json::Value>::new();
     }
     let mut result: Vec<Value> = Vec::<serde_json::Value>::new();
-    for item in __xlate_slice_vec(&value.as_array().unwrap().clone(), None, Some(AUTH_MAX_QUESTIONS as i64), None) {
+    for item in __xlate_slice_vec(&value.as_array().unwrap().clone(), None, Some(AUTH_MAX_QUESTIONS as i64), None).iter().cloned() {
         if !((item.is_object())) {
             continue;
         }
@@ -3722,7 +3722,7 @@ pub fn get_role_panel_settings(store: crate::core::support::guild_settings::Guil
     let mut raw_roles = (__get(&raw, "roles")).clone();
     let mut roles: Vec<i64> = Vec::<i64>::new();
     if (raw_roles.is_array()) {
-        for value in raw_roles.as_array().unwrap().clone() {
+        for value in raw_roles.as_array().unwrap().clone().iter().cloned() {
             let mut role_id = _support_int(value);
             if (role_id.is_none() || roles.contains(&(role_id.unwrap()))) {
                 continue;

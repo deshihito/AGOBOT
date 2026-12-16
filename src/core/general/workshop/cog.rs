@@ -4240,7 +4240,7 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
     let mut now = __XlateDatetime::now(Some(crate::config::__data_JST()));
     let mut store = cog.workshop_store;
     let mut machine_rows: Vec<PanelRow> = Vec::<PanelRow>::new();
-    for machine in (store).as_mut().expect("NoneType has no attribute").machines(uid) {
+    for machine in (store).as_mut().expect("NoneType has no attribute").machines(uid).iter().cloned() {
         let mut tier = (crate::core::general::workshop::workshop::__data_MACHINE_TIERS()).get(((machine).get("tier").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tier"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (machine).get("tier").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tier"))).clone()))).clone();
         let mut pending = (store).as_mut().expect("NoneType has no attribute").pending_cycles(&(machine), now, 1.0);
         let mut max_cycles = __xlate_value_binop("//", &(tier).get("storage_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "storage_hours"))).clone(), &(tier).get("cycle_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))).clone());
@@ -4263,7 +4263,7 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
     let mut jobs = (store).as_mut().expect("NoneType has no attribute").commissions(uid);
     if !(jobs).is_empty() {
         let mut job_rows: Vec<PanelRow> = Vec::new();
-        for job in jobs {
+        for job in jobs.iter().cloned() {
             let mut ready_at = __XlateDatetime::fromisoformat(&(job).get("ready_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ready_at"))).clone());
             let mut names = format!("{} ＋ {}", _item_name((job).get("a").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "a"))).clone()), _item_name((job).get("b").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "b"))).clone()));
             if ready_at <= now {
@@ -4983,7 +4983,7 @@ impl WorkshopCog {
                     store.add(uid, item_id.to_string(), count, { None }, { None });
                 }
                 let mut lines = vec![format!("{} **生産物を {} サイクル分受け取りました**", SUCCESS, __str_of(&(result).get("cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycles"))).clone()))];
-                for (item_id, count) in { let mut __v = (result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v } {
+                for (item_id, count) in { let mut __v = (result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
                     lines.push(format!("・{} ×{}", _item_name(item_id), __str_of(&count)));
                 }
                 for tier_id in { let __v = &(__get_or(&result, "exhausted", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
@@ -5283,7 +5283,7 @@ impl WorkshopCog {
                     return Some(workshop_action_failed(&(serde_json::Value::String(("まだ完了した委託加工がありません。").to_string()))));
                 }
                 let mut lines = vec![format!("{} **委託加工を {} 件受け取りました**", SUCCESS, ((results).len() as i64))];
-                for result in results {
+                for result in results.iter().cloned() {
                     let (mut a, mut b) = { let __seq = &((result).get("inputs").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "inputs"))).clone()); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
                     let mut names = format!("{} ＋ {}", _item_name(a), _item_name(b));
                     let mut outcome = format!("{} ×{}", _item_name((result).get("item").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item"))).clone()), __str_of(&(result).get("count").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count"))).clone()));

@@ -6574,7 +6574,7 @@ pub fn make_ai_game(humans: i64, seed: i64) -> crate::core::game::jinrou::game::
     if !((((created).len() as i64) == 5 && ((game.players).len() as i64) == 7)) { __xlate_raise("AssertionError", String::new()); }
     LifecycleMixin::new().assign_roles(game);
     let mut fixed = vec!["一般通過あごむに".to_string(), "騎士".to_string(), "人狼".to_string(), "人狼".to_string(), "占い師".to_string(), "霊媒師".to_string(), "一般通過あごむに".to_string()];
-    for (p, role) in game.players.iter().zip(fixed.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
+    for (p, role) in game.players.iter().zip(fixed.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().cloned() {
         { let __vk_0 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_1 = serde_json::to_value(&(role)).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => game.roles[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.roles[__ki as usize] = __vv_1; } else { game.roles[__kn.to_string().as_str()] = __vv_1; }, __other => { game.roles[__other.to_string().as_str()] = __vv_1; } } }
         { let __vk_2 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_3 = serde_json::to_value(&(role)).unwrap(); match &__vk_2 { serde_json::Value::String(__ks) => game.display_roles[__ks.as_str()] = __vv_3, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.display_roles[__ki as usize] = __vv_3; } else { game.display_roles[__kn.to_string().as_str()] = __vv_3; }, __other => { game.display_roles[__other.to_string().as_str()] = __vv_3; } } }
     }
@@ -6863,12 +6863,12 @@ impl OrchestrationFallbackTest {
         let mut seer = role_of(game, "占い師".to_string());
         __xlate_assert_in(__xlate_py_from_json(&(seer.get("id").cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&(game.night_actions)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(game.ai_private)), __xlate_py_from_json(&(seer.get("id").cloned().unwrap_or(serde_json::Value::Null)))), __XlatePyVal::Str(("divine").to_string()))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        for p in game.players {
+        for p in game.players.iter().cloned() {
             if (crate::core::game::jinrou::ai_fill::is_ai(game, p.get("id").cloned().unwrap_or(serde_json::Value::Null)) && __xlate_value_compare("in", &(game.roles).get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p.get("id").cloned().unwrap_or(serde_json::Value::Null)))).clone(), &serde_json::to_value(&(("占い師".to_string(), "騎士".to_string()))).unwrap())) {
                 __xlate_assert_in(__xlate_py_from_json(&(p.get("id").cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&(game.night_actions)), self.__base.long_message, None);
             }
         }
-        for p in game.players {
+        for p in game.players.iter().cloned() {
             if crate::core::game::jinrou::ai_fill::is_ai(game, p.get("id").cloned().unwrap_or(serde_json::Value::Null)) {
                 let mut voted = __xlate_val_to_i64(&(game.voted_count).get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p.get("id").cloned().unwrap_or(serde_json::Value::Null)))).clone());
                 __xlate_assert_in(__XlatePyVal::Int(((voted)) as i128), __XlatePyVal::Set((game.alive_players.iter().map(|q| ((*q).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_37| __xlate_py_from_json((__pyv_37))).collect()), self.__base.long_message, None);

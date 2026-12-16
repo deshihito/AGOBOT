@@ -6421,7 +6421,7 @@ impl LotteryDefinitionTest {
         __errs
     }
     pub fn test_prize_shares_sum_to_one(&mut self) {
-        for (count, shares) in crate::core::game::lottery::__data_PRIZE_SHARES().iter() {
+        for (count, shares) in crate::core::game::lottery::__data_PRIZE_SHARES().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((shares).iter().map(|__pyv_14| __XlatePyVal::Float(*(__pyv_14))).collect())]), __XlatePyVal::Int(((count)) as i128), self.__base.long_message, None);
             __xlate_assert_almost_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((shares).iter().map(|__pyv_17| __XlatePyVal::Float(*(__pyv_17))).collect())]), __XlatePyVal::Float((1.0)), None, None, false, self.__base.long_message, None);
         }

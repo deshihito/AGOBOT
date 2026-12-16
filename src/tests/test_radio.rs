@@ -6861,7 +6861,7 @@ impl StationListTest {
         __xlate_assert_in(__XlatePyVal::Str((DEFAULT_STATION).to_string()), __XlatePyVal::Dict((crate::core::vc::radio::__data_STATION_BY_ID()).iter().map(|(__pyk_10, __pyv_11)| (__XlatePyVal::Str((__pyk_10).to_string()), { let __pyo_12 = (__pyv_11); __XlatePyVal::Object(format!("{:?}", __pyo_12), "Station".to_string(), vec![("id".to_string(), __XlatePyVal::Str((&__pyo_12.id).to_string())), ("name".to_string(), __XlatePyVal::Str((&__pyo_12.name).to_string())), ("desc".to_string(), __XlatePyVal::Str((&__pyo_12.desc).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_12.url).to_string()))], vec!["Station".to_string()]) })).collect()), self.__base.long_message, None);
     }
     pub fn test_urls_are_https_streams(&mut self) {
-        for station in crate::core::vc::radio::__data_STATIONS() {
+        for station in crate::core::vc::radio::__data_STATIONS().iter().cloned() {
             __xlate_assert_true(__xlate_py_method(__XlatePyVal::Str((station.url).to_string()), "startswith", vec![__XlatePyVal::Str(("https://").to_string())]), self.__base.long_message, Some(format!("{}", station.id)));
             __xlate_assert_true(__XlatePyVal::Str((station.name).to_string()), self.__base.long_message, None);
             __xlate_assert_true(__XlatePyVal::Str((station.desc).to_string()), self.__base.long_message, None);

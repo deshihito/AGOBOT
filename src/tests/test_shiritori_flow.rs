@@ -6569,7 +6569,7 @@ impl KanaLogicTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_topics_have_seed_words(&mut self) {
-        for (topic, words) in crate::core::game::shiritori::cog::TOPICS.iter() {
+        for (topic, words) in crate::core::game::shiritori::cog::TOPICS.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             for w in (words).iter().cloned() {
                 __xlate_assert_true(__XlatePyVal::Bool((crate::core::game::shiritori::cog::is_kana_word(w.to_string()))), self.__base.long_message, Some(format!("{}", w)));
                 __xlate_assert_false(__xlate_py_method(__XlatePyVal::Str((crate::core::game::shiritori::cog::normalize(w.to_string())).to_string()), "endswith", vec![__XlatePyVal::Str(("ん").to_string())]), self.__base.long_message, Some(format!("{}", w)));

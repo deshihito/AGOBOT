@@ -3234,7 +3234,7 @@ impl ApplicationReviewView {
         __this.__base = { let __ui_17 = None; __XlateView::new(__ui_17) };
         __this.__base.init_children(vec![__item_accept.clone().into_item(), __item_hold.clone().into_item(), __item_deny.clone().into_item()]);
         if disabled {
-            for item in __this.clone().get_children() {
+            for item in __this.clone().get_children().iter().cloned() {
                 item.clone().set_disabled(true);
             }
         }

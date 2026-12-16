@@ -158,7 +158,7 @@ pub fn guide_for_discord(game_id: String, limit: i64) -> String {
     }
     sections.push((title, current));
     let mut parts = vec![];
-    for (title, lines) in sections {
+    for (title, lines) in sections.iter().cloned() {
         if skip.contains(&title) {
             continue;
         }
@@ -170,7 +170,7 @@ pub fn guide_for_discord(game_id: String, limit: i64) -> String {
     }
     let mut more = "\n\n…（続きは各ゲームのヘルプをご覧ください）";
     let mut text = ("").to_string();
-    for part in parts {
+    for part in parts.iter().cloned() {
         let mut candidate = if !(text).is_empty() { format!("{}\n\n{}", text, part) } else { part };
         if ((candidate).len() as i64) > limit - ((more).chars().count() as i64) {
             return ((!(text).is_empty() || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))) + more;

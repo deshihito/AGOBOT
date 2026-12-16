@@ -7348,7 +7348,7 @@ impl DefinitionTest {
         { let __v = __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())), __XlatePyVal::Str(("gold_scrap").to_string())), __XlatePyVal::Str(("sell_price").to_string())); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
     }
     pub fn test_box_tables_are_consistent(&mut self) {
-        for row in crate::core::general::items::items::__data_BOX_DROPS() {
+        for row in crate::core::general::items::items::__data_BOX_DROPS().iter().cloned() {
             __xlate_assert_cmp(__xlate_py_subscript(__xlate_py_from_json(&(row)), __XlatePyVal::Str(("chance").to_string())), __XlatePyVal::Int(((0)) as i128), "greater", self.__base.long_message, None);
             __xlate_assert_cmp(__xlate_py_subscript(__xlate_py_from_json(&(row)), __XlatePyVal::Str(("chance").to_string())), __XlatePyVal::Int(((1)) as i128), "less_equal", self.__base.long_message, None);
             if __xlate_value_compare("==", &(row).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone(), &serde_json::to_value(&("item")).unwrap()) {

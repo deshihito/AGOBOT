@@ -7838,7 +7838,7 @@ impl SnsMetricsTextTest {
 pub fn _walk_items(view: crate::core::support::sns::SnsNotifyMessage) -> Vec<String> {
     let mut found: Vec<__XlateUiItem> = Vec::new();
     // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_sns_fxtwitter.py:246:4)
-    for item in view.clone().get_children() {
+    for item in view.clone().get_children().iter().cloned() {
         walk(item);
     }
     found
@@ -7879,7 +7879,7 @@ impl XNotifyMessageTest {
     }
     pub fn _gallery_urls(&mut self, view: crate::core::support::sns::SnsNotifyMessage) -> Vec<String> {
         let mut urls = vec![];
-        for item in _walk_items(view) {
+        for item in _walk_items(view).iter().cloned() {
             if ({ let _ = &item; false }) {
                 urls.extend(item.items.into_iter().map(|g| g.media.url));
             }

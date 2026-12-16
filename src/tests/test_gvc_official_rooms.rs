@@ -5254,7 +5254,7 @@ impl EnsureOfficialRoomsTest {
         let mut created = crate::core::vc::globalvc::rooms::ensure_official_rooms();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((created).iter().map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string())).collect())]), __xlate_py_binop("*", __XlatePyVal::Int(((2)) as i128), __xlate_py_builtin("len", vec![__XlatePyVal::Dict(LOCALE_LABELS.iter().map(|__pyv_13| (__XlatePyVal::Str((&__pyv_13.0).to_string()), __XlatePyVal::Str((&__pyv_13.1).to_string()))).collect())])), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((((crate::core::vc::globalvc::rooms::__global_ROOMS().lock().unwrap().clone()).len() as i64))) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((2)) as i128), __xlate_py_builtin("len", vec![__XlatePyVal::Dict(LOCALE_LABELS.iter().map(|__pyv_14| (__XlatePyVal::Str((&__pyv_14.0).to_string()), __XlatePyVal::Str((&__pyv_14.1).to_string()))).collect())])), self.__base.long_message, None);
-        for (code, (theme_name, _td, free_name, _fd)) in crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS().iter() {
+        for (code, (theme_name, _td, free_name, _fd)) in crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut theme_room = (crate::core::vc::globalvc::rooms::__global_ROOMS().lock().unwrap().clone()).get((theme_name).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", theme_name))).clone();
             __xlate_assert_true(__XlatePyVal::Bool((theme_room.permanent)), self.__base.long_message, None);
             __xlate_assert_true(__XlatePyVal::Bool((theme_room.theme_auto)), self.__base.long_message, None);
@@ -5298,7 +5298,7 @@ impl EnsureOfficialRoomsTest {
     pub fn test_rotation_assigns_theme_only_to_auto_rooms(&mut self) {
         crate::core::vc::globalvc::rooms::ensure_official_rooms();
         crate::core::vc::globalvc::rooms::rotate_room_themes({ None });
-        for (code, (theme_name, _td, free_name, _fd)) in crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS().iter() {
+        for (code, (theme_name, _td, free_name, _fd)) in crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_ne(__XlatePyVal::Str(((crate::core::vc::globalvc::rooms::__global_ROOMS().lock().unwrap().clone()).get((theme_name).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", theme_name))).clone().theme).to_string()), __XlatePyVal::Str(("").to_string()), self.__base.long_message, Some(format!("{}", code)));
             __xlate_assert_eq(__XlatePyVal::Str(((crate::core::vc::globalvc::rooms::__global_ROOMS().lock().unwrap().clone()).get((free_name).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", free_name))).clone().theme).to_string()), __XlatePyVal::Str(("").to_string()), self.__base.long_message, Some(format!("{}", code)));
         }

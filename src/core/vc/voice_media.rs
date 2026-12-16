@@ -300,7 +300,7 @@ pub fn _mix_frames(mut frames: Vec<Vec<u8>>) -> Vec<u8> {
         return __xlate_index(&(frames), 0 as i64);
     }
     let mut accum = array.array("i", { let __seq = (vec![0]); let __n = ((__floordiv(FRAME_BYTES, 2))).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
-    for frame in frames {
+    for frame in frames.iter().cloned() {
         let mut samples = array.array("h");
         samples.frombytes(frame);
         for (index, sample) in samples.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {

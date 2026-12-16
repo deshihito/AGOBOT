@@ -1420,7 +1420,7 @@ pub fn register_persistent_views(cog: &Value, failure_log: String, view_factorie
     if !({ let _ = &add_view; false }) {
         return;
     }
-    for factory in view_factories {
+    for factory in view_factories.iter().cloned() {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
@@ -1470,7 +1470,7 @@ pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
     let mut me = guild.get("me").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut channels = { let __v = &({ let __v = (guild.get("text_channels").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     let mut usable: Vec<Value> = Vec::<serde_json::Value>::new();
-    for channel in channels {
+    for channel in channels.iter().cloned() {
         if is_hidden_channel(channel) {
             continue;
         }
@@ -1539,7 +1539,7 @@ pub fn can_assign_roles(interaction: &Value, guild: &Value, role_ids: Vec<i64>) 
     if __xlate_value_compare("is", &top_role, &{ let _ = (()); serde_json::Value::Null }) {
         return true;
     }
-    for role_id in role_ids {
+    for role_id in role_ids.iter().cloned() {
         let mut role = if __xlate_value_compare("is-not", &(guild).clone(), &{ let _ = (()); serde_json::Value::Null }) { guild.get_role(((role_id) as i64)) } else { () };
         if role.is_none() {
             continue;
@@ -1678,7 +1678,7 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
 }
 
 pub fn find_feature(key: String) -> Option<Feature> {
-    for feature in discover_features(false) {
+    for feature in discover_features(false).iter().cloned() {
         if feature.key == key {
             return Some(feature);
         }

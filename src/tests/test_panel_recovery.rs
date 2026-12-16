@@ -6978,7 +6978,7 @@ impl FallbackTest {
     }
     pub async fn test_dead_panels_reopen(&mut self) {
         let mut cases = vec![("panel:general:genre".to_string(), "core.general.panel".to_string(), "GeneralPanel".to_string()), ("panel:general:action".to_string(), "core.general.panel".to_string(), "GeneralPanel".to_string()), ("panel:vc:genre".to_string(), "cogs.vc".to_string(), "VoicePanelView".to_string()), ("panel:vc:commit".to_string(), "cogs.vc".to_string(), "VoicePanelView".to_string()), ("panel:support:action".to_string(), "core.support.panel".to_string(), "SupportPanelView".to_string()), ("panel:game:back".to_string(), "cogs.game".to_string(), "GameHubView".to_string()), ("panel:help:next".to_string(), "cogs.help".to_string(), "HelpView".to_string())];
-        for (custom_id, module_name, class_name) in cases {
+        for (custom_id, module_name, class_name) in cases.iter().cloned() {
             let __ut_label_13 = vec![format!("custom_id={}", __xlate_py_repr(&__XlatePyVal::Str((custom_id).to_string())))].join(", ");
             let __ut_res_12 = __xlate_catch_future(async {
                 let mut panel_type = getattr(importlib.import_module(module_name), class_name);

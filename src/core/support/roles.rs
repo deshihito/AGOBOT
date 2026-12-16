@@ -3069,7 +3069,7 @@ impl RoleSupportMixin {
         let mut skipped = __chain_8;
         let mut failed = __chain_6;
         use crate::core::member_access::list_all_members;
-        for member in (list_all_members(&(serde_json::to_value(&(guild)).unwrap()))).await {
+        for member in (list_all_members(&(serde_json::to_value(&(guild)).unwrap()))).await.iter().cloned() {
             let mut is_bot = __truthy(&(member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())));
             if (((target_mode.as_str() == "humans" && is_bot)) || ((target_mode.as_str() == "bots" && !(is_bot)))) {
                 skipped += 1;

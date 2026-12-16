@@ -3120,7 +3120,7 @@ pub use crate::core::vc::globalvc::rooms::RoomConfig;
 
 pub fn _walk_items(item: String) {
     // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_gvc_room_extras.py:35:4)
-    for child in { let __v = ({ let _ = &item; () }).clone(); if { let _ = (__v); false } { __v } else { vec![] } } {
+    for child in { let __v = ({ let _ = &item; () }).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned() {
         // UNIMPLEMENTED: expression YieldFrom is not supported in v1 (tests/test_gvc_room_extras.py:37:8)
     }
 }

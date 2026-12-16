@@ -308,27 +308,27 @@ impl ShogiGame {
                 r += fwd;
             }
         } else if (pt == PieceType::KNIGHT && !(prom)) {
-            for df in vec![-1, 1] {
+            for df in vec![-1, 1].iter().cloned() {
                 add_if_valid(rank + 2 * fwd, file + df);
             }
         } else if (pt == PieceType::SILVER && !(prom)) {
-            for (dr, df) in vec![(fwd, 0), (fwd, -1), (fwd, 1), (-fwd, -1), (-fwd, 1)] {
+            for (dr, df) in vec![(fwd, 0), (fwd, -1), (fwd, 1), (-fwd, -1), (-fwd, 1)].iter().cloned() {
                 add_if_valid(rank + dr, file + df);
             }
         } else if (pt == PieceType::GOLD || ((prom && { let __in_lhs = pt; let __in_t = (PieceType::PAWN, PieceType::LANCE, PieceType::KNIGHT, PieceType::SILVER); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs }))) {
-            for (dr, df) in vec![(fwd, 0), (fwd, -1), (fwd, 1), (0, -1), (0, 1), (-fwd, 0)] {
+            for (dr, df) in vec![(fwd, 0), (fwd, -1), (fwd, 1), (0, -1), (0, 1), (-fwd, 0)].iter().cloned() {
                 add_if_valid(rank + dr, file + df);
             }
         } else if pt == PieceType::KING {
-            for dr in vec![-1, 0, 1] {
-                for df in vec![-1, 0, 1] {
+            for dr in vec![-1, 0, 1].iter().cloned() {
+                for df in vec![-1, 0, 1].iter().cloned() {
                     if (dr != 0 || df != 0) {
                         add_if_valid(rank + dr, file + df);
                     }
                 }
             }
         } else if pt == PieceType::BISHOP {
-            for (dr, df) in vec![(1, 1), (1, -1), (-1, 1), (-1, -1)] {
+            for (dr, df) in vec![(1, 1), (1, -1), (-1, 1), (-1, -1)].iter().cloned() {
                 let (mut r, mut f) = (rank + dr, file + df);
                 while add_if_valid(r, f) {
                     r += dr;
@@ -336,12 +336,12 @@ impl ShogiGame {
                 }
             }
             if prom {
-                for (dr, df) in vec![(1, 0), (-1, 0), (0, 1), (0, -1)] {
+                for (dr, df) in vec![(1, 0), (-1, 0), (0, 1), (0, -1)].iter().cloned() {
                     add_if_valid(rank + dr, file + df);
                 }
             }
         } else if pt == PieceType::ROOK {
-            for (dr, df) in vec![(1, 0), (-1, 0), (0, 1), (0, -1)] {
+            for (dr, df) in vec![(1, 0), (-1, 0), (0, 1), (0, -1)].iter().cloned() {
                 let (mut r, mut f) = (rank + dr, file + df);
                 while add_if_valid(r, f) {
                     r += dr;
@@ -349,7 +349,7 @@ impl ShogiGame {
                 }
             }
             if prom {
-                for (dr, df) in vec![(1, 1), (1, -1), (-1, 1), (-1, -1)] {
+                for (dr, df) in vec![(1, 1), (1, -1), (-1, 1), (-1, -1)].iter().cloned() {
                     add_if_valid(rank + dr, file + df);
                 }
             }
@@ -521,7 +521,7 @@ impl ShogiGame {
                         if (!((piece).as_ref().is_some_and(|__x| true)) || piece.clone().unwrap().color != color.clone().unwrap()) {
                             continue;
                         }
-                        for dest in self._generate_moves(r, f) {
+                        for dest in self._generate_moves(r, f).iter().cloned() {
                             if self._move_is_legal(Some((r, f)), dest, false, { None }, validate_uchifuzume) {
                                 return Some(true);
                             }
@@ -531,8 +531,8 @@ impl ShogiGame {
                         }
                     }
                 }
-                for piece_type in self.get_hand_pieces() {
-                    for dest in self.get_drop_squares(piece_type) {
+                for piece_type in self.get_hand_pieces().iter().cloned() {
+                    for dest in self.get_drop_squares(piece_type).iter().cloned() {
                         if self._move_is_legal({ None }, dest, false, Some(piece_type), validate_uchifuzume) {
                             return Some(true);
                         }
@@ -575,7 +575,7 @@ impl ShogiGame {
             return Vec::<(i64, i64)>::new();
         }
         let mut destinations: Vec<(i64, i64)> = Vec::new();
-        for dest in self._generate_moves(rank, file) {
+        for dest in self._generate_moves(rank, file).iter().cloned() {
             if self._move_is_legal(Some((rank, file)), dest, false, { None }, true) {
                 destinations.push(dest.clone());
             } else if (self.can_promote(piece.clone().unwrap(), rank, (dest).0) && self._move_is_legal(Some((rank, file)), dest, true, { None }, true)) {

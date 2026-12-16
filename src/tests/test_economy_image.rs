@@ -8146,7 +8146,7 @@ impl ItemsImageTest {
         let mut shop_lines = crate::core::general::items::cog::_shop_lines();
         __xlate_assert_eq(__XlatePyVal::Int(((((plain).len() as i64))) as i128), __xlate_py_builtin("len", vec![__xlate_py_subscript({ let __pyt_33 = (shop_lines).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::List((&__pyt_33.0).iter().map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string())).collect()), __XlatePyVal::List((&__pyt_33.1).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect())]) }, __XlatePyVal::Int(((0)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((((consumables).len() as i64))) as i128), __xlate_py_builtin("len", vec![__xlate_py_subscript({ let __pyt_45 = (shop_lines).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::List((&__pyt_45.0).iter().map(|__pyv_46| __XlatePyVal::Str((__pyv_46).to_string())).collect()), __XlatePyVal::List((&__pyt_45.1).iter().map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string())).collect())]) }, __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        for (row, line) in plain.iter().zip((shop_lines).0.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
+        for (row, line) in plain.iter().zip((shop_lines).0.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().cloned() {
             __xlate_assert_true(__xlate_py_method(__XlatePyVal::Str((line).to_string()), "startswith", vec![__XlatePyVal::Str((format!("・{} — ", row.label)).to_string())]), self.__base.long_message, None);
             __xlate_assert_in(__XlatePyVal::Str((row.value).to_string()), __XlatePyVal::Str((line).to_string()), self.__base.long_message, None);
             __xlate_assert_in(__XlatePyVal::Str((row.sub).to_string()), __XlatePyVal::Str((line).to_string()), self.__base.long_message, None);
@@ -8341,7 +8341,7 @@ impl RoleShopImageTest {
         let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*f).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
         let mut rows = crate::core::general::role_shop::cog::role_shop_rows(&(snapshot));
         __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r).label).clone()).collect::<Vec<_>>()).iter().map(|__pyv_54| __XlatePyVal::Str((__pyv_54).to_string())).collect()), __xlate_py_list_of(__XlatePyVal::Dict((fields).iter().map(|(__pyk_59, __pyv_60)| (__xlate_py_from_json((__pyk_59)), __xlate_py_from_json((__pyv_60)))).collect())), self.__base.long_message, None);
-        for row in rows {
+        for row in rows.iter().cloned() {
             let mut legacy = (fields).get(&serde_json::to_value(&(row.label)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", row.label))).clone();
             __xlate_assert_true(__xlate_py_method(__xlate_py_from_json(&(legacy)), "startswith", vec![__XlatePyVal::Str((row.value).to_string())]), self.__base.long_message, None);
             if !(row.sub).is_empty() {

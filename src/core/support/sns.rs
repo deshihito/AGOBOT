@@ -3894,7 +3894,7 @@ pub fn parse_github_repo(raw: String) -> String {
 
 pub fn github_items_from_pulls(pulls: &Value, full_name: String) -> Vec<Value> {
     let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
-    for pr in if (pulls.is_array()) { pulls.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } {
+    for pr in if (pulls.is_array()) { pulls.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } }.iter().cloned() {
         if !((pr.is_object())) {
             continue;
         }
@@ -3910,7 +3910,7 @@ pub fn github_items_from_pulls(pulls: &Value, full_name: String) -> Vec<Value> {
 
 pub fn github_items_from_issues(issues: &Value, full_name: String) -> Vec<Value> {
     let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
-    for issue in if (issues.is_array()) { issues.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } {
+    for issue in if (issues.is_array()) { issues.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } }.iter().cloned() {
         if (!((issue.is_object())) || __xlate_value_compare("in", &serde_json::to_value(&("pull_request")).unwrap(), &issue)) {
             continue;
         }
@@ -3926,7 +3926,7 @@ pub fn github_items_from_issues(issues: &Value, full_name: String) -> Vec<Value>
 
 pub fn github_items_from_commits(commits: &Value, full_name: String) -> Vec<Value> {
     let mut items: Vec<Value> = Vec::<serde_json::Value>::new();
-    for row in if (commits.is_array()) { commits.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } {
+    for row in if (commits.is_array()) { commits.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } }.iter().cloned() {
         if !((row.is_object())) {
             continue;
         }

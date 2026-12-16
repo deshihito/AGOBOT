@@ -6482,7 +6482,7 @@ impl PayTest {
     pub fn test_self_pay_negative_zero_and_bots_are_rejected(&mut self) {
         self.set_balance(__data_SENDER().clone(), 100);
         let mut cases = vec![(user(__data_SENDER().clone(), false), 10, "自分自身".to_string()), (user(__data_RECEIVER().clone(), false), -5, "1コイン以上".to_string()), (user(__data_RECEIVER().clone(), false), 0, "1コイン以上".to_string()), (user(__data_RECEIVER().clone(), true), 10, ("Bot には").to_string())];
-        for (receiver, amount, message) in cases {
+        for (receiver, amount, message) in cases.iter().cloned() {
             let __ut_label_8 = vec![format!("amount={}", __xlate_py_repr(&__XlatePyVal::Int(((amount)) as i128))), format!("message={}", __xlate_py_repr(&__XlatePyVal::Str((message).to_string())))].join(", ");
             let __ut_res_7 = __xlate_catch(|| {
                 let mut sent = __xlate_block_on(self.pay(receiver, amount));

@@ -6621,7 +6621,7 @@ impl DrawCardTest {
         let mut img = __XlateImage::new("RGBA", (1200), (400), __XlatePilColor::Tuple(vec![(24), (26), (32), (255)]));
         let mut cards: Vec<String> = Vec::new();
         for color in { let __t = (("赤".to_string(), "青".to_string(), "黄".to_string(), "緑".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-            for value in ((0..10).collect::<Vec<i64>>().iter().map(|i| format!("{}", (*i))).collect::<Vec<_>>()).iter().cloned().chain((vec!["Skip".to_string(), "Reverse".to_string(), "+2".to_string()]).iter().cloned()).collect::<Vec<_>>() {
+            for value in ((0..10).collect::<Vec<i64>>().iter().map(|i| format!("{}", (*i))).collect::<Vec<_>>()).iter().cloned().chain((vec!["Skip".to_string(), "Reverse".to_string(), "+2".to_string()]).iter().cloned()).collect::<Vec<_>>().iter().cloned() {
                 cards.push(format!("{}の{}", color, value));
             }
         }

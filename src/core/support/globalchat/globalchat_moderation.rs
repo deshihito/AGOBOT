@@ -538,7 +538,7 @@ pub fn normalize(mut text: String) -> String {
 
 pub fn find_ng_word(text: String, words: Vec<String>) -> Option<String> {
     let mut body = normalize(text);
-    for word in words {
+    for word in words.iter().cloned() {
         let mut w = normalize(word);
         if (!(w).is_empty() && body.contains(&w)) {
             return Some(word);
@@ -549,7 +549,7 @@ pub fn find_ng_word(text: String, words: Vec<String>) -> Option<String> {
 
 pub fn parse_words(text: String) -> Vec<String> {
     let (mut seen, mut result) = (std::collections::HashSet::new(), vec![]);
-    for part in { let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.replace("、", ",").replace("\n", ",").split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>() {
+    for part in { let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.replace("、", ",").replace("\n", ",").split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().cloned() {
         part = part.trim().to_string();
         if (!(part).is_empty() && !seen.contains(&normalize(part))) {
             { seen.insert(serde_json::to_value(&(normalize(part))).unwrap()); };
@@ -561,7 +561,7 @@ pub fn parse_words(text: String) -> Vec<String> {
 
 pub fn parse_ids(text: String) -> Vec<i64> {
     let mut result: Vec<i64> = Vec::new();
-    for part in { let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.replace(",", " ").replace("、", " ").split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>() {
+    for part in { let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.replace(",", " ").replace("、", " ").split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>().iter().cloned() {
         part = { let __chars = "<@!&>#"; part.trim_matches(|__c: char| __chars.contains(__c)).to_string() };
         if ((!part.is_empty() && part.chars().all(|__c| __c.is_numeric())) && !result.contains(&(__xlate_parse_int(&part)))) {
             result.push(__xlate_parse_int(&part));

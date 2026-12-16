@@ -1935,7 +1935,7 @@ pub fn create_character(name: String, occupation: String, background: String, pa
             skills.insert(__str_of(&(skill)), std::cmp::min(SKILL_CAP, (skills).get((skill).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", skill))).clone() + OCCUPATION_BONUS));
         }
     }
-    for skill in interest_skills {
+    for skill in interest_skills.iter().cloned() {
         if skills.contains_key((skill).as_str()) {
             skills.insert(skill, std::cmp::min(SKILL_CAP, (skills).get((skill).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", skill))).clone() + INTEREST_BONUS));
         }
@@ -1969,7 +1969,7 @@ pub fn full_sheet_text(character: &Value) -> String {
     }
     lines.push(format!("能力: {}", abilities_text(&((character).get("abilities").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "abilities"))).clone()))));
     lines.push("技能:".to_string());
-    for (group, skills) in groups.iter() {
+    for (group, skills) in groups.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         let mut joined = (skills.iter().cloned().filter_map(|__comp_item| { let (name, value) = __comp_item.clone(); Some(format!("{}{}", name, value)) })).collect::<Vec<_>>().join(" ");
         lines.push(format!("　{}: {}", group, joined));
     }

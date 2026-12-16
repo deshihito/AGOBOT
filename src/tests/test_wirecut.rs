@@ -4756,7 +4756,7 @@ impl WireCutGameTest {
     }
     pub fn test_racks_sorted_with_red_inserted(&mut self) {
         let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
-        for rack in game.racks.values().cloned().collect::<Vec<_>>() {
+        for rack in game.racks.values().cloned().collect::<Vec<_>>().iter().cloned() {
             let mut numbers = rack.iter().filter(|t| (**t) != RED).map(|t| (*t)).collect::<Vec<_>>();
             __xlate_assert_eq(__XlatePyVal::List((numbers).iter().map(|__pyv_4| __XlatePyVal::Int((*(__pyv_4)) as i128)).collect()), __xlate_py_sorted_of(__XlatePyVal::List((numbers).iter().map(|__pyv_7| __XlatePyVal::Int((*(__pyv_7)) as i128)).collect())), self.__base.long_message, None);
         }
@@ -4785,7 +4785,7 @@ impl WireCutGameTest {
         let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
         let mut actor = game.current();
         let mut target = if actor == 1 { 2 } else { 1 };
-        for uid in game.players {
+        for uid in game.players.iter().cloned() {
             for (i, t) in game.rack(uid).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
                 if t == 1 {
                     { game.cut.insert((uid, i)); };
@@ -4818,8 +4818,8 @@ impl WireCutGameTest {
     }
     pub fn test_public_rack_hides_values(&mut self) {
         let mut game = WireCutGame::new(vec![1, 2], (), (), 4);
-        for uid in game.players {
-            for mark in game.public_rack(uid) {
+        for uid in game.players.iter().cloned() {
+            for mark in game.public_rack(uid).iter().cloned() {
                 __xlate_assert_eq(__XlatePyVal::Str((mark).to_string()), __XlatePyVal::Str(("?").to_string()), self.__base.long_message, None);
             }
         }
@@ -4835,7 +4835,7 @@ impl WireCutGameTest {
         let mut pos = game.rack(target).iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().cloned().filter_map(|__comp_item| { let (i, t) = __comp_item.clone(); if t != RED { Some(i) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut wrong = (1..13).collect::<Vec<i64>>().iter().cloned().filter(|n| n != __xlate_index(&(game.rack(target)), pos as i64)).map(|n| n).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.declare(actor, target, pos, wrong);
-        for uid in game.players {
+        for uid in game.players.iter().cloned() {
             let mut slots = board_slots(game, uid);
             __xlate_assert_eq(__XlatePyVal::Int(((((slots).len() as i64))) as i128), __xlate_py_builtin("len", vec![__XlatePyVal::List((game.rack(uid)).iter().map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128)).collect())]), self.__base.long_message, None);
             for (i, slot) in slots.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
@@ -4866,7 +4866,7 @@ impl WireCutGameTest {
             guard += 1;
             let mut actor = game.current();
             let mut acted = false;
-            for target in game.players {
+            for target in game.players.iter().cloned() {
                 for (i, t) in game.rack(target).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
                     if (t != RED && !(game.is_cut(target, i))) {
                         __xlate_assert_eq(__xlate_py_subscript(match &(game.declare(actor, target, i, t)) { Some(__pyv_34) => __xlate_py_from_json((__pyv_34)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("result").to_string())), __XlatePyVal::Str(("cut").to_string()), self.__base.long_message, None);

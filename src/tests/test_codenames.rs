@@ -6592,7 +6592,7 @@ impl GuessTest {
     }
     pub fn test_guessing_all_own_wins(&mut self) {
         let mut game = CodenamesGame::new("red".to_string(), __XlateRandom::new_seeded(7));
-        for i in indices_of(game, "red".to_string()) {
+        for i in indices_of(game, "red".to_string()).iter().cloned() {
             if game.phase.as_str() == "hint" {
                 game.give_hint("red".to_string(), "ヒント".to_string(), 9);
             }

@@ -2599,7 +2599,7 @@ pub fn render_miq_manga_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut shown_text = { let __v = (_miq_display_text(Some(text))).clone(); if !(__v).is_empty() { __v } else { text } };
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, __xlate_index(&(bubble), 2 as i64) - __xlate_index(&(bubble), 0 as i64) - 130, __xlate_index(&(bubble), 3 as i64) - __xlate_index(&(bubble), 1 as i64) - 120, 64, 20, 1.34);
     let mut ty = cy - __floordiv(((lines).len() as i64) * lh, 2);
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             _miq_draw_centered(img, d, cx, ty, (line.chars().map(|__c| __c.to_string()).filter_map(|__comp_item| { let (u, _w) = __comp_item.clone(); Some(u) })).collect::<Vec<_>>().join(""), _size, (0, 0, 0), 0, font_path);
         }
@@ -2653,7 +2653,7 @@ pub fn render_miq_music_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut shown_text = { let __v = (_miq_display_text(Some(text))).clone(); if !(__v).is_empty() { __v } else { text } };
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, right_edge - rx, 210, 54, 20, 1.34);
     let mut ty = 248;
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, rx, ty, line, _size, font_path, (255, 255, 255, 255), 0);
         }
@@ -2714,7 +2714,7 @@ pub fn render_miq_news_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     (d).rectangle((0), (band_top), (W), (band_bottom), Some(__XlatePilColor::Tuple(vec![(255), (255), (255), (255)])), None, 1);
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, W - 72, band_bottom - band_top - 28, 58, 20, 1.34);
     let mut ty = band_top + __floordiv(band_bottom - band_top - ((lines).len() as i64) * lh, 2);
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, 36, ty, line, _size, font_path, (16, 20, 28, 255), 0);
         }
@@ -2753,7 +2753,7 @@ pub fn render_miq_xpost_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     }
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, W - 96, 268, 46, 20, 1.34);
     let mut ty = 178;
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, 48, ty, line, _size, font_path, ink, 0);
         }
@@ -2821,7 +2821,7 @@ pub fn render_miq_rpg_png(avatar_bytes: Option<Vec<u8>>, text: String, name: Str
     _miq_draw_name_units(img, d, px0 + __floordiv(plate_w, 2), py0 + 24, nm, 28, font_path, (255, 255, 255, 255), "mm", 0);
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, wx1 - wx0 - 72, wy1 - wy0 - 84, 42, 20, 1.34);
     let mut ty = wy0 + 40;
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, wx0 + 36, ty, line, _size, font_path, (255, 255, 255, 255), 0);
         }
@@ -2896,7 +2896,7 @@ pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
             return __v;
         }
     }
-    for entry in entries {
+    for entry in entries.iter().cloned() {
         if (entry.is_file() && { let __in_lhs = entry.extension().map(|__s| format!(".{}", __s.to_string_lossy())).unwrap_or_default().to_lowercase(); let __in_t = (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs }) {
             let mut lname = entry.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase();
             if needles.iter().any(|n| lname.contains(&(*n).to_lowercase())) {
@@ -2982,7 +2982,7 @@ pub fn render_miq_blueprint_png(avatar_bytes: Option<Vec<u8>>, text: String, nam
     (d).line(&vec![((tx0 + 62), (ty0)), ((tx0 + 62), (ty0 + row_h * 3))], __XlatePilColor::Tuple(vec![(255), (255), (255)]));
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 620, 440, 58, 22, 1.34);
     let mut ty = __floordiv(H - ((lines).len() as i64) * lh, 2);
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, 56, ty, line, _size, font_path, (255, 255, 255), 1);
         }
@@ -3039,7 +3039,7 @@ pub fn render_miq_pixel_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut tx = px + p_size + 28;
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, wx1 - tx - 30, wy1 - wy0 - 56, 38, 16, 1.34);
     let mut ty = wy0 + 30;
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, tx, ty, line, _size, font_path, (255, 255, 255), 0);
         }
@@ -3155,7 +3155,7 @@ pub fn render_miq_novel_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let (mut body_x, mut body_w, mut body_top, mut body_h) = (64, 668, 76, 520);
     let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, serif, body_w, body_h, 40, 20, 1.85);
     let mut ty = body_top;
-    for line in lines {
+    for line in lines.iter().cloned() {
         if !(line).is_empty() {
             d = _miq_draw_units_line(img, d, body_x, ty, line, _size, serif, ink, 0);
         }

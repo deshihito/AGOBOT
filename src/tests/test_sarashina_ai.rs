@@ -5940,13 +5940,13 @@ impl SarashinaTestCase {
     pub fn __xlate_placeholder() -> Self { Self {  } }
     pub fn setUp(&mut self) {
         self._saved_env = ENV_NAMES.iter().map(|name| (((*name)).clone(), std::env::var(&(*name)).ok())).collect::<std::collections::HashMap<_, _>>();
-        for name in ENV_NAMES {
+        for name in ENV_NAMES.iter().cloned() {
             { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         }
         { let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap(); __g.clear() };
     }
     pub fn tearDown(&self) {
-        for (name, value) in self._saved_env.iter() {
+        for (name, value) in self._saved_env.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if value.is_none() {
                 { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
             } else {
@@ -5956,7 +5956,7 @@ impl SarashinaTestCase {
         { let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap(); __g.clear() };
     }
     pub fn set_env(&self, kwargs: HashMap<String, Value>) {
-        for (name, value) in kwargs.iter() {
+        for (name, value) in kwargs.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if __xlate_value_compare("is", &value, &{ let _ = (()); serde_json::Value::Null }) {
                 { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
             } else {
@@ -6026,13 +6026,13 @@ impl ApiKeysParsingTests {
     }
     pub fn setUp(&mut self) {
         self._saved_env = Some(serde_json::to_value(&(ENV_NAMES.iter().map(|name| (((*name)).clone(), std::env::var(&(*name)).ok())).collect::<std::collections::HashMap<_, _>>())).unwrap());
-        for name in ENV_NAMES {
+        for name in ENV_NAMES.iter().cloned() {
             { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         }
         { let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap(); __g.clear() };
     }
     pub fn tearDown(&mut self) {
-        for (name, value) in self._saved_env.iter() {
+        for (name, value) in self._saved_env.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if __xlate_value_compare("is", &value, &{ let _ = (()); serde_json::Value::Null }) {
                 { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
             } else {
@@ -6042,7 +6042,7 @@ impl ApiKeysParsingTests {
         { let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap(); __g.clear() };
     }
     pub fn set_env(&mut self, kwargs: HashMap<String, Value>) {
-        for (name, value) in kwargs.iter() {
+        for (name, value) in kwargs.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if __xlate_value_compare("is", &value, &{ let _ = (()); serde_json::Value::Null }) {
                 { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
             } else {
@@ -6172,13 +6172,13 @@ impl TranscribeTests {
     }
     pub fn setUp(&mut self) {
         self._saved_env = Some(serde_json::to_value(&(ENV_NAMES.iter().map(|name| (((*name)).clone(), std::env::var(&(*name)).ok())).collect::<std::collections::HashMap<_, _>>())).unwrap());
-        for name in ENV_NAMES {
+        for name in ENV_NAMES.iter().cloned() {
             { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         }
         { let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap(); __g.clear() };
     }
     pub fn tearDown(&mut self) {
-        for (name, value) in self._saved_env.iter() {
+        for (name, value) in self._saved_env.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if __xlate_value_compare("is", &value, &{ let _ = (()); serde_json::Value::Null }) {
                 { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
             } else {
@@ -6188,7 +6188,7 @@ impl TranscribeTests {
         { let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap(); __g.clear() };
     }
     pub fn set_env(&mut self, kwargs: HashMap<String, Value>) {
-        for (name, value) in kwargs.iter() {
+        for (name, value) in kwargs.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if __xlate_value_compare("is", &value, &{ let _ = (()); serde_json::Value::Null }) {
                 { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
             } else {
@@ -6295,13 +6295,13 @@ impl SynthesizeTests {
     }
     pub fn setUp(&mut self) {
         self._saved_env = Some(serde_json::to_value(&(ENV_NAMES.iter().map(|name| (((*name)).clone(), std::env::var(&(*name)).ok())).collect::<std::collections::HashMap<_, _>>())).unwrap());
-        for name in ENV_NAMES {
+        for name in ENV_NAMES.iter().cloned() {
             { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         }
         { let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap(); __g.clear() };
     }
     pub fn tearDown(&mut self) {
-        for (name, value) in self._saved_env.iter() {
+        for (name, value) in self._saved_env.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if __xlate_value_compare("is", &value, &{ let _ = (()); serde_json::Value::Null }) {
                 { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
             } else {
@@ -6311,7 +6311,7 @@ impl SynthesizeTests {
         { let mut __g = crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap(); __g.clear() };
     }
     pub fn set_env(&mut self, kwargs: HashMap<String, Value>) {
-        for (name, value) in kwargs.iter() {
+        for (name, value) in kwargs.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if __xlate_value_compare("is", &value, &{ let _ = (()); serde_json::Value::Null }) {
                 { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
             } else {

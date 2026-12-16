@@ -10444,7 +10444,7 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_pair_renderer_without_avatar(&mut self) {
         let mut entries = vec![self._pair_entry("あな".to_string(), "anag2bgod".to_string(), "アバターなし".to_string(), 1, 39), self._pair_entry("Cちゃん".to_string(), "ciajo08".to_string(), "こちらもなし".to_string(), 2, 40)];
-        for entry in entries {
+        for entry in entries.iter().cloned() {
             entry["avatar_bytes"] = serde_json::to_value(&(())).unwrap();
         }
         self._check_png(crate::core::general::miq::miq_line::render_miq_pair_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
@@ -10474,7 +10474,7 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_versus_renderer_without_avatar(&mut self) {
         let mut entries = vec![self._pair_entry("あな".to_string(), "anag2bgod".to_string(), "アバターなし".to_string(), 1, 39), self._pair_entry("Cちゃん".to_string(), "ciajo08".to_string(), "こちらもなし".to_string(), 2, 40)];
-        for entry in entries {
+        for entry in entries.iter().cloned() {
             entry["avatar_bytes"] = serde_json::to_value(&(())).unwrap();
         }
         self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).map(|__x| __str_of(&(__x)))));
@@ -10516,7 +10516,7 @@ impl MiqMoreFormatsTest {
         let (mut columns, mut adv) = crate::core::general::miq::miq_styles::_miq_vertical_columns(text.to_string(), font, 200);
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((columns).iter().map(|__pyv_45| __xlate_py_from_json((__pyv_45))).collect())]), __XlatePyVal::Int(((2)) as i128), "greater_equal", self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_method(__XlatePyVal::Str(("").to_string()), "join", vec![__XlatePyVal::List(((columns.iter().cloned().map(|col| col.join(""))).collect::<Vec<_>>()).iter().map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string())).collect())]), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
-        for col in columns {
+        for col in columns.iter().cloned() {
             __xlate_assert_cmp(__xlate_py_binop("*", __xlate_py_builtin("len", vec![__xlate_py_from_json(&(col))]), __XlatePyVal::Int(((adv)) as i128)), __XlatePyVal::Int(((200)) as i128), "less_equal", self.__base.long_message, None);
         }
     }
@@ -11078,7 +11078,7 @@ impl MiqBundledOnlyRenderTest {
     pub fn test_available_fonts_are_bundled_and_cover_japanese(&mut self) {
         let mut fonts = crate::core::general::miq::miq::_miq_available_fonts();
         __xlate_assert_true(__XlatePyVal::List((fonts).iter().map(|__pyv_219| { let __pyt_220 = (__pyv_219); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_220.0).to_string()), __XlatePyVal::Str((&__pyt_220.1).to_string()), match (&__pyt_220.2) { Some(__pyv_221) => __XlatePyVal::Str((__pyv_221).to_string()), None => __XlatePyVal::Null }]) }).collect()), self.__base.long_message, None);
-        for (_key, _label, path) in fonts {
+        for (_key, _label, path) in fonts.iter().cloned() {
             if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __xlate_assert_true(__XlatePyVal::Bool(((std::path::PathBuf::from(path.clone().unwrap())).starts_with(&std::path::PathBuf::from(ROOT)))), self.__base.long_message, None);
             }
@@ -11089,7 +11089,7 @@ impl MiqBundledOnlyRenderTest {
         let mut font_path = (__xlate_index(&(crate::core::general::miq::miq::_miq_available_fonts()), 0 as i64)).2;
         let mut chain = crate::core::general::miq::miq::_miq_fallback_fonts(font_path, 40);
         let mut emoji_path = crate::core::general::miq::miq::_miq_emoji_font_path();
-        for unit in crate::core::general::miq::miq::_miq_split_units("アミノともうします".to_string()) {
+        for unit in crate::core::general::miq::miq::_miq_split_units("アミノともうします".to_string()).iter().cloned() {
             let (mut kind, mut _font) = crate::core::general::miq::miq::_miq_unit_font(unit, chain, emoji_path);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }

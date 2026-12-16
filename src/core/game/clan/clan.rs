@@ -2078,7 +2078,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 pub fn level_for(mut points: i64) -> i64 {
     points = ((points) as i64);
     let mut level = (__xlate_index(&(__data_LEVEL_TABLE()), 0 as i64)).0;
-    for (lv, required, _cap) in __data_LEVEL_TABLE() {
+    for (lv, required, _cap) in __data_LEVEL_TABLE().iter().cloned() {
         if points >= required {
             level = lv;
         }
@@ -2088,7 +2088,7 @@ pub fn level_for(mut points: i64) -> i64 {
 
 pub fn member_cap_for(points: i64) -> i64 {
     let mut level = level_for(points);
-    for (lv, _required, cap) in __data_LEVEL_TABLE() {
+    for (lv, _required, cap) in __data_LEVEL_TABLE().iter().cloned() {
         if lv == level {
             return cap;
         }
@@ -2098,7 +2098,7 @@ pub fn member_cap_for(points: i64) -> i64 {
 
 pub fn next_level_requirement(points: i64) -> Option<i64> {
     let mut level = level_for(points);
-    for (lv, required, _cap) in __data_LEVEL_TABLE() {
+    for (lv, required, _cap) in __data_LEVEL_TABLE().iter().cloned() {
         if lv == level + 1 {
             return Some(required);
         }

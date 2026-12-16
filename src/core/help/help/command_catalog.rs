@@ -2722,7 +2722,7 @@ pub fn _flag_names(permissions: Option<__XlatePermissions>) -> Vec<String> {
 
 pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
     let mut out: Vec<String> = Vec::<String>::new();
-    for items in lists {
+    for items in lists.iter().cloned() {
         for item in { let __v = &({ let __v = (items).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             if __xlate_value_compare("not-in", &item, &serde_json::to_value(&(out)).unwrap()) {
                 out.push(__str_of(&(item.clone())));
@@ -2749,7 +2749,7 @@ pub fn _clean_description(mut text: Option<String>) -> String {
 
 pub fn _slash_usage(name: String, options: Vec<Value>) -> String {
     let mut parts = vec![format!("/{}", name)];
-    for option in options {
+    for option in options.iter().cloned() {
         let mut label = format!("{}:<{}>", __str_of(&(option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), TYPE_LABELS.iter().find(|(__k, _)| *__k == (option).get("type").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "type"))).clone()).map(|(_, __v)| *__v).unwrap_or((option).get("type").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "type"))).clone()));
         parts.push(if __truthy(&((option).get("required").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "required"))).clone())) { label } else { format!("[{}]", label) });
     }
@@ -2766,7 +2766,7 @@ pub fn _slash_entry(command: Command) -> Value {
     }
     let mut node = command;
     while node.is_some() {
-        for check in getattr(node, "checks", vec![]) {
+        for check in getattr(node, "checks", vec![]).iter().cloned() {
             let (mut perms, mut only) = _check_info(check);
             permissions = _merge_unique(vec![serde_json::to_value(&(permissions)).unwrap(), serde_json::to_value(&(perms)).unwrap()]);
             guild_only = (guild_only || only);
@@ -2802,7 +2802,7 @@ pub fn _prefix_entry(command: Command) -> Value {
         node = node.parent;
     }
     let mut options: Vec<Value> = Vec::new();
-    for (name, parameter) in command.clean_params.iter() {
+    for (name, parameter) in command.clean_params.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         options.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("type").to_string(), serde_json::to_value(&(_annotation_type(parameter.annotation))).unwrap()), (("required").to_string(), serde_json::to_value(&(parameter.required)).unwrap()), (("description").to_string(), serde_json::to_value(&(__XlateOrStr::__xlate_or_str((parameter.description).clone(), || ("").to_string()).trim().to_string())).unwrap())].into_iter().collect()));
     }
     let mut signature = command.signature;

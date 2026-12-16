@@ -7927,7 +7927,7 @@ impl PartyBonusTest {
         let mut store = crate::core::game::gacha::gacha::GachaStore::new(std::path::PathBuf::from(tmp).join("gacha.json"), 20, 60.0);
         let mut pools = rarities.iter().cloned().collect::<std::collections::HashSet<_>>().iter().map(|rarity| (((*rarity)).clone(), gacha_core.CHARACTERS.iter().filter(|c| __xlate_value_compare("==", &((**c)).get("rarity").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity"))).clone(), &serde_json::to_value(&((*rarity))).unwrap())).map(|c| ((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>())).collect::<std::collections::HashMap<_, _>>();
         let mut party = vec![];
-        for rarity in rarities {
+        for rarity in rarities.iter().cloned() {
             let mut char_id = { let __i = 0; let __len = (pools).get((rarity).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity))).clone().len() as i64; let __pos = if __i < 0 { __len + __i } else { __i }; if __pos < 0 || __pos >= __len { __xlate_raise("IndexError", "pop index out of range".to_string()); } (pools).get((rarity).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity))).clone().remove(__pos as usize) };
             store.add("1".to_string(), __str_of(&(char_id)));
             party.push(char_id.clone());
@@ -8492,7 +8492,7 @@ impl MoneyPanelNextStepTest {
         { let __v = match &(embed.description) { Some(__pyv_153) => __XlatePyVal::Str((__pyv_153).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         let mut fields = embed.fields.iter().map(|field| (((*field).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*field).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_not_in(__XlatePyVal::Str(("状態").to_string()), __XlatePyVal::Dict((fields).iter().map(|(__pyk_156, __pyv_157)| (__xlate_py_from_json((__pyk_156)), __xlate_py_from_json((__pyv_157)))).collect()), self.__base.long_message, None);
-        for value in fields.values().cloned().collect::<Vec<_>>() {
+        for value in fields.values().cloned().collect::<Vec<_>>().iter().cloned() {
             __xlate_assert_not_in(__XlatePyVal::Str(("逮捕中").to_string()), __xlate_py_from_json(&(value)), self.__base.long_message, None);
         }
         embed = status_embed(&(self._status(HashMap::from([("workshop_ready".to_string(), serde_json::to_value(&(true)).unwrap()), ("starter_claimed".to_string(), serde_json::to_value(&(false)).unwrap()), ("daily_claimed".to_string(), serde_json::to_value(&(false)).unwrap())]))), false);

@@ -2180,7 +2180,7 @@ pub fn routes() -> Vec<Route> {
     let mut order = std::env::var(&"AI_PROVIDER_ORDER").unwrap_or_else(|_| "".to_string());
     let mut result: Vec<Route> = Vec::new();
     let mut seen = std::collections::HashSet::new();
-    for raw_name in order.split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>() {
+    for raw_name in order.split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().cloned() {
         let mut name = raw_name.trim().to_string().to_lowercase().replace("-", "_");
         if (!((__XlatePattern::new(&"[a-z][a-z0-9_]*").fullmatch(&{ let __v = (name).clone(); if !(__v).is_empty() { __v } else { "".to_string() } })).as_ref().is_some_and(|__x| true)) || seen.contains(&name)) {
             continue;
@@ -2466,7 +2466,7 @@ pub async fn chat(messages: Vec<Value>, max_tokens: i64) -> Answer {
         __xlate_raise("RuntimeError", format!("{}", "利用可能なAIプロバイダーが設定されていません"));
     }
     let mut deadline = __xlate_monotonic() + ((REQUEST_BUDGET_SECONDS) as f64);
-    for route in configured {
+    for route in configured.iter().cloned() {
         if __data__cooldown_until().get(&route.name).cloned().unwrap_or(((0) as f64)) > __xlate_monotonic() {
             continue;
         }

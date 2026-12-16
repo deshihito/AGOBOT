@@ -5608,7 +5608,7 @@ impl ThemePoolsTest {
     }
     pub fn test_all_locales_have_full_pool(&mut self) {
         __xlate_assert_eq(__xlate_py_set_of(__XlatePyVal::Dict((crate::core::vc::globalvc::themes::__data_THEME_POOLS()).iter().map(|(__pyk_6, __pyv_7)| (__XlatePyVal::Str((__pyk_6).to_string()), __XlatePyVal::List((__pyv_7).iter().map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string())).collect()))).collect())), __xlate_py_set_of(__XlatePyVal::Dict(LOCALE_LABELS.iter().map(|__pyv_9| (__XlatePyVal::Str((&__pyv_9.0).to_string()), __XlatePyVal::Str((&__pyv_9.1).to_string()))).collect())), self.__base.long_message, None);
-        for (code, pool) in crate::core::vc::globalvc::themes::__data_THEME_POOLS().iter() {
+        for (code, pool) in crate::core::vc::globalvc::themes::__data_THEME_POOLS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((pool).iter().map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string())).collect())]), __xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::vc::globalvc::themes::__data_THEME_POOL()).iter().map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string())).collect())]), self.__base.long_message, Some(format!("{}", code)));
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_set_of(__XlatePyVal::List((pool).iter().map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string())).collect()))]), __xlate_py_builtin("len", vec![__XlatePyVal::List((pool).iter().map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string())).collect())]), self.__base.long_message, Some(format!("{}", code)));
             __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((pool.iter().cloned().map(|t| { let __v = (({ let _ = &t; true })).clone(); if __v { serde_json::to_value(&(t)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })).collect::<Vec<_>>()).iter().map(|__pyv_25| __xlate_py_from_json((__pyv_25))).collect())]), self.__base.long_message, Some(format!("{}", code)));
@@ -5655,7 +5655,7 @@ impl ThemeForLangTest {
     pub fn test_same_topic_index_across_languages(&mut self) {
         let mut ja = crate::core::vc::globalvc::themes::theme_for("雑談部屋".to_string(), __data_DAY(), Some("ja".to_string()), { None });
         let mut index = { let __v = ja; match crate::core::vc::globalvc::themes::__data_THEME_POOL().iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } };
-        for (code, pool) in crate::core::vc::globalvc::themes::__data_THEME_POOLS().iter() {
+        for (code, pool) in crate::core::vc::globalvc::themes::__data_THEME_POOLS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_eq(__XlatePyVal::Str((crate::core::vc::globalvc::themes::theme_for("雑談部屋".to_string(), __data_DAY(), Some(code), { None })).to_string()), __xlate_py_subscript(__XlatePyVal::List((pool).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect()), __XlatePyVal::Int(((index)) as i128)), self.__base.long_message, Some(format!("{}", code)));
         }
     }
@@ -5664,7 +5664,7 @@ impl ThemeForLangTest {
         __xlate_assert_in(__XlatePyVal::Str((crate::core::vc::globalvc::themes::theme_for("雑談部屋".to_string(), __data_DAY(), Some("ja".to_string()), { None })).to_string()), __XlatePyVal::List((crate::core::vc::globalvc::themes::__data_THEME_POOL()).iter().map(|__pyv_30| __XlatePyVal::Str((__pyv_30).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_rotation_cycles_each_language_pool(&mut self) {
-        for (code, pool) in crate::core::vc::globalvc::themes::__data_THEME_POOLS().iter() {
+        for (code, pool) in crate::core::vc::globalvc::themes::__data_THEME_POOLS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut seen = (0..((pool).len() as i64)).collect::<Vec<i64>>().iter().map(|i| crate::core::vc::globalvc::themes::theme_for("部屋".to_string(), ((__data_DAY() ) + (__XlateTimedelta::from_parts((*i), 0, 0, 0, 0, 0, 0))), Some(code), { None })).collect::<Vec<_>>();
             __xlate_assert_eq(__xlate_py_set_of(__XlatePyVal::List((seen).iter().map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string())).collect())), __xlate_py_set_of(__XlatePyVal::List((pool).iter().map(|__pyv_36| __XlatePyVal::Str((__pyv_36).to_string())).collect())), self.__base.long_message, Some(format!("{}", code)));
         }

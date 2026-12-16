@@ -4213,7 +4213,7 @@ pub fn detect_spam(content: String, current: &Value, guild_id: i64, user_id: i64
     }
     now = Some(if now.is_none() { __xlate_monotonic() } else { now.unwrap() });
     if ((__global__spam_events().lock().unwrap().clone()).len() as i64) > 5000 {
-        for key in __global__spam_events().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, events) = __comp_item.clone(); if (!(!(events).is_empty()) || (__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &{ let __v = &((events).get(-1 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } })).as_f64().unwrap() > SPAM_DUP_WINDOW_SECONDS) { Some(k) } else { None } }).collect::<Vec<_>>() {
+        for key in __global__spam_events().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, events) = __comp_item.clone(); if (!(!(events).is_empty()) || (__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &{ let __v = &((events).get(-1 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } })).as_f64().unwrap() > SPAM_DUP_WINDOW_SECONDS) { Some(k) } else { None } }).collect::<Vec<_>>().iter().cloned() {
             { let __ga0 = key; let __ga1 = (); let mut __g = __global__spam_events().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
         }
     }
@@ -4223,12 +4223,12 @@ pub fn detect_spam(content: String, current: &Value, guild_id: i64, user_id: i64
     }
     let mut normalized = { let __v = (content).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>().join(" ").to_lowercase();
     (events).append(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(now.unwrap())).unwrap(), serde_json::to_value(&(normalized)).unwrap()]))).unwrap());
-    let mut recent = (events).to_vec().into_iter().filter(|(stamp, _)| now - stamp <= SPAM_WINDOW_SECONDS).count() as i64;
+    let mut recent = (events).to_vec().into_iter().filter(|__sum_item| { let (stamp, _) = __sum_item.clone(); (__xlate_value_binop("-", &serde_json::to_value(&(now)).unwrap(), &stamp)).as_f64().unwrap() <= SPAM_WINDOW_SECONDS }).count() as i64;
     if recent >= limit {
         return Some(format!("連投スパム（{}秒間に{}件）", ((SPAM_WINDOW_SECONDS) as i64), recent));
     }
     if !(normalized).is_empty() {
-        let mut duplicates = (events).to_vec().into_iter().filter(|(stamp, text)| (text == normalized && now - stamp <= SPAM_DUP_WINDOW_SECONDS)).count() as i64;
+        let mut duplicates = (events).to_vec().into_iter().filter(|__sum_item| { let (stamp, text) = __sum_item.clone(); (__xlate_value_compare("==", &text, &serde_json::to_value(&(normalized)).unwrap()) && (__xlate_value_binop("-", &serde_json::to_value(&(now)).unwrap(), &stamp)).as_f64().unwrap() <= SPAM_DUP_WINDOW_SECONDS) }).count() as i64;
         if duplicates >= SPAM_DUP_COUNT {
             return Some(format!("重複メッセージ（同一内容{}回）", duplicates));
         }
@@ -4248,7 +4248,7 @@ pub fn detect_cross_spam(content: String, current: &Value, guild_id: i64, user_i
     }
     now = Some(if now.is_none() { __xlate_monotonic() } else { now.unwrap() });
     if ((__global__cross_events().lock().unwrap().clone()).len() as i64) > 5000 {
-        for key in __global__cross_events().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, events) = __comp_item.clone(); if (!(!(events).is_empty()) || (__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &{ let __v = &((events).get(-1 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } })).as_f64().unwrap() > CROSS_WINDOW_SECONDS) { Some(k) } else { None } }).collect::<Vec<_>>() {
+        for key in __global__cross_events().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, events) = __comp_item.clone(); if (!(!(events).is_empty()) || (__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &{ let __v = &((events).get(-1 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } })).as_f64().unwrap() > CROSS_WINDOW_SECONDS) { Some(k) } else { None } }).collect::<Vec<_>>().iter().cloned() {
             { let __ga0 = key; let __ga1 = (); let mut __g = __global__cross_events().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
         }
     }

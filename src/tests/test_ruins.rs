@@ -6511,12 +6511,12 @@ impl RuinsFlowTest {
     pub fn test_hazard_burst_loses_carried_and_removes_hazard(&mut self) {
         let mut g = forced_game(vec![("treasure".to_string(), serde_json::to_value(&(9)).unwrap()), ("hazard".to_string(), serde_json::Value::String(("炎").to_string())), ("hazard".to_string(), serde_json::Value::String(("炎").to_string()))]);
         g.reveal();
-        for uid in g.players {
+        for uid in g.players.iter().cloned() {
             g.decide(uid, true);
         }
         g.resolve_decisions(false);
         g.reveal();
-        for uid in g.players {
+        for uid in g.players.iter().cloned() {
             g.decide(uid, true);
         }
         g.resolve_decisions(false);
@@ -6529,7 +6529,7 @@ impl RuinsFlowTest {
     pub fn test_all_leave_ends_round_with_path_split(&mut self) {
         let mut g = forced_game(vec![("treasure".to_string(), serde_json::to_value(&(10)).unwrap())]);
         g.reveal();
-        for uid in g.players {
+        for uid in g.players.iter().cloned() {
             g.decide(uid, false);
         }
         let mut result = g.resolve_decisions(false);
@@ -6540,7 +6540,7 @@ impl RuinsFlowTest {
         let mut g = forced_game(vec![("hazard".to_string(), serde_json::Value::String(("炎").to_string())), ("hazard".to_string(), serde_json::Value::String(("炎").to_string()))]);
         g.removed_hazards = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
         g.reveal();
-        for uid in g.players {
+        for uid in g.players.iter().cloned() {
             g.decide(uid, true);
         }
         g.resolve_decisions(false);

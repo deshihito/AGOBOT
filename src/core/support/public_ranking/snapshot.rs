@@ -1837,7 +1837,7 @@ pub fn _rta_entries(rows: Vec<Value>, names: HashMap<i64, String>) -> Vec<Value>
 
 pub fn best_rta_rows(event_rows: Vec<Value>, slowest: bool, limit: i64) -> Vec<Value> {
     let mut picked: HashMap<i64, Value> = HashMap::new();
-    for row in event_rows {
+    for row in event_rows.iter().cloned() {
         let mut user_id = _as_int(__get(&row, "user_id"));
         if (user_id == 0 || picked.contains_key(&user_id)) {
             continue;
@@ -1853,8 +1853,8 @@ pub fn best_rta_rows(event_rows: Vec<Value>, slowest: bool, limit: i64) -> Vec<V
 
 pub fn pool_rta_boards(boards: HashMap<String, Vec<Value>>, slowest: bool, limit: i64) -> Vec<Value> {
     let mut pooled: Vec<Value> = Vec::<serde_json::Value>::new();
-    for (service, rows) in boards.iter() {
-        for row in rows {
+    for (service, rows) in boards.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
+        for row in rows.iter().cloned() {
             let mut user_id = _as_int(__get(&row, "user_id"));
             if user_id == 0 {
                 continue;
@@ -1872,7 +1872,7 @@ pub fn pool_rta_boards(boards: HashMap<String, Vec<Value>>, slowest: bool, limit
 
 pub fn _rta_board_entries(rows: Vec<Value>, names: HashMap<i64, String>, service: String) -> Vec<Value> {
     let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
-    for row in rows {
+    for row in rows.iter().cloned() {
         entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(format!("{}", { let __v = (names.get(&_as_int(__get(&row, "user_id"))).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }))).unwrap()), (("value").to_string(), serde_json::to_value(&(_as_int(__get(&row, "elapsed_ms")))).unwrap()), (("at").to_string(), serde_json::to_value(&(if ({ let __v = &(__get(&row, "completed_at")); (__v.is_string()) }) { (__get(&row, "completed_at")).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("service").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&row, "service")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(service)).unwrap() } }))).unwrap())].into_iter().collect()));
     }
     entries
@@ -1882,7 +1882,7 @@ pub const SERVER_PERIODS: (&str, &str, &str) = ("today", "week", "month");
 
 pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) -> Vec<Value> {
     let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
-    for row in __xlate_slice_vec(&rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None) {
+    for row in __xlate_slice_vec(&rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None).iter().cloned() {
         let mut info = { let __v = (guild_info.get(&_as_int(__get(&row, "guild_id"))).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
         let mut name = __str_of(&{ let __v = (__get(&info, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
         if !(!(name).is_empty()) {
@@ -1897,13 +1897,13 @@ pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) 
 pub fn build_snapshot(exp_rows: Vec<Value>, coin_rows: Vec<Value>, names: HashMap<i64, String>, mut now: Option<__XlateDatetime>, bump_rows: Vec<Value>, up_rows: Vec<Value>, rta_boards: Option<HashMap<String, HashMap<String, Vec<Value>>>>, server_boards: Option<HashMap<String, Vec<Value>>>, server_guild_info: Option<HashMap<i64, Value>>) -> Value {
     now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(datetime.timezone.utc)) } });
     let mut exp_entries: Vec<Value> = Vec::<serde_json::Value>::new();
-    for row in __xlate_slice_vec(&exp_rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None) {
+    for row in __xlate_slice_vec(&exp_rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None).iter().cloned() {
         let mut user_id = _as_int(__get(&row, "user_id"));
         exp_entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(format!("{}", { let __v = (names.get(&user_id).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }))).unwrap()), (("value").to_string(), serde_json::to_value(&(_as_int(__get(&row, "value")))).unwrap()), (("level").to_string(), serde_json::to_value(&(_as_int(__get(&row, "general_level")))).unwrap())].into_iter().collect()));
     }
     let mut coins = __xlate_slice_vec(&{ let __v = coin_rows.clone(); let __rev = false; let __kf = |__xlate_elem: Value| { let r = __xlate_elem; (-_as_int(__get(&r, "balance")), _as_int(__get(&r, "user_id"))) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(TOP_N as i64), None);
     let mut coin_entries: Vec<Value> = Vec::<serde_json::Value>::new();
-    for row in coins {
+    for row in coins.iter().cloned() {
         let mut user_id = _as_int(__get(&row, "user_id"));
         coin_entries.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(format!("{}", { let __v = (names.get(&user_id).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }))).unwrap()), (("value").to_string(), serde_json::to_value(&(_as_int(__get(&row, "balance")))).unwrap())].into_iter().collect()));
     }
@@ -2009,15 +2009,15 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
     }
     let (mut server_boards, mut server_guild_info) = (_collect_server_boards(bot)).await;
     let mut user_ids: Vec<i64> = Vec::<i64>::new();
-    for row in __xlate_slice_vec(&exp_rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None) {
+    for row in __xlate_slice_vec(&exp_rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None).iter().cloned() {
         user_ids.push(_as_int(__get(&row, "user_id")));
     }
     for row in coin_rows {
         user_ids.push(_as_int(row.get("user_id")));
     }
-    for boards in rta_boards.values().cloned().collect::<Vec<_>>() {
-        for rows in boards.values().cloned().collect::<Vec<_>>() {
-            for row in rows {
+    for boards in rta_boards.values().cloned().collect::<Vec<_>>().iter().cloned() {
+        for rows in boards.values().cloned().collect::<Vec<_>>().iter().cloned() {
+            for row in rows.iter().cloned() {
                 user_ids.push(_as_int(__get(&row, "user_id")));
             }
         }

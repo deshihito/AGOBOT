@@ -2006,7 +2006,7 @@ impl InsiderGame {
             return { let __v = (self.result).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "insider".to_string() } };
         }
         let mut counts: HashMap<i64, i64> = HashMap::new();
-        for suspect in self.votes.values().cloned().collect::<Vec<_>>() {
+        for suspect in self.votes.values().cloned().collect::<Vec<_>>().iter().cloned() {
             counts.insert(suspect, counts.get(&suspect).cloned().unwrap_or(0) + 1);
         }
         self.phase = "done".to_string();

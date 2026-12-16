@@ -1358,7 +1358,7 @@ pub fn __data_DEFAULTS() -> &'static Value {
 pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
     let mut result: Vec<i64> = Vec::<i64>::new();
     if (value.is_array()) {
-        for item in value.as_array().unwrap().clone() {
+        for item in value.as_array().unwrap().clone().iter().cloned() {
             if ((item.is_boolean()) || !(((item.is_boolean() || item.is_i64() || item.is_u64())))) {
                 continue;
             }

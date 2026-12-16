@@ -4267,7 +4267,7 @@ pub fn _cmd_models(args: __XlateArgs) -> i64 {
             return __v;
         }
     }
-    for m in free {
+    for m in free.iter().cloned() {
         println!("{}\t{}", __str_of(&__get(&m, "id")), __str_of(&__get(&m, "name")));
     }
     println!("({} free models; premier models are excluded by design)", ((free).len() as i64));
@@ -4361,7 +4361,7 @@ pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
         println!("{}", "no sessions yet");
         return 0;
     }
-    for f in { let __v = __xlate_glob(&sdir, &"*.json", false).clone(); let __rev = true; let __kf = |__xlate_elem: PathBuf| { let p = __xlate_elem; p.stat().st_mtime }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() } {
+    for f in { let __v = __xlate_glob(&sdir, &"*.json", false).clone(); let __rev = true; let __kf = |__xlate_elem: PathBuf| { let p = __xlate_elem; p.stat().st_mtime }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }.iter().cloned() {
         let mut d: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();

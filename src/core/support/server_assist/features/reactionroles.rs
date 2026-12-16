@@ -3342,7 +3342,7 @@ pub fn settings(guild_id: i64) -> Value {
 
 pub fn parse_mappings(value: String) -> HashMap<String, i64> {
     let mut mappings: HashMap<String, i64> = HashMap::new();
-    for token in __XlatePattern::new(&"[\\n,]+").split(&{ let __v = (value).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }) {
+    for token in __XlatePattern::new(&"[\\n,]+").split(&{ let __v = (value).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }).iter().cloned() {
         token = token.trim().to_string();
         if !(!(token).is_empty()) {
             continue;

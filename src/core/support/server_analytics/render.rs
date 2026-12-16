@@ -1706,7 +1706,7 @@ pub fn _draw_trend(draw: __XlateImageDraw, ov: crate::core::support::server_anal
         todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     }
-    for (x, yy) in points {
+    for (x, yy) in points.iter().cloned() {
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     }
     let mut axis_font = _font(20);

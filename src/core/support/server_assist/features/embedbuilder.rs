@@ -3546,7 +3546,7 @@ pub fn settings(guild_id: i64) -> Value {
     let mut templates: Value = serde_json::Value::Object(vec![].into_iter().collect());
     let mut raw_templates = (__get(&raw, "templates")).clone();
     if (raw_templates.is_object()) {
-        for (name, spec) in __xlate_slice_vec(&raw_templates.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().collect::<Vec<_>>(), None, Some(MAX_TEMPLATES as i64), None) {
+        for (name, spec) in __xlate_slice_vec(&raw_templates.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().collect::<Vec<_>>(), None, Some(MAX_TEMPLATES as i64), None).iter().cloned() {
             let mut cleaned = _clean_spec(&(spec));
             if (cleaned.is_some() && !(format!("{}", name).trim().to_string()).is_empty()) {
                 templates[__xlate_slice_str(&format!("{}", name), None, Some(30 as i64), None)] = serde_json::to_value(&(cleaned.clone().unwrap())).unwrap();
@@ -3558,7 +3558,7 @@ pub fn settings(guild_id: i64) -> Value {
 
 pub fn parse_extra_lines(text: String) -> Value {
     let mut extra: Value = serde_json::Value::Object(vec![(("image_url").to_string(), serde_json::to_value(&("")).unwrap()), (("thumbnail_url").to_string(), serde_json::to_value(&("")).unwrap()), (("fields").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect());
-    for line in __xlate_splitlines(&{ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }) {
+    for line in __xlate_splitlines(&{ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }).iter().cloned() {
         line = line.trim().to_string();
         if !(!(line).is_empty()) {
             continue;

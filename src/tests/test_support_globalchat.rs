@@ -8052,7 +8052,7 @@ pub fn _guild(channel_ids: (i64,)) -> __XlateNamespace {
     let mut channels = { let __t = (channel_ids); vec![__t.0.clone()].into_iter() }.map(|cid| (cid, __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(cid)).unwrap()), ("name".to_string(), serde_json::to_value(&(format!("ch{}", cid))).unwrap()), ("guild".to_string(), serde_json::to_value(&(guild)).unwrap())]))).collect::<std::collections::HashMap<_, _>>();
     guild.set_attr("get_channel", serde_json::Value::Null);
     guild.set_attr("me", serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]))).unwrap());
-    for ch in channels.values().cloned().collect::<Vec<_>>() {
+    for ch in channels.values().cloned().collect::<Vec<_>>().iter().cloned() {
         ch.set_attr("permissions_for", serde_json::Value::Null);
     }
     guild.set_attr("channels", serde_json::to_value(&(channels)).unwrap());

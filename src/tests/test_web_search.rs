@@ -5348,7 +5348,7 @@ impl UrlValidationTest {
     }
     pub fn test_rejects_private_loopback_link_local_and_unsafe_urls(&mut self) {
         let mut cases = vec![("http://127.0.0.1/".to_string(), "127.0.0.1".to_string()), ("http://169.254.169.254/latest/meta-data/".to_string(), "169.254.169.254".to_string()), ("http://[::1]/".to_string(), "::1".to_string()), ("http://example.com:8080/".to_string(), "93.184.216.34".to_string()), ("http://user:pass@example.com/".to_string(), "93.184.216.34".to_string()), ("file:///etc/passwd".to_string(), "93.184.216.34".to_string())];
-        for (url, address) in cases {
+        for (url, address) in cases.iter().cloned() {
             // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_web_search.py:88:12)
         }
     }

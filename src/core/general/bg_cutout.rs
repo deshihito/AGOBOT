@@ -3702,7 +3702,7 @@ pub fn _result_record_ok(record: &Value) -> bool {
 pub fn bgcut_result_post_plan(records: &Value, now: f64) -> (Vec<(String, Value)>, Vec<String>) {
     let mut posts: Vec<(String, Value)> = Vec::<(String, Value)>::new();
     let mut discards: Vec<String> = Vec::<String>::new();
-    for key in { let mut __v = records.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+    for key in { let mut __v = records.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
         let mut record = (records).get((key).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key))).clone();
         if !(_result_record_ok(&(record))) {
             discards.push(__str_of(&(key.clone())));
@@ -3848,7 +3848,7 @@ impl BgCutoutMixin {
             return;
         }
         let (mut posts, mut discards) = bgcut_result_post_plan(records, if now.is_none() { std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() } else { now.unwrap() });
-        for key in discards {
+        for key in discards.iter().cloned() {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_20: Option<()> = None;
@@ -3892,7 +3892,7 @@ impl BgCutoutMixin {
                 }
             }
         }
-        for (key, record) in posts {
+        for (key, record) in posts.iter().cloned() {
             let mut data: Vec<u8> = Vec::new();
             {
                 __xlate_install_exc_hook();

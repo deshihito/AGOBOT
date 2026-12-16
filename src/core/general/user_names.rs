@@ -1293,7 +1293,7 @@ pub fn _cache_put(user_id: i64, name: String) {
     if !(name).is_empty() {
         if ((__global__CACHE().lock().unwrap().clone()).len() as i64) >= _CACHE_SWEEP_SIZE {
             let mut now = __xlate_monotonic();
-            for key in __global__CACHE().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, (_, saved_at)) = __comp_item.clone(); if now - saved_at > _CACHE_TTL { Some(k) } else { None } }).collect::<Vec<_>>() {
+            for key in __global__CACHE().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, (_, saved_at)) = __comp_item.clone(); if now - saved_at > _CACHE_TTL { Some(k) } else { None } }).collect::<Vec<_>>().iter().cloned() {
                 { let __ga0 = key; let __ga1 = (); let mut __g = __global__CACHE().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
             }
         }

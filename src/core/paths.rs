@@ -123,7 +123,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 pub fn repo_root() -> PathBuf {
     let mut here = std::env::current_exe().unwrap();
-    for anc in here.ancestors().skip(1).map(|__p| __p.to_path_buf()).collect::<Vec<std::path::PathBuf>>() {
+    for anc in here.ancestors().skip(1).map(|__p| __p.to_path_buf()).collect::<Vec<std::path::PathBuf>>().iter().cloned() {
         if (anc.join("font.ttf").is_file() && anc.join("assets").join("fonts").is_dir()) {
             return anc;
         }

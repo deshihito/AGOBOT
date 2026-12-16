@@ -2530,7 +2530,7 @@ pub async fn _pick_model() -> Option<String> {
         }
     }
     let mut ids = models.iter().filter(|m| __truthy(&(__get(&(**m), "id")))).map(|m| __str_of(&{ let __v = (__get(&(*m), "id")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })).collect::<Vec<_>>();
-    for model_id in ids {
+    for model_id in ids.iter().cloned() {
         if model_id.contains(_PREFERRED_MODEL_HINT) {
             return Some(model_id);
         }

@@ -6594,7 +6594,7 @@ impl ParseDeclarationTest {
     }
     pub fn test_rejects_non_declarations(&mut self) {
         let mut cases = vec!["おはよう".to_string(), "1ニョッキだと思う".to_string(), "1ニョッキしたい".to_string(), "あ1ニョッキ".to_string(), "ニョッキ".to_string(), "1".to_string(), "".to_string(), "100ニョッキ".to_string(), "ニョッキ1".to_string(), ("1 ニョッキ だ").to_string()];
-        for text in cases {
+        for text in cases.iter().cloned() {
             { let __v = match &(parse_declaration(text)) { Some(__pyv_3) => __XlatePyVal::Int((*(__pyv_3)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), Some(format!("{}", text))); } };
         }
         { let __v = match &(parse_declaration(())) { Some(__pyv_5) => __XlatePyVal::Int((*(__pyv_5)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
@@ -6879,7 +6879,7 @@ impl CpuTest {
                 s.start_round(t);
                 continue;
             }
-            for uid in s.due_cpu(t) {
+            for uid in s.due_cpu(t).iter().cloned() {
                 s.declare(uid, s.cpu_number(uid), t);
             }
             s.tick(t);

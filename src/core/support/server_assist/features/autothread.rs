@@ -1563,7 +1563,7 @@ pub async fn drain() {
 
 pub async fn shutdown(cog: &Value) {
     let mut tasks = __global__tasks().lock().unwrap().clone().iter().cloned().collect::<Vec<_>>();
-    for task in tasks {
+    for task in tasks.iter().cloned() {
         task.cancel();
     }
     if !(tasks).is_empty() {

@@ -3956,7 +3956,7 @@ impl PlaceView {
         __this.card_index = { let _ = (()); None };
         __this.rotation = { let _ = (()); None };
         let mut options = vec![];
-        for idx in game.available_cards() {
+        for idx in game.available_cards().iter().cloned() {
             let (mut _owner, mut words) = { let __seq = &({ let __v = &((game.pool).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (idx) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
             options.push(__XlateSelectOption::new(__xlate_slice_str(&words.join("、"), None, Some(100 as i64), None), format!("{}", idx), None, None, false));
         }

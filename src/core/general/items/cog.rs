@@ -4228,7 +4228,7 @@ pub fn _effect_rows(store: crate::core::general::items::items::ItemStore, user_i
     let mut now = __XlateDatetime::now(Some(crate::config::__data_JST()));
     let mut effect_labels = crate::core::general::items::items::__data_ITEM_DEFS().as_object().unwrap().values().filter(|definition| __truthy(&(__get(&(**definition), "effect")))).map(|definition| (__get(&(*definition), "effect"), ((*definition)).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())).collect::<std::collections::HashMap<_, _>>();
     let mut rows: Vec<PanelRow> = Vec::new();
-    for (effect_id, expires) in effects.iter() {
+    for (effect_id, expires) in effects.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         let mut remaining = f64::max(((0.0) as f64), ((((expires ) - (now)).total_seconds()) as f64));
         rows.push(PanelRow::new(__str_of(&(effect_labels.get(&effect_id).cloned().unwrap_or(serde_json::to_value(&(effect_id)).unwrap()))), format!("あと{}", crate::core::game::hub::prison::format_remaining(remaining)), "".to_string(), { None }));
     }
@@ -4400,7 +4400,7 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
         }
     } else {
         let mut inventory = (cog.store).as_ref().expect("NoneType has no attribute").inventory(format!("{}", user_id), { None });
-        for (item_id, count) in { let mut __v = inventory.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+        for (item_id, count) in { let mut __v = inventory.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             let mut definition = { let __v = (__get(&crate::core::general::items::items::__data_ITEM_DEFS(), &item_id)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
             let mut suffix = if action.as_str() == "sell" { format!("（売却 {} AGO）", __xlate_pyformat_value(&(definition).get("sell_price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sell_price"))).clone(), ",")) } else { "".to_string() };
             options.push(__XlateSelectOption::new(format!("{} ×{}{}", _item_name(item_id), count, suffix), item_id, None, None, false));
@@ -4951,7 +4951,7 @@ impl ItemsCog {
                 if coins > 0 {
                     lines.push(format!("コイン: **{} AGO**", __xlate_pyformat_i64(coins, ",")));
                 }
-                for (item_id, count) in { let mut __v = (result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v } {
+                for (item_id, count) in { let mut __v = (result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
                     lines.push(format!("・{} ×{}", _item_name(item_id), __str_of(&count)));
                 }
                 if { let _ = (balance); false } {

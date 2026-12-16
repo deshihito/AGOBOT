@@ -2880,7 +2880,7 @@ pub fn _authorized() -> bool {
     }
     let mut now = __xlate_monotonic();
     let __lock_5 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
-    for (old, expires) in __global__used_nonces().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+    for (old, expires) in __global__used_nonces().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
         if expires <= now {
             { let __k = old; if __global__used_nonces().lock().unwrap().clone().remove(&__k).is_none() { __xlate_raise("KeyError", format!("'{}'", __k)); } }
         }
@@ -3027,7 +3027,7 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
     }
     if status.is_none() {
         { let __r = if true { std::fs::create_dir_all(&directory) } else { std::fs::create_dir(&directory) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
-        for old in std::fs::read_dir(&directory).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>() {
+        for old in std::fs::read_dir(&directory).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned() {
             { let __missing_ok = true; match std::fs::remove_file(&old) { Ok(()) => (), Err(__e) if __missing_ok && __e.kind() == std::io::ErrorKind::NotFound => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
         }
         { let __k = video_id; let __v = "processing".to_string(); __global__status().lock().unwrap().insert(__k, __v); }
@@ -3046,7 +3046,7 @@ pub fn _cleanup_worker() {
         __xlate_time_sleep(60.0);
         let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
         let __lock_15 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
-        for (video_id, process) in __global__processes().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+        for (video_id, process) in __global__processes().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
             if now - __global__last_access().lock().unwrap().clone().get(&video_id).cloned().unwrap_or(((0) as f64)) <= ((__data_CACHE_TTL_SECONDS()) as f64) {
                 continue;
             }
@@ -3059,7 +3059,7 @@ pub fn _cleanup_worker() {
         }
         drop(__lock_15);
         if CACHE_DIR.exists() {
-            for directory in std::fs::read_dir(&CACHE_DIR).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>() {
+            for directory in std::fs::read_dir(&CACHE_DIR).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned() {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_17: Option<()> = None;

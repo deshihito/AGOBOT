@@ -1977,10 +1977,10 @@ impl GameLoopMixin {
         let mut role_check_view = RoleCheckView(game, self);
         role_check_view.__base.set_content(Some("ゲーム開始".to_string()), Some(format!("{}{}\n今回の役職内訳: {}\n下のボタンで自分の役職確認を行ってください。", SUCCESS, mentions, roles_list)));
         (crate::core::game::hub::game_panels::replace(channel, "party".to_string(), Vec::<serde_json::Value>::new(), HashMap::from([("view".to_string(), role_check_view)]))).await;
-        for p in game.players {
+        for p in game.players.iter().cloned() {
             let mut role = (game.roles).get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p.get("id").cloned().unwrap_or(serde_json::Value::Null)))).clone();
             if __xlate_value_compare("==", &role, &serde_json::to_value(&("リア充")).unwrap()) {
-                for pair in game.riacchu_pairs {
+                for pair in game.riacchu_pairs.iter().cloned() {
                     if __xlate_value_compare("in", &p.get("id").cloned().unwrap_or(serde_json::Value::Null), &pair) {
                         let mut other_id = if __xlate_value_compare("==", &{ let __v = &(pair); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, &p.get("id").cloned().unwrap_or(serde_json::Value::Null)) { { let __v = &(pair); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } } } else { { let __v = &(pair); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } } };
                         let mut other_m = channel.guild.get_member(other_id);
@@ -2142,7 +2142,7 @@ pub const _BOUNDARY_LABELS: &[(&str, &str)] = &[("roles_assigned", "役職を配
 
 pub async fn restore_jinrou_sessions(cog: crate::core::game::jinrou::entry::JinrouCog) {
     let mut entries = crate::core::game::hub::game_restore::session_entries("jinrou".to_string());
-    for (channel_id, entry) in entries.iter() {
+    for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         let mut restored: bool = false;
         {
             __xlate_install_exc_hook();
