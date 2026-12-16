@@ -2181,12 +2181,12 @@ pub fn cli_path() -> Option<String> {
     }
     let mut home = Path.home();
     let mut candidates: Vec<PathBuf> = Vec::<PathBuf>::new();
-    let mut npm_prefix = { let __v = (std::env::var(&"NPM_CONFIG_PREFIX").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (std::env::var(&"npm_config_prefix").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { format!("{}", __truediv((home as f64), (".npm-global" as f64))) } } } }.trim().to_string();
+    let mut npm_prefix = { let __v = (std::env::var(&"NPM_CONFIG_PREFIX").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (std::env::var(&"npm_config_prefix").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { format!("{}", __truediv(((home) as f64), ((".npm-global") as f64))) } } } }.trim().to_string();
     if !(npm_prefix).is_empty() {
-        candidates.push(__truediv((__truediv((std::path::PathBuf::from(npm_prefix).expanduser() as f64), ("bin" as f64)) as f64), ("omnirush" as f64)));
+        candidates.push(__truediv(((__truediv(((std::path::PathBuf::from(npm_prefix).expanduser()) as f64), (("bin") as f64))) as f64), (("omnirush") as f64)));
     }
     candidates.extend((std::path::PathBuf::from("/usr/local/bin/omnirush"), std::path::PathBuf::from("/usr/bin/omnirush")));
-    let mut nvm_root = __truediv((__truediv((__truediv((home as f64), (".nvm" as f64)) as f64), ("versions" as f64)) as f64), ("node" as f64));
+    let mut nvm_root = __truediv(((__truediv(((__truediv(((home) as f64), ((".nvm") as f64))) as f64), (("versions") as f64))) as f64), (("node") as f64));
     candidates.extend(nvm_root.glob("*/bin/omnirush"));
     for candidate in candidates {
         if (candidate.is_file() && os.access(candidate, os.X_OK)) {
@@ -2288,7 +2288,7 @@ pub async fn chat(model_id: String, mut prompt: String, reasoning_effort: Option
     if (node_executable).as_ref().is_some_and(|__x| !__x.is_empty()) {
         path_entries.push(std::path::PathBuf::from(node_executable.clone().unwrap()).parent().unwrap_or(std::path::Path::new("")).to_path_buf().to_string_lossy().into_owned());
     } else {
-        let mut nvm_node_root = __truediv((__truediv((__truediv((Path.home() as f64), (".nvm" as f64)) as f64), ("versions" as f64)) as f64), ("node" as f64));
+        let mut nvm_node_root = __truediv(((__truediv(((__truediv(((Path.home()) as f64), ((".nvm") as f64))) as f64), (("versions") as f64))) as f64), (("node") as f64));
         let mut nvm_nodes = nvm_node_root.glob("*/bin/node").into_iter().filter(|path| (path.is_file() && os.access(path, os.X_OK))).map(|path| path).collect::<Vec<_>>();
         if nvm_nodes {
             let mut newest_node = max(nvm_nodes);

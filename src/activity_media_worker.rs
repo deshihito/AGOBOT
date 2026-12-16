@@ -2833,7 +2833,7 @@ pub fn _authorized() -> bool {
         let mut __try_ret_2: Option<bool> = None;
         let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-            if (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - (((timestamp) as i64) as f64)).abs() > (SIGNATURE_TTL_SECONDS as f64) {
+            if (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - ((((timestamp) as i64)) as f64)).abs() > ((SIGNATURE_TTL_SECONDS) as f64) {
                 return Some(false);
             }
             None
@@ -2888,7 +2888,7 @@ pub fn _authorized() -> bool {
     if __global__used_nonces().lock().unwrap().clone().contains_key(&nonce) {
         return false;
     }
-    { let __k = nonce; let __v = now + (SIGNATURE_TTL_SECONDS as f64); __global__used_nonces().lock().unwrap().insert(__k, __v); }
+    { let __k = nonce; let __v = now + ((SIGNATURE_TTL_SECONDS) as f64); __global__used_nonces().lock().unwrap().insert(__k, __v); }
     drop(__lock_5);
     true
 }
@@ -2927,7 +2927,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                 }
             }
             threading.Thread().start();
-            let mut deadline = __xlate_monotonic() + (MANIFEST_WAIT_SECONDS as f64);
+            let mut deadline = __xlate_monotonic() + ((MANIFEST_WAIT_SECONDS) as f64);
             while (!(manifest.exists()) && process.poll().is_none() && __xlate_monotonic() < deadline) {
                 __xlate_time_sleep(0.25);
             }
@@ -3001,7 +3001,7 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
     let mut process = __global__processes().lock().unwrap().clone().get(&video_id).cloned();
     if __xlate_value_compare("==", &serde_json::to_value(&(status)).unwrap(), &serde_json::to_value(&("error")).unwrap()) {
         let (mut failed_at, mut detail) = __global__errors().lock().unwrap().clone().get(&video_id).cloned().unwrap_or((0.0, ("unknown error").to_string()));
-        if __xlate_monotonic() - failed_at < (ERROR_COOLDOWN_SECONDS as f64) {
+        if __xlate_monotonic() - failed_at < ((ERROR_COOLDOWN_SECONDS) as f64) {
             __xlate_raise("HlsFailed|RuntimeError|Exception", format!("{}", detail));
         }
         { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
@@ -3047,7 +3047,7 @@ pub fn _cleanup_worker() {
         let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
         let __lock_15 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
         for (video_id, process) in __global__processes().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
-            if now - __global__last_access().lock().unwrap().clone().get(&video_id).cloned().unwrap_or(((0) as f64)) <= (__data_CACHE_TTL_SECONDS() as f64) {
+            if now - __global__last_access().lock().unwrap().clone().get(&video_id).cloned().unwrap_or(((0) as f64)) <= ((__data_CACHE_TTL_SECONDS()) as f64) {
                 continue;
             }
             if process.poll().is_none() {

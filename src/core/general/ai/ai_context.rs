@@ -2759,7 +2759,7 @@ pub fn extract_urls(text: String) -> Vec<String> {
 pub fn _is_public_ip(value: String) -> bool {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (addr) escape into enclosing scope (core/general/ai/ai_context.py:130:4)
     let mut mapped = getattr(addr, "ipv4_mapped", ());
-    if mapped.is_some() {
+    if { let _ = (mapped); false } {
         let mut addr = mapped;
     }
     (addr.is_global && !(addr.is_multicast))

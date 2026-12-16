@@ -2874,7 +2874,7 @@ pub fn __global__BASE_CACHE() -> &'static std::sync::Mutex<()> {
 }
 
 pub fn _wood_base() -> __XlateImage {
-    if __global__BASE_CACHE().lock().unwrap().clone().is_some() {
+    if { let _ = (__global__BASE_CACHE().lock().unwrap().clone()); false } {
         return __global__BASE_CACHE().lock().unwrap().clone().copy();
     }
     let mut img = __XlateImage::new("RGB", (IMG_SIZE), (IMG_SIZE), __XlatePilColor::Tuple(vec![(238), (198), (130)]));
@@ -2883,7 +2883,7 @@ pub fn _wood_base() -> __XlateImage {
     let mut rng = __XlateRandom::new_seeded(20261106);
     // import math (mapped)
     for y in 0..IMG_SIZE {
-        let mut alpha = ((7.0 + 5.0 * (__truediv((y as f64), 23.0) as f64).sin() + (rng.randint(0, 4) as f64)) as i64);
+        let mut alpha = ((7.0 + 5.0 * (__truediv(((y) as f64), 23.0) as f64).sin() + ((rng.randint(0, 4)) as f64)) as i64);
         (odraw).line(&vec![((0), (y)), ((IMG_SIZE), (y))], __XlatePilColor::Tuple(vec![(122), (82), (30), (alpha)]));
     }
     for seam in (160..IMG_SIZE).step_by(160 as usize) {

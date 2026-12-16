@@ -2096,7 +2096,7 @@ pub fn build_support_actions(support_actions: Vec<Value>, actions_by_genre: &Val
         let mut genre = genre_by_value.get(&value).cloned().unwrap_or("".to_string());
         let (mut genre_label, mut genre_desc) = { let __seq = &(__get_or(&support_genres, &genre, serde_json::to_value(&(("".to_string(), "".to_string()))).unwrap())); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
         let mut kwargs: Value = serde_json::Value::Object(vec![(("description").to_string(), (genre_desc).clone())].into_iter().collect());
-        if __data_SUPPORT_AI_EXCLUDED_VALUES().contains(&value) {
+        if (value).as_str().is_some_and(|__s| __data_SUPPORT_AI_EXCLUDED_VALUES().contains(__s)) {
             kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
         }
         if value.startswith("assist_") {

@@ -636,7 +636,7 @@ impl RateLimiter {
         }
         if ((hits).len() as i64) >= self.limit {
             { let __v = 1; let __slot = self._strikes.get_mut(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
-            let mut length = f64::min(((self.cooldown * ((self._strikes).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone() as f64)) as f64), ((self.max_cooldown) as f64));
+            let mut length = f64::min(((self.cooldown * (((self._strikes).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()) as f64)) as f64), ((self.max_cooldown) as f64));
             self._until.insert(user_id, now + length);
             (hits).clear();
             return (false, length, true);

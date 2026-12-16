@@ -1267,7 +1267,7 @@ pub fn points_for(is_correct: bool, remaining_ratio: f64, streak_after: i64) -> 
     if !(is_correct) {
         return 0;
     }
-    let mut speed = ((f64::max(((0.0) as f64), ((f64::min(((1.0) as f64), ((remaining_ratio) as f64))) as f64)) * (SPEED_BONUS_MAX as f64)) as i64);
+    let mut speed = ((f64::max(((0.0) as f64), ((f64::min(((1.0) as f64), ((remaining_ratio) as f64))) as f64)) * ((SPEED_BONUS_MAX) as f64)) as i64);
     let mut streak_bonus = std::cmp::min(STREAK_BONUS_MAX, std::cmp::max(0, streak_after - 1) * STREAK_BONUS_PER);
     BASE_POINTS + speed + streak_bonus
 }

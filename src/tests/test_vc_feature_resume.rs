@@ -7082,8 +7082,8 @@ impl StoreTestCase {
 
 pub fn make_world(humans: bool) -> (__XlateNamespace, FakeGuild, FakeMember, FakeVoiceChannel, FakeTextChannel, FakeTextChannel) {
     let mut guild = FakeGuild::new(10);
-    let mut alice = FakeMember::new(110, "alice", false);
-    let mut members = if humans { vec![alice] } else { vec![FakeMember::new(1, "bot", true)] };
+    let mut alice = FakeMember::new(110, "alice".to_string(), false);
+    let mut members = if humans { vec![alice] } else { vec![FakeMember::new(1, "bot".to_string(), true)] };
     let mut voice = FakeVoiceChannel::new(serde_json::to_value(&(guild)).unwrap(), serde_json::to_value(&(910)).unwrap(), serde_json::to_value(&(members)).unwrap());
     guild.channels[voice.id] = serde_json::to_value(&(voice)).unwrap();
     guild.members[(alice.id) as usize] = serde_json::to_value(&(alice)).unwrap();

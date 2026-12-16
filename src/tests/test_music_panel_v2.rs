@@ -6806,7 +6806,7 @@ impl VoiceControlViewEmojiTest {
         let mut by_emoji = serde_json::Value::Object(vec![].into_iter().collect());
         for child in self._view().get_children() {
             let mut emoji = getattr(child, "emoji", ());
-            if emoji.is_some() {
+            if { let _ = (emoji); false } {
                 by_emoji[emoji.name] = serde_json::to_value(&(child)).unwrap();
             }
         }

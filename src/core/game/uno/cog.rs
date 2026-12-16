@@ -4291,7 +4291,7 @@ impl Uno {
     pub async fn finish_game(&self, channel_id: i64, winner_id: i64) {
         let mut channel = todo!("UNIMPLEMENTED: discord transport method .get_channel() is unsupported");
         let mut guild = getattr(channel, "guild", ());
-        if (__xlate_value_compare("in", &serde_json::to_value(&(channel_id)).unwrap(), &self.games) && guild.is_some()) {
+        if (__xlate_value_compare("in", &serde_json::to_value(&(channel_id)).unwrap(), &self.games) && { let _ = (guild); false }) {
             (crate::core::game::hub::party_ranking::shared().record_win(guild.id, winner_id, "uno".to_string())).await;
         }
         let mut body = format!("*** {} さんが手札をすべて使い切り、見事勝利しました！ ***", cached_display_name(self.bot, winner_id, ()));

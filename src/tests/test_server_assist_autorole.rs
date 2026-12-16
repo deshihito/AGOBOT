@@ -7042,11 +7042,11 @@ impl FakeGuild {
     pub fn new() -> Self {
         let mut __this = Self { id: 0i64, everyone: FakeRole::__xlate_placeholder(), normal: FakeRole::__xlate_placeholder(), managed: FakeRole::__xlate_placeholder(), high: FakeRole::__xlate_placeholder(), me: __XlateNamespace::new(Vec::new()), roles: None };
         __this.id = 1;
-        __this.everyone = FakeRole::new(1, "@everyone", 0, false, true);
-        __this.normal = FakeRole::new(10, "メンバー", 10, false, false);
-        __this.managed = FakeRole::new(11, "BOTロール", 11, true, false);
-        __this.high = FakeRole::new(12, "管理者", 1000, false, false);
-        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, false, false))).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]);
+        __this.everyone = FakeRole::new(1, "@everyone".to_string(), 0, false, true);
+        __this.normal = FakeRole::new(10, "メンバー".to_string(), 10, false, false);
+        __this.managed = FakeRole::new(11, "BOTロール".to_string(), 11, true, false);
+        __this.high = FakeRole::new(12, "管理者".to_string(), 1000, false, false);
+        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "AGOBOT".to_string(), 999, false, false))).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]);
         __this.roles = Some(serde_json::to_value(&(vec![__this.everyone, __this.normal, __this.managed, __this.high])).unwrap());
         __this
     }
@@ -7208,7 +7208,7 @@ impl AutoRoleSettingsTest {
         let mut view = crate::core::support::server_assist::features::autorole::build_view(&(serde_json::to_value(&(cog)).unwrap()), guild.id);
         let mut select = view.clone().get_children().iter().cloned().filter(|item| ({ let __t = &(item); (__t.is_ui_kind("Select")) })).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autorole.py:150:8)
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "user", 999, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "user".to_string(), 999, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
     }
@@ -7218,7 +7218,7 @@ impl AutoRoleSettingsTest {
         let mut view = crate::core::support::server_assist::features::autorole::build_view(&(serde_json::to_value(&(cog)).unwrap()), guild.id);
         let mut select = view.clone().get_children().iter().cloned().filter(|item| ({ let __t = &(item); (__t.is_ui_kind("Select")) })).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autorole.py:166:8)
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "user", 5, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "user".to_string(), 5, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
     }

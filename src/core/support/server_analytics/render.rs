@@ -1501,7 +1501,7 @@ pub fn __global__emoji_font_cache() -> &'static std::sync::Mutex<()> {
 }
 
 pub fn _emoji_font() -> Option<bool> {
-    if __global__emoji_font_cache().lock().unwrap().clone().is_none() {
+    if { let _ = (__global__emoji_font_cache().lock().unwrap().clone()); true } {
         *__global__emoji_font_cache().lock().unwrap() = false;
         // project import `core.support` resolved via crate::
         let mut path = crate::core::support::data_paths::repo_root().join("assets").join("fonts").join("NotoColorEmoji.ttf");
@@ -1667,7 +1667,7 @@ pub fn _draw_overview(data: OverviewImage) -> Vec<u8> {
 pub fn _draw_snapshot(draw: __XlateImageDraw, ov: crate::core::support::server_analytics::metrics::Overview, y: i64) -> i64 {
     let mut band_h = 108;
     _card_rect(draw, (MARGIN, y, BOARD_W - MARGIN, y + band_h), (255, 255, 255), 16, (221, 225, 233));
-    let mut stats = vec![("発言数".to_string(), fmt_int(ov.total_messages)), ("アクティブユーザー".to_string(), fmt_int(ov.active_users)), (("VC 時間").to_string(), format!("{} h", __xlate_pyformat_f64(__truediv((ov.voice_seconds as f64), 3600.0), ".1f"))), ("新規参加".to_string(), fmt_int(ov.new_members))];
+    let mut stats = vec![("発言数".to_string(), fmt_int(ov.total_messages)), ("アクティブユーザー".to_string(), fmt_int(ov.active_users)), (("VC 時間").to_string(), format!("{} h", __xlate_pyformat_f64(__truediv(((ov.voice_seconds) as f64), 3600.0), ".1f"))), ("新規参加".to_string(), fmt_int(ov.new_members))];
     let mut col_w = __floordiv(BOARD_W - MARGIN * 2, 4);
     let mut label_font = _font(23);
     let mut value_font = _font(42);
@@ -1697,8 +1697,8 @@ pub fn _draw_trend(draw: __XlateImageDraw, ov: crate::core::support::server_anal
     let mut n = ((values).len() as i64);
     let mut points = vec![];
     for (index, value) in values.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-        let mut x = (chart_x0 as f64) + (if n > 1 { __truediv((chart_w * index as f64), (std::cmp::max(1, n - 1) as f64)) } else { __truediv((chart_w as f64), 2.0) });
-        let mut yy = baseline - ((__truediv(((baseline - top) * value as f64), (peak as f64))) as i64);
+        let mut x = ((chart_x0) as f64) + (if n > 1 { __truediv(((chart_w * index) as f64), ((std::cmp::max(1, n - 1)) as f64)) } else { __truediv(((chart_w) as f64), 2.0) });
+        let mut yy = baseline - ((__truediv((((baseline - top) * value) as f64), ((peak) as f64))) as i64);
         points.push((x, yy));
     }
     if ((points).len() as i64) > 1 {
@@ -1818,7 +1818,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
         let mut row = if weekday < ((matrix).len() as i64) { __xlate_index(&(matrix), weekday as i64) } else { { let __seq = (vec![0]); let __n = ((24)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() } };
         for hour in 0..24 {
             let mut value = if hour < ((row).len() as i64) { __xlate_index(&(row), hour as i64) } else { 0 };
-            let mut ratio = if (peak != 0) { __truediv((value as f64), (peak as f64)) } else { 0.0 };
+            let mut ratio = if (peak != 0) { __truediv(((value) as f64), ((peak) as f64)) } else { 0.0 };
             let mut x0 = grid_x0 + hour * cell_w;
             todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         }

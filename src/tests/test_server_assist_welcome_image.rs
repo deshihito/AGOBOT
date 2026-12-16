@@ -8902,11 +8902,11 @@ impl WelcomeCardFontTest {
     }
     pub fn _restore_font_state(&mut self) {
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_server_assist_welcome_image.py:107:8)
-        { let __v = false; *crate::core::support::server_assist::features::welcome::__global__CARD_FONT_PATH().lock().unwrap() = __v; }
+        { let __v = serde_json::to_value(&(false)).unwrap(); *crate::core::support::server_assist::features::welcome::__global__CARD_FONT_PATH().lock().unwrap() = __v; }
     }
     pub fn _bundled_only(&mut self) {
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_server_assist_welcome_image.py:111:8)
-        { let __v = false; *crate::core::support::server_assist::features::welcome::__global__CARD_FONT_PATH().lock().unwrap() = __v; }
+        { let __v = serde_json::to_value(&(false)).unwrap(); *crate::core::support::server_assist::features::welcome::__global__CARD_FONT_PATH().lock().unwrap() = __v; }
     }
     pub fn test_bundled_candidates_exist(&mut self) {
         let mut bundled = { let __t = (crate::core::support::server_assist::features::welcome::__data__FONT_CANDIDATES()); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone()].into_iter() }.filter(|c| c.starts_with(&welcome._REPO_ROOT.to_string_lossy().into_owned())).map(|c| c).collect::<Vec<_>>();
@@ -8924,7 +8924,7 @@ impl WelcomeCardFontTest {
         __xlate_assert_true(__XlatePyVal::Bool((std::path::PathBuf::from(latin_only).is_file())), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((crate::core::support::server_assist::features::welcome::_font_covers_japanese(latin_only))), self.__base.long_message, None);
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_server_assist_welcome_image.py:132:8)
-        { let __v = false; *crate::core::support::server_assist::features::welcome::__global__CARD_FONT_PATH().lock().unwrap() = __v; }
+        { let __v = serde_json::to_value(&(false)).unwrap(); *crate::core::support::server_assist::features::welcome::__global__CARD_FONT_PATH().lock().unwrap() = __v; }
         let mut picked = crate::core::support::server_assist::features::welcome::_pick_card_font_path();
         __xlate_assert_eq(match &(picked) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null }, __xlate_py_builtin("str", vec![__xlate_py_binop("/", __XlatePyVal::Path((fonts_dir).display().to_string()), __XlatePyVal::Str(("MPLUSRounded1c-Regular.ttf").to_string()))]), self.__base.long_message, None);
     }

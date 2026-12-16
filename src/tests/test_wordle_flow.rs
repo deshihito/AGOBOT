@@ -5526,7 +5526,7 @@ impl WordleFlowTest {
         todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `g`")
     }
     pub async fn test_shared_win_records_ranking(&mut self) {
-        let mut before = __get_or(&__get_or(&crate::core::game::hub::party_ranking::shared().memory, (88, "wordle".to_string()), serde_json::Value::Object(vec![].into_iter().collect())), 2, serde_json::to_value(&(0)).unwrap());
+        let mut before = __get_or(&__get_or(&crate::core::game::hub::party_ranking::shared().memory, (88, "wordle".to_string()), serde_json::Value::Object(vec![].into_iter().collect())), &(2).to_string(), serde_json::to_value(&(0)).unwrap());
         let (mut g, mut task) = (self.start("shared".to_string())).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

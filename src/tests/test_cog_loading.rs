@@ -3052,7 +3052,7 @@ impl Drop for __XlatePatchGuard {
 // import discord.ext (subset mapped)
 
 pub fn _cog_modules() -> Vec<String> {
-    { let mut __v = std::fs::read_dir(&std::path::PathBuf::from(&ROOT).join(&"cogs").to_string_lossy().into_owned()).unwrap().filter_map(|__e| __e.ok()).map(|__e| __e.file_name().to_string_lossy().into_owned()).collect::<Vec<String>>().iter().cloned().filter(|name| (name.ends_with(&".py") && !(name.starts_with(&"__")))).map(|name| format!("cogs.{}", __xlate_slice_str(&name, None, Some(-3 as i64), None))).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }
+    { let mut __v = (std::fs::read_dir(&std::path::PathBuf::from(&ROOT).join(&"cogs").to_string_lossy().into_owned()).unwrap().filter_map(|__e| __e.ok()).map(|__e| __e.file_name().to_string_lossy().into_owned()).collect::<Vec<String>>().iter().cloned().filter(|name| (name.ends_with(&".py") && !(name.starts_with(&"__")))).map(|name| format!("cogs.{}", __xlate_slice_str(&name, None, Some(-3 as i64), None)))).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }
 }
 
 pub struct CogLoadingTest {

@@ -4035,7 +4035,7 @@ impl EscrowLedger {
     pub fn __xlate_placeholder() -> Self { Self { path: std::path::PathBuf::new(), data: serde_json::Value::Null } }
     pub fn new(path: Value) -> Self {
         let mut __this = Self { path: std::path::PathBuf::new(), data: serde_json::Value::Null };
-        __this.path = if __truthy(&(path)) { std::path::PathBuf::from(path) } else { escrow_path() };
+        __this.path = if __truthy(&(path)) { std::path::PathBuf::from((path).as_str().unwrap_or("")) } else { escrow_path() };
         __this.data = serde_json::Value::Object(vec![].into_iter().collect());
         {
             __xlate_install_exc_hook();
@@ -4225,7 +4225,7 @@ impl JoinView {
         let mut __this = Self::__xlate_placeholder();
         __this.cog = cog.clone();
         __this.game = game.clone();
-        let mut host = (__get(&game.players, game.host_id)).clone();
+        let mut host = (__get(&game.players, &(game.host_id).to_string())).clone();
         __this.__base = LobbyView::new(("じゃんけん 参加者募集").to_string(), host, 1, MAX_PLAYERS, format!("{}{}", format!("{}{}", format!("{} さんが募集中です。\n{}\n", __str_of(&if __truthy(&(host)) { host.get("mention").cloned().unwrap_or(serde_json::Value::Null) } else { serde_json::Value::String(("").to_string()) }), recruit_join_prompt(RECRUIT_SECONDS)), if (game.wager != 0) { format!("勝敗コイン: 1人 {} AGO（勝者へ配分）\n", game.wager) } else { "".to_string() }), "だれも来なければ Bot が相手をします。"), Some(((RECRUIT_SECONDS + 30) as f64)), _janken_join_hook(game), { None });
         __this
     }

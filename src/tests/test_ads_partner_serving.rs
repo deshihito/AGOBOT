@@ -4241,7 +4241,7 @@ impl AdsStateMixin {
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:70:8)
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:71:8)
         { let __v = vec![]; *crate::core::ads::__global__partner_creatives().lock().unwrap() = __v; }
-        { let __v = ads.time.monotonic(); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
+        { let __v = Some(ads.time.monotonic()); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         self.addCleanup(self._restore);
     }
     pub fn _restore(&self) {
@@ -4390,7 +4390,7 @@ impl DistributionTest {
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:70:8)
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:71:8)
         { let __v = vec![]; *crate::core::ads::__global__partner_creatives().lock().unwrap() = __v; }
-        { let __v = ads.time.monotonic(); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
+        { let __v = Some(ads.time.monotonic()); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         self.__base.cleanups.push(__XlateCleanup::Named("_restore".to_string()));
     }
     pub fn _restore(&mut self) {
@@ -4469,14 +4469,14 @@ impl RefreshTest {
     }
     pub async fn test_refresh_loads_filtered_partners(&mut self) {
         self.install_kv(&(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::new())).clone()), (("a2").to_string(), (record(HashMap::from([("status".to_string(), serde_json::Value::String(("pending").to_string()))]))).clone())].into_iter().collect())), &(serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("対象鯖")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), (), ());
-        { let __v = (); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         let mut loaded = (crate::core::ads::refresh_partner_ads(false)).await;
         __xlate_assert_eq(__XlatePyVal::Int(((((loaded).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(crate::core::ads::__global__partner_creatives().lock().unwrap().clone()), 0 as i64).text).to_string()), __XlatePyVal::Str(("みんなでゲームする鯖です").to_string()), self.__base.long_message, None);
     }
     pub async fn test_refresh_respects_ttl(&mut self) {
         let mut stores = self.install_kv(&(serde_json::Value::Object(vec![].into_iter().collect())), &(serde_json::Value::Object(vec![].into_iter().collect())), (), ());
-        { let __v = (); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         (crate::core::ads::refresh_partner_ads(false)).await;
         (crate::core::ads::refresh_partner_ads(false)).await;
         __xlate_assert_eq(__XlatePyVal::Int((((stores).get(&crate::core::ads::PARTNER_NAMESPACE).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", crate::core::ads::PARTNER_NAMESPACE))).clone().calls)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -4486,20 +4486,20 @@ impl RefreshTest {
     pub async fn test_refresh_failure_keeps_previous_cache(&mut self) {
         self.install_kv({ let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null }, RuntimeError("api down"), ());
         { let __v = vec![crate::core::ads::Creative::new("keep".to_string(), "keep".to_string(), "https://discord.gg/keep".to_string())]; *crate::core::ads::__global__partner_creatives().lock().unwrap() = __v; }
-        { let __v = (); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         let mut loaded = (crate::core::ads::refresh_partner_ads(false)).await;
         __xlate_assert_eq(__XlatePyVal::List((loaded.iter().map(|c| ((*c).text).clone()).collect::<Vec<_>>()).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("keep").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_refresh_failure_from_empty_cache_means_house_only(&mut self) {
         self.install_kv({ let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null }, (), RuntimeError("api down"));
-        { let __v = (); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         let mut loaded = (crate::core::ads::refresh_partner_ads(false)).await;
         __xlate_assert_eq(__XlatePyVal::List((loaded).iter().map(|__pyv_38| { let __pyo_39 = (__pyv_38); __XlatePyVal::Object(format!("{:?}", __pyo_39), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_39.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_39.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_39.url).to_string()))], vec!["Creative".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_in(match &(crate::core::ads::pick_creative()) { Some(__pyv_42) => { let __pyo_43 = (__pyv_42); __XlatePyVal::Object(format!("{:?}", __pyo_43), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_43.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_43.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_43.url).to_string()))], vec!["Creative".to_string()]) }, None => __XlatePyVal::Null }, __XlatePyVal::List((crate::core::ads::__data_CREATIVES()).iter().map(|__pyv_46| { let __pyo_47 = (__pyv_46); __XlatePyVal::Object(format!("{:?}", __pyo_47), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_47.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_47.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_47.url).to_string()))], vec!["Creative".to_string()]) }).collect()), self.__base.long_message, None);
     }
     pub async fn test_pick_schedules_background_refresh_when_stale(&mut self) {
         self.install_kv(&(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::new())).clone())].into_iter().collect())), &(serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("対象鯖")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), (), ());
-        { let __v = (); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         crate::core::ads::pick_creative();
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         __xlate_assert_eq(__XlatePyVal::Int(((((crate::core::ads::__global__partner_creatives().lock().unwrap().clone()).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -4510,7 +4510,7 @@ impl RefreshTest {
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:70:8)
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:71:8)
         { let __v = vec![]; *crate::core::ads::__global__partner_creatives().lock().unwrap() = __v; }
-        { let __v = ads.time.monotonic(); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
+        { let __v = Some(ads.time.monotonic()); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         self.__base.cleanups.push(__XlateCleanup::Named("_restore".to_string()));
     }
     pub fn _restore(&mut self) {

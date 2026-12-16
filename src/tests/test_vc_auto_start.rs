@@ -4978,7 +4978,7 @@ impl FakeMember {
         let __chain_27 = __chain_26.clone();
         self.name = __chain_27;
         self.display_name = __chain_26;
-        Self { id: user_id, bot, voice: (), display_name: String::new(), name: String::new() }
+        Self { id: user_id, bot, voice: (), name: String::new(), display_name: String::new() }
     }
 }
 

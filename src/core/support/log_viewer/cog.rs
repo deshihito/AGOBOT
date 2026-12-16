@@ -1361,7 +1361,7 @@ impl LogViewer {
     // UNIMPLEMENTED: decorator `@commands.check(is_log_allowed)` is unsupported by default (core/support/log_viewer/cog.py:28:4)
     pub async fn logs(&self, ctx: __XlateContext, line_count: i64, level: String) {
         let mut buffer = getattr(self.bot, "log_buffer", ());
-        if buffer.is_none() {
+        if { let _ = (buffer); true } {
             (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
             return;
         }

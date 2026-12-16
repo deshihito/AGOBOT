@@ -4768,8 +4768,8 @@ impl SpeechDetectorTest {
     }
     pub fn pcm_frame(amplitude: i64, frequency: i64) -> Vec<u8> {
         let mut rate = 48000;
-        let mut t = __truediv((np.arange(__floordiv(rate, 50)) as f64), (rate as f64));
-        let mut mono = amplitude * np.sin(2 * np.pi * frequency * t) + (amplitude as f64) * 0.25 * np.sin(2 * np.pi * frequency * 2 * t).astype(np.int16);
+        let mut t = __truediv(((np.arange(__floordiv(rate, 50))) as f64), ((rate) as f64));
+        let mut mono = amplitude * np.sin(2 * np.pi * frequency * t) + ((amplitude) as f64) * 0.25 * np.sin(2 * np.pi * frequency * 2 * t).astype(np.int16);
         np.column_stack((mono, mono)).ravel().tobytes()
     }
     pub fn test_silence_and_very_quiet_background_do_not_start_transcription(&mut self) {

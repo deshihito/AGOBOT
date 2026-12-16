@@ -7486,8 +7486,8 @@ impl FakeGuild {
         __this.name = "テストサーバー".to_string();
         __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]);
         __this.default_role = FakeRole::new(1);
-        __this.join = FakeChannel::new(10, "VCを作る", (), 0);
-        __this.temp = FakeChannel::new(20, "あおいのVC", vec![], 0);
+        __this.join = FakeChannel::new(10, "VCを作る".to_string(), (), 0);
+        __this.temp = FakeChannel::new(20, "あおいのVC".to_string(), vec![], 0);
         __this.channels = serde_json::to_value(&(serde_json::Value::Object(vec![((10).to_string(), serde_json::to_value(&(__this.join)).unwrap()), ((20).to_string(), serde_json::to_value(&(__this.temp)).unwrap())].into_iter().collect()))).unwrap();
         __this.voice_channels = Some(serde_json::to_value(&(vec![__this.join])).unwrap());
         __this.create_voice_channel = __XlateMock::new("AsyncMock");
@@ -7590,7 +7590,7 @@ impl TempVoiceSettingsTest {
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::tempvoice::reset_cache();
-        { let __v = KVStore::new("server_assist_tempvoice".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"tempvoice.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false); *crate::core::support::server_assist::features::tempvoice::__global__entries().lock().unwrap() = __v; }
+        { let __v = Some(KVStore::new("server_assist_tempvoice".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"tempvoice.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)); *crate::core::support::server_assist::features::tempvoice::__global__entries().lock().unwrap() = __v; }
     }
     pub fn test_feature_is_discovered(&mut self) {
         let mut keys = discover_features(true).iter().map(|feature| ((*feature).key).clone()).collect::<Vec<_>>();
@@ -7604,7 +7604,7 @@ impl TempVoiceSettingsTest {
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::server_assist::features::tempvoice::_claim_channel_edit(4242))), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((crate::core::support::server_assist::features::tempvoice::_claim_channel_edit(4242))), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::server_assist::features::tempvoice::_claim_channel_edit(777))), self.__base.long_message, None);
-        { let __k = 4242; let __v = vec![__xlate_monotonic() - (crate::core::support::server_assist::features::tempvoice::_CHANNEL_EDIT_WINDOW_SECONDS as f64) - 1.0]; crate::core::support::server_assist::features::tempvoice::__global__channel_edit_claims().lock().unwrap().insert(__k, __v); }
+        { let __k = 4242; let __v = vec![__xlate_monotonic() - ((crate::core::support::server_assist::features::tempvoice::_CHANNEL_EDIT_WINDOW_SECONDS) as f64) - 1.0]; crate::core::support::server_assist::features::tempvoice::__global__channel_edit_claims().lock().unwrap().insert(__k, __v); }
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::server_assist::features::tempvoice::_claim_channel_edit(4242))), self.__base.long_message, None);
     }
     pub fn test_defaults(&mut self) {

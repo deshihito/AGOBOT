@@ -1483,7 +1483,7 @@ impl RestoreMixin {
         if __truthy(&(__get(&snapshot, "text_channel_id"))) {
             notice_channel = self.bot.get_channel((snapshot).get("text_channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text_channel_id"))).clone());
         }
-        if notice_channel.is_none() {
+        if { let _ = (notice_channel); true } {
             notice_channel = target_channel;
         }
         if self.sessions.contains(&guild_id) {

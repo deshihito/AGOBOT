@@ -2068,7 +2068,7 @@ pub fn calc_total(hand: Vec<i64>) -> i64 {
 pub fn _reel_weights(kakuhen: bool, six_suppressed: bool, six_multiplier: f64) -> Vec<i64> {
     let mut six = if kakuhen { SLOT_WEIGHT_SIX_KAKUHEN } else { SLOT_WEIGHT_SIX_NORMAL };
     if six_suppressed {
-        six = std::cmp::max(1, (((six as f64) * six_multiplier) as i64));
+        six = std::cmp::max(1, ((((six) as f64) * six_multiplier) as i64));
     }
     (({ let __seq = (vec![SLOT_WEIGHT_OTHER]); let __n = ((6)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }).iter().cloned().chain((vec![six, SLOT_WEIGHT_SEVEN]).iter().cloned()).collect::<Vec<_>>()).iter().cloned().chain(({ let __seq = (vec![SLOT_WEIGHT_OTHER]); let __n = ((2)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }).iter().cloned()).collect::<Vec<_>>()
 }

@@ -3153,7 +3153,7 @@ pub fn __global__channel_edit_claims() -> &'static std::sync::Mutex<HashMap<i64,
 
 pub fn _claim_channel_edit(channel_id: i64) -> bool {
     let mut now = __xlate_monotonic();
-    let mut claims = __global__channel_edit_claims().lock().unwrap().clone().get(&channel_id).cloned().map(|__v| { let __src: Vec<f64> = (__v); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }).unwrap_or({ let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }).iter().filter(|ts| (__xlate_value_binop("-", &serde_json::to_value(&(now)).unwrap(), &(**ts))).as_f64().unwrap() < (_CHANNEL_EDIT_WINDOW_SECONDS as f64)).map(|ts| ((*ts)).clone()).collect::<Vec<_>>();
+    let mut claims = __global__channel_edit_claims().lock().unwrap().clone().get(&channel_id).cloned().map(|__v| { let __src: Vec<f64> = (__v); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }).unwrap_or({ let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }).iter().filter(|ts| (__xlate_value_binop("-", &serde_json::to_value(&(now)).unwrap(), &(**ts))).as_f64().unwrap() < ((_CHANNEL_EDIT_WINDOW_SECONDS) as f64)).map(|ts| ((*ts)).clone()).collect::<Vec<_>>();
     if ((claims).len() as i64) >= _CHANNEL_EDIT_MAX_PER_WINDOW {
         { let __k = channel_id; let __v = { let __src: Vec<Value> = (claims); __src.into_iter().map(|__x| (__x).as_f64().unwrap()).collect::<Vec<f64>>() }; __global__channel_edit_claims().lock().unwrap().insert(__k, __v); }
         return false;

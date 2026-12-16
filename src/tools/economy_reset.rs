@@ -4673,7 +4673,7 @@ pub fn _write_json(path: &PathBuf, payload: &Value) {
 
 pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
     let mut rows = users_io.fetch_all();
-    let mut pool_raw = _read_json(data_dir.join("economy_pool.json"));
+    let mut pool_raw = _read_json(&(data_dir.join("economy_pool.json")));
     let mut summary: Value = { let mut __dict_4 = serde_json::Map::new(); __dict_4.insert(("rows").to_string(), serde_json::to_value(&(rows)).unwrap()); for (__dk, __dv) in (summarize_users(rows)) { __dict_4.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } serde_json::Value::Object(__dict_4) };
     summary["pool"] = serde_json::to_value(&(if (pool_raw.is_object()) { Some(__xlate_val_to_i64(&{ let __v = (__get(&pool_raw, "pool")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })) } else { { let _ = (()); None } })).unwrap();
     summary["treasury"] = serde_json::to_value(&(if (pool_raw.is_object()) { Some(__xlate_val_to_i64(&{ let __v = (__get(&pool_raw, "treasury")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })) } else { { let _ = (()); None } })).unwrap();
@@ -4685,33 +4685,33 @@ pub fn apply_reset(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBuf, 
     let mut rows = users_io.fetch_all();
     let mut pool_path = data_dir.join("economy_pool.json");
     let mut gambling_path = data_dir.join("gambling.json");
-    let mut pool_raw = _read_json(pool_path);
+    let mut pool_raw = _read_json(&(pool_path));
     if is_reset_state(rows, &(pool_raw)) {
         return { let mut __dict_5 = serde_json::Map::new(); __dict_5.insert(("already_reset").to_string(), serde_json::to_value(&(true)).unwrap()); for (__dk, __dv) in (summarize_users(rows)) { __dict_5.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } __dict_5.insert(("pool").to_string(), serde_json::to_value(&(RESET_POOL)).unwrap()); serde_json::Value::Object(__dict_5) };
     }
     { let __r = if true { std::fs::create_dir_all(backup_dir) } else { std::fs::create_dir(backup_dir) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
-    _write_json(backup_dir.join("users.json"), &(serde_json::to_value(&(rows)).unwrap()));
+    _write_json(&(backup_dir.join("users.json")), &(serde_json::to_value(&(rows)).unwrap()));
     for name in { let __t = (("economy_pool.json".to_string(), "gambling.json".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
         let mut source = data_dir.join(&name);
         if source.exists() {
-            { let __d = std::fs::read(source).unwrap(); let __n = __d.len() as i64; std::fs::write(backup_dir.join(&name), &__d).unwrap(); __n };
+            { let __d = std::fs::read(&source).unwrap(); let __n = __d.len() as i64; std::fs::write(&backup_dir.join(&name), &__d).unwrap(); __n };
         }
     }
-    _write_json(backup_dir.join("meta.json"), &(serde_json::Value::Object(vec![(("created_at").to_string(), serde_json::to_value(&(__XlateDatetime::now(None).isoformat_sep_timespec("T", "seconds"))).unwrap()), (("users").to_string(), serde_json::to_value(&(((rows).len() as i64))).unwrap()), (("reset_balance").to_string(), serde_json::to_value(&(RESET_BALANCE)).unwrap()), (("reset_pool").to_string(), serde_json::to_value(&(RESET_POOL)).unwrap())].into_iter().collect())));
+    _write_json(&(backup_dir.join("meta.json")), &(serde_json::Value::Object(vec![(("created_at").to_string(), serde_json::to_value(&(__XlateDatetime::now(None).isoformat_sep_timespec("T", "seconds"))).unwrap()), (("users").to_string(), serde_json::to_value(&(((rows).len() as i64))).unwrap()), (("reset_balance").to_string(), serde_json::to_value(&(RESET_BALANCE)).unwrap()), (("reset_pool").to_string(), serde_json::to_value(&(RESET_POOL)).unwrap())].into_iter().collect())));
     for row in rows {
         users_io.set_balance(__str_of(&(row).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()), RESET_BALANCE, 0);
     }
-    _write_json(pool_path, &(reset_pool_state(today)));
-    let mut gambling_raw = _read_json(gambling_path);
+    _write_json(&(pool_path), &(reset_pool_state(today)));
+    let mut gambling_raw = _read_json(&(gambling_path));
     if (gambling_raw.is_object()) {
-        _write_json(gambling_path, &(clear_gambling_sessions(&(gambling_raw))));
+        _write_json(&(gambling_path), &(clear_gambling_sessions(&(gambling_raw))));
     }
     let mut after = users_io.fetch_all();
     { let mut __dict_6 = serde_json::Map::new(); __dict_6.insert(("already_reset").to_string(), serde_json::to_value(&(false)).unwrap()); __dict_6.insert(("backup_dir").to_string(), serde_json::to_value(&(backup_dir.to_string_lossy().into_owned())).unwrap()); for (__dk, __dv) in (summarize_users(after)) { __dict_6.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } __dict_6.insert(("pool").to_string(), serde_json::to_value(&(RESET_POOL)).unwrap()); __dict_6.insert(("treasury").to_string(), serde_json::to_value(&(0)).unwrap()); serde_json::Value::Object(__dict_6) }
 }
 
 pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBuf) -> Value {
-    let mut rows = _read_json(backup_dir.join("users.json"));
+    let mut rows = _read_json(&(backup_dir.join("users.json")));
     if !((rows.is_array())) {
         __xlate_raise("ValueError", format!("{}", format!("バックアップの users.json が読めません: {}", backup_dir.display())));
     }
@@ -4723,11 +4723,11 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
         if source.exists() {
             let mut target = data_dir.join(&name);
             { let __r = if true { std::fs::create_dir_all(&target.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) } else { std::fs::create_dir(&target.parent().unwrap_or(std::path::Path::new("")).to_path_buf()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
-            { let __d = std::fs::read(source).unwrap(); let __n = __d.len() as i64; std::fs::write(target, &__d).unwrap(); __n };
+            { let __d = std::fs::read(&source).unwrap(); let __n = __d.len() as i64; std::fs::write(&target, &__d).unwrap(); __n };
         }
     }
     let mut after = users_io.fetch_all();
-    let mut pool_raw = _read_json(data_dir.join("economy_pool.json"));
+    let mut pool_raw = _read_json(&(data_dir.join("economy_pool.json")));
     { let mut __dict_7 = serde_json::Map::new(); for (__dk, __dv) in (summarize_users(after)) { __dict_7.insert(__dk.clone(), serde_json::to_value(&(__dv)).unwrap()); } __dict_7.insert(("pool").to_string(), serde_json::to_value(&(if (pool_raw.is_object()) { serde_json::to_value(&(__xlate_val_to_i64(&{ let __v = (__get(&pool_raw, "pool")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()); serde_json::Value::Object(__dict_7) }
 }
 
@@ -4768,7 +4768,7 @@ pub fn __py_main(argv: Option<Vec<String>>, users_io: Option<UsersIO>, data_dir:
         println!("{}", "既にリセット後の状態です（冪等ガード）。何も書きませんでした。");
         return 0;
     }
-    let mut backup_dir = ((args.clone().get_opt_path("backup_dir")).as_ref().is_some_and(|__x| true) || __truediv((__truediv((Path.home() as f64), ("BOT-backups" as f64)) as f64), (format!("economy-reset-{}", __XlateDatetime::now(None).strftime(&"%Y%m%d-%H%M%S")) as f64)));
+    let mut backup_dir = ((args.clone().get_opt_path("backup_dir")).as_ref().is_some_and(|__x| true) || __truediv(((__truediv(((Path.home()) as f64), (("BOT-backups") as f64))) as f64), ((format!("economy-reset-{}", __XlateDatetime::now(None).strftime(&"%Y%m%d-%H%M%S"))) as f64)));
     let mut result = apply_reset(io, &(data), backup_dir, __XlateDatetime::now(None).date().isoformat());
     println!();
     println!("バックアップ: {}", __str_of(&(result).get("backup_dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "backup_dir"))).clone()));

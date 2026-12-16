@@ -99,7 +99,7 @@ pub fn __global__cache() -> &'static std::sync::Mutex<()> {
 }
 
 pub fn load_hrtf_tables() {
-    if __global__cache().lock().unwrap().clone().is_some() {
+    if { let _ = (__global__cache().lock().unwrap().clone()); false } {
         { let _ = { let __v = (__global__cache().lock().unwrap().clone()).clone(); if { let _ = (__v); false } { __v } else { () } }; return; }
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_cache) escape into enclosing scope (core/vc/music/hrtf.py:34:4)

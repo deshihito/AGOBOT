@@ -2754,7 +2754,7 @@ pub fn __global__MIQ_EMOJI_PATH_CACHE() -> &'static std::sync::Mutex<()> {
 }
 
 pub fn _miq_emoji_font_path() -> Option<String> {
-    if __global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone().is_some() {
+    if { let _ = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()); false } {
         return { let _ = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()); None };
     }
     *__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap() = "";
@@ -2951,7 +2951,7 @@ pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
             if !((bbox).as_ref().is_some_and(|__x| true)) {
                 return Some(((size) as f64));
             }
-            return Some(((__truediv((size * ((bbox.clone().unwrap()).2 - (bbox.clone().unwrap()).0) as f64), ((bbox.clone().unwrap()).3 - (bbox.clone().unwrap()).1 as f64))) as f64));
+            return Some(((__truediv(((size * ((bbox.clone().unwrap()).2 - (bbox.clone().unwrap()).0)) as f64), (((bbox.clone().unwrap()).3 - (bbox.clone().unwrap()).1) as f64))) as f64));
             None
         }));
         match __try_res_33 {
@@ -3146,7 +3146,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
     }
     let mut user_font = _miq_load_font(font_path, 22);
     let mut wm_font = _miq_load_font(font_path, 20);
-    let (mut name_lh, mut user_lh, mut gap) = ((((name_size as f64) * 1.4) as i64), 32, 26);
+    let (mut name_lh, mut user_lh, mut gap) = (((((name_size) as f64) * 1.4) as i64), 32, 26);
     let mut block_h = ((lines).len() as i64) * lh + gap + name_lh + (if !(shown_user).is_empty() { user_lh } else { 0 });
     let mut y = std::cmp::max(24, __floordiv(H - block_h, 2));
     let mut sw = if bold { std::cmp::max(1, __floordiv(size, 36)) } else { 0 };
@@ -3177,7 +3177,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
         mask = __XlateImage::new("L", (H), (H), __XlatePilColor::Int(0));
         let mut md = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
         for x in 0..H {
-            let mut t = __truediv((x as f64), (H - 1 as f64));
+            let mut t = __truediv(((x) as f64), ((H - 1) as f64));
             let mut a = if t <= 0.32 { 255 } else { ((255.0 * __pypow_f64(f64::max(((0.0) as f64), ((1.0 - __truediv(t - 0.32, 0.68)) as f64)), 1.15)) as i64) };
             let mut px = if flip { H - 1 - x } else { x };
             (md).line(&vec![((px), (0)), ((px), (H))], __XlatePilColor::Int(a));

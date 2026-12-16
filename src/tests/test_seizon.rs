@@ -6501,12 +6501,12 @@ impl TransientErrorTests {
         __xlate_assert_true(__XlatePyVal::Bool((_is_transient_error(_ApiUnavailableError::new("db pool")))), self.__base.long_message, None);
     }
     pub fn test_gateway_html_error(&mut self) {
-        let mut exc = _HtmlError::new("<html><title>cloudflare</title> 400 Bad Request</html>", ());
+        let mut exc = _HtmlError::new(("<html><title>cloudflare</title> 400 Bad Request</html>").to_string(), ());
         __xlate_assert_true(__XlatePyVal::Bool((_is_gateway_html_error(exc))), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((_is_transient_error(exc))), self.__base.long_message, None);
     }
     pub fn test_gateway_html_in_details(&mut self) {
-        let mut exc = _HtmlError::new("JSON could not be generated", "<html>error</html>");
+        let mut exc = _HtmlError::new(("JSON could not be generated").to_string(), "<html>error</html>".to_string());
         __xlate_assert_true(__XlatePyVal::Bool((_is_gateway_html_error(exc))), self.__base.long_message, None);
     }
     pub fn test_plain_error_is_not_gateway_html(&mut self) {

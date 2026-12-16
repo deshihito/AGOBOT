@@ -6491,14 +6491,14 @@ impl PagingMachineryTest {
     pub fn test_panel_pager_buttons(&mut self) {
         let mut panel = GeneralPanel::new((), PagingMachineryTest::GENRE, false, (), (), ());
         let mut buttons = _buttons(panel);
-        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get("panel:general:action_prev").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_prev"))).clone().get_disabled())), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool(((buttons).get("panel:general:action_next").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_next"))).clone().get_disabled())), self.__base.long_message, None);
-        __xlate_assert_eq(match &((buttons).get("panel:general:action_indicator").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_indicator"))).clone().get_label()) { Some(__pyv_74) => __XlatePyVal::Str((__pyv_74).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1 / 2ページ").to_string()), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get(&Some("panel:general:action_prev".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_prev"))).clone().get_disabled())), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool(((buttons).get(&Some("panel:general:action_next".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_next"))).clone().get_disabled())), self.__base.long_message, None);
+        __xlate_assert_eq(match &((buttons).get(&Some("panel:general:action_indicator".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_indicator"))).clone().get_label()) { Some(__pyv_74) => __XlatePyVal::Str((__pyv_74).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1 / 2ページ").to_string()), self.__base.long_message, None);
         panel.action_page = 1;
         panel.refresh();
         buttons = _buttons(panel);
-        __xlate_assert_false(__XlatePyVal::Bool(((buttons).get("panel:general:action_prev").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_prev"))).clone().get_disabled())), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get("panel:general:action_next").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_next"))).clone().get_disabled())), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool(((buttons).get(&Some("panel:general:action_prev".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_prev"))).clone().get_disabled())), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool(((buttons).get(&Some("panel:general:action_next".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:general:action_next"))).clone().get_disabled())), self.__base.long_message, None);
     }
     pub fn test_saved_action_opens_its_page(&mut self) {
         let mut panel = GeneralPanel::new((), (), true, serde_json::Value::Object(vec![(("action").to_string(), (serde_json::Value::Object(vec![(("genre").to_string(), serde_json::to_value(&(PagingMachineryTest::GENRE)).unwrap()), (("value").to_string(), serde_json::to_value(&("v30")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), (), ());

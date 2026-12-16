@@ -8161,7 +8161,7 @@ impl TokenTest {
         let _ = __xlate_check_raises(__ut_res_13, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_expired_token_has_past_exp(&mut self) {
-        let mut past = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - (crate::core::general::fast_html::__data_FAST_HTML_TTL_SECONDS() as f64) - 60.0;
+        let mut past = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - ((crate::core::general::fast_html::__data_FAST_HTML_TTL_SECONDS()) as f64) - 60.0;
         let (mut token, mut expires_at) = (create_fast_html_token(__data_CDN_URL().clone(), Some(past))).expect("cannot unpack NoneType");
         __xlate_assert_cmp(__XlatePyVal::Int(((expires_at)) as i128), __XlatePyVal::Float((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64())), "less", self.__base.long_message, None);
         let mut payload = _verify_token(token, vec![116u8, 101u8, 115u8, 116u8, 45u8, 107u8, 101u8, 121u8]);

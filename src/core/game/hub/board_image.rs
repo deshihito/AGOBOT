@@ -2659,7 +2659,7 @@ pub fn render_wirecut_board(players: Vec<Value>, remaining: i64, fuse_left: i64,
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut label_font = _font(19);
     let mut pos_font = _font(std::cmp::max(11, __floordiv(tile, 4)));
-    let mut main_font = _font((((tile as f64) * 0.44) as i64));
+    let mut main_font = _font(((((tile) as f64) * 0.44) as i64));
     let mut sub_font = _font(std::cmp::max(11, __floordiv(tile, 4)));
     let mut y = PAD + title_h;
     for player in players {
@@ -2760,7 +2760,7 @@ pub fn _draw_star(draw: __XlateImageDraw, cx: &Value, cy: &Value, r: f64, color:
     // import math (mapped)
     let mut pts = vec![];
     for i in 0..10 {
-        let mut ang = __truediv(-std::f64::consts::PI, 2.0) + __truediv((i as f64) * std::f64::consts::PI, 5.0);
+        let mut ang = __truediv(-std::f64::consts::PI, 2.0) + __truediv(((i) as f64) * std::f64::consts::PI, 5.0);
         let mut rad = if __pymod(i, 2) == 0 { r } else { r * 0.45 };
         pts.push(((__xlate_value_binop("+", &(cx).clone(), &serde_json::to_value(&(rad * (ang as f64).cos())).unwrap())).as_f64().unwrap(), (__xlate_value_binop("+", &(cy).clone(), &serde_json::to_value(&(rad * (ang as f64).sin())).unwrap())).as_f64().unwrap()));
     }
@@ -2779,7 +2779,7 @@ pub fn _draw_star(draw: __XlateImageDraw, cx: &Value, cy: &Value, r: f64, color:
 
 pub fn render_card_pile(count: i64, label: Option<String>, card_w: i64) -> Vec<u8> {
     let mut w = card_w;
-    let mut h = ((__truediv((w * CARD_H as f64), (CARD_W as f64))) as i64);
+    let mut h = ((__truediv(((w * CARD_H) as f64), ((CARD_W) as f64))) as i64);
     let mut fan = 14;
     let mut width = w + fan * 2 + 190 + PAD * 2;
     let mut height = h + fan + PAD * 2;
@@ -2866,7 +2866,7 @@ pub fn __data__HANA_MOTIFS() -> &'static Value {
 // UNIMPLEMENTED: function `_paint_hanafuda` has unannotated parameter(s): x, w, h, card_id (core/game/hub/board_image.py:1302:0)
 
 pub fn hanafuda_size(card_w: i64) -> (i64, i64) {
-    (card_w, ((__truediv((card_w * HANA_H as f64), (HANA_W as f64))) as i64))
+    (card_w, ((__truediv(((card_w * HANA_H) as f64), ((HANA_W) as f64))) as i64))
 }
 
 pub fn render_hanafuda(card_id: Option<i64>, card_w: i64) -> Vec<u8> {
@@ -3094,7 +3094,7 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
         for kind in { let __v = (__get_or(&row, "flipped", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             if __xlate_value_compare("==", &kind, &serde_json::to_value(&("star")).unwrap()) {
                 todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-                _draw_star(draw, &(serde_json::to_value(&(x + __floordiv(disc, 2))).unwrap()), &(serde_json::to_value(&(cy)).unwrap()), (disc as f64) * 0.3, (120, 84, 8));
+                _draw_star(draw, &(serde_json::to_value(&(x + __floordiv(disc, 2))).unwrap()), &(serde_json::to_value(&(cy)).unwrap()), ((disc) as f64) * 0.3, (120, 84, 8));
             } else {
                 todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
                 todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");

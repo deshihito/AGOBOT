@@ -1323,7 +1323,7 @@ impl _Query {
         }
         for __row_0 in self.contains_filters {
             let (column, expected) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
-            let mut value = (__get(&row, column)).clone();
+            let mut value = (__get(&row, (column).as_str().unwrap_or(""))).clone();
             if !((value.is_object())) {
                 return false;
             }
@@ -1421,7 +1421,7 @@ impl FakeKVSupabase {
 }
 
 pub fn missing_table_error() -> APIError {
-    APIError::new("Could not find the table 'public.bot_kv' in the schema cache", "PGRST205")
+    APIError::new(("Could not find the table 'public.bot_kv' in the schema cache").to_string(), "PGRST205".to_string())
 }
 
 fn main() {}

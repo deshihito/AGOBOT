@@ -1846,7 +1846,7 @@ pub fn check(settings: &Value, action_id: String, guild_id: i64, user_id: i64, m
 pub fn format_retry_after(seconds: f64) -> String {
     let mut total = std::cmp::max(1, ((seconds as f64).ceil() as i64));
     if total >= 60 {
-        return format!("約{}分", ((__truediv((total as f64), 60.0) as f64).ceil() as i64));
+        return format!("約{}分", ((__truediv(((total) as f64), 60.0) as f64).ceil() as i64));
     }
     format!("約{}秒", total)
 }

@@ -1438,25 +1438,25 @@ pub fn _clean_weather_text(text: String) -> String {
 pub fn draw_weather_icon(draw: __XlateImageDraw, kind: String, cx: i64, cy: i64, size: i64) {
     let mut r = __floordiv(size, 2);
     if kind.as_str() == "sunny" {
-        _draw_sun(draw, cx, cy, (((r as f64) * 0.52) as i64));
+        _draw_sun(draw, cx, cy, ((((r) as f64) * 0.52) as i64));
     } else if kind.as_str() == "cloudy" {
-        _draw_cloud(draw, cx, cy + (((r as f64) * 0.08) as i64), (((r as f64) * 0.95) as i64), (((r as f64) * 0.52) as i64));
+        _draw_cloud(draw, cx, cy + ((((r) as f64) * 0.08) as i64), ((((r) as f64) * 0.95) as i64), ((((r) as f64) * 0.52) as i64));
     } else if kind.as_str() == "rain" {
-        _draw_cloud(draw, cx, cy - (((r as f64) * 0.28) as i64), (((r as f64) * 0.9) as i64), (((r as f64) * 0.46) as i64));
+        _draw_cloud(draw, cx, cy - ((((r) as f64) * 0.28) as i64), ((((r) as f64) * 0.9) as i64), ((((r) as f64) * 0.46) as i64));
         let mut drop = std::cmp::max(3, __floordiv(size, 16));
         for dx in { let __t = ((-0.42, 0.0, 0.42)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            let mut x = cx + (((r as f64) * dx) as i64);
+            let mut x = cx + ((((r) as f64) * dx) as i64);
             for dy in { let __t = ((0.28, 0.62)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-                let mut y = cy + (((r as f64) * dy) as i64);
+                let mut y = cy + ((((r) as f64) * dy) as i64);
                 todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
             }
         }
     } else if kind.as_str() == "snow" {
-        _draw_cloud(draw, cx, cy - (((r as f64) * 0.28) as i64), (((r as f64) * 0.9) as i64), (((r as f64) * 0.46) as i64));
+        _draw_cloud(draw, cx, cy - ((((r) as f64) * 0.28) as i64), ((((r) as f64) * 0.9) as i64), ((((r) as f64) * 0.46) as i64));
         let mut flake = std::cmp::max(3, __floordiv(size, 15));
         for dx in { let __t = ((-0.42, 0.0, 0.42)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            let mut x = cx + (((r as f64) * dx) as i64);
-            let mut y = cy + (((r as f64) * 0.48) as i64);
+            let mut x = cx + ((((r) as f64) * dx) as i64);
+            let mut y = cy + ((((r) as f64) * 0.48) as i64);
             todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
         }
@@ -1470,10 +1470,10 @@ pub fn _draw_sun(draw: __XlateImageDraw, cx: i64, cy: i64, r: i64) {
     // import math (mapped)
     for angle in (0..360).step_by(45 as usize) {
         let mut rad = (angle as f64).to_radians();
-        let mut x1 = cx + ((((r + 4 as f64)) * (rad as f64).cos()) as i64);
-        let mut y1 = cy + ((((r + 4 as f64)) * (rad as f64).sin()) as i64);
-        let mut x2 = cx + ((((r + 13 as f64)) * (rad as f64).cos()) as i64);
-        let mut y2 = cy + ((((r + 13 as f64)) * (rad as f64).sin()) as i64);
+        let mut x1 = cx + (((((r + 4) as f64)) * (rad as f64).cos()) as i64);
+        let mut y1 = cy + (((((r + 4) as f64)) * (rad as f64).sin()) as i64);
+        let mut x2 = cx + (((((r + 13) as f64)) * (rad as f64).cos()) as i64);
+        let mut y2 = cy + (((((r + 13) as f64)) * (rad as f64).sin()) as i64);
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");

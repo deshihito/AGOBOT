@@ -4337,14 +4337,14 @@ pub fn score(mut guess: String, mut answer: String) -> Vec<Value> {
     let mut left = serde_json::Value::Object(vec![].into_iter().collect());
     for (i, (g, a)) in guess.chars().map(|__c| __c.to_string()).zip(answer.chars().map(|__c| __c.to_string())).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         if g == a {
-            result[i as usize] = __data_GREEN();
+            result[i as usize] = __data_GREEN().clone();
         } else {
             left[a] = serde_json::to_value(&(__xlate_value_binop("+", &__get_or(&left, a, serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(1)).unwrap()))).unwrap();
         }
     }
     for (i, g) in guess.chars().map(|__c| __c.to_string()).enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         if (__xlate_index(&(result), i as i64) != __data_GREEN() && __xlate_value_compare(">", &__get_or(&left, &g, serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(0)).unwrap())) {
-            result[i as usize] = __data_YELLOW();
+            result[i as usize] = __data_YELLOW().clone();
             { let __v = 1; let __slot = &mut left[g]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur - __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur - (__v as f64)); } }
         }
     }

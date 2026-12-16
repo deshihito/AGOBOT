@@ -1848,7 +1848,7 @@ impl OwnerPromptView {
         "時間切れのため実行しませんでした。".to_string()
     }
     pub async fn on_timeout(&self) {
-        if (self.finished || self.message.is_none()) {
+        if (self.finished || { let _ = (self.message); true }) {
             return;
         }
         self._disable_all();

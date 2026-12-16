@@ -1930,7 +1930,7 @@ pub fn __global__shared() -> &'static std::sync::Mutex<()> {
 }
 
 pub fn shared() -> PartyRanking {
-    if __global__shared().lock().unwrap().clone().is_none() {
+    if { let _ = (__global__shared().lock().unwrap().clone()); true } {
         *__global__shared().lock().unwrap() = PartyRanking::new(serde_json::to_value(&(__data__MISSING())).unwrap(), 5.0);
     }
     __global__shared().lock().unwrap().clone()

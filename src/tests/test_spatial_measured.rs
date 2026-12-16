@@ -7054,7 +7054,7 @@ impl RotationCoherenceTest {
         let mut seen = vec![];
         for _ in 0..600 {
             src.read();
-            let mut angles = src._last_band_angles.iter().map(|a| __pymod_f64((*a), (2 * _math.pi as f64))).collect::<Vec<_>>();
+            let mut angles = src._last_band_angles.iter().map(|a| __pymod_f64((*a), ((2 * _math.pi) as f64))).collect::<Vec<_>>();
             let mut pts = { let mut __v = angles.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
             let mut gaps = (0..((pts).len() as i64) - 1).collect::<Vec<i64>>().iter().map(|i| __xlate_index(&(pts), (*i) + 1 as i64) - __xlate_index(&(pts), (*i) as i64)).collect::<Vec<_>>();
             gaps.push(__xlate_index(&(pts), 0 as i64) + 2 * _math.pi - __xlate_index(&(pts), -1 as i64));

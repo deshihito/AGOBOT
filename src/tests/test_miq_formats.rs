@@ -10047,7 +10047,7 @@ impl MiqFormatPrefsTest {
         self._orig_data = crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap().clone();
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         g.MIQ_FILE = std::path::PathBuf::from(self._tmp.name()).join("miq.json");
-        { let __v = (); *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
     }
     pub fn tearDown(&mut self) {
         g.MIQ_FILE = self._orig_file;
@@ -10060,14 +10060,14 @@ impl MiqFormatPrefsTest {
     }
     pub fn test_invalid_format_falls_back_to_default(&mut self) {
         { let __s = &serde_json::to_string(&serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("222").to_string(), (serde_json::Value::Object(vec![(("format").to_string(), serde_json::to_value(&("bogus-format")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).unwrap(); std::fs::write(&g.MIQ_FILE, __s).unwrap(); __s.chars().count() as i64 };
-        { let __v = (); *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::general::miq::miq::miq_get_prefs(222))), __XlatePyVal::Str(("format").to_string())), __XlatePyVal::Str(("random").to_string()), self.__base.long_message, None);
     }
     pub fn test_format_roundtrip(&mut self) {
         let mut prefs = crate::core::general::miq::miq::miq_get_prefs(333);
         prefs["format"] = serde_json::to_value(&("line")).unwrap();
         __xlate_assert_true(__XlatePyVal::Bool((__xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(333, &(prefs))))), self.__base.long_message, None);
-        { let __v = (); *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::general::miq::miq::miq_get_prefs(333))), __XlatePyVal::Str(("format").to_string())), __XlatePyVal::Str(("line").to_string()), self.__base.long_message, None);
     }
     pub fn test_each_format_roundtrips(&mut self) {
@@ -10075,7 +10075,7 @@ impl MiqFormatPrefsTest {
             let mut prefs = crate::core::general::miq::miq::miq_get_prefs(400 + i);
             prefs["format"] = serde_json::to_value(&(fmt)).unwrap();
             __xlate_assert_true(__XlatePyVal::Bool((__xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(400 + i, &(prefs))))), self.__base.long_message, None);
-            { let __v = (); *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
+            { let __v = None; *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::general::miq::miq::miq_get_prefs(400 + i))), __XlatePyVal::Str(("format").to_string())), __XlatePyVal::Str((fmt).to_string()), self.__base.long_message, None);
         }
     }
@@ -10611,7 +10611,7 @@ impl MiqAgoOverlayTest {
     }
     pub fn setUp(&mut self) {
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
-        { let __v = (); *crate::core::general::miq::miq_line::__global__MIQ_AGO_CACHE().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::general::miq::miq_line::__global__MIQ_AGO_CACHE().lock().unwrap() = __v; }
         self.base = crate::core::general::miq::miq_cards::render_miq_dark_png(Some(_avatar_bytes((200, 80, 120))), "テスト本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
     }
     pub fn test_assets_are_five_transparent_pngs(&mut self) {
@@ -11053,13 +11053,13 @@ impl MiqBundledOnlyRenderTest {
         // UNIMPLEMENTED: function `_bundled` has unannotated parameter(s): paths (tests/test_miq_formats.py:924:8)
         _miq_mod._MIQ_FONT_DEFS = { let __v = ((self._orig_defs).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let (key, label, paths) = __comp_item.clone(); Some((key, label, _bundled(paths))) }).collect::<Vec<_>>();
         _miq_mod._MIQ_SYMBOL_PATHS = ();
-        { let __v = (); *crate::core::general::miq::miq::__global__MIQ_FONTS_CACHE().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::general::miq::miq::__global__MIQ_FONTS_CACHE().lock().unwrap() = __v; }
         self.__base.cleanups.push(__XlateCleanup::Named("_restore".to_string()));
     }
     pub fn _restore(&mut self) {
         _miq_mod._MIQ_FONT_DEFS = self._orig_defs;
         _miq_mod._MIQ_SYMBOL_PATHS = self._orig_symbols;
-        { let __v = (); *crate::core::general::miq::miq::__global__MIQ_FONTS_CACHE().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::general::miq::miq::__global__MIQ_FONTS_CACHE().lock().unwrap() = __v; }
     }
     pub fn _dark_pixels<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `_dark_pixels` has unannotated parameter `img`")
@@ -11173,7 +11173,7 @@ impl MiqRegenerateDispatchTest {
         self._orig_data = crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap().clone();
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         _miq_mod.MIQ_FILE = std::path::PathBuf::from(self._tmp.name()).join("miq.json");
-        { let __v = (); *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::general::miq::miq::__global__MIQ_DATA().lock().unwrap() = __v; }
         self.cog = _FakeCogForRegen::new();
     }
     pub fn tearDown(&mut self) {

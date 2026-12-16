@@ -1312,7 +1312,7 @@ pub async fn display_name(bot: FakeBot, user_id: i64, stored: Option<String>) ->
         let mut __try_ret_1: Option<String> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-            return Some(__str_of(&(__get_or(&names, ((user_id) as i64), serde_json::to_value(&(fallback_name(user_id))).unwrap()))));
+            return Some(__str_of(&(__get_or(&names, &(((user_id) as i64)).to_string(), serde_json::to_value(&(fallback_name(user_id))).unwrap()))));
             None
         }));
         match __try_res_0 {

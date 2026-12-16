@@ -2702,7 +2702,7 @@ impl EarthquakeCog {
             }
             let mut files: Vec<__XlateDiscordFile> = Vec::new();
             let mut send_view = view;
-            if (badge_png.is_some() && perms.attach_files) {
+            if ({ let _ = (badge_png); false } && perms.attach_files) {
                 files.push(__XlateDiscordFile::from_bytesio(io.BytesIO(badge_png), Some(crate::core::support::earthquake::badge::BADGE_FILENAME), None, None));
             }
             if (map_png.is_some() && perms.attach_files) {

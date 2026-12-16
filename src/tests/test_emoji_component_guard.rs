@@ -4775,7 +4775,7 @@ impl BinjouViewEmojiTest {
     pub fn test_thinking_buttons_use_emoji_arg(&mut self) {
         // UNIMPLEMENTED: project import `core.support.binjou` has unresolved symbol(s): EmojiBinjouView (tests/test_emoji_component_guard.py:126:8)
         let mut view = EmojiBinjouView(__XlateNamespace::new(vec![]), serde_json::Value::Object(vec![].into_iter().collect()));
-        let mut thinking = view.clone().get_children().iter().filter(|child| (getattr((**child), "emoji", ()).is_some() && (**child).emoji.name == "🤔")).map(|child| ((*child)).clone()).collect::<Vec<_>>();
+        let mut thinking = view.clone().get_children().iter().filter(|child| ({ let _ = (getattr((**child), "emoji", ())); false } && (**child).emoji.name == "🤔")).map(|child| ((*child)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List(((thinking.iter().cloned().map(|child| child.clone().get_label())).collect::<Vec<_>>()).iter().map(|__pyv_6| match (__pyv_6) { Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()), None => __XlatePyVal::Null }).collect())), __XlatePyVal::List(vec![__XlatePyVal::Str(("オフ").to_string()), __XlatePyVal::Str(("オン").to_string())]), self.__base.long_message, None);
         for child in view.clone().get_children() {
             let mut label = (child).get_label();

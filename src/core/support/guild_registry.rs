@@ -2091,7 +2091,7 @@ impl GuildRegistry {
             (self.record(&(guild))).await;
         }
         for key in { let __v = (current); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
-            if !seen.contains(&key) {
+            if !(key).as_str().is_some_and(|__s| seen.contains(__s)) {
                 (self.remove(__xlate_val_to_i64(&key))).await;
             }
         }

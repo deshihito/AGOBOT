@@ -4236,7 +4236,7 @@ impl JoinView {
         let mut __this = Self::__xlate_placeholder();
         __this.cog = cog.clone();
         __this.game = game.clone();
-        let mut host = (__get(&game.players, game.host_id)).clone();
+        let mut host = (__get(&game.players, &(game.host_id).to_string())).clone();
         __this.__base = LobbyView::new(("お題しりとり 参加者募集").to_string(), host, MIN_PLAYERS, MAX_PLAYERS, format!("{} さんが募集中です。\n{}", __str_of(&if __truthy(&(host)) { host.get("mention").cloned().unwrap_or(serde_json::Value::Null) } else { serde_json::Value::String(("").to_string()) }), recruit_join_prompt(RECRUIT_SECONDS)), Some(((RECRUIT_SECONDS + 30) as f64)), (), { None });
         __this
     }

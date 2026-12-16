@@ -3894,7 +3894,7 @@ impl GardenView {
     // UNIMPLEMENTED: return type of `_make_remove_arm` cannot be determined uniquely from its return statements (core/general/garden/cog.py:217:4)
     // UNIMPLEMENTED: return type of `_make_remove_confirm` cannot be determined uniquely from its return statements (core/general/garden/cog.py:223:4)
     pub async fn on_timeout(&self) {
-        if self.message.is_none() {
+        if { let _ = (self.message); true } {
             return;
         }
         self.clone().clear_items();

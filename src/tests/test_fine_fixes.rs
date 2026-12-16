@@ -9346,7 +9346,7 @@ impl PrisonBlockTest {
     pub fn setUp(&mut self) {
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         self._old_shared = crate::core::game::hub::prison::__global__shared_store().lock().unwrap().clone();
-        { let __v = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(self._tmp.name()).join("prison.json"), { None }, 20, 60.0); *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
+        { let __v = Some(crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(self._tmp.name()).join("prison.json"), { None }, 20, 60.0)); *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
         crate::core::game::hub::prison::shared_store().imprison("1".to_string(), 0.0, 1.0, "".to_string(), { None });
     }
     pub fn tearDown(&mut self) {
@@ -9544,7 +9544,7 @@ impl MarketChartTest {
     }
     pub fn _history(&mut self) -> Vec<Value> {
         let mut base = ((__XlateDatetime::now(Some(crate::core::general::items::items::__data_JST())) ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
-        (0..24).collect::<Vec<i64>>().iter().map(|i| serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(((base ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5 * (*i), 0, 0))).isoformat())).unwrap()), (("rate").to_string(), serde_json::to_value(&(100.0 + ((*i) as f64))).unwrap()), (("volume").to_string(), serde_json::to_value(&(10.0)).unwrap())].into_iter().collect())).collect::<Vec<_>>()
+        (0..24).collect::<Vec<i64>>().iter().map(|i| serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(((base ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5 * (*i), 0, 0))).isoformat())).unwrap()), (("rate").to_string(), serde_json::to_value(&(100.0 + (((*i)) as f64))).unwrap()), (("volume").to_string(), serde_json::to_value(&(10.0)).unwrap())].into_iter().collect())).collect::<Vec<_>>()
     }
     pub fn test_chart_renders_png(&mut self) {
         let mut data = _render_chart(self._history(), { None });

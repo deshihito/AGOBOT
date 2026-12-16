@@ -2151,7 +2151,7 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
     }
     for webhook in (channel.webhooks()).await {
         let mut owner = getattr(webhook, "user", ());
-        if ({ let __v = (getattr(webhook, "name", ()) == WEBHOOK_NAME).clone(); if __v { { let __v = ((bot_user_id.is_none() || ((owner.is_some() && owner.id == bot_user_id.unwrap())))).clone(); if __v { { let _ = (getattr(webhook, "token", ())); None } } else { Some(__v) } } } else { Some(__v) } }).as_ref().is_some_and(|__x| *__x) {
+        if ({ let __v = (getattr(webhook, "name", ()) == WEBHOOK_NAME).clone(); if __v { { let __v = ((bot_user_id.is_none() || (({ let _ = (owner); false } && owner.id == bot_user_id.unwrap())))).clone(); if __v { { let _ = (getattr(webhook, "token", ())); None } } else { Some(__v) } } } else { Some(__v) } }).as_ref().is_some_and(|__x| *__x) {
             { let __k = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __v = webhook; __global__webhook_cache().lock().unwrap().insert(__k, __v); }
             return webhook;
         }

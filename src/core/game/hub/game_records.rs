@@ -1851,7 +1851,7 @@ impl GameRecordsStore {
 pub fn format_flash_line(entry: &Value, count: i64, digits: i64, interval: f64) -> String {
     let mut plays = __xlate_val_to_i64(&{ let __v = (__get(&entry, "plays")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } });
     let mut correct = __xlate_val_to_i64(&{ let __v = (__get(&entry, "correct")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } });
-    let mut rate = if (plays != 0) { __truediv((correct as f64) * 100.0, (plays as f64)) } else { 0.0 };
+    let mut rate = if (plays != 0) { __truediv(((correct) as f64) * 100.0, ((plays) as f64)) } else { 0.0 };
     let mut line = format!("📊 この設定（{}個・{}桁・{}秒）の記録: {}回中{}回正解（正答率 {}%）／連続正解ベスト {}回", count, digits, __xlate_pyformat_f64(interval, "g"), plays, correct, __xlate_pyformat_f64(rate, ".0f"), __xlate_val_to_i64(&{ let __v = (__get(&entry, "best_streak")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }));
     if __truthy(&(__get(&entry, "best_updated"))) {
         line.push_str(" 🎉 連続正解の自己ベスト更新！");
@@ -1862,7 +1862,7 @@ pub fn format_flash_line(entry: &Value, count: i64, digits: i64, interval: f64) 
 pub fn format_guess_stats(entry: &Value) -> String {
     let mut plays = __xlate_val_to_i64(&{ let __v = (__get(&entry, "plays")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } });
     let mut wins = __xlate_val_to_i64(&{ let __v = (__get(&entry, "wins")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } });
-    let mut rate = if (plays != 0) { __truediv((wins as f64) * 100.0, (plays as f64)) } else { 0.0 };
+    let mut rate = if (plays != 0) { __truediv(((wins) as f64) * 100.0, ((plays) as f64)) } else { 0.0 };
     format!("{}回中{}勝（勝率 {}%）／総収支 {} ago／総賭け額 {} ago", plays, wins, __xlate_pyformat_f64(rate, ".0f"), __xlate_pyformat_i64(__xlate_val_to_i64(&{ let __v = (__get(&entry, "net")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }), "+,"), __xlate_pyformat_i64(__xlate_val_to_i64(&{ let __v = (__get(&entry, "total_bet")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }), ","))
 }
 

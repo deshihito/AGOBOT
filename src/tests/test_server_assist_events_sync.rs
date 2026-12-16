@@ -5902,7 +5902,7 @@ impl SyncTest {
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::events::reset_cache();
-        { let __v = KVStore::new("server_assist_events".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"events.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false); *crate::core::support::server_assist::features::events::__global__entries().lock().unwrap() = __v; }
+        { let __v = Some(KVStore::new("server_assist_events".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"events.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)); *crate::core::support::server_assist::features::events::__global__entries().lock().unwrap() = __v; }
     }
     pub async fn test_sync_create_passes_schedule(&mut self) {
         let mut guild = FakeGuild::new();

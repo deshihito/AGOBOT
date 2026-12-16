@@ -1664,11 +1664,11 @@ impl UserAudioBuffer {
         } else if self._last_arrival.is_some() {
             let mut gap = (__xlate_value_binop("-", &serde_json::to_value(&(now)).unwrap(), &serde_json::to_value(&(self._last_arrival)).unwrap())).as_f64().unwrap() - FRAME_SEC;
             if gap > 0.06 {
-                missing = ((gap * (DISCORD_SAMPLE_RATE as f64)) as i64);
+                missing = ((gap * ((DISCORD_SAMPLE_RATE) as f64)) as i64);
             }
         }
         self._last_arrival = Some(now);
-        std::cmp::min(missing, ((MAX_GAP_FILL_SEC * (DISCORD_SAMPLE_RATE as f64)) as i64))
+        std::cmp::min(missing, ((MAX_GAP_FILL_SEC * ((DISCORD_SAMPLE_RATE) as f64)) as i64))
     }
     pub fn _is_voice_frame(&mut self, pcm_data: Vec<u8>, vad_speech: bool) -> bool {
         let (mut rms, mut band_ratio) = _frame_features(pcm_data);

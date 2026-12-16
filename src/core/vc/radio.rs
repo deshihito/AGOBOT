@@ -1932,7 +1932,7 @@ pub fn clean_radio_settings(raw: &Value) -> Value {
     let mut raw = raw.clone();
     raw = if (raw.is_object()) { raw } else { serde_json::Value::Object(vec![].into_iter().collect()) };
     let mut station = (__get(&raw, "station")).clone();
-    if !__data_STATION_BY_ID().contains_key(&station) {
+    if !(station).as_str().is_some_and(|__s| __data_STATION_BY_ID().contains_key(__s)) {
         station = serde_json::Value::String((DEFAULT_STATION).to_string());
     }
     let mut channel_id = (__get(&raw, "channel_id")).clone();
@@ -2044,7 +2044,7 @@ impl RadioCog {
         }
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
         let mut vc = if guild.is_some() { getattr(guild, "voice_client", ()) } else { () };
-        if (!(self.session_has_radio(guild_id)) || vc.is_none() || !(vc.is_connected())) {
+        if (!(self.session_has_radio(guild_id)) || { let _ = (vc); true } || !(vc.is_connected())) {
             return;
         }
         if has_audio_source(vc, SOURCE_KEY) {
@@ -2067,7 +2067,7 @@ impl RadioCog {
     pub fn _on_session_cleanup(&self, guild_id: i64, reason: String) {
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
         let mut vc = if guild.is_some() { getattr(guild, "voice_client", ()) } else { () };
-        if vc.is_some() {
+        if { let _ = (vc); false } {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_1: Option<()> = None;
@@ -2265,9 +2265,9 @@ impl RadioCog {
             return;
         }
         let mut vc = getattr(guild, "voice_client", ());
-        if (self.session_has_radio(guild_id) && vc.is_some() && vc.is_connected()) {
+        if (self.session_has_radio(guild_id) && { let _ = (vc); false } && vc.is_connected()) {
             if !(has_audio_source(vc, SOURCE_KEY)) {
-                self._play(guild_id, vc, (__data_STATION_BY_ID()).get(&(cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone());
+                self._play(guild_id, vc, (__data_STATION_BY_ID()).get(((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone());
             }
             return;
         }
@@ -2333,7 +2333,7 @@ impl RadioCog {
     }
     pub fn build_panel_embed(&self, guild: &Value, cfg: &Value) -> __XlateEmbed {
         let mut playing = self.session_has_radio((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
-        let mut station = (__data_STATION_BY_ID()).get(&(cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone();
+        let mut station = (__data_STATION_BY_ID()).get(((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone();
         let mut channel = if __truthy(&((cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone())) { guild.get_channel((cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()) } else { () };
         let mut embed = __XlateEmbed::new(Some("📻 ラジオ".to_string()), None, None, Some(3520242), None);
         embed.add_field("状態".to_string(), format!("再生中: **{}**\n局: **{}**（{}）\nチャンネル: {}\n24/7: **{}**（ON の間は誰もいなくても退出せず、切れても自動で戻ります）", if playing { "はい" } else { "いいえ" }, station.name, station.desc, { let __v = (getattr(channel, "mention", ())).clone(); if { let _ = (__v); false } { __v } else { "未設定" } }, if __truthy(&((cfg).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone())) { "ON" } else { "OFF" }), false);

@@ -4752,7 +4752,7 @@ impl WinTest {
         let mut board = place(new_board(), __data_B().clone(), vec![(7, 3), (7, 4), (7, 5), (7, 6)]);
         { let __v = match &(winner(board)) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_true(__XlatePyVal::Bool((is_win_at(board, __data_B(), 7, 7))), self.__base.long_message, None);
-        board[7 as usize][7 as usize] = __data_B();
+        board[7 as usize][7 as usize] = __data_B().clone();
         __xlate_assert_true(__XlatePyVal::Bool((is_win_at(board, __data_B(), 7, 7))), self.__base.long_message, None);
         __xlate_assert_eq(match &(winner(board)) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((__data_B()).to_string()), self.__base.long_message, None);
     }
@@ -4812,18 +4812,18 @@ impl AiTest {
         let mut board = place(new_board(), __data_B().clone(), vec![(7, 3), (7, 4), (7, 5), (7, 6)]);
         let mut r#move = choose_ai_move(board, __data_B());
         __xlate_assert_in(match &(r#move) { Some(__pyv_17) => __xlate_py_from_json((__pyv_17)), None => __XlatePyVal::Null }, __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((7)) as i128)])]), self.__base.long_message, None);
-        board[((r#move).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() as usize][((r#move).as_ref().expect("NoneType is not subscriptable")).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() as usize] = __data_B();
+        board[((r#move).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() as usize][((r#move).as_ref().expect("NoneType is not subscriptable")).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() as usize] = __data_B().clone();
         __xlate_assert_eq(match &(winner(board)) { Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((__data_B()).to_string()), self.__base.long_message, None);
     }
     pub fn test_ai_blocks_opponent_four(&mut self) {
         let mut board = place(new_board(), __data_W().clone(), vec![(3, 3), (4, 4), (5, 5), (6, 6)]);
-        board[7 as usize][7 as usize] = __data_B();
+        board[7 as usize][7 as usize] = __data_B().clone();
         let mut r#move = choose_ai_move(board, __data_B());
         __xlate_assert_eq(match &(r#move) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null }, __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_ai_move_is_deterministic(&mut self) {
         let mut board = place(new_board(), __data_B().clone(), vec![(7, 7)]);
-        board[7 as usize][8 as usize] = __data_W();
+        board[7 as usize][8 as usize] = __data_W().clone();
         __xlate_assert_eq(match &(choose_ai_move(board, __data_B())) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }, match &(choose_ai_move(board, __data_B())) { Some(__pyv_25) => __xlate_py_from_json((__pyv_25)), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }
 }

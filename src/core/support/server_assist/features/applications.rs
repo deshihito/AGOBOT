@@ -3332,7 +3332,7 @@ pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: S
 }
 
 pub async fn _notify_applicant(cog: &Value, interaction: __XlateNamespace, message: &Value, entry: &Value) {
-    if __truthy(&({ let __v = (!__data_DECIDED().contains(&__get(&entry, "status"))).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { (__get(&entry, "notified")).clone() } })) {
+    if __truthy(&({ let __v = (!(__get(&entry, "status")).as_str().is_some_and(|__s| __data_DECIDED().contains(__s))).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { (__get(&entry, "notified")).clone() } })) {
         return;
     }
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/applications.py:312:4)

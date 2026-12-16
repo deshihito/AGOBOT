@@ -1872,8 +1872,8 @@ pub fn build_board_entry(message_id: String, guild_id: String, name: String, tex
 pub fn append_board_entry(board: Vec<Value>, entry: &Value, now_ms: i64) -> Vec<Value> {
     let mut merged = board.iter().filter(|e| __xlate_value_compare("!=", &(__get(&(**e), "id")).clone(), &(entry).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())).map(|e| ((*e)).clone()).collect::<Vec<_>>();
     merged.push((entry.clone()).clone());
-    let mut fresh = merged.iter().filter(|e| (now_ms as f64) - __xlate_val_to_f64(&__get_or(&(**e), "at", serde_json::to_value(&(0)).unwrap())) <= (__data_BOARD_TTL_MS() as f64)).map(|e| ((*e)).clone()).collect::<Vec<_>>();
-    fresh.sort_by_cached_key(|e| std::cmp::Reverse(__xlate_val_to_f64(&__get_or(&(*e), "at", serde_json::to_value(&(0)).unwrap()))));
+    let mut fresh = merged.iter().filter(|e| ((now_ms) as f64) - __xlate_val_to_f64(&__get_or(&(**e), "at", serde_json::to_value(&(0)).unwrap())) <= ((__data_BOARD_TTL_MS()) as f64)).map(|e| ((*e)).clone()).collect::<Vec<_>>();
+    fresh.sort_by_cached_key(|e| std::cmp::Reverse({ let __k: f64 = __xlate_val_to_f64(&__get_or(&(*e), "at", serde_json::to_value(&(0)).unwrap())); let __k = if __k == 0.0 { 0.0f64 } else { __k }; let __b = __k.to_bits(); if (__b >> 63) != 0 { !__b } else { __b ^ (1u64 << 63) } }));
     __xlate_slice_vec(&fresh, None, Some(BOARD_LIMIT as i64), None)
 }
 

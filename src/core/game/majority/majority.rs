@@ -1438,7 +1438,7 @@ impl MajoritySession {
         }
         let mut gained = serde_json::Value::Object(vec![].into_iter().collect());
         for uid in { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-            let mut raw = (__get(&self.answers, uid)).clone();
+            let mut raw = (__get(&self.answers, (uid).as_str().unwrap_or(""))).clone();
             if __xlate_value_compare("is", &raw, &{ let _ = (()); serde_json::Value::Null }) {
                 { let __vk_1 = uid; let __vv_2 = serde_json::to_value(&(0)).unwrap(); match &__vk_1 { serde_json::Value::String(__ks) => gained[__ks.as_str()] = __vv_2, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { gained[__ki as usize] = __vv_2; } else { gained[__kn.to_string().as_str()] = __vv_2; }, __other => { gained[__other.to_string().as_str()] = __vv_2; } } }
                 continue;

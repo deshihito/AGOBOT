@@ -2111,7 +2111,7 @@ pub fn mature_seconds(plant: &Value) -> f64 {
 
 pub fn effective_growth(plant: &Value, now: i64) -> f64 {
     let mut elapsed = std::cmp::max(0, ((now) as i64) - __xlate_val_to_i64(&(plant).get("updated_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at"))).clone()));
-    __xlate_val_to_f64(&(plant).get("growth").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth"))).clone()) + (elapsed as f64)
+    __xlate_val_to_f64(&(plant).get("growth").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth"))).clone()) + ((elapsed) as f64)
 }
 
 pub fn stage_of(plant: &Value, now: i64) -> String {
@@ -2143,7 +2143,7 @@ pub fn settle_plant(plant: &Value, mut now: i64) -> bool {
     now = ((now) as i64);
     let mut old_growth = __xlate_val_to_f64(&(plant).get("growth").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth"))).clone());
     let mut old_updated = __xlate_val_to_i64(&(plant).get("updated_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "updated_at"))).clone());
-    let mut growth = old_growth + (std::cmp::max(0, now - old_updated) as f64);
+    let mut growth = old_growth + ((std::cmp::max(0, now - old_updated)) as f64);
     let mut cap = mature_seconds(&(plant));
     if (__xlate_value_compare("is", &(__get(&plant, "matured_at")).clone(), &{ let _ = (()); serde_json::Value::Null }) && growth >= cap) {
         if old_growth >= cap {
@@ -2205,7 +2205,7 @@ pub fn apply_water(plant: &Value, now: i64) -> bool {
     }
     let mut was_mature = stage_of(&(plant), now).as_str() == STAGE_MATURE;
     settle_plant(&(plant), now);
-    plant["growth"] = serde_json::to_value(&(__xlate_val_to_f64(&(plant).get("growth").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth"))).clone()) + (__data_WATER_BOOST_SECONDS() as f64))).unwrap();
+    plant["growth"] = serde_json::to_value(&(__xlate_val_to_f64(&(plant).get("growth").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "growth"))).clone()) + ((__data_WATER_BOOST_SECONDS()) as f64))).unwrap();
     plant["last_watered_at"] = serde_json::to_value(&(((now) as i64))).unwrap();
     if (__xlate_value_compare("==", &(plant).get("species").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species"))).clone(), &serde_json::to_value(&("bonsai")).unwrap()) && was_mature) {
         plant["form"] = serde_json::to_value(&(__xlate_val_to_f64(&(plant).get("form").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "form"))).clone()) + WATER_FORM_POINTS)).unwrap();

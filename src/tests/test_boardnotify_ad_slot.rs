@@ -7019,7 +7019,7 @@ impl CreativeRotationTest {
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_boardnotify_ad_slot.py:84:8)
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_boardnotify_ad_slot.py:85:8)
         { let __v = vec![]; *crate::core::ads::__global__partner_creatives().lock().unwrap() = __v; }
-        { let __v = ads.time.monotonic(); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
+        { let __v = Some(ads.time.monotonic()); *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         self.__base.cleanups.push(__XlateCleanup::Named("_restore".to_string()));
     }
     pub fn _restore(&mut self) {

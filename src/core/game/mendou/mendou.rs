@@ -1942,7 +1942,7 @@ impl MendouGame {
         if (target_id == user_id || !self.players.contains(&(target_id))) {
             return false;
         }
-        if !KINDS.contains(&declaration) {
+        if !KINDS.contains(&(declaration).as_str()) {
             return false;
         }
         ((self.hands).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).iter().find(|(__ck, _)| __ck.as_str() == (kind).as_str()).map(|(_, __cv)| *__cv).unwrap_or(0) -= 1;
@@ -1966,7 +1966,7 @@ impl MendouGame {
         if (!(self.chain_active()) || __xlate_value_compare("!=", &serde_json::to_value(&(user_id)).unwrap(), &serde_json::to_value(&(self.holder)).unwrap())) {
             return false;
         }
-        if !KINDS.contains(&declaration) {
+        if !KINDS.contains(&(declaration).as_str()) {
             return false;
         }
         if !self.pass_targets(user_id).contains(&(target_id)) {

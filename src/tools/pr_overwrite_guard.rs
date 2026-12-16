@@ -4682,7 +4682,7 @@ pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
             base_lineno = if (m).as_ref().is_some_and(|__x| true) { Some(__xlate_parse_int(&m.clone().unwrap().group(1))) } else { { let _ = (()); None } };
             continue;
         }
-        if base_lineno.is_none() {
+        if { let _ = (base_lineno); true } {
             continue;
         }
         if (line.starts_with(&"-") && !(line.starts_with(&"---"))) {
@@ -4921,12 +4921,12 @@ pub fn __py_main() -> i64 {
                 continue;
             }
             let (mut sha, mut author, mut atime) = info.clone().unwrap();
-            let mut age_days = if (atime != 0) { __truediv((head_time - atime as f64), 86400.0) } else { ((9999) as f64) };
+            let mut age_days = if (atime != 0) { __truediv(((head_time - atime) as f64), 86400.0) } else { ((9999) as f64) };
             let mut author_foreign = !(pr_authors.iter().any(|token| __truthy(&({ let __v = ((*token)).clone(); if !(__v).is_empty() { serde_json::to_value(&(author.contains(&(*token)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } }))));
-            if age_days <= (BULK_DAYS as f64) {
+            if age_days <= ((BULK_DAYS) as f64) {
                 recent += 1;
             }
-            if (age_days <= (FOREIGN_DAYS as f64) && author_foreign) {
+            if (age_days <= ((FOREIGN_DAYS) as f64) && author_foreign) {
                 foreign.push((lineno, sha, stripped));
                 if !subjects.contains_key(&sha) {
                     {

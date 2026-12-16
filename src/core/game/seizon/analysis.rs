@@ -1542,7 +1542,7 @@ pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Opti
     if days < ANALYSIS_MIN_DAYS {
         return { None };
     }
-    let mut averages = (0..24).collect::<Vec<i64>>().iter().cloned().map(|hour| __truediv((daily.values().cloned().collect::<Vec<_>>().iter().map(|counts| __xlate_index(&(counts), hour as i64)).sum::<i64>() as f64), (days as f64))).collect::<Vec<_>>();
+    let mut averages = (0..24).collect::<Vec<i64>>().iter().cloned().map(|hour| __truediv(((daily.values().cloned().collect::<Vec<_>>().iter().map(|counts| __xlate_index(&(counts), hour as i64)).sum::<i64>()) as f64), ((days) as f64))).collect::<Vec<_>>();
     let mut peak_hour = { let __kf = |__xlate_elem: i64| { let h = __xlate_elem; __xlate_index(&(averages), h as i64) }; (0..24).collect::<Vec<i64>>().iter().cloned().map(|__x| (__kf(__x.clone()), __x)).reduce(|__a, __b| if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).map(|__p| __p.1).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) };
     Some(HourlyProfile::new(averages, days, total, peak_hour, start, end))
 }
@@ -1568,22 +1568,22 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
     let mut max_avg = if !(profile.averages).is_empty() { profile.averages.iter().cloned().reduce(|__a: f64, __b: f64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) } else { 0.0 };
     let mut y_max = f64::max(((max_avg * 1.15) as f64), ((0.5) as f64));
     for frac in { let __t = ((0.0, 0.5, 1.0)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-        let mut y = (base_y as f64) - (plot_h as f64) * frac;
+        let mut y = ((base_y) as f64) - ((plot_h) as f64) * frac;
         (draw).line(&vec![((margin_left), ((y) as i64)), ((width - margin_right), ((y) as i64))], { let __pilcol_1 = _GRID; __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2]) });
         let mut label = format!("{}", __xlate_pyformat_f64(y_max * frac, ".1f"));
         let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut slot = __truediv((plot_w as f64), 24.0);
+    let mut slot = __truediv(((plot_w) as f64), 24.0);
     let mut bar_w = slot * 0.68;
     for (hour, avg) in profile.averages.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-        let mut x0 = (margin_left as f64) + slot * (hour as f64) + __truediv(slot - bar_w, 2.0);
+        let mut x0 = ((margin_left) as f64) + slot * ((hour) as f64) + __truediv(slot - bar_w, 2.0);
         let mut x1 = x0 + bar_w;
-        let mut bar_h = if avg > 0.0 { (plot_h as f64) * __truediv(avg, y_max) } else { 0.0 };
+        let mut bar_h = if avg > 0.0 { ((plot_h) as f64) * __truediv(avg, y_max) } else { 0.0 };
         let mut color = if hour == profile.peak_hour { _BAR_PEAK } else { _BAR };
         if bar_h > 0.0 {
-            (draw).rectangle(((x0) as i64), (((base_y as f64) - bar_h) as i64), ((x1) as i64), (base_y), Some({ let __pilcol_2 = color; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2]) }), None, 1);
+            (draw).rectangle(((x0) as i64), ((((base_y) as f64) - bar_h) as i64), ((x1) as i64), (base_y), Some({ let __pilcol_2 = color; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2]) }), None, 1);
             let mut value = format!("{}", __xlate_pyformat_f64(avg, ".1f"));
             let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");

@@ -224,7 +224,7 @@ pub const FRAME_DURATION: f64 = 0.02;
 
 pub fn __data_FRAME_BYTE_SIZE() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    *DATA.get_or_init(|| (((DISCORD_SAMPLE_RATE as f64) * FRAME_DURATION * (__data_FRAME_SIZE() as f64)) as i64))
+    *DATA.get_or_init(|| ((((DISCORD_SAMPLE_RATE) as f64) * FRAME_DURATION * ((__data_FRAME_SIZE()) as f64)) as i64))
 }
 
 pub const MAX_BUFFER_FRAMES: i64 = 50;

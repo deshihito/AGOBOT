@@ -7748,7 +7748,7 @@ impl AutoplayRefillTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self._old_store = crate::core::vc::music::history::__global__store().lock().unwrap().clone();
-        { let __v = crate::core::vc::music::history::MusicHistoryStore::new(std::path::PathBuf::from(self.tmp.name()).join("h.json"), 5, 10.0); *crate::core::vc::music::history::__global__store().lock().unwrap() = __v; }
+        { let __v = Some(crate::core::vc::music::history::MusicHistoryStore::new(std::path::PathBuf::from(self.tmp.name()).join("h.json"), 5, 10.0)); *crate::core::vc::music::history::__global__store().lock().unwrap() = __v; }
     }
     pub fn tearDown(&mut self) {
         { let __v = self._old_store; *crate::core::vc::music::history::__global__store().lock().unwrap() = __v; }

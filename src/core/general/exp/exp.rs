@@ -189,7 +189,7 @@ pub fn exp_for_next(mut level: i64, base: i64, ratio: f64) -> i64 {
     if level < 1 {
         level = 1;
     }
-    std::cmp::max(1, __xlate_round_f64((base as f64) * __pypow_f64(ratio, (level - 1 as f64)), None) as i64)
+    std::cmp::max(1, __xlate_round_f64(((base) as f64) * __pypow_f64(ratio, ((level - 1) as f64)), None) as i64)
 }
 
 pub fn level_from_exp(total_exp: i64, base: i64, ratio: f64) -> (i64, i64, i64) {
@@ -530,8 +530,8 @@ pub fn _exp_ensure(data: &Value, guild_id: i64, user_id: i64) -> Value {
 pub fn _grant_chat_exp(user: &Value, now: f64) -> bool {
     let mut user = user.clone();
     let mut last = _as_float(__get(&user, "last_chat_grant"), 0.0);
-    let mut has_history = { let __cmp_23 = last; (0.0 < __cmp_23) && (__cmp_23 <= now + (HISTORY_FUTURE_TOLERANCE as f64)) };
-    if (has_history && now - last < (crate::core::general::common::__data_CHAT_EXP_INTERVAL() as f64)) {
+    let mut has_history = { let __cmp_23 = last; (0.0 < __cmp_23) && (__cmp_23 <= now + ((HISTORY_FUTURE_TOLERANCE) as f64)) };
+    if (has_history && now - last < ((crate::core::general::common::__data_CHAT_EXP_INTERVAL()) as f64)) {
         return false;
     }
     user["chat_exp"] = serde_json::to_value(&(_as_int(__get(&user, "chat_exp"), 0) + CHAT_EXP_PER_GRANT)).unwrap();
@@ -542,7 +542,7 @@ pub fn _grant_chat_exp(user: &Value, now: f64) -> bool {
 pub fn _grant_vc_exp(user: &Value, now: f64) -> bool {
     let mut user = user.clone();
     let mut last = _as_float(__get(&user, "vc_last_tick"), 0.0);
-    if (last <= 0.0 || last > now + (HISTORY_FUTURE_TOLERANCE as f64)) {
+    if (last <= 0.0 || last > now + ((HISTORY_FUTURE_TOLERANCE) as f64)) {
         user["vc_last_tick"] = serde_json::to_value(&(now)).unwrap();
         return false;
     }

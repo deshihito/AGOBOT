@@ -2244,16 +2244,16 @@ pub fn unexpected_message(error_id: String) -> String {
 }
 
 pub fn _cog_overrides(cog: (), name: String) -> bool {
-    if cog.is_none() {
+    if { let _ = (cog); true } {
         return false;
     }
     let mut method = getattr(r#type(cog), name, ());
-    (method.is_some() && method != getattr(commands.Cog, name, ()))
+    ({ let _ = (method); false } && method != getattr(commands.Cog, name, ()))
 }
 
 pub fn prefix_has_local_handler(ctx: __XlateContext) -> bool {
     let mut command = getattr(ctx, "command", ());
-    if (command.is_some() && command.has_error_handler()) {
+    if ({ let _ = (command); false } && command.has_error_handler()) {
         return true;
     }
     _cog_overrides(getattr(ctx, "cog", ()), "cog_command_error".to_string())
@@ -2273,8 +2273,8 @@ impl ErrorHandler {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
         let mut tree = getattr(bot, "tree", ());
-        __this._previous_tree_error = if tree.is_some() { { let _ = &tree; () } } else { () };
-        if tree.is_some() {
+        __this._previous_tree_error = if { let _ = (tree); false } { { let _ = &tree; () } } else { () };
+        if { let _ = (tree); false } {
             tree.on_error = __this.on_app_command_error;
         }
         __this
@@ -2284,7 +2284,7 @@ impl ErrorHandler {
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn cog_unload(&self) {
         let mut tree = getattr(self.bot, "tree", ());
-        if (tree.is_some() && self._previous_tree_error.is_some()) {
+        if ({ let _ = (tree); false } && { let _ = (self._previous_tree_error); false }) {
             tree.on_error = self._previous_tree_error;
         }
     }

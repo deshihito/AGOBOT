@@ -2125,7 +2125,7 @@ pub fn _draw_card_face(draw: __XlateImageDraw, x: i64, y: i64, value: i64, index
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     _draw_suit(draw, suit, ((x + 23) as f64), ((y + 62) as f64), 12.0, color);
-    _draw_suit(draw, suit, (x as f64) + __truediv((CARD_W as f64), 2.0), (y as f64) + __truediv((CARD_H as f64), 2.0) + 16.0, 34.0, color);
+    _draw_suit(draw, suit, ((x) as f64) + __truediv(((CARD_W) as f64), 2.0), ((y) as f64) + __truediv(((CARD_H) as f64), 2.0) + 16.0, 34.0, color);
 }
 
 pub fn _card_back_tile() -> __XlateImage {
@@ -2174,8 +2174,8 @@ pub fn _felt_background() -> __XlateImage {
     let mut img = __XlateImage::new("RGB", (BOARD_W), (BOARD_H), { let __pilcol_2 = FELT_TOP; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     for y in 0..BOARD_H {
-        let mut t = __truediv((y as f64), (std::cmp::max(1, BOARD_H - 1) as f64));
-        (draw).line(&vec![((0), (y)), ((BOARD_W), (y))], __XlatePilColor::Tuple((0..3).collect::<Vec<i64>>().iter().cloned().map(|i| ((({ let __tup = FELT_TOP; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } as f64) + (({ let __tup = FELT_BOTTOM; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } - { let __tup = FELT_TOP; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } as f64)) * t) as i64)).collect::<Vec<_>>()));
+        let mut t = __truediv(((y) as f64), ((std::cmp::max(1, BOARD_H - 1)) as f64));
+        (draw).line(&vec![((0), (y)), ((BOARD_W), (y))], __XlatePilColor::Tuple((0..3).collect::<Vec<i64>>().iter().cloned().map(|i| (((({ let __tup = FELT_TOP; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } }) as f64) + ((({ let __tup = FELT_BOTTOM; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } - { let __tup = FELT_TOP; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } }) as f64)) * t) as i64)).collect::<Vec<_>>()));
     }
     let mut overlay = __XlateImage::new("RGBA", (BOARD_W), (BOARD_H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     let mut odraw = __XlateImageDraw { img: (overlay).clone() };

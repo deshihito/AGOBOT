@@ -1543,13 +1543,13 @@ impl RestoreMixin {
         let mut user = crate::core::vc::vc_feature_restore::resolve_user(guild, snapshot);
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (vc) escape into enclosing scope (core/vc/voicechanger/restore.py:91:8)
         let mut sink = VoiceChangerSink::new(self.bot, vc, pitch);
-        if buffer.is_some() {
+        if { let _ = (buffer); false } {
             sink.audio_source.update_settings(buffer[((0) as i64) as usize], buffer[((1) as i64) as usize]);
         }
         vc.listen(sink);
         // UNIMPLEMENTED: assignment target is unsupported (core/vc/voicechanger/restore.py:105:8)
         self._save_resume_snapshot(guild_id, channel, text_channel, user, sink);
-        if text_channel.is_some() {
+        if { let _ = (text_channel); false } {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_9: Option<bool> = None;

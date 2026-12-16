@@ -1911,7 +1911,7 @@ pub fn _room_members(room_name: String) -> Vec<Value> {
                 continue;
             }
             let mut member_id = { let _ = &member; () };
-            if (member_id.is_none() || seen.contains(&member_id)) {
+            if ({ let _ = (member_id); true } || seen.contains(&member_id)) {
                 continue;
             }
             { seen.insert(member_id); };
@@ -1949,7 +1949,7 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
                 continue;
             }
             let mut since = getattr(vc, "_gvc_down_since", ());
-            if since.is_none() {
+            if { let _ = (since); true } {
                 vc._gvc_down_since = now;
             } else if now - since >= STALE_VC_GRACE_SECONDS {
                 __data_logger().info(&format!("グローバルVC: 切断されたままの接続を一覧から外します (room={})", name));

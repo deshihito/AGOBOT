@@ -2075,7 +2075,7 @@ pub const HAND_FILENAME: &str = "uno_hand.png";
 // UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/game/uno/board.py:48:0)
 
 pub fn _s(v: f64) -> i64 {
-    ((__xlate_round_f64(v * (_SS as f64), None) as i64) as i64)
+    ((__xlate_round_f64(v * ((_SS) as f64), None) as i64) as i64)
 }
 
 pub fn _safe_name(name: String) -> String {
@@ -2122,7 +2122,7 @@ pub fn _draw_glyph(draw: __XlateImageDraw, cx: f64, cy: f64, unit: f64, value: S
         let mut ah = unit * 0.15;
         for (sign, dy) in { let __t = (((1, -unit * 0.16), (-1, unit * 0.16))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let mut y = cy + dy;
-            let (mut x0, mut x1) = (cx - __truediv((sign as f64) * aw, 2.0), cx + __truediv((sign as f64) * aw, 2.0));
+            let (mut x0, mut x1) = (cx - __truediv(((sign) as f64) * aw, 2.0), cx + __truediv(((sign) as f64) * aw, 2.0));
             todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
         }
@@ -2135,15 +2135,15 @@ pub fn _draw_glyph(draw: __XlateImageDraw, cx: f64, cy: f64, unit: f64, value: S
 pub fn _oval_layer(w: i64, h: i64, card: String, color: (i64, i64, i64)) -> __XlateImage {
     let mut layer = __XlateImage::new("RGBA", (w), (h), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     let mut d = __XlateImageDraw { img: (layer).clone() };
-    let (mut ew, mut eh) = ((w as f64) * 0.8, (h as f64) * 0.54);
-    let mut r#box = vec![__truediv((w as f64) - ew, 2.0), __truediv((h as f64) - eh, 2.0), __truediv((w as f64) + ew, 2.0), __truediv((h as f64) + eh, 2.0)];
+    let (mut ew, mut eh) = (((w) as f64) * 0.8, ((h) as f64) * 0.54);
+    let mut r#box = vec![__truediv(((w) as f64) - ew, 2.0), __truediv(((h) as f64) - eh, 2.0), __truediv(((w) as f64) + ew, 2.0), __truediv(((h) as f64) + eh, 2.0)];
     let (_, mut value) = parse_card(card);
     if { let __in_lhs = value; let __in_t = ("Wild".to_string(), "Wild+4".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
         let mut mask = __XlateImage::new("L", (w), (h), __XlatePilColor::Int(0));
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         let mut quads = __XlateImage::new("RGBA", (w), (h), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
         let mut qd = __XlateImageDraw { img: (quads).clone() };
-        let (mut cx, mut cy) = (__truediv((w as f64), 2.0), __truediv((h as f64), 2.0));
+        let (mut cx, mut cy) = (__truediv(((w) as f64), 2.0), __truediv(((h) as f64), 2.0));
         let mut colors = vec![CARD_COLORS.iter().find(|(__k, _)| *__k == "赤").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "赤"))), CARD_COLORS.iter().find(|(__k, _)| *__k == "青").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "青"))), CARD_COLORS.iter().find(|(__k, _)| *__k == "黄").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "黄"))), CARD_COLORS.iter().find(|(__k, _)| *__k == "緑").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "緑")))];
         let mut boxes = vec![(__xlate_index(&(r#box), 0 as i64), __xlate_index(&(r#box), 1 as i64), cx, cy), (cx, __xlate_index(&(r#box), 1 as i64), __xlate_index(&(r#box), 2 as i64), cy), (__xlate_index(&(r#box), 0 as i64), cy, cx, __xlate_index(&(r#box), 3 as i64)), (cx, cy, __xlate_index(&(r#box), 2 as i64), __xlate_index(&(r#box), 3 as i64))];
         for (quad_box, quad_color) in boxes.iter().zip(colors.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
@@ -2166,35 +2166,35 @@ pub fn draw_card(img: __XlateImage, x: i64, y: i64, w: i64, h: i64, card: String
     }
     let mut layer = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     let mut d = __XlateImageDraw { img: (layer).clone() };
-    let mut radius = (((W as f64) * 0.11) as i64);
+    let mut radius = ((((W) as f64) * 0.11) as i64);
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-    let mut border = std::cmp::max(2, (((W as f64) * 0.045) as i64));
+    let mut border = std::cmp::max(2, ((((W) as f64) * 0.045) as i64));
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-    let (mut cx, mut cy) = (__truediv((W as f64), 2.0), __truediv((H as f64), 2.0));
+    let (mut cx, mut cy) = (__truediv(((W) as f64), 2.0), __truediv(((H) as f64), 2.0));
     if back {
         let mut oval = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
         let mut od = __XlateImageDraw { img: (oval).clone() };
-        let (mut ew, mut eh) = ((W as f64) * 0.8, (H as f64) * 0.54);
+        let (mut ew, mut eh) = (((W) as f64) * 0.8, ((H) as f64) * 0.54);
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
         d = __XlateImageDraw { img: (layer).clone() };
-        _centered(d, cx, cy, "UNO".to_string(), _font((((W as f64) * 0.26) as i64), true), (255, 213, 79));
+        _centered(d, cx, cy, "UNO".to_string(), _font(((((W) as f64) * 0.26) as i64), true), (255, 213, 79));
     } else {
         todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
         d = __XlateImageDraw { img: (layer).clone() };
         if value.as_str() == "Wild+4" {
-            _centered(d, cx, cy, "+4".to_string(), _font((((W as f64) * 0.34) as i64), true), (255, 255, 255));
+            _centered(d, cx, cy, "+4".to_string(), _font(((((W) as f64) * 0.34) as i64), true), (255, 255, 255));
             let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         } else if value.as_str() != "Wild" {
-            _draw_glyph(d, cx, cy, (W as f64) * 0.52, value, base);
+            _draw_glyph(d, cx, cy, ((W) as f64) * 0.52, value, base);
         }
         if !{ let __in_lhs = value; let __in_t = ("Wild".to_string(),); __in_t.0 == __in_lhs } {
             let mut small = if value.as_str() == "Wild+4" { "+4".to_string() } else { value };
             if ((small).chars().count() as i64) <= 2 {
-                _centered(d, (W as f64) * 0.17, (H as f64) * 0.115, small, _font((((W as f64) * 0.16) as i64), true), (255, 255, 255));
+                _centered(d, ((W) as f64) * 0.17, ((H) as f64) * 0.115, small, _font(((((W) as f64) * 0.16) as i64), true), (255, 255, 255));
             } else {
-                _draw_glyph(d, (W as f64) * 0.17, (H as f64) * 0.115, (W as f64) * 0.2, value, (255, 255, 255));
+                _draw_glyph(d, ((W) as f64) * 0.17, ((H) as f64) * 0.115, ((W) as f64) * 0.2, value, (255, 255, 255));
             }
         }
     }
@@ -2222,22 +2222,22 @@ pub fn render_board(top_card: String, active_color: Option<String>, players: Vec
     if __xlate_value_compare("in", &serde_json::to_value(&(shown_color)).unwrap(), &serde_json::to_value(&(CARD_COLORS)).unwrap()) {
         let mut chip_w = _s(196.0);
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-        _centered(d, (_s(((BOARD_W - 36) as f64)) as f64) - __truediv((chip_w as f64), 2.0), ((_s(32.0)) as f64), format!("現在の色: {}", shown_color), _font(_s(21.0), false), (255, 255, 255));
+        _centered(d, ((_s(((BOARD_W - 36) as f64))) as f64) - __truediv(((chip_w) as f64), 2.0), ((_s(32.0)) as f64), format!("現在の色: {}", shown_color), _font(_s(21.0), false), (255, 255, 255));
     }
     if pending_draw > 0 {
         let mut label = format!("ドロー累積 +{}", pending_draw);
         let mut font = _font(_s(22.0), false);
         let mut tw = todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-        let mut bx = __truediv((_s(((BOARD_W) as f64)) - tw as f64), 2.0) - _s(16.0);
+        let mut bx = __truediv(((_s(((BOARD_W) as f64)) - tw) as f64), 2.0) - _s(16.0);
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-        _centered(d, __truediv((_s(((BOARD_W) as f64)) as f64), 2.0), ((_s(96.0)) as f64), label, font, (255, 255, 255));
+        _centered(d, __truediv(((_s(((BOARD_W) as f64))) as f64), 2.0), ((_s(96.0)) as f64), label, font, (255, 255, 255));
     }
     let (mut card_w, mut card_h) = (168, 235);
     let (mut deck_x, mut pile_x) = (316, 516);
     let mut card_y = if pending_draw <= 0 { 130 } else { 150 };
     draw_card(img, deck_x, card_y, card_w, card_h, "Wild".to_string(), true, false);
     d = __XlateImageDraw { img: (img).clone() };
-    _centered(d, ((_s((deck_x as f64) + __truediv((card_w as f64), 2.0))) as f64), ((_s(((card_y + card_h + 24) as f64))) as f64), format!("山札 残り{}枚", deck_count), _font(_s(20.0), false), FG);
+    _centered(d, ((_s(((deck_x) as f64) + __truediv(((card_w) as f64), 2.0))) as f64), ((_s(((card_y + card_h + 24) as f64))) as f64), format!("山札 残り{}枚", deck_count), _font(_s(20.0), false), FG);
     if __xlate_value_compare("in", &serde_json::to_value(&(shown_color)).unwrap(), &serde_json::to_value(&(CARD_COLORS)).unwrap()) {
         let mut ring = __XlateImage::new("RGBA", { let __pilpt_2 = (img).size(); __pilpt_2.0 }, { let __pilpt_2 = (img).size(); __pilpt_2.1 }, __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
@@ -2245,7 +2245,7 @@ pub fn render_board(top_card: String, active_color: Option<String>, players: Vec
     }
     draw_card(img, pile_x, card_y, card_w, card_h, top_card, false, false);
     d = __XlateImageDraw { img: (img).clone() };
-    _centered(d, ((_s((pile_x as f64) + __truediv((card_w as f64), 2.0))) as f64), ((_s(((card_y + card_h + 24) as f64))) as f64), "場のカード".to_string(), _font(_s(20.0), false), FG);
+    _centered(d, ((_s(((pile_x) as f64) + __truediv(((card_w) as f64), 2.0))) as f64), ((_s(((card_y + card_h + 24) as f64))) as f64), "場のカード".to_string(), _font(_s(20.0), false), FG);
     _draw_players(d, img, players, current_idx);
     let mut out = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)").convert("RGB");
     let mut buf = __XlateBytesIO::new(Vec::new());
@@ -2258,9 +2258,9 @@ pub fn _draw_direction(d: __XlateImageDraw, cx: i64, cy: i64, r: i64, direction:
     let (mut start, mut end) = if direction >= 0 { (-40, 230) } else { (220, -50) };
     todo!("UNIMPLEMENTED: PIL ImageDraw.arc is unsupported (rasterisation is not proven pixel-identical)");
     let mut ang = (if direction >= 0 { end } else { start } as f64).to_radians();
-    let (mut ex, mut ey) = ((cx as f64) + (r as f64) * (ang as f64).cos(), (cy as f64) + (r as f64) * (ang as f64).sin());
+    let (mut ex, mut ey) = (((cx) as f64) + ((r) as f64) * (ang as f64).cos(), ((cy) as f64) + ((r) as f64) * (ang as f64).sin());
     let mut tangent = ang + (if direction >= 0 { __truediv(std::f64::consts::PI, 2.0) } else { __truediv(-std::f64::consts::PI, 2.0) });
-    let mut size = (r as f64) * 0.85;
+    let mut size = ((r) as f64) * 0.85;
     let mut tip = (ex + size * (tangent as f64).cos(), ey + size * (tangent as f64).sin());
     let mut left = (ex + size * 0.6 * (tangent + 2.5 as f64).cos(), ey + size * 0.6 * (tangent + 2.5 as f64).sin());
     let mut right = (ex + size * 0.6 * (tangent - 2.5 as f64).cos(), ey + size * 0.6 * (tangent - 2.5 as f64).sin());
@@ -2277,8 +2277,8 @@ pub fn _draw_players(d: __XlateImageDraw, img: __XlateImage, players: Vec<Value>
     for (i, player) in players.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         let (mut row, mut col) = __xlate_divmod_i64(i, per_row);
         let mut in_row = std::cmp::min(per_row, ((players).len() as i64) - row * per_row);
-        let mut chip_w = __truediv((area_x1 - area_x0 - gap * (in_row - 1) as f64), (in_row as f64));
-        let mut x0 = (area_x0 as f64) + (col as f64) * (chip_w + (gap as f64));
+        let mut chip_w = __truediv(((area_x1 - area_x0 - gap * (in_row - 1)) as f64), ((in_row) as f64));
+        let mut x0 = ((area_x0) as f64) + ((col) as f64) * (chip_w + ((gap) as f64));
         let mut x1 = x0 + chip_w;
         let mut area_y0 = 484 + row * (chip_h + gap);
         let mut area_y1 = area_y0 + chip_h;

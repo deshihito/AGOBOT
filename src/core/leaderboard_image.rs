@@ -1005,7 +1005,7 @@ pub fn placeholder_avatar(user_id: Option<i64>, name: String, size: i64) -> __Xl
     let mut img = __XlateImage::new("RGB", (size), (size), { let __pilcol_0 = color; __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut initial = { let __v = (__xlate_slice_str(&{ let __v = (name).clone(); if !(__v).is_empty() { __v } else { "?".to_string() } }.trim().to_string(), None, Some(1 as i64), None)).clone(); if !(__v).is_empty() { __v } else { "?".to_string() } };
-    let mut font = _font((((size as f64) * 0.52) as i64));
+    let mut font = _font(((((size) as f64) * 0.52) as i64));
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     img
@@ -1022,7 +1022,7 @@ pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Ve
                 let mut src = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
                 src.thumbnail((size * 2, size * 2), Image.LANCZOS);
                 let mut canvas = __XlateImage::new("RGBA", (size), (size), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
-                let mut scale = std::cmp::max(__truediv((size as f64), (src.width as f64)), __truediv((size as f64), (src.height as f64)));
+                let mut scale = std::cmp::max(__truediv(((size) as f64), ((src.width) as f64)), __truediv(((size) as f64), ((src.height) as f64)));
                 let mut resized = src.resize((std::cmp::max(1, ((src.width * scale) as i64)), std::cmp::max(1, ((src.height * scale) as i64))), Image.LANCZOS);
                 todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
                 img = canvas;
@@ -1063,7 +1063,7 @@ pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Ve
             }
         }
     }
-    if img.is_none() {
+    if { let _ = (img); true } {
         img = (placeholder_avatar(user_id, name, size)).convert("RGBA");
     }
     let mut mask = __XlateImage::new("L", (size), (size), __XlatePilColor::Int(0));
@@ -1087,7 +1087,7 @@ pub fn _medal(draw: __XlateImageDraw, cx: i64, cy: i64, r: i64, rank: i64) {
         return;
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-    let mut font = _font((((r as f64) * 1.1) as i64));
+    let mut font = _font(((((r) as f64) * 1.1) as i64));
     let mut text = format!("{}", rank);
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");

@@ -1919,7 +1919,7 @@ impl KoikoiMatch {
             self.field = Some(serde_json::to_value(&((0..8).collect::<Vec<i64>>().iter().map(|_| deck.pop().unwrap()).collect::<Vec<_>>())).unwrap());
             let mut counts = serde_json::Value::Object(vec![].into_iter().collect());
             for c in { let __v = ((self.field).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-                { let __vk_0 = ((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone(); let __vv_1 = serde_json::to_value(&(__xlate_value_binop("+", &__get_or(&counts, ((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone(), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(1)).unwrap()))).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => counts[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { counts[__ki as usize] = __vv_1; } else { counts[__kn.to_string().as_str()] = __vv_1; }, __other => { counts[__other.to_string().as_str()] = __vv_1; } } }
+                { let __vk_0 = ((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone(); let __vv_1 = serde_json::to_value(&(__xlate_value_binop("+", &__get_or(&counts, (((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone()).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(1)).unwrap()))).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => counts[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { counts[__ki as usize] = __vv_1; } else { counts[__kn.to_string().as_str()] = __vv_1; }, __other => { counts[__other.to_string().as_str()] = __vv_1; } } }
             }
             if __xlate_value_compare("<", &counts.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())), &serde_json::to_value(&(3)).unwrap()) {
                 self.deck = Some(serde_json::to_value(&(deck)).unwrap());
@@ -2009,7 +2009,7 @@ pub fn cpu_choose_play(state: KoikoiMatch, player: Option<Value>) -> i64 {
             }
         }
     }
-    if best_card.is_some() {
+    if { let _ = (best_card); false } {
         return best_card;
     }
     // UNIMPLEMENTED: function `discard_key` has unannotated parameter(s): card (core/game/koikoi/koikoi.py:328:4)

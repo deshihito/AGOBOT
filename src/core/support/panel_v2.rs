@@ -3073,7 +3073,7 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
     if ({ let __v = (embed.clone().unwrap().footer).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some((embed.clone().unwrap().footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null)) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x)) {
         parts.push(format!("-# {}", __str_of(&(embed.clone().unwrap().footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null))));
     }
-    if __truthy(&({ let __v = ({ let __v = (getattr(embed.clone().unwrap(), "author", ()).is_some()).clone(); if __v { { let __xlate_default = serde_json::to_value(&(())).unwrap(); (embed.clone().unwrap().author).as_ref().and_then(|__v| __v.get("name").cloned()).unwrap_or(__xlate_default) } } else { serde_json::to_value(&(__v)).unwrap() } }).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(getattr(embed.clone().unwrap(), "timestamp", ()).is_some())).unwrap() } })) {
+    if __truthy(&({ let __v = ({ let __v = ({ let _ = (getattr(embed.clone().unwrap(), "author", ())); false }).clone(); if __v { { let __xlate_default = serde_json::to_value(&(())).unwrap(); (embed.clone().unwrap().author).as_ref().and_then(|__v| __v.get("name").cloned()).unwrap_or(__xlate_default) } } else { serde_json::to_value(&(__v)).unwrap() } }).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&({ let _ = (getattr(embed.clone().unwrap(), "timestamp", ())); false })).unwrap() } })) {
         __data_logger().debug(&format!("panel_v2: embed の author/timestamp は V2 変換で保持されません (title={})", embed.clone().unwrap().title));
     }
     let mut text = parts.join("\n\n");
@@ -3110,13 +3110,13 @@ pub fn build_rows(items: Vec<__XlateUiItem>) -> Vec<Vec<__XlateUiItem>> {
     let mut auto: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
     for item in items {
         let mut row = getattr(item, "row", ());
-        if row.is_none() {
+        if { let _ = (row); true } {
             auto.push(item.clone());
         } else {
             explicit.entry(row).or_insert(vec![]).clone().push(item.clone());
         }
     }
-    let mut groups = { let mut __v = explicit.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().map(|r| (explicit).get(&(*r)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*r)))).clone()).collect::<Vec<_>>();
+    let mut groups = { let mut __v = explicit.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().map(|r| (explicit).get(&(*r)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*r)))).clone()).collect::<Vec<_>>();
     if !(auto).is_empty() {
         groups.push(auto.clone());
     }
@@ -3172,11 +3172,11 @@ impl PanelLayoutView {
         __this.__base = { let __ui_0 = panel.clone().get_timeout().clone(); __XlateView::new_layout(__ui_0) };
         __this.panel = panel.clone();
         let mut explicit = getattr(panel, "delete_message_on_timeout", ());
-        if explicit.is_some() {
+        if { let _ = (explicit); false } {
             __this._delete_message_on_timeout = { let _ = (explicit); false };
         } else {
             let mut own_timeout = getattr(r#type(panel), "on_timeout", ());
-            let mut has_own_timeout = (own_timeout.is_some() && own_timeout != discord.ui.View.on_timeout);
+            let mut has_own_timeout = ({ let _ = (own_timeout); false } && own_timeout != discord.ui.View.on_timeout);
             __this._delete_message_on_timeout = !(has_own_timeout);
         }
         __this._tracked_message = ();
@@ -3204,7 +3204,7 @@ impl PanelLayoutView {
             return;
         }
         let mut message = self._tracked_message;
-        if message.is_none() {
+        if { let _ = (message); true } {
             return;
         }
         {

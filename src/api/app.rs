@@ -1596,7 +1596,7 @@ pub async fn lifespan(mut app: FastAPI) {
 
 pub fn _pool(request: Request) -> ConnectionPool {
     let mut pool = getattr(request.app.state, "pool", ());
-    if pool.is_none() {
+    if { let _ = (pool); true } {
         __xlate_raise("HTTPException", String::new());
     }
     pool

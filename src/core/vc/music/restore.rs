@@ -2620,15 +2620,15 @@ impl RestoreMixin {
                 current = serde_json::Value::Object(vec![(("filename").to_string(), serde_json::to_value(&(filename)).unwrap()), (("duration").to_string(), serde_json::to_value(&(duration)).unwrap()), (("b62_id").to_string(), serde_json::to_value(&(b62_id)).unwrap()), (("is_yt").to_string(), serde_json::to_value(&(is_yt)).unwrap()), (("page_url").to_string(), serde_json::to_value(&(state.get("current_yt_page_url"))).unwrap()), (("stream_url").to_string(), serde_json::to_value(&(if is_yt { () } else { stream_url })).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(f64::max(((0.0) as f64), ((elapsed) as f64)))).unwrap())].into_iter().collect());
             }
         }
-        if (current.is_none() && !(!(queue_items).is_empty()) && !(state.get("autoplay_enabled"))) {
+        if ({ let _ = (current); true } && !(!(queue_items).is_empty()) && !(state.get("autoplay_enabled"))) {
             return { None };
         }
         let mut session = self.voice_sessions.get(guild_id);
         let mut panel = state.get("panel_message");
         let mut panel_ref = ();
-        if (panel.is_some() && getattr(panel, "id", ()).is_some()) {
+        if (panel.is_some() && { let _ = (getattr(panel, "id", ())); false }) {
             let mut panel_channel = getattr(panel, "channel", ());
-            if panel_channel.is_some() {
+            if { let _ = (panel_channel); false } {
                 panel_ref = serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&({ let _ = &panel_channel; () })).unwrap()), (("message_id").to_string(), serde_json::to_value(&(panel.id)).unwrap())].into_iter().collect());
             }
         }
@@ -2934,7 +2934,7 @@ impl RestoreMixin {
             let mut get_member = getattr(guild, "get_member", ());
             user = if { let _ = &get_member; false } { get_member(user_id) } else { () };
         }
-        if user.is_none() {
+        if { let _ = (user); true } {
             user = __XlateNamespace::new(vec![("id".to_string(), { let __v = (user_id).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }), ("name".to_string(), { let __v = (__get(&snapshot, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } }), ("display_name".to_string(), { let __v = (__get(&snapshot, "user_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("だれか").to_string()) } })]);
         }
         {

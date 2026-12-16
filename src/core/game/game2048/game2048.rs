@@ -963,14 +963,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
-    let len = xs.len() as i64;
-    let i = if idx < 0 { len + idx } else { idx };
-    if i < 0 || i >= len {
-        __xlate_raise("IndexError", "list index out of range".to_string());
-    }
-    xs[i as usize].clone()
-}
 fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
     if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
@@ -1908,7 +1900,7 @@ impl Game2048 {
             let (mut merged, mut score) = _merge_line(line);
             total_score += score;
             for ((r, c), value) in coords.iter().zip(merged.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
-                __xlate_index(&(new_board), r as i64)[(c) as usize] = serde_json::to_value(&(value)).unwrap();
+                new_board[r as usize][(c) as usize] = serde_json::to_value(&(value)).unwrap();
                 if __xlate_value_compare("!=", &serde_json::to_value(&(value)).unwrap(), &(((self.board).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((c)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()) {
                     changed = true;
                 }

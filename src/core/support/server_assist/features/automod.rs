@@ -4291,7 +4291,7 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
     let mut letters = text.chars().map(|__c| __c.to_string()).filter(|char| (!char.is_empty() && char.chars().all(|__c| __c.is_alphabetic()))).map(|char| char).collect::<Vec<_>>();
     if ({ let __v = (caps_percent).clone(); if (__v != 0) { ((((letters).len() as i64) >= 10) as i64) } else { __v } } != 0) {
         let mut uppercase = letters.iter().filter(|char| (!char.is_empty() && char.chars().all(|__c| __c.is_uppercase()))).count() as i64;
-        if __truediv((uppercase * 100 as f64), (((letters).len() as i64) as f64)) >= (caps_percent as f64) {
+        if __truediv(((uppercase * 100) as f64), ((((letters).len() as i64)) as f64)) >= ((caps_percent) as f64) {
             return Some(format!("大文字スパム（{}%）", __floordiv(uppercase * 100, ((letters).len() as i64))));
         }
     }

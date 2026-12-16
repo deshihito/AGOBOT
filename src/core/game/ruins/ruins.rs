@@ -1978,7 +1978,7 @@ impl RuinsGame {
             self.last_event = Some(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("artifact")).unwrap()), (("value").to_string(), (value).clone())].into_iter().collect()));
         } else {
             self.seen_hazards.insert(__str_of(&(value)), self.seen_hazards.get(&value).cloned().unwrap_or(0) + 1);
-            if (self.seen_hazards).get(&value).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value))).clone() >= 2 {
+            if (self.seen_hazards).get((value).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value))).clone() >= 2 {
                 let mut lost = self.in_ruin.iter().map(|uid| ((*uid), (self.carrying).get(&(*uid)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid)))).clone())).collect::<std::collections::HashMap<_, _>>();
                 for uid in self.in_ruin.iter().cloned() {
                     self.carrying.insert(uid, 0);

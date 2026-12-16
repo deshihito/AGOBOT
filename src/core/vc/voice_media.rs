@@ -307,7 +307,7 @@ pub fn _mix_frames(mut frames: Vec<Vec<u8>>) -> Vec<u8> {
             accum[((index) as i64) as usize] += sample;
         }
     }
-    let mut gain = __pypow_f64((((frames).len() as i64) as f64), -0.5);
+    let mut gain = __pypow_f64(((((frames).len() as i64)) as f64), -0.5);
     let mut output = array.array("h");
     output.extend(accum.into_iter().map(|sample| std::cmp::max(-32768, std::cmp::min(32767, ((sample * gain) as i64)))));
     output.tobytes()

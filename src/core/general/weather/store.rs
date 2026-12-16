@@ -1367,7 +1367,7 @@ impl WeatherUserStore {
         if __xlate_value_compare("is", &path, &{ let _ = (()); serde_json::Value::Null }) {
             path = { let __v = (std::env::var(&"WEATHER_DATA_PATH").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { _DEFAULT_PATH } };
         }
-        __this._path = std::path::PathBuf::from(path);
+        __this._path = std::path::PathBuf::from((path).as_str().unwrap_or(""));
         __this._lock = __XlateRLock::new();
         __this._entries = __this._load();
         __this

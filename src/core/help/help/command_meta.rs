@@ -1329,7 +1329,7 @@ pub fn resolve_guide(meta: &Value) -> Option<String> {
     }
     let mut key = (__get(&meta, "guide_key")).clone();
     if __truthy(&(key)) {
-        let mut guide = (__get(&{ let __v = (__get(&game_guides(), key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, "guide")).clone();
+        let mut guide = (__get(&{ let __v = (__get(&game_guides(), (key).as_str().unwrap_or(""))).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, "guide")).clone();
         if __truthy(&(guide)) {
             return Some(__str_of(&(guide)));
         }

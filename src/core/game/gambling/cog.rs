@@ -2993,7 +2993,7 @@ impl _SessionPanel {
         self._build_embed(_SessionPanel::__classvar__last_balance())
     }
     pub async fn refresh_message(&mut self) {
-        if _SessionPanel::__classvar_message().is_none() {
+        if { let _ = (_SessionPanel::__classvar_message()); true } {
             return;
         }
         self._sync_buttons();
@@ -3007,7 +3007,7 @@ impl _SessionPanel {
             let mut __try_ret_5: Option<()> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
-                if container.is_some() {
+                if { let _ = (container); false } {
                     container._sync();
                     (edit_message_v2(_SessionPanel::__classvar_message(), container, files)).await;
                 } else if (files).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -3059,14 +3059,14 @@ impl _SessionPanel {
                 child.disabled = true;
             }
         }
-        if _SessionPanel::__classvar_message().is_some() {
+        if { let _ = (_SessionPanel::__classvar_message()); false } {
             let mut container = _SessionPanel::__classvar__v2();
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_9: Option<()> = None;
                 let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
-                    if container.is_some() {
+                    if { let _ = (container); false } {
                         container._sync();
                         (edit_message_v2(_SessionPanel::__classvar_message(), container, ())).await;
                     } else {
@@ -3168,7 +3168,7 @@ pub fn _fmt_multiplier(value: f64) -> String {
 }
 
 pub fn _double_payable(cog: GamblingCog, bet: i64, multiplier: f64) -> (i64, i64) {
-    let mut nominal = (((((bet) as i64) as f64) * ((multiplier) as f64)) as i64);
+    let mut nominal = ((((((bet) as i64)) as f64) * ((multiplier) as f64)) as i64);
     let mut profit = nominal - ((bet) as i64);
     if profit <= 0 {
         return (nominal, nominal);
@@ -3315,8 +3315,8 @@ pub fn _duel_embed(cog: GamblingCog, user_id: i64, result: Option<String>, balan
             if __xlate_value_compare("is", &uid, &{ let _ = (()); serde_json::Value::Null }) {
                 continue;
             }
-            let mut hand = __get_or(&(own.clone().unwrap()).get("hands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hands"))).clone(), uid, serde_json::Value::Array(vec![]));
-            let mut total = __get_or(&(own.clone().unwrap()).get("totals").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "totals"))).clone(), uid, serde_json::to_value(&(0)).unwrap());
+            let mut hand = __get_or(&(own.clone().unwrap()).get("hands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hands"))).clone(), (uid).as_str().unwrap_or(""), serde_json::Value::Array(vec![]));
+            let mut total = __get_or(&(own.clone().unwrap()).get("totals").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "totals"))).clone(), (uid).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap());
             let mut stood = if __xlate_value_compare("in", &uid, &(own.clone().unwrap()).get("stood").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "stood"))).clone()) { "（スタンド）" } else { "" };
             lines.push(format!("<@{}>: {} = **{}**{}", __str_of(&uid), { let __kf = |__xlate_elem: Value| __str_of(&__xlate_elem); { let __v = (hand); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|__x| __kf(__x)).collect::<Vec<_>>() }.join(" "), __str_of(&total), stood));
         }

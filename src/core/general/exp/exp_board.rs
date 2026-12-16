@@ -2144,7 +2144,7 @@ pub fn top_clan(clans: Vec<Value>) -> Option<Value> {
         if !((clan.is_object())) {
             continue;
         }
-        if (best.is_none() || _as_int(__get(&clan, "total_points"), 0) > _as_int(best.get("total_points"), 0)) {
+        if ({ let _ = (best); true } || _as_int(__get(&clan, "total_points"), 0) > _as_int(best.get("total_points"), 0)) {
             best = clan;
         }
     }
@@ -2188,7 +2188,7 @@ pub fn _render_card(user_id: i64, name: String, avatar_bytes: Option<Vec<u8>>, c
     let mut y = 224;
     for (label, level, cur, need, color) in rows {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-        draw_bar(draw, x + 250, y + 8, 240, 14, if need { __truediv((cur as f64), (need as f64)) } else { 1.0 }, color);
+        draw_bar(draw, x + 250, y + 8, 240, 14, if need { __truediv(((cur) as f64), ((need) as f64)) } else { 1.0 }, color);
         let mut num = format!("{}/{}", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         y += 48;

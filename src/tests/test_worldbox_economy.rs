@@ -5993,7 +5993,7 @@ impl FakeEconomyStore {
     }
     // UNIMPLEMENTED: function `refund_house` has unannotated parameter(s): breakdown (tests/test_worldbox_economy.py:110:4)
     pub fn add_loss(&mut self, amount: i64) -> Value {
-        let mut pool_part = (((amount as f64) * 0.7) as i64);
+        let mut pool_part = ((((amount) as f64) * 0.7) as i64);
         self.pool += pool_part;
         self.treasury += amount - pool_part;
         serde_json::Value::Object(vec![(("pool").to_string(), serde_json::to_value(&(pool_part)).unwrap()), (("treasury").to_string(), serde_json::to_value(&(amount - pool_part)).unwrap())].into_iter().collect())

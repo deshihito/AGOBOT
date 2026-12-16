@@ -1447,7 +1447,7 @@ impl EloStore {
     pub fn __xlate_placeholder() -> Self { Self { _path: std::path::PathBuf::new(), _lock: __XlateLock::new(), _data: serde_json::Value::Null } }
     pub fn new(path: Value) -> Self {
         let mut __this = Self { _path: std::path::PathBuf::new(), _lock: __XlateLock::new(), _data: serde_json::Value::Null };
-        __this._path = if __xlate_value_compare("is-not", &path, &{ let _ = (()); serde_json::Value::Null }) { std::path::PathBuf::from(path) } else { default_path() };
+        __this._path = if __xlate_value_compare("is-not", &path, &{ let _ = (()); serde_json::Value::Null }) { std::path::PathBuf::from((path).as_str().unwrap_or("")) } else { default_path() };
         __this._lock = __XlateLock::new();
         __this._data = __this._load();
         __this

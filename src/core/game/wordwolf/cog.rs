@@ -6396,7 +6396,7 @@ impl CustomWordWolf {
         session.game_running = false;
         self._discard(session);
         let mut guild = getattr(channel, "guild", ());
-        if guild.is_some() {
+        if { let _ = (guild); false } {
             let mut winners: Vec<Option<Value>> = Vec::new();
             if result.as_str() == "villager_win" {
                 winners = { let __src: Vec<Value> = ({ let __v = ((session.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|p| __xlate_value_compare("!=", &p, &(session.wolf).unwrap_or(serde_json::Value::Null))).map(|p| p).collect::<Vec<_>>()); __src.into_iter().map(|__x| Some(__x)).collect::<Vec<Option<Value>>>() };

@@ -1516,17 +1516,17 @@ pub fn pagerank(edges: HashMap<i64, HashMap<i64, i64>>, damping: f64, tol: f64, 
         return HashMap::new();
     }
     let mut out_weight = nodes.iter().map(|u| ((*u), edges.get(&(*u)).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).values().into_iter().sum::<i64>())).collect::<std::collections::HashMap<_, _>>();
-    let mut rank = nodes.iter().map(|u| ((*u), __truediv(1.0, (n as f64)))).collect::<std::collections::HashMap<_, _>>();
-    let mut base = __truediv(1.0 - damping, (n as f64));
+    let mut rank = nodes.iter().map(|u| ((*u), __truediv(1.0, ((n) as f64)))).collect::<std::collections::HashMap<_, _>>();
+    let mut base = __truediv(1.0 - damping, ((n) as f64));
     for _ in 0..max_iter {
         let mut dangling = nodes.iter().filter(|u| out_weight[(((**u)) as i64) as usize] == 0).map(|u| (rank).get(&(*u)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u)))).clone()).sum::<i64>();
-        let mut new = nodes.iter().map(|v| ((*v), base + __truediv(damping * dangling, (n as f64)))).collect::<std::collections::HashMap<_, _>>();
+        let mut new = nodes.iter().map(|v| ((*v), base + __truediv(damping * dangling, ((n) as f64)))).collect::<std::collections::HashMap<_, _>>();
         for u in nodes {
             let mut weight = out_weight[((u) as i64) as usize];
             if weight == 0 {
                 continue;
             }
-            let mut share = __truediv(damping * (rank).get(&u).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u))).clone(), (weight as f64));
+            let mut share = __truediv(damping * (rank).get(&u).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u))).clone(), ((weight) as f64));
             for (v, w) in edges.get(&u).cloned().unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())).iter() {
                 { let __v = share * w; let __slot = new.get_mut(&v).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
@@ -1573,7 +1573,7 @@ pub fn betweenness(edges: HashMap<i64, HashMap<i64, i64>>, max_nodes: i64) -> Op
         while !(stack).is_empty() {
             let mut w = stack.pop().unwrap();
             for v in (predecessors).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone() {
-                { let __v = __truediv(((sigma).get(&v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v))).clone() as f64), ((sigma).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone() as f64)) * (1.0 + (delta).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone()); let __slot = delta.get_mut(&v).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
+                { let __v = __truediv((((sigma).get(&v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v))).clone()) as f64), (((sigma).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone()) as f64)) * (1.0 + (delta).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone()); let __slot = delta.get_mut(&v).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
             if w != s {
                 { let __v = (delta).get(&w).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w))).clone(); let __slot = centrality.get_mut(&w).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
@@ -1582,7 +1582,7 @@ pub fn betweenness(edges: HashMap<i64, HashMap<i64, i64>>, max_nodes: i64) -> Op
     }
     let mut n = ((nodes).len() as i64);
     if n > 2 {
-        let mut scale = __truediv(1.0, ((n - 1) * (n - 2) as f64));
+        let mut scale = __truediv(1.0, (((n - 1) * (n - 2)) as f64));
         centrality = centrality.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (v, c) = __comp_item.clone(); Some((v, c * scale)) }).collect::<std::collections::HashMap<_, _>>();
     }
     Some(centrality)
@@ -1600,7 +1600,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
     }
     let mut seen: HashSet<i64> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() };
     let mut groups: Vec<HashSet<i64>> = Vec::<HashSet<i64>>::new();
-    for start in { let mut __v = undirected.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+    for start in { let mut __v = undirected.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
         if seen.contains(&start) {
             continue;
         }

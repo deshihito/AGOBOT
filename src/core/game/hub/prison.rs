@@ -2051,7 +2051,7 @@ pub fn format_remaining(mut seconds: f64) -> String {
     }
     let mut minutes = ((__truediv(seconds, 60.0).floor()) as i64) + (if (__pymod_f64(seconds, 60.0) != 0.0) { 1 } else { 0 });
     if minutes >= 60 {
-        return format!("約{}時間", __xlate_pyformat_f64(__truediv((minutes as f64), 60.0), ".1f"));
+        return format!("約{}時間", __xlate_pyformat_f64(__truediv(((minutes) as f64), 60.0), ".1f"));
     }
     format!("約{}分", minutes)
 }

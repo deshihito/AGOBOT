@@ -308,7 +308,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 }
 
 pub fn midi_to_freq(midi_num: i64) -> f64 {
-    440.0 * __pypow_f64(2.0, __truediv((midi_num - 69 as f64), 12.0))
+    440.0 * __pypow_f64(2.0, __truediv(((midi_num - 69) as f64), 12.0))
 }
 
 pub fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {

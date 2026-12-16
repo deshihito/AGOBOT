@@ -3284,7 +3284,7 @@ pub fn _bar(count: i64, maximum: i64) -> String {
     if maximum <= 0 {
         return "".to_string();
     }
-    let mut filled = if (count != 0) { __xlate_round_f64(__truediv((count as f64), (maximum as f64)) * 10.0, None) as i64 } else { 0 };
+    let mut filled = if (count != 0) { __xlate_round_f64(__truediv(((count) as f64), ((maximum) as f64)) * 10.0, None) as i64 } else { 0 };
     filled = std::cmp::max(0, std::cmp::min(10, filled));
     format!("{}{}", ("█").repeat(((filled)).max(0) as usize), ("░").repeat(((10 - filled)).max(0) as usize))
 }

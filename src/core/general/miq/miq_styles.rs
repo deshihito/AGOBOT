@@ -2553,13 +2553,13 @@ pub fn render_miq_gif(avatar_bytes: Option<Vec<u8>>, text: String, name: String,
     if !(!(raw).is_empty()) {
         let (mut raw, mut durs) = (vec![src.convert("RGBA")], vec![100]);
     }
-    let mut stride = std::cmp::max(1, ((__truediv((((raw).len() as i64) as f64), (MIQ_GIF_MAX_FRAMES as f64)) as f64).ceil() as i64));
+    let mut stride = std::cmp::max(1, ((__truediv(((((raw).len() as i64)) as f64), ((MIQ_GIF_MAX_FRAMES) as f64)) as f64).ceil() as i64));
     let mut picked = __xlate_slice_vec(&raw, None, None, Some(stride as i64));
     let mut picked_durs = { let __start = 0; let __stop = ((raw).len() as i64); let __step = stride; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().map(|i| std::cmp::max(20, __xlate_slice_vec(&durs, Some((*i) as i64), Some((*i) + stride as i64), None).iter().cloned().sum::<i64>())).collect::<Vec<_>>();
     let mut frames = todo!("UNIMPLEMENTED: keyword arguments are not supported");
     let mut data = Vec::<u8>::new();
     for width in { let __t = ((800, 600, 420)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-        let mut height = ((__xlate_round_f64(__truediv((width * MIQ_H as f64), (MIQ_W as f64)), None) as i64) as i64);
+        let mut height = ((__xlate_round_f64(__truediv(((width * MIQ_H) as f64), ((MIQ_W) as f64)), None) as i64) as i64);
         let mut small = frames.iter().map(|f| (*f).resize((width, height), Image.LANCZOS)).collect::<Vec<_>>();
         let mut buf = __XlateBytesIO::new(Vec::new());
         if ((small).len() as i64) == 1 {
@@ -2579,7 +2579,7 @@ pub fn render_miq_manga_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     // PIL import (subset mapped)
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut img = __XlateImage::new("RGB", (W), (H), __XlatePilColor::Tuple(vec![(255), (255), (255)]));
-    let mut left_w = (((W as f64) * 0.38) as i64);
+    let mut left_w = ((((W) as f64) * 0.38) as i64);
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut av = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
     av = todo!("UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)");
@@ -2651,7 +2651,7 @@ pub fn render_miq_music_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut shown_name = { let __v = (_miq_display_text(Some(name))).clone(); if !(__v).is_empty() { __v } else { { let __v = (_miq_display_text(Some(username))).clone(); if !(__v).is_empty() { __v } else { "unknown".to_string() } } } };
     let mut name_size = 46;
     let mut name_font = _miq_load_font(font_path, name_size);
-    while (name_size > 22 && _miq_units_width(d, shown_name, font_path, name_size) > (right_edge - rx as f64)) {
+    while (name_size > 22 && _miq_units_width(d, shown_name, font_path, name_size) > ((right_edge - rx) as f64)) {
         name_size -= 2;
         name_font = _miq_load_font(font_path, name_size);
     }
@@ -2671,13 +2671,13 @@ pub fn render_miq_music_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     }
     let mut digest = __XlateHash::new("md5", &{ let __v = (shown_text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.as_bytes().to_vec()).hexdigest();
     let mut total = 120 + __pymod({ let __t = &__xlate_slice_str(&digest, None, Some(6 as i64), None); let __b = 16; __xlate_parse_int_base(__t, __b) }, 121);
-    let mut elapsed = (((total as f64) * 0.52) as i64);
+    let mut elapsed = ((((total) as f64) * 0.52) as i64);
     fn _fmt(sec: i64) -> String {
         format!("{}:{}", __floordiv(sec, 60), __xlate_pyformat_i64(__pymod(sec, 60), "02d"))
     }
     let mut bar_y = 528;
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
-    let mut prog_x = if (total != 0) { rx + ((((right_edge - rx as f64)) * __truediv((elapsed as f64), (total as f64))) as i64) } else { rx };
+    let mut prog_x = if (total != 0) { rx + (((((right_edge - rx) as f64)) * __truediv(((elapsed) as f64), ((total) as f64))) as i64) } else { rx };
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     let mut time_font = _miq_load_font(font_path, 20);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2817,7 +2817,7 @@ pub fn render_miq_rpg_png(avatar_bytes: Option<Vec<u8>>, text: String, name: Str
     let mut wd = __XlateImageDraw { img: (win).clone() };
     let (mut top_c, mut bot_c) = ((24, 36, 84), (8, 12, 36));
     for yy in 0..wy1 - wy0 {
-        (wd).line(&vec![((0), (yy)), ((wx1 - wx0), (yy))], __XlatePilColor::Tuple(_miq_mix(top_c, bot_c, __truediv((yy as f64), (std::cmp::max(1, wy1 - wy0 - 1) as f64)))));
+        (wd).line(&vec![((0), (yy)), ((wx1 - wx0), (yy))], __XlatePilColor::Tuple(_miq_mix(top_c, bot_c, __truediv(((yy) as f64), ((std::cmp::max(1, wy1 - wy0 - 1)) as f64)))));
     }
     (img).paste(&(win), (wx0), (wy0), None);
     d = __XlateImageDraw { img: (img).clone() };
@@ -3104,11 +3104,11 @@ pub fn render_miq_luxury_png(avatar_bytes: Option<Vec<u8>>, text: String, name: 
     let mut name_y = 540;
     let mut line_len = 64;
     let mut gap = 26;
-    let mut total_w = (line_len * 2 + gap * 2 as f64) + nw;
-    let mut lx = __truediv((W as f64) - total_w, 2.0);
+    let mut total_w = ((line_len * 2 + gap * 2) as f64) + nw;
+    let mut lx = __truediv(((W) as f64) - total_w, 2.0);
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
-    _miq_draw_name_units(img, d, lx + (line_len as f64) + (gap as f64), name_y, disp_name, 29, serif, gold_bright, "la", 0);
+    _miq_draw_name_units(img, d, lx + ((line_len) as f64) + ((gap) as f64), name_y, disp_name, 29, serif, gold_bright, "la", 0);
     if !(shown_user).is_empty() {
         _miq_draw_name_units(img, d, __floordiv(W, 2), name_y + 52, format!("@{}", shown_user), 21, font_path, gold, "ma", 0);
     }

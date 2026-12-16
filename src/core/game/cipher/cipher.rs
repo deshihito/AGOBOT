@@ -2112,11 +2112,11 @@ impl CipherGame {
         let mut events = serde_json::Value::Object(vec![].into_iter().collect());
         for team in { let __t = ((0, 1)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let mut opp = 1 - team;
-            let mut intercepted = (self.round_index > 0 && __xlate_value_compare("==", &(__get(&self.intercepts, opp)).clone(), &((self.codes).as_ref().expect("NoneType is not subscriptable")).get(((team)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()));
+            let mut intercepted = (self.round_index > 0 && __xlate_value_compare("==", &(__get(&self.intercepts, &(opp).to_string())).clone(), &((self.codes).as_ref().expect("NoneType is not subscriptable")).get(((team)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()));
             if intercepted {
                 __xlate_index(&(self.intercept_tokens), opp as i64) += 1;
             }
-            let mut decoded = __xlate_value_compare("==", &(__get(&self.decodes, team)).clone(), &((self.codes).as_ref().expect("NoneType is not subscriptable")).get(((team)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
+            let mut decoded = __xlate_value_compare("==", &(__get(&self.decodes, &(team).to_string())).clone(), &((self.codes).as_ref().expect("NoneType is not subscriptable")).get(((team)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
             if !(decoded) {
                 __xlate_index(&(self.miscom_tokens), team as i64) += 1;
             }

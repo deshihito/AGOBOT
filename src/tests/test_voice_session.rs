@@ -6737,7 +6737,7 @@ impl ManagerTest {
         (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
         (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "global", (w).as_ref().and_then(|__v| __v.get("admin")).cloned().unwrap_or(serde_json::Value::Null))).await;
         __xlate_assert_eq(__XlatePyVal::List((cleanup.reasons).iter().map(|__pyv_10| __xlate_py_from_json((__pyv_10))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("takeover").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("user_id").cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&((w).as_ref().and_then(|__v| __v.get("admin")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("user_id").cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&((w).as_ref().and_then(|__v| __v.get("admin")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
     }
     pub async fn test_anyone_can_take_over_when_starter_left(&mut self) {
         let mut w = self.w;
@@ -6762,7 +6762,7 @@ impl ManagerTest {
             let mut shared = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), feature, (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
             todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         }
-        __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("shared_leases").cloned().unwrap_or(serde_json::Value::Null)))), __XlatePyVal::Set(vec![__XlatePyVal::Str(("global").to_string()), __XlatePyVal::Str(("tts").to_string()), __XlatePyVal::Str(("transcribe").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("shared_leases").cloned().unwrap_or(serde_json::Value::Null)))), __XlatePyVal::Set(vec![__XlatePyVal::Str(("global").to_string()), __XlatePyVal::Str(("tts").to_string()), __XlatePyVal::Str(("transcribe").to_string())]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
@@ -6774,7 +6774,7 @@ impl ManagerTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_not_in(__XlatePyVal::Str(("global").to_string()), __xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("shared_leases").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("global").to_string()), __xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("shared_leases").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
     }
     pub async fn test_releasing_primary_promotes_shared_feature_without_disconnect(&mut self) {
         let mut w = self.w;
@@ -6841,7 +6841,7 @@ impl ManagerTest {
         let mut members = { let __v = ((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).get("members").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).members = serde_json::Value::Array(vec![]);
         (self.manager.on_voice_state_update((w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null), state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)), state(()))).await;
-        { let __v = __xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("idle_task").cloned().unwrap_or(serde_json::Value::Null))); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = __xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("idle_task").cloned().unwrap_or(serde_json::Value::Null))); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).members = serde_json::to_value(&(members.clone())).unwrap();
         (self.manager.on_voice_state_update((w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null), state(()), state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)))).await;
@@ -6869,7 +6869,7 @@ impl ManagerTest {
         let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "global", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
         vc.connected = false;
         (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).voice_client = { let _ = (()); serde_json::Value::Null };
-        let mut me = FakeMember::new(BOT_ID, "bot", false, true);
+        let mut me = FakeMember::new(BOT_ID, "bot".to_string(), false, true);
         me.guild = (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null);
         (self.manager.on_voice_state_update(me, state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)), state(()))).await;
         (settle(5)).await;
@@ -6880,7 +6880,7 @@ impl ManagerTest {
     pub async fn test_reconnected_client_is_kept(&mut self) {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
         (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        let mut me = FakeMember::new(BOT_ID, "bot", false, true);
+        let mut me = FakeMember::new(BOT_ID, "bot".to_string(), false, true);
         me.guild = (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null);
         (self.manager.on_voice_state_update(me, state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)), state(()))).await;
         (settle(5)).await;
@@ -6891,8 +6891,8 @@ impl ManagerTest {
         let mut w = self.w;
         (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
         (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        let mut session = (match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone();
-        let mut me = FakeMember::new(BOT_ID, "bot", false, true);
+        let mut session = (match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone();
+        let mut me = FakeMember::new(BOT_ID, "bot".to_string(), false, true);
         me.guild = (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null);
         (self.manager.on_voice_state_update(me, state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)), state(()))).await;
         (settle(5)).await;
@@ -6904,7 +6904,7 @@ impl ManagerTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         (self.manager.release((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null))).await;
         (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        let mut session = (match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone();
+        let mut session = (match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone();
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

@@ -5897,7 +5897,7 @@ impl RegisterAndBuyTest {
         { let __cleanup_recv = (self._tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.prison_store = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(self._tmp.name()).join("prison.json"), { None }, 20, 60.0);
         let mut original = crate::core::game::hub::prison::__global__shared_store().lock().unwrap().clone();
-        { let __v = self.prison_store; *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
+        { let __v = Some(self.prison_store); *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
         todo!("UNIMPLEMENTED: addCleanup: addCleanup setattr on a non-mock target is unsupported");
     }
     pub async fn test_register_checks_bot_power(&mut self) {

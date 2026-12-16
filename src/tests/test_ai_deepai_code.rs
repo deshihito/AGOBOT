@@ -6682,8 +6682,8 @@ impl DeepAICodeUnitTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        { let __v = (); *crate::core::general::ai::ai_deepai_code::__global__lane_version().lock().unwrap() = __v; }
-        { let __v = vec![]; *crate::core::general::ai::ai_deepai_code::__global__models_cache().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::general::ai::ai_deepai_code::__global__lane_version().lock().unwrap() = __v; }
+        { let __v = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }; *crate::core::general::ai::ai_deepai_code::__global__models_cache().lock().unwrap() = __v; }
         let mut env = __XlateMockPatcher::for_env(vec![("DEEPAI_API_KEY".to_string(), "test-key-uuid".to_string())], false);
         (env).start();
         { let __cleanup_recv = (env).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
@@ -6850,8 +6850,8 @@ impl DeepAICodeAsyncTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        { let __v = (); *crate::core::general::ai::ai_deepai_code::__global__lane_version().lock().unwrap() = __v; }
-        { let __v = vec![]; *crate::core::general::ai::ai_deepai_code::__global__models_cache().lock().unwrap() = __v; }
+        { let __v = None; *crate::core::general::ai::ai_deepai_code::__global__lane_version().lock().unwrap() = __v; }
+        { let __v = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }; *crate::core::general::ai::ai_deepai_code::__global__models_cache().lock().unwrap() = __v; }
         let mut env = __XlateMockPatcher::for_env(vec![("DEEPAI_API_KEY".to_string(), "test-key-uuid".to_string())], false);
         (env).start();
         { let __cleanup_recv = (env).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };

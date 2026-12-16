@@ -2401,7 +2401,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
             continue;
         }
         chars.sort_by_cached_key(|c| ((*c)).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone());
-        let mut lines = chars.iter().map(|c| format!("{} ×{}", crate::core::game::gacha::gacha::character_line(&((*c))), (owned).get(&((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()))).clone())).collect::<Vec<_>>();
+        let mut lines = chars.iter().map(|c| format!("{} ×{}", crate::core::game::gacha::gacha::character_line(&((*c))), (owned).get((((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()))).clone())).collect::<Vec<_>>();
         embed.add_field(rarity.to_string(), lines.join("\n"), false);
     }
     embed

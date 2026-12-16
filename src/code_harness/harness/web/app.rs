@@ -2934,7 +2934,7 @@ impl WebApp {
         cfg
     }
     pub fn repo_units(&mut self, project: &Value) -> Vec<Value> {
-        let mut ws = std::path::PathBuf::from((project).get("workspace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "workspace"))).clone());
+        let mut ws = std::path::PathBuf::from(((project).get("workspace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "workspace"))).clone()).as_str().unwrap_or(""));
         if ws.join(".git").exists() {
             return vec![serde_json::Value::Object(vec![(("dir").to_string(), serde_json::to_value(&(ws)).unwrap()), (("full").to_string(), (__get(&project, "github_full_name")).clone())].into_iter().collect())];
         }
@@ -2966,7 +2966,7 @@ impl WebApp {
     }
     pub fn _start_job(&mut self, job: &Value) {
         let mut project = self.store.project(__str_of(&((job).get("project_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "project_id"))).clone())));
-        let mut workspace = std::path::PathBuf::from(((project).as_ref().expect("NoneType is not subscriptable")).get("workspace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "workspace"))).clone());
+        let mut workspace = std::path::PathBuf::from((((project).as_ref().expect("NoneType is not subscriptable")).get("workspace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "workspace"))).clone()).as_str().unwrap_or(""));
         let mut job_dir = self.data.join("jobs").join((job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone());
         { let __r = if true { std::fs::create_dir_all(&job_dir) } else { std::fs::create_dir(&job_dir) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
         let mut branch = format!("harness/{}", __str_of(&(job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()));
@@ -3124,7 +3124,7 @@ impl WebApp {
                             if user_counts.get(&(job).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).cloned().unwrap_or(0) >= self.per_user {
                                 continue;
                             }
-                            if busy_projects.contains(&(job).get("project_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "project_id"))).clone()) {
+                            if ((job).get("project_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "project_id"))).clone()).as_str().is_some_and(|__s| busy_projects.contains(__s)) {
                                 continue;
                             }
                             self._start_job(&(job));

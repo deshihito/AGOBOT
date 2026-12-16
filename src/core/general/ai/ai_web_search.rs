@@ -1346,7 +1346,7 @@ pub async fn answer_with_web_search(messages: Vec<Value>, model: Option<String>,
     fn message_content(message: &Value) -> String {
         let mut content = (__get(&message, "content")).clone();
         if (content.is_array()) {
-            return (content.as_array().unwrap().clone().iter().cloned().filter(|part| ((part.is_object()) && std::collections::HashSet::from(["text".to_string(), "output_text".to_string()]).contains(&__get(&part, "type")))).map(|part| format!("{}", __get_str(&part, "text", "")))).collect::<Vec<_>>().join("\n").trim().to_string();
+            return (content.as_array().unwrap().clone().iter().cloned().filter(|part| ((part.is_object()) && (__get(&part, "type")).as_str().is_some_and(|__s| std::collections::HashSet::from(["text".to_string(), "output_text".to_string()]).contains(__s)))).map(|part| format!("{}", __get_str(&part, "text", "")))).collect::<Vec<_>>().join("\n").trim().to_string();
         }
         __str_of(&{ let __v = (content).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }).trim().to_string()
     }

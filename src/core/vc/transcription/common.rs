@@ -269,7 +269,7 @@ pub const FRAME_SEC: f64 = 0.02;
 
 pub fn __data_BYTES_PER_FRAME() -> i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
-    *DATA.get_or_init(|| (((DISCORD_SAMPLE_RATE as f64) * FRAME_SEC) as i64) * __data_FRAME_SIZE())
+    *DATA.get_or_init(|| ((((DISCORD_SAMPLE_RATE) as f64) * FRAME_SEC) as i64) * __data_FRAME_SIZE())
 }
 
 pub const OPUS_SILENCE: &[u8] = vec![248u8, 255u8, 254u8];

@@ -1345,7 +1345,7 @@ pub fn test_poll_keeps_failed_for_retry() {
 
 pub fn test_poll_cleans_broken_and_expired() {
     // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:81:4)
-    let mut old_ms = (((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - (crate::core::general::circulation::worldbox_chat::__data_ENTRY_MAX_AGE_SECONDS() as f64) - 60.0) * 1000.0) as i64);
+    let mut old_ms = (((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - ((crate::core::general::circulation::worldbox_chat::__data_ENTRY_MAX_AGE_SECONDS()) as f64) - 60.0) * 1000.0) as i64);
     let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("broken").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(123)).unwrap())].into_iter().collect())).clone()), (("expired").to_string(), (entry(HashMap::from([("id".to_string(), serde_json::Value::String(("m2").to_string())), ("at".to_string(), serde_json::to_value(&(old_ms)).unwrap())]))).clone())].into_iter().collect()));
     let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
     let mut handled = __xlate_block_on(worker.poll_once());

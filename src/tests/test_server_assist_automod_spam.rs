@@ -5399,12 +5399,12 @@ impl DetectSpamTest {
     }
     pub fn test_disabled_never_triggers(&mut self) {
         for i in 0..10 {
-            { let __v = match &(crate::core::support::server_assist::features::automod::detect_spam("x".to_string(), &(serde_json::Value::Object(vec![(("spam_count").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())), 1, 7, Some(100.0 + (i as f64) * 0.1))) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+            { let __v = match &(crate::core::support::server_assist::features::automod::detect_spam("x".to_string(), &(serde_json::Value::Object(vec![(("spam_count").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())), 1, 7, Some(100.0 + ((i) as f64) * 0.1))) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         }
     }
     pub fn test_flood_triggers_at_limit(&mut self) {
         for i in 0..4 {
-            { let __v = match &(crate::core::support::server_assist::features::automod::detect_spam(format!("msg{}", i), &(self.current), 1, 7, Some(100.0 + (i as f64)))) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+            { let __v = match &(crate::core::support::server_assist::features::automod::detect_spam(format!("msg{}", i), &(self.current), 1, 7, Some(100.0 + ((i) as f64)))) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         }
         let mut reason = crate::core::support::server_assist::features::automod::detect_spam("msg4".to_string(), &(self.current), 1, 7, Some(104.0));
         { let __v = match &(reason) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
@@ -5412,7 +5412,7 @@ impl DetectSpamTest {
     }
     pub fn test_flood_window_expires(&mut self) {
         for i in 0..4 {
-            crate::core::support::server_assist::features::automod::detect_spam(format!("msg{}", i), &(self.current), 1, 7, Some(100.0 + (i as f64)));
+            crate::core::support::server_assist::features::automod::detect_spam(format!("msg{}", i), &(self.current), 1, 7, Some(100.0 + ((i) as f64)));
         }
         { let __v = match &(crate::core::support::server_assist::features::automod::detect_spam("msg".to_string(), &(self.current), 1, 7, Some(111.0))) { Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
@@ -5425,14 +5425,14 @@ impl DetectSpamTest {
     }
     pub fn test_users_and_guilds_are_isolated(&mut self) {
         for i in 0..4 {
-            crate::core::support::server_assist::features::automod::detect_spam(format!("m{}", i), &(self.current), 1, 7, Some(100.0 + (i as f64)));
+            crate::core::support::server_assist::features::automod::detect_spam(format!("m{}", i), &(self.current), 1, 7, Some(100.0 + ((i) as f64)));
         }
         { let __v = match &(crate::core::support::server_assist::features::automod::detect_spam("m".to_string(), &(self.current), 1, 8, Some(104.0))) { Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         { let __v = match &(crate::core::support::server_assist::features::automod::detect_spam("m".to_string(), &(self.current), 2, 7, Some(104.0))) { Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_empty_content_not_duplicate(&mut self) {
         for i in 0..4 {
-            { let __v = match &(crate::core::support::server_assist::features::automod::detect_spam("".to_string(), &(self.current), 1, 7, Some(100.0 + (i * 20 as f64)))) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+            { let __v = match &(crate::core::support::server_assist::features::automod::detect_spam("".to_string(), &(self.current), 1, 7, Some(100.0 + ((i * 20) as f64)))) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         }
     }
 }
