@@ -1086,7 +1086,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1137,7 +1137,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1187,7 +1187,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1199,7 +1199,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -6347,7 +6347,7 @@ impl FakeQuery {
     }
     pub fn select(&mut self, _cols: String) -> FakeQuery {
         self.op = "select".to_string();
-        self
+        self.clone()
     }
     pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `key`")
@@ -6369,7 +6369,7 @@ impl FakeQuery {
     }
     pub fn delete(&mut self) -> FakeQuery {
         self.op = "delete".to_string();
-        self
+        self.clone()
     }
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:75:4)
 }
@@ -6420,7 +6420,7 @@ pub fn make_cog(db: FakeDb) -> crate::cogs::game::BumpRta {
 }
 
 pub fn seed_pending(mut db: FakeDb, bump_at: __XlateDatetime, message_id: String, user_id: String) {
-    (db.tables).get("bump_rta_pending").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_pending"))).clone().push(serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&("456")).unwrap()), (("event_type").to_string(), serde_json::to_value(&("bump")).unwrap()), (("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("bump_message_id").to_string(), serde_json::to_value(&(message_id)).unwrap()), (("bump_at").to_string(), serde_json::to_value(&(bump_at.isoformat())).unwrap())].into_iter().collect()));
+    { let __v = (serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&("456")).unwrap()), (("event_type").to_string(), serde_json::to_value(&("bump")).unwrap()), (("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("bump_message_id").to_string(), serde_json::to_value(&(message_id)).unwrap()), (("bump_at").to_string(), serde_json::to_value(&(bump_at.isoformat())).unwrap())].into_iter().collect())).clone(); if let Some(__a) = (db.tables["bump_rta_pending"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
 }
 
 pub fn make_message() -> __XlateNamespace {

@@ -2596,7 +2596,7 @@ pub fn __data_TTS_ENGINES() -> &'static (String, String) {
 
 pub fn __data_TTS_SARASHINA_DEFAULT_VOICE() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| crate::core::general::ai::sarashina::__data_DEFAULT_VOICE())
+    DATA.get_or_init(|| crate::core::general::ai::sarashina::__data_DEFAULT_VOICE().clone())
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -2871,7 +2871,7 @@ impl TTSCog {
     }
     pub async fn _speaker_name(&self, speaker: i64) -> String {
         let mut speakers = (self._load_speakers()).await;
-        if __truthy(&({ let __v = ({ let __cmp_9 = speaker; (0 <= __cmp_9) && (__cmp_9 < ((speakers).len() as i64)) }).clone(); if __v { __xlate_index(&(speakers), speaker as i64) } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if ({ let __cmp_9 = speaker; (0 <= __cmp_9) && (__cmp_9 < ((speakers).len() as i64)) } && __truthy(&(__xlate_index(&(speakers), speaker as i64)))) {
             return __str_of(&__xlate_index(&(speakers), speaker as i64));
         }
         format!("話者ID {}", speaker)
@@ -2896,7 +2896,7 @@ impl TTSCog {
         }
         if speaker.is_some() {
             let mut speakers = (self._load_speakers()).await;
-            if __truthy(&({ let __v = (speakers).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(__truthy(&({ let __v = ({ let __cmp_10 = speaker.unwrap(); (0 <= __cmp_10) && (__cmp_10 < ((speakers).len() as i64)) }).clone(); if __v { __xlate_index(&(speakers), speaker.unwrap() as i64) } else { serde_json::to_value(&(__v)).unwrap() } }))))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if (!(speakers).is_empty() && !(({ let __cmp_10 = speaker.unwrap(); (0 <= __cmp_10) && (__cmp_10 < ((speakers).len() as i64)) } && __truthy(&(__xlate_index(&(speakers), speaker.unwrap() as i64)))))) {
                 __xlate_raise("ValueError", format!("{}", format!("話者ID {} は使えません。設定画面では名前の一部（例: ずんだ）でも指定できます。", speaker.unwrap())));
             }
             if speaker.unwrap() < 0 {
@@ -3230,7 +3230,7 @@ impl TTSCog {
         if !(!(speakers).is_empty()) {
             __xlate_raise("ValueError", format!("{}", "話者一覧を取得できませんでした。話者IDを数字で入力してください。"));
         }
-        let mut matches = speakers.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (i, n) = __comp_item.clone(); if __truthy(&({ let __v = (n).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__str_of(&n).to_lowercase().contains(&value.to_lowercase()))).unwrap() } else { __v } })) { Some((i, __str_of(&n))) } else { None } }).collect::<Vec<_>>();
+        let mut matches = speakers.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (i, n) = __comp_item.clone(); if (__truthy(&(n)) && __str_of(&n).to_lowercase().contains(&value.to_lowercase())) { Some((i, __str_of(&n))) } else { None } }).collect::<Vec<_>>();
         if !(!(matches).is_empty()) {
             __xlate_raise("ValueError", format!("{}", format!("「{}」に当てはまる話者がいません。", value)));
         }

@@ -8897,7 +8897,7 @@ impl WelcomeCardFontTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self._orig_candidates = crate::core::support::server_assist::features::welcome::__data__FONT_CANDIDATES();
+        self._orig_candidates = crate::core::support::server_assist::features::welcome::__data__FONT_CANDIDATES().clone();
         self.__base.cleanups.push(__XlateCleanup::Named("_restore_font_state".to_string()));
     }
     pub fn _restore_font_state(&mut self) {

@@ -1352,7 +1352,7 @@ impl QuizSession {
             return Vec::<serde_json::Value>::new();
         }
         let mut top = (__xlate_index(&(rows), 0 as i64)).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
-        rows.iter().filter_map(|__comp_item| { let (uid, score, _c, _a) = __comp_item.clone(); if score == top { Some(uid) } else { None } }).collect::<Vec<_>>()
+        rows.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let uid = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let score = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let _c = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); let _a = __arr.and_then(|__a| __a.get(3)).cloned().unwrap_or(serde_json::Value::Null); if __xlate_value_compare("==", &score, &top) { Some(uid) } else { None } }).collect::<Vec<_>>()
     }
 }
 

@@ -17,16 +17,6 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1483,7 +1473,7 @@ pub fn _script(kind: String, mut body: String) -> String {
         body = __xlate_slice_str(&body, Some(1 as i64), Some(-1 as i64), None);
     }
     let mut table = if kind.as_str() == "^" { _SUP } else { _SUB };
-    if __truthy(&({ let __v = (body).clone(); if !(__v).is_empty() { serde_json::to_value(&(body.chars().map(|__c| __c.to_string()).all(|ch| table.contains_key(&ch)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (!(body).is_empty() && body.chars().map(|__c| __c.to_string()).all(|ch| table.contains_key(&ch))) {
         return (body.chars().map(|__c| __c.to_string()).map(|ch| (table).get(&ch).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ch))).clone())).collect::<Vec<_>>().join("");
     }
     if ((body).chars().count() as i64) == 1 { format!("{}{}", kind, body) } else { format!("{}({})", kind, body) }
@@ -1601,7 +1591,7 @@ pub async fn _process(answer: String) -> LatexResult {
                 parts.push(__xlate_slice_str(&segment, Some(pos as i64), Some(m.start() as i64), None));
             }
             let mut body = { let __v = (m.group_name("d1")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (m.group_name("d2")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (m.group_name("d3")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (m.group_name("i1")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (m.group_name("i2")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } } } } } } } } } };
-            let mut display = ({ let __v = (m.group_name("d1")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { { let __v = (m.group_name("d2")).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { m.group_name("d3") } } } }).as_ref().is_some_and(|__x| !__x.is_empty());
+            let mut display = ((m.group_name("d1")).as_ref().is_some_and(|__x| !__x.is_empty()) || (m.group_name("d2")).as_ref().is_some_and(|__x| !__x.is_empty()) || (m.group_name("d3")).as_ref().is_some_and(|__x| !__x.is_empty()));
             parts.push(_Formula::new(body.trim().to_string(), display, "".to_string()));
             pos = m.end();
         }

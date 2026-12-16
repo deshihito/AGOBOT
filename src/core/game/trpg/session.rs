@@ -2128,7 +2128,7 @@ impl TrpgSession {
                         applied.push(format!("{} は {} を失った", __str_of(&(character.clone().unwrap()).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), item));
                     }
                 } else if __xlate_value_compare("not-in", &serde_json::to_value(&(item)).unwrap(), &(character.clone().unwrap()).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()) {
-                    (character.clone().unwrap()).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().push(item.clone());
+                    { let __v = serde_json::to_value(&(item)).unwrap(); if let Some(__a) = (character.as_mut().unwrap()["items"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
                     applied.push(format!("{} は {} を手に入れた", __str_of(&(character.clone().unwrap()).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), item));
                 }
             } else if __xlate_value_compare("==", &kind, &serde_json::to_value(&("flag")).unwrap()) {

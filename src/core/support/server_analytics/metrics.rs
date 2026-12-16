@@ -1047,7 +1047,7 @@ fn __xlate_parse_float(s: &str) -> f64 {
         Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1098,7 +1098,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1148,7 +1148,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1160,7 +1160,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -1692,7 +1692,7 @@ fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
 
 // import datetime (mapped)
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Overview {
     pub start: __XlateDate,
     pub end: __XlateDate,
@@ -1781,7 +1781,7 @@ pub fn build_heatmap(snapshot: &Value, end: __XlateDate, days: i64) -> Vec<Vec<i
         let mut row = __xlate_index(&(matrix), day_date.weekday() as i64);
         for hour in 0..24 {
             if hour < __len(&hours) {
-                __xlate_index(&(row), hour as i64) += __xlate_val_to_i64(&{ let __v = ((hours).get(((hour)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } });
+                { let __v = __xlate_val_to_i64(&{ let __v = ((hours).get(((hour)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }); let __i: i64 = (hour) as i64; let __vec = &mut row; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
             }
         }
     }

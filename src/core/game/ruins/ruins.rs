@@ -2019,7 +2019,7 @@ impl RuinsGame {
             for uid in leavers {
                 let mut total = (self.carrying).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone() + share;
                 let mut gained_artifacts: Vec<Value> = Vec::new();
-                if __truthy(&({ let __v = (((leavers).len() as i64) == 1).clone(); if __v { serde_json::to_value(&(self.path_artifacts)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+                if (((leavers).len() as i64) == 1 && !(self.path_artifacts).is_empty()) {
                     total += self.path_artifacts.iter().cloned().sum::<i64>();
                     gained_artifacts = { let __src: Vec<i64> = (self.path_artifacts.iter().cloned().collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
                     self.path_artifacts = Vec::<i64>::new();

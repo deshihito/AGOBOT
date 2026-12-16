@@ -4826,7 +4826,6 @@ impl ImakitaSummaryTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_client" => __xlate_catch(|| { self.make_client(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "completion" => __xlate_catch(|| { self.completion(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_trigger_summarizes_recent_non_bot_chat_in_chronological_order" => __xlate_catch(|| { __xlate_block_on(async { (self.test_trigger_summarizes_recent_non_bot_chat_in_chronological_order()).await; }); }),
                         "test_api_error_details_are_not_sent_to_the_channel" => __xlate_catch(|| { __xlate_block_on(async { (self.test_api_error_details_are_not_sent_to_the_channel()).await; }); }),
@@ -4852,7 +4851,6 @@ impl ImakitaSummaryTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_client" => __xlate_catch(|| { self.make_client(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "completion" => __xlate_catch(|| { self.completion(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_trigger_summarizes_recent_non_bot_chat_in_chronological_order" => __xlate_catch_future(async { (self.test_trigger_summarizes_recent_non_bot_chat_in_chronological_order()).await; }).await,
                         "test_api_error_details_are_not_sent_to_the_channel" => __xlate_catch_future(async { (self.test_api_error_details_are_not_sent_to_the_channel()).await; }).await,

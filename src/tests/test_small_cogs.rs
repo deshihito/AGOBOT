@@ -5626,7 +5626,6 @@ impl PyFileTreeTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_tree" => __xlate_catch(|| { self._tree(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_tree_lists_py_files_and_dirs_with_py" => __xlate_catch(|| { self.test_tree_lists_py_files_and_dirs_with_py(); }),
                         "test_no_py_files" => __xlate_catch(|| { self.test_no_py_files(); }),
                         _ => Ok(()),

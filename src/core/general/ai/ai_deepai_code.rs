@@ -2420,7 +2420,7 @@ pub fn build_headers(lane: Option<String>) -> HashMap<String, String> {
 }
 
 pub fn ensure_system_message(messages: Vec<Value>) -> Vec<Value> {
-    if __truthy(&({ let __v = (messages).clone(); if !(__v).is_empty() { serde_json::to_value(&(std::collections::HashSet::from(["system".to_string(), "developer".to_string()]).contains(&format!("{}", __get_str(&__xlate_index(&(messages), 0 as i64), "role", "")).to_lowercase()))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (!(messages).is_empty() && std::collections::HashSet::from(["system".to_string(), "developer".to_string()]).contains(&format!("{}", __get_str(&__xlate_index(&(messages), 0 as i64), "role", "")).to_lowercase())) {
         return messages;
     }
     { let mut __star_5: Vec<serde_json::Value> = Vec::new(); __star_5.push(serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("system")).unwrap()), (("content").to_string(), serde_json::to_value(&(_SYSTEM_FALLBACK)).unwrap())].into_iter().collect())); __star_5.extend(messages.iter().cloned()); __star_5 }
@@ -2730,7 +2730,7 @@ pub fn model_name(model_id: Option<String>) -> String {
 
 pub fn supports_images(model_id: String) -> bool {
     let mut bare = { let __s = &{ let __v = (model_id).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }; __s.strip_prefix(&PREFIX).unwrap_or(__s).to_string() };
-    __global__models_cache().lock().unwrap().clone().iter().any(|model| __truthy(&({ let __v = (__xlate_value_compare("==", &((*model)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone(), &serde_json::to_value(&(bare)).unwrap())).clone(); if __v { (__get(&(*model), "supports_images")).clone() } else { serde_json::to_value(&(__v)).unwrap() } })))
+    __global__models_cache().lock().unwrap().clone().iter().any(|model| (__xlate_value_compare("==", &((*model)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone(), &serde_json::to_value(&(bare)).unwrap()) && __truthy(&(__get(&(*model), "supports_images")))))
 }
 
 pub fn supports_reasoning_efforts(model_id: String) -> Vec<String> {

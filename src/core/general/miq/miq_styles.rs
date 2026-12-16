@@ -6,16 +6,6 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1463,7 +1453,7 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1514,7 +1504,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1564,7 +1554,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1576,7 +1566,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -2718,7 +2708,7 @@ pub fn render_miq_news_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let (mut band_top, mut band_bottom) = (452, H - ticker_h);
     let mut blue_top = band_top - 44;
     (d).rectangle((0), (blue_top), (W), (band_top), Some(__XlatePilColor::Tuple(vec![(18), (56), (132), (255)])), None, 1);
-    let mut who = format!("{}{}", shown_name, if __truthy(&({ let __v = (shown_user).clone(); if !(__v).is_empty() { serde_json::to_value(&(shown_user != shown_name)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) { format!("  @{}", shown_user) } else { "".to_string() });
+    let mut who = format!("{}{}", shown_name, if (!(shown_user).is_empty() && shown_user != shown_name) { format!("  @{}", shown_user) } else { "".to_string() });
     who = _miq_truncate_units(d, who, font_path, 25, W - 72, false);
     _miq_draw_name_units(img, d, 36, blue_top + 22, who, 25, font_path, (255, 255, 255, 255), "lm", 0);
     (d).rectangle((0), (band_top), (W), (band_bottom), Some(__XlatePilColor::Tuple(vec![(255), (255), (255), (255)])), None, 1);

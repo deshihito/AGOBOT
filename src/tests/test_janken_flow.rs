@@ -5417,7 +5417,6 @@ impl JankenFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "hand_view" => __xlate_catch(|| { __xlate_block_on(async { (self.hand_view(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_duplicate_recruit_refused" => __xlate_catch(|| { __xlate_block_on(async { (self.test_duplicate_recruit_refused()).await; }); }),
                         "test_multiplayer_draw_then_win" => __xlate_catch(|| { __xlate_block_on(async { (self.test_multiplayer_draw_then_win()).await; }); }),
@@ -5441,7 +5440,6 @@ impl JankenFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "hand_view" => __xlate_catch_future(async { (self.hand_view(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_duplicate_recruit_refused" => __xlate_catch_future(async { (self.test_duplicate_recruit_refused()).await; }).await,
                         "test_multiplayer_draw_then_win" => __xlate_catch_future(async { (self.test_multiplayer_draw_then_win()).await; }).await,

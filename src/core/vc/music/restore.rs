@@ -3083,7 +3083,7 @@ impl RestoreMixin {
             }
         } else {
             let mut url = (__get(&current, "stream_url")).clone();
-            if __truthy(&({ let __v = (b62_id).clone(); if __truthy(&(__v)) { { let __v = ((b62_id.is_string())).clone(); if __v { serde_json::to_value(&(!({ let __s: &str = AsRef::<str>::as_ref(&(b62_id.as_str().unwrap().to_string())); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) }))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } } } else { __v } })) {
+            if (__truthy(&(b62_id)) && (b62_id.is_string()) && !({ let __s: &str = AsRef::<str>::as_ref(&(b62_id.as_str().unwrap().to_string())); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) })) {
                 let (mut fresh_url, _) = (self.get_attachment_info(b62_id.as_str().unwrap().to_string(), guild_id)).await;
                 if fresh_url {
                     url = fresh_url;

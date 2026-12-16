@@ -4893,7 +4893,7 @@ impl AllSectionsTest {
         let mut store = GuildSettings::new(StubKV());
         let mut result = store.all_sections(__data_SECTION().clone());
         __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(result))), __XlatePyVal::Set(vec![__XlatePyVal::Str(("10").to_string()), __XlatePyVal::Str(("20").to_string())]), self.__base.long_message, None);
-        ((result).get("10").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "10"))).clone()).get("records").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "records"))).clone().push(99);
+        { let __v = serde_json::to_value(&(99)).unwrap(); if let Some(__a) = (result["10"]["records"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.get(10, __data_SECTION().clone()))), __XlatePyVal::Str(("records").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
     }
 }

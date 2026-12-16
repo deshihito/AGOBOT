@@ -866,6 +866,16 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -7620,7 +7630,7 @@ impl FakeChannel {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub fn embeds(&mut self) -> Vec<Value> {
-        self.sent.iter().filter_map(|__comp_item| { let (_c, kwargs) = __comp_item.clone(); if kwargs.get("embed") { Some(kwargs["embed"]) } else { None } }).collect::<Vec<_>>()
+        self.sent.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let _c = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let kwargs = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); if __truthy(&(__get(&kwargs, "embed"))) { Some((kwargs).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone()) } else { None } }).collect::<Vec<_>>()
     }
     pub fn panel_texts(&mut self) -> Vec<String> {
         let mut texts: Vec<String> = Vec::new();

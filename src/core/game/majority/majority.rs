@@ -1434,7 +1434,7 @@ impl MajoritySession {
     pub fn tally(&mut self) -> Value {
         let mut groups: Value = serde_json::Value::Object(vec![].into_iter().collect());
         for (uid, raw) in self.answers.as_object().unwrap().iter() {
-            (groups).as_object_mut().unwrap().entry(normalize_answer(raw)).or_insert(serde_json::Value::Array(vec![])).clone().push(uid);
+            { let __v = serde_json::to_value(&(uid)).unwrap(); if let Some(__a) = ((groups).as_object_mut().unwrap().entry(normalize_answer(raw)).or_insert(serde_json::Value::Array(vec![])).clone()).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         }
         let mut gained = serde_json::Value::Object(vec![].into_iter().collect());
         for uid in { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
@@ -1460,7 +1460,7 @@ impl MajoritySession {
             return Vec::<serde_json::Value>::new();
         }
         let mut top = (__xlate_index(&(rows), 0 as i64)).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
-        rows.iter().filter_map(|__comp_item| { let (uid, score) = __comp_item.clone(); if score == top { Some(uid) } else { None } }).collect::<Vec<_>>()
+        rows.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let uid = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let score = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); if __xlate_value_compare("==", &score, &top) { Some(uid) } else { None } }).collect::<Vec<_>>()
     }
 }
 

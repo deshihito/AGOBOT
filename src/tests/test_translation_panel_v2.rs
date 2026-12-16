@@ -3091,7 +3091,7 @@ impl FakeResponse {
 pub fn make_interaction(user_id: i64, guild_id: i64) -> __XlateNamespace {
     let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(FakeResponse::new())).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(guild_id)).unwrap())]);
     async fn edit_original_response(kwargs: HashMap<String, Value>) {
-        interaction.get_attr("response").get("calls").cloned().unwrap_or(serde_json::Value::Null).push(("edit_original_response".to_string(), kwargs));
+        { let __v = serde_json::to_value(&(("edit_original_response".to_string(), kwargs))).unwrap(); if let Some(__a) = (interaction.response.calls).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
     }
     interaction.set_attr("edit_original_response", serde_json::to_value(&(edit_original_response)).unwrap());
     interaction
@@ -3127,7 +3127,6 @@ impl TranslationPanelV2Test {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "assert_edit_is_v2_clean" => __xlate_catch(|| { self.assert_edit_is_v2_clean(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_panel_is_sent_as_components_v2" => __xlate_catch(|| { __xlate_block_on(async { (self.test_panel_is_sent_as_components_v2()).await; }); }),
                         "test_target_locale_select_edit_is_v2_clean" => __xlate_catch(|| { __xlate_block_on(async { (self.test_target_locale_select_edit_is_v2_clean()).await; }); }),
                         "test_source_locale_select_edit_is_v2_clean" => __xlate_catch(|| { __xlate_block_on(async { (self.test_source_locale_select_edit_is_v2_clean()).await; }); }),
@@ -3150,7 +3149,6 @@ impl TranslationPanelV2Test {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "assert_edit_is_v2_clean" => __xlate_catch(|| { self.assert_edit_is_v2_clean(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_panel_is_sent_as_components_v2" => __xlate_catch_future(async { (self.test_panel_is_sent_as_components_v2()).await; }).await,
                         "test_target_locale_select_edit_is_v2_clean" => __xlate_catch_future(async { (self.test_target_locale_select_edit_is_v2_clean()).await; }).await,
                         "test_source_locale_select_edit_is_v2_clean" => __xlate_catch_future(async { (self.test_source_locale_select_edit_is_v2_clean()).await; }).await,

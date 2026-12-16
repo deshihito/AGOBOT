@@ -1626,7 +1626,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         return;
     }
     let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __truthy(&({ let __v = (__xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
+    if (__xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return;
     }
     let mut channel = message.get("channel").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());

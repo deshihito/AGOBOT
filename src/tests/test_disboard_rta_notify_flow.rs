@@ -1306,7 +1306,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1357,7 +1357,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1407,7 +1407,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1419,7 +1419,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -8057,7 +8057,7 @@ impl FakeTable {
     }
     pub fn select(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> FakeTable {
         self._action = "select".to_string();
-        self
+        self.clone()
     }
     pub fn insert<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `insert` has unannotated parameter `values`")
@@ -8070,7 +8070,7 @@ impl FakeTable {
     }
     pub fn delete(&mut self) -> FakeTable {
         self._action = "delete".to_string();
-        self
+        self.clone()
     }
     pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `col`")
@@ -8085,7 +8085,7 @@ impl FakeTable {
         todo!("UNIMPLEMENTED: method `lt` has unannotated parameter `col`")
     }
     pub fn order(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> FakeTable {
-        self
+        self.clone()
     }
     pub fn limit<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `limit` has unannotated parameter `n`")
@@ -8095,11 +8095,11 @@ impl FakeTable {
     }
     pub fn _match(&mut self, row: &Value) -> bool {
         for (col, val) in self._filters.as_object().unwrap().iter() {
-            if __truthy(&({ let __v = ((val.is_array())).clone(); if __v { { let __v = (val.as_array().unwrap().clone()).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__xlate_value_compare("==", &__xlate_index(&(val.as_array().unwrap().clone()), 0 as i64), &serde_json::to_value(&("__in__")).unwrap()))).unwrap() } else { (__v).clone() } } } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if ((val.is_array()) && !(val.as_array().unwrap().clone()).is_empty() && __xlate_value_compare("==", &__xlate_index(&(val.as_array().unwrap().clone()), 0 as i64), &serde_json::to_value(&("__in__")).unwrap())) {
                 if !{ let __v = (__xlate_index(&(val.as_array().unwrap().clone()), 1 as i64)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|v| __str_of(&v)).collect::<Vec<_>>().contains(&(__str_of(&__get(&row, col)))) {
                     return false;
                 }
-            } else if __truthy(&({ let __v = ((val.is_array())).clone(); if __v { { let __v = (val.as_array().unwrap().clone()).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__xlate_value_compare("==", &__xlate_index(&(val.as_array().unwrap().clone()), 0 as i64), &serde_json::to_value(&("__lt__")).unwrap()))).unwrap() } else { (__v).clone() } } } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            } else if ((val.is_array()) && !(val.as_array().unwrap().clone()).is_empty() && __xlate_value_compare("==", &__xlate_index(&(val.as_array().unwrap().clone()), 0 as i64), &serde_json::to_value(&("__lt__")).unwrap())) {
                 if !((__xlate_value_compare("is-not", &(__get(&row, col)).clone(), &{ let _ = (()); serde_json::Value::Null }) && __str_of(&__get(&row, col)) < __str_of(&__xlate_index(&(val.as_array().unwrap().clone()), 1 as i64)))) {
                     return false;
                 }
@@ -8119,7 +8119,7 @@ impl FakeTable {
             return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&({ let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self._match(&(r))).map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>())).unwrap())]);
         }
         if self._action.as_str() == "insert" {
-            rows.push(dict(self._values));
+            { let __v = serde_json::to_value(&(dict(self._values))).unwrap(); if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
             return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self._values).unwrap()]))).unwrap())]);
         }
         if self._action.as_str() == "upsert" {
@@ -8132,7 +8132,7 @@ impl FakeTable {
                     return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![row]))).unwrap())]);
                 }
             }
-            rows.push(dict(self._values));
+            { let __v = serde_json::to_value(&(dict(self._values))).unwrap(); if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
             return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self._values).unwrap()]))).unwrap())]);
         }
         if self._action.as_str() == "update" {
@@ -8284,13 +8284,13 @@ impl NotifyFlowTest {
         let mut before = ((channel.sent).len() as i64);
         (cog.on_message(_service_message(kind, t1, channel))).await;
         let mut new_sends = __xlate_slice_vec(&channel.sent, Some(before as i64), None, None);
-        let mut rta = new_sends.iter().filter(|kw| ({ let __v = ((**kw).get("embed").cloned()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(serde_json::to_value(&(__xlate_value_compare("==", &((**kw)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed"))).clone().get("title").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("RTA記録")).unwrap()))).unwrap()) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x))).map(|kw| ((*kw)).clone()).collect::<Vec<_>>();
+        let mut rta = new_sends.iter().filter(|kw| (((**kw).get("embed").cloned()).as_ref().is_some_and(|__x| __truthy(__x)) && __xlate_value_compare("==", &((**kw)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed"))).clone().get("title").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("RTA記録")).unwrap()))).map(|kw| ((*kw)).clone()).collect::<Vec<_>>();
         __xlate_assert_true(__XlatePyVal::List((rta).iter().map(|__pyv_3| __XlatePyVal::Dict((__pyv_3).iter().map(|(__pyk_4, __pyv_5)| (__XlatePyVal::Str((__pyk_4).to_string()), __xlate_py_from_json((__pyv_5)))).collect())).collect()), self.__base.long_message, Some(format!("{}", format!("{}: RTA記録 embed が投稿されていない: {}", kind, new_sends))));
         __xlate_assert_in(__XlatePyVal::Str((kind).to_string()), __xlate_py_from_json(&((__xlate_index(&(rta), 0 as i64)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed"))).clone().get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
         let mut events = __get_or(&db.tables, "bump_rta_events", serde_json::Value::Array(vec![]));
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(events))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, Some(format!("{}", format!("{}: イベント記録がない", kind))));
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(events)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("event_type").to_string())), __XlatePyVal::Str((kind).to_string()), self.__base.long_message, None);
-        let mut rpc_names = db.rpc_calls.iter().filter_map(|__comp_item| { let (name, _) = __comp_item.clone(); Some(name) }).collect::<Vec<_>>();
+        let mut rpc_names = db.rpc_calls.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let name = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); Some(name) }).collect::<Vec<_>>();
         __xlate_assert_in(__XlatePyVal::Str(("record_bump_rta_best").to_string()), __XlatePyVal::List((rpc_names).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), self.__base.long_message, None);
     }
     pub async fn test_bump_full_cycle(&mut self) {

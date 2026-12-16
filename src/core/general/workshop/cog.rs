@@ -1696,7 +1696,7 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1747,7 +1747,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1797,7 +1797,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1809,7 +1809,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -4225,7 +4225,7 @@ pub const WORKSHOP_ID: &str = "WORKSHOP";
 pub fn _tier_rows() -> Vec<crate::core::economy_image::PanelRow> {
     let mut rows: Vec<PanelRow> = Vec::new();
     for (tier_id, tier) in crate::core::general::workshop::workshop::__data_MACHINE_TIERS().as_object().unwrap().iter() {
-        let mut materials = ({ let __v = ((tier).get("production").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let (item_id, _w) = __comp_item.clone(); Some(((crate::core::general::items::items::__data_ITEM_DEFS()).get(((item_id)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()) })).collect::<Vec<_>>().join("・");
+        let mut materials = ({ let __v = ((tier).get("production").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let item_id = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let _w = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(((crate::core::general::items::items::__data_ITEM_DEFS()).get((item_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", item_id))).clone()).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()) })).collect::<Vec<_>>().join("・");
         rows.push(PanelRow::new(__str_of(&((tier).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("{} AGO", __xlate_pyformat_value(&(tier).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone(), ",")), format!("{}時間ごとに {} を生産、貯蔵は{}時間分まで、寿命{}サイクル（満稼働で約{}日）で消える使い捨て", __str_of(&(tier).get("cycle_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))).clone()), materials, __str_of(&(tier).get("storage_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "storage_hours"))).clone()), __str_of(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone()), __xlate_pyformat_f64(crate::core::general::workshop::workshop::lifetime_days(tier_id.to_string()), ".0f")), { None }));
     }
     rows
@@ -4302,7 +4302,7 @@ pub fn _workshop_embed(cog: WorkshopCog, user_id: i64, image: bool) -> __XlateEm
         return embed;
     }
     let (mut banner, mut sections) = workshop_panel_content(cog, user_id);
-    let mut section_map = sections.iter().filter_map(|__comp_item| { let (title, rows) = __comp_item.clone(); Some((title, rows)) }).collect::<std::collections::HashMap<_, _>>();
+    let mut section_map = sections.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let title = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let rows = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some((title, rows)) }).collect::<std::collections::HashMap<_, _>>();
     let mut machine_rows = section_map.get("所有加工機").cloned().unwrap_or(serde_json::Value::Array(vec![]));
     if __truthy(&(machine_rows)) {
         let mut lines = { let __v = (machine_rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| if __truthy(&(row.get("sub").cloned().unwrap_or(serde_json::Value::Null))) { format!("・{} — {}／{}", __str_of(&row.get("label").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&row.get("sub").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&row.get("value").cloned().unwrap_or(serde_json::Value::Null))) } else { format!("・{} — {}", __str_of(&row.get("label").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&row.get("value").cloned().unwrap_or(serde_json::Value::Null))) }).collect::<Vec<_>>();

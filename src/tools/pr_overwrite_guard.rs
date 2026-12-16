@@ -897,16 +897,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
@@ -4909,7 +4899,7 @@ pub fn __py_main() -> i64 {
         let mut subjects: HashMap<String, String> = HashMap::new();
         for (lineno, content) in deleted {
             let mut stripped = content.trim().to_string();
-            if { let __v = (((stripped).chars().count() as i64) < MIN_LINE_LEN).clone(); if __v { __v } else { __data_TRIVIAL().match_(&stripped) } } {
+            if (((stripped).chars().count() as i64) < MIN_LINE_LEN || (__data_TRIVIAL().match_(&stripped)).as_ref().is_some_and(|__x| true)) {
                 continue;
             }
             if (head_lines).iter().find(|(__k, _)| __k == &stripped).map(|(_, __v)| __v.clone()).unwrap_or(0) > 0 {
@@ -4922,7 +4912,7 @@ pub fn __py_main() -> i64 {
             }
             let (mut sha, mut author, mut atime) = info.clone().unwrap();
             let mut age_days = if (atime != 0) { __truediv(((head_time - atime) as f64), 86400.0) } else { ((9999) as f64) };
-            let mut author_foreign = !(pr_authors.iter().any(|token| __truthy(&({ let __v = ((*token)).clone(); if !(__v).is_empty() { serde_json::to_value(&(author.contains(&(*token)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } }))));
+            let mut author_foreign = !(pr_authors.iter().any(|token| (!((*token)).is_empty() && author.contains(&(*token)))));
             if age_days <= ((BULK_DAYS) as f64) {
                 recent += 1;
             }

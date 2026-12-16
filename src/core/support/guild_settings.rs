@@ -1527,7 +1527,7 @@ pub fn __data_WEATHER_DEFAULTS() -> &'static Value {
 pub fn weather_settings(guild_id: i64) -> Value {
     let mut raw = get_store().get(guild_id, WEATHER_SECTION.to_string());
     let mut result = serde_json::to_value(&(__data_WEATHER_DEFAULTS())).unwrap_or(serde_json::Value::Null);
-    if __truthy(&({ let __v = (({ let __v = &(__get(&raw, "default_area")); (__v.is_string()) })).clone(); if __v { (raw).get("default_area").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "default_area"))).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (({ let __v = &(__get(&raw, "default_area")); (__v.is_string()) }) && __truthy(&((raw).get("default_area").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "default_area"))).clone()))) {
         result["default_area"] = serde_json::to_value(&((raw).get("default_area").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "default_area"))).clone())).unwrap();
     }
     if ({ let __v = &(__get(&raw, "post_enabled")); (__v.is_boolean()) }) {
@@ -1536,10 +1536,10 @@ pub fn weather_settings(guild_id: i64) -> Value {
     if ({ let __v = &(__get(&raw, "post_channel_id")); ((__v.is_boolean() || __v.is_i64() || __v.is_u64())) }) {
         result["post_channel_id"] = serde_json::to_value(&((raw).get("post_channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_channel_id"))).clone())).unwrap();
     }
-    if __truthy(&({ let __v = (({ let __v = &(__get(&raw, "post_time")); (__v.is_string()) })).clone(); if __v { (raw).get("post_time").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_time"))).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (({ let __v = &(__get(&raw, "post_time")); (__v.is_string()) }) && __truthy(&((raw).get("post_time").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_time"))).clone()))) {
         result["post_time"] = serde_json::to_value(&((raw).get("post_time").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_time"))).clone())).unwrap();
     }
-    if __truthy(&({ let __v = (({ let __v = &(__get(&raw, "posted_date")); (__v.is_string()) })).clone(); if __v { (raw).get("posted_date").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "posted_date"))).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (({ let __v = &(__get(&raw, "posted_date")); (__v.is_string()) }) && __truthy(&((raw).get("posted_date").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "posted_date"))).clone()))) {
         result["posted_date"] = serde_json::to_value(&((raw).get("posted_date").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "posted_date"))).clone())).unwrap();
     }
     result
@@ -1574,14 +1574,14 @@ pub fn news_settings(guild_id: i64) -> Value {
     }
     let mut feeds = (__get(&raw, "feeds")).clone();
     if (feeds.is_array()) {
-        let mut cleaned = feeds.as_array().unwrap().clone().iter().filter(|key| __truthy(&({ let __v = (({ let __v = &((**key)); (__v.is_string()) })).clone(); if __v { (**key) } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|key| ((*key)).clone()).collect::<Vec<_>>();
+        let mut cleaned = feeds.as_array().unwrap().clone().iter().filter(|key| (({ let __v = &((**key)); (__v.is_string()) }) && __truthy(&((**key))))).map(|key| ((*key)).clone()).collect::<Vec<_>>();
         if !(cleaned).is_empty() {
             result["feeds"] = serde_json::to_value(&(cleaned)).unwrap();
         }
     }
     let mut seen = (__get(&raw, "seen")).clone();
     if (seen.is_array()) {
-        result["seen"] = serde_json::to_value(&(__xlate_slice_vec(&seen.as_array().unwrap().clone().iter().filter(|link| __truthy(&({ let __v = (({ let __v = &((**link)); (__v.is_string()) })).clone(); if __v { (**link) } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|link| ((*link)).clone()).collect::<Vec<_>>(), Some(-NEWS_SEEN_LIMIT as i64), None, None))).unwrap();
+        result["seen"] = serde_json::to_value(&(__xlate_slice_vec(&seen.as_array().unwrap().clone().iter().filter(|link| (({ let __v = &((**link)); (__v.is_string()) }) && __truthy(&((**link))))).map(|link| ((*link)).clone()).collect::<Vec<_>>(), Some(-NEWS_SEEN_LIMIT as i64), None, None))).unwrap();
     }
     let mut raw_feeds = (__get(&raw, "custom_feeds")).clone();
     if (raw_feeds.is_array()) {
@@ -1603,11 +1603,11 @@ pub fn news_settings(guild_id: i64) -> Value {
     }
     let mut custom_seen = (__get(&raw, "custom_seen")).clone();
     if (custom_seen.is_array()) {
-        result["custom_seen"] = serde_json::to_value(&(__xlate_slice_vec(&custom_seen.as_array().unwrap().clone().iter().filter(|link| __truthy(&({ let __v = (({ let __v = &((**link)); (__v.is_string()) })).clone(); if __v { (**link) } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|link| ((*link)).clone()).collect::<Vec<_>>(), Some(-NEWS_SEEN_LIMIT as i64), None, None))).unwrap();
+        result["custom_seen"] = serde_json::to_value(&(__xlate_slice_vec(&custom_seen.as_array().unwrap().clone().iter().filter(|link| (({ let __v = &((**link)); (__v.is_string()) }) && __truthy(&((**link))))).map(|link| ((*link)).clone()).collect::<Vec<_>>(), Some(-NEWS_SEEN_LIMIT as i64), None, None))).unwrap();
     }
     let mut custom_seeded = (__get(&raw, "custom_seeded")).clone();
     if (custom_seeded.is_array()) {
-        result["custom_seeded"] = serde_json::to_value(&(__xlate_slice_vec(&custom_seeded.as_array().unwrap().clone().iter().filter(|u| __truthy(&({ let __v = (({ let __v = &((**u)); (__v.is_string()) })).clone(); if __v { (**u) } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|u| ((*u)).clone()).collect::<Vec<_>>(), None, Some(MAX_CUSTOM_FEEDS as i64), None))).unwrap();
+        result["custom_seeded"] = serde_json::to_value(&(__xlate_slice_vec(&custom_seeded.as_array().unwrap().clone().iter().filter(|u| (({ let __v = &((**u)); (__v.is_string()) }) && __truthy(&((**u))))).map(|u| ((*u)).clone()).collect::<Vec<_>>(), None, Some(MAX_CUSTOM_FEEDS as i64), None))).unwrap();
     }
     result
 }

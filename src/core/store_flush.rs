@@ -133,7 +133,7 @@ impl DirtyFlushMixin {
         }
     }
     pub fn maybe_flush(&self) {
-        if ({ let __v = (self._dirty).clone(); if (__v != 0) { ((__xlate_monotonic() - self._last_flush >= self._flush_interval) as i64) } else { __v } } != 0) {
+        if ((self._dirty != 0) && __xlate_monotonic() - self._last_flush >= self._flush_interval) {
             self.flush();
         }
     }

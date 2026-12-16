@@ -3272,7 +3272,7 @@ pub async fn _runner(cog: &Value) {
 
 pub fn start_tasks(cog: &Value) {
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-    cog.get("_feature_tasks").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()).push(task);
+    { let __v = serde_json::to_value(&(task)).unwrap(); if let Some(__a) = (cog.get("_feature_tasks").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
 }
 
 #[derive(Clone)]

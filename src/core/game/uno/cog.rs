@@ -4020,13 +4020,13 @@ impl UnoGame {
             for num in numbers {
                 let mut count = if num.as_str() == "0" { 1 } else { 2 };
                 for _ in 0..count {
-                    self.deck.push(format!("{}の{}", color, num));
+                    { let __v = serde_json::to_value(&(format!("{}の{}", color, num))).unwrap(); if let Some(__a) = (self.deck.as_mut().expect("NoneType has no attribute 'append'")).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
                 }
             }
         }
         for spec in specials {
             for _ in 0..4 {
-                self.deck.push(spec.clone());
+                { let __v = serde_json::to_value(&(spec)).unwrap(); if let Some(__a) = (self.deck.as_mut().expect("NoneType has no attribute 'append'")).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
             }
         }
         __xlate_rand_shuffle(&mut self.deck);

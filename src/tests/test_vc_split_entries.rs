@@ -5000,7 +5000,6 @@ impl DispatchTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_dispatch" => __xlate_catch(|| { __xlate_block_on(async { (self._dispatch(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_music_entries_route_to_music_cog" => __xlate_catch(|| { __xlate_block_on(async { (self.test_music_entries_route_to_music_cog()).await; }); }),
                         "test_music_queue_receives_interaction_not_responder" => __xlate_catch(|| { __xlate_block_on(async { (self.test_music_queue_receives_interaction_not_responder()).await; }); }),
                         "test_music_search_opens_selective_search_modal" => __xlate_catch(|| { __xlate_block_on(async { (self.test_music_search_opens_selective_search_modal()).await; }); }),
@@ -5022,7 +5021,6 @@ impl DispatchTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_dispatch" => __xlate_catch_future(async { (self._dispatch(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_music_entries_route_to_music_cog" => __xlate_catch_future(async { (self.test_music_entries_route_to_music_cog()).await; }).await,
                         "test_music_queue_receives_interaction_not_responder" => __xlate_catch_future(async { (self.test_music_queue_receives_interaction_not_responder()).await; }).await,
                         "test_music_search_opens_selective_search_modal" => __xlate_catch_future(async { (self.test_music_search_opens_selective_search_modal()).await; }).await,

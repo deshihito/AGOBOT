@@ -8212,7 +8212,7 @@ impl FakeMessage {
         if kwargs.contains_key("content") {
             self.content = Some((kwargs).get("content").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content"))).clone());
         }
-        self
+        self.clone()
     }
 }
 

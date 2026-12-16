@@ -1,13 +1,3 @@
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -319,7 +309,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -370,7 +360,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -420,7 +410,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -432,7 +422,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -4611,7 +4601,7 @@ pub fn __data_EVENT_AT() -> __XlateDatetime {
 pub fn make_message(author_id: i64, title: Option<String>, description: String, fields: ((String, String), (String, String), (String, String)), user_id: i64) -> __XlateNamespace {
     let mut metadata = __XlateNamespace::new(vec![("type".to_string(), serde_json::to_value(&(2i64)).unwrap()), ("user".to_string(), serde_json::to_value(&(if user_id.is_some() { serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap())]))).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), ("created_at".to_string(), serde_json::to_value(&(__data_EVENT_AT())).unwrap())]);
     let mut embed = __XlateNamespace::new(vec![("title".to_string(), serde_json::to_value(&(title)).unwrap()), ("description".to_string(), serde_json::to_value(&({ let __v = (description).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } })).unwrap()), ("footer".to_string(), serde_json::to_value(&(())).unwrap()), ("fields".to_string(), serde_json::to_value(&({ let __t = (fields); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.filter_map(|__comp_item| { let (n, v) = __comp_item.clone(); Some(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&(n)).unwrap()), ("value".to_string(), serde_json::to_value(&(v)).unwrap())])) }).collect::<Vec<_>>())).unwrap()), ("author".to_string(), serde_json::to_value(&(())).unwrap()), ("url".to_string(), serde_json::to_value(&(())).unwrap())]);
-    __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(MESSAGE_ID)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("type".to_string(), serde_json::to_value(&(0i64)).unwrap())]))).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(author_id)).unwrap()), ("bot".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("application_id".to_string(), serde_json::to_value(&(author_id)).unwrap()), ("webhook_id".to_string(), serde_json::to_value(&(())).unwrap()), ("interaction_metadata".to_string(), serde_json::to_value(&(metadata)).unwrap()), ("interaction".to_string(), serde_json::to_value(&(())).unwrap()), ("created_at".to_string(), serde_json::to_value(&(__data_EVENT_AT())).unwrap()), ("embeds".to_string(), serde_json::to_value(&(if __truthy(&({ let __v = (title).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { serde_json::to_value(&(__v.unwrap())).unwrap() } else { { let __v = (description).clone(); if !(__v).is_empty() { serde_json::to_value(&(__v)).unwrap() } else { serde_json::to_value(&(fields)).unwrap() } } } })) { serde_json::to_value(&(vec![embed])).unwrap() } else { serde_json::Value::Array(vec![]) })).unwrap()), ("content".to_string(), serde_json::to_value(&("")).unwrap())])
+    __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(MESSAGE_ID)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("type".to_string(), serde_json::to_value(&(0i64)).unwrap())]))).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(author_id)).unwrap()), ("bot".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("application_id".to_string(), serde_json::to_value(&(author_id)).unwrap()), ("webhook_id".to_string(), serde_json::to_value(&(())).unwrap()), ("interaction_metadata".to_string(), serde_json::to_value(&(metadata)).unwrap()), ("interaction".to_string(), serde_json::to_value(&(())).unwrap()), ("created_at".to_string(), serde_json::to_value(&(__data_EVENT_AT())).unwrap()), ("embeds".to_string(), serde_json::to_value(&(if ((title).as_ref().is_some_and(|__x| !__x.is_empty()) || !(description).is_empty() || { let _ = &(fields); true }) { serde_json::to_value(&(vec![embed])).unwrap() } else { serde_json::Value::Array(vec![]) })).unwrap()), ("content".to_string(), serde_json::to_value(&("")).unwrap())])
 }
 
 pub struct DicoallDetectionTest {

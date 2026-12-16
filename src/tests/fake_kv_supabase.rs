@@ -1299,14 +1299,14 @@ impl _Query {
     }
     pub fn select(&mut self, columns: String) -> _Query {
         self.op = "select".to_string();
-        self
+        self.clone()
     }
     pub fn upsert<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `upsert` has unannotated parameter `row`")
     }
     pub fn delete(&mut self) -> _Query {
         self.op = "delete".to_string();
-        self
+        self.clone()
     }
     pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `column`")
@@ -1334,7 +1334,7 @@ impl _Query {
         true
     }
     pub fn execute(&mut self) -> _Result {
-        (self.db).as_ref().and_then(|__v| __v.get("calls")).cloned().unwrap_or(serde_json::Value::Null).push((self.op, self.table));
+        { let __v = serde_json::to_value(&((self.op, self.table))).unwrap(); if let Some(__a) = (self.db.calls).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         if __xlate_value_compare("is-not", &(self.db).as_ref().and_then(|__v| __v.get("error")).cloned().unwrap_or(serde_json::Value::Null), &{ let _ = (()); serde_json::Value::Null }) {
             __xlate_raise("Exception", format!("{}", (self.db).as_ref().and_then(|__v| __v.get("error")).cloned().unwrap_or(serde_json::Value::Null)));
         }

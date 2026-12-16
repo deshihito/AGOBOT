@@ -861,16 +861,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
@@ -4537,7 +4527,7 @@ pub async fn __py_main() -> i64 {
         eprintln!("No source keys found in {}", args.clone().get_string("source"));
         return 2;
     }
-    let mut targets = args.clone().get_string("targets").split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().filter(|value| __truthy(&({ let __v = ((**value).trim().to_string()).clone(); if !(__v).is_empty() { serde_json::to_value(&((**value).trim().to_string().as_str() != "ja")).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|value| (*value).trim().to_string()).collect::<Vec<_>>();
+    let mut targets = args.clone().get_string("targets").split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().filter(|value| (!((**value).trim().to_string()).is_empty() && (**value).trim().to_string().as_str() != "ja")).map(|value| (*value).trim().to_string()).collect::<Vec<_>>();
     let mut missing: HashMap<String, Vec<String>> = HashMap::new();
     for target in targets {
         let mut existing = load_json(&(std::path::PathBuf::from(args.clone().get_string("output_dir")).join(&format!("{}.json", target))));

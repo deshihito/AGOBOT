@@ -1235,7 +1235,7 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1286,7 +1286,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1336,7 +1336,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1348,7 +1348,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -7924,9 +7924,9 @@ impl OnboardingPermissionsTest {
         let mut results = crate::core::support::server_setup::cog::check_onboarding_permissions(guild, channel);
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::server_setup::cog::has_missing_permissions(results))), self.__base.long_message, None);
         let mut by_label = results.iter().map(|r| (((*r)).get("label").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label"))).clone(), ((*r)).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone())).collect::<std::collections::HashMap<_, _>>();
-        __xlate_assert_eq(__xlate_py_from_json(&((by_label).get("基本（このチャンネル）").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "基本（このチャンネル）"))).clone())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("ロールの管理").to_string()), __xlate_py_from_json(&((by_label).get("ロールの管理（認証・ミュート・ロールショップ）").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ロールの管理（認証・ミュート・ロールショップ）"))).clone())), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("ウェブフックの管理").to_string()), __xlate_py_from_json(&((by_label).get("ウェブフックの管理（グローバルチャット・自動翻訳）").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ウェブフックの管理（グローバルチャット・自動翻訳）"))).clone())), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&((by_label).get(&serde_json::to_value(&("基本（このチャンネル）")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "基本（このチャンネル）"))).clone())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ロールの管理").to_string()), __xlate_py_from_json(&((by_label).get(&serde_json::to_value(&("ロールの管理（認証・ミュート・ロールショップ）")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ロールの管理（認証・ミュート・ロールショップ）"))).clone())), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ウェブフックの管理").to_string()), __xlate_py_from_json(&((by_label).get(&serde_json::to_value(&("ウェブフックの管理（グローバルチャット・自動翻訳）")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ウェブフックの管理（グローバルチャット・自動翻訳）"))).clone())), self.__base.long_message, None);
         let mut report = crate::core::support::server_setup::cog::format_onboarding_report(results);
         __xlate_assert_in(__XlatePyVal::Str(("足りない権限: ロールの管理").to_string()), __XlatePyVal::Str((report).to_string()), self.__base.long_message, None);
     }

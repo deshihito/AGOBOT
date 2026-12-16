@@ -3308,7 +3308,7 @@ impl ApplicationModal {
 
 pub fn _can_review(interaction: __XlateNamespace) -> bool {
     let mut permissions = interaction.get_attr("user").get("guild_permissions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    __truthy(&({ let __v = (permissions.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())).clone(); if __truthy(&(__v)) { __v } else { permissions.get("manage_guild").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } }))
+    (__truthy(&(permissions.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))) || __truthy(&(permissions.get("manage_guild").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))))
 }
 
 pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: String) {
@@ -3332,7 +3332,7 @@ pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: S
 }
 
 pub async fn _notify_applicant(cog: &Value, interaction: __XlateNamespace, message: &Value, entry: &Value) {
-    if __truthy(&({ let __v = (!(__get(&entry, "status")).as_str().is_some_and(|__s| __data_DECIDED().contains(__s))).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { (__get(&entry, "notified")).clone() } })) {
+    if (!(__get(&entry, "status")).as_str().is_some_and(|__s| __data_DECIDED().contains(__s)) || __truthy(&(__get(&entry, "notified")))) {
         return;
     }
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/applications.py:312:4)

@@ -1595,7 +1595,7 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1646,7 +1646,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1696,7 +1696,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1708,7 +1708,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -2749,7 +2749,7 @@ pub fn extract_urls(text: String) -> Vec<String> {
     let mut urls: Vec<String> = Vec::<String>::new();
     for raw in __data__URL_RE().findall(&{ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }) {
         let mut url = { let __chars = _TRAILING; raw.trim_end_matches(|__c: char| __chars.contains(__c)).to_string() };
-        if __truthy(&({ let __v = (url).clone(); if !(__v).is_empty() { serde_json::to_value(&(!urls.contains(&(url)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(url).is_empty() && !urls.contains(&(url))) {
             urls.push(url.clone());
         }
     }
@@ -2892,7 +2892,7 @@ pub fn _html_to_text(html: String) -> (String, String) {
     if (((text).chars().count() as i64) < 200 && soup.body.is_some() && root != soup.body) {
         text = _normalize(soup.body.get_text("\n"));
     }
-    if __truthy(&({ let __v = (description).clone(); if !(__v).is_empty() { serde_json::to_value(&(!text.contains(&description))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (!(description).is_empty() && !text.contains(&description)) {
         text = if !(text).is_empty() { format!("{}\n\n{}", description, text) } else { description };
     }
     (title, text)
@@ -3140,7 +3140,7 @@ pub fn _sanitize(text: String) -> String {
 pub fn _message_text(message: &Value) -> String {
     let mut parts = vec![{ let __v = (message.get("clean_content").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }];
     for embed in { let __v = (message.get("embeds").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-        if __truthy(&({ let __v = (embed.get("title").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { embed.get("description").cloned().unwrap_or(serde_json::Value::Null) } })) {
+        if (__truthy(&(embed.get("title").cloned().unwrap_or(serde_json::Value::Null))) || __truthy(&(embed.get("description").cloned().unwrap_or(serde_json::Value::Null)))) {
             parts.push(serde_json::to_value(&(format!("{} {}", __str_of(&{ let __v = (embed.get("title").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }), __str_of(&{ let __v = (embed.get("description").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } })).trim().to_string())).unwrap());
         }
     }

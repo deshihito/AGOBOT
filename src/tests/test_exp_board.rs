@@ -7411,8 +7411,8 @@ impl AggregationTest {
     pub fn test_global_merges_guilds(&mut self) {
         let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "chat".to_string(), { None });
         let mut by_id = rows.iter().map(|r| (((*r)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone(), ((*r)).clone())).collect::<std::collections::HashMap<_, _>>();
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((by_id).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())), __XlatePyVal::Str(("chat_exp").to_string())), __XlatePyVal::Int(((5700)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((by_id).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())), __XlatePyVal::Str(("vc_exp").to_string())), __XlatePyVal::Int(((3100)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((by_id).get(&serde_json::to_value(&(1)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())), __XlatePyVal::Str(("chat_exp").to_string())), __XlatePyVal::Int(((5700)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((by_id).get(&serde_json::to_value(&(1)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())), __XlatePyVal::Str(("vc_exp").to_string())), __XlatePyVal::Int(((3100)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_31| __xlate_py_from_json((__pyv_31))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("user_id").to_string())), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
     }
     pub fn test_unknown_axis_falls_back_to_general(&mut self) {

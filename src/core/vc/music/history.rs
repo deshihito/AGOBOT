@@ -966,7 +966,7 @@ pub fn select_autoplay_candidate(mut histories: Option<HashMap<i64, Vec<Value>>>
         }
         return Some((_as_candidate(&(track), { None }), "related".to_string()));
     }
-    let mut eligible_global = { let __v = (global_pool).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().filter(|track| __truthy(&({ let __v = (!exclude.contains(&__get(&(**track), "key"))).clone(); if __v { (__get(&(**track), "input")).clone() } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|track| ((*track)).clone()).collect::<Vec<_>>();
+    let mut eligible_global = { let __v = (global_pool).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().filter(|track| (!exclude.contains(&__get(&(**track), "key")) && __truthy(&(__get(&(**track), "input"))))).map(|track| ((*track)).clone()).collect::<Vec<_>>();
     let mut picked = _weighted_pick(eligible_global, rng.clone().unwrap());
     if picked.is_some() {
         return Some((_as_candidate(&(picked.clone().unwrap()), { None }), "global".to_string()));

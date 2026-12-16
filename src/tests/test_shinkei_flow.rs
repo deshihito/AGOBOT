@@ -6841,8 +6841,6 @@ impl ShinkeiFlowTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
-                        "flip" => __xlate_catch(|| { __xlate_block_on(async { (self.flip(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
-                        "wait_current" => __xlate_catch(|| { __xlate_block_on(async { (self.wait_current(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_two_player_game_records_winner" => __xlate_catch(|| { __xlate_block_on(async { (self.test_two_player_game_records_winner()).await; }); }),
                         "test_timeout_uses_autoplay" => __xlate_catch(|| { __xlate_block_on(async { (self.test_timeout_uses_autoplay()).await; }); }),
                         "test_timeout_autoplay_off_skips_turn" => __xlate_catch(|| { __xlate_block_on(async { (self.test_timeout_autoplay_off_skips_turn()).await; }); }),
@@ -6868,8 +6866,6 @@ impl ShinkeiFlowTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "flip" => __xlate_catch_future(async { (self.flip(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "wait_current" => __xlate_catch_future(async { (self.wait_current(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_two_player_game_records_winner" => __xlate_catch_future(async { (self.test_two_player_game_records_winner()).await; }).await,
                         "test_timeout_uses_autoplay" => __xlate_catch_future(async { (self.test_timeout_uses_autoplay()).await; }).await,
                         "test_timeout_autoplay_off_skips_turn" => __xlate_catch_future(async { (self.test_timeout_autoplay_off_skips_turn()).await; }).await,

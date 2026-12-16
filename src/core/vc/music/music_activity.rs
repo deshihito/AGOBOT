@@ -1634,7 +1634,7 @@ pub fn extract_youtube_video_id(url: &Value) -> Option<String> {
             candidate = parts[((1) as i64) as usize];
         }
     }
-    { let _ = (if { let __v = (({ let _ = &candidate; false })).clone(); if __v { __data__VIDEO_ID().fullmatch(&candidate) } else { __v } } { { let _ = (candidate); None } } else { { let _ = (()); None } }); None }
+    { let _ = (if (({ let _ = &candidate; false }) && (__data__VIDEO_ID().fullmatch(&candidate)).as_ref().is_some_and(|__x| true)) { { let _ = (candidate); None } } else { { let _ = (()); None } }); None }
 }
 
 pub fn _finite_number(value: &Value, fallback: f64) -> f64 {

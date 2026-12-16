@@ -4050,7 +4050,7 @@ impl EscrowLedger {
                         }
                         let mut wager = __xlate_val_to_i64(&__get_or(&entry, "wager", serde_json::to_value(&(0)).unwrap()));
                         let mut users = { let __v = (__get_or(&entry, "users", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|u| __xlate_val_to_i64(&u) > 0).map(|u| __xlate_val_to_i64(&u)).collect::<Vec<_>>();
-                        if __truthy(&({ let __v = (wager > 0).clone(); if __v { serde_json::to_value(&(users)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+                        if (wager > 0 && !(users).is_empty()) {
                             __this.data[format!("{}", ch)] = serde_json::to_value(&(serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(__xlate_val_to_i64(&__get_or(&entry, "guild_id", serde_json::to_value(&(0)).unwrap())))).unwrap()), (("wager").to_string(), serde_json::to_value(&(wager)).unwrap()), (("users").to_string(), serde_json::to_value(&(users)).unwrap())].into_iter().collect()))).unwrap();
                         }
                     }
@@ -4156,7 +4156,7 @@ impl EscrowLedger {
         entry["guild_id"] = serde_json::to_value(&(((guild_id) as i64))).unwrap();
         entry["wager"] = serde_json::to_value(&(((wager) as i64))).unwrap();
         if __xlate_value_compare("not-in", &serde_json::to_value(&(__xlate_val_to_i64(user_id))).unwrap(), &(entry).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()) {
-            (entry).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone().push(__xlate_val_to_i64(user_id));
+            { let __v = serde_json::to_value(&(__xlate_val_to_i64(user_id))).unwrap(); if let Some(__a) = (entry["users"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         }
         self._save();
     }
@@ -4318,7 +4318,7 @@ impl Janken {
             return false;
         }
         for uid in { let __v = (g.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-            if ({ let __v = (__xlate_value_compare("!=", &uid, &serde_json::to_value(&(BOT_ID)).unwrap())).clone(); if __v { (crate::core::game::hub::prison::block_message(__str_of(&uid), { None }, { None })).map(|__x| serde_json::to_value(&(__x)).unwrap()) } else { Some(serde_json::to_value(&(__v)).unwrap()) } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+            if (__xlate_value_compare("!=", &uid, &serde_json::to_value(&(BOT_ID)).unwrap()) && (crate::core::game::hub::prison::block_message(__str_of(&uid), { None }, { None })).as_ref().is_some_and(|__x| !__x.is_empty())) {
                 return false;
             }
         }

@@ -669,7 +669,7 @@ impl __XlateTempFile {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -720,7 +720,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -770,7 +770,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -782,7 +782,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -6256,7 +6256,7 @@ impl GvcPermCommandTest {
     pub fn test_not_in_genre_or_registry(&mut self) {
         use crate::core::general::action_registry::build_vc_actions;
         use crate::core::vc::common::GVC_ROOM_FORMS;
-        let mut genre_values = { let mut __out: Vec<_> = Vec::new(); for items in crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE().as_object().unwrap().values() { for __comp_item in { let __v = ((*items)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { let (_l, v) = __comp_item.clone(); __out.push((v).clone()); }} __out };
+        let mut genre_values = { let mut __out: Vec<_> = Vec::new(); for items in crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE().as_object().unwrap().values() { for __comp_item in { let __v = ((*items)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { let __arr = __comp_item.as_array(); let _l = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let v = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); __out.push((v).clone()); }} __out };
         __xlate_assert_not_in(__XlatePyVal::Str(("gvc_room_create_perm").to_string()), __XlatePyVal::List((genre_values).iter().map(|__pyv_87| __xlate_py_from_json((__pyv_87))).collect()), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("gvc_room_create_perm").to_string()), __XlatePyVal::Dict(GVC_ROOM_FORMS.iter().map(|__pyv_88| (__XlatePyVal::Str((&__pyv_88.0).to_string()), { let __pyt_89 = (&__pyv_88.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_89.0).to_string()), __XlatePyVal::List(((&__pyt_89.1)).iter().map(|__pyv_90| { let __pyt_91 = (__pyv_90); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_91.0).to_string()), __XlatePyVal::Str((&__pyt_91.1).to_string()), __XlatePyVal::Int((*(&__pyt_91.2)) as i128), __XlatePyVal::Bool(*(&__pyt_91.3)), __XlatePyVal::Str((&__pyt_91.4).to_string())]) }).collect())]) })).collect()), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("gvc_room_create_perm").to_string()), __XlatePyVal::Set((build_vc_actions().iter().map(|s| ((*s).value).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_93| __XlatePyVal::Str((__pyv_93).to_string())).collect()), self.__base.long_message, None);

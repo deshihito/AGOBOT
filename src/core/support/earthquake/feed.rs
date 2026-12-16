@@ -1031,7 +1031,7 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1082,7 +1082,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1132,7 +1132,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1144,7 +1144,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -1741,7 +1741,7 @@ impl QuakePoint {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct QuakeEvent {
     pub key: String,
     pub occurred_at: Option<__XlateDatetime>,
@@ -1842,7 +1842,7 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
         }
         let mut stamp = (__get(&value, "issue_time")).clone();
         let mut when = ();
-        if __truthy(&({ let __v = ((stamp.is_string())).clone(); if __v { stamp.as_str().unwrap().to_string() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if ((stamp.is_string()) && !(stamp.as_str().unwrap().to_string()).is_empty()) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_1: Option<Value> = None;
@@ -1915,7 +1915,7 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
             } else {
                 name = { let __v = (point.pref).clone(); if !(__v).is_empty() { __v } else { point.addr } };
             }
-            if __truthy(&({ let __v = (name).clone(); if !(__v).is_empty() { serde_json::to_value(&(!seen.contains(&name))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if (!(name).is_empty() && !seen.contains(&name)) {
                 { seen.insert(name); };
                 names.push(name.clone());
             }

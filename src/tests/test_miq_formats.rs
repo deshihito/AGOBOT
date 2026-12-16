@@ -2975,7 +2975,7 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -3026,7 +3026,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -3076,7 +3076,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -3088,7 +3088,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -10593,11 +10593,8 @@ impl MiqAgoOverlayTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_assets_are_five_transparent_pngs" => __xlate_catch(|| { self.test_assets_are_five_transparent_pngs(); }),
-                        "test_force_overlay_changes_image" => __xlate_catch(|| { self.test_force_overlay_changes_image(); }),
                         "test_no_hit_returns_input_unchanged" => __xlate_catch(|| { self.test_no_hit_returns_input_unchanged(); }),
                         "test_rare_rate_is_two_percent" => __xlate_catch(|| { self.test_rare_rate_is_two_percent(); }),
-                        "test_hit_ratio_roughly_matches_rate" => __xlate_catch(|| { self.test_hit_ratio_roughly_matches_rate(); }),
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -10786,7 +10783,7 @@ impl _FakeReference {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _FakeMessage {
     pub id: Option<Value>,
     pub content: String,
@@ -10846,7 +10843,7 @@ impl MiqLineChainTest {
     pub fn _build_chain(&mut self, count: i64) -> Vec<_FakeMessage> {
         let mut msgs = (0..count).collect::<Vec<i64>>().iter().map(|i| _FakeMessage::new(serde_json::to_value(&((*i) + 1)).unwrap(), format!("msg{}", (*i) + 1), serde_json::Value::Null)).collect::<Vec<_>>();
         for i in 1..count {
-            __xlate_index(&(msgs), i as i64).reference = Some(serde_json::to_value(&(_FakeReference::new(serde_json::to_value(&(__xlate_index(&(msgs), i - 1 as i64).id)).unwrap(), serde_json::to_value(&(__xlate_index(&(msgs), i - 1 as i64))).unwrap(), serde_json::Value::Null))).unwrap());
+            msgs[i as usize].reference = Some(serde_json::to_value(&(_FakeReference::new(serde_json::to_value(&(__xlate_index(&(msgs), i - 1 as i64).id)).unwrap(), serde_json::to_value(&(__xlate_index(&(msgs), i - 1 as i64))).unwrap(), serde_json::Value::Null))).unwrap());
         }
         msgs
     }
@@ -11030,7 +11027,6 @@ impl MiqBundledOnlyRenderTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "_restore" => __xlate_catch(|| { self._restore(); }),
-                        "_dark_pixels" => __xlate_catch(|| { self._dark_pixels(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_available_fonts_are_bundled_and_cover_japanese" => __xlate_catch(|| { self.test_available_fonts_are_bundled_and_cover_japanese(); }),
                         "test_unit_chain_covers_japanese_text" => __xlate_catch(|| { self.test_unit_chain_covers_japanese_text(); }),
                         "test_pop_renders_body_and_name" => __xlate_catch(|| { self.test_pop_renders_body_and_name(); }),
@@ -11051,7 +11047,7 @@ impl MiqBundledOnlyRenderTest {
         self._orig_symbols = crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS;
         let mut root = std::path::PathBuf::from(ROOT);
         // UNIMPLEMENTED: function `_bundled` has unannotated parameter(s): paths (tests/test_miq_formats.py:924:8)
-        _miq_mod._MIQ_FONT_DEFS = { let __v = ((self._orig_defs).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let (key, label, paths) = __comp_item.clone(); Some((key, label, _bundled(paths))) }).collect::<Vec<_>>();
+        _miq_mod._MIQ_FONT_DEFS = { let __v = ((self._orig_defs).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let key = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let label = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let paths = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); Some((key, label, _bundled(paths))) }).collect::<Vec<_>>();
         _miq_mod._MIQ_SYMBOL_PATHS = ();
         { let __v = None; *crate::core::general::miq::miq::__global__MIQ_FONTS_CACHE().lock().unwrap() = __v; }
         self.__base.cleanups.push(__XlateCleanup::Named("_restore".to_string()));

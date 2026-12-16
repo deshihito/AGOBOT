@@ -4997,7 +4997,6 @@ impl MusicSnapshotTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_serialize_yt_current_omits_stream_url_and_fixes_elapsed" => __xlate_catch(|| { self.test_serialize_yt_current_omits_stream_url_and_fixes_elapsed(); }),
                         "test_serialize_file_current_keeps_stream_url" => __xlate_catch(|| { self.test_serialize_file_current_keeps_stream_url(); }),
                         "test_serialize_empty_is_none_and_save_clears" => __xlate_catch(|| { self.test_serialize_empty_is_none_and_save_clears(); }),

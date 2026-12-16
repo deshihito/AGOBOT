@@ -1375,7 +1375,7 @@ pub fn test_poll_claims_before_send() {
     let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
     if !(__xlate_block_on(worker.poll_once()) == 1) { __xlate_raise("AssertionError", String::new()); }
     if !(__xlate_value_compare("==", &(seen).get("status").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status"))).clone(), &serde_json::to_value(&("sending")).unwrap())) { __xlate_raise("AssertionError", String::new()); }
-    if !(__truthy(&({ let __v = (({ let __v = &((seen).get("claim").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim"))).clone()); (__v.is_object()) })).clone(); if __v { ((seen).get("claim").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim"))).clone()).get("token").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "token"))).clone() } else { serde_json::to_value(&(__v)).unwrap() } }))) { __xlate_raise("AssertionError", String::new()); }
+    if !((({ let __v = &((seen).get("claim").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim"))).clone()); (__v.is_object()) }) && __truthy(&(((seen).get("claim").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim"))).clone()).get("token").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "token"))).clone())))) { __xlate_raise("AssertionError", String::new()); }
     if !(kv.deleted == vec!["m1".to_string()]) { __xlate_raise("AssertionError", String::new()); }
 }
 

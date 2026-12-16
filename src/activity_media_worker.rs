@@ -2960,7 +2960,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                             let exc: String = __exc.msg.clone();
                             let mut detail = __xlate_slice_str(&format!("{}", exc), None, Some(400 as i64), None);
                             __data_logger().error(&format!("Activity HLS worker failed for {}: {}", video_id, detail));
-                            if { let __v = (process).clone(); if (__v).as_ref().is_some_and(|__x| true) { process.poll().is_none() } else { __v } } {
+                            if ((process).as_ref().is_some_and(|__x| true) && process.poll().is_none()) {
                                 process.terminate();
                             }
                             let __lock_12 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };

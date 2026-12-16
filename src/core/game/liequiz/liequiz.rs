@@ -2024,7 +2024,7 @@ impl LieQuizSession {
                 { let __v = POINTS_TRUTH; let __slot = gained.get_mut(&voter).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             } else {
                 { let __v = POINTS_FOOL; let __slot = gained.get_mut(&(choice).get("author").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author"))).clone()).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
-                (fooled_by).as_object_mut().unwrap().entry(((choice).get("author").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author"))).clone()).as_str().unwrap_or("").to_string()).or_insert(serde_json::Value::Array(vec![])).clone().push(voter);
+                { let __v = serde_json::to_value(&(voter)).unwrap(); if let Some(__a) = ((fooled_by).as_object_mut().unwrap().entry(((choice).get("author").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "author"))).clone()).as_str().unwrap_or("").to_string()).or_insert(serde_json::Value::Array(vec![])).clone()).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
             }
         }
         for (uid, pts) in gained.iter() {

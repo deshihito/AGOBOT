@@ -6805,7 +6805,6 @@ impl InteractionDispatchTests {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "_cog" => __xlate_catch(|| { self._cog(); }),
-                        "_interaction" => __xlate_catch(|| { self._interaction(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_create_dispatch" => __xlate_catch(|| { __xlate_block_on(async { (self.test_create_dispatch()).await; }); }),
                         "test_room_action_dispatch" => __xlate_catch(|| { __xlate_block_on(async { (self.test_room_action_dispatch()).await; }); }),
                         "test_malformed_room_id_ignored" => __xlate_catch(|| { __xlate_block_on(async { (self.test_malformed_room_id_ignored()).await; }); }),
@@ -6829,7 +6828,6 @@ impl InteractionDispatchTests {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "_cog" => __xlate_catch(|| { self._cog(); }),
-                        "_interaction" => __xlate_catch(|| { self._interaction(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_create_dispatch" => __xlate_catch_future(async { (self.test_create_dispatch()).await; }).await,
                         "test_room_action_dispatch" => __xlate_catch_future(async { (self.test_room_action_dispatch()).await; }).await,
                         "test_malformed_room_id_ignored" => __xlate_catch_future(async { (self.test_malformed_room_id_ignored()).await; }).await,

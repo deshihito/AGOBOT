@@ -8028,7 +8028,6 @@ impl GachaCreditFailureTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_cog" => __xlate_catch(|| { self._cog(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_duplicate_credit_failure_is_not_shown_as_success" => __xlate_catch(|| { self.test_duplicate_credit_failure_is_not_shown_as_success(); }),
                         "test_exception_after_debit_refunds" => __xlate_catch(|| { self.test_exception_after_debit_refunds(); }),
                         _ => Ok(()),

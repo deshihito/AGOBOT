@@ -7961,10 +7961,10 @@ impl StatusAggregationTest {
         let mut status = __xlate_block_on(env.get_attr("panel_cog").collect_status(1));
         let mut embed = status_embed(status, false);
         let mut fields = embed.fields.iter().map(|field| (((*field).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*field).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
-        __xlate_assert_in(__XlatePyVal::Str(("12,345").to_string()), __xlate_py_from_json(&((fields).get("AGOコイン").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "AGOコイン"))).clone())), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str((format!("{}", todo!("UNIMPLEMENTED: f-string format spec `,.2f` on a value whose type is not statically known is unsupported"))).to_string()), __xlate_py_from_json(&((fields).get("アゴトークン").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アゴトークン"))).clone())), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("宝箱 **2 個**").to_string()), __xlate_py_from_json(&((fields).get("アイテム").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アイテム"))).clone())), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("1 台").to_string()), __xlate_py_from_json(&((fields).get("工房").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "工房"))).clone())), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("12,345").to_string()), __xlate_py_from_json(&((fields).get(&serde_json::to_value(&("AGOコイン")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "AGOコイン"))).clone())), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str((format!("{}", todo!("UNIMPLEMENTED: f-string format spec `,.2f` on a value whose type is not statically known is unsupported"))).to_string()), __xlate_py_from_json(&((fields).get(&serde_json::to_value(&("アゴトークン")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アゴトークン"))).clone())), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("宝箱 **2 個**").to_string()), __xlate_py_from_json(&((fields).get(&serde_json::to_value(&("アイテム")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アイテム"))).clone())), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("1 台").to_string()), __xlate_py_from_json(&((fields).get(&serde_json::to_value(&("工房")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "工房"))).clone())), self.__base.long_message, None);
         __td_1.exit();
     }
     pub fn test_missing_cogs_degrade_to_balance_only(&mut self) {

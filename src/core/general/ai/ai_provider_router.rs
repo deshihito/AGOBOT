@@ -2193,7 +2193,7 @@ pub fn routes() -> Vec<Route> {
         let mut key = { let __v = (std::env::var(&format!("{}_API_KEY", prefix)).unwrap_or_else(|_| "".to_string()).trim().to_string()).clone(); if !(__v).is_empty() { __v } else { std::env::var(&format!("{}_API_KEY", name.to_uppercase())).unwrap_or_else(|_| "".to_string()).trim().to_string() } };
         let mut model = { let __v = (std::env::var(&format!("{}_MODEL", prefix)).unwrap_or_else(|_| "".to_string()).trim().to_string()).clone(); if !(__v).is_empty() { __v } else { logical_model() } };
         let mut base_url = { let __v = (std::env::var(&format!("{}_BASE_URL", prefix)).unwrap_or_else(|_| "".to_string()).trim().to_string()).clone(); if !(__v).is_empty() { __v } else { BASE_URLS.iter().find(|(__k, _)| *__k == name.as_str()).map(|(_, __v)| *__v).unwrap_or("").to_string() } };
-        if !({ let __v = (key).clone(); if !(__v).is_empty() { { let __v = (model).clone(); if !(__v).is_empty() { base_url } else { __v } } } else { __v } }).is_empty() {
+        if (!(key).is_empty() && !(model).is_empty() && !(base_url).is_empty()) {
             result.push(Route::new(name, model, { let __chars = "/"; base_url.trim_end_matches(|__c: char| __chars.contains(__c)).to_string() }, key));
         }
     }
@@ -2445,7 +2445,7 @@ pub fn _retry_after(value: Option<String>) -> f64 {
 pub async fn _call(route: Route, messages: Vec<Value>, max_tokens: i64, reasoning_effort: Option<String>) -> String {
     let mut headers = serde_json::Value::Object(vec![(("Authorization").to_string(), serde_json::to_value(&(format!("Bearer {}", route.api_key))).unwrap()), (("Content-Type").to_string(), serde_json::to_value(&("application/json")).unwrap())].into_iter().collect());
     let mut payload: Value = serde_json::Value::Object(vec![(("model").to_string(), serde_json::to_value(&(route.model)).unwrap()), (("messages").to_string(), serde_json::to_value(&(messages)).unwrap()), (("max_tokens").to_string(), serde_json::to_value(&(max_tokens)).unwrap())].into_iter().collect());
-    if ({ let __v = (reasoning_effort).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(serde_json::to_value(&(std::collections::HashSet::from(["low".to_string(), "medium".to_string(), "high".to_string()]).contains(&reasoning_effort.clone().unwrap()))).unwrap()) } else { (__v).map(|__x| serde_json::to_value(&(__x)).unwrap()) } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+    if ((reasoning_effort).as_ref().is_some_and(|__x| !__x.is_empty()) && std::collections::HashSet::from(["low".to_string(), "medium".to_string(), "high".to_string()]).contains(&reasoning_effort.clone().unwrap())) {
         payload["reasoning_effort"] = serde_json::to_value(&(reasoning_effort.clone().unwrap())).unwrap();
     }
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:299:4)

@@ -7627,7 +7627,7 @@ impl GameHubOneStepTest {
             }
         }
         let mut fields = detail_embed("sudoku".to_string()).fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*f).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
-        __xlate_assert_eq(__xlate_py_from_json(&((fields).get("人数の目安").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "人数の目安"))).clone())), __XlatePyVal::Str(("1人").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&((fields).get(&serde_json::to_value(&("人数の目安")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "人数の目安"))).clone())), __XlatePyVal::Str(("1人").to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("所要時間").to_string()), __XlatePyVal::Dict((fields).iter().map(|(__pyk_10, __pyv_11)| (__xlate_py_from_json((__pyk_10)), __xlate_py_from_json((__pyv_11)))).collect()), self.__base.long_message, None);
     }
     pub fn test_custom_ids_unchanged(&mut self) {

@@ -4671,7 +4671,7 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
     }
     let mut embed = build_embed(member, guild, template, kind);
     let mut file = ();
-    if __truthy(&({ let __v = (kind.as_str() == "welcome").clone(); if __v { (__get(&settings_value, "welcome_image_enabled")).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (kind.as_str() == "welcome" && __truthy(&(__get(&settings_value, "welcome_image_enabled")))) {
         file = (_welcome_image_file(member, guild, settings_value)).await;
         if { let _ = (file); false } {
             embed.set_image("attachment://welcome.png".to_string());
@@ -4729,7 +4729,7 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
 
 pub async fn on_member_join(cog: &Value, member: &Value) {
     let mut guild = member.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __truthy(&({ let __v = (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
+    if (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return;
     }
     let mut current = settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
@@ -4740,7 +4740,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
 
 pub async fn on_member_remove(cog: &Value, member: &Value) {
     let mut guild = member.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __truthy(&({ let __v = (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
+    if (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return;
     }
     let mut current = settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());

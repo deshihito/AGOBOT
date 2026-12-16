@@ -20,16 +20,6 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -158,7 +148,7 @@ pub fn guide_for_discord(game_id: String, limit: i64) -> String {
     let (mut sections, mut current, mut title) = (vec![], vec![], ());
     for line in ((__global_GAME_GUIDES().lock().unwrap().clone()).get(game_id.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", game_id.as_str()))).clone()).get("guide").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide"))).clone().strip().splitlines() {
         if line.startswith("## ") {
-            if __truthy(&({ let __v = ({ let _ = (title); false }).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { serde_json::to_value(&(current)).unwrap() } })) {
+            if ({ let _ = (title); false } || !(current).is_empty()) {
                 sections.push((title, current));
             }
             let (mut title, mut current) = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").strip(), vec![]);

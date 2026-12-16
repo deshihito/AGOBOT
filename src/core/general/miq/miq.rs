@@ -2675,7 +2675,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
     }
     if !(!(found).is_empty()) {
         let mut repo = __data__MIQ_REPO_FONT();
-        if __truthy(&({ let __v = (repo).clone(); if !(__v).is_empty() { serde_json::to_value(&(std::path::Path::new(&repo).exists())).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(repo).is_empty() && std::path::Path::new(&repo).exists()) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_19: Option<Vec<(String, String, Option<String>)>> = None;
@@ -3115,7 +3115,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
     let (mut W, mut H) = (MIQ_W, MIQ_H);
     let (mut _label, mut _emoji, mut bg, mut fg) = { let __v = (MIQ_THEMES.iter().find(|(__k, _)| *__k == theme).map(|(_, __v)| *__v)).clone(); if { let _ = &(__v); true } { __v } else { MIQ_THEMES.iter().find(|(__k, _)| *__k == "bw").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bw"))) } };
     let mut dark_bg = _miq_lum(bg) < 128.0;
-    if __truthy(&({ let __v = (color_text).clone(); if __v { serde_json::to_value(&(frames)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (color_text && !(frames).is_empty()) {
         let mut avg = __xlate_index(&(frames), 0 as i64).convert("RGB").resize((1, 1), Image.BILINEAR).getpixel((0, 0));
         fg = _miq_contrast(avg, dark_bg);
     }

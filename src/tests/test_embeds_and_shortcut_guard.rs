@@ -4892,7 +4892,7 @@ impl MessageShortcutGuardTest {
     }
     pub fn test_shortcut_roots_exclude_blocked_values(&mut self) {
         let mut roots = crate::core::general::action_registry::build_shortcut_roots({ None });
-        let mut values = ((roots).get("general").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "general"))).clone()).1.iter().filter_map(|__comp_item| { let (_label, value) = __comp_item.clone(); Some(value) }).collect::<std::collections::HashSet<_>>();
+        let mut values = ((roots).get("general").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "general"))).clone()).1.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let _label = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let value = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(value) }).collect::<std::collections::HashSet<_>>();
         for action_id in crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().iter().cloned() {
             __xlate_assert_not_in(__xlate_py_subscript(__xlate_py_method(__XlatePyVal::Str((action_id).to_string()), "split", vec![__XlatePyVal::Str((":").to_string()), __XlatePyVal::Int(((1)) as i128)]), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Set((values).iter().map(|__pyv_41| __xlate_py_from_json((__pyv_41))).collect()), self.__base.long_message, None);
         }

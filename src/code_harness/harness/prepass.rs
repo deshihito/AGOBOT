@@ -1632,8 +1632,8 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     for rel in files.clone().unwrap() {
         let mut top = if rel.contains("/") { __xlate_index(&(rel.split(&"/").map(|__s| __s.to_string()).collect::<Vec<String>>()), 0 as i64) } else { "(root)".to_string() };
         let mut d = dirs.entry(top).or_insert(vec![0, 0]).clone();
-        __xlate_index(&(d), 0 as i64) += 1;
-        __xlate_index(&(d), 1 as i64) += lines_by_file.get(&rel).cloned().unwrap_or(0);
+        { let __v = 1; let __i: i64 = (0) as i64; let __vec = &mut d; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
+        { let __v = lines_by_file.get(&rel).cloned().unwrap_or(0); let __i: i64 = (1) as i64; let __vec = &mut d; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
     }
     if !(dirs).is_empty() {
         out.push(("by directory (files / lines):").to_string());

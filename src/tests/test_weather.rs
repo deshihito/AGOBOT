@@ -1554,7 +1554,7 @@ impl __XlateTempFile {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1605,7 +1605,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1655,7 +1655,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1667,7 +1667,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -6860,7 +6860,7 @@ impl ParseTest {
     }
     pub fn test_today_min_never_from_midnight_slot(&mut self) {
         let mut payload = load_fixture("130000".to_string());
-        (((((payload).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get("timeSeries").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "timeSeries"))).clone()).get(((2)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get("areas").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "areas"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()["temps"] = serde_json::to_value(&(vec!["17".to_string(), "18".to_string(), "15".to_string(), "18".to_string()])).unwrap();
+        payload[(0) as usize]["timeSeries"][(2) as usize]["areas"][(0) as usize]["temps"] = serde_json::to_value(&(vec!["17".to_string(), "18".to_string(), "15".to_string(), "18".to_string()])).unwrap();
         let mut parsed = crate::core::general::weather::forecast::parse_forecast(&(payload), "130000".to_string(), __data_FETCHED());
         { let __v = match &(__xlate_index(&(parsed.days), 0 as i64).temp_min) { Some(__pyv_59) => __XlatePyVal::Int((*(__pyv_59)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_eq(match &(__xlate_index(&(parsed.days), 0 as i64).temp_max) { Some(__pyv_61) => __XlatePyVal::Int((*(__pyv_61)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((18)) as i128), self.__base.long_message, None);
@@ -6879,8 +6879,8 @@ impl ParseTest {
                 }
             }
             if __xlate_value_compare("in", &serde_json::to_value(&("tempsMin")).unwrap(), &area) {
-                (area).get("tempsMin").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tempsMin"))).clone()[(0) as usize] = serde_json::to_value(&("13")).unwrap();
-                (area).get("tempsMax").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tempsMax"))).clone()[(0) as usize] = serde_json::to_value(&("13")).unwrap();
+                area["tempsMin"][(0) as usize] = serde_json::Value::String(("13").to_string());
+                area["tempsMax"][(0) as usize] = serde_json::Value::String(("13").to_string());
             }
         }
         let mut parsed = crate::core::general::weather::forecast::parse_forecast(&(payload), "130000".to_string(), __data_FETCHED());
@@ -6889,7 +6889,7 @@ impl ParseTest {
     }
     pub fn test_inverted_min_max_drops_min(&mut self) {
         let mut payload = load_fixture("130000".to_string());
-        (((((payload).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get("timeSeries").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "timeSeries"))).clone()).get(((2)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get("areas").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "areas"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()["temps"] = serde_json::to_value(&(vec!["13".to_string(), "13".to_string(), "18".to_string(), "15".to_string()])).unwrap();
+        payload[(0) as usize]["timeSeries"][(2) as usize]["areas"][(0) as usize]["temps"] = serde_json::to_value(&(vec!["13".to_string(), "13".to_string(), "18".to_string(), "15".to_string()])).unwrap();
         let mut parsed = crate::core::general::weather::forecast::parse_forecast(&(payload), "130000".to_string(), __data_FETCHED());
         { let __v = match &(__xlate_index(&(parsed.days), 1 as i64).temp_min) { Some(__pyv_71) => __XlatePyVal::Int((*(__pyv_71)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_eq(match &(__xlate_index(&(parsed.days), 1 as i64).temp_max) { Some(__pyv_73) => __XlatePyVal::Int((*(__pyv_73)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((15)) as i128), self.__base.long_message, None);

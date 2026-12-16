@@ -371,7 +371,7 @@ pub fn _exp_root() -> Value {
                 let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                     let f = __data__EXP_STRAY_FILE().to_string();
                     let mut stray = json.load(f);
-                    if __truthy(&({ let __v = ((stray.is_object())).clone(); if __v { stray } else { serde_json::to_value(&(__v)).unwrap() } })) {
+                    if ((stray.is_object()) && __truthy(&(stray))) {
                         _merge_exp(&(data), &(stray));
                     }
                     None

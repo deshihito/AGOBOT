@@ -6612,7 +6612,7 @@ impl RegistrationTest {
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportCog (tests/test_commentgacha_settings.py:88:8)
         __xlate_assert_in(__XlatePyVal::Str(("commentgacha").to_string()), __XlatePyVal::List((crate::core::support::common::__data_SUPPORT_ACTIONS().iter().map(|c| ((*c).value).clone()).collect::<Vec<_>>()).iter().map(|__pyv_1| __xlate_py_from_json((__pyv_1))).collect()), self.__base.long_message, None);
         let mut labels = crate::core::support::common::__data_SUPPORT_ACTIONS().iter().map(|c| (((*c).value).clone(), ((*c).name).clone())).collect::<std::collections::HashMap<_, _>>();
-        __xlate_assert_eq(__XlatePyVal::Str(((labels).get("commentgacha").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "commentgacha"))).clone()).to_string()), __XlatePyVal::Str(("コメントガチャ").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Str(((labels).get(&serde_json::to_value(&("commentgacha")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "commentgacha"))).clone()).to_string()), __XlatePyVal::Str(("コメントガチャ").to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
@@ -6726,7 +6726,6 @@ impl CogSettingsGateTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "run_with" => __xlate_catch(|| { __xlate_block_on(async { (self.run_with(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_disabled_guild_does_not_repost" => __xlate_catch(|| { __xlate_block_on(async { (self.test_disabled_guild_does_not_repost()).await; }); }),
                         "test_blocked_trigger_channel_does_not_repost" => __xlate_catch(|| { __xlate_block_on(async { (self.test_blocked_trigger_channel_does_not_repost()).await; }); }),
@@ -6752,7 +6751,6 @@ impl CogSettingsGateTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "run_with" => __xlate_catch_future(async { (self.run_with(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_disabled_guild_does_not_repost" => __xlate_catch_future(async { (self.test_disabled_guild_does_not_repost()).await; }).await,
                         "test_blocked_trigger_channel_does_not_repost" => __xlate_catch_future(async { (self.test_blocked_trigger_channel_does_not_repost()).await; }).await,

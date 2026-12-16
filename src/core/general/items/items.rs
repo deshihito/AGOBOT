@@ -1669,7 +1669,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1720,7 +1720,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1770,7 +1770,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1782,7 +1782,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -2508,7 +2508,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 cleaned[item_id] = serde_json::to_value(&(serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(__xlate_val_to_i64(&count))).unwrap()), (("expires").to_string(), serde_json::to_value(&(if (expires.is_string()) { serde_json::to_value(&(expires.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect()))).unwrap();
             }
             if __truthy(&(cleaned)) {
-                (state).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()[format!("{}", uid)] = serde_json::to_value(&(cleaned)).unwrap();
+                state["users"][(format!("{}", uid)).as_str()] = cleaned;
             }
         }
     }
@@ -2520,7 +2520,7 @@ pub fn _clean_state(raw: &Value) -> Value {
             }
             let mut cleaned = serde_json::Value::Object(user_effects.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if (v.is_string()) { Some((format!("{}", k), (v).clone())) } else { None } }).collect::<serde_json::Map<_, _>>());
             if __truthy(&(cleaned)) {
-                (state).get("effects").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "effects"))).clone()[format!("{}", uid)] = serde_json::to_value(&(cleaned)).unwrap();
+                state["effects"][(format!("{}", uid)).as_str()] = cleaned;
             }
         }
     }

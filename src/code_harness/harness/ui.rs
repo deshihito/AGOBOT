@@ -566,7 +566,7 @@ pub fn _start_run(cfg: crate::code_harness::harness::config::HarnessConfig, proj
     { let __k = run_id; let __v = state; if let Some(__m) = __global__RUNS().lock().unwrap().as_object_mut() { __m.insert(__k.to_string(), __v); } else { __xlate_raise("TypeError", "object does not support item assignment".to_string()); } }
     drop(__lock_0);
     let mut _log = |line: String| {
-        (state).get("log").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log"))).clone().push(format!("{}", line));
+        { let __v = serde_json::to_value(&(format!("{}", line))).unwrap(); if let Some(__a) = (state["log"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
     };
     let mut _work = || {
         {

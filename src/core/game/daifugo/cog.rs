@@ -2371,7 +2371,7 @@ pub fn card_label(card: String) -> String {
 pub fn legal_plays(hand: Vec<Value>, table: Option<Value>, revolution: bool, spade3: bool) -> Vec<Value> {
     let mut groups = serde_json::Value::Object(vec![].into_iter().collect());
     for c in sort_hand(hand) {
-        (groups).as_object_mut().unwrap().entry(rank(__str_of(&(c)))).or_insert(serde_json::Value::Array(vec![])).clone().push(c.clone());
+        { let __v = (c).clone(); if let Some(__a) = ((groups).as_object_mut().unwrap().entry(rank(__str_of(&(c)))).or_insert(serde_json::Value::Array(vec![])).clone()).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
     }
     let mut plays = vec![];
     for (r, cards) in groups.as_object().unwrap().iter() {

@@ -1665,7 +1665,7 @@ impl LocalGitBackend {
             return ("ERROR: not on a branch (detached HEAD); nothing to push").to_string();
         }
         let (mut code, mut status) = _git(d, vec!["status".to_string(), "--porcelain".to_string()], 120);
-        let mut dirty = __xlate_splitlines(&status).iter().filter(|ln| __truthy(&({ let __v = ((**ln).trim().to_string()).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(**ln).contains(".ago-harness"))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|ln| ((*ln)).clone()).collect::<Vec<_>>();
+        let mut dirty = __xlate_splitlines(&status).iter().filter(|ln| (!((**ln).trim().to_string()).is_empty() && !(**ln).contains(".ago-harness"))).map(|ln| ((*ln)).clone()).collect::<Vec<_>>();
         let mut committed = "";
         if !(dirty).is_empty() {
             _git(d, vec!["add".to_string(), "-A".to_string(), "--".to_string(), ".".to_string(), ":(exclude).ago-harness".to_string()], 120);

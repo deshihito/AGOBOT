@@ -1861,11 +1861,11 @@ impl NonogramBoard {
         __this
     }
     pub fn cycle(&mut self, r: i64, c: i64) -> i64 {
-        ((self.grid).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(c) as usize] = serde_json::to_value(&(__xlate_value_binop("%", &__xlate_value_binop("+", &(((self.grid).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((c)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &serde_json::to_value(&(1)).unwrap()), &serde_json::to_value(&(3)).unwrap()))).unwrap();
+        self.grid.as_mut().unwrap()[(r) as usize][(c) as usize] = __xlate_value_binop("%", &__xlate_value_binop("+", &(((self.grid).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((c)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &serde_json::to_value(&(1)).unwrap()), &serde_json::to_value(&(3)).unwrap());
         ((((self.grid).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((c)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).as_i64().unwrap()
     }
     pub fn set_cell(&mut self, r: i64, c: i64, value: i64) {
-        ((self.grid).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(c) as usize] = serde_json::to_value(&(value)).unwrap();
+        self.grid.as_mut().unwrap()[(r) as usize][(c) as usize] = serde_json::to_value(&(value)).unwrap();
     }
     pub fn wrong_filled(&mut self) -> i64 {
         { let mut __sum: i64 = 0; for r in (0..self.n).collect::<Vec<i64>>().iter() { for c in (0..self.n).collect::<Vec<i64>>().iter() { if (__xlate_value_compare("==", &(((self.grid).as_ref().expect("NoneType is not subscriptable")).get((((*r))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get((((*c))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &serde_json::to_value(&(1)).unwrap()) && __xlate_index(&(__xlate_index(&(self.puzzle.solution), (*r) as i64)), (*c) as i64) == 0) { __sum += 1; }}} __sum }

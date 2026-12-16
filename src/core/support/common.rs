@@ -3618,7 +3618,7 @@ pub fn __data__SUPPORT_ACTION_BY_VALUE() -> &'static HashMap<Value, (String, Val
 }
 
 pub fn _support_actions(values: Vec<String>) -> Vec<(String, String)> {
-    { let __src: Vec<(String, Value)> = (values.iter().map(|value| (__data__SUPPORT_ACTION_BY_VALUE()).get(&(*value)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*value)))).clone()).collect::<Vec<_>>()); __src.into_iter().map(|__x| { let __t = (__x); (__t.0, __str_of(&(__t.1))) }).collect::<Vec<(String, String)>>() }
+    { let __src: Vec<(String, Value)> = (values.iter().map(|value| (__data__SUPPORT_ACTION_BY_VALUE()).get(&serde_json::to_value(&((*value))).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*value)))).clone()).collect::<Vec<_>>()); __src.into_iter().map(|__x| { let __t = (__x); (__t.0, __str_of(&(__t.1))) }).collect::<Vec<(String, String)>>() }
 }
 
 pub const THINKING_SECTION: &str = "thinking_reaction";

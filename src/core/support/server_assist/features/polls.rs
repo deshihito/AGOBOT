@@ -3356,7 +3356,7 @@ impl PollVoteSelect {
         if !(!(options).is_empty()) {
             options = vec![__XlateSelectOption::new("投票".to_string(), "__none__".to_string(), None, None, false)];
         }
-        let mut multiple = __truthy(&({ let __v = (entry.is_some()).clone(); if __v { { let __v = (__get(&entry.clone().unwrap(), "multiple")).clone(); if __truthy(&(__v)) { serde_json::to_value(&(((options).len() as i64) > 1)).unwrap() } else { (__v).clone() } } } else { serde_json::to_value(&(__v)).unwrap() } }));
+        let mut multiple = (entry.is_some() && __truthy(&(__get(&entry.clone().unwrap(), "multiple"))) && ((options).len() as i64) > 1);
         __this.__base = { let __ui_5 = Some(if entry.is_some() { "選択肢を選んで投票" } else { "投票" }.to_string()); let __ui_6 = options.clone(); let __ui_7 = 0; let __ui_8 = if multiple { ((options).len() as i64) } else { 1 }; let __ui_9 = Some("assist:poll:vote".to_string()); let __ui_10 = disabled; let __ui_11 = Some(0); __XlateSelect::new(3i64, __ui_9, __ui_5, __ui_7, __ui_8, __ui_10, true, __ui_6, Vec::new(), Vec::new(), __ui_11, None) };
         __this
     }

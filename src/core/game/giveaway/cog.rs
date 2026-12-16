@@ -3962,7 +3962,7 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
     } else if __xlate_value_compare("==", &status, &serde_json::to_value(&(ENDED)).unwrap()) {
         let mut winners = { let __v = (__get(&g, "winner_ids")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };
         embed.description = Some(if __truthy(&(winners)) { format!("{}{}", "当選: ", ({ let __v = (winners); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|u| format!("<@{}>", __str_of(&u)))).collect::<Vec<_>>().join(" ")) } else { "参加者がいなかったため、当選者はいません。".to_string() });
-        if __truthy(&({ let __v = (__get(&g, "winner_dm_message")).clone(); if __truthy(&(__v)) { __v } else { __get(&g, "winner_dm_link") } })) {
+        if (__truthy(&(__get(&g, "winner_dm_message"))) || __truthy(&(__get(&g, "winner_dm_link")))) {
             embed.description += "\n当選者へDMで案内を送信します。";
         }
     } else {

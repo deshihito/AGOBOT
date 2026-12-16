@@ -2544,7 +2544,7 @@ pub fn _clean_user(raw: &Value) -> Value {
                 let mut __try_ret_9: Option<Value> = None;
                 let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    (user).get("records").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "records"))).clone()[key] = serde_json::to_value(&(std::cmp::max(0, __xlate_val_to_i64(&{ let __v = (__get(&records, key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })))).unwrap();
+                    user["records"][key] = serde_json::to_value(&(std::cmp::max(0, __xlate_val_to_i64(&{ let __v = (__get(&records, key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })))).unwrap();
                     None
                 }));
                 match __try_res_8 {
@@ -2559,7 +2559,7 @@ pub fn _clean_user(raw: &Value) -> Value {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
                                 let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    (user).get("records").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "records"))).clone()[key] = serde_json::to_value(&(0)).unwrap();
+                                    user["records"][key] = serde_json::to_value(&(0)).unwrap();
                                     None
                                 }));
                                 match __h_res_11 {
@@ -2590,7 +2590,7 @@ pub fn _clean_state(raw: &Value) -> Value {
     let mut state: Value = serde_json::Value::Object(vec![(("version").to_string(), serde_json::to_value(&(1)).unwrap()), (("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
     if ((raw.is_object()) && ({ let __v = &(__get(&raw, "users")); (__v.is_object()) })) {
         for (user_id, entry) in (raw).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone().as_object().unwrap().iter() {
-            (state).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()[format!("{}", user_id)] = serde_json::to_value(&(_clean_user(entry))).unwrap();
+            state["users"][(format!("{}", user_id)).as_str()] = _clean_user(entry);
         }
     }
     state

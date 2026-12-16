@@ -1506,7 +1506,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1557,7 +1557,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1607,7 +1607,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1619,7 +1619,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -4218,7 +4218,7 @@ pub fn detect_spam(content: String, current: &Value, guild_id: i64, user_id: i64
         }
     }
     let mut events = { let __ga0 = (guild_id, user_id); let __ga1 = __XlateDeque::<Value>::new(Some(32)); let mut __g = __global__spam_events().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() };
-    while __truthy(&({ let __v = (events).clone(); if !(__v).is_empty() { serde_json::to_value(&((__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &((events).get(0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())).as_f64().unwrap() > SPAM_DUP_WINDOW_SECONDS)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    while (!(events).is_empty() && (__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &((events).get(0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())).as_f64().unwrap() > SPAM_DUP_WINDOW_SECONDS) {
         (events).popleft();
     }
     let mut normalized = { let __v = (content).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>().join(" ").to_lowercase();
@@ -4253,12 +4253,12 @@ pub fn detect_cross_spam(content: String, current: &Value, guild_id: i64, user_i
         }
     }
     let mut events = { let __ga0 = (guild_id, normalized); let __ga1 = __XlateDeque::<Value>::new(Some(64)); let mut __g = __global__cross_events().lock().unwrap(); __g.entry(__ga0).or_insert(__ga1).clone() };
-    while __truthy(&({ let __v = (events).clone(); if !(__v).is_empty() { serde_json::to_value(&((__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &((events).get(0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())).as_f64().unwrap() > CROSS_WINDOW_SECONDS)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    while (!(events).is_empty() && (__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &((events).get(0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())).as_f64().unwrap() > CROSS_WINDOW_SECONDS) {
         (events).popleft();
     }
     (events).append(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(now.unwrap())).unwrap(), serde_json::to_value(&(user_id)).unwrap(), serde_json::to_value(&(channel_id)).unwrap()]))).unwrap());
     if (cross_limit != 0) {
-        let mut mine = (events).to_vec().into_iter().filter_map(|__comp_item| { let (stamp, uid, ch) = __comp_item.clone(); if uid == user_id { Some((stamp, ch)) } else { None } }).collect::<Vec<_>>();
+        let mut mine = (events).to_vec().into_iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let stamp = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let uid = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let ch = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); if __xlate_value_compare("==", &uid, &serde_json::to_value(&(user_id)).unwrap()) { Some((stamp, ch)) } else { None } }).collect::<Vec<_>>();
         let mut channels = mine.iter().filter_map(|__comp_item| { let (_, ch) = __comp_item.clone(); Some(ch) }).collect::<std::collections::HashSet<_>>();
         if (((mine).len() as i64) >= cross_limit && ((channels).len() as i64) >= 2) {
             { let __ga0 = (guild_id, normalized); let __ga1 = (); let mut __g = __global__cross_events().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
@@ -4266,7 +4266,7 @@ pub fn detect_cross_spam(content: String, current: &Value, guild_id: i64, user_i
         }
     }
     if (raid_limit != 0) {
-        let mut users = (events).to_vec().into_iter().filter_map(|__comp_item| { let (_, uid, _) = __comp_item.clone(); Some(uid) }).collect::<std::collections::HashSet<_>>();
+        let mut users = (events).to_vec().into_iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let uid = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(uid) }).collect::<std::collections::HashSet<_>>();
         if ((users).len() as i64) >= raid_limit {
             { let __ga0 = (guild_id, normalized); let __ga1 = (); let mut __g = __global__cross_events().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
             return Some(format!("コピペ荒らし（同一内容を{}人が投稿）", ((users).len() as i64)));
@@ -4277,19 +4277,19 @@ pub fn detect_cross_spam(content: String, current: &Value, guild_id: i64, user_i
 
 pub fn detect_violation(content: String, mention_count: i64, current: &Value) -> Option<String> {
     let mut text = { let __v = (content).clone(); if !(__v).is_empty() { __v } else { "".to_string() } };
-    if { let __v = (__get(&current, "block_invites")).clone(); if __truthy(&(__v)) { __data_INVITE_RE().search(&text) } else { __v } } {
+    if (__truthy(&(__get(&current, "block_invites"))) && (__data_INVITE_RE().search(&text)).as_ref().is_some_and(|__x| true)) {
         return Some("招待リンク".to_string());
     }
-    if { let __v = (__get(&current, "block_links")).clone(); if __truthy(&(__v)) { __data_LINK_RE().search(&text) } else { __v } } {
+    if (__truthy(&(__get(&current, "block_links"))) && (__data_LINK_RE().search(&text)).as_ref().is_some_and(|__x| true)) {
         return Some("外部リンク".to_string());
     }
     let mut max_mentions = __xlate_val_to_i64(&{ let __v = (__get(&current, "max_mentions")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } });
-    if ({ let __v = (max_mentions).clone(); if (__v != 0) { ((mention_count >= max_mentions) as i64) } else { __v } } != 0) {
+    if ((max_mentions != 0) && mention_count >= max_mentions) {
         return Some(format!("メンションスパム（{}件）", mention_count));
     }
     let mut caps_percent = __xlate_val_to_i64(&{ let __v = (__get(&current, "caps_percent")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } });
     let mut letters = text.chars().map(|__c| __c.to_string()).filter(|char| (!char.is_empty() && char.chars().all(|__c| __c.is_alphabetic()))).map(|char| char).collect::<Vec<_>>();
-    if ({ let __v = (caps_percent).clone(); if (__v != 0) { ((((letters).len() as i64) >= 10) as i64) } else { __v } } != 0) {
+    if ((caps_percent != 0) && ((letters).len() as i64) >= 10) {
         let mut uppercase = letters.iter().filter(|char| (!char.is_empty() && char.chars().all(|__c| __c.is_uppercase()))).count() as i64;
         if __truediv(((uppercase * 100) as f64), ((((letters).len() as i64)) as f64)) >= ((caps_percent) as f64) {
             return Some(format!("大文字スパム（{}%）", __floordiv(uppercase * 100, ((letters).len() as i64))));
@@ -4301,11 +4301,11 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
 pub fn _exempt(message: &Value) -> bool {
     let mut guild = message.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __truthy(&({ let __v = (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { { let __v = (__xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } } } })) {
+    if (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return true;
     }
     let mut permissions = author.get("guild_permissions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    __truthy(&({ let __v = (permissions.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())).clone(); if __truthy(&(__v)) { __v } else { permissions.get("manage_messages").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } }))
+    (__truthy(&(permissions.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))) || __truthy(&(permissions.get("manage_messages").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))))
 }
 
 pub fn _log_embed(message: &Value, reason: String, timeout_minutes: i64) -> __XlateEmbed {
@@ -4385,7 +4385,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         }
     }
     let mut timeout_minutes = __xlate_val_to_i64(&{ let __v = (__get(&current, "timeout_minutes")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } });
-    if ({ let __v = (timeout_minutes).clone(); if (__v != 0) { ((message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("timeout").is_some()) as i64) } else { __v } } != 0) {
+    if ((timeout_minutes != 0) && message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("timeout").is_some()) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_29: Option<()> = None;

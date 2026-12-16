@@ -1747,7 +1747,7 @@ pub fn build_directory_entry(channels: Vec<Value>, global_channel_ids: HashSet<S
             continue;
         }
         { seen.insert(cid.as_str().unwrap().to_string()); };
-        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(cid.as_str().unwrap().to_string())).unwrap()), (("name").to_string(), serde_json::to_value(&(if __truthy(&({ let __v = ((name.is_string())).clone(); if __v { name.as_str().unwrap().to_string() } else { serde_json::to_value(&(__v)).unwrap() } })) { serde_json::to_value(&(__xlate_slice_str(&name.as_str().unwrap().to_string(), None, Some(100 as i64), None))).unwrap() } else { serde_json::to_value(&(cid.as_str().unwrap().to_string())).unwrap() })).unwrap())].into_iter().collect()));
+        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(cid.as_str().unwrap().to_string())).unwrap()), (("name").to_string(), serde_json::to_value(&(if ((name.is_string()) && !(name.as_str().unwrap().to_string()).is_empty()) { serde_json::to_value(&(__xlate_slice_str(&name.as_str().unwrap().to_string(), None, Some(100 as i64), None))).unwrap() } else { serde_json::to_value(&(cid.as_str().unwrap().to_string())).unwrap() })).unwrap())].into_iter().collect()));
         if (global_id.is_none() && global_channel_ids.contains(&cid.as_str().unwrap().to_string())) {
             global_id = Some(cid.as_str().unwrap().to_string());
         }
@@ -1781,7 +1781,7 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
     }
     if __xlate_value_compare("==", &mode, &serde_json::to_value(&("channel")).unwrap()) {
         let mut cid = (__get(&data, "channelId")).clone();
-        if { let __v = ((cid.is_string())).clone(); if __v { __data__CHANNEL_ID_RE().match_(&cid.as_str().unwrap().to_string()) } else { __v } } {
+        if ((cid.is_string()) && (__data__CHANNEL_ID_RE().match_(&cid.as_str().unwrap().to_string())).as_ref().is_some_and(|__x| true)) {
             return ("channel".to_string(), Some(cid.as_str().unwrap().to_string()));
         }
         return ("none".to_string(), { None });
@@ -1790,7 +1790,7 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
         return ("none".to_string(), { None });
     }
     let mut legacy = (__get(&data, "chatChannelId")).clone();
-    if { let __v = ((legacy.is_string())).clone(); if __v { __data__CHANNEL_ID_RE().match_(&legacy.as_str().unwrap().to_string()) } else { __v } } {
+    if ((legacy.is_string()) && (__data__CHANNEL_ID_RE().match_(&legacy.as_str().unwrap().to_string())).as_ref().is_some_and(|__x| true)) {
         return ("channel".to_string(), Some(legacy.as_str().unwrap().to_string()));
     }
     ("none".to_string(), { None })
@@ -1814,7 +1814,7 @@ pub fn resolve_receive_channel_id(link: (String, Option<String>), directory: Opt
             return { None };
         }
         let mut gid = (__get(&directory.clone().unwrap(), "globalChatChannelId")).clone();
-        return if { let __v = ((gid.is_string())).clone(); if __v { __data__CHANNEL_ID_RE().match_(&gid.as_str().unwrap().to_string()) } else { __v } } { Some(gid.as_str().unwrap().to_string()) } else { { let _ = (()); None } };
+        return if ((gid.is_string()) && (__data__CHANNEL_ID_RE().match_(&gid.as_str().unwrap().to_string())).as_ref().is_some_and(|__x| true)) { Some(gid.as_str().unwrap().to_string()) } else { { let _ = (()); None } };
     }
     { None }
 }

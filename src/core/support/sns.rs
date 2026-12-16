@@ -1228,7 +1228,7 @@ impl __XlateSelectOption {
         serde_json::Value::Object(m)
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1279,7 +1279,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1329,7 +1329,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1341,7 +1341,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -4211,7 +4211,7 @@ pub fn _fx_media(row: &Value) -> Vec<SnsMedia> {
 
 pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
     let mut parts = { let __t = ((("👁".to_string(), item.views), ("❤️".to_string(), item.likes), ("🔁".to_string(), item.reposts))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.filter_map(|__comp_item| { let (emoji, value) = __comp_item.clone(); if value.is_some() { Some(format!("{} {}", emoji, __xlate_pyformat_value(&serde_json::to_value(&(value)).unwrap(), ","))) } else { None } }).collect::<Vec<_>>();
-    if (!(!(parts).is_empty()) || !(({ let __v = (item.views).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { Some(__v.unwrap()) } else { { let __v = (item.likes).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { Some(__v.unwrap()) } else { item.reposts } } } }).as_ref().is_some_and(|__x| (*__x != 0)))) {
+    if (!(!(parts).is_empty()) || !(((item.views).as_ref().is_some_and(|__x| (*__x != 0)) || (item.likes).as_ref().is_some_and(|__x| (*__x != 0)) || (item.reposts).as_ref().is_some_and(|__x| (*__x != 0))))) {
         return { None };
     }
     Some(format!("{}{}", "-# ", parts.join(" · ")))
@@ -4238,7 +4238,7 @@ pub fn parse_fx_statuses(payload: &Value, username: String) -> Vec<SnsItem> {
         let mut replying_to = (__get(&row, "replying_to")).clone();
         if (replying_to.is_object()) {
             let mut target = __str_of(&{ let __v = (__get(&replying_to, "screen_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
-            if __truthy(&({ let __v = (target).clone(); if !(__v).is_empty() { serde_json::to_value(&(target.to_lowercase() != owner)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if (!(target).is_empty() && target.to_lowercase() != owner) {
                 continue;
             }
         }

@@ -6525,7 +6525,6 @@ impl AutoDeferDispatchTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "dispatch" => __xlate_catch(|| { __xlate_block_on(async { (self.dispatch(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_slow_callback_is_deferred_and_edit_lands" => __xlate_catch(|| { __xlate_block_on(async { (self.test_slow_callback_is_deferred_and_edit_lands()).await; }); }),
                         "test_fast_callback_is_not_deferred" => __xlate_catch(|| { __xlate_block_on(async { (self.test_fast_callback_is_not_deferred()).await; }); }),
                         "test_already_responded_is_not_double_deferred" => __xlate_catch(|| { __xlate_block_on(async { (self.test_already_responded_is_not_double_deferred()).await; }); }),
@@ -6550,7 +6549,6 @@ impl AutoDeferDispatchTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "dispatch" => __xlate_catch_future(async { (self.dispatch(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_slow_callback_is_deferred_and_edit_lands" => __xlate_catch_future(async { (self.test_slow_callback_is_deferred_and_edit_lands()).await; }).await,
                         "test_fast_callback_is_not_deferred" => __xlate_catch_future(async { (self.test_fast_callback_is_not_deferred()).await; }).await,
                         "test_already_responded_is_not_double_deferred" => __xlate_catch_future(async { (self.test_already_responded_is_not_double_deferred()).await; }).await,

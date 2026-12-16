@@ -1663,7 +1663,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
     let mut actions: Vec<String> = Vec::<String>::new();
     let mut seen: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
     for item in { let __v = ({ let __v = (__get(&raw, "actions")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-        if __truthy(&({ let __v = ((item.is_string())).clone(); if __v { { let __v = (item.as_str().unwrap().to_string()).clone(); if __truthy(&(__v)) { { let __v = (!__data_SELF_ACTION_IDS().contains(&item.as_str().unwrap().to_string())).clone(); if __v { serde_json::to_value(&(!seen.contains(&item.as_str().unwrap().to_string()))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } } } else { __v } } } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if ((item.is_string()) && !(item.as_str().unwrap().to_string()).is_empty() && !__data_SELF_ACTION_IDS().contains(&item.as_str().unwrap().to_string()) && !seen.contains(&item.as_str().unwrap().to_string())) {
             { seen.insert(item.as_str().unwrap().to_string()); };
             actions.push(item.as_str().unwrap().to_string().clone());
         }
@@ -1739,7 +1739,7 @@ pub fn get_settings(store: crate::core::support::guild_settings::GuildSettings, 
 
 pub fn is_manager(user: &Value) -> bool {
     let mut perms = user.get("guild_permissions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    __truthy(&({ let __v = (perms.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())).clone(); if __truthy(&(__v)) { __v } else { perms.get("manage_guild").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } }))
+    (__truthy(&(perms.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))) || __truthy(&(perms.get("manage_guild").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))))
 }
 
 pub fn mode_blocks(settings: &Value, action_id: String) -> bool {
@@ -1771,7 +1771,7 @@ impl RateCounter {
     }
     pub fn _prune(&mut self, key: (i64, i64, String), window: f64, now: f64) -> __XlateDeque<Value> {
         let mut hits = self._hits.entry(key).or_insert(__XlateDeque::<Value>::new(None)).clone();
-        while __truthy(&({ let __v = (hits).clone(); if !(__v).is_empty() { serde_json::to_value(&((__xlate_value_binop("-", &serde_json::to_value(&(now)).unwrap(), &(hits).get(0 as i64))).as_f64().unwrap() >= window)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        while (!(hits).is_empty() && (__xlate_value_binop("-", &serde_json::to_value(&(now)).unwrap(), &(hits).get(0 as i64))).as_f64().unwrap() >= window) {
             (hits).popleft();
         }
         if !(!(hits).is_empty()) {

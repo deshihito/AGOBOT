@@ -1205,7 +1205,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1256,7 +1256,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1306,7 +1306,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1318,7 +1318,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -3925,7 +3925,7 @@ pub fn format_permission_report(results: Vec<Value>) -> String {
     for r in results {
         if __truthy(&((r).get("skipped").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skipped"))).clone())) {
             lines.push(format!("➖ **{}**: 確認していません（{}）", __str_of(&(r).get("label").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label"))).clone()), (r).get("notes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes"))).clone().join("・")));
-        } else if __truthy(&({ let __v = ((r).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone()).clone(); if __truthy(&(__v)) { __v } else { (r).get("notes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes"))).clone() } })) {
+        } else if (__truthy(&((r).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone())) || __truthy(&((r).get("notes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes"))).clone()))) {
             let mut parts = vec![];
             if __truthy(&((r).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone())) {
                 parts.push(format!("{}{}", "足りない権限: ", (r).get("missing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing"))).clone().join("、")));
@@ -4016,7 +4016,7 @@ impl ServerSetup {
                 return __v;
             }
         }
-        if __truthy(&({ let __v = ((raw).as_ref().map_or(false, |__v| (__v.is_object()))).clone(); if __v { (match &(raw) { Some(__xlate_dict) => __get(&__xlate_dict, "locale"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if ((raw).as_ref().map_or(false, |__v| (__v.is_object())) && __truthy(&(match &(raw) { Some(__xlate_dict) => __get(&__xlate_dict, "locale"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }))) {
             return crate::core::support::localization::localization::normalize_locale(&(((raw).as_ref().expect("NoneType is not subscriptable")).get("locale").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locale"))).clone()));
         }
         crate::core::support::localization::localization::DEFAULT_LOCALE.clone()

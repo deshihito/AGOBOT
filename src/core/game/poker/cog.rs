@@ -2586,7 +2586,7 @@ pub fn evaluate(hand: &Value) -> (Value, String) {
     let mut flush = (({ let __v = (hand); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|c| (c).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).collect::<std::collections::HashSet<_>>()).len() as i64) == 1;
     let mut unique = { let mut __v = vals.iter().cloned().collect::<std::collections::HashSet<_>>().iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
     let mut straight_high = if (((unique).len() as i64) == 5 && __xlate_index(&(unique), -1 as i64) - __xlate_index(&(unique), 0 as i64) == 4) { __xlate_index(&(unique), -1 as i64) } else { if unique == vec![2, 3, 4, 5, 14] { 5 } else { 0 } };
-    if ({ let __v = (flush).clone(); if __v { straight_high } else { ((__v) as i64) } } != 0) {
+    if (flush && (straight_high != 0)) {
         return (serde_json::Value::Array(vec![serde_json::to_value(&(8)).unwrap(), serde_json::to_value(&(straight_high)).unwrap()]), "ストレートフラッシュ".to_string());
     }
     if (__xlate_index(&(groups), 0 as i64)).0 == 4 {

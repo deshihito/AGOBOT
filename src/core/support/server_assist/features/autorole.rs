@@ -3031,7 +3031,7 @@ pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
     let mut top = me.get("top_role").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut roles: Vec<Value> = Vec::<serde_json::Value>::new();
     for role in { let __v = ({ let __v = (guild.get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-        if __truthy(&({ let __v = (_is_default(&(role))).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { role.get("managed").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
+        if (_is_default(&(role)) || __truthy(&(role.get("managed").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
             continue;
         }
         if __xlate_value_compare("is-not", &top, &{ let _ = (()); serde_json::Value::Null }) {
@@ -3239,7 +3239,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
     if !(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()))) {
         return;
     }
-    if __truthy(&({ let __v = (member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())).clone(); if __truthy(&(__v)) { serde_json::to_value(&(!(__truthy(&((current).get("include_bots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "include_bots"))).clone()))))).unwrap() } else { __v } })) {
+    if (__truthy(&(member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))) && !(__truthy(&((current).get("include_bots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "include_bots"))).clone())))) {
         return;
     }
     (apply_roles(&(guild), member, (current).get("role_ids").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_ids"))).clone(), "AutoRole".to_string())).await;

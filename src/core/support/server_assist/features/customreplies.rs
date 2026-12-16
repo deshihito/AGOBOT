@@ -4230,13 +4230,13 @@ pub fn choose_response(response: String) -> String {
     if !(lines.iter().any(|line| (*line).starts_with(&":"))) {
         return response;
     }
-    let mut candidates = lines.iter().filter(|line| __truthy(&({ let __v = ((**line).starts_with(&":")).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { serde_json::to_value(&((**line).trim().to_string())).unwrap() } }))).map(|line| if (*line).starts_with(&":") { __xlate_slice_str(&(*line), Some(1 as i64), None, None) } else { (*line) }).collect::<Vec<_>>();
+    let mut candidates = lines.iter().filter(|line| ((**line).starts_with(&":") || !((**line).trim().to_string()).is_empty())).map(|line| if (*line).starts_with(&":") { __xlate_slice_str(&(*line), Some(1 as i64), None, None) } else { (*line) }).collect::<Vec<_>>();
     if !(candidates).is_empty() { __xlate_with_global_random(|__r| __r.choice(&candidates)) } else { response }
 }
 
 pub fn _has_min_role(author: &Value, min_role_id: i64) -> bool {
     let mut permissions = author.get("guild_permissions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __truthy(&({ let __v = (permissions.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())).clone(); if __truthy(&(__v)) { __v } else { permissions.get("manage_guild").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
+    if (__truthy(&(permissions.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))) || __truthy(&(permissions.get("manage_guild").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return true;
     }
     { let __v = ({ let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|role| __xlate_value_compare("==", &role.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &serde_json::to_value(&(min_role_id)).unwrap()))
@@ -4405,7 +4405,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     let mut guild = message.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut content = { let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } };
-    if __truthy(&({ let __v = (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { { let __v = (__xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } } } })) {
+    if (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return;
     }
     if content.lstrip().startswith(("/".to_string(), "!".to_string())) {

@@ -1573,7 +1573,7 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1624,7 +1624,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1674,7 +1674,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1686,7 +1686,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -2242,7 +2242,7 @@ pub const MAX_RECORDS: i64 = 25;
 
 pub const TIMESPAN: &str = "24h";
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct NewsItem {
     pub feed_key: String,
     pub title: String,
@@ -2467,7 +2467,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
                 }
             }
             let mut published = { let __v = (_child_text(entry, format!("{}published", ATOM_NS))).clone(); if !(__v).is_empty() { __v } else { _child_text(entry, format!("{}updated", ATOM_NS)) } };
-            if !({ let __v = (title).clone(); if !(__v).is_empty() { link } else { __v } }).is_empty() {
+            if (!(title).is_empty() && !(link).is_empty()) {
                 items.push(NewsItem::new());
             }
             if ((items).len() as i64) >= limit {
@@ -2490,7 +2490,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
             }
         }
         let mut published = _child_text(entry, "pubDate".to_string());
-        if !({ let __v = (title).clone(); if !(__v).is_empty() { link } else { __v } }).is_empty() {
+        if (!(title).is_empty() && !(link).is_empty()) {
             items.push(NewsItem::new());
         }
         if ((items).len() as i64) >= limit {

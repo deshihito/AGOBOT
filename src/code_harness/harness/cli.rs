@@ -4295,7 +4295,7 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
             session_id = files[((-1) as i64) as usize].stem;
         }
     }
-    if ({ let __v = (args.clone().get_bool("resume")).clone(); if __v { (session_id).map(|__x| serde_json::to_value(&(__x)).unwrap()) } else { Some(serde_json::to_value(&(__v)).unwrap()) } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+    if (args.clone().get_bool("resume") && (session_id).as_ref().is_some_and(|__x| !__x.is_empty())) {
         println!("resuming session {}", session_id.clone().unwrap());
     }
     let mut runner = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");

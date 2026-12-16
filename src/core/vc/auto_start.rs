@@ -1458,7 +1458,7 @@ pub fn get_vc_auto_start_settings(store: crate::core::support::guild_settings::G
     let mut room = (__get(&raw, "global_room")).clone();
     settings["global_room"] = serde_json::to_value(&(if ((room.is_string()) && !(room.as_str().unwrap().to_string().trim().to_string()).is_empty()) { Some(room.as_str().unwrap().to_string().trim().to_string()) } else { { let _ = (()); None } })).unwrap();
     let mut password = (__get(&raw, "global_password")).clone();
-    settings["global_password"] = serde_json::to_value(&(if __truthy(&({ let __v = ((password.is_string())).clone(); if __v { password.as_str().unwrap().to_string() } else { serde_json::to_value(&(__v)).unwrap() } })) { Some(password.as_str().unwrap().to_string()) } else { { let _ = (()); None } })).unwrap();
+    settings["global_password"] = serde_json::to_value(&(if ((password.is_string()) && !(password.as_str().unwrap().to_string()).is_empty()) { Some(password.as_str().unwrap().to_string()) } else { { let _ = (()); None } })).unwrap();
     settings
 }
 

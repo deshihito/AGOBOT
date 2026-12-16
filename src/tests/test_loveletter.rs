@@ -862,16 +862,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6727,7 +6717,7 @@ impl FullGameTest {
                         let mut legal = game.legal_cards();
                         let mut rank = __xlate_index(&(legal), 0 as i64);
                         let mut targets = game.valid_targets((rank).as_i64().unwrap());
-                        game.play((rank).as_i64().unwrap(), if !(targets).is_empty() { Some(__xlate_index(&(targets), 0 as i64)) } else { { let _ = (()); None } }, if __truthy(&({ let __v = (__xlate_value_compare("==", &rank, &serde_json::to_value(&(1)).unwrap())).clone(); if __v { serde_json::to_value(&(targets)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) { Some(2) } else { { let _ = (()); None } });
+                        game.play((rank).as_i64().unwrap(), if !(targets).is_empty() { Some(__xlate_index(&(targets), 0 as i64)) } else { { let _ = (()); None } }, if (__xlate_value_compare("==", &rank, &serde_json::to_value(&(1)).unwrap()) && !(targets).is_empty()) { Some(2) } else { { let _ = (()); None } });
                         turns += 1;
                     }
                     if game.game_winner.is_none() {
