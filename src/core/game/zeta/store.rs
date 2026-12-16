@@ -1385,19 +1385,19 @@ impl CustomSituationStore {
         if self._lock.is_none() {
             self._lock = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
         }
-        (self._lock).unwrap()
+        (self._lock).clone().unwrap()
     }
     pub fn _root(&mut self) -> Value {
         if self._data.is_none() {
             self._data = Some(self._load());
         }
-        (self._data).unwrap()
+        (self._data).clone().unwrap()
     }
     pub fn _load(&self) -> Value {
         if (self.path == CUSTOM_FILE && !((std::env::var(&"ZETAMODOKI_CUSTOM_PATH").ok()).as_ref().is_some_and(|__x| !__x.is_empty()))) {
             let mut raw = crate::core::support::data_paths::load_migrated(&(self.path), STRAY_CUSTOM_FILE, true);
             if (raw).as_ref().map_or(false, |__v| (__v.is_object())) {
-                return (raw).unwrap();
+                return (raw).clone().unwrap();
             }
             if raw.is_some() {
                 return serde_json::Value::Object(vec![].into_iter().collect());

@@ -2897,7 +2897,7 @@ pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
         }
     }
     for entry in entries.iter().cloned() {
-        if (entry.is_file() && { let __in_lhs = entry.extension().map(|__s| format!(".{}", __s.to_string_lossy())).unwrap_or_default().to_lowercase(); let __in_t = (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs }) {
+        if (entry.is_file() && { let __in_lhs = (entry.extension().map(|__s| format!(".{}", __s.to_string_lossy())).unwrap_or_default().to_lowercase()).as_str(); let __in_t = ((".ttf".to_string()).clone(), (".otf".to_string()).clone(), (".ttc".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs || __in_t.2.as_str() == __in_lhs }) {
             let mut lname = entry.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase();
             if needles.iter().any(|n| lname.contains(&(*n).to_lowercase())) {
                 return Some(entry.to_string_lossy().into_owned());

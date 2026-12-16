@@ -4287,7 +4287,7 @@ pub fn workshop_panel_png(cog: WorkshopCog, user_id: i64) -> Vec<u8> {
 pub fn craft_panel_rows(cog: WorkshopCog, user_id: i64) -> Vec<crate::core::economy_image::PanelRow> {
     let mut store = cog._item_store();
     let mut inventory = store.inventory(format!("{}", user_id), { None });
-    { let mut __v = inventory.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().filter_map(|__comp_item| { let (item_id, count) = __comp_item.clone(); if (crate::core::general::workshop::craft::craftable_item_ids().contains(&item_id) && count > 0) { Some(PanelRow::new(_item_name(item_id), format!("×{}", count), "".to_string(), { None })) } else { None } }).collect::<Vec<_>>()
+    { let mut __v = inventory.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().filter_map(|__comp_item| { let (item_id, count) = __comp_item.clone(); if (crate::core::general::workshop::craft::craftable_item_ids().contains((item_id).as_str()) && count > 0) { Some(PanelRow::new(_item_name(item_id), format!("×{}", count), "".to_string(), { None })) } else { None } }).collect::<Vec<_>>()
 }
 
 pub fn craft_panel_png(cog: WorkshopCog, user_id: i64) -> Vec<u8> {
@@ -4555,7 +4555,7 @@ impl CraftView {
         __this.first = { let _ = (()); None };
         __this.second = { let _ = (()); None };
         let mut inventory = cog._item_store().inventory(format!("{}", user_id), { None });
-        let mut options = __xlate_slice_vec(&{ let mut __v = inventory.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().filter_map(|__comp_item| { let (item_id, count) = __comp_item.clone(); if (crate::core::general::workshop::craft::craftable_item_ids().contains(&item_id) && count > 0) { Some(__XlateSelectOption::new(format!("{} ×{}", _item_name(item_id), count), item_id, None, None, false)) } else { None } }).collect::<Vec<_>>(), None, Some(25 as i64), None);
+        let mut options = __xlate_slice_vec(&{ let mut __v = inventory.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().filter_map(|__comp_item| { let (item_id, count) = __comp_item.clone(); if (crate::core::general::workshop::craft::craftable_item_ids().contains((item_id).as_str()) && count > 0) { Some(__XlateSelectOption::new(format!("{} ×{}", _item_name(item_id), count), item_id, None, None, false)) } else { None } }).collect::<Vec<_>>(), None, Some(25 as i64), None);
         if !(!(options).is_empty()) {
             options = vec![__XlateSelectOption::new("（素材がありません）".to_string(), "__none__".to_string(), None, None, false)];
         }
@@ -4716,7 +4716,7 @@ impl WorkshopCog {
     pub fn get_description(&self) -> String { "".to_string() }
     pub fn _item_store(&self) -> crate::core::general::items::items::ItemStore {
         if self._injected_item_store.is_some() {
-            return (self._injected_item_store).unwrap();
+            return (self._injected_item_store).clone().unwrap();
         }
         let mut items_cog = self.bot.get_cog_meta("ItemsCog");
         if items_cog.is_none() {

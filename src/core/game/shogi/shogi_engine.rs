@@ -239,7 +239,7 @@ impl Piece {
         self.r#type.value().clone()
     }
     pub fn is_promotable(&self) -> bool {
-        !{ let __in_lhs = self.r#type; let __in_t = (PieceType::GOLD, PieceType::KING); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }
+        !{ let __in_lhs = (self.r#type).clone(); let __in_t = ((PieceType::GOLD).clone(), (PieceType::KING).clone()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }
     }
 }
 
@@ -315,7 +315,7 @@ impl ShogiGame {
             for (dr, df) in vec![(fwd, 0), (fwd, -1), (fwd, 1), (-fwd, -1), (-fwd, 1)].iter().cloned() {
                 add_if_valid(rank + dr, file + df);
             }
-        } else if (pt == PieceType::GOLD || ((prom && { let __in_lhs = pt; let __in_t = (PieceType::PAWN, PieceType::LANCE, PieceType::KNIGHT, PieceType::SILVER); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs }))) {
+        } else if (pt == PieceType::GOLD || ((prom && { let __in_lhs = (pt).clone(); let __in_t = ((PieceType::PAWN).clone(), (PieceType::LANCE).clone(), (PieceType::KNIGHT).clone(), (PieceType::SILVER).clone()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs }))) {
             for (dr, df) in vec![(fwd, 0), (fwd, -1), (fwd, 1), (0, -1), (0, 1), (-fwd, 0)].iter().cloned() {
                 add_if_valid(rank + dr, file + df);
             }
@@ -435,7 +435,7 @@ impl ShogiGame {
                     force = true;
                 }
             }
-            if (force || ((promote && self.can_promote((piece).unwrap(), fr, tr)))) {
+            if (force || ((promote && self.can_promote((piece).clone().unwrap(), fr, tr)))) {
                 piece.promoted = true;
             }
         }

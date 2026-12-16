@@ -2665,7 +2665,7 @@ impl BettingRound {
         if (self.folded.contains(&uid) || __xlate_value_compare("<=", &((self.stacks).as_ref().expect("NoneType is not subscriptable")).get((uid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone(), &serde_json::to_value(&(0)).unwrap())) {
             return false;
         }
-        (__xlate_value_compare("not-in", &(uid).clone(), &(self._acted).unwrap_or(serde_json::Value::Null)) || __xlate_value_compare("<", &((self.contributions).as_ref().expect("NoneType is not subscriptable")).get((uid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone(), &(self.current_bet).unwrap_or(serde_json::Value::Null)))
+        (__xlate_value_compare("not-in", &(uid).clone(), &(self._acted).clone().unwrap_or(serde_json::Value::Null)) || __xlate_value_compare("<", &((self.contributions).as_ref().expect("NoneType is not subscriptable")).get((uid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone(), &(self.current_bet).clone().unwrap_or(serde_json::Value::Null)))
     }
     pub fn is_complete(&mut self) -> bool {
         let mut live = self.live();
@@ -2679,7 +2679,7 @@ impl BettingRound {
             return { None };
         }
         for n in 0..__len((self.order).as_ref().expect("object of type 'NoneType' has no len()")) {
-            let mut uid = ((self.order).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &__xlate_value_binop("+", &(self._next).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(n)).unwrap()), &serde_json::to_value(&(__len((self.order).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &__xlate_value_binop("+", &(self._next).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(n)).unwrap()), &serde_json::to_value(&(__len((self.order).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())))).clone();
+            let mut uid = ((self.order).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &__xlate_value_binop("+", &(self._next).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(n)).unwrap()), &serde_json::to_value(&(__len((self.order).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &__xlate_value_binop("+", &(self._next).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(n)).unwrap()), &serde_json::to_value(&(__len((self.order).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())))).clone();
             if self._needs_action(&(uid)) {
                 return Some(uid);
             }
@@ -2920,7 +2920,7 @@ impl Poker {
         if __xlate_value_compare("not-in", &user.get_attr("id"), &t.players) {
             return (false, Some("このテーブルに参加していません。".to_string()));
         }
-        if !{ let __in_lhs = amount; let __in_t = BUYIN_OPTIONS; __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } {
+        if !{ let __in_lhs = amount; let __in_t = &(BUYIN_OPTIONS); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } {
             return (false, Some("バイイン額が不正です。".to_string()));
         }
         if (t.phase.as_str() == "buyin" && __xlate_value_compare(">", &__get_or(&t.stacks, (user.get_attr("id")).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(0)).unwrap())) {
@@ -2929,7 +2929,7 @@ impl Poker {
         if (t.phase.as_str() == "continue" && __xlate_value_compare(">=", &__get_or(&t.stacks, (user.get_attr("id")).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(REBUY_MAX_STACK)).unwrap())) {
             return (false, Some(format!("リバイインはスタックが {} 未満のときだけできます。", REBUY_MAX_STACK)));
         }
-        if !{ let __in_lhs = t.phase; let __in_t = ("buyin".to_string(), "continue".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+        if !{ let __in_lhs = (t.phase).as_str(); let __in_t = (("buyin".to_string()).clone(), ("continue".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
             return (false, Some("今はバイインできません。".to_string()));
         }
         let mut wallet = self._wallet();

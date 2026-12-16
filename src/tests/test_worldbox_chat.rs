@@ -1340,7 +1340,7 @@ pub fn test_poll_keeps_failed_for_retry() {
     let mut handled = __xlate_block_on(worker.poll_once());
     if !(handled == 0) { __xlate_raise("AssertionError", String::new()); }
     if !(kv.deleted == vec![]) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("in", &serde_json::to_value(&("m1")).unwrap(), &(kv.records).unwrap_or(serde_json::Value::Null))) { __xlate_raise("AssertionError", String::new()); }
+    if !(__xlate_value_compare("in", &serde_json::to_value(&("m1")).unwrap(), &(kv.records).clone().unwrap_or(serde_json::Value::Null))) { __xlate_raise("AssertionError", String::new()); }
 }
 
 pub fn test_poll_cleans_broken_and_expired() {
@@ -1411,7 +1411,7 @@ pub fn test_poll_skips_fresh_claim_from_other_worker() {
     if !(__xlate_block_on(worker.poll_once()) == 0) { __xlate_raise("AssertionError", String::new()); }
     if !(sent == vec![]) { __xlate_raise("AssertionError", String::new()); }
     if !(kv.deleted == vec![]) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("in", &serde_json::to_value(&("m1")).unwrap(), &(kv.records).unwrap_or(serde_json::Value::Null))) { __xlate_raise("AssertionError", String::new()); }
+    if !(__xlate_value_compare("in", &serde_json::to_value(&("m1")).unwrap(), &(kv.records).clone().unwrap_or(serde_json::Value::Null))) { __xlate_raise("AssertionError", String::new()); }
 }
 
 pub fn test_poll_releases_claim_on_send_failure() {
@@ -1420,7 +1420,7 @@ pub fn test_poll_releases_claim_on_send_failure() {
     let mut kv = FakeKV::new(serde_json::Value::Object(vec![(("m1").to_string(), (entry(HashMap::new())).clone())].into_iter().collect()));
     let mut worker = crate::core::general::circulation::worldbox_chat::WorldBoxChatWorker::new(&(serde_json::to_value(&(kv)).unwrap()), sender, ());
     if !(__xlate_block_on(worker.poll_once()) == 0) { __xlate_raise("AssertionError", String::new()); }
-    if !(__xlate_value_compare("in", &serde_json::to_value(&("m1")).unwrap(), &(kv.records).unwrap_or(serde_json::Value::Null))) { __xlate_raise("AssertionError", String::new()); }
+    if !(__xlate_value_compare("in", &serde_json::to_value(&("m1")).unwrap(), &(kv.records).clone().unwrap_or(serde_json::Value::Null))) { __xlate_raise("AssertionError", String::new()); }
     if !(__xlate_value_compare("==", &((crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(((kv.records).as_ref().expect("NoneType is not subscriptable")).get("m1").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "m1"))).clone()))).as_ref().expect("NoneType is not subscriptable")).get("status").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status"))).clone(), &serde_json::to_value(&("pending")).unwrap())) { __xlate_raise("AssertionError", String::new()); }
     if !(__xlate_value_compare("is", &((crate::core::general::circulation::worldbox_chat::parse_outbox_entry(&(((kv.records).as_ref().expect("NoneType is not subscriptable")).get("m1").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "m1"))).clone()))).as_ref().expect("NoneType is not subscriptable")).get("claim").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim"))).clone(), &{ let _ = (()); serde_json::Value::Null })) { __xlate_raise("AssertionError", String::new()); }
     if !(__xlate_block_on(worker.poll_once()) == 1) { __xlate_raise("AssertionError", String::new()); }

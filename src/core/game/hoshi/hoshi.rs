@@ -1918,7 +1918,7 @@ impl HoshiGame {
         if self.phase.as_str() == "bid" {
             return self._bid_turn();
         }
-        (self.challenger).unwrap()
+        (self.challenger).clone().unwrap()
     }
     pub fn total_on_table(&mut self) -> i64 {
         self.stacks.values().cloned().collect::<Vec<_>>().iter().map(|s| ((s).len() as i64)).sum::<i64>()
@@ -1927,7 +1927,7 @@ impl HoshiGame {
         if (self.phase.as_str() != "place" || user_id != self.current()) {
             return false;
         }
-        if (!{ let __in_lhs = kind; let __in_t = (FLOWER.to_string(), BOMB.to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } || ((self.owned).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).get((kind).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))).clone() <= 0) {
+        if (!{ let __in_lhs = (kind).as_str(); let __in_t = ((FLOWER.to_string()).clone(), (BOMB.to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } || ((self.owned).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).get((kind).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))).clone() <= 0) {
             return false;
         }
         { let __v = 1; let __slot = (self.owned).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone().get_mut(&kind).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot -= __v; }
@@ -1956,14 +1956,14 @@ impl HoshiGame {
     pub fn _bid_turn(&mut self) -> i64 {
         let mut order = self.turn_order.iter().filter(|uid| (!self.passed.contains(&(**uid)) && __xlate_value_compare("!=", &serde_json::to_value(&((**uid))).unwrap(), &serde_json::to_value(&(self.challenger)).unwrap()))).map(|uid| (*uid)).collect::<Vec<_>>();
         let mut alive_order = self.turn_order;
-        let mut start = { let __v = (self.challenger).unwrap(); match alive_order.iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } };
+        let mut start = { let __v = (self.challenger).clone().unwrap(); match alive_order.iter().position(|__x| __x == &__v) { Some(__p) => __p as i64, None => __xlate_raise("ValueError", "value is not in list".to_string()) } };
         for step in 1..((alive_order).len() as i64) + 1 {
             let mut uid = __xlate_index(&(alive_order), __pymod(start + step, ((alive_order).len() as i64)) as i64);
             if (!self.passed.contains(&uid) && __xlate_value_compare("!=", &serde_json::to_value(&(uid)).unwrap(), &serde_json::to_value(&(self.challenger)).unwrap())) {
                 return uid;
             }
         }
-        (self.challenger).unwrap()
+        (self.challenger).clone().unwrap()
     }
     pub fn raise_bid(&mut self, user_id: i64, amount: i64) -> bool {
         if (self.phase.as_str() != "bid" || user_id != self._bid_turn()) {

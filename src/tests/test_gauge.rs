@@ -6517,7 +6517,7 @@ impl GaugeGameTest {
         let mut g = self.game;
         g.next_round();
         g.set_hint(g.psychic(), "ど真ん中".to_string());
-        g.set_guess((g.center).unwrap());
+        g.set_guess((g.center).clone().unwrap());
         let mut result = g.settle(Some("left".to_string()));
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("points").to_string())), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("counter_point").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -6527,7 +6527,7 @@ impl GaugeGameTest {
         g.scores["A"] = serde_json::to_value(&(9)).unwrap();
         g.next_round();
         g.set_hint(g.psychic(), "x".to_string());
-        g.set_guess((g.center).unwrap());
+        g.set_guess((g.center).clone().unwrap());
         g.settle({ None });
         __xlate_assert_true(__XlatePyVal::Bool((g.finished)), self.__base.long_message, None);
         __xlate_assert_eq(match &(g.winner) { Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("A").to_string()), self.__base.long_message, None);

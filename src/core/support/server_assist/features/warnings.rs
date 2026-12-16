@@ -3457,14 +3457,14 @@ pub fn _store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
         *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    (__global__entries().lock().unwrap().clone()).unwrap()
+    (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub async fn _cache_data() -> Value {
     if __global__cache().lock().unwrap().clone().is_none() {
         *__global__cache().lock().unwrap() = Some(serde_json::to_value(&((_store().load_all()).await)).unwrap_or(serde_json::Value::Null));
     }
-    (__global__cache().lock().unwrap().clone()).unwrap()
+    (__global__cache().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn _cache_key(guild_id: i64, user_id: i64) -> String {
@@ -3486,7 +3486,7 @@ pub fn settings(guild_id: i64) -> Value {
     let mut threshold = as_int(__get(&raw, "escalation_threshold"));
     let mut timeout_minutes = as_int(__get(&raw, "escalation_timeout_minutes"));
     let mut action = (__get(&raw, "escalation_action")).clone();
-    serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(__truthy(&(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap()))))).unwrap()), (("panel_channel_id").to_string(), serde_json::to_value(&(as_int(__get(&raw, "panel_channel_id")))).unwrap()), (("log_channel_id").to_string(), serde_json::to_value(&(as_int(__get(&raw, "log_channel_id")))).unwrap()), (("mod_role_id").to_string(), serde_json::to_value(&(as_int(__get(&raw, "mod_role_id")))).unwrap()), (("escalation_enabled").to_string(), serde_json::to_value(&(__truthy(&(__get_or(&raw, "escalation_enabled", serde_json::to_value(&(false)).unwrap()))))).unwrap()), (("escalation_threshold").to_string(), serde_json::to_value(&(if __xlate_value_compare("in", &serde_json::to_value(&(threshold)).unwrap(), &serde_json::to_value(&(ESCALATION_THRESHOLDS)).unwrap()) { serde_json::to_value(&((threshold).unwrap())).unwrap() } else { serde_json::to_value(&(3)).unwrap() })).unwrap()), (("escalation_action").to_string(), (if __xlate_value_compare("in", &action, &serde_json::to_value(&(ESCALATION_ACTIONS)).unwrap()) { action } else { serde_json::Value::String(("timeout").to_string()) }).clone()), (("escalation_timeout_minutes").to_string(), serde_json::to_value(&(if (timeout_minutes.is_some() && { let __cmp_0 = timeout_minutes.unwrap(); (1 <= __cmp_0) && (__cmp_0 <= 40320) }) { serde_json::to_value(&(timeout_minutes.unwrap())).unwrap() } else { serde_json::to_value(&(60)).unwrap() })).unwrap())].into_iter().collect())
+    serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(__truthy(&(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap()))))).unwrap()), (("panel_channel_id").to_string(), serde_json::to_value(&(as_int(__get(&raw, "panel_channel_id")))).unwrap()), (("log_channel_id").to_string(), serde_json::to_value(&(as_int(__get(&raw, "log_channel_id")))).unwrap()), (("mod_role_id").to_string(), serde_json::to_value(&(as_int(__get(&raw, "mod_role_id")))).unwrap()), (("escalation_enabled").to_string(), serde_json::to_value(&(__truthy(&(__get_or(&raw, "escalation_enabled", serde_json::to_value(&(false)).unwrap()))))).unwrap()), (("escalation_threshold").to_string(), serde_json::to_value(&(if __xlate_value_compare("in", &serde_json::to_value(&(threshold)).unwrap(), &serde_json::to_value(&(ESCALATION_THRESHOLDS)).unwrap()) { serde_json::to_value(&((threshold).clone().unwrap())).unwrap() } else { serde_json::to_value(&(3)).unwrap() })).unwrap()), (("escalation_action").to_string(), (if __xlate_value_compare("in", &action, &serde_json::to_value(&(ESCALATION_ACTIONS)).unwrap()) { action } else { serde_json::Value::String(("timeout").to_string()) }).clone()), (("escalation_timeout_minutes").to_string(), serde_json::to_value(&(if (timeout_minutes.is_some() && { let __cmp_0 = timeout_minutes.unwrap(); (1 <= __cmp_0) && (__cmp_0 <= 40320) }) { serde_json::to_value(&(timeout_minutes.unwrap())).unwrap() } else { serde_json::to_value(&(60)).unwrap() })).unwrap())].into_iter().collect())
 }
 
 pub fn escalation_action_for(total: i64, current: &Value) -> Option<String> {

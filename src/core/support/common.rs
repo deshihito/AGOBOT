@@ -3679,7 +3679,7 @@ pub fn normalize_auth_questions(value: &Value) -> Vec<Value> {
         let mut max_length = { let __v = (_support_int(__get(&item, "max_length"))).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { 200 } };
         max_length = std::cmp::max(1, std::cmp::min(1000, max_length));
         let mut style_raw = __str_of(&{ let __v = (__get(&item, "style")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("short").to_string()) } }).trim().to_string().to_lowercase();
-        let mut style = if std::collections::HashSet::from(["paragraph".to_string(), "long".to_string(), "長い".to_string()]).contains(&style_raw) { "paragraph" } else { "short" };
+        let mut style = if std::collections::HashSet::from(["paragraph".to_string(), "long".to_string(), "長い".to_string()]).contains((style_raw).as_str()) { "paragraph" } else { "short" };
         let mut required = __get_or(&item, "required", serde_json::to_value(&(true)).unwrap());
         if !((required.is_boolean())) {
             required = serde_json::to_value(&(true)).unwrap();

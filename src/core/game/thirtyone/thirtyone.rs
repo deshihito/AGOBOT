@@ -1291,7 +1291,7 @@ impl ThirtyOneGame {
         if self.finished {
             return { None };
         }
-        Some(((self.alive).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())))).clone())
+        Some(((self.alive).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &(self.turn_index).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &(self.turn_index).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())))).clone())
     }
     pub fn apply(&mut self, step: i64) -> Value {
         if self.finished {
@@ -1307,7 +1307,7 @@ impl ThirtyOneGame {
         let mut eliminated = ();
         if hit31 {
             eliminated = player;
-            self.eliminated.push((player.clone()).unwrap());
+            self.eliminated.push((player.clone()).clone().unwrap());
             let mut idx = self.alive.index(player);
             self.alive.pop(idx);
             self.total = 0;
@@ -1320,7 +1320,7 @@ impl ThirtyOneGame {
             }
         } else {
             self.total += step;
-            self.turn_index = Some(__xlate_value_binop("%", &__xlate_value_binop("+", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(1)).unwrap()), &serde_json::to_value(&(__len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap()));
+            self.turn_index = Some(__xlate_value_binop("%", &__xlate_value_binop("+", &(self.turn_index).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(1)).unwrap()), &serde_json::to_value(&(__len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap()));
         }
         serde_json::Value::Object(vec![(("player").to_string(), serde_json::to_value(&(player)).unwrap()), (("said").to_string(), serde_json::to_value(&(said)).unwrap()), (("hit31").to_string(), serde_json::to_value(&(hit31)).unwrap()), (("eliminated").to_string(), serde_json::to_value(&(eliminated)).unwrap()), (("winner").to_string(), serde_json::to_value(&(self.winner)).unwrap())].into_iter().collect())
     }

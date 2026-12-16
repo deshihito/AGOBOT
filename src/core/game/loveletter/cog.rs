@@ -2266,7 +2266,7 @@ pub fn public_state_text(game: crate::core::game::loveletter::loveletter::LoveLe
     }
     for pid in { let __v = &((game.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let mut status: Vec<String> = Vec::new();
-        if __xlate_value_compare("not-in", &pid, &(game.alive).unwrap_or(serde_json::Value::Null)) {
+        if __xlate_value_compare("not-in", &pid, &(game.alive).clone().unwrap_or(serde_json::Value::Null)) {
             status.push("脱落".to_string());
         }
         if game.protected.contains(&pid) {

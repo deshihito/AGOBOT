@@ -1686,7 +1686,7 @@ pub fn parse_union_events(raw: &Value) -> bool {
 }
 
 pub fn build_union_settings_record(mode: String, channel_id: Option<String>, now_ms: i64, events: Option<bool>) -> String {
-    if !{ let __in_lhs = mode; let __in_t = LINK_MODES; __in_t.0 == __in_lhs.as_str() || __in_t.1 == __in_lhs.as_str() || __in_t.2 == __in_lhs.as_str() } {
+    if !{ let __in_lhs = (mode).as_str(); let __in_t = &(LINK_MODES); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs } {
         __xlate_raise("ValueError", format!("{}", format!("未知の連携モードです: {}", __xlate_repr_str(&mode))));
     }
     let mut stored_id: Option<String> = None;
@@ -1720,7 +1720,7 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
 pub fn global_reuse_channel_id(guild_channel_ids: Vec<i64>, global_channel_ids: Option<HashSet<Value>>) -> Option<i64> {
     let mut global_set = ({ let __v = (global_channel_ids).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { { let _ = (()); None } } }).as_ref().expect("NoneType is not iterable").iter().cloned().map(|cid| __str_of(&cid)).collect::<std::collections::HashSet<_>>();
     for channel_id in guild_channel_ids.iter().cloned() {
-        if global_set.contains(&format!("{}", channel_id)) {
+        if global_set.contains((format!("{}", channel_id)).as_str()) {
             return Some(((channel_id) as i64));
         }
     }

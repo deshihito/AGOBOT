@@ -1920,7 +1920,7 @@ impl MendouGame {
         if !(self.chain_active()) {
             return false;
         }
-        !(!(self.pass_targets((self.holder).unwrap())).is_empty())
+        !(!(self.pass_targets((self.holder).clone().unwrap())).is_empty())
     }
     pub fn pass_targets(&mut self, user_id: i64) -> Vec<i64> {
         self.players.iter().filter(|uid| ((**uid) != user_id && !self.visited.contains(&(**uid)) && __xlate_value_compare("!=", &serde_json::to_value(&((**uid))).unwrap(), &serde_json::to_value(&(self.holder)).unwrap()))).map(|uid| (*uid)).collect::<Vec<_>>()

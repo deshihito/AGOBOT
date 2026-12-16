@@ -6038,7 +6038,7 @@ pub fn _action_candidates(mut registry: Option<crate::core::general::action_regi
         if (!spec.surfaces.contains("aitools") || spec.risk.as_str() == "blocked") {
             continue;
         }
-        if crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&spec.id) {
+        if crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains((spec.id).as_str()) {
             continue;
         }
         candidates[spec.id.to_lowercase()] = serde_json::to_value(&(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&(spec.root)).unwrap()), (("value").to_string(), serde_json::to_value(&(spec.value)).unwrap()), (("label").to_string(), serde_json::to_value(&(spec.label)).unwrap()), (("genre").to_string(), serde_json::to_value(&(crate::core::general::action_registry::ROOT_LABELS.iter().find(|(__k, _)| *__k == spec.root).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root))))).unwrap()), (("risk").to_string(), serde_json::to_value(&(spec.risk)).unwrap()), (("params").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect()))).unwrap();

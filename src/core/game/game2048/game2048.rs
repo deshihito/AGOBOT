@@ -1889,7 +1889,7 @@ impl Game2048 {
         (0..SIZE).collect::<Vec<i64>>().iter().map(|c| { let mut __v = (0..SIZE).collect::<Vec<i64>>().clone(); __v.reverse(); __v }.iter().map(|r| ((*r), (*c))).collect::<Vec<_>>()).collect::<Vec<_>>()
     }
     pub fn r#move(&mut self, direction: String) -> bool {
-        if !{ let __in_lhs = direction; let __in_t = DIRECTIONS; __in_t.0 == __in_lhs.as_str() || __in_t.1 == __in_lhs.as_str() || __in_t.2 == __in_lhs.as_str() || __in_t.3 == __in_lhs.as_str() } {
+        if !{ let __in_lhs = (direction).as_str(); let __in_t = &(DIRECTIONS); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs } {
             __xlate_raise("ValueError", format!("{}", direction));
         }
         let mut changed = false;

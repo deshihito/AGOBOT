@@ -2371,7 +2371,7 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
     let mut chat = { let __v = (match &(metadata) { Some(__xlate_dict) => __get(&__xlate_dict, "chat_capabilities"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
     let mut upstream = { let __v = (match &(metadata) { Some(__xlate_dict) => __get(&__xlate_dict, "upstream_metadata"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
     let mut modality_values = (match &(metadata) { Some(__xlate_dict) => __get(&__xlate_dict, "input_modalities"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }, match &(metadata) { Some(__xlate_dict) => __get(&__xlate_dict, "modalities"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }, if (chat.is_object()) { Some((__get(&chat, "input_modalities")).clone()) } else { { let _ = (()); None } }, if (upstream.is_object()) { Some((__get(&upstream, "input_modalities")).clone()) } else { { let _ = (()); None } });
-    modality_values.into_iter().any(|values| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && values.into_iter().any(|value| std::collections::HashSet::from(["image".to_string(), "images".to_string(), "vision".to_string()]).contains(&format!("{}", value).to_lowercase()))))
+    modality_values.into_iter().any(|values| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && values.into_iter().any(|value| std::collections::HashSet::from(["image".to_string(), "images".to_string(), "vision".to_string()]).contains((format!("{}", value).to_lowercase()).as_str()))))
 }
 
 pub async fn chat_with_model(provider: String, model: String, messages: Vec<Value>, max_tokens: i64, mut reasoning_effort: Option<String>) -> Answer {
@@ -2445,7 +2445,7 @@ pub fn _retry_after(value: Option<String>) -> f64 {
 pub async fn _call(route: Route, messages: Vec<Value>, max_tokens: i64, reasoning_effort: Option<String>) -> String {
     let mut headers = serde_json::Value::Object(vec![(("Authorization").to_string(), serde_json::to_value(&(format!("Bearer {}", route.api_key))).unwrap()), (("Content-Type").to_string(), serde_json::to_value(&("application/json")).unwrap())].into_iter().collect());
     let mut payload: Value = serde_json::Value::Object(vec![(("model").to_string(), serde_json::to_value(&(route.model)).unwrap()), (("messages").to_string(), serde_json::to_value(&(messages)).unwrap()), (("max_tokens").to_string(), serde_json::to_value(&(max_tokens)).unwrap())].into_iter().collect());
-    if ((reasoning_effort).as_ref().is_some_and(|__x| !__x.is_empty()) && std::collections::HashSet::from(["low".to_string(), "medium".to_string(), "high".to_string()]).contains(&reasoning_effort.clone().unwrap())) {
+    if ((reasoning_effort).as_ref().is_some_and(|__x| !__x.is_empty()) && std::collections::HashSet::from(["low".to_string(), "medium".to_string(), "high".to_string()]).contains((reasoning_effort.clone().unwrap()).as_str())) {
         payload["reasoning_effort"] = serde_json::to_value(&(reasoning_effort.clone().unwrap())).unwrap();
     }
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:299:4)

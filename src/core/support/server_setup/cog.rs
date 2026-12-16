@@ -3866,7 +3866,7 @@ impl WelcomeView {
             body = serde_json::to_value(&(format!("{}\n{}", __str_of(&body), __str_of(&(texts).get("missing_permissions").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing_permissions"))).clone())))).unwrap();
         }
         items.push(todo!("UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable"));
-        if !{ let __in_lhs = locale; let __in_t = ("ja".to_string(), "en".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+        if !{ let __in_lhs = (locale).as_str(); let __in_t = (("ja".to_string()).clone(), ("en".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
             items.push(__XlateTextDisplay::new(format!("-# {}", crate::core::support::localization::localization::text("language_support_note".to_string(), "ja".to_string(), HashMap::new())), None));
         }
         items.push(__XlateActionRow::new(vec![todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"), todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"), todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"), todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable")], None));

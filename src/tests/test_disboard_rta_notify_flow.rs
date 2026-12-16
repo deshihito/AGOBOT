@@ -8130,7 +8130,7 @@ impl FakeTable {
         }
         if self._action.as_str() == "insert" {
             { let __v = serde_json::to_value(&(dict(self._values))).unwrap(); if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self._values).unwrap()]))).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self._values).clone().unwrap()]))).unwrap())]);
         }
         if self._action.as_str() == "upsert" {
             let mut keys = { let __v = (self._on_conflict).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }.split(",").into_iter().filter(|k| k.strip()).map(|k| k.strip()).collect::<Vec<_>>();
@@ -8143,7 +8143,7 @@ impl FakeTable {
                 }
             }
             { let __v = serde_json::to_value(&(dict(self._values))).unwrap(); if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self._values).unwrap()]))).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self._values).clone().unwrap()]))).unwrap())]);
         }
         if self._action.as_str() == "update" {
             for row in { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {

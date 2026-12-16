@@ -1915,7 +1915,7 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
             } else {
                 name = { let __v = (point.pref).clone(); if !(__v).is_empty() { __v } else { point.addr } };
             }
-            if (!(name).is_empty() && !seen.contains(&name)) {
+            if (!(name).is_empty() && !seen.contains((name).as_str())) {
                 { seen.insert(name); };
                 names.push(name.clone());
             }

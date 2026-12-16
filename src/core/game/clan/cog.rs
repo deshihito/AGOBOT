@@ -3420,7 +3420,7 @@ impl ClanView {
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/game/clan/cog.py:112:4)
     pub fn embed(&self) -> __XlateEmbed {
         if self._cached_embed.is_some() {
-            return (self._cached_embed).unwrap();
+            return (self._cached_embed).clone().unwrap();
         }
         __XlateEmbed::new(Some("クラン".to_string()), None, None, Some(CLAN_COLOR), None)
     }

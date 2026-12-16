@@ -6986,7 +6986,7 @@ impl GameBoardTest {
         { let __v = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0); *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
     }
     pub async fn asyncTearDown(&mut self) {
-        self.party_ranking._shared = (self.saved).unwrap();
+        self.party_ranking._shared = (self.saved).clone().unwrap();
     }
     pub async fn test_monthly_board_empty(&mut self) {
         // project import `core.game.hub.cog` resolved via crate::

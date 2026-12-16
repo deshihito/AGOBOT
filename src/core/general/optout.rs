@@ -1291,14 +1291,14 @@ pub fn get_optouts(user_id: i64, store: Option<FakeStore>) -> HashMap<String, bo
 }
 
 pub fn is_opted_out(user_id: Option<i64>, feature: String, store: Option<FakeStore>) -> bool {
-    if (user_id.is_none() || !{ let __in_lhs = feature; let __in_t = __data_FEATURES(); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }) {
+    if (user_id.is_none() || !{ let __in_lhs = (feature).as_str(); let __in_t = &(__data_FEATURES()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs }) {
         return false;
     }
     (get_optouts(user_id.unwrap(), store)).get((feature).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", feature))).clone()
 }
 
 pub async fn set_optout(user_id: i64, feature: String, value: bool, mut store: Option<FakeStore>) -> HashMap<String, bool> {
-    if !{ let __in_lhs = feature; let __in_t = __data_FEATURES(); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+    if !{ let __in_lhs = (feature).as_str(); let __in_t = &(__data_FEATURES()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
         __xlate_raise("ValueError", format!("{}", format!("未知のオプトアウト対象です: {}", feature)));
     }
     store = { let __v = (store).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __global__store().lock().unwrap().clone() } };

@@ -2765,7 +2765,7 @@ impl TTSCog {
                 let mut raw = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&__data_TTS_SETTINGS_PATH()).unwrap()).unwrap();
                 for (user_id, value) in raw.as_object().unwrap().iter() {
                     let mut engine = __str_of(&__get_or(&value, "engine", serde_json::to_value(&(TTS_ENGINE_VOICEVOX)).unwrap()));
-                    if !{ let __in_lhs = engine; let __in_t = __data_TTS_ENGINES(); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+                    if !{ let __in_lhs = (engine).as_str(); let __in_t = &(__data_TTS_ENGINES()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
                         engine = TTS_ENGINE_VOICEVOX.to_string();
                     }
                     let mut voice = __str_of(&__get_or(&value, "sarashina_voice", serde_json::to_value(&(__data_TTS_SARASHINA_DEFAULT_VOICE())).unwrap()));
@@ -2886,7 +2886,7 @@ impl TTSCog {
         let mut cfg = todo!("UNIMPLEMENTED: keyword arguments are not supported");
         if engine.is_some() {
             engine = Some(engine.clone().unwrap().trim().to_string().to_lowercase());
-            if !{ let __in_lhs = engine.clone().unwrap(); let __in_t = __data_TTS_ENGINES(); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+            if !{ let __in_lhs = (engine.clone().unwrap()).as_str(); let __in_t = &(__data_TTS_ENGINES()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
                 __xlate_raise("ValueError", format!("{}", "エンジンは voicevox か sarashina で指定してください。"));
             }
             cfg.engine = engine.clone().unwrap().clone();
@@ -2927,11 +2927,11 @@ impl TTSCog {
         if (self._session.is_none() || self._session.closed) {
             self._session = aiohttp.ClientSession();
         }
-        (self._session).unwrap()
+        (self._session).clone().unwrap()
     }
     pub async fn _load_speakers(&mut self) -> Vec<Value> {
         if self._speakers.is_some() {
-            return (self._speakers).unwrap();
+            return (self._speakers).clone().unwrap();
         }
         {
             __xlate_install_exc_hook();

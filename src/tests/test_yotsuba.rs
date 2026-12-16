@@ -6480,7 +6480,7 @@ impl YotsubaGameTest {
         let mut solver = game.players.iter().cloned().filter(|u| __xlate_value_compare("!=", &serde_json::to_value(&(u)).unwrap(), &serde_json::to_value(&(owner)).unwrap())).map(|u| u).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result = game.place(solver, card_index, 0);
         __xlate_assert_eq(__xlate_py_subscript(match &(result) { Some(__pyv_20) => __xlate_py_from_json((__pyv_20)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("score").to_string())), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((game.score_board((owner).unwrap()))) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((game.score_board((owner).clone().unwrap()))) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.total_score())) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
     }
     pub fn test_rotated_placement_partial_score(&mut self) {
@@ -6503,7 +6503,7 @@ impl YotsubaGameTest {
         let mut game = make_game();
         let mut owner = game.current_board_owner();
         let mut card_index = __xlate_index(&(game.available_cards()), 0 as i64);
-        { let __v = match &(game.place((owner).unwrap(), card_index, 0)) { Some(__pyv_28) => __xlate_py_from_json((__pyv_28)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(game.place((owner).clone().unwrap(), card_index, 0)) { Some(__pyv_28) => __xlate_py_from_json((__pyv_28)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_skip_and_finish(&mut self) {
         let mut game = make_game();

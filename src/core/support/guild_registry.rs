@@ -1895,7 +1895,7 @@ impl GuildRegistry {
         }
     }
     pub async fn record_event(&mut self, guild: &Value, event: String) {
-        if !{ let __in_lhs = event; let __in_t = ("joined".to_string(), "removed".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+        if !{ let __in_lhs = (event).as_str(); let __in_t = (("joined".to_string()).clone(), ("removed".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
             return;
         }
         {
@@ -2107,7 +2107,7 @@ pub fn get_registry() -> GuildRegistry {
     if __global__registry().lock().unwrap().clone().is_none() {
         *__global__registry().lock().unwrap() = Some(GuildRegistry::new(None, None));
     }
-    (__global__registry().lock().unwrap().clone()).unwrap()
+    (__global__registry().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn set_registry(registry: Option<GuildRegistry>) {

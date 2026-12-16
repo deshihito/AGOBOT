@@ -1963,7 +1963,7 @@ impl LoveLetterGame {
         if self.round_over {
             return { None };
         }
-        Some(((self.players).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())))).clone())
+        Some(((self.players).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &(self.turn_index).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &(self.turn_index).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())))).clone())
     }
     pub fn current_cards<__T0>(&mut self, __arg0: __T0) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `current_cards` has unannotated parameter `player`")
@@ -1990,9 +1990,9 @@ impl LoveLetterGame {
             return Vec::<serde_json::Value>::new();
         }
         let mut me = self.current();
-        let mut targets = { let __v = &((self.alive).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| (__xlate_value_compare("!=", &pid, &(me).unwrap_or(serde_json::Value::Null)) && !self.protected.contains(&pid))).map(|pid| pid).collect::<Vec<_>>();
+        let mut targets = { let __v = &((self.alive).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| (__xlate_value_compare("!=", &pid, &(me).clone().unwrap_or(serde_json::Value::Null)) && !self.protected.contains(&pid))).map(|pid| pid).collect::<Vec<_>>();
         if __data_SELF_TARGET_OK().contains(&rank) {
-            targets.push((me.clone()).unwrap());
+            targets.push((me.clone()).clone().unwrap());
         }
         targets
     }
@@ -2021,7 +2021,7 @@ impl LoveLetterGame {
         let mut idx = self.players.index((event).get("actor").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor"))).clone());
         for step in 1..__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")) + 1 {
             let mut nxt = { let __v = &((self.players).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (__pymod(idx + step, __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
-            if __xlate_value_compare("in", &nxt, &(self.alive).unwrap_or(serde_json::Value::Null)) {
+            if __xlate_value_compare("in", &nxt, &(self.alive).clone().unwrap_or(serde_json::Value::Null)) {
                 self.turn_index = Some(serde_json::to_value(&(self.players.index(nxt))).unwrap());
                 break;
             }

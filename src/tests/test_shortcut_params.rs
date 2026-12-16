@@ -6152,25 +6152,25 @@ impl ValidateParamsTest {
     }
     pub fn test_valid_values_are_normalized(&mut self) {
         let mut spec = ValidateParamsTest::__classvar_registry().lock().unwrap().clone().get("vc:changer_start".to_string(), { None });
-        let mut cleaned = crate::core::general::action_registry::validate_params((spec).unwrap(), Some(serde_json::Value::Object(vec![(("pitch").to_string(), serde_json::to_value(&(3)).unwrap()), (("buffer_ms").to_string(), serde_json::to_value(&(100.5)).unwrap()), (("max_ms").to_string(), serde_json::to_value(&(500)).unwrap())].into_iter().collect())));
+        let mut cleaned = crate::core::general::action_registry::validate_params((spec).clone().unwrap(), Some(serde_json::Value::Object(vec![(("pitch").to_string(), serde_json::to_value(&(3)).unwrap()), (("buffer_ms").to_string(), serde_json::to_value(&(100.5)).unwrap()), (("max_ms").to_string(), serde_json::to_value(&(500)).unwrap())].into_iter().collect())));
         __xlate_assert_eq(__xlate_py_from_json(&(cleaned)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("pitch").to_string()), __XlatePyVal::Float((3.0))), (__XlatePyVal::Str(("buffer_ms").to_string()), __XlatePyVal::Float((100.5))), (__XlatePyVal::Str(("max_ms").to_string()), __XlatePyVal::Float((500.0)))]), self.__base.long_message, None);
     }
     pub fn test_unknown_key_and_wrong_type_and_out_of_range(&mut self) {
         let mut spec = ValidateParamsTest::__classvar_registry().lock().unwrap().clone().get("vc:echo_start".to_string(), { None });
         let __ut_res_9 = __xlate_catch(|| {
-            crate::core::general::action_registry::validate_params((spec).unwrap(), Some(serde_json::Value::Object(vec![(("speed").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())));
+            crate::core::general::action_registry::validate_params((spec).clone().unwrap(), Some(serde_json::Value::Object(vec![(("speed").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())));
         });
         let _ = __xlate_check_raises(__ut_res_9, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_10 = __xlate_catch(|| {
-            crate::core::general::action_registry::validate_params((spec).unwrap(), Some(serde_json::Value::Object(vec![(("delay").to_string(), serde_json::to_value(&("fast")).unwrap())].into_iter().collect())));
+            crate::core::general::action_registry::validate_params((spec).clone().unwrap(), Some(serde_json::Value::Object(vec![(("delay").to_string(), serde_json::to_value(&("fast")).unwrap())].into_iter().collect())));
         });
         let _ = __xlate_check_raises(__ut_res_10, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_11 = __xlate_catch(|| {
-            crate::core::general::action_registry::validate_params((spec).unwrap(), Some(serde_json::Value::Object(vec![(("delay").to_string(), serde_json::to_value(&(0.01)).unwrap())].into_iter().collect())));
+            crate::core::general::action_registry::validate_params((spec).clone().unwrap(), Some(serde_json::Value::Object(vec![(("delay").to_string(), serde_json::to_value(&(0.01)).unwrap())].into_iter().collect())));
         });
         let _ = __xlate_check_raises(__ut_res_11, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_12 = __xlate_catch(|| {
-            crate::core::general::action_registry::validate_params((spec).unwrap(), Some(serde_json::Value::Object(vec![(("delay").to_string(), serde_json::to_value(&(31)).unwrap())].into_iter().collect())));
+            crate::core::general::action_registry::validate_params((spec).clone().unwrap(), Some(serde_json::Value::Object(vec![(("delay").to_string(), serde_json::to_value(&(31)).unwrap())].into_iter().collect())));
         });
         let _ = __xlate_check_raises(__ut_res_12, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
@@ -6184,8 +6184,8 @@ impl ValidateParamsTest {
     }
     pub fn test_empty_params_pass(&mut self) {
         let mut spec = ValidateParamsTest::__classvar_registry().lock().unwrap().clone().get("vc:global_start".to_string(), { None });
-        __xlate_assert_eq(__xlate_py_from_json(&(crate::core::general::action_registry::validate_params((spec).unwrap(), Some(serde_json::Value::Object(vec![].into_iter().collect()))))), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_from_json(&(crate::core::general::action_registry::validate_params((spec).unwrap(), { None }))), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&(crate::core::general::action_registry::validate_params((spec).clone().unwrap(), Some(serde_json::Value::Object(vec![].into_iter().collect()))))), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&(crate::core::general::action_registry::validate_params((spec).clone().unwrap(), { None }))), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
 }
 

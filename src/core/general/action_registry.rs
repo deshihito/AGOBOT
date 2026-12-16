@@ -1712,7 +1712,7 @@ impl ParamSpec {
     }
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:184:4)
     pub fn __post_init__(&self) {
-        if !__data_PARAM_TYPES().contains(&self.r#type) {
+        if !__data_PARAM_TYPES().contains((self.r#type).as_str()) {
             __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: 未知の型 {}", __xlate_repr_str(&self.name), __xlate_repr_str(&self.r#type))));
         }
         let mut values = if self.choices { self.choices.into_iter().filter_map(|__comp_item| { let (_label, value) = __comp_item.clone(); Some(value) }).collect::<Vec<_>>() } else { vec![] };
@@ -1732,7 +1732,7 @@ impl ParamSpec {
             if (self.r#type.as_str() == "choice" && !values.contains(&self.default)) {
                 __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: 既定値が choices に含まれていません", __xlate_repr_str(&self.name))));
             }
-            if std::collections::HashSet::from(["int".to_string(), "number".to_string(), "duration".to_string()]).contains(&self.r#type) {
+            if std::collections::HashSet::from(["int".to_string(), "number".to_string(), "duration".to_string()]).contains((self.r#type).as_str()) {
                 if (self.min_value.is_some() && __xlate_value_compare("<", &self.default, &serde_json::to_value(&(self.min_value)).unwrap())) {
                     __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: 既定値が min_value 未満です", __xlate_repr_str(&self.name))));
                 }
@@ -1798,7 +1798,7 @@ impl ActionSpec {
         if self.id != format!("{}:{}", self.root, self.value) {
             __xlate_raise("ValueError", format!("{}", format!("ActionSpec: id {} が root:value と一致しません", __xlate_repr_str(&self.id))));
         }
-        if !__data_RISK_LEVELS().contains(&self.risk) {
+        if !__data_RISK_LEVELS().contains((self.risk).as_str()) {
             __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: 未知の risk {}", __xlate_repr_str(&self.id), __xlate_repr_str(&self.risk))));
         }
         let mut unknown = (self.surfaces.iter().cloned().collect::<std::collections::HashSet<_>>()).difference(&(__data_SURFACE_NAMES())).cloned().collect::<std::collections::HashSet<_>>();
@@ -1876,10 +1876,10 @@ pub fn convert_param_input(param: ParamSpec, mut raw: String) -> Value {
     }
     if ptype == "bool" {
         let mut lowered = raw.to_lowercase();
-        if std::collections::HashSet::from(["true".to_string(), "on".to_string(), "オン".to_string(), "有効".to_string(), "yes".to_string(), "1".to_string()]).contains(&lowered) {
+        if std::collections::HashSet::from(["true".to_string(), "on".to_string(), "オン".to_string(), "有効".to_string(), "yes".to_string(), "1".to_string()]).contains((lowered).as_str()) {
             return serde_json::to_value(&(true)).unwrap();
         }
-        if std::collections::HashSet::from(["false".to_string(), "off".to_string(), "オフ".to_string(), "無効".to_string(), "no".to_string(), "0".to_string()]).contains(&lowered) {
+        if std::collections::HashSet::from(["false".to_string(), "off".to_string(), "オフ".to_string(), "無効".to_string(), "no".to_string(), "0".to_string()]).contains((lowered).as_str()) {
             return serde_json::to_value(&(false)).unwrap();
         }
         __xlate_raise("ValueError", format!("{}", format!("{}はオン/オフで入力してください。", label)));
@@ -1936,7 +1936,7 @@ pub fn _validate_param_value(param: ParamSpec, value: &Value) -> Value {
         _check_param_range(param, (({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) as f64));
         return serde_json::to_value(&({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap();
     }
-    if std::collections::HashSet::from(["number".to_string(), "duration".to_string()]).contains(&param.r#type) {
+    if std::collections::HashSet::from(["number".to_string(), "duration".to_string()]).contains((param.r#type).as_str()) {
         if ((value.is_boolean()) || !(((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64()))) {
             __xlate_raise("ValueError", format!("{}", format!("{}: 数値で指定してください。", label)));
         }
@@ -1974,12 +1974,12 @@ pub fn _check_param_range(param: ParamSpec, value: f64) {
 
 pub fn make_action(root: String, value: String, label: String, genre: String, genre_label: String, mut kwargs: HashMap<String, Value>) -> ActionSpec {
     let mut action_id = format!("{}:{}", root, value);
-    if __data_AI_BLOCKED_IDS().contains(&action_id) {
+    if __data_AI_BLOCKED_IDS().contains((action_id).as_str()) {
         kwargs.entry("risk".to_string()).or_insert(serde_json::Value::String(("blocked").to_string())).clone();
         let mut surfaces = { let __v = &(kwargs.get("surfaces").cloned().unwrap_or(serde_json::to_value(&(__data_ALL_SURFACES())).unwrap())); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
         { surfaces.remove("aitools"); };
         kwargs.insert("surfaces".to_string(), serde_json::to_value(&(surfaces.iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap());
-    } else if __data_AI_CONFIRM_IDS().contains(&action_id) {
+    } else if __data_AI_CONFIRM_IDS().contains((action_id).as_str()) {
         kwargs.entry("risk".to_string()).or_insert(serde_json::Value::String(("confirm").to_string())).clone();
     }
     todo!("UNIMPLEMENTED: keyword arguments are not supported")
@@ -2026,7 +2026,7 @@ impl ActionRegistry {
         self._by_id.values().cloned().collect::<Vec<_>>().iter().cloned().filter(|spec| spec.root == root).map(|spec| spec).collect::<Vec<_>>()
     }
     pub fn for_surface(&self, surface: String) -> Vec<ActionSpec> {
-        self._by_id.values().cloned().collect::<Vec<_>>().iter().cloned().filter(|spec| spec.surfaces.contains(&surface)).map(|spec| spec).collect::<Vec<_>>()
+        self._by_id.values().cloned().collect::<Vec<_>>().iter().cloned().filter(|spec| spec.surfaces.contains((surface).as_str())).map(|spec| spec).collect::<Vec<_>>()
     }
 }
 
@@ -2040,7 +2040,7 @@ pub fn build_general_actions(general_actions: &Value, general_genres: &Value) ->
             if __xlate_value_compare("==", &value, &serde_json::to_value(&("shortcut_manage")).unwrap()) {
                 kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
             }
-            if __data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&format!("general:{}", __str_of(&value))) {
+            if __data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains((format!("general:{}", __str_of(&value))).as_str()) {
                 kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "palette".to_string(), "aitools".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
             }
             specs.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
@@ -2073,7 +2073,7 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     for (label, value) in __data_VC_SHORTCUT_ACTIONS().iter().cloned() {
         let mut kwargs: Value = serde_json::Value::Object(vec![(("params").to_string(), serde_json::to_value(&(__data_VC_ACTION_PARAMS().get(&value).cloned().map(|__v| Some(__v)).unwrap_or({ let _ = (()); None }))).unwrap())].into_iter().collect());
-        if __data_VC_FORM_ACTION_VALUES().contains(&value) {
+        if __data_VC_FORM_ACTION_VALUES().contains((value).as_str()) {
             kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
         }
         specs.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
@@ -2140,7 +2140,7 @@ pub fn default_registry() -> ActionRegistry {
     if __global__default_registry().lock().unwrap().clone().is_none() {
         *__global__default_registry().lock().unwrap() = Some(ActionRegistry::new(default_action_specs()));
     }
-    (__global__default_registry().lock().unwrap().clone()).unwrap()
+    (__global__default_registry().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn build_shortcut_roots(mut specs: Option<Vec<ActionSpec>>) -> HashMap<String, (String, Vec<Value>)> {

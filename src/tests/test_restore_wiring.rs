@@ -5999,7 +5999,7 @@ impl RestoreWiringTest {
     }
     pub fn test_no_unregistered_game_cog_is_dispatched(&mut self) {
         for (label, names) in RestoreWiringTest::__classvar_game_cogs().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
-            if { let __in_lhs = label; let __in_t = crate::core::game::hub::game_restore::GAME_IDS; __in_t.0 == __in_lhs.as_str() || __in_t.1 == __in_lhs.as_str() || __in_t.2 == __in_lhs.as_str() || __in_t.3 == __in_lhs.as_str() || __in_t.4 == __in_lhs.as_str() || __in_t.5 == __in_lhs.as_str() || __in_t.6 == __in_lhs.as_str() || __in_t.7 == __in_lhs.as_str() || __in_t.8 == __in_lhs.as_str() || __in_t.9 == __in_lhs.as_str() || __in_t.10 == __in_lhs.as_str() || __in_t.11 == __in_lhs.as_str() || __in_t.12 == __in_lhs.as_str() } {
+            if { let __in_lhs = (label).as_str(); let __in_t = &(crate::core::game::hub::game_restore::GAME_IDS); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs || __in_t.4 == __in_lhs || __in_t.5 == __in_lhs || __in_t.6 == __in_lhs || __in_t.7 == __in_lhs || __in_t.8 == __in_lhs || __in_t.9 == __in_lhs || __in_t.10 == __in_lhs || __in_t.11 == __in_lhs || __in_t.12 == __in_lhs } {
                 continue;
             }
             for cog_name in { let __v = &(names); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {

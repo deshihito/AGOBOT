@@ -2605,8 +2605,8 @@ impl UnoRankingTest {
         game.players = { let __src: Vec<i64> = (vec![1, 2]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         game.hands = serde_json::to_value(&(HashMap::from([(1, vec![]), (2, vec!["赤の1".to_string()])]))).unwrap();
         self.cog.games[self.channel.id] = serde_json::to_value(&(game)).unwrap();
-        (self.cog.finish_game(((self.channel.id).unwrap()).as_i64().unwrap(), 1)).await;
-        (self.cog.finish_game(((self.channel.id).unwrap()).as_i64().unwrap(), 1)).await;
+        (self.cog.finish_game(((self.channel.id).clone().unwrap()).as_i64().unwrap(), 1)).await;
+        (self.cog.finish_game(((self.channel.id).clone().unwrap()).as_i64().unwrap(), 1)).await;
         __xlate_assert_eq(__XlatePyVal::List(((crate::core::game::hub::party_ranking::shared().top(5, "uno".to_string(), 10)).await).iter().map(|__pyv_1| __xlate_py_from_json((__pyv_1))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((1)) as i128)])]), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::game::hub::party_ranking::is_ranked("uno".to_string()))), self.__base.long_message, None);
     }

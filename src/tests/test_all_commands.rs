@@ -7774,7 +7774,7 @@ impl FakeQuery {
     }
     pub fn execute(&mut self) -> FakeResponse {
         let mut rows = ((self.db).as_ref().and_then(|__v| __v.get("tables")).cloned().unwrap_or(serde_json::Value::Null)).as_object_mut().unwrap().entry(self.table).or_insert(serde_json::Value::Array(vec![])).clone();
-        if { let __in_lhs = self.action; let __in_t = ("insert".to_string(), "upsert".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+        if { let __in_lhs = (self.action).as_str(); let __in_t = (("insert".to_string()).clone(), ("upsert".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
             let mut payloads = if (self.payload).as_ref().map_or(false, |__v| (__v.is_array())) { self.payload } else { Some(serde_json::to_value(&(vec![self.payload])).unwrap()) };
             let mut out = vec![];
             let mut keys = if (self.on_conflict).as_ref().is_some_and(|__x| __truthy(__x)) { { let __v = (self.on_conflict).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }.split(",") } else { () };
@@ -8352,7 +8352,7 @@ impl AllCommandsTest {
         }
     }
     pub fn test_nothing_is_written_into_the_repository(&mut self) {
-        let mut created = { let mut __v = (std::fs::read_dir(&__data_ROOT()).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned().filter(|p| (__xlate_value_compare("not-in", &serde_json::to_value(&(p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default())).unwrap(), &(AllCommandsTest::__classvar_preexisting().lock().unwrap().clone()).unwrap_or(serde_json::Value::Null)) && p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().as_str() != "__pycache__")).map(|p| p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default())).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
+        let mut created = { let mut __v = (std::fs::read_dir(&__data_ROOT()).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned().filter(|p| (__xlate_value_compare("not-in", &serde_json::to_value(&(p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default())).unwrap(), &(AllCommandsTest::__classvar_preexisting().lock().unwrap().clone()).clone().unwrap_or(serde_json::Value::Null)) && p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().as_str() != "__pycache__")).map(|p| p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default())).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }

@@ -1974,7 +1974,7 @@ pub fn shared_store() -> DailyBonusStore {
         }
         drop(__lock_14);
     }
-    (__global__SHARED_STORE().lock().unwrap().clone()).unwrap()
+    (__global__SHARED_STORE().lock().unwrap().clone()).clone().unwrap()
 }
 
 fn main() {}

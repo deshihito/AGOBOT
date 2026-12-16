@@ -2671,11 +2671,11 @@ pub fn render_wirecut_board(players: Vec<Value>, remaining: i64, fuse_left: i64,
                 let (mut color, mut main, mut main_fill) = (WIRE_CUT, __str_of(&{ let __v = &(slot); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }), (20, 20, 20));
             } else {
                 let mut parity = if __len(&slot) > 1 { Some({ let __v = &(slot); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }) } else { { let _ = (()); None } };
-                if __xlate_value_compare("==", &(parity).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("red")).unwrap()) {
+                if __xlate_value_compare("==", &(parity).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("red")).unwrap()) {
                     let (mut color, mut main, mut main_fill) = (WIRE_RED, "赤".to_string(), (255, 255, 255));
-                } else if __xlate_value_compare("==", &(parity).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("even")).unwrap()) {
+                } else if __xlate_value_compare("==", &(parity).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("even")).unwrap()) {
                     let (mut color, mut main, mut main_fill) = (WIRE_HIDDEN, "偶".to_string(), FG);
-                } else if __xlate_value_compare("==", &(parity).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("odd")).unwrap()) {
+                } else if __xlate_value_compare("==", &(parity).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("odd")).unwrap()) {
                     let (mut color, mut main, mut main_fill) = (WIRE_HIDDEN, "奇".to_string(), FG);
                 } else {
                     let (mut color, mut main, mut main_fill) = (WIRE_HIDDEN, "？".to_string(), FG);

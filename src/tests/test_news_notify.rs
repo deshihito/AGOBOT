@@ -8781,7 +8781,7 @@ impl FakeResponse {
         self._text.clone()
     }
     pub fn raise_for_status(&mut self) {
-        if __xlate_value_compare(">=", &(self.status).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(400)).unwrap()) {
+        if __xlate_value_compare(">=", &(self.status).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(400)).unwrap()) {
             __xlate_raise("AssertionError", format!("{}", "429 は raise_for_status より前に処理する"));
         }
     }

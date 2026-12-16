@@ -1569,7 +1569,7 @@ pub fn _get_insert_sem() -> Semaphore {
     if __global__ACTIVITY_INSERT_SEM().lock().unwrap().clone().is_none() {
         *__global__ACTIVITY_INSERT_SEM().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"));
     }
-    (__global__ACTIVITY_INSERT_SEM().lock().unwrap().clone()).unwrap()
+    (__global__ACTIVITY_INSERT_SEM().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn _is_gateway_html_error(exc: Exception) -> bool {

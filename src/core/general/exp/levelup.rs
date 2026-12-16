@@ -2031,7 +2031,7 @@ pub fn __global__LEVELUP_DISPLAY_PICK() -> &'static std::sync::Mutex<Value> {
 
 pub fn _levelup_pick_font() -> (Option<String>, bool) {
     if __global__LEVELUP_FONT_PICK().lock().unwrap().clone().is_some() {
-        return (__global__LEVELUP_FONT_PICK().lock().unwrap().clone()).unwrap();
+        return (__global__LEVELUP_FONT_PICK().lock().unwrap().clone()).clone().unwrap();
     }
     // PIL import (subset mapped)
     let mut pick: (Option<String>, bool) = ({ None }, false);

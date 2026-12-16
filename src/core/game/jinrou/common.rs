@@ -787,11 +787,11 @@ pub fn __data_BLACK_ROLES_REIBAI() -> &'static HashSet<String> {
 }
 
 pub fn uranai_color(role: String) -> String {
-    (if __data_BLACK_ROLES_URANAI().contains(&role) { "黒".to_string() } else { "白".to_string() }).to_string()
+    (if __data_BLACK_ROLES_URANAI().contains((role).as_str()) { "黒".to_string() } else { "白".to_string() }).to_string()
 }
 
 pub fn reibai_color(role: String) -> String {
-    (if __data_BLACK_ROLES_REIBAI().contains(&role) { "黒".to_string() } else { "白".to_string() }).to_string()
+    (if __data_BLACK_ROLES_REIBAI().contains((role).as_str()) { "黒".to_string() } else { "白".to_string() }).to_string()
 }
 
 pub fn __data_URA_YAKUSHOKU() -> &'static Value {

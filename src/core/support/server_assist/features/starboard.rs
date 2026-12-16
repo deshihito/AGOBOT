@@ -3086,7 +3086,7 @@ pub fn _entry_store() -> crate::core::support::storage::KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
         *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    (__global__entries().lock().unwrap().clone()).unwrap()
+    (__global__entries().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub async fn _entries_cache() -> Value {
@@ -3096,7 +3096,7 @@ pub async fn _entries_cache() -> Value {
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/starboard.py:59:8)
     }
-    (__global__cache().lock().unwrap().clone()).unwrap()
+    (__global__cache().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn _lock_for(key: String) -> Lock {

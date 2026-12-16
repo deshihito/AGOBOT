@@ -2130,7 +2130,7 @@ pub fn sanitize_username(name: Option<String>) -> Option<String> {
     }
     text = __XlatePattern::new(&"(?i)discord").sub_fn(|m: &__XlateMatch| format!("{}{}", format!("{}{}", __xlate_slice_str(&m.group(0), None, Some(4 as i64), None), "​"), __xlate_slice_str(&m.group(0), Some(4 as i64), None, None)), &text);
     text = __XlatePattern::new(&"(?i)clyde").sub_fn(|m: &__XlateMatch| format!("{}{}", format!("{}{}", __xlate_slice_str(&m.group(0), None, Some(3 as i64), None), "​"), __xlate_slice_str(&m.group(0), Some(3 as i64), None, None)), &text);
-    if { let __in_lhs = text.to_lowercase(); let __in_t = ("everyone".to_string(), "here".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+    if { let __in_lhs = (text.to_lowercase()).as_str(); let __in_t = (("everyone".to_string()).clone(), ("here".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
         text = format!("{}さん", text);
     }
     { let __v = (__xlate_slice_str(&text, None, Some(80 as i64), None).trim().to_string()).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } }

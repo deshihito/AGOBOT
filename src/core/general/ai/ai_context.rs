@@ -2991,7 +2991,7 @@ pub async fn _read_link(session: ClientSession, url: String) -> LinkResult {
                 let __unpack_16 = _html_to_text(_decode(body, charset));
                 result.title = __unpack_16.0;
                 result.text = __unpack_16.1;
-            } else if (ctype.starts_with(&"text/") || __data_TEXT_TYPES().contains(&ctype)) {
+            } else if (ctype.starts_with(&"text/") || __data_TEXT_TYPES().contains((ctype).as_str())) {
                 result.text = _normalize(_decode(body, charset));
             } else if ctype.starts_with(&"image/") {
                 __xlate_raise("LinkFetchError|Exception|Exception", format!("{}", "画像リンクは読み込めません（画像は添付してください）。"));

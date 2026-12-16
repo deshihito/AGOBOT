@@ -4368,8 +4368,8 @@ impl DistributionTest {
     pub fn test_house_share_is_one_in_four_with_partners(&mut self) {
         self.set_partners(vec![serde_json::Value::String(("p1").to_string()), serde_json::Value::String(("p2").to_string())]);
         let mut picks = (0..8).collect::<Vec<i64>>().iter().map(|_| crate::core::ads::pick_creative()).collect::<Vec<_>>();
-        let mut house = picks.iter().filter(|p| crate::core::ads::__data_CREATIVES().contains(&(((**p)).unwrap()))).map(|p| ((*p)).clone()).collect::<Vec<_>>();
-        let mut partner = picks.iter().filter(|p| !crate::core::ads::__data_CREATIVES().contains(&(((**p)).unwrap()))).map(|p| ((*p)).clone()).collect::<Vec<_>>();
+        let mut house = picks.iter().filter(|p| crate::core::ads::__data_CREATIVES().contains(&(((**p)).clone().unwrap()))).map(|p| ((*p)).clone()).collect::<Vec<_>>();
+        let mut partner = picks.iter().filter(|p| !crate::core::ads::__data_CREATIVES().contains(&(((**p)).clone().unwrap()))).map(|p| ((*p)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((house).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((((partner).len() as i64))) as i128), __XlatePyVal::Int(((6)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((partner.iter().map(|p| (((*p)).as_ref().expect("NoneType has no attribute").text.clone()).clone()).collect::<Vec<_>>()).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("p1").to_string()), __XlatePyVal::Str(("p2").to_string()), __XlatePyVal::Str(("p1").to_string()), __XlatePyVal::Str(("p2").to_string()), __XlatePyVal::Str(("p1").to_string()), __XlatePyVal::Str(("p2").to_string())]), self.__base.long_message, None);

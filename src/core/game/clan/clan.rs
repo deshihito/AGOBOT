@@ -2233,7 +2233,7 @@ pub fn shared_store() -> ClanStore {
         }
         drop(__lock_0);
     }
-    (__global__shared_store().lock().unwrap().clone()).unwrap()
+    (__global__shared_store().lock().unwrap().clone()).clone().unwrap()
 }
 
 pub fn award_points(user_id: String, points: i64, activity: Option<String>) {

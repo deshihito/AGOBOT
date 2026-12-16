@@ -6290,7 +6290,7 @@ impl WordWolfSession {
         self.wolf = Some(__data__RNG().choice(self.players));
         self.alive_players = Some(((self.players).as_ref().expect("NoneType has no attribute 'copy'")).clone());
         for p in { let __v = &((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-            { let __vk_0 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_1 = serde_json::to_value(&(if __xlate_value_compare("==", &p, &(self.wolf).unwrap_or(serde_json::Value::Null)) { wolf_word } else { common_word })).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => self.player_words[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { self.player_words[__ki as usize] = __vv_1; } else { self.player_words[__kn.to_string().as_str()] = __vv_1; }, __other => { self.player_words[__other.to_string().as_str()] = __vv_1; } } }
+            { let __vk_0 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_1 = serde_json::to_value(&(if __xlate_value_compare("==", &p, &(self.wolf).clone().unwrap_or(serde_json::Value::Null)) { wolf_word } else { common_word })).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => self.player_words[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { self.player_words[__ki as usize] = __vv_1; } else { self.player_words[__kn.to_string().as_str()] = __vv_1; }, __other => { self.player_words[__other.to_string().as_str()] = __vv_1; } } }
         }
         let mut check_view = CheckWordPanel::new(self);
         let mut body = format!("参加者: {}\nリスト: **{}** / 各自ボタンでワードを確認してください。\n**【ルール】メンションで判定（全体で残り {} 回まで）**", { let __v = &((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p| p.get("display_name").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>().join(", "), self.list_name(), self.remaining_challenges);
@@ -6389,7 +6389,7 @@ impl CustomWordWolf {
     }
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/wordwolf/cog.py:273:4)
     pub async fn end_game(&self, channel: FakeChannel, result: String, mut session: WordWolfSession) {
-        session = ({ let __v = (session).clone(); if { let _ = &(__v); true } { Some(__v) } else { self._session_for(channel) } }).unwrap();
+        session = ({ let __v = (session).clone(); if { let _ = &(__v); true } { Some(__v) } else { self._session_for(channel) } }).clone().unwrap();
         if session.is_none() {
             return;
         }
@@ -6399,7 +6399,7 @@ impl CustomWordWolf {
         if { let _ = (guild); false } {
             let mut winners: Vec<Option<Value>> = Vec::new();
             if result.as_str() == "villager_win" {
-                winners = { let __src: Vec<Value> = ({ let __v = &((session.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|p| __xlate_value_compare("!=", &p, &(session.wolf).unwrap_or(serde_json::Value::Null))).map(|p| p).collect::<Vec<_>>()); __src.into_iter().map(|__x| Some(__x)).collect::<Vec<Option<Value>>>() };
+                winners = { let __src: Vec<Value> = ({ let __v = &((session.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|p| __xlate_value_compare("!=", &p, &(session.wolf).clone().unwrap_or(serde_json::Value::Null))).map(|p| p).collect::<Vec<_>>()); __src.into_iter().map(|__x| Some(__x)).collect::<Vec<Option<Value>>>() };
             } else {
                 winners = if session.wolf.is_some() { vec![session.wolf] } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| Some(serde_json::to_value(&(__x)).unwrap())).collect::<Vec<Option<Value>>>() } };
             }

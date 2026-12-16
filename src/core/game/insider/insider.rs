@@ -1964,7 +1964,7 @@ impl InsiderGame {
         __this
     }
     pub fn citizens(&mut self) -> Vec<i64> {
-        self.players.iter().filter(|p| __xlate_value_compare("!=", &serde_json::to_value(&((**p))).unwrap(), &(self.insider).unwrap_or(serde_json::Value::Null))).map(|p| (*p)).collect::<Vec<_>>()
+        self.players.iter().filter(|p| __xlate_value_compare("!=", &serde_json::to_value(&((**p))).unwrap(), &(self.insider).clone().unwrap_or(serde_json::Value::Null))).map(|p| (*p)).collect::<Vec<_>>()
     }
     pub fn answer_question(&mut self) -> bool {
         if self.phase.as_str() != "question" {
@@ -1978,10 +1978,10 @@ impl InsiderGame {
         true
     }
     pub fn guess_topic(&mut self, user_id: i64, text: String) -> bool {
-        if (self.phase.as_str() != "question" || __xlate_value_compare("==", &serde_json::to_value(&(user_id)).unwrap(), &(self.master).unwrap_or(serde_json::Value::Null)) || !self.players.contains(&(user_id))) {
+        if (self.phase.as_str() != "question" || __xlate_value_compare("==", &serde_json::to_value(&(user_id)).unwrap(), &(self.master).clone().unwrap_or(serde_json::Value::Null)) || !self.players.contains(&(user_id))) {
             return false;
         }
-        if normalize(text) == normalize(__str_of(&((self.topic).unwrap()))) {
+        if normalize(text) == normalize(__str_of(&((self.topic).clone().unwrap()))) {
             self.guesser = Some(user_id);
             self.phase = "vote".to_string();
             return true;
@@ -1992,7 +1992,7 @@ impl InsiderGame {
         if (self.phase.as_str() != "vote" || !self.players.contains(&(user_id)) || !self.players.contains(&(suspect))) {
             return false;
         }
-        if __xlate_value_compare("==", &serde_json::to_value(&(suspect)).unwrap(), &(self.master).unwrap_or(serde_json::Value::Null)) {
+        if __xlate_value_compare("==", &serde_json::to_value(&(suspect)).unwrap(), &(self.master).clone().unwrap_or(serde_json::Value::Null)) {
             return false;
         }
         self.votes.insert(user_id, suspect);
@@ -2012,12 +2012,12 @@ impl InsiderGame {
         self.phase = "done".to_string();
         if !(!(counts).is_empty()) {
             self.result = Some("insider".to_string());
-            return (self.result).unwrap();
+            return (self.result).clone().unwrap();
         }
         let mut top = counts.values().cloned().collect::<Vec<_>>().iter().cloned().reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
         let mut leaders = counts.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (uid, c) = __comp_item.clone(); if c == top { Some(uid) } else { None } }).collect::<Vec<_>>();
         self.result = Some(if leaders == vec![self.insider] { Some("citizens".to_string()) } else { Some("insider".to_string()) }.to_string());
-        (self.result).unwrap()
+        (self.result).clone().unwrap()
     }
 }
 

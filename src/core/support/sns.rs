@@ -4102,7 +4102,7 @@ pub fn normalize_rss_url(raw: String) -> String {
         __xlate_raise("SnsError|Exception|Exception", format!("{}", "URLが長すぎます。"));
     }
     let mut parsed = urlparse(text);
-    if (!{ let __in_lhs = parsed.scheme; let __in_t = ("http".to_string(), "https".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } || !(parsed.hostname)) {
+    if (!{ let __in_lhs = (parsed.scheme).clone(); let __in_t = (("http".to_string()).clone(), ("https".to_string()).clone()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } || !(parsed.hostname)) {
         __xlate_raise("SnsError|Exception|Exception", format!("{}", "フィードのURL (http/https) を入力してください。"));
     }
     text
@@ -4432,7 +4432,7 @@ impl SnsFetcher {
         if (status != 200 || effective != 200) {
             __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("Xの取得に失敗しました（FxTwitter API: HTTP {}）。", status)));
         }
-        (payload).unwrap()
+        (payload).clone().unwrap()
     }
     pub async fn x_fx_lookup_user(&self, username: String) -> (String, String) {
         let mut payload = (self._fx_get_json(format!("/2/profile/{}", quote(username)))).await;

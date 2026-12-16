@@ -1020,6 +1020,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+    }
+}
 struct __XlateMt19937 { mt: [u32; 624], index: usize }
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
@@ -2028,6 +2040,26 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+    }
 }
 #[derive(Clone, Debug, PartialEq)]
 struct __XlateNamespace {
@@ -4133,19 +4165,19 @@ impl CardSelect {
     pub fn get_width(&self) -> i64 { self.__base.get_width() }
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/game/uno/cog.py:198:4)
     pub async fn process_card_effect(&mut self, card: String, base_msg: String) {
-        let mut current_player_id = __xlate_index(&(self.game.players), self.game.current_player_idx as i64);
+        let mut current_player_id = __xlate_index(&(self.game.players), __xlate_val_to_i64(&(self.game.current_player_idx)));
         if __len(&(self.game.hands).get((current_player_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", current_player_id))).clone()) == 0 {
-            (self.cog.finish_game(((self.game.channel_id).unwrap()).as_i64().unwrap(), (current_player_id).as_i64().unwrap())).await;
+            (self.cog.finish_game(((self.game.channel_id).clone().unwrap()).as_i64().unwrap(), (current_player_id).as_i64().unwrap())).await;
             return;
         }
         let mut next_msg = ("").to_string();
         if card.contains("Skip") {
-            let mut skipped_player = __xlate_index(&(self.game.players), self.game.next_turn_idx(1) as i64);
+            let mut skipped_player = __xlate_index(&(self.game.players), __xlate_val_to_i64(&(self.game.next_turn_idx(1))));
             next_msg = format!("\n[!] <@{}> さんのターンがスキップされました！", __str_of(&skipped_player));
             self.game.advance_turn(2);
         } else if card.contains("Reverse") {
             if ((self.game.players).len() as i64) == 2 {
-                let mut skipped_player = __xlate_index(&(self.game.players), self.game.next_turn_idx(1) as i64);
+                let mut skipped_player = __xlate_index(&(self.game.players), __xlate_val_to_i64(&(self.game.next_turn_idx(1))));
                 next_msg = format!("\n[<->] 2人プレイのため、<@{}> さんのターンがスキップされました！", __str_of(&skipped_player));
                 self.game.advance_turn(2);
             } else {
@@ -4232,7 +4264,7 @@ impl Uno {
     // UNIMPLEMENTED: function `send_game_panel` has unannotated parameter(s): channel (core/game/uno/cog.py:756:4)
     // UNIMPLEMENTED: function `_save_snapshot` has unannotated parameter(s): channel (core/game/uno/cog.py:812:4)
     pub fn _clear_snapshot(&self, channel_id: Option<Value>) {
-        crate::core::game::hub::game_restore::clear_session("uno".to_string(), ((channel_id).unwrap()).as_i64().unwrap());
+        crate::core::game::hub::game_restore::clear_session("uno".to_string(), ((channel_id).clone().unwrap()).as_i64().unwrap());
     }
     pub async fn restore_after_restart(&self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("uno".to_string());

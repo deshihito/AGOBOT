@@ -3859,7 +3859,7 @@ impl QuestRegion {
         if (!(!(self.include).is_empty()) && !(!(self.exclude).is_empty()) && !(self.is_global)) {
             return true;
         }
-        countries.iter().any(|c| (!self.exclude.contains(&(*c)) && ((!(!(self.include).is_empty()) || self.include.contains(&(*c))))))
+        countries.iter().any(|c| (!self.exclude.contains(((*c)).as_str()) && ((!(!(self.include).is_empty()) || self.include.contains(((*c)).as_str())))))
     }
 }
 
@@ -4038,7 +4038,7 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
 
 pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
     data = data.removeprefix(vec![239u8, 187u8, 191u8]);
-    if { let __in_lhs = __xlate_slice_vec(&{ let __b: &[u8] = &data; let __s = __b.iter().position(|__c| !matches!(__c, b' ' | 0x09 | 0x0a | 0x0d | 0x0b | 0x0c)).unwrap_or(__b.len()); __b[__s..].to_vec() }, None, Some(1 as i64), None); let __in_t = (vec![123u8], vec![91u8]); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
+    if { let __in_lhs = (__xlate_slice_vec(&{ let __b: &[u8] = &data; let __s = __b.iter().position(|__c| !matches!(__c, b' ' | 0x09 | 0x0a | 0x0d | 0x0b | 0x0c)).unwrap_or(__b.len()); __b[__s..].to_vec() }, None, Some(1 as i64), None)).clone(); let __in_t = ((vec![123u8]).clone(), (vec![91u8]).clone()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
         let mut payload: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();

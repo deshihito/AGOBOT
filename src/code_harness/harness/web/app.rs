@@ -3469,7 +3469,7 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
             for full in repos.iter().cloned() {
                 let mut sub = __xlate_index(&(full.split(&"/").map(|__s| __s.to_string()).collect::<Vec<String>>()), -1 as i64);
                 let (mut base_name, mut n) = (sub, 2);
-                while used.contains(&sub) {
+                while used.contains((sub).as_str()) {
                     sub = format!("{}-{}", base_name, n);
                     n += 1;
                 }

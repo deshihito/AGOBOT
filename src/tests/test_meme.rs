@@ -6709,7 +6709,7 @@ impl RenderMemeTest {
     }
     pub fn test_returns_png_and_draws_text(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
-        let mut data = crate::core::general::meme::render_meme_png(Some(base), "上テキスト".to_string(), "下テキスト".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::meme::render_meme_png(Some(base), "上テキスト".to_string(), "下テキスト".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6723,34 +6723,34 @@ impl RenderMemeTest {
     pub fn test_top_only_and_bottom_only(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
         for (top, bottom) in { let __t = ((("上だけ".to_string(), "".to_string()), ("".to_string(), "下だけ".to_string()))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            let mut data = crate::core::general::meme::render_meme_png(Some(base), top, bottom, (self.font_path).map(|__x| __str_of(&(__x))));
+            let mut data = crate::core::general::meme::render_meme_png(Some(base), top, bottom, (self.font_path).clone().map(|__x| __str_of(&(__x))));
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_both_texts_empty_raise(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
         let __ut_res_2 = __xlate_catch(|| {
-            crate::core::general::meme::render_meme_png(Some(base), "".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+            crate::core::general::meme::render_meme_png(Some(base), "".to_string(), "".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         });
         let _ = __xlate_check_raises(__ut_res_2, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_3 = __xlate_catch(|| {
-            crate::core::general::meme::render_meme_png(Some(base), ("  ").to_string(), (), (self.font_path).map(|__x| __str_of(&(__x))));
+            crate::core::general::meme::render_meme_png(Some(base), ("  ").to_string(), (), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         });
         let _ = __xlate_check_raises(__ut_res_3, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_invalid_image_raises(&mut self) {
         let __ut_res_4 = __xlate_catch(|| {
-            crate::core::general::meme::render_meme_png(Some(vec![110u8, 111u8, 116u8, 32u8, 97u8, 110u8, 32u8, 105u8, 109u8, 97u8, 103u8, 101u8]), "上".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+            crate::core::general::meme::render_meme_png(Some(vec![110u8, 111u8, 116u8, 32u8, 97u8, 110u8, 32u8, 105u8, 109u8, 97u8, 103u8, 101u8]), "上".to_string(), "".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         });
         let _ = __xlate_check_raises(__ut_res_4, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_5 = __xlate_catch(|| {
-            crate::core::general::meme::render_meme_png({ None }, "上".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+            crate::core::general::meme::render_meme_png({ None }, "上".to_string(), "".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         });
         let _ = __xlate_check_raises(__ut_res_5, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_large_image_is_scaled_down(&mut self) {
         let mut base = _image_bytes((2400, 1800), (70, 130, 200));
-        let mut data = crate::core::general::meme::render_meme_png(Some(base), "大きい画像".to_string(), "縮小される".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::meme::render_meme_png(Some(base), "大きい画像".to_string(), "縮小される".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
@@ -6758,7 +6758,7 @@ impl RenderMemeTest {
     }
     pub fn test_small_image_is_upscaled_at_most_double(&mut self) {
         let mut base = _image_bytes((100, 80), (70, 130, 200));
-        let mut data = crate::core::general::meme::render_meme_png(Some(base), "小さい".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::meme::render_meme_png(Some(base), "小さい".to_string(), "".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
@@ -6766,7 +6766,7 @@ impl RenderMemeTest {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
         let mut long_top = ("これはとても長いテキストです").repeat(((20)).max(0) as usize);
         let mut long_bottom = ("abcdefghijklmnopqrstuvwxyz").repeat(((20)).max(0) as usize);
-        let mut data = crate::core::general::meme::render_meme_png(Some(base), long_top, long_bottom, (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::meme::render_meme_png(Some(base), long_top, long_bottom, (self.font_path).clone().map(|__x| __str_of(&(__x))));
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6774,7 +6774,7 @@ impl RenderMemeTest {
     pub fn test_text_is_truncated_to_limit(&mut self) {
         let mut cleaned = __xlate_slice_str(&crate::core::general::miq::miq::_miq_clean_text(Some(("あ").repeat(((300)).max(0) as usize))), None, Some(crate::core::general::meme::MEME_MAX_TEXT as i64), None);
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Str((cleaned).to_string())]), __XlatePyVal::Int(((crate::core::general::meme::MEME_MAX_TEXT)) as i128), "less_equal", self.__base.long_message, None);
-        let mut data = crate::core::general::meme::render_meme_png(Some(_image_bytes((800, 600), (70, 130, 200))), ("あ").repeat(((300)).max(0) as usize), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::meme::render_meme_png(Some(_image_bytes((800, 600), (70, 130, 200))), ("あ").repeat(((300)).max(0) as usize), "".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_gif_uses_first_frame(&mut self) {
@@ -6782,7 +6782,7 @@ impl RenderMemeTest {
         let mut frame2 = __XlateImage::new("RGB", (200), (150), __XlatePilColor::Tuple(vec![(60), (60), (200)]));
         let mut buf = __XlateBytesIO::new(Vec::new());
         todo!("UNIMPLEMENTED: PIL Image.save is unsupported (only PNG saving is proven (pixel-exact); other formats are not)");
-        let mut data = crate::core::general::meme::render_meme_png(Some(buf.getvalue()), "GIF".to_string(), "".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
+        let mut data = crate::core::general::meme::render_meme_png(Some(buf.getvalue()), "GIF".to_string(), "".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6874,7 +6874,7 @@ impl MemeAttachmentTest {
 pub fn _ai_candidate_ids() -> HashSet<String> {
     // project import `core.general` resolved via crate::
     let mut registry = crate::core::general::action_registry::default_registry();
-    registry.all().iter().filter(|spec| ((**spec).surfaces.contains("aitools") && (**spec).risk.as_str() != "blocked" && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&(**spec).id))).map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>()
+    registry.all().iter().filter(|spec| ((**spec).surfaces.contains("aitools") && (**spec).risk.as_str() != "blocked" && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(((**spec).id).as_str()))).map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>()
 }
 
 pub struct MemeRegistryTest {

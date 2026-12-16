@@ -915,7 +915,7 @@ pub fn get_store() -> MusicHistoryStore {
     if __global__store().lock().unwrap().clone().is_none() {
         *__global__store().lock().unwrap() = Some(MusicHistoryStore::new((), 5, 10.0));
     }
-    return (__global__store().lock().unwrap().clone()).unwrap();
+    return (__global__store().lock().unwrap().clone()).clone().unwrap();
     drop(__lock_0);
 }
 
