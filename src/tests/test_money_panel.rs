@@ -7882,11 +7882,11 @@ pub fn _build(tmp: String, wallet: _FakeWallet) -> __XlateNamespace {
 }
 
 pub fn _seed(mut env: __XlateNamespace) {
-    env.get_attr("market_store").apply_buy("1", 1000);
-    env.get_attr("item_store").add("1", "scrap", 3);
-    env.get_attr("item_store").add("1", "treasure_box", 2);
-    env.get_attr("workshop_store").add_machine("1", "small");
-    env.get_attr("lottery_store").add_tickets("1", 3);
+    todo!("UNIMPLEMENTED: method `apply_buy` has no rule");
+    todo!("UNIMPLEMENTED: method `add` has no rule");
+    todo!("UNIMPLEMENTED: method `add` has no rule");
+    todo!("UNIMPLEMENTED: method `add_machine` has no rule");
+    todo!("UNIMPLEMENTED: method `add_tickets` has no rule");
 }
 
 pub fn _button(view: crate::cogs::general::MoneyPanelView, label: String) -> __XlateButton {
@@ -7933,7 +7933,7 @@ impl StatusAggregationTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 12345)]));
         let mut env = _build(tmp, wallet);
         _seed(env);
-        let mut status = __xlate_block_on(env.get_attr("panel_cog").collect_status(1));
+        let mut status = __xlate_block_on(todo!("UNIMPLEMENTED: method `collect_status` has no rule"));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7958,7 +7958,7 @@ impl StatusAggregationTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 12345)]));
         let mut env = _build(tmp, wallet);
         _seed(env);
-        let mut status = __xlate_block_on(env.get_attr("panel_cog").collect_status(1));
+        let mut status = __xlate_block_on(todo!("UNIMPLEMENTED: method `collect_status` has no rule"));
         let mut embed = status_embed(status, false);
         let mut fields = embed.fields.iter().map(|field| (((*field).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*field).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_in(__XlatePyVal::Str(("12,345").to_string()), __xlate_py_from_json(&((fields).get(&serde_json::to_value(&("AGOコイン")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "AGOコイン"))).clone())), self.__base.long_message, None);
@@ -8162,7 +8162,7 @@ impl DirectExecutionTest {
         let tmp = __td_24.name();
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut env = _build(tmp, wallet);
-        env.get_attr("economy_store").add_loss(100000);
+        todo!("UNIMPLEMENTED: method `add_loss` has no rule");
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         view.message = _FakeMessage::new();
         let mut interaction = _FakeInteraction::new(1);
@@ -8173,7 +8173,7 @@ impl DirectExecutionTest {
         __xlate_assert_in(__XlatePyVal::Str(("採掘").to_string()), __xlate_py_from_json(&(sent_text)), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_attr({ let _ = (view.message); __XlatePyVal::Null }, "edits")]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        let mut status = __xlate_block_on(env.get_attr("panel_cog").collect_status(1));
+        let mut status = __xlate_block_on(todo!("UNIMPLEMENTED: method `collect_status` has no rule"));
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         __td_24.exit();
     }

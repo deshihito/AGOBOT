@@ -2909,7 +2909,7 @@ pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
     let mut candidates = vec![header_charset];
     let mut meta = re.search(vec![99u8, 104u8, 97u8, 114u8, 115u8, 101u8, 116u8, 92u8, 115u8, 42u8, 61u8, 92u8, 115u8, 42u8, 91u8, 92u8, 34u8, 39u8, 93u8, 63u8, 40u8, 91u8, 92u8, 119u8, 45u8, 93u8, 43u8, 41u8], __xlate_slice_vec(&body, None, Some(2048 as i64), None), re.IGNORECASE);
     if (meta).as_ref().is_some_and(|__x| true) {
-        candidates.push(meta.clone().unwrap().group(1).decode("ascii", "ignore"));
+        candidates.push(todo!("UNIMPLEMENTED: method `decode` has no rule"));
     }
     candidates.extend(vec!["utf-8".to_string(), "cp932".to_string(), "euc-jp".to_string()]);
     for enc in candidates.iter().cloned() {
@@ -2922,7 +2922,7 @@ pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
             let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
             let mut __try_jump_8: u8 = 0;
             let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                return Some(body.decode(enc.clone().unwrap()));
+                return Some(todo!("UNIMPLEMENTED: method `decode` has no rule"));
                 None
             }));
             match __try_res_9 {
@@ -3151,7 +3151,7 @@ pub fn _message_text(message: &Value) -> String {
 }
 
 pub fn _line(message: &Value) -> String {
-    let mut stamp = message.get("created_at").cloned().unwrap_or(serde_json::Value::Null).astimezone(__data_JST()).strftime("%m/%d %H:%M");
+    let mut stamp = todo!("UNIMPLEMENTED: method `strftime` has no rule");
     let mut name = format!("{}{}", _sanitize(__str_of(&(message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("display_name").cloned().unwrap_or(serde_json::Value::Null)))), if __truthy(&(message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("bot").cloned().unwrap_or(serde_json::Value::Null))) { "(bot)" } else { "" });
     format!("[{}] {}: {}", stamp, name, _clip(_message_text(message), MAX_MESSAGE_CHARS))
 }
@@ -3161,10 +3161,10 @@ pub fn _check_history_permission(ctx: &Value) {
         return;
     }
     let mut channel = ctx.get("channel").cloned().unwrap_or(serde_json::Value::Null);
-    if !(channel.permissions_for(ctx.get("author").cloned().unwrap_or(serde_json::Value::Null)).read_message_history) {
+    if !(todo!("UNIMPLEMENTED: method `permissions_for` has no rule")) {
         __xlate_raise("ContextError|ValueError|Exception", format!("{}", "このチャンネルの履歴を閲覧する権限がないため、会話履歴は参照できません。"));
     }
-    if !(channel.permissions_for(ctx.get("guild").cloned().unwrap_or(serde_json::Value::Null).get("me").cloned().unwrap_or(serde_json::Value::Null)).read_message_history) {
+    if !(todo!("UNIMPLEMENTED: method `permissions_for` has no rule")) {
         __xlate_raise("ContextError|ValueError|Exception", format!("{}", "Botにこのチャンネルの「メッセージ履歴を読む」権限がありません。"));
     }
 }
@@ -3193,7 +3193,7 @@ pub async fn _referenced_message(ctx: &Value) -> Option<Value> {
             let mut __try_ret_26: Option<Option<Value>> = None;
             let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_25 = __xlate_catch_future((async || -> Option<Option<Value>> {
-                return Some((ctx.get("channel").cloned().unwrap_or(serde_json::Value::Null).fetch_message(r#ref.get("message_id").cloned().unwrap_or(serde_json::Value::Null))).await);
+                return Some((todo!("UNIMPLEMENTED: method `fetch_message` has no rule")).await);
                 None
             })()).await;
             match __try_res_25 {

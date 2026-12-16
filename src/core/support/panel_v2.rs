@@ -3212,7 +3212,7 @@ impl PanelLayoutView {
             let mut __try_ret_2: Option<()> = None;
             let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
-                (message.delete()).await;
+                (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
                 None
             })()).await;
             match __try_res_1 {

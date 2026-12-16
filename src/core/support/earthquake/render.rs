@@ -2065,7 +2065,7 @@ impl EarthquakePostView {
             gallery_items.push(__XlateMediaGalleryItem::new(format!("attachment://{}", crate::core::support::earthquake::map_render::MAP_FILENAME), None, false));
         }
         if !(gallery_items).is_empty() {
-            children.push((todo!("UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable")).into_item());
+            children.push(todo!("UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable"));
         }
         let mut areas = areas_text(event);
         if !(areas).is_empty() {

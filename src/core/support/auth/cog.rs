@@ -2556,38 +2556,38 @@ impl QuestionModal {
     pub fn set_custom_id(&self, __v: String) { self.__base.set_custom_id(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     pub async fn on_submit(&self, interaction: __XlateNamespace) {
-        let mut ans1 = self.q1.clone().get_value().strip();
-        let mut ans2 = self.q2.clone().get_value().strip();
-        let mut ans3 = self.q3.clone().get_value().strip();
-        let mut ans4 = self.q4.clone().get_value().strip().to_uppercase();
+        let mut ans1 = todo!("UNIMPLEMENTED: method `strip` has no rule");
+        let mut ans2 = todo!("UNIMPLEMENTED: method `strip` has no rule");
+        let mut ans3 = todo!("UNIMPLEMENTED: method `strip` has no rule");
+        let mut ans4 = todo!("UNIMPLEMENTED: method `strip` has no rule").to_uppercase();
         if (((ans1).chars().count() as i64) > 5 || ((ans1).chars().count() as i64) == 0) {
-            (interaction.get_attr("response").send_message("あだ名は5文字以内で入力してください。")).await;
+            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
             return;
         }
         if !vec!["堅実型".to_string(), "発想型".to_string()].contains(&(ans3)) {
-            (interaction.get_attr("response").send_message("3つ目の質問は「堅実型」または「発想型」で回答してください。")).await;
+            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
             return;
         }
         if !vec!["Y".to_string(), "N".to_string(), "Ｙ".to_string(), "Ｎ".to_string()].contains(&(ans4)) {
-            (interaction.get_attr("response").send_message("4つ目の質問は Y または N で回答してください。")).await;
+            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
             return;
         }
-        let mut role = interaction.get_attr("guild").get_role(self.role_id);
+        let mut role = todo!("UNIMPLEMENTED: method `get_role` has no rule");
         if role.is_none() {
-            (interaction.get_attr("response").send_message("指定されたロールが存在しません。")).await;
+            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
             return;
         }
         if interaction.get_attr("user").get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()).get(&role).is_some() {
-            (interaction.get_attr("response").send_message("あなたはすでに認証済みです。")).await;
+            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
             return;
         }
-        (interaction.get_attr("response").defer()).await;
+        (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
         {
             __xlate_install_exc_hook();
             let mut __try_ret_17: Option<()> = None;
             let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
-                (interaction.get_attr("user").add_roles(role)).await;
+                (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
                 None
             })()).await;
             match __try_res_16 {
@@ -2602,7 +2602,7 @@ impl QuestionModal {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden") {
                             let __h_res_19 = __xlate_catch_future((async || -> Option<()> {
-                                (interaction.get_attr("followup").send(format!("{} ロールを付けられなかったため、認証できませんでした。管理者に伝えてください。\n理由: {}", FAILED, role_failure_reason(interaction.get_attr("guild"), role)))).await;
+                                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
                                 return Some(());
                                 None
                             })()).await;
@@ -2613,7 +2613,7 @@ impl QuestionModal {
                         } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
                             let __h_res_20 = __xlate_catch_future((async || -> Option<()> {
                                 __data_logger().warning(&format!("{}", "認証ロールの付与に失敗しました"));
-                                (interaction.get_attr("followup").send(format!("{} ロールを付けられませんでした（Discord との通信エラー）。少し待ってからもう一度試してください。", FAILED))).await;
+                                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
                                 return Some(());
                                 None
                             })()).await;
@@ -2636,7 +2636,7 @@ impl QuestionModal {
                 return;
             }
         }
-        let mut intro_channel = if (self.intro_channel_id).as_ref().is_some_and(|__x| (*__x != 0)) { interaction.get_attr("guild").get_channel(self.intro_channel_id) } else { () };
+        let mut intro_channel = if (self.intro_channel_id).as_ref().is_some_and(|__x| (*__x != 0)) { todo!("UNIMPLEMENTED: method `get_channel` has no rule") } else { () };
         if intro_channel {
             let mut content = format!("【あだ名】\n{}\n\n【一番のウリ】\n{}\n\n【タイプ】\n{}\n\n【自分への寛容さ】\n{}", ans1, ans2, ans3, ans4);
             {
@@ -2683,7 +2683,7 @@ impl QuestionModal {
                 }
             }
         }
-        (interaction.get_attr("followup").send(format!("{} 認証が完了しました。ロールを付与しました。", SUCCESS))).await;
+        (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
     }
 }
 

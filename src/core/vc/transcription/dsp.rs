@@ -250,7 +250,7 @@ pub fn _frame_features(pcm_data: Vec<u8>) -> (f64, f64) {
     if usable <= 0 {
         return (0.0, 0.0);
     }
-    let mut mono = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").reshape(-1, CHANNELS).astype(np.float32).mean();
+    let mut mono = todo!("UNIMPLEMENTED: method `mean` has no rule");
     let mut rms = ((np.sqrt(np.mean(mono * mono))) as f64);
     let (mut window, mut full_mask, mut band_mask) = _spectrum_masks(((mono).len() as i64));
     let mut power = todo!("UNIMPLEMENTED: `**` with untyped operands is unsupported in Rust");
@@ -269,7 +269,7 @@ pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     if usable <= 0 {
         return Vec::<u8>::new();
     }
-    let mut mono = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").reshape(-1, CHANNELS).astype(np.float32).mean();
+    let mut mono = todo!("UNIMPLEMENTED: method `mean` has no rule");
     if resample_poly.is_some() {
         let mut audio_16k = resample_poly(mono, 1, 3).astype(np.float32);
     } else {

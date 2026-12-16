@@ -1220,11 +1220,11 @@ impl UsageStatsCog {
         if todo!("UNIMPLEMENTED: discord transport attribute .command is unsupported").is_none() {
             return;
         }
-        crate::core::support::usage_stats::usage_stats::record_command_safely(format!("!{}", todo!("UNIMPLEMENTED: discord transport attribute .command is unsupported").qualified_name));
+        crate::core::support::usage_stats::usage_stats::record_command_safely(format!("!{}", todo!("UNIMPLEMENTED: discord transport attribute .command is unsupported")));
     }
     // UNIMPLEMENTED: function `on_interaction` has unannotated parameter(s): interaction (core/support/usage_stats/cog.py:84:4)
     pub async fn usage_stats(&self, ctx: __XlateContext, action: String) {
-        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id) {
+        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")) {
             return;
         }
         if action.is_some() {

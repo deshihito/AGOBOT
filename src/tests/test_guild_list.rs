@@ -4995,12 +4995,12 @@ impl GuildCommandTest {
     }
     pub fn test_allowed_user_gets_reply(&mut self) {
         let mut send = self.run_cmd(crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().iter().cloned().next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new())));
-        send.assert_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited` has no rule");
         __xlate_assert_in(__XlatePyVal::Str(("テスト").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(send.get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub fn test_other_user_gets_nothing(&mut self) {
         let mut send = self.run_cmd(1);
-        send.assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 

@@ -4982,7 +4982,7 @@ impl GlobalLeaderboardTest {
         (SokuNukeRta::new(__XlateNamespace::new(vec![])).leaderboard(interaction, "global".to_string(), false)).await;
         let mut kwargs = followup.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_eq(__XlatePyVal::List(({ let __v = &((kwargs).get("files").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "files"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|f| f.get("filename").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("sokunuke_leaderboard.png").to_string())]), self.__base.long_message, None);
-        let mut embed = (kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("panel").cloned().unwrap_or(serde_json::Value::Null).embed();
+        let mut embed = todo!("UNIMPLEMENTED: method `embed` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
@@ -4993,7 +4993,7 @@ impl GlobalLeaderboardTest {
         (SokuNukeRta::new(__XlateNamespace::new(vec![])).leaderboard(interaction, "global".to_string(), false)).await;
         let mut kwargs = followup.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Str(("files").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        let mut embed = (kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("panel").cloned().unwrap_or(serde_json::Value::Null).embed();
+        let mut embed = todo!("UNIMPLEMENTED: method `embed` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

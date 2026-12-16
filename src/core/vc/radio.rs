@@ -2009,8 +2009,8 @@ impl RadioCog {
     pub async fn cog_unload(&self) {
         self._supervisor.cancel();
         for state in self._states.values().cloned().collect::<Vec<_>>().iter().cloned() {
-            if (state.restart_task.is_some() && !(state.restart_task.done())) {
-                state.restart_task.cancel();
+            if (state.restart_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+                todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
         }
     }
@@ -2029,7 +2029,7 @@ impl RadioCog {
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): vc (core/vc/radio.py:168:4)
     pub fn _schedule_restart(&self, guild_id: i64) {
         let mut state = self._state(guild_id);
-        if (state.restart_task.is_some() && !(state.restart_task.done())) {
+        if (state.restart_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
             return;
         }
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/vc/radio.py:185:8)
@@ -2044,7 +2044,7 @@ impl RadioCog {
         }
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
         let mut vc = if guild.is_some() { getattr(guild, "voice_client", ()) } else { () };
-        if (!(self.session_has_radio(guild_id)) || { let _ = (vc); true } || !(vc.is_connected())) {
+        if (!(self.session_has_radio(guild_id)) || { let _ = (vc); true } || !(todo!("UNIMPLEMENTED: method `is_connected` has no rule"))) {
             return;
         }
         if has_audio_source(vc, SOURCE_KEY) {
@@ -2056,8 +2056,8 @@ impl RadioCog {
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
             state.desired = false;
-            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && !((state).as_ref().expect("NoneType has no attribute").restart_task.done())) {
-                (state).as_ref().expect("NoneType has no attribute").restart_task.cancel();
+            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+                todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
         }
         let mut released = (self.manager.release(guild_id, Some(FEATURE.to_string()), "stop".to_string(), (), { None }, true)).await;
@@ -2113,8 +2113,8 @@ impl RadioCog {
         }
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
-            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && !((state).as_ref().expect("NoneType has no attribute").restart_task.done())) {
-                (state).as_ref().expect("NoneType has no attribute").restart_task.cancel();
+            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+                todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
             if !(__truthy(&((radio_settings(guild_id)).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone()))) {
                 state.desired = false;
@@ -2265,7 +2265,7 @@ impl RadioCog {
             return;
         }
         let mut vc = getattr(guild, "voice_client", ());
-        if (self.session_has_radio(guild_id) && { let _ = (vc); false } && vc.is_connected()) {
+        if (self.session_has_radio(guild_id) && { let _ = (vc); false } && todo!("UNIMPLEMENTED: method `is_connected` has no rule")) {
             if !(has_audio_source(vc, SOURCE_KEY)) {
                 self._play(guild_id, vc, (__data_STATION_BY_ID()).get(((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone());
             }
@@ -2334,7 +2334,7 @@ impl RadioCog {
     pub fn build_panel_embed(&self, guild: &Value, cfg: &Value) -> __XlateEmbed {
         let mut playing = self.session_has_radio((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
         let mut station = (__data_STATION_BY_ID()).get(((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone();
-        let mut channel = if __truthy(&((cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone())) { guild.get_channel((cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()) } else { () };
+        let mut channel = if __truthy(&((cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone())) { todo!("UNIMPLEMENTED: method `get_channel` has no rule") } else { () };
         let mut embed = __XlateEmbed::new(Some("📻 ラジオ".to_string()), None, None, Some(3520242), None);
         embed.add_field("状態".to_string(), format!("再生中: **{}**\n局: **{}**（{}）\nチャンネル: {}\n24/7: **{}**（ON の間は誰もいなくても退出せず、切れても自動で戻ります）", if playing { "はい" } else { "いいえ" }, station.name, station.desc, { let __v = (getattr(channel, "mention", ())).clone(); if { let _ = (__v); false } { __v } else { "未設定" } }, if __truthy(&((cfg).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone())) { "ON" } else { "OFF" }), false);
         embed.add_field("使い方".to_string(), "1. ボイスチャンネルに入る\n2. 下のメニューで局を選ぶ（選ばなければ現在の局）\n3. 「再生開始」を押す\n24/7 の ON/OFF はサーバー管理権限がある人だけが切り替えられます。".to_string(), false);

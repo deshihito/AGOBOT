@@ -1922,7 +1922,7 @@ impl DeepAIClient {
             return;
         }
         if self._surrogate_helper.is_some() {
-            self._surrogate_helper.add_surrogate_to_request(req, "custom.deepai-code");
+            todo!("UNIMPLEMENTED: method `add_surrogate_to_request` has no rule");
             return;
         }
         __xlate_raise("DeepAIError|RuntimeError|Exception", format!("{}", "no DeepAI credential: set DEEPAI_API_KEY or run inside Muse with the custom.deepai-code connector registered"));
@@ -1933,9 +1933,9 @@ impl DeepAIClient {
         if !(fp).is_empty() {
             headers["X-DeepAI-Code-Machine"] = serde_json::to_value(&(fp)).unwrap();
         }
-        let mut data = ();
+        let mut data: Option<Vec<u8>> = None;
         if payload.is_some() {
-            data = serde_json::to_string(&payload.clone().unwrap()).unwrap().as_bytes().to_vec();
+            data = Some(serde_json::to_string(&payload.clone().unwrap()).unwrap().as_bytes().to_vec());
             headers["Content-Type"] = serde_json::to_value(&("application/json")).unwrap();
         }
         let mut req = urllib.request.Request(format!("{}{}", BASE, path));

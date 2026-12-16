@@ -524,7 +524,7 @@ impl D1TestCog {
         proc.returncode == 0
     }
     pub async fn d1ping(&self, ctx: __XlateContext) {
-        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id) {
+        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")) {
             return;
         }
         let (mut is_running, mut elapsed_ms) = (self._test_response()).await;

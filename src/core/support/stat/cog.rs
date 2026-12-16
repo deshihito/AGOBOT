@@ -458,7 +458,7 @@ impl SystemInfoCog {
     pub fn get_qualified_name(&self) -> String { "SystemInfoCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn check_api(&self, ctx: __XlateContext) {
-        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id) {
+        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")) {
             return;
         }
         let mut python_version = sys.version.split()[((0) as i64) as usize];

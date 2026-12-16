@@ -1954,7 +1954,7 @@ impl LoveLetterGame {
         } else {
             starter = __xlate_index(&(self.last_round_winners), 0 as i64);
         }
-        self.turn_index = Some(serde_json::to_value(&(self.players.index(starter))).unwrap());
+        self.turn_index = Some({ let _ = (todo!("UNIMPLEMENTED: method `index` has no rule")); serde_json::Value::Null });
         self.round_over = false;
         self.round_winners = Vec::<serde_json::Value>::new();
         self.drawn = serde_json::Value::Null;
@@ -2018,11 +2018,11 @@ impl LoveLetterGame {
             self._finish_round(cands, event);
             return;
         }
-        let mut idx = self.players.index((event).get("actor").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor"))).clone());
+        let mut idx = todo!("UNIMPLEMENTED: method `index` has no rule");
         for step in 1..__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")) + 1 {
             let mut nxt = { let __v = &((self.players).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (__pymod(idx + step, __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
             if __xlate_value_compare("in", &nxt, &(self.alive).clone().unwrap_or(serde_json::Value::Null)) {
-                self.turn_index = Some(serde_json::to_value(&(self.players.index(nxt))).unwrap());
+                self.turn_index = Some({ let _ = (todo!("UNIMPLEMENTED: method `index` has no rule")); serde_json::Value::Null });
                 break;
             }
         }

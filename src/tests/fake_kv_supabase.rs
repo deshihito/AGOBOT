@@ -1354,8 +1354,8 @@ impl _Query {
         }
         if (__xlate_value_compare("is-not", &(self.db).as_ref().and_then(|__v| __v.get("gate")).cloned().unwrap_or(serde_json::Value::Null), &{ let _ = (()); serde_json::Value::Null }) && !(__truthy(&((self.db).as_ref().and_then(|__v| __v.get("gate_used")).cloned().unwrap_or(serde_json::Value::Null)))) && __xlate_value_compare("in", &serde_json::to_value(&(self.op)).unwrap(), &(self.db).as_ref().and_then(|__v| __v.get("gate_ops")).cloned().unwrap_or(serde_json::Value::Null))) {
             self.db.gate_used = serde_json::to_value(&(true)).unwrap();
-            (self.db).as_ref().and_then(|__v| __v.get("gate_started")).cloned().unwrap_or(serde_json::Value::Null).set();
-            (self.db).as_ref().and_then(|__v| __v.get("gate")).cloned().unwrap_or(serde_json::Value::Null).wait(5);
+            todo!("UNIMPLEMENTED: method `set` has no rule");
+            todo!("UNIMPLEMENTED: method `wait` has no rule");
         }
         if self.op.as_str() == "select" {
             return _Result::new(serde_json::to_value(&(found)).unwrap());
@@ -1407,7 +1407,7 @@ impl FakeKVSupabase {
     }
     pub fn release(&mut self) {
         if self.gate.is_some() {
-            self.gate.set();
+            todo!("UNIMPLEMENTED: method `set` has no rule");
         }
     }
     pub fn table<__T0>(&mut self, __arg0: __T0) {

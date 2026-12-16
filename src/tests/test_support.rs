@@ -6172,36 +6172,36 @@ impl SupportThinkingReactionTest {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(Some(true));
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("🤔")).unwrap()), ("member".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(3)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(4)).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:162:8)
-        message.get_attr("add_reaction").assert_awaited_once_with(THINKING_EMOJI);
-        channel.get_attr("fetch_message").assert_awaited_once_with(4);
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
     pub async fn test_agomuni_thinking_emoji_no_longer_triggers(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(Some(true));
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("<:thinking:1561695212814995596>")).unwrap()), ("member".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(3)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(4)).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:174:8)
-        channel.get_attr("fetch_message").assert_not_awaited();
-        message.get_attr("add_reaction").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub async fn test_setting_defaults_to_enabled_for_unconfigured_guild(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog({ None });
         store.set_attr("get", serde_json::Value::Null);
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("🤔")).unwrap()), ("member".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(3)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(4)).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:186:8)
-        message.get_attr("add_reaction").assert_awaited_once_with(THINKING_EMOJI);
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
     pub async fn test_thumbsup_reaction_is_mirrored_with_same_emoji(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog({ None });
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("👍")).unwrap()), ("member".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(3)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(4)).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:196:8)
-        message.get_attr("add_reaction").assert_awaited_once_with("👍");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
     pub async fn test_explicitly_disabled_thumbsup_setting_does_not_mirror(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog({ None });
         store.set_attr("get", serde_json::Value::Null);
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("👍")).unwrap()), ("member".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(3)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(4)).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:209:8)
-        channel.get_attr("fetch_message").assert_not_awaited();
-        message.get_attr("add_reaction").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
     pub fn test_binjou_settings_preserve_legacy_thinking_choice_and_default_thumbsup_on(&mut self) {
         let mut store = __XlateNamespace::new(vec![("get".to_string(), serde_json::Value::Null)]);
@@ -6218,14 +6218,14 @@ impl SupportThinkingReactionTest {
         store.set_attr("get", serde_json::Value::Null);
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("✨")).unwrap()), ("member".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(3)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(4)).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:240:8)
-        message.get_attr("add_reaction").assert_awaited_once_with("🎉");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
     pub async fn test_explicitly_disabled_setting_does_not_mirror(&mut self) {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(Some(false));
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("🤔")).unwrap()), ("member".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(3)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(4)).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:250:8)
-        channel.get_attr("fetch_message").assert_not_awaited();
-        message.get_attr("add_reaction").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 
@@ -6383,7 +6383,7 @@ impl SupportVCLogTest {
         let (mut cog, mut store, mut member, mut target) = self.make_event(false, 90);
         let mut voice = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(20)).unwrap()), ("name".to_string(), serde_json::to_value(&("ゲームVC")).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:332:8)
-        target.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 
@@ -6527,7 +6527,7 @@ impl SupportActivityLogTest {
         guild.set_attr("audit_logs", serde_json::to_value(&(audit_logs)).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:439:8)
         __xlate_assert_eq(__xlate_py_from_json(&((target.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone().get("title").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("KICK").to_string()), self.__base.long_message, None);
-        target.get_attr("send").reset_mock();
+        todo!("UNIMPLEMENTED: method `reset_mock` has no rule");
         guild.set_attr("audit_logs", serde_json::Value::Null);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:445:8)
         __xlate_assert_eq(__xlate_py_from_json(&((target.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone().get("title").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("BAN").to_string()), self.__base.long_message, None);
@@ -6536,7 +6536,7 @@ impl SupportActivityLogTest {
         let (mut cog, mut store, mut guild, mut target) = self.make_cog(MODERATION_LOG_SECTION, true);
         store.set_attr("get", serde_json::Value::Null);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support.py:454:8)
-        target.get_attr("send").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 

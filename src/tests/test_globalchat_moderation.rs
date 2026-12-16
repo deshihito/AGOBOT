@@ -5554,7 +5554,7 @@ impl CogTest {
         let mut m = self.msg(("ﾌｧｯｸ fUcK").to_string(), 7);
         (self.cog.on_message(m)).await;
         __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_35| __xlate_py_from_json((__pyv_35))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128)]), self.__base.long_message, None);
-        m.get_attr("author").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_source_guild_word_blocks_everywhere(&mut self) {
         (crate::core::support::globalchat::globalchat_moderation::save(1, vec!["スパム".to_string()], Vec::<i64>::new(), Vec::<i64>::new())).await;
@@ -5570,7 +5570,7 @@ impl CogTest {
         let mut m = self.msg("死ね".to_string(), 7);
         m.get_attr("author").get("send").cloned().unwrap_or(serde_json::Value::Null).side_effect = RuntimeError("closed");
         (self.cog.on_message(m)).await;
-        m.get_attr("add_reaction").assert_awaited_with("<:failed:1490986584676368535>");
+        todo!("UNIMPLEMENTED: method `assert_awaited_with` has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(m.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("delete_after").to_string())), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
     }
     pub async fn test_block_user_and_guild(&mut self) {

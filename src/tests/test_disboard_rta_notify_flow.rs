@@ -8133,7 +8133,7 @@ impl FakeTable {
             return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self._values).clone().unwrap()]))).unwrap())]);
         }
         if self._action.as_str() == "upsert" {
-            let mut keys = { let __v = (self._on_conflict).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }.split(",").into_iter().filter(|k| k.strip()).map(|k| k.strip()).collect::<Vec<_>>();
+            let mut keys = todo!("UNIMPLEMENTED: method `split` has no rule").into_iter().filter(|k| k.strip()).map(|k| k.strip()).collect::<Vec<_>>();
             for row in { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 if (keys && keys.into_iter().all(|k| __str_of(&__get(&row, k)) == __str_of(&match &(self._values) { Some(__xlate_dict) => __get(&__xlate_dict, k), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }))) {
                     if !(self._ignore) {
@@ -8288,8 +8288,8 @@ impl NotifyFlowTest {
             (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         }
         let mut titles = channel.sent.iter().filter(|kw| ((**kw).get("embed").cloned()).as_ref().is_some_and(|__x| __truthy(__x))).map(|kw| (((*kw)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed"))).clone().get("title").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>();
-        __xlate_assert_true(__XlatePyVal::Bool((titles.iter().any(|t| (__truthy(&((*t))) && (*t).endswith("できます"))))), self.__base.long_message, Some(format!("{}", format!("{}: リマインダー embed が投稿されていない: {}", kind, channel.sent))));
-        let mut due = __XlateDatetime::fromisoformat(&({ let __v = &(reminders); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).get("due_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "due_at"))).clone().replace("Z", "+00:00"));
+        __xlate_assert_true(__XlatePyVal::Bool((titles.iter().any(|t| (__truthy(&((*t))) && todo!("UNIMPLEMENTED: method `endswith` has no rule"))))), self.__base.long_message, Some(format!("{}", format!("{}: リマインダー embed が投稿されていない: {}", kind, channel.sent))));
+        let mut due = __XlateDatetime::fromisoformat(&todo!("UNIMPLEMENTED: method `replace` has no rule"));
         let mut t1 = ((due ) + (__XlateTimedelta::from_parts(0, 3, 0, 0, 0, 0, 0)));
         let mut before = ((channel.sent).len() as i64);
         (cog.on_message(_service_message(kind, t1, channel))).await;
@@ -8397,7 +8397,7 @@ impl ReconcileRestoreTest {
             (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         }
         let mut titles = channel.sent.iter().filter(|kw| ((**kw).get("embed").cloned()).as_ref().is_some_and(|__x| __truthy(__x))).map(|kw| (((*kw)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed"))).clone().get("title").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>();
-        __xlate_assert_true(__XlatePyVal::Bool((titles.iter().any(|t| (__truthy(&((*t))) && (*t).endswith("できます"))))), self.__base.long_message, Some(format!("{}", format!("{}: 復元後に発火していない: {}", kind, channel.sent))));
+        __xlate_assert_true(__XlatePyVal::Bool((titles.iter().any(|t| (__truthy(&((*t))) && todo!("UNIMPLEMENTED: method `endswith` has no rule"))))), self.__base.long_message, Some(format!("{}", format!("{}: 復元後に発火していない: {}", kind, channel.sent))));
     }
     pub async fn test_dicoall_restored_after_restart(&mut self) {
         (self._run_restore("dicoall".to_string())).await;

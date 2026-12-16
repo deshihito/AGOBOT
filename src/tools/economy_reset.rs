@@ -4591,7 +4591,7 @@ impl DbApiUsersIO {
         let mut rows: Vec<Value> = Vec::<serde_json::Value>::new();
         let mut offset = 0;
         while true {
-            let mut response = self._db.table("users").select("user_id, balance, debt").range(offset, offset + PAGE_SIZE - 1).execute();
+            let mut response = todo!("UNIMPLEMENTED: method `execute` has no rule");
             let mut page = (response.data || !(vec![]).is_empty());
             for row in page {
                 rows.push(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(format!("{}", row.get("user_id")))).unwrap()), (("balance").to_string(), serde_json::to_value(&((((row.get("balance") || (0 != 0))) as i64))).unwrap()), (("debt").to_string(), serde_json::to_value(&((((row.get("debt") || (0 != 0))) as i64))).unwrap())].into_iter().collect()));
@@ -4603,7 +4603,7 @@ impl DbApiUsersIO {
         }
     }
     pub fn set_balance(&self, user_id: String, balance: i64, debt: i64) {
-        self._db.table("users").update(serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(((balance) as i64))).unwrap()), (("debt").to_string(), serde_json::to_value(&(((debt) as i64))).unwrap())].into_iter().collect())).eq("user_id", user_id).execute();
+        todo!("UNIMPLEMENTED: method `execute` has no rule");
     }
 }
 

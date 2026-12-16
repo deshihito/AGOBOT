@@ -8387,14 +8387,14 @@ impl CommandCatalogTest {
     }
     pub fn setUpClass() {
         *CommandCatalogTest::__classvar_environment().lock().unwrap() = Some(serde_json::to_value(&(crate::tools::export_commands::offline_environment())).unwrap());
-        CommandCatalogTest::__classvar_environment().lock().unwrap().clone().__enter__();
+        todo!("UNIMPLEMENTED: method `__enter__` has no rule");
         *CommandCatalogTest::__classvar_loop().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null });
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                let __unpack_3 = CommandCatalogTest::__classvar_loop().lock().unwrap().clone().run_until_complete(crate::tools::export_commands::load_offline_bot());
+                let __unpack_3 = todo!("UNIMPLEMENTED: method `run_until_complete` has no rule");
                 CommandCatalogTest.bot = __unpack_3.0;
                 CommandCatalogTest.skipped = __unpack_3.1;
                 *CommandCatalogTest::__classvar_catalog().lock().unwrap() = build_catalog(CommandCatalogTest.bot, { None }, { None }, { None });
@@ -8438,7 +8438,7 @@ impl CommandCatalogTest {
         }
     }
     pub fn tearDownClass() {
-        if !(CommandCatalogTest::__classvar_loop().lock().unwrap().clone().is_closed()) {
+        if !(todo!("UNIMPLEMENTED: method `is_closed` has no rule")) {
             for task in todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported") {
                 task.cancel();
             }
@@ -8447,7 +8447,7 @@ impl CommandCatalogTest {
                 let mut __try_ret_6: Option<()> = None;
                 let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    CommandCatalogTest::__classvar_loop().lock().unwrap().clone().run_until_complete(todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"));
+                    todo!("UNIMPLEMENTED: method `run_until_complete` has no rule");
                     None
                 }));
                 match __try_res_5 {
@@ -8483,9 +8483,9 @@ impl CommandCatalogTest {
                     return;
                 }
             }
-            CommandCatalogTest::__classvar_loop().lock().unwrap().clone().close();
+            todo!("UNIMPLEMENTED: method `close` has no rule");
         }
-        CommandCatalogTest::__classvar_environment().lock().unwrap().clone().__exit__((), (), ());
+        todo!("UNIMPLEMENTED: method `__exit__` has no rule");
     }
     pub fn run_async<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `run_async` has unannotated parameter `coro`")
@@ -8510,7 +8510,7 @@ impl CommandCatalogTest {
             });
             if let Err((__kind, __msg)) = __ut_res_13 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_14, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
-        __xlate_assert_false(__XlatePyVal::List((registered.iter().filter(|k| { let __in_lhs = ((**k).split(" ")[((0) as i64) as usize]).clone(); let __in_t = (("!rec".to_string()).clone(), ("!echo".to_string()).clone(), ("!stt".to_string()).clone(), ("!karaoke".to_string()).clone(), ("!vc".to_string()).clone()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs || __in_t.4 == __in_lhs }).map(|k| ((*k)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_20| __xlate_py_from_json((__pyv_20))).collect()), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::List((registered.iter().filter(|k| { let __in_lhs = (todo!("UNIMPLEMENTED: method `split` has no rule")[((0) as i64) as usize]).clone(); let __in_t = (("!rec".to_string()).clone(), ("!echo".to_string()).clone(), ("!stt".to_string()).clone(), ("!karaoke".to_string()).clone(), ("!vc".to_string()).clone()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs || __in_t.4 == __in_lhs }).map(|k| ((*k)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_20| __xlate_py_from_json((__pyv_20))).collect()), self.__base.long_message, None);
         for key in { let __t = (("/support".to_string(), "/vc".to_string(), "!ffversion".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let __ut_label_22 = vec![format!("kept={}", __xlate_py_repr(&__XlatePyVal::Str((key).to_string())))].join(", ");
             let __ut_res_21 = __xlate_catch(|| {
@@ -8800,33 +8800,33 @@ impl CommandCatalogTest {
             self.assertEqual(name, "edit_message");
             self.assertIsNone((kwargs).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone());
             let mut voice_view = (kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("panel").cloned().unwrap_or(serde_json::Value::Null);
-            self.assertTrue(voice_view.embed().title.startswith("ボイス・音楽"));
+            self.assertTrue(todo!("UNIMPLEMENTED: method `startswith` has no rule"));
             self.assertEqual(__len(&(kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("children").cloned().unwrap_or(serde_json::Value::Null)), 1);
             self.assertIsNotNone(voice_view.get("next_page").cloned().unwrap_or(serde_json::Value::Null));
             self.assertIsNotNone(voice_view.get("back_to_top").cloned().unwrap_or(serde_json::Value::Null));
             let mut current_view = voice_view;
             if __len(&voice_view.get("pages").cloned().unwrap_or(serde_json::Value::Null)) > 1 {
-                (voice_view.get("next_page").cloned().unwrap_or(serde_json::Value::Null).callback(interaction)).await;
+                (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
                 let (mut name, _, mut kwargs) = { let __seq = &({ let __v = &(interaction.get_attr("response").get("calls").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (-1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null), __seq.get(2).cloned().unwrap_or(serde_json::Value::Null)) };
                 self.assertEqual(name, "edit_message");
                 self.assertIsNone((kwargs).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone());
                 current_view = (kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("panel").cloned().unwrap_or(serde_json::Value::Null);
                 self.assertEqual(current_view.get("page").cloned().unwrap_or(serde_json::Value::Null), 1);
             }
-            (current_view.get("back_to_top").cloned().unwrap_or(serde_json::Value::Null).callback(interaction)).await;
+            (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
             let (mut name, _, mut kwargs) = { let __seq = &({ let __v = &(interaction.get_attr("response").get("calls").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (-1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null), __seq.get(2).cloned().unwrap_or(serde_json::Value::Null)) };
             self.assertEqual(name, "edit_message");
             self.assertIsNone((kwargs).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone());
-            self.assertEqual((kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("panel").cloned().unwrap_or(serde_json::Value::Null).embed().title, "コマンド一覧");
+            self.assertEqual(todo!("UNIMPLEMENTED: method `embed` has no rule"), "コマンド一覧");
             let mut game_view = crate::core::help::help::cog::HelpView::new(&(self.catalog), Some("game".to_string()), 0, false, { None }, { None });
             let mut guide_select = game_view.clone().get_children().iter().cloned().filter(|i| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|i| i).next();
             self.assertIsNotNone(guide_select, "パーティーゲームのカテゴリ説明が選べるはず");
             guide_select._values = vec![crate::core::help::help::cog::CATEGORY_GUIDE];
-            (guide_select.callback(interaction)).await;
+            (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
             let (mut name, _, mut kwargs) = { let __seq = &({ let __v = &(interaction.get_attr("response").get("calls").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (-1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null), __seq.get(2).cloned().unwrap_or(serde_json::Value::Null)) };
             self.assertEqual(name, "edit_message");
             self.assertIsNone((kwargs).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone());
-            self.assertIn("パーティーゲーム", (kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("panel").cloned().unwrap_or(serde_json::Value::Null).embed().title);
+            self.assertIn("パーティーゲーム", todo!("UNIMPLEMENTED: method `embed` has no rule"));
         }
         self.run_async(run());
     }

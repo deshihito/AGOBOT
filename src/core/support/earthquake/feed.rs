@@ -1829,7 +1829,7 @@ pub fn plan_posts(events: Vec<QuakeEvent>, state: &Value, now: __XlateDatetime, 
             posts.push(event.clone());
             prev_posted = true;
         }
-        new_state[event.key] = serde_json::to_value(&(serde_json::Value::Object(vec![(("level").to_string(), serde_json::to_value(&(std::cmp::max(prev_level, event.level()))).unwrap()), (("posted").to_string(), serde_json::to_value(&(prev_posted)).unwrap()), (("issue_time").to_string(), serde_json::to_value(&(if (event.issue_time).as_ref().is_some_and(|__x| true) { event.issue_time.isoformat() } else { __get_str(&prev, "issue_time", "") })).unwrap())].into_iter().collect()))).unwrap();
+        new_state[event.key] = serde_json::to_value(&(serde_json::Value::Object(vec![(("level").to_string(), serde_json::to_value(&(std::cmp::max(prev_level, event.level()))).unwrap()), (("posted").to_string(), serde_json::to_value(&(prev_posted)).unwrap()), (("issue_time").to_string(), serde_json::to_value(&(if (event.issue_time).as_ref().is_some_and(|__x| true) { todo!("UNIMPLEMENTED: method `isoformat` has no rule") } else { __get_str(&prev, "issue_time", "") })).unwrap())].into_iter().collect()))).unwrap();
     }
     (posts, new_state)
 }
@@ -1841,14 +1841,14 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
             continue;
         }
         let mut stamp = (__get(&value, "issue_time")).clone();
-        let mut when = ();
+        let mut when: Option<__XlateDatetime> = None;
         if ((stamp.is_string()) && !(stamp.as_str().unwrap().to_string()).is_empty()) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_1: Option<Value> = None;
                 let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    when = __XlateDatetime::fromisoformat(&stamp.as_str().unwrap().to_string());
+                    when = Some(__XlateDatetime::fromisoformat(&stamp.as_str().unwrap().to_string()));
                     None
                 }));
                 match __try_res_0 {
@@ -1863,7 +1863,7 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "ValueError") {
                                 let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                    when = ();
+                                    when = None;
                                     None
                                 }));
                                 match __h_res_3 {
@@ -1886,7 +1886,7 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
                 }
             }
         }
-        if ({ let _ = (when); false } && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"()\")) is unsupported") > keep) {
+        if (when.is_some() && ((now ) - (when.clone().unwrap())) > keep) {
             continue;
         }
         result[key] = serde_json::to_value(&(value)).unwrap();

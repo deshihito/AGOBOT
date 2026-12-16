@@ -7671,7 +7671,7 @@ impl TempVoiceSettingsTest {
         (guild.temp.set_permissions).assert_awaited_once();
         let mut overwrite = __xlate_py_subscript((((guild.temp.set_permissions).await_args()).kwargs_pyval()).clone(), __XlatePyVal::Str(("overwrite").to_string()));
         __xlate_assert_false(((__xlate_py_attr((overwrite).clone(), "connect"))).clone(), self.__base.long_message, None);
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_delete_failure_keeps_tracking_entry(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::tempvoice::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("join_channel_id".to_string(), serde_json::to_value(&(10)).unwrap())]))).await;

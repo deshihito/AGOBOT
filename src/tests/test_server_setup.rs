@@ -9267,7 +9267,7 @@ impl WelcomeTest {
         { let __v = match &(crate::core::support::server_setup::cog::pick_welcome_channel(self.guild)) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         (self.cog.on_guild_join(self.guild)).await;
         for channel in (self.guild.channels).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned() {
-            channel.get("send").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+            todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
         }
     }
     pub async fn test_v2_picker_allows_channel_without_embed_links(&mut self) {
@@ -9447,11 +9447,11 @@ impl AuthTest {
     pub async fn test_verified_user_refused_at_button_and_submit(&mut self) {
         let mut interaction = fake_interaction(self.guild, 42, vec![self.guild.verified]);
         (self.cogs_auth().start_verification(interaction, "501".to_string())).await;
-        interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
         __xlate_assert_in(__XlatePyVal::Str(("すでに認証済み").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         interaction = fake_interaction(self.guild, 42, vec![self.guild.verified]);
         (self.modal(501, 602).on_submit(interaction)).await;
-        interaction.get_attr("user").get("add_roles").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
         __xlate_assert_in(__XlatePyVal::Str(("すでに認証済み").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub fn cogs_auth(&mut self) -> crate::core::support::auth::cog::VerificationCog {
@@ -9470,7 +9470,7 @@ impl AuthTest {
         (crate::core::support::guild_settings::get_store().update(self.guild.id, "auth".to_string(), false, HashMap::from([("enabled".to_string(), serde_json::to_value(&(false)).unwrap())]))).await;
         interaction = fake_interaction(self.guild, 42, Vec::new());
         (cog.start_verification(interaction, "501".to_string())).await;
-        interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
         __xlate_assert_in(__XlatePyVal::Str(("停止").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_old_panel_uses_old_intro_channel_by_default(&mut self) {
@@ -9484,7 +9484,7 @@ impl AuthTest {
         self.guild.intro.hooks = { let __src: Vec<FakeWebhook> = (vec![foreign, own]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         let mut interaction = fake_interaction(self.guild, 42, Vec::new());
         (self.modal(501, 602).on_submit(interaction)).await;
-        interaction.get_attr("user").get("add_roles").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         (foreign.send).assert_not_awaited();
         let mut kwargs = ((own.send).await_args()).kwargs_pyval();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_method(__xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("allowed_mentions").to_string())), "to_dict", vec![]), __XlatePyVal::Str(("parse").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);

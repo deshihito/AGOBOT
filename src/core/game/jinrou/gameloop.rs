@@ -1990,7 +1990,7 @@ impl GameLoopMixin {
                             let mut __try_ret_1: Option<()> = None;
                             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                                (p.send(format!("【リア充】あなたの相方は {} さんです。", name))).await;
+                                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
                                 None
                             })()).await;
                             match __try_res_0 {
@@ -2039,7 +2039,7 @@ impl GameLoopMixin {
                         let mut __try_ret_5: Option<()> = None;
                         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
                         let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
-                            (p.send(format!("【貴族】あなたの奴隷は {} さんです。", name))).await;
+                            (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
                             None
                         })()).await;
                         match __try_res_4 {
@@ -2087,7 +2087,7 @@ impl GameLoopMixin {
                             let mut __try_ret_9: Option<()> = None;
                             let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
                             let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
-                                (p.send(format!("【奴隷】あなたのご主人様（貴族）は {} さんです。", name))).await;
+                                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
                                 None
                             })()).await;
                             match __try_res_8 {

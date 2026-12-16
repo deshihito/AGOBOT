@@ -7437,7 +7437,7 @@ impl _StubRng {
         todo!("UNIMPLEMENTED: method `randint` has unannotated parameter `a`")
     }
     pub fn random(&mut self) -> Value {
-        if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) { self._floats.pop(0) } else { serde_json::to_value(&(0.99)).unwrap() }
+        if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) { todo!("UNIMPLEMENTED: method `pop` has no rule") } else { serde_json::to_value(&(0.99)).unwrap() }
     }
     pub fn uniform<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `uniform` has unannotated parameter `a`")
@@ -8359,7 +8359,7 @@ impl NewItemsTest {
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())), __XlatePyVal::Str((item_id).to_string())), __XlatePyVal::Str(("price").to_string())), __XlatePyVal::Int(((price)) as i128), self.__base.long_message, None);
         }
         for effect in { let __t = ((crate::core::general::items::items::SIX_SUPPRESS_EFFECT, crate::core::general::items::items::MINING_NO_FAIL_EFFECT, crate::core::general::items::items::DIRECT_DIG_EFFECT)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            { let __cont = &(crate::core::general::items::items::__global_EFFECT_HANDLERS().lock().unwrap().clone()); if !(__cont.contains_key((effect).as_str())) { __xlate_assert_fail(self.__base.long_message, "key not found in dict".to_string(), None); } };
         }
         __xlate_assert_cmp(__XlatePyVal::Float((crate::core::general::items::items::box_expected_value())), __XlatePyVal::Int(((crate::core::general::items::items::BOX_PRICE)) as i128), "less", self.__base.long_message, None);
     }

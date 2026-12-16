@@ -3163,7 +3163,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
     if !((role_ids).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return;
     }
-    let mut roles = role_ids.clone().unwrap().iter().map(|role_id| member.get("guild").cloned().unwrap_or(serde_json::Value::Null).get_role((((*role_id)) as i64))).collect::<Vec<_>>();
+    let mut roles = role_ids.clone().unwrap().iter().map(|role_id| todo!("UNIMPLEMENTED: method `get_role` has no rule")).collect::<Vec<_>>();
     roles = _assignable_roles(&(member.get("guild").cloned().unwrap_or(serde_json::Value::Null)), roles);
     {
         __xlate_install_exc_hook();
@@ -3171,7 +3171,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
             if !(roles).is_empty() {
-                (member.add_roles(todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"))).await;
+                (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
             }
             None
         })()).await;

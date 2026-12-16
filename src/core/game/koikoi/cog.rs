@@ -2834,7 +2834,7 @@ impl Koikoi {
                 } else {
                     text = format!("第{}局: {} が {}点×{}＝{}点を取りました。", r#match.round_no, __str_of(&(members).get(((result).get("winner").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (result).get("winner").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner"))).clone()))).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&(result).get("base_points").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "base_points"))).clone()), __str_of(&(result).get("multiplier").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "multiplier"))).clone()), __str_of(&(result).get("gained").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained"))).clone()));
                 }
-                (channel.send()).await;
+                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
                 (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
                 r#match.start_round();
                 continue;
@@ -2859,7 +2859,7 @@ impl Koikoi {
         if __xlate_value_compare("==", &(session).get("mode").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode"))).clone(), &serde_json::to_value(&("cpu")).unwrap()) {
             text.push_str("\n（CPU戦はランキングに記録されません）");
         }
-        (channel.send()).await;
+        (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
     }
     pub async fn _run_turn(&self, session: &Value) {
         let mut session = session.clone();
@@ -2921,7 +2921,7 @@ impl Koikoi {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "asyncio.TimeoutError") {
                                 let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
-                                    session["last_notice"] = serde_json::to_value(&((channel.send(format!("{} さんは時間切れのため、自動でプレイしました。", __str_of(&{ let __v = &(members); let __i: i64 = (current) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("mention").cloned().unwrap_or(serde_json::Value::Null))))).await)).unwrap();
+                                    session["last_notice"] = serde_json::to_value(&((todo!("UNIMPLEMENTED: method `send` has no rule")).await)).unwrap();
                                     self._auto_action(&(session));
                                     None
                                 })()).await;
@@ -2991,7 +2991,7 @@ impl Koikoi {
             }
         }
         if !(parts).is_empty() {
-            ((session).get("channel").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel"))).clone().send(parts.join(" "))).await;
+            (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
         }
     }
 }

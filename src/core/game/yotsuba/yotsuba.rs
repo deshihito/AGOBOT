@@ -1852,12 +1852,12 @@ impl YotsubaGame {
         __this.rng = Some(serde_json::to_value(&(if __xlate_value_compare("is-not", &rng, &{ let _ = (()); serde_json::Value::Null }) { rng } else { todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch") })).unwrap());
         __this.hints = HashMap::new();
         let mut pool = (__this.players.iter().map(|uid| ((*uid), { let __v = &((__this.boards).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = ((*uid)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } })).collect::<Vec<_>>()).iter().cloned().chain((vec![((), { let __v = &(dummy_words); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())]).iter().cloned()).collect::<Vec<_>>();
-        __this.rng.shuffle(pool);
+        todo!("UNIMPLEMENTED: method `shuffle` has no rule");
         __this.pool = Some(serde_json::to_value(&(pool)).unwrap());
         __this.used = std::collections::HashSet::new();
         __this.placements = HashMap::new();
         __this.solve_order = Some(serde_json::to_value(&(__this.players.iter().cloned().collect::<Vec<_>>())).unwrap());
-        __this.rng.shuffle(__this.solve_order);
+        todo!("UNIMPLEMENTED: method `shuffle` has no rule");
         __this.solve_index = 0;
         __this
     }

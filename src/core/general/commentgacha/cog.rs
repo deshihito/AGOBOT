@@ -4273,7 +4273,7 @@ pub fn _neutralize_mentions(mut content: String, source: &Value) -> String {
 
 pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
     let mut content = { let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } };
-    let mut trigger_at = content.find(TRIGGER_PHRASE);
+    let mut trigger_at = todo!("UNIMPLEMENTED: method `find` has no rule");
     let mut tail = if trigger_at >= 0 { __xlate_slice_value(&content, Some(trigger_at + ((TRIGGER_PHRASE).chars().count() as i64) as i64), None, None) } else { serde_json::Value::String(("").to_string()) };
     for mentioned in { let __v = &({ let __v = (message.get("channel_mentions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if __xlate_value_compare("in", &serde_json::to_value(&(format!("<#{}>", __str_of(&mentioned.get("id").cloned().unwrap_or(serde_json::Value::Null))))).unwrap(), &tail) {

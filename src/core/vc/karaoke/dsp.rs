@@ -1,5 +1,3 @@
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -453,7 +451,7 @@ pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     }
     let mut audio_stereo = audio_16bit.reshape(-1, CHANNELS);
     let mut audio_mono = audio_stereo.mean();
-    let mut audio_16k = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").astype(np.int16);
+    let mut audio_16k = todo!("UNIMPLEMENTED: method `astype` has no rule");
     audio_16k.tobytes()
 }
 

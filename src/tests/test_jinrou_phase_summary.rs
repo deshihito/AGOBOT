@@ -7638,7 +7638,7 @@ impl FakeChannel {
             let (_c, kwargs) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
             let mut view = (__get(&kwargs, "view")).clone();
             if __xlate_value_compare("is-not", &view, &{ let _ = (()); serde_json::Value::Null }) {
-                texts.push((view.walk_children().into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n"));
+                texts.push((todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n"));
             }
         }
         texts

@@ -7176,7 +7176,7 @@ impl SuggestionSettingsTest {
         let mut entry = ((crate::core::support::server_assist::features::suggestions::_entries_cache()).await).get("500").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "500"))).clone();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("title").to_string())), __XlatePyVal::Str(("イベント案").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("author_id").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_vote_toggles_up_and_down(&mut self) {
         (crate::core::support::server_assist::features::suggestions::_put_entry(500, &(serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(1)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(100)).unwrap()), (("author_id").to_string(), serde_json::to_value(&(1)).unwrap()), (("author_name").to_string(), serde_json::to_value(&("あおい")).unwrap()), (("title").to_string(), serde_json::to_value(&("案")).unwrap()), (("body").to_string(), serde_json::to_value(&("本文")).unwrap()), (("up").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("down").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("status").to_string(), serde_json::to_value(&("受付中")).unwrap())].into_iter().collect())))).await;
@@ -7195,7 +7195,7 @@ impl SuggestionSettingsTest {
         let mut cog = __XlateNamespace::new(vec![]);
         let mut interaction = __XlateNamespace::new(vec![("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(500)).unwrap())]))).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(999, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::suggestions::handle_vote(&(serde_json::to_value(&(cog)).unwrap()), interaction, "up".to_string())).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&((crate::core::support::server_assist::features::suggestions::_entries_cache()).await)), __XlatePyVal::Str(("500").to_string())), __XlatePyVal::Str(("up").to_string()))]), __XlatePyVal::Int(((500)) as i128), self.__base.long_message, None);
     }
     pub async fn test_settings_view_controls_and_panel_send(&mut self) {

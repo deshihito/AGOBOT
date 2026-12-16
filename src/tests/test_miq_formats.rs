@@ -11097,7 +11097,7 @@ impl MiqBundledOnlyRenderTest {
     pub fn test_pop_renders_body_and_name(&mut self) {
         let mut font_path = (__xlate_index(&(crate::core::general::miq::miq::_miq_available_fonts()), 0 as i64)).2;
         let mut data = crate::core::general::miq::miq_cards::render_miq_pop_png(Some(_avatar_bytes((200, 80, 120))), "アミノともうします".to_string(), "アミノ".to_string(), "amino".to_string(), font_path);
-        let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
+        let mut img = todo!("UNIMPLEMENTED: method `convert` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(__XlatePyVal::Int(((self._dark_pixels(img, (60, 110, 760, 590)))) as i128), __XlatePyVal::Int(((300)) as i128), "greater", self.__base.long_message, None);
         __xlate_assert_cmp(__XlatePyVal::Int(((self._dark_pixels(img, (860, 428, 1128, 476)))) as i128), __XlatePyVal::Int(((50)) as i128), "greater", self.__base.long_message, None);

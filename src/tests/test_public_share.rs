@@ -6668,7 +6668,7 @@ impl PublicRankingRefreshTest {
         let (mut interaction, mut _sent, mut _channel_sent) = fake_interaction(999, true);
         let mut button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "更新").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        interaction.get_attr("response").get("edit_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut kwargs = interaction.get_attr("response").get("edit_message").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         { let __v = __xlate_py_method(__xlate_py_from_json(&(kwargs)), "get", vec![__XlatePyVal::Str(("embed").to_string())]); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_in(__XlatePyVal::Str(("view").to_string()), __xlate_py_from_json(&(kwargs)), self.__base.long_message, None);

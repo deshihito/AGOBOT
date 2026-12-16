@@ -3721,7 +3721,7 @@ pub fn command_choices(catalog: &Value, current: String) -> Vec<__XlateChoice> {
     let mut ranked = vec![];
     for entry in visible_commands(catalog, { None }).iter().cloned() {
         let mut key = command_key(__str_of(&((entry).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone())), __str_of(&((entry).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())));
-        let mut name = (entry).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone().lower();
+        let mut name = todo!("UNIMPLEMENTED: method `lower` has no rule");
         let mut rank: i64 = 0i64;
         if !(!(query).is_empty()) {
             rank = 0;
@@ -3729,7 +3729,7 @@ pub fn command_choices(catalog: &Value, current: String) -> Vec<__XlateChoice> {
             rank = 0;
         } else if name.contains(&bare) {
             rank = 1;
-        } else if { let __v = ((entry).get("summary").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "summary"))).clone()).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.lower().contains(&query) {
+        } else if todo!("UNIMPLEMENTED: method `lower` has no rule").contains(&query) {
             rank = 2;
         } else {
             continue;
@@ -3993,17 +3993,17 @@ impl HelpCog {
         if (command).as_ref().is_some_and(|__x| !__x.is_empty()) {
             let mut entry = find_command(&(catalog), command.clone().unwrap(), false);
             if entry.is_none() {
-                (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported").send_message(format!("「{}」というコマンドは見つかりませんでした。`/help` で一覧を確認してください。", clip(Some(command.clone().unwrap()), 50)))).await;
+                (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
                 return;
             }
-            let mut panel = wrap_panel_view(CommandView::new(&(catalog), &(entry.clone().unwrap()), todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id));
-            (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported").send_message()).await;
+            let mut panel = wrap_panel_view(CommandView::new(&(catalog), &(entry.clone().unwrap()), todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported")));
+            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
             (track_panel_from_interaction(panel, interaction)).await;
             return;
         }
-        let mut view = HelpView::new(&(catalog), { None }, 0, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id);
+        let mut view = HelpView::new(&(catalog), { None }, 0, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported"));
         let mut panel = as_panel_v2(view);
-        (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported").send_message()).await;
+        (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
         (track_panel_from_interaction(panel, interaction)).await;
     }
     // UNIMPLEMENTED: decorator `@help.autocomplete("command")` is unsupported by default (core/help/help/cog.py:530:4)

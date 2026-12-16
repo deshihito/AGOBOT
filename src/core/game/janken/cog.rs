@@ -4327,10 +4327,10 @@ impl Janken {
             if __xlate_value_compare("==", &uid, &serde_json::to_value(&(BOT_ID)).unwrap()) {
                 continue;
             }
-            let mut result = (wallet.clone().unwrap()._change_balance(__str_of(&uid), -g.wager)).await;
+            let mut result = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
             if (result == crate::core::general::wallet::cog::__data_INSUFFICIENT() || result.is_none()) {
                 for paid_uid in debited.iter().cloned() {
-                    let mut refunded = (wallet.clone().unwrap()._change_balance(__str_of(&paid_uid), g.wager)).await;
+                    let mut refunded = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
                     if (refunded == crate::core::general::wallet::cog::__data_INSUFFICIENT() || refunded.is_none()) {
                         __data_logger().critical(&format!("janken: 徴収の巻き戻し返金に失敗しました。台帳に残し再起動時に返金します user={} amount={}", __str_of(&(paid_uid)), g.wager));
                         continue;
@@ -4365,7 +4365,7 @@ impl Janken {
             let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
                 for (index, uid) in recipients.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-                    (wallet.clone().unwrap()._change_balance(__str_of(&uid), each + (if index < remainder { 1 } else { 0 }))).await;
+                    (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
                 }
                 None
             })()).await;
@@ -4430,7 +4430,7 @@ impl Janken {
                     let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
                     let mut __try_jump_19: u8 = 0;
                     let __try_res_20 = __xlate_catch_future((async || -> Option<()> {
-                        let mut result = (wallet.clone().unwrap()._change_balance(__str_of(&uid), (entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone())).await;
+                        let mut result = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
                         if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                             __data_logger().critical(&format!("janken: 未精算の預かり金の返金に失敗しました。手動対応が必要です user={} amount={}", __str_of(&(uid)), __str_of(&((entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()))));
                             { __try_jump_19 = 2; return None; }

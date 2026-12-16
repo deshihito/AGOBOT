@@ -6172,7 +6172,7 @@ impl _StubRng {
         todo!("UNIMPLEMENTED: method `randint` has unannotated parameter `a`")
     }
     pub fn random(&mut self) -> Value {
-        if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) { self._floats.pop(0) } else { serde_json::to_value(&(0.99)).unwrap() }
+        if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) { todo!("UNIMPLEMENTED: method `pop` has no rule") } else { serde_json::to_value(&(0.99)).unwrap() }
     }
     pub fn uniform<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `uniform` has unannotated parameter `a`")

@@ -3379,7 +3379,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
     if !((role_id).as_ref().is_some_and(|__x| (*__x != 0))) {
         return;
     }
-    let mut role = guild.get_role(role_id.unwrap());
+    let mut role = todo!("UNIMPLEMENTED: method `get_role` has no rule");
     if (role.is_none() || getattr(role, "managed", false)) {
         return;
     }
@@ -3437,7 +3437,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
         let mut __try_ret_16: Option<()> = None;
         let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
-            (member.add_roles(role)).await;
+            (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
             None
         })()).await;
         match __try_res_15 {

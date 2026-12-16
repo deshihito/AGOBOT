@@ -6605,7 +6605,7 @@ impl ChessBoardSetupTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((START_BOARD).iter().map(|__pyv_50| __XlatePyVal::List((__pyv_50).iter().map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string())).collect())).collect()), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
     }
     pub fn test_white_sprite_mapping_uses_measured_rows(&mut self) {
-        let mut sheet = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
+        let mut sheet = todo!("UNIMPLEMENTED: method `convert` has no rule");
         let mut sprites = build_sprites(sheet);
         // UNIMPLEMENTED: function `crop` has unannotated parameter(s): x, y (tests/test_chess_ai.py:59:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6946,7 +6946,7 @@ impl ChessPageTurnTest {
         __xlate_assert_eq(__XlatePyVal::Str((g.turn).to_string()), __XlatePyVal::Str(("white").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(match &(g.board) { Some(__pyv_75) => __xlate_py_from_json((__pyv_75)), None => __XlatePyVal::Null }, __XlatePyVal::List((board_before).iter().map(|__pyv_77| __xlate_py_from_json((__pyv_77))).collect()), self.__base.long_message, None);
         __xlate_assert_eq(match &(g.selected) { Some(__pyv_79) => __xlate_py_from_json((__pyv_79)), None => __XlatePyVal::Null }, __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
-        interaction.get_attr("message").get("edit").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut view = (interaction.get_attr("message").get("edit").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone();
         let mut select = view.get("select").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_eq(__xlate_py_from_json(&(select.get("page").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);

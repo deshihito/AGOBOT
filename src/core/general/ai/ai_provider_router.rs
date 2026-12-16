@@ -2388,7 +2388,7 @@ pub async fn chat_with_model(provider: String, model: String, messages: Vec<Valu
         __xlate_raise("ModelNotAllowedError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。APInex は Free カテゴリ（`free/` 始まり）のモデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", model)));
     }
     if __xlate_value_compare("not-in", &serde_json::to_value(&(reasoning_effort)).unwrap(), &serde_json::to_value(&(supported_reasoning_efforts(name, model))).unwrap()) {
-        reasoning_effort = { let _ = (()); None };
+        reasoning_effort = None;
     }
     let mut route = Route::new(name, model, { let __chars = "/"; base_url.trim_end_matches(|__c: char| __chars.contains(__c)).to_string() }, key);
     let mut text = (_call(route, messages, max_tokens, reasoning_effort)).await;

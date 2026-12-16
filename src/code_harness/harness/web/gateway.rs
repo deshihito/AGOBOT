@@ -579,7 +579,7 @@ impl ModelGateway {
             let mut __try_ret_5: Option<(i64, Value)> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                let mut models = self.client.free_models().into_iter().map(|m| serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(m.get("id"))).unwrap()), (("name").to_string(), serde_json::to_value(&(m.get("name"))).unwrap()), (("maxTokens").to_string(), serde_json::to_value(&(m.get("maxTokens"))).unwrap()), (("contextWindow").to_string(), serde_json::to_value(&(m.get("contextWindow"))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
+                let mut models = todo!("UNIMPLEMENTED: method `free_models` has no rule").into_iter().map(|m| serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(m.get("id"))).unwrap()), (("name").to_string(), serde_json::to_value(&(m.get("name"))).unwrap()), (("maxTokens").to_string(), serde_json::to_value(&(m.get("maxTokens"))).unwrap()), (("contextWindow").to_string(), serde_json::to_value(&(m.get("contextWindow"))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
                 return Some((200, serde_json::Value::Object(vec![(("models").to_string(), serde_json::to_value(&(models)).unwrap())].into_iter().collect())));
                 None
             }));
@@ -630,7 +630,7 @@ impl ModelGateway {
             let mut __try_ret_9: Option<(i64, Value)> = None;
             let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                self.client.ensure_free(model);
+                todo!("UNIMPLEMENTED: method `ensure_free` has no rule");
                 return Some((200, serde_json::Value::Object(vec![(("free").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())));
                 None
             }));

@@ -5433,7 +5433,7 @@ impl ScoreTest {
     }
     pub fn test_word_lists(&mut self) {
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((w.ANSWERS).iter().map(|__pyv_20| __xlate_py_from_json((__pyv_20))).collect())]), __XlatePyVal::Int(((2000)) as i128), "greater", self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((w.ANSWERS.iter().all(|a| (__len(&(*a)) == 5 && (*a).isalpha() && (*a).islower())))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((w.ANSWERS.iter().all(|a| (__len(&(*a)) == 5 && todo!("UNIMPLEMENTED: method `isalpha` has no rule") && todo!("UNIMPLEMENTED: method `islower` has no rule"))))), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_26 = __xlate_py_set_of(__XlatePyVal::List((w.ANSWERS).iter().map(|__pyv_25| __xlate_py_from_json((__pyv_25))).collect())); let __pyc_29 = __XlatePyVal::Set((w.VALID).iter().map(|__pyv_28| __xlate_py_from_json((__pyv_28))).collect()); __xlate_py_compare("<=", &__pyc_26, &__pyc_29) }), self.__base.long_message, None);
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Set((w.VALID).iter().map(|__pyv_32| __xlate_py_from_json((__pyv_32))).collect())]), __XlatePyVal::Int(((10000)) as i128), "greater", self.__base.long_message, None);
     }

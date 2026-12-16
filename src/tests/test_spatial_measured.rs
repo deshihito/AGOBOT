@@ -6860,7 +6860,7 @@ impl LoadMeasuredTest {
         let mut speakers = crate::core::vc::music::measured::load_speakers();
         { let __v = { let _ = (speakers); __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_eq(__xlate_py_set_of({ let _ = (speakers); __XlatePyVal::Null }), __XlatePyVal::Set(vec![__XlatePyVal::Str(("studio").to_string()), __XlatePyVal::Str(("theater").to_string()), __XlatePyVal::Str(("pa").to_string()), __XlatePyVal::Str(("small").to_string())]), self.__base.long_message, None);
-        for data in speakers.values() {
+        for data in todo!("UNIMPLEMENTED: method `values` has no rule") {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             let mut d = data["directivity"];

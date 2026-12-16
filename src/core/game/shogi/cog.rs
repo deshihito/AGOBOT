@@ -4595,7 +4595,7 @@ pub fn _shogi_background() -> __XlateImage {
         (draw).rectangle((MARGIN - 6), (MARGIN - 6), (MARGIN + __data_BOARD_SIZE() + 5), (MARGIN + __data_BOARD_SIZE() + 5), None, Some(__XlatePilColor::Tuple(vec![(101), (67), (33)])), (3));
         *__global__SHOGI_BG_CACHE().lock().unwrap() = img;
     }
-    __global__SHOGI_BG_CACHE().lock().unwrap().clone().copy()
+    todo!("UNIMPLEMENTED: method `copy` has no rule")
 }
 
 pub const _PIECE_BASE_W: i64 = 248;
@@ -4622,7 +4622,7 @@ pub fn _draw_piece_base(scale: i64) -> __XlateImage {
         let mut t = __truediv(((y) as f64), ((std::cmp::max(1, h - 1)) as f64));
         (strip).putpixel((0), (y), __XlatePilColor::Tuple((0..3).collect::<Vec<i64>>().iter().cloned().map(|i| (((({ let __tup = top; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } }) as f64) + ((({ let __tup = bottom; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } - { let __tup = top; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } }) as f64)) * t) as i64)).collect::<Vec<_>>()));
     }
-    let mut body = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)").convert("RGBA");
+    let mut body = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut mask = __XlateImage::new("L", (w), (h), __XlatePilColor::Int(0));
     let mut md = __XlateImageDraw { img: (mask).clone() };
     let mut points = vec![(0.5 * ((w) as f64), 0.015 * ((h) as f64)), (0.965 * ((w) as f64), 0.27 * ((h) as f64)), (0.875 * ((w) as f64), 0.985 * ((h) as f64)), (0.125 * ((w) as f64), 0.985 * ((h) as f64)), (0.035 * ((w) as f64), 0.27 * ((h) as f64))];

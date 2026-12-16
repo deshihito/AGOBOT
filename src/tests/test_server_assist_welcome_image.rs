@@ -8948,7 +8948,7 @@ impl WelcomeCardFontTest {
         self._bundled_only();
         // PIL import (subset mapped)
         fn name_band(png: Vec<u8>) -> Vec<u8> {
-            let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
+            let mut img = todo!("UNIMPLEMENTED: method `convert` has no rule");
             img.crop((300, 140, 990, 225)).tobytes()
         }
         let mut card_a = crate::core::support::server_assist::features::welcome::render_welcome_card({ None }, "でし".to_string(), "テストサーバー".to_string(), Some(157), "white".to_string());

@@ -1577,7 +1577,7 @@ pub async fn _create_thread(message: &Value, name: String, archive_minutes: i64,
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-            (message.create_thread()).await;
+            (todo!("UNIMPLEMENTED: method `create_thread` has no rule")).await;
             None
         })()).await;
         match __try_res_0 {
@@ -1640,7 +1640,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             let mut __try_ret_5: Option<()> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                if !(getattr(channel.permissions_for(me), "create_public_threads", false)) {
+                if !(getattr(todo!("UNIMPLEMENTED: method `permissions_for` has no rule"), "create_public_threads", false)) {
                     return Some(());
                 }
                 None

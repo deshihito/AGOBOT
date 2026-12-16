@@ -2555,7 +2555,7 @@ impl WalletCog {
     pub fn get_qualified_name(&self) -> String { "WalletCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn set_coin(&self, ctx: __XlateContext, amount: i64) {
-        if todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id != COIN_SETTER_USER_ID {
+        if todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported") != COIN_SETTER_USER_ID {
             (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
             return;
         }
@@ -2563,14 +2563,14 @@ impl WalletCog {
             (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
             return;
         }
-        let mut user_id = format!("{}", todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id);
+        let mut user_id = format!("{}", todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported"));
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
                 let mut current = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).select("balance").eq("user_id", user_id).execute();
-                let mut old_balance = if current.data { (((todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type").get("balance") || (0 != 0))) as i64) } else { 0 };
+                let mut old_balance = if current.data { (((todo!("UNIMPLEMENTED: method `get` has no rule") || (0 != 0))) as i64) } else { 0 };
                 if current.data {
                     let mut updated = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).update(&(serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(amount)).unwrap())].into_iter().collect())), HashMap::new()).eq("user_id", user_id).eq("balance", old_balance).execute();
                 } else {

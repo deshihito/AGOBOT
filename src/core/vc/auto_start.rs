@@ -1442,7 +1442,7 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
     if (noted_key != key || __xlate_monotonic() - noted_at > _SELF_STARTED_TTL) {
         return false;
     }
-    { let __ga0 = guild_id; let __ga1 = (); let mut __g = __global__SELF_STARTED().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+    { let __ga0 = guild_id; let __ga1 = (); let mut __g = __global__SELF_STARTED().lock().unwrap(); __g.remove(&__ga0) };
     true
 }
 

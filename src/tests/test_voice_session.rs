@@ -6699,9 +6699,9 @@ impl ManagerTest {
     }
     pub async fn test_refuses_instead_of_kicking(&mut self) {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         let __ut_res_3 = __xlate_catch_future(async {
-            (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
+            (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         }).await;
         let caught = __xlate_check_raises(__ut_res_3, "VoiceBusy", "VoiceBusy", None, self.__base.long_message, None);
         let mut message = format!("{}", caught.exception);
@@ -6716,16 +6716,16 @@ impl ManagerTest {
     }
     pub async fn test_force_needed_even_for_starter(&mut self) {
         let mut w = self.w;
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         let __ut_res_6 = __xlate_catch_future(async {
-            (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+            (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_6, "VoiceBusy", "VoiceBusy", None, self.__base.long_message, None);
     }
     pub async fn test_starter_can_force_takeover(&mut self) {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
-        let mut old = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        let mut new = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut old = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
+        let mut new = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         __xlate_assert_eq(__XlatePyVal::List((cleanup.reasons).iter().map(|__pyv_8| __xlate_py_from_json((__pyv_8))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("takeover").to_string())]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -6734,32 +6734,32 @@ impl ManagerTest {
     }
     pub async fn test_admin_can_force_takeover(&mut self) {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "global", (w).as_ref().and_then(|__v| __v.get("admin")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         __xlate_assert_eq(__XlatePyVal::List((cleanup.reasons).iter().map(|__pyv_10| __xlate_py_from_json((__pyv_10))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("takeover").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("user_id").cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&((w).as_ref().and_then(|__v| __v.get("admin")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
     }
     pub async fn test_anyone_can_take_over_when_starter_left(&mut self) {
         let mut w = self.w;
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).get("members").cloned().unwrap_or(serde_json::Value::Null).remove((w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null));
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `remove` has no rule");
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_same_feature_reuses_connection_and_moves(&mut self) {
         let mut w = self.w;
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         let mut other = FakeVoiceChannel::new((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), serde_json::to_value(&(999)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![(w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null)]))).unwrap());
-        let mut again = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), other, "music", (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut again = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_from_json(&((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).get("connect_calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_music_gvc_tts_and_transcription_share_one_connection(&mut self) {
         let mut w = self.w;
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         for feature in { let __t = (("global".to_string(), "tts".to_string(), "transcribe".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            let mut shared = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), feature, (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
+            let mut shared = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
             todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         }
         __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("shared_leases").cloned().unwrap_or(serde_json::Value::Null)))), __XlatePyVal::Set(vec![__XlatePyVal::Str(("global").to_string()), __XlatePyVal::Str(("tts").to_string()), __XlatePyVal::Str(("transcribe").to_string())]), self.__base.long_message, None);
@@ -6768,8 +6768,8 @@ impl ManagerTest {
     }
     pub async fn test_shared_feature_stop_only_releases_its_lease(&mut self) {
         let mut w = self.w;
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "global", (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6778,8 +6778,8 @@ impl ManagerTest {
     }
     pub async fn test_releasing_primary_promotes_shared_feature_without_disconnect(&mut self) {
         let mut w = self.w;
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "transcribe", (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6788,10 +6788,10 @@ impl ManagerTest {
     }
     pub async fn test_shared_features_refuse_to_move_the_common_voice_client(&mut self) {
         let mut w = self.w;
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "global", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         let mut other = FakeVoiceChannel::new((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), serde_json::to_value(&(999)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![(w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null)]))).unwrap());
         let __ut_res_13 = __xlate_catch_future(async {
-            (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), other, "music", (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
+            (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_13, "VoiceBusy", "VoiceBusy", None, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -6802,7 +6802,7 @@ impl ManagerTest {
     pub async fn test_release_runs_cleanup_then_disconnects(&mut self) {
         let mut w = self.w;
         let mut order = vec![];
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "karaoke", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         // UNIMPLEMENTED: function `vc_state` has unannotated parameter(s): v (tests/test_voice_session.py:317:8)
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -6813,10 +6813,10 @@ impl ManagerTest {
     pub async fn test_cleanup_error_does_not_block_disconnect(&mut self) {
         let mut w = self.w;
         // UNIMPLEMENTED: function `broken` has unannotated parameter(s): reason (tests/test_voice_session.py:328:8)
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "changer", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         __xlate_log_capture_begin(Some("core.vc.voice_session".to_string()), 40i64);
         let __ut_res_20 = __xlate_catch_future(async {
-            (self.manager.release((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null))).await;
+            (todo!("UNIMPLEMENTED: method `release` has no rule")).await;
         }).await;
         let __ut_records_21 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(__ut_res_20, __ut_records_21, "core.vc.voice_session".to_string(), 40i64, false, self.__base.long_message);
@@ -6826,7 +6826,7 @@ impl ManagerTest {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
         self.manager.auto_leave_seconds = serde_json::to_value(&(0.05)).unwrap();
         (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).members = serde_json::Value::Array(vec![]);
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "echo", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         __xlate_assert_eq(__XlatePyVal::List((cleanup.reasons).iter().map(|__pyv_23| __xlate_py_from_json((__pyv_23))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("idle").to_string())]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
@@ -6837,14 +6837,14 @@ impl ManagerTest {
     pub async fn test_auto_leave_cancelled_when_someone_returns(&mut self) {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
         self.manager.auto_leave_seconds = serde_json::to_value(&(0.1)).unwrap();
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         let mut members = { let __v = &((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).get("members").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).members = serde_json::Value::Array(vec![]);
-        (self.manager.on_voice_state_update((w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null), state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)), state(()))).await;
+        (todo!("UNIMPLEMENTED: method `on_voice_state_update` has no rule")).await;
         { let __v = __xlate_py_from_json(&(match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }.get("idle_task").cloned().unwrap_or(serde_json::Value::Null))); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null).members = serde_json::to_value(&(members.clone())).unwrap();
-        (self.manager.on_voice_state_update((w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null), state(()), state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)))).await;
+        (todo!("UNIMPLEMENTED: method `on_voice_state_update` has no rule")).await;
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         __xlate_assert_eq(__XlatePyVal::List((cleanup.reasons).iter().map(|__pyv_29| __xlate_py_from_json((__pyv_29))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6854,7 +6854,7 @@ impl ManagerTest {
         for (index, feature) in (crate::core::vc::voice_session::__data_FEATURES()).keys().cloned().collect::<Vec<_>>().into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             let mut w = make_world(50 + index);
             w.get_attr("voice").members = serde_json::Value::Array(vec![]);
-            (self.manager.acquire(w.get_attr("guild"), w.get_attr("voice"), feature, w.get_attr("alice"))).await;
+            (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             let __ut_label_31 = vec![format!("feature={}", __xlate_py_repr(&__XlatePyVal::Str((feature).to_string())))].join(", ");
             let __ut_res_30 = __xlate_catch(|| {
@@ -6866,12 +6866,12 @@ impl ManagerTest {
     }
     pub async fn test_external_disconnect_cleans_up(&mut self) {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
-        let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "global", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        let mut vc = (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         vc.connected = false;
         (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).voice_client = { let _ = (()); serde_json::Value::Null };
         let mut me = FakeMember::new(BOT_ID, "bot".to_string(), false, true);
         me.guild = (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null);
-        (self.manager.on_voice_state_update(me, state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)), state(()))).await;
+        (todo!("UNIMPLEMENTED: method `on_voice_state_update` has no rule")).await;
         (settle(5)).await;
         __xlate_assert_eq(__XlatePyVal::List((cleanup.reasons).iter().map(|__pyv_36| __xlate_py_from_json((__pyv_36))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("disconnected").to_string())]), self.__base.long_message, None);
         { let __v = __xlate_py_method(match &(self.manager) { Some(__pyv_40) => __xlate_py_from_json((__pyv_40)), None => __XlatePyVal::Null }, "get", vec![__xlate_py_from_json(&((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)))]); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
@@ -6879,31 +6879,31 @@ impl ManagerTest {
     }
     pub async fn test_reconnected_client_is_kept(&mut self) {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         let mut me = FakeMember::new(BOT_ID, "bot".to_string(), false, true);
         me.guild = (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null);
-        (self.manager.on_voice_state_update(me, state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)), state(()))).await;
+        (todo!("UNIMPLEMENTED: method `on_voice_state_update` has no rule")).await;
         (settle(5)).await;
         __xlate_assert_eq(__XlatePyVal::List((cleanup.reasons).iter().map(|__pyv_42| __xlate_py_from_json((__pyv_42))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_own_release_event_does_not_touch_new_session(&mut self) {
         let mut w = self.w;
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         let mut session = (match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone();
         let mut me = FakeMember::new(BOT_ID, "bot".to_string(), false, true);
         me.guild = (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null);
-        (self.manager.on_voice_state_update(me, state((w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null)), state(()))).await;
+        (todo!("UNIMPLEMENTED: method `on_voice_state_update` has no rule")).await;
         (settle(5)).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_can_leave(&mut self) {
         let mut w = self.w;
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        (self.manager.release((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null))).await;
-        (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "record", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
+        (todo!("UNIMPLEMENTED: method `release` has no rule")).await;
+        (todo!("UNIMPLEMENTED: method `acquire` has no rule")).await;
         let mut session = (match &(self.manager) { Some(__xlate_dict) => __get(&__xlate_dict, ((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone();
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

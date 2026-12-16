@@ -6996,8 +6996,8 @@ impl GameBoardTest {
     }
     pub async fn test_monthly_board_with_rows(&mut self) {
         // project import `core.game.hub.cog` resolved via crate::
-        (self.party_ranking.shared().record_win(1, 7, "ngword")).await;
-        (self.party_ranking.shared().record_win(1, 8, "ngword")).await;
+        (todo!("UNIMPLEMENTED: method `record_win` has no rule")).await;
+        (todo!("UNIMPLEMENTED: method `record_win` has no rule")).await;
         let (mut embed, mut png) = (crate::core::game::hub::cog::monthly_board(1, ())).await;
         { let __v = { let _ = (png); __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_eq(__xlate_py_from_json(&((embed.image).as_ref().and_then(|__v| __v.get("url")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("attachment://game_king.png").to_string()), self.__base.long_message, None);

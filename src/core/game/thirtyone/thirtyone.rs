@@ -1308,8 +1308,8 @@ impl ThirtyOneGame {
         if hit31 {
             eliminated = player;
             self.eliminated.push((player.clone()).clone().unwrap());
-            let mut idx = self.alive.index(player);
-            self.alive.pop(idx);
+            let mut idx = todo!("UNIMPLEMENTED: method `index` has no rule");
+            todo!("UNIMPLEMENTED: method `pop` has no rule");
             self.total = 0;
             if __len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")) == 1 {
                 self.finished = true;

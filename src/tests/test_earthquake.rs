@@ -8884,7 +8884,7 @@ impl CogPollTest {
     }
     pub async fn asyncTearDown(&mut self) {
         if self.cog._http.is_some() {
-            (self.cog._http.close()).await;
+            (todo!("UNIMPLEMENTED: method `close` has no rule")).await;
         }
     }
     pub fn _reports(&mut self, types_: Vec<Value>) -> Vec<crate::core::support::earthquake::feed::QuakeEvent> {

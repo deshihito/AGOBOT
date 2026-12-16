@@ -3241,7 +3241,7 @@ pub fn _author_icon(message: &Value) -> Option<String> {
 }
 
 pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateEmbed {
-    let mut content = { let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.strip();
+    let mut content = todo!("UNIMPLEMENTED: method `strip` has no rule");
     if !(content) {
         content = "*本文なし（添付ファイルのみ）*";
     }
@@ -3316,7 +3316,7 @@ impl StarboardSelfButton {
 // UNIMPLEMENTED: class StarboardSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/starboard.py:226:0)
 
 pub async fn _delete_board(guild: &Value, entry: &Value) {
-    let mut channel = guild.get_channel(__get(&entry, "channel_id"));
+    let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
     let mut board_id = (__get(&entry, "board_id")).clone();
     if (channel.is_none() || !(__truthy(&(board_id)))) {
         return;
@@ -3411,7 +3411,7 @@ pub async fn _handle_locked(guild: &Value, payload: &Value, current: &Value, sou
         }
         return;
     }
-    let mut board_channel = guild.get_channel((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone());
+    let mut board_channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
     if board_channel.is_none() {
         return;
     }

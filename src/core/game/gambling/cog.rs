@@ -3008,12 +3008,12 @@ impl _SessionPanel {
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
                 if { let _ = (container); false } {
-                    container._sync();
+                    todo!("UNIMPLEMENTED: method `_sync` has no rule");
                     (edit_message_v2(_SessionPanel::__classvar_message(), container, files)).await;
                 } else if (files).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                    (_SessionPanel::__classvar_message().edit()).await;
+                    (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
                 } else {
-                    (_SessionPanel::__classvar_message().edit()).await;
+                    (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
                 }
                 None
             })()).await;
@@ -3067,10 +3067,10 @@ impl _SessionPanel {
                 let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
                     if { let _ = (container); false } {
-                        container._sync();
+                        todo!("UNIMPLEMENTED: method `_sync` has no rule");
                         (edit_message_v2(_SessionPanel::__classvar_message(), container, ())).await;
                     } else {
-                        (_SessionPanel::__classvar_message().edit()).await;
+                        (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
                     }
                     None
                 })()).await;
@@ -3116,7 +3116,7 @@ pub fn _slot_embed(cog: GamblingCog, user_id: i64, result: Option<String>, balan
     let mut state = (store).as_mut().expect("NoneType has no attribute").user_state(format!("{}", user_id));
     let mut session = (store).as_mut().expect("NoneType has no attribute").session(format!("{}", user_id));
     if (session.is_some() && __xlate_value_compare("!=", &(session.clone().unwrap()).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone(), &serde_json::to_value(&("slot")).unwrap())) {
-        session = { let _ = (()); None };
+        session = None;
     }
     let mut color = GAMBLING_COLOR;
     if (result).as_ref().is_some_and(|__x| !__x.is_empty()) {

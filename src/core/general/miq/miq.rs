@@ -3116,7 +3116,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
     let (mut _label, mut _emoji, mut bg, mut fg) = { let __v = (MIQ_THEMES.iter().find(|(__k, _)| *__k == theme).map(|(_, __v)| *__v)).clone(); if { let _ = &(__v); true } { __v } else { MIQ_THEMES.iter().find(|(__k, _)| *__k == "bw").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bw"))) } };
     let mut dark_bg = _miq_lum(bg) < 128.0;
     if (color_text && !(frames).is_empty()) {
-        let mut avg = __xlate_index(&(frames), 0 as i64).convert("RGB").resize((1, 1), Image.BILINEAR).getpixel((0, 0));
+        let mut avg = todo!("UNIMPLEMENTED: method `getpixel` has no rule");
         fg = _miq_contrast(avg, dark_bg);
     }
     let mut sub = _miq_mix(fg, bg, 0.42);
@@ -3172,10 +3172,10 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         }
     }
-    let mut mask = ();
+    let mut mask: Option<__XlateImage> = None;
     if !(full) {
-        mask = __XlateImage::new("L", (H), (H), __XlatePilColor::Int(0));
-        let mut md = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+        mask = Some(__XlateImage::new("L", (H), (H), __XlatePilColor::Int(0)));
+        let mut md = __XlateImageDraw { img: (mask.clone().unwrap()).clone() };
         for x in 0..H {
             let mut t = __truediv(((x) as f64), ((H - 1) as f64));
             let mut a = if t <= 0.32 { 255 } else { ((255.0 * __pypow_f64(f64::max(((0.0) as f64), ((1.0 - __truediv(t - 0.32, 0.68)) as f64)), 1.15)) as i64) };
@@ -3186,11 +3186,11 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
     let mut out = vec![];
     for frame in frames.iter().cloned() {
         if __xlate_value_compare("in", &frame.get("mode").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(("RGBA".to_string(), "LA".to_string(), "P".to_string()))).unwrap()) {
-            let mut rgba = frame.convert("RGBA");
+            let mut rgba = todo!("UNIMPLEMENTED: method `convert` has no rule");
             let mut av = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
             todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (argument shape not proven)");
         } else {
-            let mut av = frame.convert("RGB");
+            let mut av = todo!("UNIMPLEMENTED: method `convert` has no rule");
         }
         if grayscale {
             let mut av = (todo!("UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)")).convert("RGB");
@@ -3216,7 +3216,7 @@ pub fn render_miq_png(avatar_bytes: Option<Vec<u8>>, text: String, name: String,
     let mut frame = src.convert("RGBA");
     let mut img = __xlate_index(&(todo!("UNIMPLEMENTED: keyword arguments are not supported")), 0 as i64);
     let mut buf = __XlateBytesIO::new(Vec::new());
-    img.save(buf, "PNG");
+    todo!("UNIMPLEMENTED: method `save` has no rule");
     buf.getvalue()
 }
 
@@ -3230,11 +3230,11 @@ pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
 // UNIMPLEMENTED: function `_miq_sticker_renderable` has unannotated parameter(s): sticker (core/general/miq/miq.py:940:0)
 
 pub fn _miq_is_image_attachment(att: &Value) -> bool {
-    let mut ct = { let __v = (att.get("content_type").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.lower();
+    let mut ct = todo!("UNIMPLEMENTED: method `lower` has no rule");
     if ct.startswith("image/") {
         return true;
     }
-    let mut fname = { let __v = (att.get("filename").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.lower();
+    let mut fname = todo!("UNIMPLEMENTED: method `lower` has no rule");
     fname.endswith((".png".to_string(), ".jpg".to_string(), ".jpeg".to_string(), ".gif".to_string(), ".webp".to_string(), ".bmp".to_string()))
 }
 

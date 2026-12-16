@@ -5294,7 +5294,7 @@ impl ChunkedContent {
         if !((self._chunks).as_ref().is_some_and(|__x| __truthy(__x))) {
             return Vec::<u8>::new();
         }
-        self._chunks.pop(0)
+        todo!("UNIMPLEMENTED: method `pop` has no rule")
     }
 }
 

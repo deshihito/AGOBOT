@@ -4833,10 +4833,10 @@ impl FastHtmlEndpointsRemovedTest {
         self.pool_patch = todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)");
         (self.pool_patch).start();
         self.client = Some(serde_json::to_value(&(TestClient(app))).unwrap());
-        self.client.__enter__();
+        todo!("UNIMPLEMENTED: method `__enter__` has no rule");
     }
     pub fn tearDown(&mut self) {
-        self.client.__exit__((), (), ());
+        todo!("UNIMPLEMENTED: method `__exit__` has no rule");
         (self.pool_patch).stop();
         (self.env).stop();
     }
@@ -4846,11 +4846,11 @@ impl FastHtmlEndpointsRemovedTest {
     }
     pub fn test_fast_endpoints_return_404(&mut self) {
         let mut token = format!("{}{}", format!("{}{}", format!("{}{}", "v1.", ("a").repeat(((40)).max(0) as usize)), "."), ("b").repeat(((43)).max(0) as usize));
-        let mut created = self.client.post("/v1/fast");
+        let mut created = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut got = (self.client.get(format!("/v1/fast/{}", token))).clone();
+        let mut got = (todo!("UNIMPLEMENTED: method `get` has no rule")).clone();
         __xlate_assert_eq(__xlate_py_from_json(&(got.get("status_code").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((404)) as i128), self.__base.long_message, None);
-        let mut deleted = self.client.request("DELETE", format!("/v1/fast/{}", token));
+        let mut deleted = todo!("UNIMPLEMENTED: method `request` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_storage_internals_removed(&mut self) {

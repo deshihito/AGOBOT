@@ -1283,7 +1283,7 @@ pub fn _cache_get(user_id: i64) -> Option<String> {
     }
     let (mut name, mut saved_at) = entry.clone().unwrap();
     if __xlate_monotonic() - saved_at > _CACHE_TTL {
-        { let __ga0 = user_id; let __ga1 = (); let mut __g = __global__CACHE().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+        { let __ga0 = user_id; let __ga1 = (); let mut __g = __global__CACHE().lock().unwrap(); __g.remove(&__ga0) };
         return { None };
     }
     Some(name)
@@ -1294,7 +1294,7 @@ pub fn _cache_put(user_id: i64, name: String) {
         if ((__global__CACHE().lock().unwrap().clone()).len() as i64) >= _CACHE_SWEEP_SIZE {
             let mut now = __xlate_monotonic();
             for key in __global__CACHE().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, (_, saved_at)) = __comp_item.clone(); if now - saved_at > _CACHE_TTL { Some(k) } else { None } }).collect::<Vec<_>>().iter().cloned() {
-                { let __ga0 = key; let __ga1 = (); let mut __g = __global__CACHE().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
+                { let __ga0 = key; let __ga1 = (); let mut __g = __global__CACHE().lock().unwrap(); __g.remove(&__ga0) };
             }
         }
         { let __k = user_id; let __v = (name, __xlate_monotonic()); __global__CACHE().lock().unwrap().insert(__k, __v); }

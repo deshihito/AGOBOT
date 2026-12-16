@@ -6278,7 +6278,7 @@ impl WordWolfSession {
             self.last_notice = None;
             (safe_delete(old.clone().unwrap())).await;
         }
-        self.last_notice = Some(serde_json::to_value(&((self.channel.send()).await)).unwrap());
+        self.last_notice = Some(serde_json::to_value(&((todo!("UNIMPLEMENTED: method `send` has no rule")).await)).unwrap());
     }
     pub async fn finish_recruitment<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `finish_recruitment` has unannotated parameter `lobby`")
@@ -6310,7 +6310,7 @@ impl WordWolfSession {
         }
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         if self.game_running {
-            (self.cog.end_game(self.channel, "time_up")).await;
+            (todo!("UNIMPLEMENTED: method `end_game` has no rule")).await;
         }
     }
     pub async fn execute_challenge<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -6428,7 +6428,7 @@ impl CustomWordWolf {
                     let mut __try_ret_3: Option<()> = None;
                     let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_2 = __xlate_catch_future((async || -> Option<()> {
-                        (p.remove_roles(role)).await;
+                        (todo!("UNIMPLEMENTED: method `remove_roles` has no rule")).await;
                         None
                     })()).await;
                     match __try_res_2 {

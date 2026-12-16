@@ -1963,7 +1963,7 @@ impl RuinsGame {
         if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
             return self._end_round("山札が尽きました".to_string());
         }
-        let mut card = self.deck.pop();
+        let mut card = todo!("UNIMPLEMENTED: method `pop` has no rule");
         self.path.push(card.clone());
         let (mut kind, mut value) = { let __seq = &(card); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
         if __xlate_value_compare("==", &kind, &serde_json::to_value(&("treasure")).unwrap()) {

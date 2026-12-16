@@ -6476,7 +6476,7 @@ impl LocalizationTest {
         let mut store = __XlateNamespace::new(vec![("ensure_loaded".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("update".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("get".to_string(), serde_json::Value::Null)]);
         let mut cog = LocalizationCog::new(());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_localization.py:35:8)
-        store.get_attr("update").assert_awaited_once_with(42, crate::core::support::localization::localization::LANGUAGE_SECTION);
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
         __xlate_assert_in(__XlatePyVal::Str(("AGOBOT").to_string()), match &(cog.language_embed("ja".to_string(), { None }).description) { Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }
 }

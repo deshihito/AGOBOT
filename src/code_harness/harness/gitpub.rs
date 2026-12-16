@@ -1743,7 +1743,7 @@ impl GatewayGitBackend {
                         if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
                             let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
                                 let exc: String = __exc.msg.clone();
-                                let mut raw = exc.read().decode("utf-8");
+                                let mut raw = todo!("UNIMPLEMENTED: method `decode` has no rule");
                                 {
                                     __xlate_install_exc_hook();
                                     let mut __try_ret_11: Option<(i64, Value)> = None;

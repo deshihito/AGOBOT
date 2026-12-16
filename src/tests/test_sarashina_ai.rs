@@ -5909,7 +5909,7 @@ impl FakeHttp {
         if !((self.responses).as_ref().is_some_and(|__x| __truthy(__x))) {
             __xlate_raise("AssertionError", format!("{}", "想定より多いリクエストが発生しました"));
         }
-        self.responses.pop(0)
+        todo!("UNIMPLEMENTED: method `pop` has no rule")
     }
     pub fn client_session(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> FakeSession {
         FakeSession::new(serde_json::to_value(&(self)).unwrap())

@@ -705,7 +705,7 @@ impl ServerAssistCog {
     }
     pub async fn cog_unload(&self) {
         for task in self._feature_tasks.iter().cloned() {
-            task.cancel();
+            todo!("UNIMPLEMENTED: method `cancel` has no rule");
         }
         for (key, module) in self.modules.as_object().unwrap().iter() {
             let mut hook = module.get("shutdown").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());

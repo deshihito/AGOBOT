@@ -973,7 +973,7 @@ impl BotStatusCog {
     pub fn cog_unload(&self) {
         self.publish_loop.cancel();
         if self._initial_task.is_some() {
-            self._initial_task.cancel();
+            todo!("UNIMPLEMENTED: method `cancel` has no rule");
         }
     }
     pub async fn _publish_initial(&self) {

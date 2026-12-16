@@ -2850,7 +2850,7 @@ impl MusicPanelCleanupTest {
         let mut cog = _panel_cog(Vec::<String>::new());
         let mut foreign = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(123)).unwrap())]))).unwrap()), ("delete".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         (cog._delete_superseded_panel(Some(foreign))).await;
-        foreign.get_attr("delete").assert_not_called();
+        todo!("UNIMPLEMENTED: method `assert_not_called` has no rule");
     }
     pub async fn test_delete_helper_noops(&mut self) {
         let mut cog = _panel_cog(Vec::<String>::new());

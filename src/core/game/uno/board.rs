@@ -2247,7 +2247,7 @@ pub fn render_board(top_card: String, active_color: Option<String>, players: Vec
     d = __XlateImageDraw { img: (img).clone() };
     _centered(d, ((_s(((pile_x) as f64) + __truediv(((card_w) as f64), 2.0))) as f64), ((_s(((card_y + card_h + 24) as f64))) as f64), "場のカード".to_string(), _font(_s(20.0), false), FG);
     _draw_players(d, img, players, current_idx);
-    let mut out = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)").convert("RGB");
+    let mut out = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut buf = __XlateBytesIO::new(Vec::new());
     out.save(buf);
     buf.getvalue()
@@ -2321,7 +2321,7 @@ pub fn render_hand(cards: Vec<String>, mut playable: Option<HashSet<String>>) ->
         let mut y = pad + title_h + row * (card_h + gap);
         draw_card(img, x, y, card_w, card_h, card, false, !playable.contains(&card));
     }
-    let mut out = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)").convert("RGB");
+    let mut out = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut buf = __XlateBytesIO::new(Vec::new());
     out.save(buf);
     buf.getvalue()

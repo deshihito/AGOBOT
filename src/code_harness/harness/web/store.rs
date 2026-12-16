@@ -526,16 +526,16 @@ impl Store {
         __this._lock = Some(serde_json::to_value(&(__import__("threading").Lock())).unwrap());
         __this.conn = Some(serde_json::to_value(&(sqlite3.connect(__this.db_path.to_string_lossy().into_owned()))).unwrap());
         __this.conn.row_factory = sqlite3.Row;
-        __this.conn.executescript(SCHEMA);
-        let mut proj_cols = __this.conn.execute("PRAGMA table_info(projects)").into_iter().map(|r| r[((1) as i64) as usize]).collect::<std::collections::HashSet<_>>();
+        todo!("UNIMPLEMENTED: method `executescript` has no rule");
+        let mut proj_cols = todo!("UNIMPLEMENTED: method `execute` has no rule").into_iter().map(|r| r[((1) as i64) as usize]).collect::<std::collections::HashSet<_>>();
         if !proj_cols.contains(&"github_repos") {
-            __this.conn.execute("ALTER TABLE projects ADD COLUMN github_repos TEXT");
+            todo!("UNIMPLEMENTED: method `execute` has no rule");
         }
-        let mut job_cols = __this.conn.execute("PRAGMA table_info(jobs)").into_iter().map(|r| r[((1) as i64) as usize]).collect::<std::collections::HashSet<_>>();
+        let mut job_cols = todo!("UNIMPLEMENTED: method `execute` has no rule").into_iter().map(|r| r[((1) as i64) as usize]).collect::<std::collections::HashSet<_>>();
         if !job_cols.contains(&"pr_urls") {
-            __this.conn.execute("ALTER TABLE jobs ADD COLUMN pr_urls TEXT");
+            todo!("UNIMPLEMENTED: method `execute` has no rule");
         }
-        __this.conn.commit();
+        todo!("UNIMPLEMENTED: method `commit` has no rule");
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;

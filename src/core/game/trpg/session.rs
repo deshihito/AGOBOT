@@ -2124,7 +2124,7 @@ impl TrpgSession {
                 }
                 if __truthy(&(__get(&delta, "remove"))) {
                     if __xlate_value_compare("in", &serde_json::to_value(&(item)).unwrap(), &(character.clone().unwrap()).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()) {
-                        (character.clone().unwrap()).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().remove(item);
+                        todo!("UNIMPLEMENTED: method `remove` has no rule");
                         applied.push(format!("{} は {} を失った", __str_of(&(character.clone().unwrap()).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), item));
                     }
                 } else if __xlate_value_compare("not-in", &serde_json::to_value(&(item)).unwrap(), &(character.clone().unwrap()).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()) {

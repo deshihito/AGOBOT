@@ -6913,7 +6913,7 @@ impl PanelTest {
         crate::core::support::guild_settings::set_store(Some(GuildSettings::new(self.kv)));
     }
     pub fn tearDown(&mut self) {
-        self._guild_settings.set_store(self._old_store);
+        todo!("UNIMPLEMENTED: method `set_store` has no rule");
     }
     pub fn make_view(&mut self, overrides: HashMap<String, Value>) -> crate::core::support::commentgacha::CommentGachaSettingsView {
         // UNIMPLEMENTED: project import `core.support.commentgacha` has unresolved symbol(s): CommentGachaSettingsView (tests/test_commentgacha_settings.py:310:8)
@@ -6958,7 +6958,7 @@ impl PanelTest {
         let mut interaction = self.make_interaction();
         interaction.get_attr("user").get("guild_permissions").cloned().unwrap_or(serde_json::Value::Null).manage_guild = serde_json::to_value(&(false)).unwrap();
         (view._toggle(interaction)).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_from_json(&(self.kv.remote)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
 }

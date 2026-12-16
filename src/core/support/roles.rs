@@ -3086,9 +3086,9 @@ impl RoleSupportMixin {
                 let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_9 = __xlate_catch_future((async || -> Option<(i64, i64, Value)> {
                     if adding {
-                        (member.add_roles(role)).await;
+                        (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
                     } else {
-                        (member.remove_roles(role)).await;
+                        (todo!("UNIMPLEMENTED: method `remove_roles` has no rule")).await;
                     }
                     affected += 1;
                     None

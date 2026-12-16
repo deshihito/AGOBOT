@@ -4069,7 +4069,7 @@ impl UnoGame {
             if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
                 let mut top_card: Value = serde_json::Value::Null;
                 if __len((self.discard_pile).as_ref().expect("object of type 'NoneType' has no len()")) > 1 {
-                    top_card = self.discard_pile.pop();
+                    top_card = todo!("UNIMPLEMENTED: method `pop` has no rule");
                     self.deck = Some(((self.discard_pile).as_ref().expect("NoneType has no attribute 'copy'")).clone());
                     self.discard_pile = Some(serde_json::to_value(&(vec![top_card])).unwrap());
                     __xlate_rand_shuffle(&mut self.deck);
@@ -4078,10 +4078,10 @@ impl UnoGame {
                 }
             }
             if (self.deck).as_ref().is_some_and(|__x| __truthy(__x)) {
-                drawn.push(self.deck.pop());
+                drawn.push(todo!("UNIMPLEMENTED: method `pop` has no rule"));
             }
         }
-        (self.hands).get((player_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", player_id))).clone().extend(drawn);
+        todo!("UNIMPLEMENTED: method `extend` has no rule");
         { let __src: Vec<Value> = (drawn); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<Vec<String>>() }
     }
     pub fn get_playable_cards<__T0>(&mut self, __arg0: __T0) {
@@ -4340,7 +4340,7 @@ impl Uno {
                 body.push_str(&format!("{}{}", "\n\n## 他のプレイヤーの残り手札\n", remains.join("\n")));
             }
             if __xlate_value_compare("is-not", &game.get("active_view").cloned().unwrap_or(serde_json::Value::Null), &{ let _ = (()); serde_json::Value::Null }) {
-                game.get("active_view").cloned().unwrap_or(serde_json::Value::Null).stop();
+                todo!("UNIMPLEMENTED: method `stop` has no rule");
                 game.active_view = { let _ = (()); serde_json::Value::Null };
             }
             if __truthy(&(game.get("active_panel_message").cloned().unwrap_or(serde_json::Value::Null))) {
@@ -4349,7 +4349,7 @@ impl Uno {
                     let mut __try_ret_12: Option<()> = None;
                     let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_11 = __xlate_catch_future((async || -> Option<()> {
-                        (game.get("active_panel_message").cloned().unwrap_or(serde_json::Value::Null).delete()).await;
+                        (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
                         None
                     })()).await;
                     match __try_res_11 {

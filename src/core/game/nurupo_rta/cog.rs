@@ -2425,7 +2425,7 @@ impl PendingNurupo {
         __this
     }
     pub fn _prune(&mut self, queue: __XlateDeque<Value>, now: __XlateDatetime) {
-        while (!(queue).is_empty() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Value\")) is unsupported").total_seconds() > self.window) {
+        while (!(queue).is_empty() && todo!("UNIMPLEMENTED: method `total_seconds` has no rule") > self.window) {
             (queue).popleft();
         }
     }

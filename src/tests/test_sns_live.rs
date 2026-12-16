@@ -6446,7 +6446,7 @@ pub const UPLOAD_ENTRY: &str = "\n  <entry>\n    <yt:videoId>upload12345</yt:vid
 pub const LIVE_ENTRY: &str = "\n  <entry>\n    <yt:videoId>live1234567</yt:videoId>\n    <title>ライブ配信タイトル</title>\n    <link rel=\"alternate\" href=\"https://www.youtube.com/watch?v=live1234567\"/>\n    <published>2026-11-05T11:00:00+00:00</published>\n    <media:group>\n      <media:thumbnail url=\"https://i.ytimg.com/vi/live1234567/hqdefault_live.jpg\" width=\"480\" height=\"360\"/>\n      <media:community>\n        <media:statistics views=\"3\"/>\n      </media:community>\n    </media:group>\n  </entry>\n";
 
 pub fn feed(entries: Vec<String>) -> Vec<u8> {
-    FEED_TEMPLATE.format().as_bytes().to_vec()
+    todo!("UNIMPLEMENTED: method `format` has no rule").as_bytes().to_vec()
 }
 
 pub struct ParseYoutubeLiveTest {

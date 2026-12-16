@@ -5995,12 +5995,12 @@ impl MusicActivityApiTest {
     pub fn setUpClass() {
         *MusicActivityApiTest::__classvar_loop().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null });
         *MusicActivityApiTest::__classvar_loop_thread().lock().unwrap() = Some(serde_json::to_value(&(threading.Thread())).unwrap());
-        MusicActivityApiTest::__classvar_loop_thread().lock().unwrap().clone().start();
+        todo!("UNIMPLEMENTED: method `start` has no rule");
     }
     pub fn tearDownClass() {
-        MusicActivityApiTest::__classvar_loop().lock().unwrap().clone().call_soon_threadsafe((MusicActivityApiTest::__classvar_loop().lock().unwrap().clone()).as_ref().and_then(|__v| __v.get("stop")).cloned().unwrap_or(serde_json::Value::Null));
-        MusicActivityApiTest::__classvar_loop_thread().lock().unwrap().clone().join();
-        MusicActivityApiTest::__classvar_loop().lock().unwrap().clone().close();
+        todo!("UNIMPLEMENTED: method `call_soon_threadsafe` has no rule");
+        todo!("UNIMPLEMENTED: method `join` has no rule");
+        todo!("UNIMPLEMENTED: method `close` has no rule");
     }
     pub fn setUp(&mut self) {
         let mut channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(MusicActivityApiTest::channel_id)).unwrap())]);
@@ -6037,7 +6037,7 @@ impl MusicActivityApiTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_unsigned_or_wrong_path_requests_are_rejected(&mut self) {
-        let mut response = self.client.post("/internal/activity/music-state");
+        let mut response = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         response = self.post_signed(&((self.valid_payload()).clone()), { None }, "/internal/coder/run".to_string(), Some("/internal/activity/music-state".to_string()));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

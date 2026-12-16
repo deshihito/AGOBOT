@@ -9228,8 +9228,8 @@ impl TradeModalFiniteTest {
                     __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((args).iter().map(|__pyv_287| __xlate_py_from_json((__pyv_287))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((MARKET_INVALID_AMOUNT).to_string()), self.__base.long_message, None);
                     __xlate_assert_true(__xlate_py_method(__XlatePyVal::Dict((kwargs).iter().map(|(__pyk_292, __pyv_293)| (__XlatePyVal::Str((__pyk_292).to_string()), __xlate_py_from_json((__pyv_293)))).collect()), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
                     __xlate_assert_false(__XlatePyVal::Bool((interaction.response.deferred)), self.__base.long_message, None);
-                    cog.get_attr("execute_buy").assert_not_called();
-                    cog.get_attr("execute_sell").assert_not_called();
+                    todo!("UNIMPLEMENTED: method `assert_not_called` has no rule");
+                    todo!("UNIMPLEMENTED: method `assert_not_called` has no rule");
                 });
                 if let Err((__kind, __msg)) = __ut_res_268 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_269, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
             }
@@ -9239,7 +9239,7 @@ impl TradeModalFiniteTest {
         let (mut modal, mut cog) = self._modal("buy".to_string(), "100".to_string());
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
-        cog.get_attr("execute_buy").assert_called_once_with(1, 100);
+        todo!("UNIMPLEMENTED: method `assert_called_once_with` has no rule");
     }
 }
 

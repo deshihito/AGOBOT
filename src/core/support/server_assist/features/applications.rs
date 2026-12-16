@@ -3313,21 +3313,21 @@ pub fn _can_review(interaction: __XlateNamespace) -> bool {
 
 pub async fn handle_review(cog: &Value, interaction: __XlateNamespace, action: String) {
     if !(_can_review(interaction)) {
-        { let _ = (interaction.get_attr("response").send_message("応募の判定には「サーバーの管理」権限が必要です。")).await; return; }
+        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
     }
     let mut message = interaction.attrs.iter().find(|(k, _)| k == "message").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());
     if __xlate_value_compare("is", &message, &{ let _ = (()); serde_json::Value::Null }) {
-        { let _ = (interaction.get_attr("response").send_message("応募メッセージを取得できませんでした。")).await; return; }
+        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
     }
     let mut status = (__get(&serde_json::Value::Object(vec![(("accept").to_string(), serde_json::to_value(&("accepted")).unwrap()), (("deny").to_string(), serde_json::to_value(&("denied")).unwrap()), (("hold").to_string(), serde_json::to_value(&("on_hold")).unwrap())].into_iter().collect()), &action)).clone();
     if __xlate_value_compare("is", &status, &{ let _ = (()); serde_json::Value::Null }) {
-        { let _ = (interaction.get_attr("response").send_message("不明な操作です。")).await; return; }
+        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
     }
-    (interaction.get_attr("response").defer()).await;
+    (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/applications.py:276:4)
     (_notify_applicant(cog, interaction, &(message), entry)).await;
     if (already && edited) {
-        { let _ = (interaction.get_attr("followup").send("この応募はすでに判定済みです。表示を更新しました。")).await; return; }
+        { let _ = (todo!("UNIMPLEMENTED: method `send` has no rule")).await; return; }
     }
 }
 

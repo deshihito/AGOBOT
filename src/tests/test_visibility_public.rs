@@ -7295,7 +7295,7 @@ impl GameRankingVisibilityTest {
         // UNIMPLEMENTED: function `followup_send` has unannotated parameter(s): content (tests/test_visibility_public.py:61:8)
         interaction.get_attr("followup").send = serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap();
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_visibility_public.py:66:8)
-        interaction.get_attr("response").get("defer").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_ne(__xlate_py_method(__xlate_py_from_json(&(sent)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), __XlatePyVal::Bool((true)), self.__base.long_message, None);
     }
@@ -7361,7 +7361,7 @@ impl MusicQueueVisibilityTest {
         mixin.build_queue_embed = |guild_id| __XlateEmbed::new(Some("queue".to_string()), None, None, None, None);
         let (mut interaction, mut sent) = fake_interaction();
         (mixin._queue_impl(interaction)).await;
-        __xlate_assert_in(__XlatePyVal::Str(("queue").to_string()), __XlatePyVal::Str((format!("{}", (sent).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().to_components())).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("queue").to_string()), __XlatePyVal::Str((format!("{}", todo!("UNIMPLEMENTED: method `to_components` has no rule"))).to_string()), self.__base.long_message, None);
         __xlate_assert_ne(__xlate_py_method(__xlate_py_from_json(&(sent)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), __XlatePyVal::Bool((true)), self.__base.long_message, None);
     }
 }

@@ -2875,7 +2875,7 @@ pub fn __global__BASE_CACHE() -> &'static std::sync::Mutex<()> {
 
 pub fn _wood_base() -> __XlateImage {
     if { let _ = (__global__BASE_CACHE().lock().unwrap().clone()); false } {
-        return __global__BASE_CACHE().lock().unwrap().clone().copy();
+        return todo!("UNIMPLEMENTED: method `copy` has no rule");
     }
     let mut img = __XlateImage::new("RGB", (IMG_SIZE), (IMG_SIZE), __XlatePilColor::Tuple(vec![(238), (198), (130)]));
     let mut overlay = __XlateImage::new("RGBA", (IMG_SIZE), (IMG_SIZE), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
@@ -2889,7 +2889,7 @@ pub fn _wood_base() -> __XlateImage {
     for seam in (160..IMG_SIZE).step_by(160 as usize) {
         todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     }
-    img = todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)").convert("RGB");
+    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut draw = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     (draw).rectangle((4), (4), (IMG_SIZE - 5), (IMG_SIZE - 5), None, Some(__XlatePilColor::Tuple(vec![(96), (62), (20)])), (3));
     *__global__BASE_CACHE().lock().unwrap() = img;

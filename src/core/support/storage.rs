@@ -2638,7 +2638,7 @@ impl KVStore {
     }
     pub async fn _upsert_remote(&self, key: String, value: &Value) {
         let mut row = self._row(key, value);
-        (self._run(|| self.client.table(TABLE).upsert(row))).await;
+        (self._run(|| todo!("UNIMPLEMENTED: method `upsert` has no rule"))).await;
     }
     pub async fn _fetch_remote(&self, r#match: Option<Value>) -> Value {
         let mut result: Value = serde_json::Value::Object(vec![].into_iter().collect());
@@ -2648,7 +2648,7 @@ impl KVStore {
             let mut response = (self._run(build)).await;
             let mut rows = { let __v = (getattr(response, "data", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned().collect::<Vec<_>>();
             for row in rows.iter().cloned() {
-                result[format!("{}", __xlate_str_index(&row, "key" as i64))] = serde_json::to_value(&(row.get("value"))).unwrap();
+                result[format!("{}", __xlate_str_index(&row, "key" as i64))] = { let _ = (todo!("UNIMPLEMENTED: method `get` has no rule")); serde_json::Value::Null };
             }
             if ((rows).len() as i64) < PAGE_SIZE {
                 break;
@@ -2710,7 +2710,7 @@ impl KVStore {
         result
     }
     pub async fn _delete_remote(&self, key: String) {
-        (self._run(|| self.client.table(TABLE).delete().eq("namespace", self.namespace).eq("key", key))).await;
+        (self._run(|| todo!("UNIMPLEMENTED: method `eq` has no rule"))).await;
     }
     pub fn _lock_for_key(&mut self, key: String) -> Lock {
         let mut lock = self._locks.get(&key).cloned();
@@ -2739,7 +2739,7 @@ impl KVStore {
         if (!(__truthy(&(self._pending))) || !(self.remote_enabled())) {
             return;
         }
-        if (self._retry_task.is_some() && !(self._retry_task.done())) {
+        if (self._retry_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
             return;
         }
         self._retry_task = Some(self._spawn({ let _ = (self._retry_loop()); None }));
@@ -2979,7 +2979,7 @@ impl KVStore {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (response) escape into enclosing scope (core/support/storage.py:497:12)
             self._remote_recovered("読み込み".to_string());
             let mut rows = { let __v = (getattr(response, "data", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned().collect::<Vec<_>>();
-            return if !(rows).is_empty() { __xlate_index(&(rows), 0 as i64).get("value") } else { () };
+            return if !(rows).is_empty() { todo!("UNIMPLEMENTED: method `get` has no rule") } else { () };
         }
         if self.remote_enabled() {
             let mut snapshot = (__get(&self._pending, &key)).clone();

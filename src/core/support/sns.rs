@@ -4246,14 +4246,14 @@ pub fn parse_fx_statuses(payload: &Value, username: String) -> Vec<SnsItem> {
         if !(!(post_id).is_empty()) {
             continue;
         }
-        let mut published = ();
+        let mut published: Option<String> = None;
         let mut stamp = (__get(&row, "created_timestamp")).clone();
         if (((stamp.is_boolean() || stamp.is_i64() || stamp.is_u64()) || stamp.is_f64()) && !((stamp.is_boolean()))) {
-            published = datetime.fromtimestamp(stamp).isoformat();
+            published = Some(datetime.fromtimestamp(stamp).isoformat());
         } else if ({ let __v = &(__get(&row, "created_at")); (__v.is_string()) }) {
-            published = (row).get("created_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at"))).clone();
+            published = Some(__str_of(&((row).get("created_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "created_at"))).clone())));
         }
-        items.push(SnsItem::new(post_id, __str_of(&{ let __v = (__get(&row, "text")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), __str_of(&{ let __v = (__get(&row, "url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://x.com/{}/status/{}", username, post_id))).unwrap() } }), screen, { let _ = (published); None }, { None }, false, _fx_count(&(row), "views".to_string()), _fx_count(&(row), "likes".to_string()), _fx_count(&(row), "reposts".to_string()), _fx_media(&(row))));
+        items.push(SnsItem::new(post_id, __str_of(&{ let __v = (__get(&row, "text")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), __str_of(&{ let __v = (__get(&row, "url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://x.com/{}/status/{}", username, post_id))).unwrap() } }), screen, published, { None }, false, _fx_count(&(row), "views".to_string()), _fx_count(&(row), "likes".to_string()), _fx_count(&(row), "reposts".to_string()), _fx_media(&(row))));
     }
     items
 }
@@ -4399,7 +4399,7 @@ impl SnsFetcher {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
                             let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                payload = { let _ = (()); None };
+                                payload = None;
                                 None
                             }));
                             match __h_res_12 {
@@ -4601,7 +4601,7 @@ impl SnsNotifyMessage {
         if (stamp).as_ref().is_some_and(|__x| (*__x != 0)) {
             header += format!("\n-# <t:{}:R>", stamp.unwrap());
         }
-        children.push((todo!("UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable")).into_item());
+        children.push(todo!("UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable"));
         if __xlate_value_compare("in", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&(("youtube".to_string(), "github".to_string(), "rss".to_string()))).unwrap()) {
             let mut title = __XlateOrStr::__xlate_or_str((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).clone(), || ("(タイトルなし)").to_string());
             children.push((__XlateTextDisplay::new(format!("**{}**", title), None)).into_item());
@@ -4611,7 +4611,7 @@ impl SnsNotifyMessage {
         } else {
             children.push((__XlateTextDisplay::new(__xlate_slice_str(&{ let __v = (item.title).clone(); if !(__v).is_empty() { __v } else { "(本文なし)".to_string() } }, None, Some(1500 as i64), None), None)).into_item());
             if !(item.media).is_empty() {
-                children.push((todo!("UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable")).into_item());
+                children.push(todo!("UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable"));
             }
             let mut metrics = sns_metrics_text(item);
             if (metrics).as_ref().is_some_and(|__x| !__x.is_empty()) {

@@ -7202,7 +7202,7 @@ impl PollTest {
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (modal.on_submit(interaction)).await;
         (guild.channel.send).assert_awaited_once();
-        interaction.get_attr("response").get("defer").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut saved = ((crate::core::support::server_assist::features::polls::_cache_data()).await).get("500").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "500"))).clone();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(saved)), __XlatePyVal::Str(("question").to_string())), __XlatePyVal::Str(("何がいい？").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(saved)), __XlatePyVal::Str(("options").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Str(("ラーメン").to_string()), __XlatePyVal::Str(("カレー").to_string())]), self.__base.long_message, None);
@@ -7218,7 +7218,7 @@ impl PollTest {
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_polls.py:142:8)
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (modal.on_submit(interaction)).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         (guild.channel.send).assert_not_awaited();
     }
     pub async fn test_single_vote_toggles_and_moves(&mut self) {
@@ -7254,7 +7254,7 @@ impl PollTest {
         (crate::core::support::server_assist::features::polls::_put_entry(500, &(entry(HashMap::from([("status".to_string(), serde_json::Value::String(("closed").to_string()))]))))).await;
         let mut interaction = __XlateNamespace::new(vec![("message".to_string(), serde_json::to_value(&(FakeMessage::new(500))).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(2, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::polls::handle_vote({ let _ = (()); &serde_json::Value::Null }, interaction, vec!["0".to_string()])).await;
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&((crate::core::support::server_assist::features::polls::_cache_data()).await)), __XlatePyVal::Str(("500").to_string())), __XlatePyVal::Str(("votes").to_string())), __XlatePyVal::List(vec![__XlatePyVal::List(vec![]), __XlatePyVal::List(vec![])]), self.__base.long_message, None);
     }
     pub async fn test_close_allowed_for_author_or_manager_only(&mut self) {
@@ -7265,7 +7265,7 @@ impl PollTest {
         (crate::core::support::server_assist::features::polls::_put_entry(501, &(entry(HashMap::new())))).await;
         let mut stranger = __XlateNamespace::new(vec![("message".to_string(), serde_json::to_value(&(FakeMessage::new(501))).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(2, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::polls::handle_close({ let _ = (()); &serde_json::Value::Null }, stranger)).await;
-        stranger.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&((crate::core::support::server_assist::features::polls::_cache_data()).await)), __XlatePyVal::Str(("501").to_string())), __XlatePyVal::Str(("status").to_string())), __XlatePyVal::Str(("open").to_string()), self.__base.long_message, None);
         let mut manager = FakeUser::new(3, "あおい".to_string());
         manager.guild_permissions = __XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]);
@@ -7280,7 +7280,7 @@ impl PollTest {
         let mut interaction = __XlateNamespace::new(vec![("message".to_string(), serde_json::to_value(&(message)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::polls::handle_close({ let _ = (()); &serde_json::Value::Null }, interaction)).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&((crate::core::support::server_assist::features::polls::_cache_data()).await)), __XlatePyVal::Str(("500").to_string())), __XlatePyVal::Str(("status").to_string())), __XlatePyVal::Str(("closed").to_string()), self.__base.long_message, None);
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         (crate::core::support::server_assist::features::polls::handle_close({ let _ = (()); &serde_json::Value::Null }, interaction)).await;
         __xlate_assert_eq(__XlatePyVal::Int((((message.edit).await_count())) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
@@ -7290,7 +7290,7 @@ impl PollTest {
         let mut interaction = __XlateNamespace::new(vec![("message".to_string(), serde_json::to_value(&(FakeMessage::new(500))).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(2, "あおい".to_string()))).unwrap()), ("data".to_string(), serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("0").to_string())]))).unwrap())].into_iter().collect())), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::polls::handle_vote({ let _ = (()); &serde_json::Value::Null }, interaction, vec!["0".to_string()])).await;
         (crate::core::support::server_assist::features::polls::handle_vote({ let _ = (()); &serde_json::Value::Null }, interaction, vec!["1".to_string()])).await;
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&((crate::core::support::server_assist::features::polls::_cache_data()).await)), __XlatePyVal::Str(("500").to_string())), __XlatePyVal::Str(("votes").to_string())), __XlatePyVal::List(vec![__XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128)]), __XlatePyVal::List(vec![])]), self.__base.long_message, None);
     }
     pub async fn test_refresh_repaints_without_changing_votes(&mut self) {
@@ -7309,7 +7309,7 @@ impl PollTest {
         (crate::core::support::server_assist::features::polls::handle_refresh({ let _ = (()); &serde_json::Value::Null }, interaction)).await;
         (crate::core::support::server_assist::features::polls::handle_refresh({ let _ = (()); &serde_json::Value::Null }, interaction)).await;
         __xlate_assert_eq(__XlatePyVal::Int((((message.edit).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_settings_view_controls_and_panel_send(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::polls::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap())]))).await;
@@ -7327,8 +7327,8 @@ impl PollTest {
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         (guild.channel.send).assert_awaited_once();
-        interaction.get_attr("response").get("defer").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
-        interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub fn test_register_views(&mut self) {
         let mut add_view = __XlateMock::new("MagicMock");

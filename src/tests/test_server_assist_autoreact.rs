@@ -7236,7 +7236,7 @@ impl AutoReactTest {
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(FakeGuild::new())).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1, false))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (modal.on_submit(interaction)).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::autoreact::settings(1))), __XlatePyVal::Str(("emojis").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Str(("👍").to_string()), __XlatePyVal::Str(("🎉").to_string())]), self.__base.long_message, None);
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_settings_view_controls(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
@@ -7251,7 +7251,7 @@ impl AutoReactTest {
         let mut emoji_button = view.children.into_iter().filter(|item| getattr(item, "label", ()) == "リアクションを設定").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(FakeUser::new(1, false))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (emoji_button.callback(interaction)).await;
-        interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_pending_task_cap_and_shutdown(&mut self) {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup setattr on a non-mock target is unsupported");

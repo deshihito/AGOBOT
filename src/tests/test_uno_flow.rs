@@ -5270,7 +5270,7 @@ impl UnoFlowTest {
     }
     pub async fn select(&mut self, game: crate::core::game::uno::cog::UnoGame, member: crate::tests::game_fakes::FakeMember, value: String) -> crate::tests::game_fakes::FakeInteraction {
         let mut view = game.active_view;
-        let mut select = view.walk_children().into_iter().filter(|s| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && s.options.into_iter().any(|o| o.value == value))).map(|s| s).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut select = todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().filter(|s| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && s.options.into_iter().any(|o| o.value == value))).map(|s| s).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut inter = FakeInteraction::new(member, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (choose(select, value, inter)).await;
         inter
@@ -5299,7 +5299,7 @@ impl UnoFlowTest {
         let mut wild_view = game.active_view;
         __xlate_assert_is_instance(match &(wild_view) { Some(__pyv_5) => __xlate_py_from_json((__pyv_5)), None => __XlatePyVal::Null }, &["WildColorView"], false, self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((wild_view).as_ref().and_then(|__v| __v.get("timeout")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Float((crate::core::game::uno::cog::COLOR_TIMEOUT)), self.__base.long_message, None);
-        (wild_view.on_timeout()).await;
+        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
         __xlate_assert_eq(match &(game.current_color) { Some(__pyv_7) => __xlate_py_from_json((__pyv_7)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("緑").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.current(game))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_is_instance(match &(game.active_view) { Some(__pyv_9) => __xlate_py_from_json((__pyv_9)), None => __XlatePyVal::Null }, &["GameControlView"], false, self.__base.long_message, None);
@@ -5314,14 +5314,14 @@ impl UnoFlowTest {
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
         let mut first = game.active_view;
         __xlate_assert_eq(__xlate_py_from_json(&((first).as_ref().and_then(|__v| __v.get("timeout")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Float((crate::core::game::uno::cog::TURN_TIMEOUT)), self.__base.long_message, None);
-        (first.on_timeout()).await;
+        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(game.hands)), __XlatePyVal::Int(((1)) as i128))]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.current(game))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        (first.on_timeout()).await;
+        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
         __xlate_assert_eq(__xlate_py_from_json(&(self.current(game))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        (game.active_view.on_timeout()).await;
+        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
         __xlate_assert_in(match &(self.channel.id) { Some(__pyv_13) => __xlate_py_from_json((__pyv_13)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
-        (game.active_view.on_timeout()).await;
+        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
         __xlate_assert_not_in(match &(self.channel.id) { Some(__pyv_15) => __xlate_py_from_json((__pyv_15)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -5330,15 +5330,15 @@ impl UnoFlowTest {
         game.pending_draw_count = 4;
         game.active_plus_type = Some(serde_json::Value::String(("+2").to_string()));
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
-        (game.active_view.on_timeout()).await;
+        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(game.hands)), __XlatePyVal::Int(((1)) as i128))]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.pending_draw_count)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
     }
     pub async fn test_manual_move_resets_idle_counter(&mut self) {
         let mut game = self.new_game(vec![vec!["赤の1".to_string(), "赤の2".to_string()], vec!["赤の3".to_string(), "赤の4".to_string()], vec!["赤の6".to_string(), "赤の7".to_string()]], "赤の5".to_string());
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
-        (game.active_view.on_timeout()).await;
-        (game.active_view.on_timeout()).await;
+        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
+        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
         __xlate_assert_eq(__XlatePyVal::Int(((game.timeout_streak)) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         (self.select(game, __xlate_index(&(self.players), 2 as i64), "赤の6".to_string())).await;
         __xlate_assert_eq(__XlatePyVal::Int(((game.timeout_streak)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -5389,7 +5389,7 @@ impl UnoFlowTest {
     pub async fn test_duplicate_cards_are_merged(&mut self) {
         let mut game = self.new_game(vec![{ let __seq = (vec!["赤の1".to_string()]); let __n = ((30)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }, vec!["赤の3".to_string()], vec!["青の1".to_string()]], "赤の5".to_string());
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
-        let mut selects = game.active_view.walk_children().into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
+        let mut selects = todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         (self.select(game, __xlate_index(&(self.players), 0 as i64), "赤の1".to_string())).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(game.hands)), __XlatePyVal::Int(((1)) as i128))]), __XlatePyVal::Int(((29)) as i128), self.__base.long_message, None);

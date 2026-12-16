@@ -1475,7 +1475,7 @@ pub fn _record_dt(record: &Value) -> Option<__XlateDatetime> {
         return if dt.tzinfo { dt } else { dt.replace() };
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return if __truthy(&(raw.get("tzinfo").cloned().unwrap_or(serde_json::Value::Null))) { raw } else { raw.replace() };
+        return if __truthy(&(raw.get("tzinfo").cloned().unwrap_or(serde_json::Value::Null))) { raw } else { todo!("UNIMPLEMENTED: method `replace` has no rule") };
     }
     { None }
 }

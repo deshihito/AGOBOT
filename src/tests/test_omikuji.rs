@@ -6896,7 +6896,7 @@ impl RenderTest {
     pub fn test_longest_items_do_not_reach_footer(&mut self) {
         let mut pools = (crate::core::general::omikuji::fortunes::__data_ITEM_FORTUNES()).get("大凶").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶"))).clone();
         let mut fortune = crate::core::general::omikuji::fortunes::Fortune::new(23, "大凶".to_string(), __xlate_index(&((crate::core::general::omikuji::fortunes::__data_WAKA()).get("大凶").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶"))).clone()), 0 as i64), __xlate_index(&((crate::core::general::omikuji::fortunes::__data_SUMMARIES()).get("大凶").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶"))).clone()), 0 as i64), crate::core::general::omikuji::fortunes::__data_ITEMS().iter().cloned().map(|name| (name.clone(), { let __kf = |__xlate_elem: String| ((__xlate_elem).chars().count() as i64); (pools).get((name).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name))).clone().iter().cloned().map(|__x| (__kf(__x.clone()), __x)).reduce(|__a, __b| if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).map(|__p| __p.1).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) })).collect::<Vec<_>>(), "normal".to_string());
-        let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
+        let mut img = todo!("UNIMPLEMENTED: method `convert` has no rule");
         // UNIMPLEMENTED: function `is_ink` has unannotated parameter(s): px (tests/test_omikuji.py:229:8)
         let mut invaded = { let mut __out: Vec<_> = Vec::new(); for y in (1898..1932).collect::<Vec<i64>>().iter() { for x in (50..130).collect::<Vec<i64>>().iter() { if is_ink(img.getpixel(((*x), (*y)))) { __out.push(((*x), (*y))); }}} __out };
         __xlate_assert_eq(__XlatePyVal::List((invaded).iter().map(|__pyv_152| { let __pyt_153 = (__pyv_152); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_153.0)) as i128), __XlatePyVal::Int((*(&__pyt_153.1)) as i128)]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
@@ -7415,7 +7415,7 @@ impl RenderFormatTest {
                 let __ut_label_266 = vec![format!("format={}", __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string()))), format!("rank={}", __xlate_py_repr(&__XlatePyVal::Str((rank).to_string())))].join(", ");
                 let __ut_res_265 = __xlate_catch(|| {
                     __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Bytes((data).clone())]), __XlatePyVal::Int(((10000)) as i128), "greater", self.__base.long_message, None);
-                    let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
+                    let mut img = todo!("UNIMPLEMENTED: method `convert` has no rule");
                     todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
                     todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
                 });

@@ -2929,8 +2929,8 @@ pub fn _lottery_embed(cog: CirculationCog, user_id: i64, image: bool) -> __Xlate
         let mut lines = vec![];
         for row in { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             if __truthy(&(row.get("value").cloned().unwrap_or(serde_json::Value::Null))) {
-                lines.push(format!("・{} — **{}**（{}）", __str_of(&row.get("label").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&row.get("value").cloned().unwrap_or(serde_json::Value::Null)), row.get("sub").cloned().unwrap_or(serde_json::Value::Null).replace(" ", "")));
-            } else if row.get("label").cloned().unwrap_or(serde_json::Value::Null).startswith("国庫") {
+                lines.push(format!("・{} — **{}**（{}）", __str_of(&row.get("label").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&row.get("value").cloned().unwrap_or(serde_json::Value::Null)), todo!("UNIMPLEMENTED: method `replace` has no rule")));
+            } else if todo!("UNIMPLEMENTED: method `startswith` has no rule") {
                 lines.push(format!("🪙 {}", __str_of(&row.get("label").cloned().unwrap_or(serde_json::Value::Null))));
             } else {
                 lines.push(row.get("label").cloned().unwrap_or(serde_json::Value::Null));

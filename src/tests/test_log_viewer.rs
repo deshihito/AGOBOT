@@ -4927,7 +4927,7 @@ impl LogsCommandTests {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 2)).await;
         let mut kwargs = __xlate_str_index(&__xlate_index(&(sent), 0 as i64), 1 as i64);
-        let mut attached = kwargs.get("file");
+        let mut attached = todo!("UNIMPLEMENTED: method `get` has no rule");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }

@@ -4950,7 +4950,7 @@ impl RenderTest {
         __xlate_assert_true(__xlate_py_method(__XlatePyVal::Bytes((data).clone()), "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())]), self.__base.long_message, None);
     }
     pub fn test_first_and_last_cells_have_ink(&mut self) {
-        let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
+        let mut img = todo!("UNIMPLEMENTED: method `convert` has no rule");
         let mut cell_w = __floordiv(864, 6);
         let mut cell_h = __floordiv(864, 9);
         // UNIMPLEMENTED: function `has_ink` has unannotated parameter(s): cx, cy (tests/test_story54.py:75:8)

@@ -4742,7 +4742,7 @@ impl WorkshopCog {
             let mut __try_ret_40: Option<()> = None;
             let mut __try_pend_41: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_39 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                self.workshop_store.maybe_flush();
+                todo!("UNIMPLEMENTED: method `maybe_flush` has no rule");
                 None
             }));
             match __try_res_39 {
@@ -4812,7 +4812,7 @@ impl WorkshopCog {
                 }
                 let mut price = __xlate_val_to_i64(&(tier).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone());
                 let mut wallet = self._wallet();
-                let mut debit = (wallet._change_balance(uid, -price)).await;
+                let mut debit = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
                 if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
                     return Some(workshop_action_failed(&(serde_json::Value::String(("コインが不足しています。").to_string()))));
                 }
@@ -4840,7 +4840,7 @@ impl WorkshopCog {
                                 if __xlate_exc_matches(&__exc, "items_core.ItemError") {
                                     let __h_res_49 = __xlate_catch_future((async || -> Option<String> {
                                         let exc: String = __exc.msg.clone();
-                                        let mut refund = (wallet._change_balance(uid, price)).await;
+                                        let mut refund = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
                                         if refund.is_none() {
                                             __data_logger().critical(&format!("workshop: 加工機購入の返金に失敗しました。手動で戻してください user={} amount={}", uid, price));
                                             return Some(workshop_action_failed(&(serde_json::to_value(&(format!("{}\n{}", exc, REFUND_FAILED_CONTACT))).unwrap())));

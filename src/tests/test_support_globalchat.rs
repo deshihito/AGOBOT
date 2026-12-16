@@ -8137,7 +8137,7 @@ impl ConnectionTest {
         let mut gc = _gc_cog(());
         crate::core::support::globalchat::globalchat_panel::set_globalchat_connection(gc, 55, true);
         __xlate_assert_eq(__xlate_py_from_json(&(gc.get_attr("active_channels"))), __XlatePyVal::Set(vec![__XlatePyVal::Int(((55)) as i128)]), self.__base.long_message, None);
-        gc.get_attr("save_channels").assert_called_once();
+        todo!("UNIMPLEMENTED: method `assert_called_once` has no rule");
         crate::core::support::globalchat::globalchat_panel::set_globalchat_connection(gc, 55, false);
         __xlate_assert_eq(__xlate_py_from_json(&(gc.get_attr("active_channels"))), __XlatePyVal::Set(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(gc.get_attr("save_channels").get("call_count").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
@@ -8274,7 +8274,7 @@ impl ViewTest {
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("administrator".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(10)).unwrap())]);
         (view.on_toggle(interaction)).await;
         __xlate_assert_in(__XlatePyVal::Int(((55)) as i128), __xlate_py_from_json(&(gc.get_attr("active_channels"))), self.__base.long_message, None);
-        gc.get_attr("save_channels").assert_called_once();
+        todo!("UNIMPLEMENTED: method `assert_called_once` has no rule");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((view.embed().fields.iter().cloned().map(|f| __xlate_value_compare("in", &serde_json::to_value(&("つないでいます")).unwrap(), &f.get("value").cloned().unwrap_or(serde_json::Value::Null)))).collect::<Vec<_>>()).iter().map(|__pyv_30| __XlatePyVal::Bool(*(__pyv_30))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_toggle_requires_manage_permission(&mut self) {
@@ -8282,7 +8282,7 @@ impl ViewTest {
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_guild".to_string(), serde_json::to_value(&(false)).unwrap()), ("administrator".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(10)).unwrap())]);
         (view.on_toggle(interaction)).await;
         __xlate_assert_eq(__xlate_py_from_json(&(gc.get_attr("active_channels"))), __XlatePyVal::Set(vec![]), self.__base.long_message, None);
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited();
+        todo!("UNIMPLEMENTED: method `assert_awaited` has no rule");
     }
     pub fn setUp(&mut self) {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);

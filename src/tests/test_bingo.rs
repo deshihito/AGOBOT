@@ -8305,7 +8305,7 @@ impl DrawCycleTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(attachments))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&({ let __v = &(attachments); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("filename").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("bingo_board.png").to_string()), self.__base.long_message, None);
         let mut view = (edit).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view"))).clone();
-        let mut labels = view.walk_children().into_iter().map(|child| getattr(child, "label", ())).collect::<Vec<_>>();
+        let mut labels = todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().map(|child| getattr(child, "label", ())).collect::<Vec<_>>();
         __xlate_assert_in(__XlatePyVal::Str(("手札を確認").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_34| { let _ = (__pyv_34); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
     }
     pub async fn test_card_check_sends_png_ephemerally(&mut self) {

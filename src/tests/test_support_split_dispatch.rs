@@ -6084,7 +6084,7 @@ impl DispatchTest {
         let mut cog = make_cog(HashMap::from([("BumpRta".to_string(), rta)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_status".to_string())).await;
-        rta.get_attr("bumprta_command").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut choice = { let __v = &(rta.get_attr("bumprta_command").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_from_json(&(choice.get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("status").to_string()), self.__base.long_message, None);
     }
@@ -6093,7 +6093,7 @@ impl DispatchTest {
         let mut cog = make_cog(HashMap::from([("SokuNukeRta".to_string(), sokunuke)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_off".to_string())).await;
-        sokunuke.get_attr("sokunuke_command").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut choice = { let __v = &(sokunuke.get_attr("sokunuke_command").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_from_json(&(choice.get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("off").to_string()), self.__base.long_message, None);
     }
@@ -6102,7 +6102,7 @@ impl DispatchTest {
         let mut cog = make_cog(HashMap::from([("SokuNukeRta".to_string(), sokunuke)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_settings".to_string())).await;
-        sokunuke.get_attr("sokunuke_command").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut choice = { let __v = &(sokunuke.get_attr("sokunuke_command").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_from_json(&(choice.get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("settings").to_string()), self.__base.long_message, None);
     }
@@ -6111,8 +6111,8 @@ impl DispatchTest {
         let mut cog = make_cog(HashMap::from([("BumpRta".to_string(), rta)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_bump".to_string())).await;
-        rta.get_attr("bumprta_command").assert_not_awaited();
-        interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut embed = (interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("DISBOARD").to_string()), __xlate_py_from_json(&(embed.get("title").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("オン").to_string()), __xlate_py_from_json(&(embed.get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
@@ -6131,8 +6131,8 @@ impl DispatchTest {
         let mut cog = make_cog(HashMap::from([("ServerAssistCog".to_string(), assistant)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "assist_reminder".to_string())).await;
-        assistant.get_attr("show_feature").assert_not_awaited();
-        assistant.get_attr("show_feature_preset").assert_awaited_once();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let (mut args, mut kwargs) = { let __seq = &(assistant.get_attr("show_feature_preset").get("await_args").cloned().unwrap_or(serde_json::Value::Null)); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("timed").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Str(("preset").to_string())), __XlatePyVal::Str(("reminders").to_string()), self.__base.long_message, None);
@@ -6173,11 +6173,11 @@ impl DispatchTest {
         let mut cog = make_cog(HashMap::from([("TicketCog".to_string(), ticket)]));
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "ticket_types".to_string())).await;
-        ticket.get_attr("show_advanced_settings").assert_awaited_once_with(interaction);
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
         (cog.dispatch(interaction, "ticket_transcript".to_string())).await;
         __xlate_assert_eq(__xlate_py_from_json(&(ticket.get_attr("show_advanced_settings").get("await_count").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         (cog.dispatch(interaction, "ticket_assign".to_string())).await;
-        ticket.get_attr("show_assign_guide").assert_awaited_once_with(interaction);
+        todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
 }
 

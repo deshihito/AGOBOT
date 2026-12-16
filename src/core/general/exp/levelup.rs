@@ -2219,14 +2219,14 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
     let mut R = __floordiv(D, 2) + px(8.0) + ring_w;
     let (mut acx, mut acy) = (ax + __floordiv(D, 2), ay + __floordiv(D, 2));
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-    let mut avatar = ();
+    let mut avatar: Option<__XlateImage> = None;
     if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_18: Option<Vec<u8>> = None;
             let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
-                avatar = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA").resize((D, D), Image.LANCZOS);
+                avatar = todo!("UNIMPLEMENTED: method `resize` has no rule");
                 None
             }));
             match __try_res_17 {
@@ -2242,7 +2242,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
                                 crate::core::general::common::__data_logger().debug(&format!("{}", "レベルアップカード: アバターの取得に失敗しました"));
-                                avatar = ();
+                                avatar = None;
                                 None
                             }));
                             match __h_res_20 {
@@ -2265,15 +2265,15 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
             }
         }
     }
-    if { let _ = (avatar); true } {
-        avatar = __XlateImage::new("RGBA", (D), (D), __XlatePilColor::Tuple(vec![(235), (238), (245), (255)]));
-        let mut ad = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+    if avatar.is_none() {
+        avatar = Some(__XlateImage::new("RGBA", (D), (D), __XlatePilColor::Tuple(vec![(235), (238), (245), (255)])));
+        let mut ad = __XlateImageDraw { img: (avatar.clone().unwrap()).clone() };
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     }
     let mut amask = __XlateImage::new("L", (D), (D), __XlatePilColor::Int(0));
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
+    (img).paste(&(avatar.clone().unwrap()), (ax), (ay), Some(&(amask)));
     let mut BOT_D = px(56.0);
     let mut BOT_MARGIN = px(28.0);
     let mut bx = W - BOT_MARGIN - BOT_D;

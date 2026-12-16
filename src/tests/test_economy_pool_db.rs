@@ -6746,7 +6746,7 @@ impl _RpcCall {
         __this
     }
     pub fn execute(&mut self) -> _Response {
-        _Response::new(serde_json::to_value(&(self._client.apply_rpc(self._name, self._params))).unwrap())
+        _Response::new({ let _ = (todo!("UNIMPLEMENTED: method `apply_rpc` has no rule")); serde_json::Value::Null })
     }
 }
 

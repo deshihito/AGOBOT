@@ -3328,7 +3328,7 @@ pub async fn _add_reactions(message: &Value, emojis: Vec<String>) {
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                (message.add_reaction(emoji)).await;
+                (todo!("UNIMPLEMENTED: method `add_reaction` has no rule")).await;
                 None
             })()).await;
             match __try_res_0 {
@@ -3392,7 +3392,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             let mut __try_ret_5: Option<()> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                let mut permissions = channel.permissions_for(me);
+                let mut permissions = todo!("UNIMPLEMENTED: method `permissions_for` has no rule");
                 if !(getattr(permissions, "read_message_history", false)) {
                     return Some(());
                 }

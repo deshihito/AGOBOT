@@ -7517,7 +7517,7 @@ impl MusicImplGateTest {
         // UNIMPLEMENTED: import `queue` has no Rust mapping (tests/test_safety_misc.py:265:8)
         use crate::core::support::legacy::Responder;
         let mut state = serde_json::Value::Object(vec![(("current_track").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("u").to_string()), serde_json::Value::String(("t").to_string()), serde_json::to_value(&(10)).unwrap(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(false)).unwrap()]))).unwrap()), (("elapsed_offset").to_string(), serde_json::to_value(&(0)).unwrap()), (("is_paused").to_string(), serde_json::to_value(&(false)).unwrap()), (("queue").to_string(), serde_json::to_value(&(queue_module.Queue())).unwrap())].into_iter().collect());
-        (state).get("queue").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue"))).clone().put(("u2".to_string(), "t2".to_string(), (), true));
+        todo!("UNIMPLEMENTED: method `put` has no rule");
         let mut cog = _MusicCog::new(state);
         let mut vc = _vc(vec![2]);
         let mut guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(10)).unwrap()), ("voice_client".to_string(), serde_json::to_value(&(vc)).unwrap())]);
@@ -7840,7 +7840,7 @@ impl JankenPrisonTest {
         game.wager = 50;
         game.players = serde_json::to_value(&(HashMap::from([(1, __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())])), (2, __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(2)).unwrap())]))]))).unwrap();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_safety_misc.py:478:8)
-        wallet.get_attr("_change_balance").assert_not_awaited();
+        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
 
