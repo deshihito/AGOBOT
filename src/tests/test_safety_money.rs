@@ -8770,7 +8770,7 @@ pub fn _user(user_id: i64, bot: bool, name: Option<String>) -> __XlateNamespace 
 }
 
 pub fn _button(view: crate::core::general::panel::PayConfirmView, label: String) -> __XlateUiItem {
-    for child in view.clone().get_children() {
+    for child in view.clone().get_children().iter().cloned() {
         if (({ let __t = &(child); (__t.is_ui_kind("Button")) }) && __xlate_value_compare("==", &serde_json::to_value(&(child.clone().get_label())).unwrap(), &serde_json::to_value(&(label)).unwrap())) {
             return child;
         }

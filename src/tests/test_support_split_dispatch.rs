@@ -6010,7 +6010,7 @@ impl RegistryShapeTest {
         for value in __data_NEW_VALUES().iter().cloned() {
             todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         }
-        for choice in crate::core::support::common::__data_SUPPORT_ACTIONS() {
+        for choice in crate::core::support::common::__data_SUPPORT_ACTIONS().iter().cloned() {
             __xlate_assert_true({ let __pyb_31 = __XlatePyVal::Bool((perms.contains(&choice.value))); if __xlate_py_truthy(&__pyb_31) { __pyb_31 } else { { let __pyb_30 = __xlate_py_method(__xlate_py_from_json(&(choice.value)), "startswith", vec![__XlatePyVal::Str(("assist_").to_string())]); if __xlate_py_truthy(&__pyb_30) { __pyb_30 } else { __XlatePyVal::Bool({ let __pyc_28 = __xlate_py_from_json(&(choice.value)); let __pyc_29 = __XlatePyVal::Str(("voice_trigger").to_string()); __xlate_py_compare("==", &__pyc_28, &__pyc_29) }) } } } }, self.__base.long_message, Some(__str_of(&choice.value)));
         }
     }

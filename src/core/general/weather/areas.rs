@@ -42,7 +42,7 @@ pub fn __data_MAJOR_CITIES() -> &'static Vec<(String, String)> {
 }
 
 pub fn offices_of_block(block_code: String) -> Vec<(String, String)> {
-    for (block, _label, offices) in __data_BLOCKS() {
+    for (block, _label, offices) in __data_BLOCKS().iter().cloned() {
         if block == block_code {
             return offices;
         }
@@ -65,12 +65,12 @@ pub fn resolve_area(query: Option<String>) -> Option<String> {
     if __data_OFFICE_NAMES().contains_key((text).as_str()) {
         return Some(text);
     }
-    for (code, name) in __data_OFFICE_NAMES().iter() {
+    for (code, name) in __data_OFFICE_NAMES().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         if name == text {
             return Some(code);
         }
     }
-    for (code, name) in __data_OFFICE_NAMES().iter() {
+    for (code, name) in __data_OFFICE_NAMES().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         if (name.starts_with(&text) || name.contains(&text)) {
             return Some(code);
         }

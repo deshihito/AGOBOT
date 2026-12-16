@@ -4634,7 +4634,7 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
             for value in node.values {
                 { joined_segments.insert(serde_json::to_value(&(id(value))).unwrap()); };
                 if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
-                    for r#match in __data__SINGLE_BRACE().finditer(&value.value) {
+                    for r#match in __data__SINGLE_BRACE().finditer(&value.value).iter().cloned() {
                         if emoji_names.contains(&r#match.group(1)) {
                             found.push(format!("{}:{} f文字列セグメントに {{{}}} が残っている", path.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), value.lineno, r#match.group(1)));
                         }
@@ -4645,7 +4645,7 @@ pub fn _violations(path: &PathBuf) -> Vec<String> {
     }
     for node in ast.walk(tree) {
         if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && !joined_segments.contains(&id(node))) {
-            for r#match in __data__SINGLE_BRACE().finditer(&node.value) {
+            for r#match in __data__SINGLE_BRACE().finditer(&node.value).iter().cloned() {
                 if emoji_names.contains(&r#match.group(1)) {
                     found.push(format!("{}:{} 通常文字列に {{{}}} が残っている", path.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), node.lineno, r#match.group(1)));
                 }
@@ -4698,7 +4698,7 @@ impl EmojiComponentGuardTest {
     }
     pub fn test_no_emoji_markup_in_component_labels(&mut self) {
         let mut violations: Vec<String> = Vec::new();
-        for path in TARGET_FILES {
+        for path in TARGET_FILES.iter().cloned() {
             violations.extend(_violations(&(path)));
         }
         __xlate_assert_eq(__XlatePyVal::List((violations).iter().map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
@@ -4777,7 +4777,7 @@ impl BinjouViewEmojiTest {
         let mut view = EmojiBinjouView(__XlateNamespace::new(vec![]), serde_json::Value::Object(vec![].into_iter().collect()));
         let mut thinking = view.clone().get_children().iter().filter(|child| ({ let _ = (getattr((**child), "emoji", ())); false } && (**child).emoji.name == "🤔")).map(|child| ((*child)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List(((thinking.iter().cloned().map(|child| child.clone().get_label())).collect::<Vec<_>>()).iter().map(|__pyv_6| match (__pyv_6) { Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()), None => __XlatePyVal::Null }).collect())), __XlatePyVal::List(vec![__XlatePyVal::Str(("オフ").to_string()), __XlatePyVal::Str(("オン").to_string())]), self.__base.long_message, None);
-        for child in view.clone().get_children() {
+        for child in view.clone().get_children().iter().cloned() {
             let mut label = (child).get_label();
             if ({ let _ = &label; false }) {
                 __xlate_assert_not_in(__XlatePyVal::Str(("<:").to_string()), { let _ = (label); __XlatePyVal::Null }, self.__base.long_message, None);
@@ -4837,7 +4837,7 @@ impl SpatialControlViewEmojiTest {
         let mut view = self._view("standard".to_string());
         let mut selects = view.clone().get_children().iter().filter(|child| { let _ = (((**child)).get_placeholder()); false }).map(|child| ((*child)).clone()).collect::<Vec<_>>();
         __xlate_assert_true(__XlatePyVal::List((selects).iter().map(|__pyv_32| { let __pyo_33 = (__pyv_32); __XlatePyVal::Object(format!("{:?}", __pyo_33), "Item".to_string(), vec![("custom_id".to_string(), match &(__pyo_33.get_custom_id()) { Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()), None => __XlatePyVal::Null }), ("label".to_string(), match &(__pyo_33.get_label()) { Some(__pyv_35) => __XlatePyVal::Str((__pyv_35).to_string()), None => __XlatePyVal::Null }), ("disabled".to_string(), __XlatePyVal::Bool((__pyo_33.get_disabled()))), ("row".to_string(), match &(__pyo_33.get_row()) { Some(__pyv_36) => __XlatePyVal::Int((*(__pyv_36)) as i128), None => __XlatePyVal::Null }), ("width".to_string(), __XlatePyVal::Int(((__pyo_33.get_width())) as i128)), ("value".to_string(), match &(__pyo_33.get_value()) { Some(__pyv_37) => __XlatePyVal::Str((__pyv_37).to_string()), None => __XlatePyVal::Null }), ("default".to_string(), match &(__pyo_33.get_default()) { Some(__pyv_38) => __XlatePyVal::Str((__pyv_38).to_string()), None => __XlatePyVal::Null }), ("placeholder".to_string(), match &(__pyo_33.get_placeholder()) { Some(__pyv_39) => __XlatePyVal::Str((__pyv_39).to_string()), None => __XlatePyVal::Null })], vec!["Item".to_string(), "Item".to_string()]) }).collect()), self.__base.long_message, None);
-        for select in selects {
+        for select in selects.iter().cloned() {
             __xlate_assert_not_in(__XlatePyVal::Str(("<:").to_string()), match &(select.clone().get_placeholder()) { Some(__pyv_41) => __XlatePyVal::Str((__pyv_41).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             for option in select.options {

@@ -1797,7 +1797,7 @@ impl QuakeEvent {
 
 pub fn best_reports(events: Vec<QuakeEvent>) -> HashMap<String, QuakeEvent> {
     let mut best: HashMap<String, QuakeEvent> = HashMap::new();
-    for event in events {
+    for event in events.iter().cloned() {
         let mut current = best.get(&event.key).cloned();
         if current.is_none() {
             best.insert(event.key, event);
@@ -1819,7 +1819,7 @@ pub fn plan_posts(events: Vec<QuakeEvent>, state: &Value, now: __XlateDatetime, 
     let mut new_state = serde_json::Value::Object(state.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (key, value) = __comp_item.clone(); if (value.is_object()) { Some((key, (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone())) } else { None } }).collect::<serde_json::Map<_, _>>());
     let mut posts: Vec<QuakeEvent> = Vec::<QuakeEvent>::new();
     let mut ordered = { let __v = best.values().cloned().collect::<Vec<_>>().clone(); let __rev = false; let __kf = |__xlate_elem: QuakeEvent| { let e = __xlate_elem; ((e.occurred_at).as_ref().is_some_and(|__x| true) || datetime.min.replace()) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
-    for event in ordered {
+    for event in ordered.iter().cloned() {
         let mut prev = { let __v = (__get(&new_state, &event.key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
         let mut prev_level = if ({ let __v = &(__get(&prev, "level")); ((__v.is_boolean() || __v.is_i64() || __v.is_u64())) }) { (__get(&prev, "level")).clone() } else { serde_json::to_value(&(0)).unwrap() };
         let mut prev_posted = __truthy(&(__get(&prev, "posted")));
@@ -1896,7 +1896,7 @@ pub fn prune_state(state: &Value, now: __XlateDatetime, keep: __XlateTimedelta) 
 
 pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<String>, i64)> {
     let mut by_scale: HashMap<i64, Vec<QuakePoint>> = HashMap::new();
-    for point in points {
+    for point in points.iter().cloned() {
         by_scale.entry(point.scale).or_insert(vec![]).clone().push(point.clone());
     }
     if !(!(by_scale).is_empty()) {
@@ -1904,11 +1904,11 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
     }
     let mut top_scale = (by_scale).keys().cloned().collect::<Vec<_>>().into_iter().reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
     let mut groups: Vec<(i64, Vec<String>, i64)> = Vec::<(i64, Vec<String>, i64)>::new();
-    for scale in { let mut __v = by_scale.keys().cloned().collect::<Vec<_>>(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+    for scale in { let mut __v = by_scale.keys().cloned().collect::<Vec<_>>(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
         let mut members = (by_scale).get(&scale).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", scale))).clone();
         let mut names: Vec<String> = Vec::<String>::new();
         let mut seen: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
-        for point in members {
+        for point in members.iter().cloned() {
             let mut name: String = String::new();
             if (point.is_area || scale == top_scale) {
                 name = { let __v = (point.addr).clone(); if !(__v).is_empty() { __v } else { point.pref } };

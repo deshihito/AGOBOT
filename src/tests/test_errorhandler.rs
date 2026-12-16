@@ -5930,7 +5930,7 @@ impl PrefixHandlerTest {
     pub async fn test_only_one_command_error_listener(&mut self) {
         // UNIMPLEMENTED: import `ast` has no Rust mapping (tests/test_errorhandler.py:173:8)
         let mut count = 0;
-        for path in (__xlate_glob(&__data_ROOT().join("cogs"), &"*.py", false).iter().cloned().collect::<Vec<_>>()).iter().cloned().chain((vec![__data_ROOT().join("main.py"), __data_ROOT().join("core/support/errorhandler/cog.py")]).iter().cloned()).collect::<Vec<_>>() {
+        for path in (__xlate_glob(&__data_ROOT().join("cogs"), &"*.py", false).iter().cloned().collect::<Vec<_>>()).iter().cloned().chain((vec![__data_ROOT().join("main.py"), __data_ROOT().join("core/support/errorhandler/cog.py")]).iter().cloned()).collect::<Vec<_>>().iter().cloned() {
             let mut tree = ast.parse(std::fs::read_to_string(&path).unwrap());
             count += ast.walk(tree).into_iter().filter(|node| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && node.name == "on_command_error")).count() as i64;
         }

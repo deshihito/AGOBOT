@@ -3274,7 +3274,7 @@ pub fn settings(guild_id: i64) -> Value {
     let mut emojis = (__get(&raw, "emojis")).clone();
     let mut cleaned = vec![];
     if (emojis.is_array()) {
-        for emoji in emojis.as_array().unwrap().clone() {
+        for emoji in emojis.as_array().unwrap().clone().iter().cloned() {
             if ((emoji.is_string()) && !(emoji.as_str().unwrap().to_string().trim().to_string()).is_empty() && !cleaned.contains(&(emoji.as_str().unwrap().to_string()))) {
                 cleaned.push(emoji.as_str().unwrap().to_string().trim().to_string());
             }
@@ -3285,7 +3285,7 @@ pub fn settings(guild_id: i64) -> Value {
 
 pub fn parse_emojis(value: &Value) -> Vec<String> {
     let mut result: Vec<String> = Vec::<String>::new();
-    for token in __data__SPLIT().split(&__str_of(&{ let __v = (value).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })) {
+    for token in __data__SPLIT().split(&__str_of(&{ let __v = (value).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })).iter().cloned() {
         token = token.trim().to_string();
         if (!(token).is_empty() && !result.contains(&(token))) {
             result.push(__xlate_slice_str(&token, None, Some(100 as i64), None));
@@ -3313,7 +3313,7 @@ pub async fn drain() {
 
 pub async fn shutdown(cog: &Value) {
     let mut tasks = __global__tasks().lock().unwrap().clone().iter().cloned().collect::<Vec<_>>();
-    for task in tasks {
+    for task in tasks.iter().cloned() {
         task.cancel();
     }
     if !(tasks).is_empty() {
@@ -3322,7 +3322,7 @@ pub async fn shutdown(cog: &Value) {
 }
 
 pub async fn _add_reactions(message: &Value, emojis: Vec<String>) {
-    for emoji in emojis {
+    for emoji in emojis.iter().cloned() {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;

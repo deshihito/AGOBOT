@@ -7514,7 +7514,7 @@ impl WarpTableValidityTest {
         __errs
     }
     pub fn test_roots_and_genres_exist(&mut self) {
-        for warp in crate::core::panel_warps::__data_PANEL_WARPS() {
+        for warp in crate::core::panel_warps::__data_PANEL_WARPS().iter().cloned() {
             let __ut_label_9 = vec![format!("warp={}", __xlate_py_repr(&{ let __pyo_5 = &((warp)); __XlatePyVal::Object(format!("{:?}", __pyo_5), "PanelWarp".to_string(), vec![("from_root".to_string(), __XlatePyVal::Str((&__pyo_5.from_root).to_string())), ("from_genre".to_string(), match (&__pyo_5.from_genre) { Some(__pyv_6) => __XlatePyVal::Str((__pyv_6).to_string()), None => __XlatePyVal::Null }), ("to_root".to_string(), __XlatePyVal::Str((&__pyo_5.to_root).to_string())), ("to_genre".to_string(), match (&__pyo_5.to_genre) { Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()), None => __XlatePyVal::Null }), ("label".to_string(), __XlatePyVal::Str((&__pyo_5.label).to_string())), ("landing".to_string(), __XlatePyVal::Str((&__pyo_5.landing).to_string())), ("scope".to_string(), __XlatePyVal::Str((&__pyo_5.scope).to_string())), ("anchor".to_string(), match (&__pyo_5.anchor) { Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()), None => __XlatePyVal::Null })], vec!["PanelWarp".to_string()]) }))].join(", ");
             let __ut_res_0 = __xlate_catch(|| {
                 __xlate_assert_eq(__XlatePyVal::Str((warp.landing).to_string()), __XlatePyVal::Str(("panel").to_string()), self.__base.long_message, None);
@@ -7627,7 +7627,7 @@ impl SupportPanelPagingTest {
         use crate::core::support::panel::ACTION_PAGE_SIZE;
         use crate::core::support::panel::support_action_pages;
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView (tests/test_panel_warps.py:133:8)
-        for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.iter() {
+        for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_panel_warps.py:136:12)
         }
     }

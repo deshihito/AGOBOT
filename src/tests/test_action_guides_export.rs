@@ -5917,7 +5917,7 @@ impl ActionGuidesExportTest {
     }
     pub fn test_total_matches_registry(&mut self) {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(ActionGuidesExportTest::__classvar_guides().lock().unwrap().clone())), __XlatePyVal::Str(("total").to_string())), __XlatePyVal::Int(((((ActionGuidesExportTest::__classvar_registry().lock().unwrap().clone()).len() as i64))) as i128), self.__base.long_message, None);
-        for (root, specs) in { let __t = (("general".to_string(), "vc".to_string(), "game".to_string(), "support".to_string(), "help".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|root| (root.clone(), ActionGuidesExportTest::__classvar_registry().lock().unwrap().clone().by_root(root))) {
+        for (root, specs) in { let __t = (("general".to_string(), "vc".to_string(), "game".to_string(), "support".to_string(), "help".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|root| (root.clone(), ActionGuidesExportTest::__classvar_registry().lock().unwrap().clone().by_root(root))).iter().cloned() {
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(ActionGuidesExportTest::__classvar_guides().lock().unwrap().clone())), __XlatePyVal::Str(("counts").to_string())), __XlatePyVal::Str((root).to_string())), __XlatePyVal::Int(((((specs).len() as i64))) as i128), self.__base.long_message, Some(format!("{}", root)));
         }
     }

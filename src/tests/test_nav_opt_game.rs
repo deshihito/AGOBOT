@@ -7621,7 +7621,7 @@ impl GameHubOneStepTest {
         use crate::core::game::hub::cog::GameSelect;
         use crate::core::game::hub::cog::detail_embed;
         let mut view = GameHubView::new({ let _ = (()); serde_json::Value::Null }, false, { None }, { None }, { None }, 0);
-        for s in view.clone().get_children().iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| ((*c)).clone()).collect::<Vec<_>>() {
+        for s in view.clone().get_children().iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| ((*c)).clone()).collect::<Vec<_>>().iter().cloned() {
             for o in s.options {
                 todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
             }

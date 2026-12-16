@@ -7714,7 +7714,7 @@ pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 pub fn find_select(view: crate::core::support::server_setup::cog::WelcomeView) -> Option<String> {
     let mut found = vec![];
     // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_onboarding_welcome.py:42:4)
-    for top in view.clone().get_children() {
+    for top in view.clone().get_children().iter().cloned() {
         walk(top);
     }
     if !(found).is_empty() { Some(__xlate_index(&(found), 0 as i64)) } else { { let _ = (()); None } }
@@ -7936,7 +7936,7 @@ impl OnboardingPermissionsTest {
         __xlate_assert_in(__XlatePyVal::Str(("不足している権限があります").to_string()), __XlatePyVal::Str((joined).to_string()), self.__base.long_message, None);
         let mut custom_ids = std::collections::HashSet::new();
         // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_onboarding_welcome.py:182:8)
-        for top in view.clone().get_children() {
+        for top in view.clone().get_children().iter().cloned() {
             walk(top);
         }
         __xlate_assert_in(__XlatePyVal::Str(("welcome:permissions").to_string()), __XlatePyVal::Set((custom_ids).iter().map(|__pyv_23| __xlate_py_from_json((__pyv_23))).collect()), self.__base.long_message, None);

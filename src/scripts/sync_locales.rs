@@ -4388,7 +4388,7 @@ pub fn protect(text: String) -> (String, HashMap<String, String>) {
 }
 
 pub fn restore(mut text: String, tokens: HashMap<String, String>) -> String {
-    for (placeholder, original) in tokens.iter() {
+    for (placeholder, original) in tokens.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         text = text.replace(&placeholder, &original);
     }
     text
@@ -4446,7 +4446,7 @@ pub fn commit_and_push(paths: Vec<PathBuf>, message: String, push: bool, remote:
         __xlate_raise("RuntimeError", format!("{}", "Refusing to commit: the Git index already contains staged changes"));
     }
     let mut relative_paths: Vec<String> = Vec::<String>::new();
-    for path in paths {
+    for path in paths.iter().cloned() {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
@@ -4529,7 +4529,7 @@ pub async fn __py_main() -> i64 {
     }
     let mut targets = args.clone().get_string("targets").split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().filter(|value| (!((**value).trim().to_string()).is_empty() && (**value).trim().to_string().as_str() != "ja")).map(|value| (*value).trim().to_string()).collect::<Vec<_>>();
     let mut missing: HashMap<String, Vec<String>> = HashMap::new();
-    for target in targets {
+    for target in targets.iter().cloned() {
         let mut existing = load_json(&(std::path::PathBuf::from(args.clone().get_string("output_dir")).join(&format!("{}.json", target))));
         let mut keys = (source).keys().cloned().collect::<Vec<_>>().into_iter().filter(|key| !existing.contains_key((key).as_str())).map(|key| key).collect::<Vec<_>>();
         if !(keys).is_empty() {
@@ -4541,9 +4541,9 @@ pub async fn __py_main() -> i64 {
             println!("{}", "Locale catalogs are complete");
             return 0;
         }
-        for (target, keys) in missing.iter() {
+        for (target, keys) in missing.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             println!("{}: {} missing key(s)", target, ((keys).len() as i64));
-            for key in keys {
+            for key in keys.iter().cloned() {
                 println!("  - {}", key);
             }
         }
@@ -4562,7 +4562,7 @@ pub async fn __py_main() -> i64 {
         let mut __try_ret_5: Option<i64> = None;
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 = __xlate_catch_future((async || -> Option<i64> {
-            for target in targets {
+            for target in targets.iter().cloned() {
                 let mut changed = (sync_target(client, source, target, &(std::path::PathBuf::from(args.clone().get_string("output_dir"))), args.clone().get_bool("overwrite"))).await;
                 if changed.is_some() {
                     changed_paths.push(changed.clone().unwrap().clone());

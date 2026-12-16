@@ -8911,7 +8911,7 @@ impl WelcomeCardFontTest {
     pub fn test_bundled_candidates_exist(&mut self) {
         let mut bundled = { let __t = (crate::core::support::server_assist::features::welcome::__data__FONT_CANDIDATES()); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone()].into_iter() }.filter(|c| c.starts_with(&welcome._REPO_ROOT.to_string_lossy().into_owned())).map(|c| c).collect::<Vec<_>>();
         __xlate_assert_true(__XlatePyVal::List((bundled).iter().map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string())).collect()), self.__base.long_message, None);
-        for path in bundled {
+        for path in bundled.iter().cloned() {
             __xlate_assert_true(__XlatePyVal::Bool((std::path::PathBuf::from(path).is_file())), self.__base.long_message, Some(format!("{}", path)));
         }
     }
@@ -8954,7 +8954,7 @@ impl WelcomeCardFontTest {
         let mut card_a = crate::core::support::server_assist::features::welcome::render_welcome_card({ None }, "でし".to_string(), "テストサーバー".to_string(), Some(157), "white".to_string());
         let mut card_b = crate::core::support::server_assist::features::welcome::render_welcome_card({ None }, "あい".to_string(), "テストサーバー".to_string(), Some(157), "white".to_string());
         let (mut band_a, mut band_b) = (name_band(card_a), name_band(card_b));
-        let mut differing = band_a.iter().zip(band_b.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().filter(|(x, y)| x != y).count() as i64;
+        let mut differing = band_a.iter().zip(band_b.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().cloned().filter(|__sum_item| { let (x, y) = __sum_item.clone(); x != y }).count() as i64;
         __xlate_assert_cmp(__XlatePyVal::Int(((differing)) as i128), __XlatePyVal::Int(((500)) as i128), "greater", self.__base.long_message, None);
     }
 }

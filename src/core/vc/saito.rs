@@ -1752,7 +1752,7 @@ impl SaitoRelay {
             let mut guild = getattr(channel, "guild", ());
             let mut guild_name = { let __v = ({ let _ = &guild; () }).clone(); if { let _ = (__v); false } { __v } else { "サーバー" } };
             let mut rows: Vec<BoardRow> = Vec::new();
-            for member in { let __v = (getattr(channel, "members", vec![])).clone(); if !(__v).is_empty() { __v } else { vec![] } } {
+            for member in { let __v = (getattr(channel, "members", vec![])).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().cloned() {
                 if { let _ = &member; false } {
                     continue;
                 }

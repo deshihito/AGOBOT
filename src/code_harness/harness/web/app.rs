@@ -2939,14 +2939,14 @@ impl WebApp {
             return vec![serde_json::Value::Object(vec![(("dir").to_string(), serde_json::to_value(&(ws)).unwrap()), (("full").to_string(), (__get(&project, "github_full_name")).clone())].into_iter().collect())];
         }
         let mut by_name: HashMap<String, String> = HashMap::new();
-        for full in project_repos(project) {
+        for full in project_repos(project).iter().cloned() {
             by_name.entry(__xlate_index(&(full.split(&"/").map(|__s| __s.to_string()).collect::<Vec<String>>()), -1 as i64)).or_insert(full).clone();
         }
         let mut units: Vec<Value> = Vec::new();
-        for sub in child_repos(&(ws)) {
+        for sub in child_repos(&(ws)).iter().cloned() {
             let mut full = by_name.get(&sub.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default()).cloned();
             if full.is_none() {
-                for (cand, f) in by_name.iter() {
+                for (cand, f) in by_name.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
                     if sub.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().starts_with(&format!("{}{}", cand, "-")) {
                         full = Some(f);
                         break;
@@ -2975,7 +2975,7 @@ impl WebApp {
         let mut run_workspace = workspace;
         if !(git_units).is_empty() {
             let mut wt_root = job_dir.join("wt");
-            for unit in git_units {
+            for unit in git_units.iter().cloned() {
                 let mut d = (unit).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone();
                 let mut target = if ((git_units).len() as i64) == 1 { wt_root } else { wt_root.join((d.get("name").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")) };
                 let (_, mut st) = _git(d, vec!["status".to_string(), "--porcelain".to_string()], 300);
@@ -3000,7 +3000,7 @@ impl WebApp {
             }
             run_workspace = wt_root;
         } else {
-            for unit in units {
+            for unit in units.iter().cloned() {
                 let mut d = (unit).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone();
                 let (mut code, mut status_out) = _git(d, vec!["status".to_string(), "--porcelain".to_string()], 300);
                 let mut dirty = __xlate_splitlines(&status_out).iter().filter(|ln| (!((**ln).trim().to_string()).is_empty() && !(**ln).contains(".ago-harness"))).map(|ln| ((*ln)).clone()).collect::<Vec<_>>();
@@ -3027,7 +3027,7 @@ impl WebApp {
         self.store.update_job(__str_of(&((job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())), HashMap::from([("status".to_string(), serde_json::Value::String(("running").to_string())), ("branch".to_string(), serde_json::to_value(&(branch)).unwrap())]));
     }
     pub fn _poll_jobs(&mut self) {
-        for (jid, proc) in self._procs.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+        for (jid, proc) in self._procs.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
             if proc.poll().is_none() {
                 continue;
             }
@@ -3111,13 +3111,13 @@ impl WebApp {
                             }
                             (par_cache).get((pid).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", pid))).clone()
                         };
-                        for j in active {
+                        for j in active.iter().cloned() {
                             user_counts.insert(((j).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).as_i64().unwrap(), user_counts.get(&(j).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).cloned().unwrap_or(0) + 1);
                             if !(parallel_ok(__str_of(&((j).get("project_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "project_id"))).clone())))) {
                                 { busy_projects.insert(__str_of(&((j).get("project_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "project_id"))).clone()))); };
                             }
                         }
-                        for job in self.store.queued_jobs() {
+                        for job in self.store.queued_jobs().iter().cloned() {
                             if ((active).len() as i64) >= self.max_concurrent {
                                 break;
                             }
@@ -3194,7 +3194,7 @@ impl WebApp {
         __xlate_splitlines(&status_out).iter().filter(|ln| (!((**ln).trim().to_string()).is_empty() && !(**ln).contains(".ago-harness"))).map(|ln| __xlate_slice_str(&(*ln), Some(3 as i64), None, None).trim().to_string()).collect::<Vec<_>>()
     }
     pub fn _guard_push(&mut self, d: &PathBuf, changed: Vec<String>) {
-        for path in changed {
+        for path in changed.iter().cloned() {
             if path.starts_with(&".github/workflows/") {
                 __xlate_raise("ValueError", format!("{}", format!("refused: {} is under .github/workflows/ (gate rule)", path)));
             }
@@ -3205,10 +3205,10 @@ impl WebApp {
         if !(base).is_empty() {
             diffs.push((_git(d, vec!["diff".to_string(), format!("origin/{}...HEAD", base)], 300)).1);
         }
-        for diff in diffs {
-            for ln in __xlate_splitlines(&diff) {
+        for diff in diffs.iter().cloned() {
+            for ln in __xlate_splitlines(&diff).iter().cloned() {
                 if (ln.starts_with(&"+") && !(ln.starts_with(&"+++"))) {
-                    for pat in __data_SECRET_PATTERNS() {
+                    for pat in __data_SECRET_PATTERNS().iter().cloned() {
                         if (pat.search(&ln)).as_ref().is_some_and(|__x| true) {
                             __xlate_raise("ValueError", format!("{}", "refused: the diff looks like it contains a secret (gate rule)"));
                         }
@@ -3271,7 +3271,7 @@ impl WebApp {
             __xlate_raise("ValueError", format!("{}", "no GitHub repository in this project"));
         }
         let mut pr_urls: Vec<String> = Vec::<String>::new();
-        for unit in units {
+        for unit in units.iter().cloned() {
             if !(!(self._unit_changes((unit).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone())).is_empty()) {
                 continue;
             }
@@ -3318,7 +3318,7 @@ impl WebApp {
             let __try_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
                 let mut pushed: Vec<String> = Vec::<String>::new();
                 let mut pr_urls: Vec<String> = Vec::<String>::new();
-                for unit in units {
+                for unit in units.iter().cloned() {
                     let mut had = self._push_unit(__str_of(&(token)), &(unit), __str_of(&(branch)), __str_of(&{ let __v = (__get(&payload, "message")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("AGO CODE HARNESS: {}", __str_of(&__xlate_slice_value(&((job).as_ref().expect("NoneType is not subscriptable")).get("task").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "task"))).clone(), None, Some(60 as i64), None))))).unwrap() } }));
                     if had {
                         pushed.push(__str_of(&((unit).get("full").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "full"))).clone())));
@@ -3466,7 +3466,7 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
         } else {
             { let __r = if true { std::fs::create_dir_all(&tmp_ws) } else { std::fs::create_dir(&tmp_ws) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
             let mut used: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
-            for full in repos {
+            for full in repos.iter().cloned() {
                 let mut sub = __xlate_index(&(full.split(&"/").map(|__s| __s.to_string()).collect::<Vec<String>>()), -1 as i64);
                 let (mut base_name, mut n) = (sub, 2);
                 while used.contains(&sub) {

@@ -8010,7 +8010,7 @@ impl ViewStructureTest {
         let tmp = __td_4.name();
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
-        for (value, _label) in crate::core::general::money_panel::cog::__data_CATEGORIES() {
+        for (value, _label) in crate::core::general::money_panel::cog::__data_CATEGORIES().iter().cloned() {
             view.category = value.clone();
             view.refresh();
             __xlate_assert_cmp(__XlatePyVal::Int(((((view.children).len() as i64))) as i128), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, Some(format!("{}", value)));
@@ -8018,7 +8018,7 @@ impl ViewStructureTest {
             for child in view.children {
                 rows.insert(child.row, rows.get(&child.row).cloned().unwrap_or(0) + 1);
             }
-            for (row, count) in rows.iter() {
+            for (row, count) in rows.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
                 __xlate_assert_cmp(__XlatePyVal::Int(((count)) as i128), __XlatePyVal::Int(((5)) as i128), "less_equal", self.__base.long_message, Some(format!("{}", (value, row))));
             }
             let mut selects = view.children.into_iter().filter(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|child| child).collect::<Vec<_>>();

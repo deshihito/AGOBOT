@@ -960,7 +960,7 @@ pub fn select_autoplay_candidate(mut histories: Option<HashMap<i64, Vec<Value>>>
             }
         }
     }
-    for track in { let __v = (related).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } } {
+    for track in { let __v = (related).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().cloned() {
         if (exclude.contains(&__get(&track, "key")) || !(__truthy(&(__get(&track, "input"))))) {
             continue;
         }

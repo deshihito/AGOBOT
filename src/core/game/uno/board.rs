@@ -2146,7 +2146,7 @@ pub fn _oval_layer(w: i64, h: i64, card: String, color: (i64, i64, i64)) -> __Xl
         let (mut cx, mut cy) = (__truediv(((w) as f64), 2.0), __truediv(((h) as f64), 2.0));
         let mut colors = vec![CARD_COLORS.iter().find(|(__k, _)| *__k == "赤").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "赤"))), CARD_COLORS.iter().find(|(__k, _)| *__k == "青").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "青"))), CARD_COLORS.iter().find(|(__k, _)| *__k == "黄").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "黄"))), CARD_COLORS.iter().find(|(__k, _)| *__k == "緑").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "緑")))];
         let mut boxes = vec![(__xlate_index(&(r#box), 0 as i64), __xlate_index(&(r#box), 1 as i64), cx, cy), (cx, __xlate_index(&(r#box), 1 as i64), __xlate_index(&(r#box), 2 as i64), cy), (__xlate_index(&(r#box), 0 as i64), cy, cx, __xlate_index(&(r#box), 3 as i64)), (cx, cy, __xlate_index(&(r#box), 2 as i64), __xlate_index(&(r#box), 3 as i64))];
-        for (quad_box, quad_color) in boxes.iter().zip(colors.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
+        for (quad_box, quad_color) in boxes.iter().zip(colors.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().cloned() {
             todo!("UNIMPLEMENTED: PIL ImageDraw.rectangle is unsupported (fill shape not proven)");
         }
         todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");

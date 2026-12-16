@@ -6904,7 +6904,7 @@ impl DetectionTest {
         __errs
     }
     pub fn test_ga_variants(&mut self) {
-        for content in vec!["ｶﾞｯ".to_string(), "ガッ".to_string(), "がっ".to_string(), "カッ".to_string(), "ガッ！".to_string(), "ガ".to_string(), "か".to_string(), "ｶﾞｯｶﾞｯ".to_string(), "あガあガあ".to_string()] {
+        for content in vec!["ｶﾞｯ".to_string(), "ガッ".to_string(), "がっ".to_string(), "カッ".to_string(), "ガッ！".to_string(), "ガ".to_string(), "か".to_string(), "ｶﾞｯｶﾞｯ".to_string(), "あガあガあ".to_string()].iter().cloned() {
             __xlate_assert_true(__XlatePyVal::Bool((is_ga(content))), self.__base.long_message, Some(format!("{}", content)));
         }
     }

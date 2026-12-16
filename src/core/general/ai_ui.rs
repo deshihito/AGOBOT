@@ -2915,7 +2915,7 @@ impl AIDefaultSelect {
         let mut start = page * MODEL_PAGE_SIZE;
         let mut page_models = __xlate_slice_vec(&models, Some(start as i64), Some(start + MODEL_PAGE_SIZE as i64), None);
         let mut options = vec![];
-        for model in page_models {
+        for model in page_models.iter().cloned() {
             let mut model_id = __str_of(&(model).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone());
             let mut label = __str_of(&{ let __v = (__get(&model, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(model_id)).unwrap() } });
             if __truthy(&(__get(&model, "requires_training_optin"))) {

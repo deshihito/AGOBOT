@@ -1792,7 +1792,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
     let mut image_parts: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut text_size = 0;
     let mut total_bytes = 0;
-    for item in attachments {
+    for item in attachments.iter().cloned() {
         let mut filename = item.get("filename").cloned().unwrap_or(serde_json::to_value(&("添付ファイル")).unwrap());
         let mut mime = attachment_mime(&(item));
         let mut declared_size = __xlate_val_to_i64(&{ let __v = (item.get("size").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } });

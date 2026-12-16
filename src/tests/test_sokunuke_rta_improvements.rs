@@ -7522,7 +7522,7 @@ impl SettingsPanelTest {
         SokunukeSettingsView(self.cog, guild, serde_json::to_value(&({ let __v = (settings).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } })).unwrap_or(serde_json::Value::Null))
     }
     pub fn button(&mut self, view: crate::core::game::sokunuke_rta::cog::SokunukeSettingsView, label: String) -> __XlateUiItem {
-        for child in view.clone().get_children() {
+        for child in view.clone().get_children().iter().cloned() {
             if (child).get_label() == label {
                 return child;
             }

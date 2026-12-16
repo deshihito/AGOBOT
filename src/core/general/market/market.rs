@@ -2476,7 +2476,7 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
     let mut history = (__get(&raw, "history")).clone();
     if (history.is_array()) {
         let mut cleaned: Vec<Value> = Vec::new();
-        for entry in __xlate_slice_vec(&history.as_array().unwrap().clone(), Some(-HISTORY_KEEP as i64), None, None) {
+        for entry in __xlate_slice_vec(&history.as_array().unwrap().clone(), Some(-HISTORY_KEEP as i64), None, None).iter().cloned() {
             if ((entry.is_object()) && ({ let __v = &(__get(&entry, "rate")); ((__v.is_boolean() || __v.is_i64() || __v.is_u64()) || __v.is_f64()) })) {
                 cleaned.push(serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&entry, "t")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }))).unwrap()), (("rate").to_string(), serde_json::to_value(&(__xlate_val_to_f64(&(entry).get("rate").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate"))).clone()))).unwrap()), (("volume").to_string(), serde_json::to_value(&(__xlate_val_to_f64(&{ let __v = (__get(&entry, "volume")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))).unwrap())].into_iter().collect()));
             }
@@ -2497,7 +2497,7 @@ pub fn ohlc_buckets(history: Vec<Value>, hours: i64, mut now: Option<__XlateDate
     now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(__data_JST())) } });
     let mut cutoff = ((now.clone().unwrap() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, hours, 0)));
     let mut points = vec![];
-    for entry in history {
+    for entry in history.iter().cloned() {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (at) escape into enclosing scope (core/general/market/market.py:533:8)
         if at >= cutoff {
             points.push((at, __xlate_val_to_f64(&(entry).get("rate").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate"))).clone()), __xlate_val_to_f64(&{ let __v = (__get(&entry, "volume")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })));
@@ -2505,7 +2505,7 @@ pub fn ohlc_buckets(history: Vec<Value>, hours: i64, mut now: Option<__XlateDate
     }
     let mut buckets: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut prev_close: Option<f64> = { None };
-    for (at, rate, volume) in points {
+    for (at, rate, volume) in points.iter().cloned() {
         let mut open_ = if prev_close.is_some() { prev_close.unwrap() } else { rate };
         buckets.push(serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(at)).unwrap()), (("open").to_string(), serde_json::to_value(&(open_)).unwrap()), (("high").to_string(), serde_json::to_value(&(std::cmp::max(open_, rate))).unwrap()), (("low").to_string(), serde_json::to_value(&(std::cmp::min(open_, rate))).unwrap()), (("close").to_string(), serde_json::to_value(&(rate)).unwrap()), (("volume").to_string(), serde_json::to_value(&(volume)).unwrap())].into_iter().collect()));
         prev_close = rate;

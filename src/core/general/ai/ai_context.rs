@@ -2718,7 +2718,7 @@ impl ContextResult {
     }
     pub fn summary_lines(&self) -> Vec<String> {
         let mut lines: Vec<String> = Vec::new();
-        for link in self.links {
+        for link in self.links.iter().cloned() {
             let mut host = urlsplit({ let __v = (link.final_url).clone(); if !(__v).is_empty() { __v } else { link.url } }).netloc;
             let mut label = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
             lines.push(if !((link.error).as_ref().is_some_and(|__x| !__x.is_empty())) { format!("{} {}（{}）", SUCCESS, label, host) } else { format!("⚠️ {}: {}", host, link.error) });
@@ -2747,7 +2747,7 @@ pub fn parse_options(prompt: String) -> ContextOptions {
 
 pub fn extract_urls(text: String) -> Vec<String> {
     let mut urls: Vec<String> = Vec::<String>::new();
-    for raw in __data__URL_RE().findall(&{ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }) {
+    for raw in __data__URL_RE().findall(&{ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }).iter().cloned() {
         let mut url = { let __chars = _TRAILING; raw.trim_end_matches(|__c: char| __chars.contains(__c)).to_string() };
         if (!(url).is_empty() && !urls.contains(&(url))) {
             urls.push(url.clone());
@@ -2912,7 +2912,7 @@ pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
         candidates.push(meta.clone().unwrap().group(1).decode("ascii", "ignore"));
     }
     candidates.extend(vec!["utf-8".to_string(), "cp932".to_string(), "euc-jp".to_string()]);
-    for enc in candidates {
+    for enc in candidates.iter().cloned() {
         if !((enc).as_ref().is_some_and(|__x| !__x.is_empty())) {
             continue;
         }
@@ -3247,7 +3247,7 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
             result.reply_included = true;
         }
         if options.read_links {
-            for url in extract_urls(__str_of(&({ let __v = (referenced.clone().unwrap().get("content").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }))) {
+            for url in extract_urls(__str_of(&({ let __v = (referenced.clone().unwrap().get("content").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }))).iter().cloned() {
                 if !urls.contains(&(url)) {
                     urls.push(url.clone());
                 }
@@ -3256,7 +3256,7 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
     }
     if !(urls).is_empty() {
         result.links = (fetch_links(__xlate_slice_vec(&urls, None, Some(MAX_LINKS as i64), None))).await;
-        for link in result.links {
+        for link in result.links.iter().cloned() {
             __data_logger().info(&format!("!ai link: {} -> {}", link.url, { let __v = (link.error).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { format!("ok {}文字", ((link.text).chars().count() as i64)) } }));
         }
         let mut budget = MAX_LINK_TOTAL_CHARS;

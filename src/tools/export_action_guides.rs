@@ -1354,7 +1354,7 @@ pub fn build_action_guides() -> Value {
     for root in { let __t = (ROOT_ORDER); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
         let mut meta = _genre_meta(root.to_string());
         let mut genres: Value = serde_json::Value::Object(vec![].into_iter().collect());
-        for spec in registry.by_root(root.to_string()) {
+        for spec in registry.by_root(root.to_string()).iter().cloned() {
             let mut genre_key: String = String::new();
             if root == "vc" {
                 genre_key = vc_genres.get(&spec.value).cloned().unwrap_or("vc".to_string());

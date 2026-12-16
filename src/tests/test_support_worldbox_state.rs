@@ -487,7 +487,7 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
     if !(namespaces == { let mut __v = namespaces.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }) { __xlate_raise("AssertionError", String::new()); }
     let mut ns_def_re = __XlatePattern::new(&"(?:NAMESPACE|NS)\\s*=\\s*\"(worldbox_[a-z0-9_]+)\"");
     let mut expected = std::collections::HashSet::new();
-    for p in __xlate_glob(&__data_ROOT().join("web").join("lib").join("worldbox"), &"*.ts", false) {
+    for p in __xlate_glob(&__data_ROOT().join("web").join("lib").join("worldbox"), &"*.ts", false).iter().cloned() {
         expected.extend(ns_def_re.findall(&std::fs::read_to_string(&p).unwrap()).iter().cloned());
     }
     expected.extend(ns_def_re.findall(&std::fs::read_to_string(&__data_ROOT().join("web").join("app").join("api").join("worldbox").join("plaza").join("route.ts")).unwrap()).iter().cloned());

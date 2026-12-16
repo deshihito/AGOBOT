@@ -2792,10 +2792,10 @@ impl EmojisCatalogTest {
     pub fn test_all_portal_emojis_defined(&mut self) {
         let mut values = vars(emojis).values().into_iter().filter(|v| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|v| v).collect::<Vec<_>>();
         let mut joined = values.join("\n");
-        for (name, emoji_id) in PORTAL.iter() {
+        for (name, emoji_id) in PORTAL.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_in(__XlatePyVal::Str((format!("<:{}:{}>", name, emoji_id)).to_string()), __XlatePyVal::Str((joined).to_string()), self.__base.long_message, Some(format!("{}", name)));
         }
-        for (name, emoji_id) in PORTAL_ANIMATED.iter() {
+        for (name, emoji_id) in PORTAL_ANIMATED.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_in(__XlatePyVal::Str((format!("<a:{}:{}>", name, emoji_id)).to_string()), __XlatePyVal::Str((joined).to_string()), self.__base.long_message, Some(format!("{}", name)));
         }
     }
@@ -2811,7 +2811,7 @@ impl EmojisCatalogTest {
     }
     pub fn test_constant_format(&mut self) {
         let mut pat = __XlatePattern::new(&"^<a?:[A-Za-z0-9_]+:[0-9]+>$");
-        for (name, value) in vars(emojis).iter() {
+        for (name, value) in vars(emojis).iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if (name.startswith("_") || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))) {
                 continue;
             }

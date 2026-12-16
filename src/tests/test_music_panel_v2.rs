@@ -6801,7 +6801,7 @@ impl VoiceControlViewEmojiTest {
         VoiceControlView(fake_cog(), 1)
     }
     pub fn test_no_markup_in_any_label_or_placeholder(&mut self) {
-        for child in self._view().get_children() {
+        for child in self._view().get_children().iter().cloned() {
             let mut label = (child).get_label();
             if ({ let _ = &label; false }) {
                 __xlate_assert_not_in(__XlatePyVal::Str(("<:").to_string()), { let _ = (label); __XlatePyVal::Null }, self.__base.long_message, None);
@@ -6814,7 +6814,7 @@ impl VoiceControlViewEmojiTest {
     }
     pub fn test_search_and_library_buttons_use_emoji_arg(&mut self) {
         let mut by_emoji = serde_json::Value::Object(vec![].into_iter().collect());
-        for child in self._view().get_children() {
+        for child in self._view().get_children().iter().cloned() {
             let mut emoji = getattr(child, "emoji", ());
             if { let _ = (emoji); false } {
                 by_emoji[emoji.name] = serde_json::to_value(&(child)).unwrap();

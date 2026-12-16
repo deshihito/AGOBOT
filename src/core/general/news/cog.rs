@@ -813,7 +813,7 @@ pub const CUSTOM_FETCH_SPACING_SECONDS: i64 = 2;
 pub fn format_post(items: Vec<crate::core::general::news::feeds::NewsItem>, topic_keys: Vec<String>) -> String {
     let mut labels = (topic_keys.iter().cloned().filter(|key| crate::core::general::news::feeds::__data_TOPICS().contains_key((key).as_str())).map(|key| ((crate::core::general::news::feeds::__data_TOPICS()).get((key).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))).clone()).0)).collect::<Vec<_>>().join("・");
     let mut lines = vec![format!("📰 **ニュース（{}）**", labels)];
-    for item in items {
+    for item in items.iter().cloned() {
         let mut title = item.title.replace("[", "［").replace("]", "］");
         let mut when = ("").to_string();
         if item.published.is_some() {
@@ -828,7 +828,7 @@ pub fn format_post(items: Vec<crate::core::general::news::feeds::NewsItem>, topi
 pub fn format_custom_post(items: Vec<crate::core::general::news::feeds::NewsItem>, feed_name: String) -> String {
     let mut name = feed_name.replace("[", "［").replace("]", "］");
     let mut lines = vec![format!("📡 **{}**", name)];
-    for item in items {
+    for item in items.iter().cloned() {
         let mut title = item.title.replace("[", "［").replace("]", "］");
         let mut when = ("").to_string();
         if item.published.is_some() {

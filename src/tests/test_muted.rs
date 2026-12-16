@@ -6945,7 +6945,7 @@ impl Base {
         self.cogs = Vec::<Muted>::new();
     }
     pub async fn asyncTearDown(&mut self) {
-        for cog in self.cogs {
+        for cog in self.cogs.iter().cloned() {
             cog.cog_unload();
         }
     }
@@ -7095,7 +7095,7 @@ impl LoopTest {
         self.cogs = Vec::<Muted>::new();
     }
     pub async fn asyncTearDown(&mut self) {
-        for cog in self.cogs {
+        for cog in self.cogs.iter().cloned() {
             cog.cog_unload();
         }
     }
@@ -7275,7 +7275,7 @@ impl PersistenceTest {
         self.cogs = Vec::<Muted>::new();
     }
     pub async fn asyncTearDown(&mut self) {
-        for cog in self.cogs {
+        for cog in self.cogs.iter().cloned() {
             cog.cog_unload();
         }
     }

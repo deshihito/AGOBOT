@@ -218,7 +218,7 @@ impl RestoreMixin {
     // UNIMPLEMENTED: function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user (core/vc/karaoke/restore.py:35:4)
     pub async fn restore_after_restart(&self) {
         let mut entries = crate::core::vc::vc_feature_restore::feature_entries("karaoke".to_string());
-        for (guild_id, snapshot) in entries.iter() {
+        for (guild_id, snapshot) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (restored) escape into enclosing scope (core/vc/karaoke/restore.py:54:12)
             if !(restored) {
                 crate::core::vc::vc_feature_restore::clear_feature("karaoke".to_string(), guild_id);

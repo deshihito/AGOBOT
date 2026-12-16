@@ -1740,7 +1740,7 @@ pub fn build_directory_entry(channels: Vec<Value>, global_channel_ids: HashSet<S
     let mut result: Vec<HashMap<String, String>> = Vec::<HashMap<String, String>>::new();
     let mut seen: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
     let mut global_id: Option<String> = { None };
-    for ch in channels {
+    for ch in channels.iter().cloned() {
         let mut cid = (__get(&ch, "id")).clone();
         let mut name = (__get(&ch, "name")).clone();
         if (!((cid.is_string())) || !((__data__CHANNEL_ID_RE().match_(&cid.as_str().unwrap().to_string())).as_ref().is_some_and(|__x| true)) || seen.contains(&cid.as_str().unwrap().to_string())) {
@@ -1828,7 +1828,7 @@ pub fn sanitize_relay_text(text: String) -> String {
         return "".to_string();
     }
     let mut cleaned = text;
-    for pattern in __data__MENTION_PATTERNS() {
+    for pattern in __data__MENTION_PATTERNS().iter().cloned() {
         cleaned = pattern.sub(&"", &cleaned);
     }
     cleaned = cleaned.replace("@everyone", "everyone").replace("@here", "here");
@@ -1843,7 +1843,7 @@ pub fn parse_board(raw: &Value) -> Vec<Value> {
         return Vec::<serde_json::Value>::new();
     }
     let mut board: Vec<Value> = Vec::<serde_json::Value>::new();
-    for entry in data.as_array().unwrap().clone() {
+    for entry in data.as_array().unwrap().clone().iter().cloned() {
         if !((entry.is_object())) {
             continue;
         }

@@ -5319,7 +5319,7 @@ impl GenerateTest {
         __errs
     }
     pub fn test_difficulties_remove_expected_counts(&mut self) {
-        for (key, (_, removed)) in DIFFICULTIES.iter() {
+        for (key, (_, removed)) in DIFFICULTIES.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let __ut_label_1 = vec![format!("difficulty={}", __xlate_py_repr(&__XlatePyVal::Str((key).to_string())))].join(", ");
             let __ut_res_0 = __xlate_catch(|| {
                 let (mut puzzle, mut solution) = generate(__XlateRandom::new_seeded(11), key.to_string());

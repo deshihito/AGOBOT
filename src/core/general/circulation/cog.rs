@@ -2918,7 +2918,7 @@ pub fn _lottery_embed(cog: CirculationCog, user_id: i64, image: bool) -> __Xlate
     let (mut hero, mut sections) = lottery_panel_content(cog, user_id);
     embed.add_field(hero.label, format!("**{}**", hero.value), true);
     embed.add_field("締切".to_string(), { let __s = &hero.sub; __s.strip_prefix(&"締切 ").unwrap_or(__s).to_string() }, true);
-    for __row_0 in sections {
+    for __row_0 in sections.iter().cloned() {
         let (section_title, rows) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
         if __xlate_value_compare("is", &section_title, &{ let _ = (()); serde_json::Value::Null }) {
             for row in { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {

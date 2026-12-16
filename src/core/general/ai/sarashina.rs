@@ -1834,7 +1834,7 @@ pub fn api_keys() -> Vec<String> {
     candidates.extend((2..11).collect::<Vec<i64>>().iter().cloned().map(|i| std::env::var(&format!("SARASHINA_API_KEY_{}", i)).ok()));
     candidates.extend(std::env::var(&"SARASHINA_API_KEYS").unwrap_or_else(|_| "".to_string()).split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>());
     let mut keys: Vec<String> = Vec::<String>::new();
-    for candidate in candidates {
+    for candidate in candidates.iter().cloned() {
         if candidate.is_none() {
             continue;
         }

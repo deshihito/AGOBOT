@@ -2395,7 +2395,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
         return embed;
     }
     embed.set_footer(Some(pity_line), None);
-    for rarity in { let mut __v = crate::core::game::gacha::gacha::RARITY_ORDER.clone(); __v.reverse(); __v } {
+    for rarity in { let mut __v = crate::core::game::gacha::gacha::RARITY_ORDER.clone(); __v.reverse(); __v }.iter().cloned() {
         let mut chars = (owned).keys().cloned().collect::<Vec<_>>().into_iter().filter(|char_id| __xlate_value_compare("==", &((crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()).get(&serde_json::to_value(&(char_id)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id))).clone()).get("rarity").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity"))).clone(), &serde_json::to_value(&(rarity)).unwrap())).map(|char_id| (crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()).get(&serde_json::to_value(&(char_id)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id))).clone()).collect::<Vec<_>>();
         if !(!(chars).is_empty()) {
             continue;

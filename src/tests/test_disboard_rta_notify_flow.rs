@@ -8393,7 +8393,7 @@ impl ReconcileRestoreTest {
         (cog._reconcile()).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(cog._reminders))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, Some(format!("{}", format!("{}: 復元されていない", kind))));
         gate.set();
-        for task in cog._timers.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>() {
+        for task in cog._timers.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
             (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         }
         let mut titles = channel.sent.iter().filter(|kw| ((**kw).get("embed").cloned()).as_ref().is_some_and(|__x| __truthy(__x))).map(|kw| (((*kw)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed"))).clone().get("title").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>();
@@ -8495,7 +8495,7 @@ impl SendFailureVisibilityTest {
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 30i64);
         let __ut_res_10 = __xlate_catch_future(async {
             gate.set();
-            for task in cog._timers.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>() {
+            for task in cog._timers.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
                 (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             }
         }).await;
@@ -8520,7 +8520,7 @@ impl SendFailureVisibilityTest {
         __xlate_log_capture_begin(Some("cogs.disboard_rta".to_string()), 30i64);
         let __ut_res_15 = __xlate_catch_future(async {
             gate.set();
-            for task in cog._timers.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>() {
+            for task in cog._timers.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
                 (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             }
         }).await;

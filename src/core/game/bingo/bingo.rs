@@ -1883,10 +1883,10 @@ impl BingoCard {
         if self.has_bingo() {
             return false;
         }
-        self._lines().iter().any(|line| (*line).chars().map(|__c| __c.to_string()).filter(|(r, c)| !(__xlate_index(&(__xlate_index(&(self.marked), r as i64)), c as i64))).count() as i64 == 1)
+        self._lines().iter().any(|line| (*line).chars().map(|__c| __c.to_string()).filter(|__sum_item| { let (r, c) = __sum_item.clone(); !(__xlate_index(&(__xlate_index(&(self.marked), r as i64)), c as i64)) }).count() as i64 == 1)
     }
     pub fn marks_needed(&mut self) -> i64 {
-        self._lines().iter().cloned().map(|line| line.chars().map(|__c| __c.to_string()).filter(|(r, c)| !(__xlate_index(&(__xlate_index(&(self.marked), r as i64)), c as i64))).count() as i64).reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "min() iterable argument is empty".to_string()))
+        self._lines().iter().cloned().map(|line| line.chars().map(|__c| __c.to_string()).filter(|__sum_item| { let (r, c) = __sum_item.clone(); !(__xlate_index(&(__xlate_index(&(self.marked), r as i64)), c as i64)) }).count() as i64).reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "min() iterable argument is empty".to_string()))
     }
 }
 

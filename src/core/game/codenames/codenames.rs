@@ -1854,7 +1854,7 @@ impl CodenamesGame {
         __this
     }
     pub fn remaining(&mut self, team: String) -> i64 {
-        self.key.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter(|(i, k)| (k == team && !(__xlate_index(&(self.revealed), i as i64)))).count() as i64
+        self.key.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().cloned().filter(|__sum_item| { let (i, k) = __sum_item.clone(); (k == team && !(__xlate_index(&(self.revealed), i as i64))) }).count() as i64
     }
     pub fn give_hint(&mut self, team: String, word: String, count: i64) {
         if (self.phase.as_str() != "hint" || team != self.turn) {

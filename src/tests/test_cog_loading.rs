@@ -3096,7 +3096,7 @@ impl CogLoadingTest {
         // UNIMPLEMENTED: assignment to undeclared class attribute `cls.slash_names` is unsupported (tests/test_cog_loading.py:48:8)
         async fn run() {
             let mut bot = __XlateBot::new(serde_json::Value::String("!".to_string()), true);
-            for ext in _cog_modules() {
+            for ext in _cog_modules().iter().cloned() {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_2: Option<()> = None;

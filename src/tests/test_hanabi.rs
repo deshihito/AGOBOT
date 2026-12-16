@@ -6438,7 +6438,7 @@ impl DeckTest {
         let mut deck = build_deck(__XlateRandom::new_seeded(1));
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((deck).iter().map(|__pyv_4| { let __pyt_5 = (__pyv_4); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_5.0).to_string()), __XlatePyVal::Int((*(&__pyt_5.1)) as i128)]) }).collect())]), __XlatePyVal::Int(((50)) as i128), self.__base.long_message, None);
         for color in (COLORS).iter().cloned() {
-            for (num, cnt) in COUNTS.iter() {
+            for (num, cnt) in COUNTS.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
                 __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List(((deck.iter().cloned().filter(|c| c == (color.to_string(), num)).map(|c| 1)).collect::<Vec<_>>()).iter().map(|__pyv_8| __XlatePyVal::Int((*(__pyv_8)) as i128)).collect())]), __XlatePyVal::Int(((cnt)) as i128), self.__base.long_message, None);
             }
         }

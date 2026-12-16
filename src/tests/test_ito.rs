@@ -5354,7 +5354,7 @@ impl ItoSessionTest {
         let mut s = ItoSession::new(vec![1, 2, 3], vec!["強い武器".to_string()], Some(__XlateRandom::new_seeded(3)));
         s.next_round();
         let mut order = { let __v = s.players.clone(); let __rev = false; let __kf = |__xlate_elem: i64| { let uid = __xlate_elem; (s.numbers).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
-        for uid in order {
+        for uid in order.iter().cloned() {
             __xlate_assert_true(__XlatePyVal::Bool((s.play(uid))), self.__base.long_message, None);
         }
         __xlate_assert_true(__XlatePyVal::Bool((s.round_done())), self.__base.long_message, None);
@@ -5367,7 +5367,7 @@ impl ItoSessionTest {
         let mut order = { let __v = s.players.clone(); let __rev = false; let __kf = |__xlate_elem: i64| { let uid = __xlate_elem; -(s.numbers).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
         __xlate_assert_true(__XlatePyVal::Bool((s.play(__xlate_index(&(order), 0 as i64)))), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((s.play(__xlate_index(&(order), 0 as i64)))), self.__base.long_message, None);
-        for uid in __xlate_slice_vec(&order, Some(1 as i64), None, None) {
+        for uid in __xlate_slice_vec(&order, Some(1 as i64), None, None).iter().cloned() {
             s.play(uid);
         }
         __xlate_assert_true(__XlatePyVal::Bool((s.round_done())), self.__base.long_message, None);

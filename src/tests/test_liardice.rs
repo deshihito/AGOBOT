@@ -5370,7 +5370,7 @@ impl LiarDiceGameTest {
     }
     pub fn test_initial_hands(&mut self) {
         let mut game = self.make();
-        for uid in game.players {
+        for uid in game.players.iter().cloned() {
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List(((game.hands).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone()).iter().map(|__pyv_3| __XlatePyVal::Int((*(__pyv_3)) as i128)).collect())]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
             __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List((((game.hands).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone().iter().cloned().map(|d| { let __cmp_6 = d; (1 <= __cmp_6) && (__cmp_6 <= 6) })).collect::<Vec<_>>()).iter().map(|__pyv_7| __XlatePyVal::Bool(*(__pyv_7))).collect())]), self.__base.long_message, None);
         }

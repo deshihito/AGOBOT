@@ -4692,7 +4692,7 @@ pub fn apply_reset(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBuf, 
         }
     }
     _write_json(&(backup_dir.join("meta.json")), &(serde_json::Value::Object(vec![(("created_at").to_string(), serde_json::to_value(&(__XlateDatetime::now(None).isoformat_sep_timespec("T", "seconds"))).unwrap()), (("users").to_string(), serde_json::to_value(&(((rows).len() as i64))).unwrap()), (("reset_balance").to_string(), serde_json::to_value(&(RESET_BALANCE)).unwrap()), (("reset_pool").to_string(), serde_json::to_value(&(RESET_POOL)).unwrap())].into_iter().collect())));
-    for row in rows {
+    for row in rows.iter().cloned() {
         users_io.set_balance(__str_of(&(row).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()), RESET_BALANCE, 0);
     }
     _write_json(&(pool_path), &(reset_pool_state(today)));
@@ -4709,7 +4709,7 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
     if !((rows.is_array())) {
         __xlate_raise("ValueError", format!("{}", format!("バックアップの users.json が読めません: {}", backup_dir.display())));
     }
-    for row in rows.as_array().unwrap().clone() {
+    for row in rows.as_array().unwrap().clone().iter().cloned() {
         users_io.set_balance(__str_of(&(row).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()), __xlate_val_to_i64(&{ let __v = (__get(&row, "balance")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }), __xlate_val_to_i64(&{ let __v = (__get(&row, "debt")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }));
     }
     for name in { let __t = (("economy_pool.json".to_string(), "gambling.json".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {

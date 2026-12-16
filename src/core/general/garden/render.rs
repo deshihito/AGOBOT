@@ -2748,7 +2748,7 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
     let mut anchors = __xlate_slice_vec(&{ let __t = ((0.45, 0.65, 0.82, 0.93, 1.0)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|f| __xlate_index(&(points), std::cmp::min(((points).len() as i64) - 1, ((((((points).len() as i64)) as f64) * f) as i64)) as i64)).collect::<Vec<_>>(), None, Some(pads as i64), None);
     anchors.extend(vec![((__xlate_index(&(points), -1 as i64)).0, (__xlate_index(&(points), -1 as i64)).1)]);
     let mut seen: Vec<(f64, f64)> = Vec::<(f64, f64)>::new();
-    for (ax, ay) in anchors {
+    for (ax, ay) in anchors.iter().cloned() {
         if seen.iter().any(|(sx, sy)| ((ax - sx).abs() < 12 && (ay - sy).abs() < 8)) {
             continue;
         }

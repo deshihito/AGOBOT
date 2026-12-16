@@ -5058,7 +5058,7 @@ impl ListFilterViewTest {
         // UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): GlobalRoomListView (tests/test_gvc_language.py:260:8)
         let mut view = GlobalRoomListView(__XlateNamespace::new(vec![]), 10);
         let mut texts = vec![];
-        for item in view.clone().get_children() {
+        for item in view.clone().get_children().iter().cloned() {
             collect_texts(item, texts);
         }
         let mut joined = texts.join("\n");

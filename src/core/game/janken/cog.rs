@@ -4329,7 +4329,7 @@ impl Janken {
             }
             let mut result = (wallet.clone().unwrap()._change_balance(__str_of(&uid), -g.wager)).await;
             if (result == crate::core::general::wallet::cog::__data_INSUFFICIENT() || result.is_none()) {
-                for paid_uid in debited {
+                for paid_uid in debited.iter().cloned() {
                     let mut refunded = (wallet.clone().unwrap()._change_balance(__str_of(&paid_uid), g.wager)).await;
                     if (refunded == crate::core::general::wallet::cog::__data_INSUFFICIENT() || refunded.is_none()) {
                         __data_logger().critical(&format!("janken: 徴収の巻き戻し返金に失敗しました。台帳に残し再起動時に返金します user={} amount={}", __str_of(&(paid_uid)), g.wager));
@@ -4419,7 +4419,7 @@ impl Janken {
         let mut entries = self.escrow_ledger.entries();
         let mut live = { let __v = &(self.games); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
         self._refunded = true;
-        for (channel_id, entry) in entries.iter() {
+        for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if live.contains(&channel_id) {
                 continue;
             }

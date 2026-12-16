@@ -6431,7 +6431,7 @@ impl GachaPartySelectTest {
         let mut store = crate::core::game::gacha::gacha::GachaStore::new(std::path::PathBuf::from(tmp).join("gacha.json"), 20, 60.0);
         let mut all_ids = gacha_core.CHARACTERS.iter().map(|c| ((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>();
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((all_ids).iter().map(|__pyv_3| __xlate_py_from_json((__pyv_3))).collect())]), __XlatePyVal::Int(((25)) as i128), "greater", self.__base.long_message, None);
-        for char_id in all_ids {
+        for char_id in all_ids.iter().cloned() {
             store.add("1".to_string(), __str_of(&(char_id)));
         }
         let mut lowest = (__xlate_index(&(gacha_core.CHARACTERS), -1 as i64)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone();

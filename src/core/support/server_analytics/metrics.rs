@@ -1755,7 +1755,7 @@ pub fn _window(snapshot: &Value, end: __XlateDate, days: i64) -> Vec<(__XlateDat
 
 pub fn _merge_counter(window: Vec<(__XlateDate, Value)>, key: String) -> Value {
     let mut merged: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    for (_day_date, day) in window {
+    for (_day_date, day) in window.iter().cloned() {
         for (item_key, count) in { let __v = (__get(&day, &key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }.as_object().unwrap().iter() {
             merged[item_key] = serde_json::to_value(&(__xlate_value_binop("+", &__get_or(&merged, item_key, serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(__xlate_val_to_i64(count))).unwrap()))).unwrap();
         }
@@ -1770,13 +1770,13 @@ pub fn _top(counter: &Value, limit: i64) -> Vec<Value> {
 pub fn build_overview(snapshot: &Value, end: __XlateDate, days: i64, top_limit: i64) -> Overview {
     let mut window = _window(snapshot, end, days);
     let mut users = _merge_counter(window, "users".to_string());
-    let mut overview = Overview::new(((end ) - (__XlateTimedelta::from_parts(days - 1, 0, 0, 0, 0, 0, 0))), end, window.iter().map(|(_d, day)| (((day.get("messages") || (0 != 0))) as i64)).sum::<i64>(), __len(&users), window.iter().map(|(_d, day)| (day.get("vc_seconds") || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))).values().into_iter().map(|v| ((v) as i64)).sum::<i64>()).sum::<i64>(), window.iter().map(|(_d, day)| (((day.get("new_members") || (0 != 0))) as i64)).sum::<i64>(), window.iter().filter_map(|__comp_item| { let (day_date, day) = __comp_item.clone(); Some((day_date, __xlate_val_to_i64(&{ let __v = (__get(&day, "messages")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))) }).collect::<Vec<_>>(), _top(&(users), top_limit), _top(&(_merge_counter(window, "emojis".to_string())), top_limit), _top(&(_merge_counter(window, "reacted".to_string())), top_limit), _top(&(_merge_counter(window, "mentioned".to_string())), top_limit), window.iter().filter(|(_d, day)| day).count() as i64);
+    let mut overview = Overview::new(((end ) - (__XlateTimedelta::from_parts(days - 1, 0, 0, 0, 0, 0, 0))), end, window.iter().cloned().map(|__sum_item| { let (_d, day) = __sum_item.clone(); __xlate_val_to_i64(&{ let __v = (__get(&day, "messages")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }) }).sum::<i64>(), __len(&users), window.iter().cloned().map(|__sum_item| { let (_d, day) = __sum_item.clone(); { let __v = (__get(&day, "vc_seconds")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }.as_object().unwrap().values().map(|v| __xlate_val_to_i64(v)).sum::<i64>() }).sum::<i64>(), window.iter().cloned().map(|__sum_item| { let (_d, day) = __sum_item.clone(); __xlate_val_to_i64(&{ let __v = (__get(&day, "new_members")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }) }).sum::<i64>(), window.iter().filter_map(|__comp_item| { let (day_date, day) = __comp_item.clone(); Some((day_date, __xlate_val_to_i64(&{ let __v = (__get(&day, "messages")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))) }).collect::<Vec<_>>(), _top(&(users), top_limit), _top(&(_merge_counter(window, "emojis".to_string())), top_limit), _top(&(_merge_counter(window, "reacted".to_string())), top_limit), _top(&(_merge_counter(window, "mentioned".to_string())), top_limit), window.iter().cloned().filter(|__sum_item| { let (_d, day) = __sum_item.clone(); __truthy(&(day)) }).count() as i64);
     overview
 }
 
 pub fn build_heatmap(snapshot: &Value, end: __XlateDate, days: i64) -> Vec<Vec<i64>> {
     let mut matrix = (0..7).collect::<Vec<i64>>().iter().map(|_| { let __seq = (vec![0]); let __n = ((24)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }).collect::<Vec<_>>();
-    for (day_date, day) in _window(snapshot, end, days) {
+    for (day_date, day) in _window(snapshot, end, days).iter().cloned() {
         let mut hours = { let __v = (__get(&day, "hours")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };
         let mut row = __xlate_index(&(matrix), day_date.weekday() as i64);
         for hour in 0..24 {

@@ -1586,7 +1586,7 @@ pub fn news_settings(guild_id: i64) -> Value {
     let mut raw_feeds = (__get(&raw, "custom_feeds")).clone();
     if (raw_feeds.is_array()) {
         let mut cleaned_feeds: Vec<Value> = Vec::new();
-        for entry in raw_feeds.as_array().unwrap().clone() {
+        for entry in raw_feeds.as_array().unwrap().clone().iter().cloned() {
             if !((entry.is_object())) {
                 continue;
             }

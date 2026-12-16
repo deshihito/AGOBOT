@@ -5920,7 +5920,7 @@ impl RegistryConsistencyTest {
         let mut specs = RegistryConsistencyTest::__classvar_registry().lock().unwrap().clone().all();
         let mut ids = specs.iter().map(|spec| ((*spec).id).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((ids).iter().map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string())).collect())]), __xlate_py_builtin("len", vec![__xlate_py_set_of(__XlatePyVal::List((ids).iter().map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string())).collect()))]), self.__base.long_message, None);
-        for spec in specs {
+        for spec in specs.iter().cloned() {
             __xlate_assert_eq(__XlatePyVal::Str((spec.id).to_string()), __XlatePyVal::Str((format!("{}:{}", spec.root, spec.value)).to_string()), self.__base.long_message, None);
             __xlate_assert_in(__XlatePyVal::Str((spec.root).to_string()), __XlatePyVal::List(((crate::core::general::action_registry::ROOT_LABELS)).iter().map(|__pyv_9| { let __pyt_10 = (__pyv_9); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_10.0).to_string()), __XlatePyVal::Str((&__pyt_10.1).to_string())]) }).collect()), self.__base.long_message, None);
         }
@@ -5994,7 +5994,7 @@ impl ShortcutRootsGenerationTest {
     }
     pub fn test_shape_and_root_order(&mut self) {
         __xlate_assert_eq(__xlate_py_list_of(match &(ShortcutRootsGenerationTest::__classvar_roots().lock().unwrap().clone()) { Some(__pyv_44) => __xlate_py_from_json((__pyv_44)), None => __XlatePyVal::Null }), __XlatePyVal::List(vec![__XlatePyVal::Str(("general").to_string()), __XlatePyVal::Str(("vc").to_string()), __XlatePyVal::Str(("game").to_string()), __XlatePyVal::Str(("support").to_string()), __XlatePyVal::Str(("help").to_string())]), self.__base.long_message, None);
-        for (root, (label, items)) in ShortcutRootsGenerationTest::__classvar_roots().lock().unwrap().clone().iter() {
+        for (root, (label, items)) in ShortcutRootsGenerationTest::__classvar_roots().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_eq(__xlate_py_from_json(&(label)), __XlatePyVal::Str((format!("/{}", root)).to_string()), self.__base.long_message, None);
             for __row_45 in { let __v = &(items); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 let (item_label, value) = (__row_45.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_45.get(1).cloned().unwrap_or(serde_json::Value::Null));
@@ -6034,7 +6034,7 @@ impl ShortcutRootsGenerationTest {
 pub fn _action_candidates(mut registry: Option<crate::core::general::action_registry::ActionRegistry>) -> Value {
     registry = Some({ let __v = (registry).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { crate::core::general::action_registry::default_registry() } });
     let mut candidates = serde_json::Value::Object(vec![].into_iter().collect());
-    for spec in registry.clone().unwrap().all() {
+    for spec in registry.clone().unwrap().all().iter().cloned() {
         if (!spec.surfaces.contains("aitools") || spec.risk.as_str() == "blocked") {
             continue;
         }
@@ -6104,7 +6104,7 @@ impl AICandidatesTest {
         }
     }
     pub fn test_candidate_shape(&mut self) {
-        for (key, item) in AICandidatesTest::__classvar_candidates().lock().unwrap().clone().iter() {
+        for (key, item) in AICandidatesTest::__classvar_candidates().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(item))), __XlatePyVal::Set(vec![__XlatePyVal::Str(("root").to_string()), __XlatePyVal::Str(("value").to_string()), __XlatePyVal::Str(("label").to_string()), __XlatePyVal::Str(("genre").to_string()), __XlatePyVal::Str(("risk").to_string()), __XlatePyVal::Str(("params").to_string())]), self.__base.long_message, None);
             __xlate_assert_eq(__XlatePyVal::Str((key).to_string()), __xlate_py_method(__XlatePyVal::Str((format!("{}:{}", __str_of(&(item).get("root").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "root"))).clone()), __str_of(&(item).get("value").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "value"))).clone()))).to_string()), "lower", vec![]), self.__base.long_message, None);
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(item)), __XlatePyVal::Str(("genre").to_string())), __XlatePyVal::Str((format!("/{}", __str_of(&(item).get("root").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "root"))).clone()))).to_string()), self.__base.long_message, None);

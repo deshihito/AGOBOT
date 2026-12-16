@@ -2541,7 +2541,7 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
         return Vec::<(String, String, String)>::new();
     }
     let mut discovered: Vec<(String, String, String)> = Vec::<(String, String, String)>::new();
-    for entry in { let __v = std::fs::read_dir(&__data__MIQ_ASSET_FONTS()).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().clone(); let __rev = false; let __kf = |__xlate_elem: PathBuf| { let p = __xlate_elem; p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() } {
+    for entry in { let __v = std::fs::read_dir(&__data__MIQ_ASSET_FONTS()).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().clone(); let __rev = false; let __kf = |__xlate_elem: PathBuf| { let p = __xlate_elem; p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }.iter().cloned() {
         if (!(entry.is_file()) || !{ let __in_lhs = entry.extension().map(|__s| format!(".{}", __s.to_string_lossy())).unwrap_or_default().to_lowercase(); let __in_t = (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs }) {
             continue;
         }
@@ -2665,7 +2665,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
     }
     let mut _seen_paths = found.iter().filter_map(|__comp_item| { let (_k, _l, path) = __comp_item.clone(); if (path).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(path) } else { None } }).collect::<std::collections::HashSet<_>>();
     let mut _seen_keys = found.iter().filter_map(|__comp_item| { let (key, _l, _p) = __comp_item.clone(); Some(key) }).collect::<std::collections::HashSet<_>>();
-    for (key, label, path) in _miq_discover_asset_fonts() {
+    for (key, label, path) in _miq_discover_asset_fonts().iter().cloned() {
         if (_seen_paths.contains(&path) || _seen_keys.contains(&key)) {
             continue;
         }
@@ -2889,7 +2889,7 @@ pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<Strin
         let mut __try_ret_30: Option<Vec<String>> = None;
         let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
-            for (_k, _l, path) in _miq_available_fonts() {
+            for (_k, _l, path) in _miq_available_fonts().iter().cloned() {
                 _add(path);
             }
             None
@@ -3184,7 +3184,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
         }
     }
     let mut out = vec![];
-    for frame in frames {
+    for frame in frames.iter().cloned() {
         if __xlate_value_compare("in", &frame.get("mode").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(("RGBA".to_string(), "LA".to_string(), "P".to_string()))).unwrap()) {
             let mut rgba = frame.convert("RGBA");
             let mut av = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");

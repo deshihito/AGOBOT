@@ -1499,9 +1499,9 @@ pub fn _git_files(root: &PathBuf) -> Option<Vec<String>> {
 
 pub fn _walk_files(root: &PathBuf) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
-    for (dirpath, dirnames, filenames) in os.walk(root) {
+    for (dirpath, dirnames, filenames) in os.walk(root).iter().cloned() {
         { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = (dirnames.iter().cloned().filter(|d| !crate::code_harness::harness::tools::__data_SKIP_DIRS().contains(&d)).map(|d| d)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
-        for name in { let mut __v = filenames.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+        for name in { let mut __v = filenames.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             out.push(format!("{}", std::path::PathBuf::from(dirpath).join(&name).relative_to(root)));
         }
     }
@@ -1618,7 +1618,7 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     files = Some(files.clone().unwrap().iter().filter(|f| (!(is_denied(&(std::path::PathBuf::from((**f))))) && !((**f).starts_with(&".ago-harness/")))).map(|f| ((*f)).clone()).collect::<Vec<_>>());
     let mut lines_by_file: HashMap<String, i64> = HashMap::new();
     let mut binary = 0;
-    for rel in files.clone().unwrap() {
+    for rel in files.clone().unwrap().iter().cloned() {
         let mut n = _count_lines(&(root.join(&rel)));
         if n.is_none() {
             binary += 1;
@@ -1629,7 +1629,7 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     let mut total_lines = lines_by_file.values().cloned().collect::<Vec<_>>().iter().cloned().sum::<i64>();
     let mut out = vec![format!("{}files: {} ({} text, {} binary/other), total lines: {}", prefix, ((files.clone().unwrap()).len() as i64), ((lines_by_file).len() as i64), binary, total_lines)];
     let mut dirs: HashMap<String, Vec<i64>> = HashMap::new();
-    for rel in files.clone().unwrap() {
+    for rel in files.clone().unwrap().iter().cloned() {
         let mut top = if rel.contains("/") { __xlate_index(&(rel.split(&"/").map(|__s| __s.to_string()).collect::<Vec<String>>()), 0 as i64) } else { "(root)".to_string() };
         let mut d = dirs.entry(top).or_insert(vec![0, 0]).clone();
         { let __v = 1; let __i: i64 = (0) as i64; let __vec = &mut d; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
@@ -1637,14 +1637,14 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     }
     if !(dirs).is_empty() {
         out.push(("by directory (files / lines):").to_string());
-        for (name, (fc, lc)) in __xlate_slice_vec(&{ let __v = dirs.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; let __kf = |__xlate_elem: (String, Vec<i64>)| { let kv = __xlate_elem; -__xlate_index(&((kv).1), 1 as i64) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(12 as i64), None) {
+        for (name, (fc, lc)) in __xlate_slice_vec(&{ let __v = dirs.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; let __kf = |__xlate_elem: (String, Vec<i64>)| { let kv = __xlate_elem; -__xlate_index(&((kv).1), 1 as i64) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(12 as i64), None).iter().cloned() {
             out.push(format!("  {}: {} / {}", name, fc, lc));
         }
     }
     let mut largest = __xlate_slice_vec(&{ let __v = lines_by_file.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; let __kf = |__xlate_elem: (String, i64)| { let kv = __xlate_elem; -(kv).1 }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(12 as i64), None);
     if !(largest).is_empty() {
         out.push(("largest files (lines):").to_string());
-        for (rel, n) in largest {
+        for (rel, n) in largest.iter().cloned() {
             out.push(format!("  {}  {}", __xlate_pyformat_i64(n, ">7"), rel));
         }
     }
@@ -1725,7 +1725,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
                 let mut __try_ret_13: Option<Vec<String>> = None;
                 let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
-                    for line in __xlate_splitlines(&__xlate_bytes_decode_replace(&std::fs::read(&root.join(&readme)).unwrap())) {
+                    for line in __xlate_splitlines(&__xlate_bytes_decode_replace(&std::fs::read(&root.join(&readme)).unwrap())).iter().cloned() {
                         if !(line.trim().to_string()).is_empty() {
                             found.push(format!("README: {}", __xlate_slice_str(&line.trim().to_string(), None, Some(100 as i64), None)));
                             break;

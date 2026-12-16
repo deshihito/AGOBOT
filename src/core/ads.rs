@@ -1595,7 +1595,7 @@ pub fn _get_kv(namespace: String) -> Value {
 
 pub fn partner_creatives_from_records(records: &Value, registry_guild_ids: HashSet<String>) -> Vec<Creative> {
     let mut result: Vec<Creative> = Vec::<Creative>::new();
-    for key in { let mut __v = records.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+    for key in { let mut __v = records.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
         let mut record = (records).get((key).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key))).clone();
         if !((record.is_object())) {
             continue;

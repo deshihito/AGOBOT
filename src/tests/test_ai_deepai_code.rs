@@ -6714,7 +6714,7 @@ impl DeepAICodeUnitTest {
         __xlate_assert_eq(__XlatePyVal::Str(((headers).get("X-DeepAI-Code-Machine").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "X-DeepAI-Code-Machine"))).clone()).to_string()), __XlatePyVal::Str((EXPECTED_FINGERPRINT).to_string()), self.__base.long_message, None);
         __xlate_assert_true(match &(__XlatePattern::new(&"[0-9a-f]{64}").fullmatch(&(headers).get("X-DeepAI-Code-Machine").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "X-DeepAI-Code-Machine"))).clone())) { Some(__pyv_11) => __XlatePyVal::Repr(format!("<re.Match object; span=({}, {}), match={}>", (__pyv_11).start, (__pyv_11).end, __xlate_py_str_repr((__pyv_11).groups.first().cloned().flatten().unwrap_or_default().as_str())), "Match".to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str(((headers).get("User-Agent").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "User-Agent"))).clone()).to_string()), __XlatePyVal::Str((crate::core::general::ai::ai_deepai_code::USER_AGENT).to_string()), self.__base.long_message, None);
-        for value in headers.values().cloned().collect::<Vec<_>>() {
+        for value in headers.values().cloned().collect::<Vec<_>>().iter().cloned() {
             __xlate_assert_not_in(__XlatePyVal::Str((RAW_MACHINE_ID).to_string()), __XlatePyVal::Str((value).to_string()), self.__base.long_message, None);
             __xlate_assert_not_in(__XlatePyVal::Str(("ABCD-1234").to_string()), __XlatePyVal::Str((value).to_string()), self.__base.long_message, None);
         }

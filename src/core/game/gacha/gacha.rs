@@ -2035,7 +2035,7 @@ pub fn roll_pulls(rng: __XlateRandom, count: i64, mut pity: i64) -> (Vec<Value>,
 
 pub fn party_power_of(party_ids: Vec<String>) -> i64 {
     let mut total = 0;
-    for char_id in party_ids {
+    for char_id in party_ids.iter().cloned() {
         let mut character = __data_CHARACTER_BY_ID().get(&format!("{}", char_id)).cloned();
         if character.is_some() {
             total += RARITY_POINTS.iter().find(|(__k, _)| *__k == (character.clone().unwrap()).get("rarity").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity"))).clone()).map(|(_, __v)| *__v).unwrap_or(0);

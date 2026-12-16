@@ -7890,7 +7890,7 @@ impl RoleIdTest {
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List((((crate::core::game::jinrou::common::HELP_ROLES).iter().cloned().map(|r| ((r).len() as i64) == 5)).collect::<Vec<_>>()).iter().map(|__pyv_2| __XlatePyVal::Bool(*(__pyv_2))).collect())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_set_of(__XlatePyVal::List((names).iter().map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string())).collect()))]), __xlate_py_builtin("len", vec![__XlatePyVal::List((names).iter().map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string())).collect())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_set_of(__XlatePyVal::List((slugs).iter().map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string())).collect()))]), __xlate_py_builtin("len", vec![__XlatePyVal::List((slugs).iter().map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string())).collect())]), self.__base.long_message, Some(format!("{}", "役職 ID が重複しています")));
-        for slug in slugs {
+        for slug in slugs.iter().cloned() {
             __xlate_assert_regex(slug.clone(), __data_SLUG().re.as_str().to_string(), false, self.__base.long_message, None);
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }

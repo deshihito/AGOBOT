@@ -1477,7 +1477,7 @@ pub fn _where(request: QueryRequest, types: HashMap<String, String>) -> (Composa
     let mut clauses: Vec<Composable> = Vec::<Composable>::new();
     let mut params: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut operators = serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("=")).unwrap()), (("neq").to_string(), serde_json::to_value(&("<>")).unwrap()), (("gt").to_string(), serde_json::to_value(&(">")).unwrap()), (("gte").to_string(), serde_json::to_value(&(">=")).unwrap()), (("lt").to_string(), serde_json::to_value(&("<")).unwrap()), (("lte").to_string(), serde_json::to_value(&("<=")).unwrap()), (("like").to_string(), serde_json::to_value(&("LIKE")).unwrap()), (("ilike").to_string(), serde_json::to_value(&("ILIKE")).unwrap())].into_iter().collect());
-    for item in QueryRequest::__classvar_filters() {
+    for item in QueryRequest::__classvar_filters().iter().cloned() {
         if !__data_FILTER_OPERATORS().contains(&item.op) {
             __xlate_raise("HTTPException", String::new());
         }

@@ -3323,7 +3323,7 @@ pub const TILE_COLORS: &[(&str, (i64, i64, i64))] = &[("赤", (229, 115, 115)), 
 
 pub fn board_png(game: crate::core::game::hanabi::hanabi::HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
     let mut rows = vec![(COLORS).iter().cloned().map(|c| (if ((game.piles).get(c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone() != 0) { format!("{}", (game.piles).get(c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()) } else { "―".to_string() }, TILE_COLORS.iter().find(|(__k, _)| *__k == c).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))))).collect::<Vec<_>>()];
-    for uid in game.players {
+    for uid in game.players.iter().cloned() {
         rows.push((game.hands).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone().iter().filter_map(|__comp_item| { let (color, num) = __comp_item.clone(); Some((format!("{}", num), TILE_COLORS.iter().find(|(__k, _)| *__k == color).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", color))))) }).collect::<Vec<_>>());
     }
     render_tiles(rows, 52, Some("花火の場（1行目=完成状況）".to_string()))

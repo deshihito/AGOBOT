@@ -2273,7 +2273,7 @@ pub fn _market_changes(state: &Value) -> (f64, f64) {
     let mut rate = __xlate_val_to_f64(&(state).get("rate").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate"))).clone());
     let mut change_day = if __truthy(&((state).get("day_open_rate").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "day_open_rate"))).clone())) { __truediv(rate, __xlate_val_to_f64(&(state).get("day_open_rate").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "day_open_rate"))).clone())) - 1.0 } else { 0.0 };
     let mut change_1h = 0.0;
-    for entry in { let mut __v = (state).get("history").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "history"))).clone().clone(); __v.reverse(); __v } {
+    for entry in { let mut __v = (state).get("history").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "history"))).clone().clone(); __v.reverse(); __v }.iter().cloned() {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (at) escape into enclosing scope (core/general/market/cog.py:81:8)
         if at <= ((now ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))) {
             change_1h = __truediv(rate, __xlate_val_to_f64(&(entry).get("rate").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate"))).clone())) - 1.0;

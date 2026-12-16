@@ -1397,7 +1397,7 @@ impl RestoreMixin {
     // UNIMPLEMENTED: function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user, target_channel (core/vc/transcription/restore.py:40:4)
     pub async fn restore_after_restart(&self) {
         let mut entries = crate::core::vc::vc_feature_restore::feature_entries("transcribe".to_string());
-        for (guild_id, snapshot) in entries.iter() {
+        for (guild_id, snapshot) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;
             {
                 __xlate_install_exc_hook();

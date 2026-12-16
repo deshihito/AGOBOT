@@ -7797,13 +7797,13 @@ impl FakeQuery {
         }
         let mut matched = { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self._match(&(r))).map(|r| r).collect::<Vec<_>>();
         if self.action.as_str() == "update" {
-            for row in matched {
+            for row in matched.iter().cloned() {
                 { let __src = serde_json::to_value(&(self.payload)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (row).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
             }
             return FakeResponse::new(serde_json::to_value(&(matched.iter().map(|r| serde_json::to_value(&((*r))).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>())).unwrap(), serde_json::Value::Null);
         }
         if self.action.as_str() == "delete" {
-            for row in matched {
+            for row in matched.iter().cloned() {
                 rows.remove(row);
             }
             return FakeResponse::new(serde_json::to_value(&(matched.iter().map(|r| serde_json::to_value(&((*r))).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>())).unwrap(), serde_json::Value::Null);
@@ -8080,7 +8080,7 @@ impl AllCommandsTest {
         // project import `config` resolved via crate::
         // project import `core.support` resolved via crate::
         *AllCommandsTest::__classvar_patches().lock().unwrap() = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)")];
-        for item in AllCommandsTest::__classvar_patches().lock().unwrap().clone() {
+        for item in AllCommandsTest::__classvar_patches().lock().unwrap().clone().iter().cloned() {
             (item).start();
         }
         *AllCommandsTest::__classvar_loop().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null });
@@ -8178,7 +8178,7 @@ impl AllCommandsTest {
             }
             AllCommandsTest::__classvar_loop().lock().unwrap().clone().close();
         }
-        for item in { let mut __v = AllCommandsTest.patches.clone(); __v.reverse(); __v } {
+        for item in { let mut __v = AllCommandsTest.patches.clone(); __v.reverse(); __v }.iter().cloned() {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_25: Option<()> = None;
@@ -8231,7 +8231,7 @@ impl AllCommandsTest {
         AllCommandsTest::__classvar_bot().lock().unwrap().clone().wait_until_ready = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("CancelledError", "".to_string()); __mock };
         AllCommandsTest::__classvar_bot().lock().unwrap().clone().r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
         *AllCommandsTest::__classvar_skipped().lock().unwrap() = serde_json::Value::Object(vec![].into_iter().collect());
-        for name in { let mut __v = std::fs::read_dir(&__data_ROOT().join("cogs")).unwrap().filter_map(|__e| __e.ok()).map(|__e| __e.file_name().to_string_lossy().into_owned()).collect::<Vec<String>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+        for name in { let mut __v = std::fs::read_dir(&__data_ROOT().join("cogs")).unwrap().filter_map(|__e| __e.ok()).map(|__e| __e.file_name().to_string_lossy().into_owned()).collect::<Vec<String>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             if (!(name.ends_with(&".py")) || name.starts_with(&"__")) {
                 continue;
             }
@@ -8289,10 +8289,10 @@ impl AllCommandsTest {
         }
         *AllCommandsTest::__classvar_slash().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported").into_iter().filter(|c| !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).map(|c| (c.qualified_name, c)).collect::<std::collections::HashMap<_, _>>()); serde_json::Value::Null });
         *AllCommandsTest::__classvar_prefix().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported").into_iter().filter(|c| !__data_BUILTIN_PREFIX().contains(&c.qualified_name)).map(|c| (c.qualified_name, c)).collect::<std::collections::HashMap<_, _>>()); serde_json::Value::Null });
-        for (name, command) in { let mut __v = (AllCommandsTest::__classvar_slash().lock().unwrap().clone()).as_ref().expect("NoneType has no attribute 'items'").as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v } {
+        for (name, command) in { let mut __v = (AllCommandsTest::__classvar_slash().lock().unwrap().clone()).as_ref().expect("NoneType has no attribute 'items'").as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_all_commands.py:484:12)
         }
-        for (name, command) in { let mut __v = (AllCommandsTest::__classvar_prefix().lock().unwrap().clone()).as_ref().expect("NoneType has no attribute 'items'").as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v } {
+        for (name, command) in { let mut __v = (AllCommandsTest::__classvar_prefix().lock().unwrap().clone()).as_ref().expect("NoneType has no attribute 'items'").as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_all_commands.py:486:12)
         }
     }
@@ -8342,7 +8342,7 @@ impl AllCommandsTest {
     }
     pub fn test_known_issues_are_still_present(&mut self) {
         let mut results = self.runs().into_iter().filter_map(|__comp_item| { let (label, _, result) = __comp_item.clone(); Some((label, result)) }).collect::<std::collections::HashMap<_, _>>();
-        for (label, reason) in { let mut __v = __data_KNOWN_ISSUES().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+        for (label, reason) in { let mut __v = __data_KNOWN_ISSUES().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             let __ut_label_58 = vec![format!("command={}", __xlate_py_repr(&__XlatePyVal::Str((label).to_string()))), format!("reason={}", __xlate_py_repr(&__XlatePyVal::Str((reason).to_string())))].join(", ");
             let __ut_res_57 = __xlate_catch(|| {
                 let mut result = results[label];

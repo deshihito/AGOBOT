@@ -6770,9 +6770,9 @@ impl AreasTest {
     pub fn test_table_integrity(&mut self) {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::weather::areas::__data_BLOCKS()).iter().map(|__pyv_8| { let __pyt_9 = (__pyv_8); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_9.0).to_string()), __XlatePyVal::Str((&__pyt_9.1).to_string()), __XlatePyVal::List((&__pyt_9.2).iter().map(|__pyv_10| { let __pyt_11 = (__pyv_10); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_11.0).to_string()), __XlatePyVal::Str((&__pyt_11.1).to_string())]) }).collect())]) }).collect())]), __XlatePyVal::Int(((11)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Dict((crate::core::general::weather::areas::__data_OFFICE_NAMES()).iter().map(|(__pyk_16, __pyv_17)| (__XlatePyVal::Str((__pyk_16).to_string()), __XlatePyVal::Str((__pyv_17).to_string()))).collect())]), __XlatePyVal::Int(((58)) as i128), self.__base.long_message, None);
-        for (block, _label, offices) in crate::core::general::weather::areas::__data_BLOCKS() {
+        for (block, _label, offices) in crate::core::general::weather::areas::__data_BLOCKS().iter().cloned() {
             __xlate_assert_true(__XlatePyVal::List((offices).iter().map(|__pyv_20| { let __pyt_21 = (__pyv_20); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_21.0).to_string()), __XlatePyVal::Str((&__pyt_21.1).to_string())]) }).collect()), self.__base.long_message, None);
-            for (code, _name) in offices {
+            for (code, _name) in offices.iter().cloned() {
                 __xlate_assert_eq(__XlatePyVal::Str(((crate::core::general::weather::areas::__data_OFFICE_BLOCK()).get((code).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", code))).clone()).to_string()), __XlatePyVal::Str((block).to_string()), self.__base.long_message, None);
                 __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Str((code).to_string())]), __XlatePyVal::Int(((6)) as i128), self.__base.long_message, None);
             }

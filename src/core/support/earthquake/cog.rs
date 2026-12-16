@@ -2626,7 +2626,7 @@ impl EarthquakeCog {
         if __xlate_value_compare("!=", &new_state, &state) {
             self.posted.save(&(new_state));
         }
-        for event in posts {
+        for event in posts.iter().cloned() {
             (self._deliver(event)).await;
         }
         posts

@@ -2279,7 +2279,7 @@ pub fn cli_path() -> Option<String> {
     candidates.extend((std::path::PathBuf::from("/usr/local/bin/omnirush"), std::path::PathBuf::from("/usr/bin/omnirush")));
     let mut nvm_root = home.join(".nvm").join("versions").join("node");
     candidates.extend(__xlate_glob(&nvm_root, &"*/bin/omnirush", false));
-    for candidate in candidates {
+    for candidate in candidates.iter().cloned() {
         if (candidate.is_file() && os.access(candidate, os.X_OK)) {
             return Some(candidate.to_string_lossy().into_owned());
         }

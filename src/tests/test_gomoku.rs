@@ -4712,7 +4712,7 @@ pub fn __data_W() -> &'static String {
 }
 
 pub fn place(mut board: Vec<Vec<String>>, player: String, cells: Vec<(i64, i64)>) -> Vec<Vec<String>> {
-    for (r, c) in cells {
+    for (r, c) in cells.iter().cloned() {
         board[r as usize][c as usize] = player;
     }
     board

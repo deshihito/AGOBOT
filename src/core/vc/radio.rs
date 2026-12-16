@@ -2008,7 +2008,7 @@ impl RadioCog {
     }
     pub async fn cog_unload(&self) {
         self._supervisor.cancel();
-        for state in self._states.values().cloned().collect::<Vec<_>>() {
+        for state in self._states.values().cloned().collect::<Vec<_>>().iter().cloned() {
             if (state.restart_task.is_some() && !(state.restart_task.done())) {
                 state.restart_task.cancel();
             }

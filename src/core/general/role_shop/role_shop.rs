@@ -1475,7 +1475,7 @@ pub fn products(section: Option<Value>) -> Vec<Value> {
 }
 
 pub fn find_product(section: Option<Value>, role_id: i64) -> Option<Value> {
-    for product in products(section) {
+    for product in products(section).iter().cloned() {
         if __xlate_value_compare("==", &(product).get("role_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "role_id"))).clone(), &serde_json::to_value(&(((role_id) as i64))).unwrap()) {
             return Some(product);
         }

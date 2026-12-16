@@ -2372,7 +2372,7 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
     }
     let mut items: Vec<NewsItem> = Vec::<NewsItem>::new();
     let mut seen_links: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
-    for entry in articles.as_ref().unwrap().as_array().unwrap().clone() {
+    for entry in articles.as_ref().unwrap().as_array().unwrap().clone().iter().cloned() {
         if !((entry.is_object())) {
             continue;
         }

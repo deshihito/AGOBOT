@@ -2032,7 +2032,7 @@ impl LoveLetterGame {
         self.round_over = true;
         self.round_winners = winners.iter().cloned().collect::<Vec<_>>();
         self.last_round_winners = winners.iter().cloned().collect::<Vec<_>>();
-        for pid in winners {
+        for pid in winners.iter().cloned() {
             { let __v = 1; let __k = pid; let __slot = match &__k { serde_json::Value::String(__ks) => &mut (self.tokens.as_mut().expect("NoneType is not subscriptable"))[__ks.as_str()], serde_json::Value::Number(__kn) if __kn.as_u64().is_some() => &mut (self.tokens.as_mut().expect("NoneType is not subscriptable"))[__kn.as_u64().unwrap() as usize], __other => &mut (self.tokens.as_mut().expect("NoneType is not subscriptable"))[__other.to_string().as_str()] }; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         }
         event["round_winners"] = serde_json::to_value(&(winners.iter().cloned().collect::<Vec<_>>())).unwrap();

@@ -638,7 +638,7 @@ pub fn ensure_opus() -> bool {
         }
     }
     let mut possible_paths = vec!["libopus.so.0".to_string(), "libopus.so".to_string(), "/usr/lib/aarch64-linux-gnu/libopus.so.0".to_string(), "/usr/lib/arm-linux-gnueabihf/libopus.so.0".to_string(), "/usr/lib/x86_64-linux-gnu/libopus.so.0".to_string()];
-    for path in possible_paths {
+    for path in possible_paths.iter().cloned() {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_6: Option<bool> = None;

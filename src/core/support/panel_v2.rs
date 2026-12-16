@@ -3067,7 +3067,7 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
     if (embed.clone().unwrap().description).as_ref().is_some_and(|__x| !__x.is_empty()) {
         parts.push((embed.clone().unwrap().description).unwrap());
     }
-    for field in embed.clone().unwrap().fields {
+    for field in embed.clone().unwrap().fields.iter().cloned() {
         parts.push(format!("**{}**\n{}", __str_of(&field.get("name").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&field.get("value").cloned().unwrap_or(serde_json::Value::Null))));
     }
     if ((embed.clone().unwrap().footer).as_ref().is_some_and(|__x| __truthy(__x)) && __truthy(&((embed.clone().unwrap().footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null)))) {
@@ -3099,7 +3099,7 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
         return { None };
     }
     let mut gallery = __XlateMediaGallery::new(vec![], None);
-    for url in urls {
+    for url in urls.iter().cloned() {
         gallery.clone().add_item(url.clone(), None, false);
     }
     Some(gallery)
@@ -3108,7 +3108,7 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
 pub fn build_rows(items: Vec<__XlateUiItem>) -> Vec<Vec<__XlateUiItem>> {
     let mut explicit: HashMap<i64, Vec<__XlateUiItem>> = HashMap::new();
     let mut auto: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
-    for item in items {
+    for item in items.iter().cloned() {
         let mut row = getattr(item, "row", ());
         if { let _ = (row); true } {
             auto.push(item.clone());
@@ -3122,8 +3122,8 @@ pub fn build_rows(items: Vec<__XlateUiItem>) -> Vec<Vec<__XlateUiItem>> {
     }
     let mut rows: Vec<Vec<__XlateUiItem>> = Vec::<Vec<__XlateUiItem>>::new();
     let mut buffer: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
-    for group in groups {
-        for item in group {
+    for group in groups.iter().cloned() {
+        for item in group.iter().cloned() {
             if ({ let __t = &(item); (__t.is_ui_kind("Select")) }) {
                 if !(buffer).is_empty() {
                     rows.push(buffer.clone());

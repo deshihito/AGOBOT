@@ -1375,7 +1375,7 @@ pub fn build_roles(path: &PathBuf) -> Vec<Value> {
     let mut help_roles = load_help_roles(path);
     crate::core::game::jinrou::jinrou_guide::register_roles(serde_json::to_value(&(help_roles)).unwrap());
     let mut roles = vec![];
-    for e in help_roles {
+    for e in help_roles.iter().cloned() {
         let mut r = normalize(&(e), USE_SLUG);
         let mut src = if __truthy(&((r).get("asset").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "asset"))).clone())) { Some(__data_ASSETS().join(({ let __k = ("asset").to_string(); (r).as_object_mut().unwrap().shift_remove(&__k).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", __k))) }).as_str().unwrap_or(""))) } else { { let _ = (()); None } };
         r["image"] = serde_json::to_value(&(if ((src).as_ref().is_some_and(|__x| true) && src.clone().unwrap().exists()) { Some(format!("/img/jinrou/{}.png", src.clone().unwrap().file_stem().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase())) } else { { let _ = (()); None } })).unwrap();
@@ -1403,7 +1403,7 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
         return 0;
     }
     { let __r = if true { std::fs::create_dir_all(&__data_IMG_DIR()) } else { std::fs::create_dir(&__data_IMG_DIR()) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
-    for r in roles {
+    for r in roles.iter().cloned() {
         if __truthy(&((r).get("image").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image"))).clone())) {
             { std::fs::copy(&(r).get("_src").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "_src"))).clone(), &__data_IMG_DIR().join(&std::path::PathBuf::from(((r).get("image").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image"))).clone()).as_str().unwrap_or("")).file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default())).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())); (__data_IMG_DIR().join(&std::path::PathBuf::from(((r).get("image").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image"))).clone()).as_str().unwrap_or("")).file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default())).to_string() };
         }

@@ -4731,7 +4731,7 @@ impl YouTubeVideoIdTest {
     }
     pub fn test_supported_page_urls(&mut self) {
         let mut urls = vec![format!("https://www.youtube.com/watch?v={}&list=PL123", VIDEO_ID), format!("https://youtu.be/{}?t=3", VIDEO_ID), format!("https://youtube.com/shorts/{}", VIDEO_ID), format!("https://m.youtube.com/live/{}", VIDEO_ID), format!("https://www.youtube-nocookie.com/embed/{}", VIDEO_ID)];
-        for url in urls {
+        for url in urls.iter().cloned() {
             let __ut_label_1 = vec![format!("url={}", __xlate_py_repr(&__XlatePyVal::Str((url).to_string())))].join(", ");
             let __ut_res_0 = __xlate_catch(|| {
                 __xlate_assert_eq(match &(extract_youtube_video_id(&(serde_json::to_value(&(url)).unwrap()))) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((VIDEO_ID).to_string()), self.__base.long_message, None);

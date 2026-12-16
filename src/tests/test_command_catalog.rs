@@ -8501,7 +8501,7 @@ impl CommandCatalogTest {
     pub fn test_removed_legacy_voice_commands_are_gone(&mut self) {
         let mut removed = vec!["/join".to_string(), "/leave".to_string(), "/play".to_string(), "/pause".to_string(), "/skip".to_string(), "/seek".to_string(), "/loop".to_string(), "/shuffle".to_string(), "/queue".to_string(), "/playlist".to_string(), ("/voice join").to_string(), ("/voice leave").to_string(), ("/voice status").to_string(), ("/voice record").to_string(), ("/voice echo").to_string(), ("/voice transcribe").to_string(), ("/voice karaoke").to_string(), ("/voice changer").to_string(), ("/voice match").to_string(), ("/voice global").to_string(), ("/bumprta best").to_string(), ("/bumprta ranking").to_string(), ("/bumprta notifications").to_string(), ("/bumprta status").to_string(), ("/bumprta leaderboard").to_string(), "/eq".to_string(), "/spatial".to_string(), "/speak".to_string(), "/spotify_link".to_string(), "/spotify_unlink".to_string(), "/spotify_playlists".to_string(), "!panel".to_string(), "!search".to_string(), "!list".to_string(), "!plist".to_string(), "!save_current".to_string(), "!plsave".to_string(), "!pllist".to_string(), "!plplay".to_string(), "!volume".to_string(), "!speed".to_string(), "!stop_all".to_string(), "!rval".to_string(), "!rres".to_string(), "!rec".to_string(), "!echo".to_string(), "!stt".to_string(), "!karaoke".to_string(), "!vc".to_string(), "!saito".to_string(), "!saito_stop".to_string(), ("!gvc join").to_string(), ("!gvc leave").to_string(), "/muted".to_string(), "/whisper".to_string(), "/clear".to_string(), "/bumprta".to_string()];
         let mut registered = { let __v = &(registered_commands(self.bot)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
-        for key in removed {
+        for key in removed.iter().cloned() {
             let __ut_label_14 = vec![format!("command={}", __xlate_py_repr(&__XlatePyVal::Str((key).to_string())))].join(", ");
             let __ut_res_13 = __xlate_catch(|| {
                 __xlate_assert_not_in(__XlatePyVal::Str((key).to_string()), __XlatePyVal::Set((registered).iter().map(|__pyv_16| __xlate_py_from_json((__pyv_16))).collect()), self.__base.long_message, None);
@@ -8547,7 +8547,7 @@ impl CommandCatalogTest {
         let mut removed = vec!["/jinrou_help".to_string(), "/wordwolf".to_string(), "/uno_start".to_string(), "/jinrou".to_string(), "/uno_end".to_string(), "/kill".to_string(), "/jinrou_rating".to_string(), "/jinrou_ranking".to_string(), "/guess".to_string(), "/flash".to_string()];
         let mut registered = { let __v = &(registered_commands(self.bot)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
         let mut guides = serde_json::to_string(&crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone()).unwrap();
-        for key in removed {
+        for key in removed.iter().cloned() {
             let __ut_label_36 = vec![format!("command={}", __xlate_py_repr(&__XlatePyVal::Str((key).to_string())))].join(", ");
             let __ut_res_35 = __xlate_catch(|| {
                 __xlate_assert_not_in(__XlatePyVal::Str((key).to_string()), __XlatePyVal::Set((registered).iter().map(|__pyv_38| __xlate_py_from_json((__pyv_38))).collect()), self.__base.long_message, None);
@@ -8569,7 +8569,7 @@ impl CommandCatalogTest {
     pub fn test_web_sample_catalog_has_no_removed_commands(&mut self) {
         let mut data_dir = std::env::current_exe().unwrap().parent().unwrap_or(std::path::Path::new("")).to_path_buf().parent().unwrap_or(std::path::Path::new("")).to_path_buf().join("web").join("data");
         let mut removed = std::collections::HashSet::from(["jinrou_help".to_string(), "wordwolf".to_string(), "uno_start".to_string(), "jinrou".to_string(), "uno_end".to_string(), "kill".to_string(), "jinrou_rating".to_string(), "jinrou_ranking".to_string(), "guess".to_string(), "flash".to_string()]);
-        for file in { let mut __v = __xlate_glob(&data_dir, &"commands*.json", false).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+        for file in { let mut __v = __xlate_glob(&data_dir, &"commands*.json", false).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             let mut names = { let __v = &((serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&file).unwrap()).unwrap()).get("commands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| __xlate_value_compare("==", &(c).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone(), &serde_json::to_value(&("slash")).unwrap())).map(|c| (c).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).collect::<std::collections::HashSet<_>>();
             let __ut_label_46 = vec![format!("file={}", __xlate_py_repr(&__XlatePyVal::Str((file.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default()).to_string())))].join(", ");
             let __ut_res_45 = __xlate_catch(|| {
@@ -8581,7 +8581,7 @@ impl CommandCatalogTest {
     pub fn test_categories_are_valid(&mut self) {
         let mut ids = crate::core::help::help::command_meta::__data_CATEGORIES().iter().map(|c| ((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::List((ids).iter().map(|__pyv_54| __xlate_py_from_json((__pyv_54))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("support").to_string()), __XlatePyVal::Str(("economy").to_string()), __XlatePyVal::Str(("game").to_string()), __XlatePyVal::Str(("voice").to_string()), __XlatePyVal::Str(("fun").to_string()), __XlatePyVal::Str(("admin").to_string())]), self.__base.long_message, None);
-        for category in crate::core::help::help::command_meta::__data_CATEGORIES() {
+        for category in crate::core::help::help::command_meta::__data_CATEGORIES().iter().cloned() {
             __xlate_assert_true({ let __pyb_55 = __xlate_py_subscript(__xlate_py_from_json(&(category)), __XlatePyVal::Str(("label").to_string())); if __xlate_py_truthy(&__pyb_55) { __xlate_py_subscript(__xlate_py_from_json(&(category)), __XlatePyVal::Str(("description").to_string())) } else { __pyb_55 } }, self.__base.long_message, Some(__str_of(&(category).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())));
         }
         for (key, meta) in crate::core::help::help::command_meta::__data_COMMAND_META().as_object().unwrap().iter() {
@@ -8595,7 +8595,7 @@ impl CommandCatalogTest {
     }
     pub fn test_every_category_has_visible_commands(&mut self) {
         let mut visible_categories = std::collections::HashSet::from(["support".to_string(), "game".to_string(), "voice".to_string()]);
-        for category in crate::core::help::help::command_meta::__data_CATEGORIES() {
+        for category in crate::core::help::help::command_meta::__data_CATEGORIES().iter().cloned() {
             let __ut_label_63 = vec![format!("category={}", __xlate_py_repr(&__xlate_py_subscript(__xlate_py_from_json(&(category)), __XlatePyVal::Str(("id").to_string()))))].join(", ");
             let __ut_res_62 = __xlate_catch(|| {
                 let mut entries = { let __v = &((CommandCatalogTest::__classvar_catalog().lock().unwrap().clone()).get("commands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| __xlate_value_compare("==", &(c).get("category").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category"))).clone(), &(category).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())).map(|c| c).collect::<Vec<_>>();
@@ -8608,7 +8608,7 @@ impl CommandCatalogTest {
         }
     }
     pub fn test_visible_commands_have_summary_and_usage(&mut self) {
-        for entry in crate::core::help::help::command_catalog::visible_commands(&(CommandCatalogTest::__classvar_catalog().lock().unwrap().clone()), { None }) {
+        for entry in crate::core::help::help::command_catalog::visible_commands(&(CommandCatalogTest::__classvar_catalog().lock().unwrap().clone()), { None }).iter().cloned() {
             let __ut_label_69 = vec![format!("command={}", __xlate_py_repr(&__XlatePyVal::Str((command_key(__str_of(&((entry).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone())), __str_of(&((entry).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())))).to_string())))].join(", ");
             let __ut_res_68 = __xlate_catch(|| {
                 __xlate_assert_true(__xlate_py_method(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("summary").to_string())), "strip", vec![]), self.__base.long_message, Some(format!("{}", "summary が空です（command_meta で補ってください）")));
@@ -8707,7 +8707,7 @@ impl CommandCatalogTest {
                     let mut view = crate::core::help::help::cog::HelpView::new(&(self.catalog), Some(__str_of(&((category).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()))), number, false, { None }, { None });
                     assert_view_ok(self, view, format!("{} p{}", __str_of(&(category).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()), number + 1));
                 }
-                for entry in crate::core::help::help::command_catalog::visible_commands(&(self.catalog), Some(__str_of(&((category).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())))) {
+                for entry in crate::core::help::help::command_catalog::visible_commands(&(self.catalog), Some(__str_of(&((category).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())))).iter().cloned() {
                     self.assertIn(format!("`{}", __str_of(&__xlate_slice_value(&(entry).get("usage").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "usage"))).clone(), None, Some(150 as i64), None))), text, format!("{} が一覧に出ていません", __str_of(&(entry).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())));
                 }
                 if __truthy(&((category).get("guide").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide"))).clone())) {
@@ -8740,7 +8740,7 @@ impl CommandCatalogTest {
         let mut many = { let mut __d = serde_json::to_value(&(CommandCatalogTest::__classvar_catalog().lock().unwrap().clone())).unwrap_or(serde_json::Value::Null); if let serde_json::Value::Object(__m) = &mut __d { __m.insert("commands".to_string(), serde_json::to_value(&((0..300).collect::<Vec<i64>>().iter().map(|i| dict(entry)).collect::<Vec<_>>())).unwrap()); } __d };
         let mut pages = crate::core::help::help::cog::category_pages(&(many), "economy".to_string());
         __xlate_assert_cmp(__XlatePyVal::Int(((((pages).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), "greater", self.__base.long_message, None);
-        for page in pages {
+        for page in pages.iter().cloned() {
             assert_embed_ok(self, page, serde_json::Value::String(("many").to_string()));
         }
     }

@@ -1966,7 +1966,7 @@ impl Fortune {
 pub fn _weighted_pick(rng: __XlateRandom, options: Vec<String>, weights: Vec<i64>) -> String {
     let mut roll = rng.randint(1, weights.iter().cloned().sum::<i64>());
     let mut cumulative = 0;
-    for (option, weight) in options.iter().zip(weights.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
+    for (option, weight) in options.iter().zip(weights.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().cloned() {
         cumulative += weight;
         if roll <= cumulative {
             return option;

@@ -2647,7 +2647,7 @@ impl KVStore {
             // UNIMPLEMENTED: return type of `build` cannot be determined uniquely from its return statements (core/support/storage.py:193:12)
             let mut response = (self._run(build)).await;
             let mut rows = { let __v = (getattr(response, "data", ())).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned().collect::<Vec<_>>();
-            for row in rows {
+            for row in rows.iter().cloned() {
                 result[format!("{}", __xlate_str_index(&row, "key" as i64))] = serde_json::to_value(&(row.get("value"))).unwrap();
             }
             if ((rows).len() as i64) < PAGE_SIZE {
@@ -2749,7 +2749,7 @@ impl KVStore {
         while (__truthy(&(self._pending)) && self.remote_enabled()) {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             delay = f64::min(((delay * 2.0) as f64), ((self.max_retry_delay) as f64));
-            for key in { let __v = &(self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
+            for key in { let __v = &(self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().cloned() {
                 if !(self.remote_enabled()) {
                     return;
                 }
@@ -2775,7 +2775,7 @@ impl KVStore {
     }
     pub async fn aclose(&self) {
         let mut tasks = self._tasks.iter().cloned().collect::<Vec<_>>();
-        for task in tasks {
+        for task in tasks.iter().cloned() {
             task.cancel();
         }
         if !(tasks).is_empty() {
@@ -2901,7 +2901,7 @@ impl KVStore {
         let mut raw = if (group.is_object()) { Some((__get(&group, &self.namespace)).clone()) } else { { let _ = (()); None } };
         let mut pending: Value = serde_json::Value::Object(vec![].into_iter().collect());
         if (raw).as_ref().map_or(false, |__v| (__v.is_object())) {
-            for (key, item) in raw.iter() {
+            for (key, item) in raw.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
                 if !((item.is_object())) {
                     continue;
                 }

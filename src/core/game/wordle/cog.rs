@@ -4410,9 +4410,9 @@ impl WordleGame {
     pub fn letter_status(&mut self) -> Value {
         let mut status = serde_json::Value::Object(vec![].into_iter().collect());
         let mut rank = serde_json::Value::Object(vec![((__data_GRAY()).to_string(), serde_json::to_value(&(0)).unwrap()), ((__data_YELLOW()).to_string(), serde_json::to_value(&(1)).unwrap()), ((__data_GREEN()).to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect());
-        for __row_0 in self.guesses {
+        for __row_0 in self.guesses.iter().cloned() {
             let (_, word, colors) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(2).cloned().unwrap_or(serde_json::Value::Null));
-            for (c, col) in { let __v = &(word); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip({ let __v = &(colors); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
+            for (c, col) in { let __v = &(word); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip({ let __v = &(colors); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().cloned() {
                 if (__xlate_value_compare("not-in", &c, &status) || __xlate_value_compare(">", &(rank).get((col).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", col))).clone(), &(rank).get(((status).get((c).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", c))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (status).get((c).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", c))).clone()))).clone())) {
                     { let __vk_1 = c; let __vv_2 = serde_json::to_value(&(col)).unwrap(); match &__vk_1 { serde_json::Value::String(__ks) => status[__ks.as_str()] = __vv_2, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { status[__ki as usize] = __vv_2; } else { status[__kn.to_string().as_str()] = __vv_2; }, __other => { status[__other.to_string().as_str()] = __vv_2; } } }
                 }
@@ -4511,7 +4511,7 @@ impl Wordle {
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/wordle/cog.py:273:4)
     pub async fn restore_after_restart(&self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("wordle".to_string());
-        for (channel_id, entry) in entries.iter() {
+        for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;
             {
                 __xlate_install_exc_hook();
@@ -4568,13 +4568,13 @@ impl Wordle {
     pub fn _record_daily(&self, g: WordleGame) -> String {
         let mut attempts = ((g.guesses).len() as i64);
         let mut guessers = vec![];
-        for __row_11 in g.guesses {
+        for __row_11 in g.guesses.iter().cloned() {
             let (user, _word, _colors) = (__row_11.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_11.get(1).cloned().unwrap_or(serde_json::Value::Null), __row_11.get(2).cloned().unwrap_or(serde_json::Value::Null));
             if (__xlate_value_compare("is-not", &user, &{ let _ = (()); serde_json::Value::Null }) && !guessers.iter().map(|u| ((*u).id).clone()).collect::<Vec<_>>().contains(&user.get("id").cloned().unwrap_or(serde_json::Value::Null))) {
                 guessers.push(user.clone());
             }
         }
-        for user in guessers {
+        for user in guessers.iter().cloned() {
             crate::core::game::hub::game_records::record_wordle_daily_safely(user.id, g.guild_id, __str_of(&((g.date_key).unwrap())), attempts, g.winner.is_some(), (g.winner.is_some() && user.id == (g.winner).as_ref().and_then(|__v| __v.get("id")).cloned().unwrap_or(serde_json::Value::Null)));
         }
         let mut rows = crate::core::game::hub::game_records::shared().wordle_daily_for(__str_of(&((g.date_key).unwrap())), g.guild_id);
@@ -4582,7 +4582,7 @@ impl Wordle {
             return "".to_string();
         }
         let mut lines = vec![format!("📅 今日（{}）のデイリー結果:", match &(g.date_key) { Some(__v) => __str_of(__v), None => "None".to_string() })];
-        for __row_12 in __xlate_slice_vec(&rows, None, Some(10 as i64), None) {
+        for __row_12 in __xlate_slice_vec(&rows, None, Some(10 as i64), None).iter().cloned() {
             let (uid, entry) = (__row_12.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_12.get(1).cloned().unwrap_or(serde_json::Value::Null));
             let mut mark = if __truthy(&((entry).get("won").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "won"))).clone())) { "🏆" } else { "―" };
             lines.push(format!("{}{}", format!("{} <@{}> — {}/{}", mark, __str_of(&uid), __str_of(&(entry).get("attempts").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "attempts"))).clone()), MAX_GUESSES), if __truthy(&((entry).get("won").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "won"))).clone())) { " 正解！" } else { "" }));

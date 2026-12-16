@@ -2122,7 +2122,7 @@ pub const MAX_PLAYERS: i64 = 6;
 
 pub fn status_text(game: crate::core::game::hoshi::hoshi::HoshiGame) -> String {
     let mut lines: Vec<String> = Vec::new();
-    for uid in game.players {
+    for uid in game.players.iter().cloned() {
         let mut mark = if game.eliminated.contains(&uid) { "💀脱落".to_string() } else { format!("成功{}/2・残り{}枚", (game.wins).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone(), (game.owned).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone().values().cloned().collect::<Vec<_>>().iter().cloned().sum::<i64>() + (((game.stacks).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone()).len() as i64)) };
         lines.push(format!("<@{}>: 伏せ{}枚（{}）", uid, (((game.stacks).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone()).len() as i64), mark));
     }

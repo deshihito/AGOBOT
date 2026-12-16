@@ -2435,7 +2435,7 @@ pub fn __data_BOX_DROPS() -> &'static Vec<Value> {
 
 pub fn box_expected_value() -> f64 {
     let mut total = 0.0;
-    for row in __data_BOX_DROPS() {
+    for row in __data_BOX_DROPS().iter().cloned() {
         if __xlate_value_compare("==", &(row).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone(), &serde_json::to_value(&("coins")).unwrap()) {
             total += (__xlate_value_binop("/", &__xlate_value_binop("*", &(row).get("chance").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chance"))).clone(), &__xlate_value_binop("+", &(row).get("min").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "min"))).clone(), &(row).get("max").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "max"))).clone())), &serde_json::to_value(&(2)).unwrap())).as_f64().unwrap();
         } else {

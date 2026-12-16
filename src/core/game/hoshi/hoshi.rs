@@ -2016,7 +2016,7 @@ impl HoshiGame {
         for kind in { let __t = ((FLOWER.to_string(), BOMB.to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             pool.extend({ let __seq = (vec![kind]); let __n = ((((self.owned).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).get((kind).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))).clone())).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
             pool.extend({ let __seq = (vec![kind]); let __n = (({ let __v = kind; (self.stacks).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone().iter().filter(|__x| *__x == &__v).count() as i64 })).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
-            pool.extend({ let __seq = (vec![kind]); let __n = ((self.flipped.iter().filter(|(owner, k)| (owner == user_id && k == kind)).count() as i64)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
+            pool.extend({ let __seq = (vec![kind]); let __n = ((self.flipped.iter().cloned().filter(|__sum_item| { let (owner, k) = __sum_item.clone(); (owner == user_id && k == kind) }).count() as i64)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
         }
         if !(!(pool).is_empty()) {
             return { None };
@@ -2033,13 +2033,13 @@ impl HoshiGame {
         lost
     }
     pub fn _return_stacks(&mut self) {
-        for (uid, stack) in self.stacks.iter() {
-            for kind in stack {
+        for (uid, stack) in self.stacks.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
+            for kind in stack.iter().cloned() {
                 { let __v = 1; let __slot = (self.owned).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone().get_mut(&kind).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
             self.stacks.insert(uid, Vec::<String>::new());
         }
-        for (owner, kind) in self.flipped {
+        for (owner, kind) in self.flipped.iter().cloned() {
             { let __v = 1; let __slot = (self.owned).get(&owner).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner))).clone().get_mut(&kind).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
         }
         self.flipped = Vec::<(i64, String)>::new();

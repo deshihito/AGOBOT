@@ -4230,7 +4230,7 @@ pub fn settings(guild_id: i64) -> Value {
     }
     let mut seen = std::collections::HashSet::new();
     let mut unique = vec![];
-    for schedule in schedules {
+    for schedule in schedules.iter().cloned() {
         if seen.contains(&schedule["id"]) {
             continue;
         }
@@ -4289,7 +4289,7 @@ pub async fn send_due(guild: &Value, current: &Value, mut now: Option<__XlateDat
         return;
     }
     let mut sent_ids: Vec<String> = Vec::<String>::new();
-    for schedule in due {
+    for schedule in due.iter().cloned() {
         let mut embed = __XlateEmbed::new(Some("定期告知".to_string()), Some(__str_of(&__xlate_slice_value(&(schedule).get("message").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message"))).clone(), None, Some(4000 as i64), None))), None, Some(16777215), None);
         {
             __xlate_install_exc_hook();
@@ -4343,7 +4343,7 @@ pub async fn send_due(guild: &Value, current: &Value, mut now: Option<__XlateDat
     }
     let mut latest = { let __v = &((settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap())).get("schedules").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "schedules"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     let mut changed = false;
-    for item in latest {
+    for item in latest.iter().cloned() {
         if (sent_ids.contains(&(__str_of(&__get(&item, "id")))) && __xlate_value_compare("!=", &(__get(&item, "last_sent")).clone(), &serde_json::to_value(&(now.clone().unwrap().date().isoformat())).unwrap())) {
             item["last_sent"] = serde_json::to_value(&(now.clone().unwrap().date().isoformat())).unwrap();
             changed = true;
@@ -4373,7 +4373,7 @@ pub async fn send_due_reminders(guild: &Value, current: &Value, mut now: Option<
     }
     let mut stale_before = ((now.clone().unwrap() ) - (__XlateTimedelta::from_parts(REMINDER_STALE_DAYS, 0, 0, 0, 0, 0, 0)));
     let mut done_ids: Vec<String> = Vec::<String>::new();
-    for reminder in due {
+    for reminder in due.iter().cloned() {
         let mut due_at = _parse_due_at(__get(&reminder, "due_at"));
         if (due_at.is_some() && due_at.clone().unwrap() < stale_before) {
             done_ids.push(__str_of(&__get(&reminder, "id")));
@@ -4446,7 +4446,7 @@ pub async fn _runner(cog: &Value) {
     (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).wait_until_ready()).await;
     while true {
         let mut now = if TIMEZONE.is_some() { __XlateDatetime::now(Some(TIMEZONE)) } else { __XlateDatetime::now(None) };
-        for guild in { let __v = &({ let __v = (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).get("guilds").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
+        for guild in { let __v = &({ let __v = (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).get("guilds").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().cloned() {
             let mut current = settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
             if __truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())) {
                 (send_due(&(guild), &(current), Some(now))).await;
@@ -4628,7 +4628,7 @@ impl ReminderDeleteSelect {
         __this.cog = cog.clone();
         __this.guild_id = guild_id;
         let mut options = vec![];
-        for reminder in reminders {
+        for reminder in reminders.iter().cloned() {
             let mut due = _parse_due_at(__get(&reminder, "due_at"));
             let mut display = if (due.is_some() && TIMEZONE.is_some()) { Some(due.clone().unwrap().astimezone(TIMEZONE)) } else { due };
             let mut when = if display.is_some() { display.strftime("%m/%d %H:%M") } else { "?" };

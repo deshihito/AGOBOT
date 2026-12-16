@@ -3608,9 +3608,9 @@ pub fn panel_action_lines(category_id: String) -> Vec<String> {
     }
     let mut targets = __data_ACTION_CATEGORY_MAP().get(&category_id).cloned().map(|__v| { let __src: Vec<(String, Option<String>)> = (__v); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }).unwrap_or({ let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() });
     let mut lines: Vec<String> = Vec::<String>::new();
-    for __row_4 in targets {
+    for __row_4 in targets.iter().cloned() {
         let (root, genre) = (__row_4.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_4.get(1).cloned().unwrap_or(serde_json::Value::Null));
-        for spec in specs {
+        for spec in specs.iter().cloned() {
             if __xlate_value_compare("!=", &serde_json::to_value(&(spec.root)).unwrap(), &root) {
                 continue;
             }
@@ -3659,7 +3659,7 @@ pub fn category_pages(catalog: &Value, category_id: String) -> Vec<__XlateEmbed>
     }
     let mut pages: Vec<Vec<String>> = vec![Vec::<String>::new()];
     let mut size = ((header).chars().count() as i64);
-    for line in lines {
+    for line in lines.iter().cloned() {
         if (!(__xlate_index(&(pages), -1 as i64)).is_empty() && size + ((line).chars().count() as i64) + 2 > PAGE_BUDGET) {
             pages.push(vec![]);
             size = ((header).chars().count() as i64);
@@ -3719,7 +3719,7 @@ pub fn command_choices(catalog: &Value, current: String) -> Vec<__XlateChoice> {
     let mut query = { let __v = (current).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.to_lowercase().split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>().join(" ");
     let mut bare = { let __chars = "/!"; query.trim_start_matches(|__c: char| __chars.contains(__c)).to_string() };
     let mut ranked = vec![];
-    for entry in visible_commands(catalog, { None }) {
+    for entry in visible_commands(catalog, { None }).iter().cloned() {
         let mut key = command_key(__str_of(&((entry).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone())), __str_of(&((entry).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())));
         let mut name = (entry).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone().lower();
         let mut rank: i64 = 0i64;
@@ -3803,7 +3803,7 @@ impl FunctionSelect {
         __this.catalog = catalog.clone();
         __this.category_id = category_id.clone();
         let mut options = vec![];
-        for entry in visible_commands(&(catalog), Some(category_id)) {
+        for entry in visible_commands(&(catalog), Some(category_id)).iter().cloned() {
             let mut key = command_key(__str_of(&((entry).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone())), __str_of(&((entry).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())));
             options.push(__XlateSelectOption::new(clip(Some(key), OPTION_TEXT), __xlate_slice_str(&key, None, Some(OPTION_TEXT as i64), None), Some(clip(Some(__str_of(&((entry).get("summary").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "summary"))).clone()))), OPTION_TEXT)), None, false));
         }
@@ -3860,7 +3860,7 @@ impl GuideSelect {
         if ((category).as_ref().is_some_and(|__x| __truthy(__x)) && __truthy(&((category.clone().unwrap()).get("guide").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide"))).clone()))) {
             options.push(__XlateSelectOption::new("このカテゴリの説明".to_string(), CATEGORY_GUIDE.to_string(), None, None, false));
         }
-        for entry in visible_commands(&(catalog), Some(category_id)) {
+        for entry in visible_commands(&(catalog), Some(category_id)).iter().cloned() {
             if __truthy(&((entry).get("guide").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide"))).clone())) {
                 let mut key = command_key(__str_of(&((entry).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone())), __str_of(&((entry).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())));
                 options.push(__XlateSelectOption::new(clip(Some(format!("{} のガイド", key)), OPTION_TEXT), __xlate_slice_str(&key, None, Some(OPTION_TEXT as i64), None), Some(clip(Some(__str_of(&((entry).get("summary").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "summary"))).clone()))), OPTION_TEXT)), None, false));

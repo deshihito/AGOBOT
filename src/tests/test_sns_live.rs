@@ -6631,7 +6631,7 @@ impl LiveMessageTest {
     pub fn _texts(&mut self, view: crate::core::support::sns::SnsNotifyMessage) -> Vec<String> {
         let mut texts = vec![];
         // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_sns_live.py:124:8)
-        for item in view.clone().get_children() {
+        for item in view.clone().get_children().iter().cloned() {
             walk(item);
         }
         texts

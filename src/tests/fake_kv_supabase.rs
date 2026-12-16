@@ -1324,7 +1324,7 @@ impl _Query {
         if !(self.filters.iter().all(|(c, v)| __get(&row, c) == v)) {
             return false;
         }
-        for __row_0 in self.contains_filters {
+        for __row_0 in self.contains_filters.iter().cloned() {
             let (column, expected) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
             let mut value = (__get(&row, (column).as_str().unwrap_or(""))).clone();
             if !((value.is_object())) {

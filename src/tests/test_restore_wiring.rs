@@ -5998,7 +5998,7 @@ impl RestoreWiringTest {
         }
     }
     pub fn test_no_unregistered_game_cog_is_dispatched(&mut self) {
-        for (label, names) in RestoreWiringTest::__classvar_game_cogs().lock().unwrap().clone().iter() {
+        for (label, names) in RestoreWiringTest::__classvar_game_cogs().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             if { let __in_lhs = label; let __in_t = crate::core::game::hub::game_restore::GAME_IDS; __in_t.0 == __in_lhs.as_str() || __in_t.1 == __in_lhs.as_str() || __in_t.2 == __in_lhs.as_str() || __in_t.3 == __in_lhs.as_str() || __in_t.4 == __in_lhs.as_str() || __in_t.5 == __in_lhs.as_str() || __in_t.6 == __in_lhs.as_str() || __in_t.7 == __in_lhs.as_str() || __in_t.8 == __in_lhs.as_str() || __in_t.9 == __in_lhs.as_str() || __in_t.10 == __in_lhs.as_str() || __in_t.11 == __in_lhs.as_str() || __in_t.12 == __in_lhs.as_str() } {
                 continue;
             }
@@ -6013,7 +6013,7 @@ impl RestoreWiringTest {
     }
     pub fn test_logged_game_ids_match_game_ids(&mut self) {
         __xlate_assert_eq(__xlate_py_set_of(__xlate_py_method(match &(RestoreWiringTest::__classvar_logged_ids().lock().unwrap().clone()) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }, "values", vec![])), __xlate_py_set_of({ let __pyt_26 = (crate::core::game::hub::game_restore::GAME_IDS).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_26.0).to_string()), __XlatePyVal::Str((&__pyt_26.1).to_string()), __XlatePyVal::Str((&__pyt_26.2).to_string()), __XlatePyVal::Str((&__pyt_26.3).to_string()), __XlatePyVal::Str((&__pyt_26.4).to_string()), __XlatePyVal::Str((&__pyt_26.5).to_string()), __XlatePyVal::Str((&__pyt_26.6).to_string()), __XlatePyVal::Str((&__pyt_26.7).to_string()), __XlatePyVal::Str((&__pyt_26.8).to_string()), __XlatePyVal::Str((&__pyt_26.9).to_string()), __XlatePyVal::Str((&__pyt_26.10).to_string()), __XlatePyVal::Str((&__pyt_26.11).to_string()), __XlatePyVal::Str((&__pyt_26.12).to_string())]) }), self.__base.long_message, None);
-        for (cog_name, game_id) in RestoreWiringTest::__classvar_logged_ids().lock().unwrap().clone().iter() {
+        for (cog_name, game_id) in RestoreWiringTest::__classvar_logged_ids().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let __ut_label_28 = vec![format!("cog={}", __xlate_py_repr(&__XlatePyVal::Str((cog_name).to_string())))].join(", ");
             let __ut_res_27 = __xlate_catch(|| {
                 __xlate_assert_in(__XlatePyVal::Str((cog_name).to_string()), __xlate_py_method(match &(RestoreWiringTest::__classvar_game_cogs().lock().unwrap().clone()) { Some(__pyv_31) => __xlate_py_from_json((__pyv_31)), None => __XlatePyVal::Null }, "get", vec![__xlate_py_from_json(&(game_id)), __XlatePyVal::List(vec![])]), self.__base.long_message, Some(format!("{}", format!("{} は {} の復旧 cog ではありません", cog_name, __str_of(&game_id)))));

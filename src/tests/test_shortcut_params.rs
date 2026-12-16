@@ -6226,7 +6226,7 @@ impl VcParamSpecConsistencyTest {
         *VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap() = crate::core::general::action_registry::default_registry();
     }
     pub fn test_param_names_match_expected_actions(&mut self) {
-        for spec in VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().by_root("vc".to_string()) {
+        for spec in VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().by_root("vc".to_string()).iter().cloned() {
             let mut names = spec.params.iter().map(|param| ((*param).name).clone()).collect::<std::collections::HashSet<_>>();
             __xlate_assert_eq(__XlatePyVal::Set((names).iter().map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string())).collect()), __xlate_py_method(__xlate_py_from_json(&(VcParamSpecConsistencyTest::__classvar_EXPECTED())), "get", vec![__XlatePyVal::Str((spec.value).to_string()), __XlatePyVal::Set(vec![])]), self.__base.long_message, Some(format!("{}", format!("vc:{}", spec.value))));
         }
@@ -6235,8 +6235,8 @@ impl VcParamSpecConsistencyTest {
         // UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): VoiceHub (tests/test_shortcut_params.py:183:8)
         let mut signature = inspect.signature(crate::core::vc::hub::VoiceHub::dispatch_voice_action);
         let mut dispatch_params = signature.parameters.into_iter().collect::<std::collections::HashSet<_>>();
-        for spec in VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().by_root("vc".to_string()) {
-            for param in spec.params {
+        for spec in VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().by_root("vc".to_string()).iter().cloned() {
+            for param in spec.params.iter().cloned() {
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             }
         }

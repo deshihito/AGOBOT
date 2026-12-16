@@ -4016,15 +4016,15 @@ impl UnoGame {
         let mut numbers = ((0..10).collect::<Vec<i64>>().iter().map(|i| format!("{}", (*i))).collect::<Vec<_>>()).iter().cloned().chain((vec!["Skip".to_string(), "Reverse".to_string(), "+2".to_string()]).iter().cloned()).collect::<Vec<_>>();
         let mut specials = vec!["Wild".to_string(), "Wild+4".to_string()];
         self.deck = Some(serde_json::Value::Array(vec![]));
-        for color in colors {
-            for num in numbers {
+        for color in colors.iter().cloned() {
+            for num in numbers.iter().cloned() {
                 let mut count = if num.as_str() == "0" { 1 } else { 2 };
                 for _ in 0..count {
                     { let __v = serde_json::to_value(&(format!("{}の{}", color, num))).unwrap(); if let Some(__a) = (self.deck.as_mut().expect("NoneType has no attribute 'append'")).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
                 }
             }
         }
-        for spec in specials {
+        for spec in specials.iter().cloned() {
             for _ in 0..4 {
                 { let __v = serde_json::to_value(&(spec)).unwrap(); if let Some(__a) = (self.deck.as_mut().expect("NoneType has no attribute 'append'")).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
             }
@@ -4236,7 +4236,7 @@ impl Uno {
     }
     pub async fn restore_after_restart(&self) {
         let mut entries = crate::core::game::hub::game_restore::session_entries("uno".to_string());
-        for (channel_id, entry) in entries.iter() {
+        for (channel_id, entry) in entries.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             let mut restored: bool = false;
             {
                 __xlate_install_exc_hook();

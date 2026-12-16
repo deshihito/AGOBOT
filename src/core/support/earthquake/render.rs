@@ -2029,7 +2029,7 @@ pub fn areas_text(event: crate::core::support::earthquake::feed::QuakeEvent) -> 
         return "".to_string();
     }
     let mut parts: Vec<String> = Vec::<String>::new();
-    for (scale, names, total) in groups {
+    for (scale, names, total) in groups.iter().cloned() {
         let mut text = format!("{}{}", format!("**震度{}** ", crate::core::support::earthquake::feed::scale_label(scale)), names.join("、"));
         let mut rest = total - ((names).len() as i64);
         if rest > 0 {

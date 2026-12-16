@@ -3376,7 +3376,7 @@ pub fn _meme_font_path() -> Option<String> {
         return Some(bold_file.to_string_lossy().into_owned());
     }
     for needle in { let __t = (("delagothic".to_string(), "mplus".to_string(), "rocknroll".to_string(), "reggae".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-        for (_key, _label, path) in fonts {
+        for (_key, _label, path) in fonts.iter().cloned() {
             if ((path).as_ref().is_some_and(|__x| !__x.is_empty()) && std::path::PathBuf::from(path.clone().unwrap()).file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase().replace("_", "").contains(&needle)) {
                 return Some(path.clone().unwrap());
             }

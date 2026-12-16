@@ -4240,7 +4240,7 @@ pub fn _int_list(value: &Value, limit: i64) -> Vec<i64> {
         return Vec::<i64>::new();
     }
     let mut result: Vec<i64> = Vec::<i64>::new();
-    for item in value.as_array().unwrap().clone() {
+    for item in value.as_array().unwrap().clone().iter().cloned() {
         if (((item.is_boolean() || item.is_i64() || item.is_u64())) && !(({ let _ = &{ let __v = &(item); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && { let __v = &(item); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0 && !result.contains(&({ let __v = &(item); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }))) {
             result.push({ let __v = &(item); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } });
         }
@@ -4257,7 +4257,7 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
     }
     let mut result: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut seen_names: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
-    for item in value.as_array().unwrap().clone() {
+    for item in value.as_array().unwrap().clone().iter().cloned() {
         if !((item.is_object())) {
             continue;
         }
@@ -4277,7 +4277,7 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
 
 pub fn parse_ticket_types(text: String) -> Vec<Value> {
     let mut parsed: Vec<Value> = Vec::new();
-    for line in __xlate_splitlines(&{ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }) {
+    for line in __xlate_splitlines(&{ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }).iter().cloned() {
         line = line.trim().to_string();
         if !(!(line).is_empty()) {
             continue;
@@ -4290,7 +4290,7 @@ pub fn parse_ticket_types(text: String) -> Vec<Value> {
             category_id = __xlate_parse_int(&__xlate_index(&(parts), 1 as i64));
         }
         if ((parts).len() as i64) > 2 {
-            for token in __xlate_index(&(parts), 2 as i64).replace("、", ",").split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>() {
+            for token in __xlate_index(&(parts), 2 as i64).replace("、", ",").split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().cloned() {
                 token = token.trim().to_string();
                 if ((!token.is_empty() && token.chars().all(|__c| __c.is_numeric())) && __xlate_parse_int(&token) > 0 && !role_ids.contains(&(__xlate_parse_int(&token)))) {
                     role_ids.push(__xlate_parse_int(&token));
@@ -4304,7 +4304,7 @@ pub fn parse_ticket_types(text: String) -> Vec<Value> {
 
 pub fn format_ticket_types(types: Vec<Value>) -> String {
     let mut lines: Vec<String> = Vec::new();
-    for item in types {
+    for item in types.iter().cloned() {
         let mut category = if __truthy(&(__get(&item, "category_id"))) { __str_of(&(item).get("category_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category_id"))).clone()) } else { "".to_string() };
         let mut roles = ({ let __v = &({ let __v = (__get(&item, "operator_role_ids")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|role_id| __str_of(&role_id))).collect::<Vec<_>>().join(",");
         lines.push((((item).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone(), category, roles).into_iter().map(|part| part)).collect::<Vec<_>>().join(" | "));
@@ -4330,7 +4330,7 @@ pub fn _normalize_assignments(value: &Value) -> HashMap<String, i64> {
 
 pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
     let mut lines = vec![format!("チケット {} の記録（{}件）", room_id, ((messages).len() as i64))];
-    for message in messages {
+    for message in messages.iter().cloned() {
         let mut created = message.get("created_at").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         let mut stamp = if __truthy(&(created)) { created.astimezone(__XlateTimezone::utc()).strftime("%Y-%m-%d %H:%M UTC") } else { "----" };
         let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
@@ -4370,7 +4370,7 @@ impl TicketPanelView {
         let mut __this = Self { __base };
         __this.__base = { let __ui_0 = None; __XlateView::new(__ui_0) };
         if (types).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            for item in __xlate_slice_vec(&types.clone().unwrap(), None, Some(MAX_TICKET_TYPES as i64), None) {
+            for item in __xlate_slice_vec(&types.clone().unwrap(), None, Some(MAX_TICKET_TYPES as i64), None).iter().cloned() {
                 __this.clone().add_item({ let __ui_1 = Some(__xlate_slice_str(&format!("チケットを作成（{}）", __str_of(&(item).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), None, Some(80 as i64), None)); let __ui_2 = 1i64; let __ui_3 = Some(format!("support_ticket:create_type:{}", __str_of(&(item).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()))); __XlateButton::new(__ui_2, __ui_1, false, __ui_3, None, None, None, None, None) }.into_item());
             }
         } else {

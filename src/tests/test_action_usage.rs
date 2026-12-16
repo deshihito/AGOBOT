@@ -5961,7 +5961,7 @@ impl RecordTest {
     pub async fn test_recent_is_capped_at_max(&mut self) {
         let mut general_ids = crate::core::general::action_registry::default_registry().by_root("general".to_string()).iter().map(|spec| ((*spec).id).clone()).collect::<Vec<_>>();
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((general_ids).iter().map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string())).collect())]), __xlate_py_binop("+", __XlatePyVal::Int(((crate::core::general::action_usage::MAX_RECENT)) as i128), __XlatePyVal::Int(((2)) as i128)), "greater_equal", self.__base.long_message, None);
-        for action_id in __xlate_slice_vec(&general_ids, None, Some(crate::core::general::action_usage::MAX_RECENT + 2 as i64), None) {
+        for action_id in __xlate_slice_vec(&general_ids, None, Some(crate::core::general::action_usage::MAX_RECENT + 2 as i64), None).iter().cloned() {
             (crate::core::general::action_usage::record(self.store, GUILD, USER, action_id)).await;
         }
         let mut recent = crate::core::general::action_usage::recent_for(self.store, GUILD, USER);
@@ -6069,7 +6069,7 @@ impl HistoryPanelSpecsTest {
     }
     pub async fn test_limit_is_respected(&mut self) {
         let mut general_ids = crate::core::general::action_registry::default_registry().by_root("general".to_string()).iter().filter(|spec| (**spec).surfaces.contains("panel")).map(|spec| ((*spec).id).clone()).collect::<Vec<_>>();
-        for action_id in general_ids {
+        for action_id in general_ids.iter().cloned() {
             (crate::core::general::action_usage::record(self.store, GUILD, USER, action_id)).await;
         }
         let mut specs = crate::core::general::action_usage::history_panel_specs(self.store, GUILD, USER, "general".to_string(), 5, { None });

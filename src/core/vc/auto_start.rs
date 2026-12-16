@@ -1452,7 +1452,7 @@ pub fn get_vc_auto_start_settings(store: crate::core::support::guild_settings::G
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
     let mut settings: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    for (key, _label, _session_feature) in __data_AUTO_START_FEATURES() {
+    for (key, _label, _session_feature) in __data_AUTO_START_FEATURES().iter().cloned() {
         settings[key] = serde_json::to_value(&(if ({ let __v = &(__get(&raw, &key)); (__v.is_boolean()) }) { (__get(&raw, &key)).clone() } else { serde_json::to_value(&(false)).unwrap() })).unwrap();
     }
     let mut room = (__get(&raw, "global_room")).clone();
@@ -1465,7 +1465,7 @@ pub fn get_vc_auto_start_settings(store: crate::core::support::guild_settings::G
 pub fn plan_auto_start(settings: &Value, active_session_features: HashSet<String>) -> (Vec<String>, Vec<(String, String)>) {
     let mut start: Vec<String> = Vec::<String>::new();
     let mut skipped: Vec<(String, String)> = Vec::<(String, String)>::new();
-    for (key, _label, session_feature) in __data_AUTO_START_FEATURES() {
+    for (key, _label, session_feature) in __data_AUTO_START_FEATURES().iter().cloned() {
         if !(__truthy(&(__get(&settings, &key)))) {
             continue;
         }

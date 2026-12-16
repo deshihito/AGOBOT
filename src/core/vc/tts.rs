@@ -2691,7 +2691,7 @@ pub fn build_tts_filters(pitch: f64, speed: f64) -> String {
 pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
     let mut chunks: Vec<String> = Vec::<String>::new();
     let mut current = ("").to_string();
-    for part in __XlatePattern::new(&"(?<=[。！？!?\\n])").split(&__xlate_slice_str(&text, None, Some(TTS_MAX_CHARS as i64), None)) {
+    for part in __XlatePattern::new(&"(?<=[。！？!?\\n])").split(&__xlate_slice_str(&text, None, Some(TTS_MAX_CHARS as i64), None)).iter().cloned() {
         part = part.trim().to_string();
         if !(!(part).is_empty()) {
             continue;
@@ -2749,7 +2749,7 @@ impl TTSCog {
     pub fn get_qualified_name(&self) -> String { "TTSCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn cog_unload(&self) {
-        for task in self.workers.values().cloned().collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+        for task in self.workers.values().cloned().collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
             task.cancel();
         }
         if (self._session.is_some() && !(self._session.closed)) {
@@ -3017,7 +3017,7 @@ impl TTSCog {
                 let mut __try_ret_18: Option<Vec<String>> = None;
                 let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_17 = __xlate_catch_future((async || -> Option<Vec<String>> {
-                    for chunk in split_tts_text(text, crate::core::general::ai::sarashina::TTS_MAX_CHARS) {
+                    for chunk in split_tts_text(text, crate::core::general::ai::sarashina::TTS_MAX_CHARS).iter().cloned() {
                         paths.push((self._synthesize_sarashina(chunk, cfg.sarashina_voice)).await);
                     }
                     None
@@ -3034,7 +3034,7 @@ impl TTSCog {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
                                 let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
-                                    for path in paths {
+                                    for path in paths.iter().cloned() {
                                         { let _ = &self; TTSCog::_remove(path) };
                                     }
                                     __xlate_raise(&__exc.kind, __exc.msg.clone());

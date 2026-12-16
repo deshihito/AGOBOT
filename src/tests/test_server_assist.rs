@@ -8406,7 +8406,7 @@ impl ServerAssistPanelTest {
         let mut feature_values = assist_values.iter().filter(|value| __xlate_value_compare("not-in", &(**value), &serde_json::to_value(&(ASSIST_PRESET_ACTIONS)).unwrap())).map(|value| ((*value)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((feature_values).iter().map(|__pyv_12| __xlate_py_from_json((__pyv_12))).collect())]), __XlatePyVal::Int(((((features).len() as i64))) as i128), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_18 = __xlate_py_set_of(__XlatePyVal::Dict(ASSIST_PRESET_ACTIONS.iter().map(|__pyv_16| (__XlatePyVal::Str((&__pyv_16.0).to_string()), { let __pyt_17 = (&__pyv_16.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_17.0).to_string()), __XlatePyVal::Str((&__pyt_17.1).to_string()), __XlatePyVal::Str((&__pyt_17.2).to_string())]) })).collect())); let __pyc_22 = __xlate_py_set_of(__XlatePyVal::List((assist_values).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect())); __xlate_py_compare("<=", &__pyc_18, &__pyc_22) }), self.__base.long_message, None);
-        for value in feature_values {
+        for value in feature_values.iter().cloned() {
             let mut feature = (features).get(&value.removeprefix("assist_")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value.removeprefix("assist_")))).clone();
             __xlate_assert_eq(__XlatePyVal::Str(((names).get(&value).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value))).clone()).to_string()), __XlatePyVal::Str((feature.label).to_string()), self.__base.long_message, Some(__str_of(&value)));
         }

@@ -2002,7 +2002,7 @@ pub fn build_rows(data: &Value, mut axis: String, guild_id: Option<i64>) -> Vec<
     let mut totals: HashMap<i64, (i64, i64)> = HashMap::new();
     if guild_id.is_none() {
         let mut guilds = if (data.is_object()) { data.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } };
-        for guild in guilds {
+        for guild in guilds.iter().cloned() {
             if !((guild.is_object())) {
                 continue;
             }
@@ -2140,7 +2140,7 @@ pub fn paginate(rows: Vec<Value>, mut page: i64, per_page: i64) -> (Vec<Value>, 
 
 pub fn top_clan(clans: Vec<Value>) -> Option<Value> {
     let mut best = ();
-    for clan in { let __v = (clans).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } } {
+    for clan in { let __v = (clans).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().cloned() {
         if !((clan.is_object())) {
             continue;
         }
@@ -2186,7 +2186,7 @@ pub fn _render_card(user_id: i64, name: String, avatar_bytes: Option<Vec<u8>>, c
     let mut label_font = _font(28);
     let mut num_font = _font(24);
     let mut y = 224;
-    for (label, level, cur, need, color) in rows {
+    for (label, level, cur, need, color) in rows.iter().cloned() {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         draw_bar(draw, x + 250, y + 8, 240, 14, if need { __truediv(((cur) as f64), ((need) as f64)) } else { 1.0 }, color);
         let mut num = format!("{}/{}", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));

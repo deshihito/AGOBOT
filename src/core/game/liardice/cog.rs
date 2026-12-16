@@ -2166,7 +2166,7 @@ pub fn dice_text(dice: Vec<i64>) -> String {
 
 pub fn status_text(game: crate::core::game::liardice::liardice::LiarDiceGame) -> String {
     let mut lines: Vec<String> = Vec::new();
-    for uid in game.players {
+    for uid in game.players.iter().cloned() {
         let mut count = (game.dice_count).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone();
         let mut mark = if count <= 0 { "💀脱落".to_string() } else { format!("🎲×{}", count) };
         lines.push(format!("<@{}>: {}", uid, mark));

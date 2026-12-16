@@ -2008,7 +2008,7 @@ impl RuinsGame {
     }
     pub fn resolve_decisions(&mut self, default_go: bool) -> Value {
         let mut leavers = vec![];
-        for uid in { let mut __v = self.in_ruin.iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+        for uid in { let mut __v = self.in_ruin.iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             if !(self.decisions.get(&uid).cloned().unwrap_or(default_go)) {
                 leavers.push(uid);
             }
@@ -2016,7 +2016,7 @@ impl RuinsGame {
         let mut gained: HashMap<i64, i64> = HashMap::new();
         if !(leavers).is_empty() {
             let (mut share, mut rest) = __xlate_divmod_i64(self.path_gems, ((leavers).len() as i64));
-            for uid in leavers {
+            for uid in leavers.iter().cloned() {
                 let mut total = (self.carrying).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone() + share;
                 let mut gained_artifacts: Vec<Value> = Vec::new();
                 if (((leavers).len() as i64) == 1 && !(self.path_artifacts).is_empty()) {

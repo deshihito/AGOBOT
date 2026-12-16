@@ -269,14 +269,14 @@ pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
     }
     if np.is_some() {
         let mut acc = np.frombuffer(__xlate_index(&(frames), 0 as i64)).astype(np.int32);
-        for frame in __xlate_slice_vec(&frames, Some(1 as i64), None, None) {
+        for frame in __xlate_slice_vec(&frames, Some(1 as i64), None, None).iter().cloned() {
             acc += np.frombuffer(frame);
         }
         np.clip(acc, -32768, 32767);
         return acc.astype("<i2").tobytes();
     }
     let mut arrays = vec![];
-    for frame in frames {
+    for frame in frames.iter().cloned() {
         let mut samples = array.array("h");
         samples.frombytes(frame);
         if (if cfg!(target_endian = "big") { "big" } else { "little" }).to_string().as_str() == "big" {
@@ -319,7 +319,7 @@ impl _Track {
 // UNIMPLEMENTED: function `_ensure_playing` has unannotated parameter(s): vc (core/vc/globalvc/audio.py:219:0)
 
 pub fn _start_room_playback(room_name: String) {
-    for vc in (crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().get(&room_name).cloned().map(|__v| Some(__v)).unwrap_or({ let _ = (()); None })).as_ref().expect("NoneType is not iterable").iter().cloned().collect::<Vec<_>>() {
+    for vc in (crate::core::vc::globalvc::rooms::__data_GLOBAL_ROOMS().get(&room_name).cloned().map(|__v| Some(__v)).unwrap_or({ let _ = (()); None })).as_ref().expect("NoneType is not iterable").iter().cloned().collect::<Vec<_>>().iter().cloned() {
         _ensure_playing(vc);
     }
 }

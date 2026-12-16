@@ -9261,12 +9261,12 @@ impl WelcomeTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_no_writable_channel_sends_nothing(&mut self) {
-        for channel in (self.guild.channels).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>() {
+        for channel in (self.guild.channels).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned() {
             channel.perms = serde_json::to_value(&(NONE.clone())).unwrap();
         }
         { let __v = match &(crate::core::support::server_setup::cog::pick_welcome_channel(self.guild)) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         (self.cog.on_guild_join(self.guild)).await;
-        for channel in (self.guild.channels).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>() {
+        for channel in (self.guild.channels).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned() {
             channel.get("send").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
         }
     }

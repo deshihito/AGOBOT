@@ -3442,7 +3442,7 @@ pub async fn _no_process(args: Vec<Value>, kwargs: HashMap<String, Value>) {
 
 // UNIMPLEMENTED: decorator `@contextlib.contextmanager` is unsupported by default (tools/export_commands.py:69:0)
 pub fn offline_environment() {
-    for (name, value) in DUMMY_ENV.iter() {
+    for (name, value) in DUMMY_ENV.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         { let __k = name.to_string(); let __d = value.to_string(); match std::env::var(&__k) { Ok(__v) => __v, Err(_) => { std::env::set_var(&__k, &__d); __d } } };
     }
     let mut offline = OfflineDBAPI::new();
@@ -3461,7 +3461,7 @@ pub async fn load_offline_bot() -> (__XlateBot, Value) {
     }
     bot.wait_until_ready = never_ready;
     let mut skipped = serde_json::Value::Object(vec![].into_iter().collect());
-    for name in { let mut __v = std::fs::read_dir(&__data_ROOT().join("cogs")).unwrap().filter_map(|__e| __e.ok()).map(|__e| __e.file_name().to_string_lossy().into_owned()).collect::<Vec<String>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+    for name in { let mut __v = std::fs::read_dir(&__data_ROOT().join("cogs")).unwrap().filter_map(|__e| __e.ok()).map(|__e| __e.file_name().to_string_lossy().into_owned()).collect::<Vec<String>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
         if (!(name.ends_with(&".py")) || name.starts_with(&"__")) {
             continue;
         }

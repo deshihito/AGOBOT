@@ -1577,7 +1577,7 @@ pub fn settings(guild_id: i64) -> Value {
 }
 
 pub fn _remember(invites: Vec<Value>) {
-    for invite in invites {
+    for invite in invites.iter().cloned() {
         let mut guild = invite.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         let mut code = invite.get("code").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         if (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null }) || !(__truthy(&(code)))) {
@@ -1589,7 +1589,7 @@ pub fn _remember(invites: Vec<Value>) {
 
 pub async fn prime(cog: &Value) {
     (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).wait_until_ready()).await;
-    for guild in { let __v = &({ let __v = (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).get("guilds").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
+    for guild in { let __v = &({ let __v = (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).get("guilds").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().cloned() {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (invites) escape into enclosing scope (core/support/server_assist/features/invites.py:60:8)
         _remember(invites.into_iter().collect::<Vec<_>>());
         { let __ga0 = (guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let mut __g = __global__primed().lock().unwrap(); __g.add(__ga0) };

@@ -1840,7 +1840,7 @@ impl OwnerPromptView {
         interaction.user.id == self.owner_id
     }
     pub fn _disable_all(&self) {
-        for child in self.clone().get_children() {
+        for child in self.clone().get_children().iter().cloned() {
             child.clone().set_disabled(true);
         }
     }

@@ -2629,7 +2629,7 @@ impl ToolExecutor {
             }
         }
         if !(git_out.trim().to_string()).is_empty() {
-            for rel in { let mut __v = __xlate_splitlines(&git_out).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+            for rel in { let mut __v = __xlate_splitlines(&git_out).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
                 let mut fp = base.join(&rel);
                 if is_denied(&(fp)) {
                     continue;
@@ -2640,10 +2640,10 @@ impl ToolExecutor {
                 }
             }
         } else {
-            for (dirpath, dirnames, filenames) in os.walk(base) {
+            for (dirpath, dirnames, filenames) in os.walk(base).iter().cloned() {
                 { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, { let mut __v = (dirnames.iter().cloned().filter(|d| !__data_SKIP_DIRS().contains(&d)).map(|d| d)).collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }); }
                 let mut rel_dir = std::path::PathBuf::from(dirpath).relative_to(base);
-                for r#fn in { let mut __v = filenames.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+                for r#fn in { let mut __v = filenames.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
                     let mut fp = std::path::PathBuf::from(dirpath).join(&r#fn);
                     if is_denied(&(fp)) {
                         continue;
@@ -2736,9 +2736,9 @@ impl ToolExecutor {
     pub fn _search_fallback(&mut self, query: String, glob: Option<String>) -> String {
         let mut out: Vec<String> = Vec::new();
         let mut pattern = if (glob).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(glob.clone().unwrap().replace("*", ".*")) } else { { let _ = (()); None } };
-        for (dirpath, dirnames, filenames) in os.walk(self.root) {
+        for (dirpath, dirnames, filenames) in os.walk(self.root).iter().cloned() {
             { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, dirnames.iter().filter(|d| !__data_SKIP_DIRS().contains(&(**d))).map(|d| ((*d)).clone()).collect::<Vec<_>>()); }
-            for r#fn in filenames {
+            for r#fn in filenames.iter().cloned() {
                 let mut fp = std::path::PathBuf::from(dirpath).join(&r#fn);
                 if (is_denied(&(fp)) || (((pattern).as_ref().is_some_and(|__x| !__x.is_empty()) && !((__XlatePattern::new(&pattern.clone().unwrap()).search(&r#fn)).as_ref().is_some_and(|__x| true))))) {
                     continue;
@@ -2809,8 +2809,8 @@ impl ToolExecutor {
     }
     pub fn run_command(&mut self, command: String, timeout: Option<i64>) -> String {
         let mut lowered = command.to_lowercase();
-        for pat in __data_DENY_BASENAME_PATTERNS() {
-            for token in __XlatePattern::new(&"[\\s'\\\";|&]+").split(&lowered) {
+        for pat in __data_DENY_BASENAME_PATTERNS().iter().cloned() {
+            for token in __XlatePattern::new(&"[\\s'\\\";|&]+").split(&lowered).iter().cloned() {
                 if (!(token).is_empty() && (pat.search(&std::path::Path::new(&token).file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default())).as_ref().is_some_and(|__x| true)) {
                     return ("ERROR: command references a file denied by the harness guard").to_string();
                 }

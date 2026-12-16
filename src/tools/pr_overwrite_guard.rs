@@ -4666,7 +4666,7 @@ pub fn is_exempt(path: String) -> bool {
 pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
     let mut deleted: Vec<(i64, String)> = Vec::<(i64, String)>::new();
     let mut base_lineno = ();
-    for line in __xlate_splitlines(&diff_text) {
+    for line in __xlate_splitlines(&diff_text).iter().cloned() {
         if line.starts_with(&"@@") {
             let mut m = __XlatePattern::new(&"-(\\d+)(?:,(\\d+))?").search(&line);
             base_lineno = if (m).as_ref().is_some_and(|__x| true) { Some(__xlate_parse_int(&m.clone().unwrap().group(1))) } else { { let _ = (()); None } };
@@ -4695,7 +4695,7 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
     let mut info_by_sha: HashMap<String, Vec<Value>> = HashMap::new();
     let mut sha = ("").to_string();
     let mut lineno = 0;
-    for line in __xlate_splitlines(&out) {
+    for line in __xlate_splitlines(&out).iter().cloned() {
         if (__XlatePattern::new(&"^[0-9a-f]{40} \\d+ \\d+").match_(&line)).as_ref().is_some_and(|__x| true) {
             let mut parts = line.split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>();
             sha = __xlate_index(&(parts), 0 as i64);
@@ -4774,7 +4774,7 @@ pub fn __py_main() -> i64 {
         }
     }
     let mut changed: Vec<String> = Vec::<String>::new();
-    for entry in name_status {
+    for entry in name_status.iter().cloned() {
         let mut parts = entry.split(&"\t").map(|__s| __s.to_string()).collect::<Vec<String>>();
         let mut status = __xlate_index(&(parts), 0 as i64);
         if (status.starts_with(&"D") || status.starts_with(&"A")) {
@@ -4786,7 +4786,7 @@ pub fn __py_main() -> i64 {
         }
     }
     let mut numstat = serde_json::Value::Object(vec![].into_iter().collect());
-    for entry in __xlate_splitlines(&git(vec!["diff".to_string(), "--numstat".to_string(), merge_base, args.clone().get_string("head")])) {
+    for entry in __xlate_splitlines(&git(vec!["diff".to_string(), "--numstat".to_string(), merge_base, args.clone().get_string("head")])).iter().cloned() {
         let mut parts = entry.split(&"\t").map(|__s| __s.to_string()).collect::<Vec<String>>();
         if ((parts).len() as i64) == 3 {
             numstat[__xlate_index(&(parts), 2 as i64)] = serde_json::to_value(&((__xlate_index(&(parts), 0 as i64), __xlate_index(&(parts), 1 as i64)))).unwrap();
@@ -4794,7 +4794,7 @@ pub fn __py_main() -> i64 {
     }
     let mut flagged: Vec<String> = Vec::<String>::new();
     let mut report: Vec<String> = Vec::<String>::new();
-    for path in changed {
+    for path in changed.iter().cloned() {
         if __xlate_value_compare("==", &{ let __v = &(__get_or(&numstat, &path, serde_json::to_value(&(("0".to_string(), "0".to_string()))).unwrap())); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, &serde_json::to_value(&("-")).unwrap()) {
             continue;
         }
@@ -4897,7 +4897,7 @@ pub fn __py_main() -> i64 {
         let mut foreign: Vec<(i64, String, String)> = Vec::<(i64, String, String)>::new();
         let mut recent = 0;
         let mut subjects: HashMap<String, String> = HashMap::new();
-        for (lineno, content) in deleted {
+        for (lineno, content) in deleted.iter().cloned() {
             let mut stripped = content.trim().to_string();
             if (((stripped).chars().count() as i64) < MIN_LINE_LEN || (__data_TRIVIAL().match_(&stripped)).as_ref().is_some_and(|__x| true)) {
                 continue;
@@ -4976,12 +4976,12 @@ pub fn __py_main() -> i64 {
             report.push(format!("### {}", path));
             report.extend(reasons.iter().cloned().map(|r| format!("- {}", r)));
             let mut by_sha: HashMap<String, Vec<String>> = defaultdict(list);
-            for (_, sha, content) in foreign {
+            for (_, sha, content) in foreign.iter().cloned() {
                 (by_sha).get((sha).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone().push(content.clone());
             }
-            for (sha, lines) in by_sha.iter() {
+            for (sha, lines) in by_sha.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
                 report.push(format!("- introduced by `{}` {}", __xlate_slice_str(&sha, None, Some(7 as i64), None), subjects.get(&sha).cloned().unwrap_or("".to_string())));
-                for sample in __xlate_slice_vec(&lines, None, Some(5 as i64), None) {
+                for sample in __xlate_slice_vec(&lines, None, Some(5 as i64), None).iter().cloned() {
                     report.push(format!("  - deleted: `{}`", __xlate_slice_str(&sample, None, Some(100 as i64), None)));
                 }
                 if ((lines).len() as i64) > 5 {

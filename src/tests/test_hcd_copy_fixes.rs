@@ -5987,8 +5987,8 @@ impl LogPointerRemovalTest {
     pub fn test_no_user_facing_log_pointer_remains(&mut self) {
         let mut offenders = vec![];
         for base in { let __t = (("cogs".to_string(), "core".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            for (dirpath, _dirs, files) in os.walk(std::path::PathBuf::from(&ROOT).join(&base).to_string_lossy().into_owned()) {
-                for name in files {
+            for (dirpath, _dirs, files) in os.walk(std::path::PathBuf::from(&ROOT).join(&base).to_string_lossy().into_owned()).iter().cloned() {
+                for name in files.iter().cloned() {
                     if !(name.ends_with(&".py")) {
                         continue;
                     }
@@ -6143,7 +6143,7 @@ impl GameCopyTest {
     }
     pub fn test_game_genre_descriptions_are_purpose_text(&mut self) {
         use crate::core::game::hub::cog::GAME_GENRES;
-        for (_key, (_label, description)) in GAME_GENRES.iter() {
+        for (_key, (_label, description)) in GAME_GENRES.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
             __xlate_assert_not_in(__XlatePyVal::Str(("、").to_string()), __XlatePyVal::Str((description).to_string()), self.__base.long_message, None);
         }
     }

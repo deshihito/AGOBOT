@@ -1524,7 +1524,7 @@ pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Opti
     let (mut start, mut end) = analysis_window(now);
     let mut daily: HashMap<__XlateDate, Vec<i64>> = HashMap::new();
     let mut total = 0;
-    for record in records {
+    for record in records.iter().cloned() {
         let mut dt = _record_dt(&(record));
         if (dt.is_none() || dt.clone().unwrap() > now) {
             continue;

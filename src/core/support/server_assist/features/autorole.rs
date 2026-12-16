@@ -3012,7 +3012,7 @@ pub fn settings(guild_id: i64) -> Value {
     let mut role_ids: Vec<i64> = Vec::<i64>::new();
     let mut values = (__get(&raw, "role_ids")).clone();
     if (values.is_array()) {
-        for value in values.as_array().unwrap().clone() {
+        for value in values.as_array().unwrap().clone().iter().cloned() {
             if (((value.is_boolean() || value.is_i64() || value.is_u64())) && !(({ let _ = &{ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && !role_ids.contains(&({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }))) {
                 role_ids.push({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } });
             }

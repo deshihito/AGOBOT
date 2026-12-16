@@ -2915,7 +2915,7 @@ pub fn _authorized(expected_path: String) -> bool {
     let mut now = __xlate_monotonic();
     let __lock_4 = { let __l = (_nonce_lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
     if now >= __global__next_nonce_cleanup().lock().unwrap().clone() {
-        for (used_nonce, expires_at) in __global__used_nonces().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+        for (used_nonce, expires_at) in __global__used_nonces().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
             if expires_at <= now {
                 { let __k = used_nonce; if __global__used_nonces().lock().unwrap().clone().remove(&__k).is_none() { __xlate_raise("KeyError", format!("'{}'", __k)); } }
             }
@@ -3130,7 +3130,7 @@ pub fn _hls_cleanup_worker() {
         __xlate_time_sleep(60.0);
         let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
         let __lock_13 = { let __l = (_video_lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
-        for (vid, proc) in __global__hls_processes().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+        for (vid, proc) in __global__hls_processes().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
             if now - __global__hls_last_access().lock().unwrap().clone().get(&vid).cloned().unwrap_or(((0) as f64)) <= ((__data__HLS_CACHE_TTL_SECONDS()) as f64) {
                 continue;
             }
@@ -3143,7 +3143,7 @@ pub fn _hls_cleanup_worker() {
         }
         drop(__lock_13);
         if _HLS_CACHE_DIR.exists() {
-            for d in std::fs::read_dir(&_HLS_CACHE_DIR).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>() {
+            for d in std::fs::read_dir(&_HLS_CACHE_DIR).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().iter().cloned() {
                 if d.is_dir() {
                     {
                         __xlate_install_exc_hook();

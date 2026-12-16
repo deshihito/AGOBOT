@@ -2179,7 +2179,7 @@ impl DeliverMixin {
         let mut stamp = ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64()) as i64);
         let mut files: Vec<__XlateDiscordFile> = Vec::<__XlateDiscordFile>::new();
         let mut skipped: Vec<(String, i64)> = Vec::<(String, i64)>::new();
-        for label in { let mut __v = audio.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
+        for label in { let mut __v = audio.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             let mut pcm = (audio).get((label).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", label))).clone();
             if ((pcm).len() as i64) < crate::core::vc::rec::common::__data_MIN_SAVE_BYTES() {
                 continue;

@@ -2489,7 +2489,7 @@ impl PersonCard {
 pub fn _version_of(card: PersonCard, avatars: &Value) -> String {
     let mut h = __XlateHash::new("sha1", b"");
     h.update(&format!("{:?}", (card.name, card.username, card.user_id, card.cluster_label, card.cluster_size, card.received, card.sent, card.pagerank, card.betweenness, card.hours.iter().cloned().collect::<Vec<_>>(), card.peaks.iter().cloned().collect::<Vec<_>>(), card.partners.iter().cloned().map(|p| (p.name, p.user_id, p.sent, p.received)).collect::<Vec<_>>())).as_bytes().to_vec());
-    for user_id in { let __v = avatars.clone(); let __rev = false; let __kf = |__xlate_elem: Value| __str_of(&__xlate_elem); let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() } {
+    for user_id in { let __v = avatars.clone(); let __rev = false; let __kf = |__xlate_elem: Value| __str_of(&__xlate_elem); let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }.iter().cloned() {
         let mut data = (__get(&avatars, (user_id).as_str().unwrap_or(""))).clone();
         if __truthy(&(data)) {
             h.update(&__XlateHash::new("sha1", &data).digest());
@@ -2608,7 +2608,7 @@ pub fn _draw_partners(draw: __XlateImageDraw, img: __XlateImage, card: PersonCar
     }
     let mut name_font = _font(30);
     let mut count_font = _font(27);
-    for row in card.partners {
+    for row in card.partners.iter().cloned() {
         _card_rect(draw, (MARGIN, y + 4, BOARD_W - MARGIN, y + PARTNER_ROW_H - 8), (255, 255, 255), 14, (221, 225, 233));
         let mut avatar = circle_avatar(row.user_id, row.name, __get(&avatars, row.user_id), 52);
         (img).paste(&(avatar), (MARGIN + 14), (y + __floordiv(PARTNER_ROW_H - 52, 2)), Some(&(avatar)));

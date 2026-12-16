@@ -1717,7 +1717,7 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
 
 pub fn ensure_official_rooms() -> Vec<String> {
     let mut created: Vec<String> = Vec::<String>::new();
-    for (code, (theme_name, theme_desc, free_name, free_desc)) in __data_OFFICIAL_ROOMS().iter() {
+    for (code, (theme_name, theme_desc, free_name, free_desc)) in __data_OFFICIAL_ROOMS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
         for (name, desc, auto) in { let __t = (((theme_name, theme_desc, true), (free_name, free_desc, false))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             if __global_ROOMS().lock().unwrap().clone().contains_key((name).as_str()) {
                 continue;
@@ -1736,7 +1736,7 @@ pub fn ensure_official_rooms() -> Vec<String> {
 pub fn rotate_room_themes(now: Option<__XlateDatetime>) -> Vec<String> {
     let mut day = theme_day(now);
     let mut changed: Vec<String> = Vec::<String>::new();
-    for room in __global_ROOMS().lock().unwrap().clone().values().cloned().collect::<Vec<_>>() {
+    for room in __global_ROOMS().lock().unwrap().clone().values().cloned().collect::<Vec<_>>().iter().cloned() {
         if (!(room.permanent) || !(room.theme_auto)) {
             continue;
         }
@@ -1906,7 +1906,7 @@ pub fn _room_members(room_name: String) -> Vec<Value> {
     let mut members: Vec<Value> = Vec::<serde_json::Value>::new();
     for vc in __data_GLOBAL_ROOMS().get(&room_name).cloned().unwrap_or(vec![]) {
         let mut channel = getattr(vc, "channel", ());
-        for member in { let __v = ({ let _ = &channel; () }).clone(); if { let _ = (__v); false } { __v } else { vec![] } } {
+        for member in { let __v = ({ let _ = &channel; () }).clone(); if { let _ = (__v); false } { __v } else { vec![] } }.iter().cloned() {
             if { let _ = &member; false } {
                 continue;
             }
@@ -1926,7 +1926,7 @@ pub fn _room_user_count(room_name: String) -> i64 {
 }
 
 pub fn _remove_vc_from_rooms(vc: VoiceRecvClient) -> Option<String> {
-    for (room_name, clients) in __data_GLOBAL_ROOMS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
+    for (room_name, clients) in __data_GLOBAL_ROOMS().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>().iter().cloned() {
         if clients.contains(&(vc)) {
             { let __v = vc; match clients.iter().position(|__x| __x == &__v) { Some(__p) => { clients.remove(__p); } None => __xlate_raise("ValueError", "list.remove(x): x not in list".to_string()) } };
             if !(!(clients).is_empty()) {
@@ -1941,8 +1941,8 @@ pub fn _remove_vc_from_rooms(vc: VoiceRecvClient) -> Option<String> {
 pub fn _prune_dead_clients(room_name: Option<String>) {
     let mut now = __xlate_monotonic();
     let mut names = if (room_name).as_ref().is_some_and(|__x| !__x.is_empty()) { vec![room_name.clone().unwrap()] } else { (__data_GLOBAL_ROOMS()).keys().cloned().collect::<Vec<_>>().into_iter().collect::<Vec<_>>() };
-    for name in names {
-        for vc in (__data_GLOBAL_ROOMS().get(&name).cloned().map(|__v| Some(__v)).unwrap_or({ let _ = (()); None })).as_ref().expect("NoneType is not iterable").iter().cloned().collect::<Vec<_>>() {
+    for name in names.iter().cloned() {
+        for vc in (__data_GLOBAL_ROOMS().get(&name).cloned().map(|__v| Some(__v)).unwrap_or({ let _ = (()); None })).as_ref().expect("NoneType is not iterable").iter().cloned().collect::<Vec<_>>().iter().cloned() {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (connected) escape into enclosing scope (core/vc/globalvc/rooms.py:258:12)
             if connected {
                 vc._gvc_down_since = ();

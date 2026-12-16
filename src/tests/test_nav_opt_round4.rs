@@ -4621,7 +4621,7 @@ impl MoneyPanelPrisonDedupTest {
         { let __v = match &(embed.description) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*f).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_not_in(__XlatePyVal::Str(("状態").to_string()), __XlatePyVal::Dict((fields).iter().map(|(__pyk_4, __pyv_5)| (__xlate_py_from_json((__pyk_4)), __xlate_py_from_json((__pyv_5)))).collect()), self.__base.long_message, None);
-        for value in fields.values().cloned().collect::<Vec<_>>() {
+        for value in fields.values().cloned().collect::<Vec<_>>().iter().cloned() {
             __xlate_assert_not_in(__XlatePyVal::Str(("逮捕中").to_string()), __xlate_py_from_json(&(value)), self.__base.long_message, None);
         }
     }

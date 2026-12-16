@@ -3100,7 +3100,7 @@ impl JudgeCogCollisionTest {
             let mut __try_ret_1: Option<__XlateBot> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<__XlateBot> {
-                for ext in order {
+                for ext in order.iter().cloned() {
                     let mut module = importlib.import_module((modules).get(ext.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", ext.as_str()))).clone());
                     (module.setup(bot)).await;
                 }

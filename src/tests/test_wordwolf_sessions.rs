@@ -2711,7 +2711,7 @@ impl WordWolfSessionsTest {
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         (real_sleep(0.02)).await;
         let mut view = inter.response.sent[((0) as i64) as usize].view;
-        for member in members {
+        for member in members.iter().cloned() {
             (press(view, "join", FakeInteraction::new(member, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         }
         (task).await;

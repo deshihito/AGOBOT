@@ -3609,7 +3609,7 @@ pub fn _miq_line_split_segments(mut raw: String, emoji_images: &Value) -> Vec<Va
     raw = { let __v = (raw).clone(); if !(__v).is_empty() { __v } else { "".to_string() } };
     let mut segments: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut pos = 0;
-    for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(&raw) {
+    for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(&raw).iter().cloned() {
         if m.start() > pos {
             segments.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&(__xlate_slice_str(&raw, Some(pos as i64), Some(m.start() as i64), None))).unwrap())].into_iter().collect()));
         }
@@ -3810,7 +3810,7 @@ impl MiqLineMixin {
         }
         raw = serde_json::to_value(&(__XlatePattern::new(&"<@&?\\d+>").sub(&"", &raw))).unwrap();
         raw = serde_json::to_value(&(__XlatePattern::new(&"<#\\d+>").sub(&"", &raw))).unwrap();
-        for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(&raw) {
+        for m in __data__MIQ_CUSTOM_EMOJI_TOKEN().finditer(&raw).iter().cloned() {
             let mut eid = __xlate_parse_int(&m.group(3));
             if __xlate_value_compare("not-in", &serde_json::to_value(&(eid)).unwrap(), &emoji_cache) {
                 let mut ext = if !(m.group(1)).is_empty() { "gif" } else { "png" };
@@ -3860,7 +3860,7 @@ impl MiqLineMixin {
         let mut entries: Vec<Value> = Vec::<serde_json::Value>::new();
         let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
-        for msg in chain_messages {
+        for msg in chain_messages.iter().cloned() {
             let mut segments = (self._miq_line_segments_for(&(msg), &(emoji_cache), limit)).await;
             let mut images = (self._miq_line_image_bytes_for(&(msg), limit)).await;
             let mut stickers = (self._miq_line_sticker_bytes_for(&(msg), limit)).await;
@@ -3886,7 +3886,7 @@ impl MiqLineMixin {
         let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut limit = std::cmp::min((({ let __v = (size_limit).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES() } }) as i64), crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES());
-        for msg in chain_messages {
+        for msg in chain_messages.iter().cloned() {
             let mut segments = (self._miq_line_segments_for(&(msg), &(emoji_cache), limit)).await;
             let mut text = _miq_clean_text(Some((segments.iter().cloned().map(|seg| if __xlate_value_compare("==", &(__get(&seg, "type")).clone(), &serde_json::to_value(&("text")).unwrap()) { __get_str(&seg, "text", "") } else { format!(":{}:", __str_of(&{ let __v = (__get(&seg, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("emoji").to_string()) } })) })).collect::<Vec<_>>().join("")));
             let mut author = msg.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
@@ -3907,7 +3907,7 @@ impl MiqLineMixin {
         let mut avatar_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut emoji_cache: Value = serde_json::Value::Object(vec![].into_iter().collect());
         let mut limit = std::cmp::min((({ let __v = (size_limit).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES() } }) as i64), crate::core::general::meme::__data_MEME_MAX_IMAGE_BYTES());
-        for msg in chain_messages {
+        for msg in chain_messages.iter().cloned() {
             let mut segments = (self._miq_line_segments_for(&(msg), &(emoji_cache), limit)).await;
             let mut text = _miq_clean_text(Some((segments.iter().cloned().map(|seg| if __xlate_value_compare("==", &(__get(&seg, "type")).clone(), &serde_json::to_value(&("text")).unwrap()) { __get_str(&seg, "text", "") } else { format!(":{}:", __str_of(&{ let __v = (__get(&seg, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("emoji").to_string()) } })) })).collect::<Vec<_>>().join("")));
             let mut author = msg.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
