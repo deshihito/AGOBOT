@@ -7059,7 +7059,7 @@ impl RotationCoherenceTest {
             let mut gaps = (0..((pts).len() as i64) - 1).collect::<Vec<i64>>().iter().map(|i| __xlate_index(&(pts), (*i) + 1 as i64) - __xlate_index(&(pts), (*i) as i64)).collect::<Vec<_>>();
             gaps.push(__xlate_index(&(pts), 0 as i64) + 2 * _math.pi - __xlate_index(&(pts), -1 as i64));
             let mut spread = 2 * _math.pi - gaps.iter().cloned().reduce(|__a: f64, __b: f64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
-            max_spread = (max_spread).max(spread);
+            max_spread = f64::max(((max_spread) as f64), ((spread) as f64));
             seen.push(__xlate_index(&(angles), 1 as i64));
         }
         __xlate_assert_cmp(__XlatePyVal::Float(((max_spread as f64).to_degrees())), __XlatePyVal::Float((55.0)), "less_equal", self.__base.long_message, None);
@@ -7221,7 +7221,7 @@ impl LiveModeTest {
             todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
-            vocal_angles.push(angles[(2) as usize]);
+            vocal_angles.push(angles[((2) as i64) as usize]);
         }
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
     }

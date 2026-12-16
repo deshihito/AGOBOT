@@ -967,6 +967,49 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -7800,7 +7843,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 // project import `core.game.jinrou` resolved via crate::
 
 pub fn view_text(view: &Value) -> String {
-    (view.walk_children().into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| (item.content || !("").is_empty()))).collect::<Vec<_>>().join("\n")
+    (view.walk_children().into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n")
 }
 
 pub fn __data_SLUG() -> &'static __XlatePattern {
@@ -7916,7 +7959,7 @@ impl GuideTextTest {
         let mut fields = crate::core::game::jinrou::jinrou_guide::guide_fields("新しい役職".to_string()).into_iter().collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(__XlatePyVal::Str(((fields).get("陣営").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "陣営"))).clone()).to_string()), __XlatePyVal::Str(("不明").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str(((fields).get("今夜やること").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "今夜やること"))).clone()).to_string()), __XlatePyVal::Str((crate::core::game::jinrou::jinrou_guide::PASSIVE_TODO).to_string()), self.__base.long_message, None);
-        crate::core::game::jinrou::jinrou_guide::register_roles(vec![serde_json::Value::Array(vec![serde_json::Value::String(("新しい役職").to_string()), serde_json::Value::String(("人狼陣営").to_string()), serde_json::Value::String(("テスト").to_string()), serde_json::Value::String(("X.PNG").to_string()), serde_json::Value::String(("new-role").to_string())])]);
+        crate::core::game::jinrou::jinrou_guide::register_roles(serde_json::Value::Array(vec![serde_json::Value::Array(vec![serde_json::Value::String(("新しい役職").to_string()), serde_json::Value::String(("人狼陣営").to_string()), serde_json::Value::String(("テスト").to_string()), serde_json::Value::String(("X.PNG").to_string()), serde_json::Value::String(("new-role").to_string())])]));
         {
             __xlate_install_exc_hook();
             let mut __try_ret_18: Option<()> = None;
@@ -8221,7 +8264,7 @@ impl YandereTeamTest {
         let mut cog = self.cog();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         self.assert_victory_embed(game, "人狼が支配した。人狼陣営の勝利です。".to_string());
-        let mut winners = cog._record_wins.await_args.args[(1) as usize];
+        let mut winners = cog._record_wins.await_args.args[((1) as i64) as usize];
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_yandere_alone_does_not_keep_game_going(&mut self) {

@@ -2,9 +2,9 @@
   "source": "tests/test_music_group.py",
   "from": "python",
   "to": "rust",
-  "total": 189,
-  "full": 143,
-  "partial": 31,
+  "total": 183,
+  "full": 136,
+  "partial": 33,
   "unsupported": [
     {
       "src": "tests/test_music_group.py:22:0",
@@ -47,12 +47,6 @@
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `_followup` has unannotated parameter `content`"
-    },
-    {
-      "src": "tests/test_music_group.py:127:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `voice_client` cannot be determined uniquely from its return statements"
     },
     {
       "src": "tests/test_music_group.py:130:4",
@@ -193,6 +187,12 @@
       "node": "Call",
       "rule": "py-import-types",
       "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_music_group.py:127:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `voice_client` inferred as `Value`"
     },
     {
       "src": "tests/test_music_group.py:134:4",

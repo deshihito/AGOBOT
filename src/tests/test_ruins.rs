@@ -6546,8 +6546,8 @@ impl RuinsFlowTest {
         g.resolve_decisions(false);
         g.reveal();
         g.start_round();
-        let mut flames = g.deck.into_iter().filter(|c| c == ("hazard".to_string(), "炎".to_string())).map(|c| c).collect::<Vec<_>>();
-        __xlate_assert_eq(__XlatePyVal::Int(((((flames).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        let mut flames = { let __v = ((g.deck).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| __xlate_value_compare("==", &c, &serde_json::to_value(&(("hazard".to_string(), "炎".to_string()))).unwrap())).map(|c| c).collect::<Vec<_>>();
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((flames).iter().map(|__pyv_42| __xlate_py_from_json((__pyv_42))).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
 }
 

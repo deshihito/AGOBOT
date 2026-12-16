@@ -1552,7 +1552,7 @@ pub fn board_png(game: crate::core::game::codenames::codenames::CodenamesGame, k
     } else {
         cells = codenames_public_cells(game.key, game.revealed);
     }
-    let mut key = ("codenames-board".to_string(), game.words.into_iter().collect::<Vec<_>>(), cells.iter().cloned().collect::<Vec<_>>(), key_view);
+    let mut key = ("codenames-board".to_string(), { let __v = ((game.words).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), cells.iter().cloned().collect::<Vec<_>>(), key_view);
     render_cached(key, || render_codenames_board(game.words, cells, 168, 84))
 }
 

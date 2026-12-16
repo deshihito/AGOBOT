@@ -4916,10 +4916,10 @@ impl GenreListTest {
         let mut rooms = (crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE()).get("gvc_rooms").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gvc_rooms"))).clone();
         __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Str(("グロチャ自動接続設定").to_string()), __XlatePyVal::Str(("gvc_auto_connect").to_string())]), __xlate_py_from_json(&(rooms)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("gvc_auto_connect").to_string()), __XlatePyVal::Dict(GVC_ROOM_FORMS.iter().map(|__pyv_5| (__XlatePyVal::Str((&__pyv_5.0).to_string()), { let __pyt_6 = (&__pyv_5.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_6.0).to_string()), __XlatePyVal::List(((&__pyt_6.1)).iter().map(|__pyv_7| { let __pyt_8 = (__pyv_7); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_8.0).to_string()), __XlatePyVal::Str((&__pyt_8.1).to_string()), __XlatePyVal::Int((*(&__pyt_8.2)) as i128), __XlatePyVal::Bool(*(&__pyt_8.3)), __XlatePyVal::Str((&__pyt_8.4).to_string())]) }).collect())]) })).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("gvc_auto_connect").to_string()), __XlatePyVal::Set((GVC_ROOM_ACTIONS).iter().map(|__pyv_10| __xlate_py_from_json((__pyv_10))).collect()), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let (mut title, mut fields) = GVC_ROOM_FORMS.iter().find(|(__k, _)| *__k == "gvc_auto_connect").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gvc_auto_connect")));
         __xlate_assert_eq(__XlatePyVal::Str((title).to_string()), __XlatePyVal::Str(("グロチャ自動接続設定").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List(((fields).iter().cloned().map(|f| ((f).0.to_string(), (f).3)).collect::<Vec<_>>()).iter().map(|__pyv_13| { let __pyt_14 = (__pyv_13); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_14.0).to_string()), __XlatePyVal::Bool(*(&__pyt_14.1))]) }).collect()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Str(("name").to_string()), __XlatePyVal::Bool((true))])]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(((fields).iter().cloned().map(|f| ((f).0.to_string(), (f).3)).collect::<Vec<_>>()).iter().map(|__pyv_11| { let __pyt_12 = (__pyv_11); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_12.0).to_string()), __XlatePyVal::Bool(*(&__pyt_12.1))]) }).collect()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Str(("name").to_string()), __XlatePyVal::Bool((true))])]), self.__base.long_message, None);
     }
 }
 
@@ -5046,13 +5046,13 @@ impl DispatchTest {
         let mut hub = _hub(HashMap::from([("VoiceCog".to_string(), music)]));
         let mut cases = serde_json::Value::Object(vec![(("music_playlist").to_string(), (music.get_attr("_playlist_library_impl")).clone()), (("music_spatial").to_string(), (music.get_attr("_spatial_impl")).clone()), (("music_autoplay").to_string(), (music.get_attr("_autoplay_panel_impl")).clone()), (("music_queue").to_string(), (music.get_attr("_queue_impl")).clone()), (("music_files").to_string(), (music.get_attr("_files_impl")).clone())].into_iter().collect());
         for (value, r#impl) in cases.as_object().unwrap().iter() {
-            let __ut_label_16 = vec![format!("value={}", __xlate_py_repr(&__XlatePyVal::Str((value).to_string())))].join(", ");
-            let __ut_res_15 = __xlate_catch_future(async {
+            let __ut_label_14 = vec![format!("value={}", __xlate_py_repr(&__XlatePyVal::Str((value).to_string())))].join(", ");
+            let __ut_res_13 = __xlate_catch_future(async {
                 r#impl.reset_mock();
                 (self._dispatch(hub, _FakeInteraction::new(1, 10), value, HashMap::new())).await;
                 r#impl.assert_awaited_once();
             }).await;
-            if let Err((__kind, __msg)) = __ut_res_15 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_16, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
+            if let Err((__kind, __msg)) = __ut_res_13 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_14, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
     }
     pub async fn test_music_queue_receives_interaction_not_responder(&mut self) {
@@ -5068,7 +5068,7 @@ impl DispatchTest {
         let mut interaction = _FakeInteraction::new(1, 10);
         (self._dispatch(hub, interaction, "music_search", HashMap::new())).await;
         let mut modal = interaction.response.modal;
-        __xlate_assert_is_instance(match &(modal) { Some(__pyv_18) => __xlate_py_from_json((__pyv_18)), None => __XlatePyVal::Null }, &["MusicSearchModal"], false, self.__base.long_message, None);
+        __xlate_assert_is_instance(match &(modal) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, &["MusicSearchModal"], false, self.__base.long_message, None);
         (modal).as_ref().and_then(|__v| __v.get("keyword")).cloned().unwrap_or(serde_json::Value::Null)._value = serde_json::Value::String(("テスト曲").to_string());
         let mut submit_interaction = _FakeInteraction::new(1, 10);
         (modal.on_submit(submit_interaction)).await;
@@ -5165,10 +5165,10 @@ impl ImplLandingTest {
         // UNIMPLEMENTED: class _Cog: inheritance from PlaylistsMixin is not supported in v1 (tests/test_vc_split_entries.py:206:8)
         let mut responder = _FakeResponder::new(123);
         (_Cog()._playlist_library_impl(responder)).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((responder.sent).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((responder.sent).iter().map(|__pyv_19| __xlate_py_from_json((__pyv_19))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut panel = (__xlate_index(&(responder.sent), 0 as i64)).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("panel").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_is_instance(__xlate_py_from_json(&(panel)), &["PlaylistLibraryView"], false, self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((responder.sent).iter().map(|__pyv_25| __xlate_py_from_json((__pyv_25))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((responder.sent).iter().map(|__pyv_23| __xlate_py_from_json((__pyv_23))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_autoplay_panel_impl_opens_history_view(&mut self) {
@@ -5178,10 +5178,10 @@ impl ImplLandingTest {
         // UNIMPLEMENTED: class _Cog: inheritance from AutoplayMixin is not supported in v1 (tests/test_vc_split_entries.py:224:8)
         let mut responder = _FakeResponder::new(123);
         (_Cog()._autoplay_panel_impl(responder)).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((responder.sent).iter().map(|__pyv_28| __xlate_py_from_json((__pyv_28))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((responder.sent).iter().map(|__pyv_26| __xlate_py_from_json((__pyv_26))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut view = (__xlate_index(&(responder.sent), 0 as i64)).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone().get("panel").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_is_instance(__xlate_py_from_json(&(view)), &["AutoplayHistoryView"], false, self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __v = (view.get("children").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_31| __XlatePyVal::Bool(*(__pyv_31))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __v = (view.get("children").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_29| __XlatePyVal::Bool(*(__pyv_29))).collect())]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_text_chat_toggle_impl_opens_view_for_owner(&mut self) {
@@ -5192,7 +5192,7 @@ impl ImplLandingTest {
         { let __k = "split-room".to_string(); let __v = crate::core::vc::globalvc::rooms::RoomConfig::new("split-room".to_string(), 42, 1, 0, false, "".to_string(), "".to_string(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(), false, "".to_string(), false, false, "".to_string()); crate::core::vc::globalvc::rooms::__global_ROOMS().lock().unwrap().insert(__k, __v); }
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_vc_split_entries.py:247:8)
         __xlate_assert_eq(__XlatePyVal::Int(((((responder.sent).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        let mut view = responder.sent[(0) as usize]["view"];
+        let mut view = responder.sent[((0) as i64) as usize]["view"];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -5202,8 +5202,8 @@ impl ImplLandingTest {
         // UNIMPLEMENTED: class _Cog: inheritance from ManageMixin is not supported in v1 (tests/test_vc_split_entries.py:262:8)
         let mut responder = _FakeResponder::new(123);
         (_Cog()._text_chat_toggle_impl(responder, "no-such-room")).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((responder.sent).iter().map(|__pyv_34| __xlate_py_from_json((__pyv_34))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("view").to_string()), __xlate_py_subscript(__XlatePyVal::List((responder.sent).iter().map(|__pyv_37| __xlate_py_from_json((__pyv_37))).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((responder.sent).iter().map(|__pyv_32| __xlate_py_from_json((__pyv_32))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("view").to_string()), __xlate_py_subscript(__XlatePyVal::List((responder.sent).iter().map(|__pyv_35| __xlate_py_from_json((__pyv_35))).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
 }
 
@@ -5242,7 +5242,7 @@ impl MusicPanelSpatialButtonTest {
     pub fn test_layout_last_row_has_autoplay_and_spatial_buttons(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): AutoplayToggleButton, SpatialPanelButton, build_music_panel_layout (tests/test_vc_split_entries.py:281:8)
         let mut layout = build_music_panel_layout(self._fake_cog(), 1, "panel text", ());
-        let mut last_row = layout.children[(0) as usize].children[(-1) as usize];
+        let mut last_row = layout.children[((0) as i64) as usize].children[((-1) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");

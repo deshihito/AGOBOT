@@ -2,8 +2,8 @@
   "source": "tests/test_quiz.py",
   "from": "python",
   "to": "rust",
-  "total": 355,
-  "full": 347,
+  "total": 353,
+  "full": 345,
   "partial": 7,
   "unsupported": [
     {

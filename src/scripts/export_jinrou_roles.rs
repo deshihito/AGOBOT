@@ -1338,7 +1338,7 @@ pub fn load_help_roles(path: &PathBuf) -> Vec<Value> {
     for node in tree.body {
         let mut target = ();
         if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && ((node.targets).len() as i64) == 1) {
-            target = node.targets[(0) as usize];
+            target = node.targets[((0) as i64) as usize];
         } else if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             target = node.target;
         }
@@ -1373,7 +1373,7 @@ pub fn normalize(entry: &Value, use_slug: bool) -> Value {
 
 pub fn build_roles(path: &PathBuf) -> Vec<Value> {
     let mut help_roles = load_help_roles(path);
-    crate::core::game::jinrou::jinrou_guide::register_roles(help_roles);
+    crate::core::game::jinrou::jinrou_guide::register_roles(serde_json::to_value(&(help_roles)).unwrap());
     let mut roles = vec![];
     for e in help_roles {
         let mut r = normalize(&(e), USE_SLUG);

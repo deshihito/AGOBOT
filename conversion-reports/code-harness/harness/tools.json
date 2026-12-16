@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 1338,
-  "full": 1221,
+  "full": 1223,
   "partial": 69,
   "unsupported": [
     {
@@ -101,18 +101,6 @@
       "node": "Try",
       "rule": "py-try-var-escape",
       "reason": "variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope"
-    },
-    {
-      "src": "code-harness/harness/tools.py:234:25",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `splitlines` has no rule"
-    },
-    {
-      "src": "code-harness/harness/tools.py:234:25",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
     },
     {
       "src": "code-harness/harness/tools.py:245:48",

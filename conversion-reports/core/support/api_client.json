@@ -4,7 +4,7 @@
   "to": "rust",
   "total": 441,
   "full": 402,
-  "partial": 13,
+  "partial": 17,
   "unsupported": [
     {
       "src": "core/support/api_client.py:10:0",
@@ -127,40 +127,16 @@
       "reason": "method `get` has no rule"
     },
     {
-      "src": "core/support/api_client.py:211:15",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
       "src": "core/support/api_client.py:212:15",
       "node": "MethodCall",
       "rule": null,
       "reason": "method `get` has no rule"
     },
     {
-      "src": "core/support/api_client.py:212:14",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
       "src": "core/support/api_client.py:215:20",
       "node": "MethodCall",
       "rule": null,
       "reason": "method `get` has no rule"
-    },
-    {
-      "src": "core/support/api_client.py:220:4",
-      "node": "Global",
-      "rule": "py-global",
-      "reason": "global variable has no statically known type/initial value"
-    },
-    {
-      "src": "core/support/api_client.py:229:4",
-      "node": "Global",
-      "rule": "py-global",
-      "reason": "global variable has no statically known type/initial value"
     }
   ],
   "partial_notes": [
@@ -232,6 +208,12 @@
     },
     {
       "src": "core/support/api_client.py:205:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/support/api_client.py:206:0",
       "node": "AnnAssign",
       "rule": "py-global",
       "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"

@@ -4795,7 +4795,7 @@ impl VoiceTriggerLabelTest {
         use crate::core::general::action_registry::build_support_actions;
         use crate::core::support::common::SUPPORT_GENRES;
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_genres.py:60:8)
-        let mut specs = build_support_actions(crate::core::support::common::__data_SUPPORT_ACTIONS(), SUPPORT_ACTIONS_BY_GENRE, &(serde_json::to_value(&(SUPPORT_GENRES)).unwrap()));
+        let mut specs = build_support_actions(crate::core::support::common::__data_SUPPORT_ACTIONS(), SUPPORT_ACTIONS_BY_GENRE, &(serde_json::Value::Object((SUPPORT_GENRES).iter().map(|(__k, __v)| (__k.to_string(), serde_json::to_value(__v).unwrap())).collect())));
         let mut spec = specs.iter().cloned().filter(|s| s.value.as_str() == "voice_trigger").map(|s| s).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_eq(__XlatePyVal::Str((spec.label).to_string()), __XlatePyVal::Str(("音声トリガーのサーバー設定").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((spec.id).to_string()), __XlatePyVal::Str(("support:voice_trigger").to_string()), self.__base.long_message, None);

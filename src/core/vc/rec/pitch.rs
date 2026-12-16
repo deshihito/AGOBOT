@@ -318,7 +318,7 @@ pub fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {
     let mut midi_num = ((__xlate_round_f64(69.0 + 12.0 * (__truediv(freq, 440.0) as f64).log2(), None) as i64) as i64);
     let mut idx = __pymod(midi_num, 12);
     let mut octave = __floordiv(midi_num, 12) - 1;
-    Some((format!("{}{}", NOTE_NAMES_SHARP[(idx) as usize], format!("{}", octave)), format!("{}{}", NOTE_NAMES_FLAT[(idx) as usize], format!("{}", octave)), midi_num))
+    Some((format!("{}{}", NOTE_NAMES_SHARP[((idx) as i64) as usize], format!("{}", octave)), format!("{}{}", NOTE_NAMES_FLAT[((idx) as i64) as usize], format!("{}", octave)), midi_num))
 }
 
 pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, String, i64)> {

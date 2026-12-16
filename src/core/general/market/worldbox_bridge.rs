@@ -992,6 +992,49 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> 
     })
     .await
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -2475,7 +2518,7 @@ pub fn build_snapshot(store: &Value, mut now: Option<__XlateDatetime>) -> Value 
     now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(__data_JST())) } });
     let mut state = store.snapshot();
     let (mut halted, mut reason) = store.halt_status(now.clone().unwrap());
-    let mut history = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|entry| serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(format!("{}", (entry.get("t") || !("").is_empty())))).unwrap()), (("rate").to_string(), serde_json::to_value(&((((entry.get("rate") || (0 != 0))) as f64))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
+    let mut history = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|entry| serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(format!("{}", __XlateOrStr::__xlate_or_str((entry.get("t")).clone(), || ("").to_string())))).unwrap()), (("rate").to_string(), serde_json::to_value(&((((entry.get("rate") || (0 != 0))) as f64))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
     serde_json::Value::Object(vec![(("rate").to_string(), serde_json::to_value(&((((state.get("rate") || (0 != 0))) as f64))).unwrap()), (("history").to_string(), serde_json::to_value(&(history)).unwrap()), (("halted").to_string(), serde_json::to_value(&(halted)).unwrap()), (("haltReason").to_string(), serde_json::to_value(&(if halted { reason } else { "" })).unwrap()), (("tradeCapAga").to_string(), serde_json::to_value(&(store.trade_cap_aga())).unwrap()), (("balances").to_string(), serde_json::to_value(&((state.get("balances") || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))).items().into_iter().filter_map(|__comp_item| { let (user_id, amount) = __comp_item.clone(); Some((format!("{}", user_id), ((amount) as f64))) }).collect::<std::collections::HashMap<_, _>>())).unwrap()), (("updatedAt").to_string(), serde_json::to_value(&(now.clone().unwrap().astimezone(__data_JST()).isoformat())).unwrap())].into_iter().collect())
 }
 
@@ -2583,7 +2626,7 @@ impl WorldBoxMarketBridge {
         if result.get("ok") {
             record = { let mut __dict_6 = serde_json::Map::new(); match &(raw) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_6.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_6.insert(("status").to_string(), serde_json::to_value(&("done")).unwrap()); __dict_6.insert(("result").to_string(), serde_json::to_value(&(result)).unwrap()); __dict_6.insert(("appliedAt").to_string(), serde_json::to_value(&(_now_ms())).unwrap()); serde_json::Value::Object(__dict_6) };
         } else {
-            record = { let mut __dict_7 = serde_json::Map::new(); match &(raw) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_7.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_7.insert(("status").to_string(), serde_json::to_value(&("failed")).unwrap()); __dict_7.insert(("error").to_string(), serde_json::to_value(&(format!("{}", (result.get("error") || !("取引できませんでした。").is_empty())))).unwrap()); __dict_7.insert(("appliedAt").to_string(), serde_json::to_value(&(_now_ms())).unwrap()); serde_json::Value::Object(__dict_7) };
+            record = { let mut __dict_7 = serde_json::Map::new(); match &(raw) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_7.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_7.insert(("status").to_string(), serde_json::to_value(&("failed")).unwrap()); __dict_7.insert(("error").to_string(), serde_json::to_value(&(format!("{}", __XlateOrStr::__xlate_or_str((result.get("error")).clone(), || ("取引できませんでした。").to_string())))).unwrap()); __dict_7.insert(("appliedAt").to_string(), serde_json::to_value(&(_now_ms())).unwrap()); serde_json::Value::Object(__dict_7) };
         }
         (self._kv.set(key, record)).await;
         true

@@ -967,6 +967,49 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -7585,7 +7628,7 @@ impl FakeChannel {
             let (_c, kwargs) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
             let mut view = (__get(&kwargs, "view")).clone();
             if __xlate_value_compare("is-not", &view, &{ let _ = (()); serde_json::Value::Null }) {
-                texts.push((view.walk_children().into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| (item.content || !("").is_empty()))).collect::<Vec<_>>().join("\n"));
+                texts.push((view.walk_children().into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n"));
             }
         }
         texts
@@ -7626,7 +7669,7 @@ impl PhaseSummaryViewTest {
     pub fn test_builder_joins_lines(&mut self) {
         let mut view = phase_summary_view("追放結果".to_string(), vec!["1行目".to_string(), "2行目".to_string()], { None });
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        let mut text = (todo!("UNIMPLEMENTED: discord UI method walk_children has no rule").into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| (item.content || !("").is_empty()))).collect::<Vec<_>>().join("\n");
+        let mut text = (todo!("UNIMPLEMENTED: discord UI method walk_children has no rule").into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n");
         __xlate_assert_in(__XlatePyVal::Str(("追放結果").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("1行目\n2行目").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
     }

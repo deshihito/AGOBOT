@@ -2,8 +2,8 @@
   "source": "core/game/shinkei/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 459,
-  "full": 405,
+  "total": 464,
+  "full": 414,
   "partial": 30,
   "unsupported": [
     {
@@ -31,34 +31,10 @@
       "reason": "inheritance from discord.ui.Button is not supported in v1"
     },
     {
-      "src": "core/game/shinkei/cog.py:140:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/game/shinkei/cog.py:140:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .game attribute is unsupported"
-    },
-    {
       "src": ":0:0",
       "node": "MethodCall",
       "rule": null,
       "reason": "method `clone` has no rule"
-    },
-    {
-      "src": "core/game/shinkei/cog.py:157:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/game/shinkei/cog.py:157:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .game attribute is unsupported"
     },
     {
       "src": "core/game/shinkei/cog.py:166:4",

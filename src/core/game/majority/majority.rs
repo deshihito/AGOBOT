@@ -1445,7 +1445,7 @@ impl MajoritySession {
             }
             let mut count = __len(&(groups).get(normalize_answer(__str_of(&(raw))).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", normalize_answer(__str_of(&(raw))).as_str()))).clone());
             let mut pts = if count >= 2 { count } else { 0 };
-            ((self.players).get((uid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone()).get("score").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "score"))).clone() += pts;
+            { let __v = pts; let __slot = &mut (self.players).get((uid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone()["score"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
             { let __vk_3 = uid; let __vv_4 = serde_json::to_value(&(pts)).unwrap(); match &__vk_3 { serde_json::Value::String(__ks) => gained[__ks.as_str()] = __vv_4, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { gained[__ki as usize] = __vv_4; } else { gained[__kn.to_string().as_str()] = __vv_4; }, __other => { gained[__other.to_string().as_str()] = __vv_4; } } }
         }
         serde_json::Value::Object(vec![(("groups").to_string(), (groups).clone()), (("gained").to_string(), (gained).clone())].into_iter().collect())

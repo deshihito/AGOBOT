@@ -2123,10 +2123,10 @@ pub fn default_action_specs() -> Vec<ActionSpec> {
     // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (core/general/action_registry.py:653:4)
     use crate::core::game::hub::game_guides::GAME_ORDER;
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
-    specs.extend(build_general_actions(&(serde_json::to_value(&(GENERAL_ACTIONS)).unwrap()), &(serde_json::to_value(&(GENERAL_GENRES)).unwrap())));
+    specs.extend(build_general_actions(&(serde_json::Value::Object((GENERAL_ACTIONS).iter().map(|(__k, __v)| (__k.to_string(), serde_json::to_value(__v).unwrap())).collect())), &(serde_json::Value::Object((GENERAL_GENRES).iter().map(|(__k, __v)| (__k.to_string(), serde_json::to_value(__v).unwrap())).collect()))));
     specs.extend(build_vc_actions());
     specs.extend(build_game_actions((GAME_ORDER).iter().map(|__x| serde_json::Value::String((*__x).to_string())).collect::<Vec<_>>(), &(crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone())));
-    specs.extend(build_support_actions(crate::core::support::common::__data_SUPPORT_ACTIONS(), SUPPORT_ACTIONS_BY_GENRE, &(serde_json::to_value(&(SUPPORT_GENRES)).unwrap())));
+    specs.extend(build_support_actions(crate::core::support::common::__data_SUPPORT_ACTIONS(), SUPPORT_ACTIONS_BY_GENRE, &(serde_json::Value::Object((SUPPORT_GENRES).iter().map(|(__k, __v)| (__k.to_string(), serde_json::to_value(__v).unwrap())).collect()))));
     specs.extend(build_help_actions());
     specs
 }

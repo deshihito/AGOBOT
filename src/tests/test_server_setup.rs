@@ -860,6 +860,9 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -8859,15 +8862,18 @@ pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRole {
+    pub id: Option<Value>,
+    pub name: Option<Value>,
+    pub position: Option<Value>,
     pub mention: String,
 }
 impl FakeRole {
-    pub fn __xlate_placeholder() -> Self { Self { mention: String::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { id: None, name: None, position: None, mention: String::new() } }
     pub fn new(role_id: Value, name: Value, position: Value) -> Self {
-        let mut __this = Self { mention: String::new() };
-        __this.id = role_id.clone();
-        __this.name = name.clone();
-        __this.position = position.clone();
+        let mut __this = Self { id: None, name: None, position: None, mention: String::new() };
+        __this.id = Some(role_id);
+        __this.name = Some(name);
+        __this.position = Some(position);
         __this.mention = format!("<@&{}>", __str_of(&role_id));
         __this
     }
@@ -8881,19 +8887,23 @@ impl FakeRole {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
+    pub id: Option<Value>,
+    pub name: Option<Value>,
+    pub position: i64,
+    pub perms: Option<Value>,
     pub mention: String,
     pub send: __XlateMock,
     pub hooks: Vec<Value>,
     pub created: Vec<FakeWebhook>,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { mention: String::new(), send: __XlateMock::new("Mock"), hooks: Vec::new(), created: Vec::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { id: None, name: None, position: 0i64, perms: None, mention: String::new(), send: __XlateMock::new("Mock"), hooks: Vec::new(), created: Vec::new() } }
     pub fn new(channel_id: Value, name: Value, position: i64, perms: Value) -> Self {
-        let mut __this = Self { mention: String::new(), send: __XlateMock::new("Mock"), hooks: Vec::new(), created: Vec::new() };
-        __this.id = channel_id.clone();
-        __this.name = name.clone();
+        let mut __this = Self { id: None, name: None, position: 0i64, perms: None, mention: String::new(), send: __XlateMock::new("Mock"), hooks: Vec::new(), created: Vec::new() };
+        __this.id = Some(channel_id);
+        __this.name = Some(name);
         __this.position = position;
-        __this.perms = perms.clone();
+        __this.perms = Some(perms);
         __this.mention = format!("<#{}>", __str_of(&channel_id));
         __this.send = __XlateMock::new("AsyncMock");
         __this.hooks = Vec::<serde_json::Value>::new();
@@ -8914,15 +8924,17 @@ impl FakeChannel {
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeWebhook {
     pub user: Option<__XlateNamespace>,
+    pub name: String,
+    pub token: String,
     pub send: __XlateMock,
 }
 impl FakeWebhook {
-    pub fn __xlate_placeholder() -> Self { Self { user: None, send: __XlateMock::new("Mock") } }
+    pub fn __xlate_placeholder() -> Self { Self { user: None, name: String::new(), token: String::new(), send: __XlateMock::new("Mock") } }
     pub fn new(owner_id: Value, name: String, token: String) -> Self {
-        let mut __this = Self { user: None, send: __XlateMock::new("Mock") };
+        let mut __this = Self { user: None, name: String::new(), token: String::new(), send: __XlateMock::new("Mock") };
         __this.user = if __truthy(&(owner_id)) { Some(__XlateNamespace::new(vec![("id".to_string(), owner_id)])) } else { { let _ = (()); None } };
-        __this.name = name.clone();
-        __this.token = token.clone();
+        __this.name = name;
+        __this.token = token;
         __this.send = __XlateMock::new("AsyncMock");
         __this
     }
@@ -9058,7 +9070,9 @@ impl Base {
     pub fn new_store(&mut self) -> crate::core::support::guild_settings::GuildSettings {
         crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)))
     }
-    // UNIMPLEMENTED: return type of `reload` cannot be determined uniquely from its return statements (tests/test_server_setup.py:124:4)
+    pub fn reload(&mut self, section: String) -> Value {
+        __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
+    }
     // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
 }
 
@@ -9138,7 +9152,7 @@ impl SettingsStorageTest {
         let mut store = crate::core::support::guild_settings::get_store();
         (store.update(self.guild.id, "auth".to_string(), false, HashMap::from([("role_id".to_string(), serde_json::to_value(&(501)).unwrap())]))).await;
         (store.update(self.guild.id, "auth".to_string(), false, HashMap::from([("role_id".to_string(), { let _ = (()); serde_json::Value::Null })]))).await;
-        todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+        { let __v = match &(self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))) { Some(__pyv_3) => __xlate_py_from_json((__pyv_3)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub async fn asyncSetUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
@@ -9155,7 +9169,9 @@ impl SettingsStorageTest {
     pub fn new_store(&mut self) -> crate::core::support::guild_settings::GuildSettings {
         crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)))
     }
-    // UNIMPLEMENTED: return type of `reload` cannot be determined uniquely from its return statements (tests/test_server_setup.py:124:4)
+    pub fn reload(&mut self, section: String) -> Value {
+        __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
+    }
     // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
 }
 
@@ -9244,7 +9260,7 @@ impl WelcomeTest {
         for channel in (self.guild.channels).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>() {
             channel.perms = NONE.clone();
         }
-        { let __v = match &(crate::core::support::server_setup::cog::pick_welcome_channel(self.guild)) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(crate::core::support::server_setup::cog::pick_welcome_channel(self.guild)) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         (self.cog.on_guild_join(self.guild)).await;
         for channel in (self.guild.channels).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>() {
             channel.get("send").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
@@ -9255,7 +9271,7 @@ impl WelcomeTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_on_guild_join_posts_welcome(&mut self) {
-        { let __mock = (self.guild.general.send).clone(); __mock.set_return_py({ let __pyo_6 = &((__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(424242)).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_6), "SimpleNamespace".to_string(), __pyo_6.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }); }
+        { let __mock = (self.guild.general.send).clone(); __mock.set_return_py({ let __pyo_8 = &((__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(424242)).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_8), "SimpleNamespace".to_string(), __pyo_8.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }); }
         (self.cog.on_guild_join(self.guild)).await;
         __xlate_assert_eq(__XlatePyVal::Int((((self.guild.general.send).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut kwargs = ((self.guild.general.send).await_args()).kwargs_pyval();
@@ -9269,39 +9285,39 @@ impl WelcomeTest {
         let mut joined = texts.join("\n");
         let mut stats = crate::core::support::server_setup::cog::welcome_stats();
         for key in { let __t = (("commands".to_string(), "actions".to_string(), "games".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            __xlate_assert_in(__xlate_py_builtin("str", vec![__xlate_py_subscript(match &(stats) { Some(__pyv_10) => __xlate_py_from_json((__pyv_10)), None => __XlatePyVal::Null }, __XlatePyVal::Str((key).to_string()))]), __XlatePyVal::Str((joined).to_string()), self.__base.long_message, None);
+            __xlate_assert_in(__xlate_py_builtin("str", vec![__xlate_py_subscript(match &(stats) { Some(__pyv_12) => __xlate_py_from_json((__pyv_12)), None => __XlatePyVal::Null }, __XlatePyVal::Str((key).to_string()))]), __XlatePyVal::Str((joined).to_string()), self.__base.long_message, None);
         }
         for stale in { let __t = (("5つ".to_string(), "100以上".to_string(), "フロンティアモデル".to_string(), "今北産業".to_string(), "引用画像".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
             __xlate_assert_not_in(__XlatePyVal::Str((stale).to_string()), __XlatePyVal::Str((joined).to_string()), self.__base.long_message, None);
         }
-        __xlate_assert_eq(__XlatePyVal::Set((custom_ids).iter().map(|__pyv_12| __xlate_py_from_json((__pyv_12))).collect()), __XlatePyVal::Set(vec![__XlatePyVal::Str(("welcome:game").to_string()), __XlatePyVal::Str(("welcome:money").to_string()), __XlatePyVal::Str(("welcome:music").to_string()), __XlatePyVal::Str(("welcome:help").to_string()), __XlatePyVal::Str(("welcome:support").to_string()), __XlatePyVal::Str(("welcome:permissions").to_string()), __XlatePyVal::Str(("welcome:language").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Set((custom_ids).iter().map(|__pyv_14| __xlate_py_from_json((__pyv_14))).collect()), __XlatePyVal::Set(vec![__XlatePyVal::Str(("welcome:game").to_string()), __XlatePyVal::Str(("welcome:money").to_string()), __XlatePyVal::Str(("welcome:music").to_string()), __XlatePyVal::Str(("welcome:help").to_string()), __XlatePyVal::Str(("welcome:support").to_string()), __XlatePyVal::Str(("welcome:permissions").to_string()), __XlatePyVal::Str(("welcome:language").to_string())]), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("不足している権限があります").to_string()), __XlatePyVal::Str((joined).to_string()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("https://agobot.app/dashboard/77").to_string()), __XlatePyVal::Set((urls).iter().map(|__pyv_14| __xlate_py_from_json((__pyv_14))).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("https://discord.gg/dCAQzJUaa9").to_string()), __XlatePyVal::Set((urls).iter().map(|__pyv_16| __xlate_py_from_json((__pyv_16))).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("https://agobot.app/dashboard/77").to_string()), __XlatePyVal::Set((urls).iter().map(|__pyv_16| __xlate_py_from_json((__pyv_16))).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("https://discord.gg/dCAQzJUaa9").to_string()), __XlatePyVal::Set((urls).iter().map(|__pyv_18| __xlate_py_from_json((__pyv_18))).collect()), self.__base.long_message, None);
         let mut onboarding = self.reload("onboarding".to_string());
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(onboarding)), __XlatePyVal::Str(("welcome_message_id").to_string())), __XlatePyVal::Int(((424242)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(onboarding)), __XlatePyVal::Str(("channel_id").to_string())), __XlatePyVal::Int(((601)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(onboarding)), __XlatePyVal::Str(("version").to_string())), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         let mut localization_section = self.reload("localization".to_string());
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(localization_section)), __XlatePyVal::Str(("panel_message_id").to_string())), __XlatePyVal::Int(((424242)) as i128), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("locale").to_string()), __xlate_py_from_json(&(localization_section)), self.__base.long_message, None);
     }
     pub async fn test_on_guild_join_keeps_saved_locale(&mut self) {
         (crate::core::support::guild_settings::get_store().update(self.guild.id, "localization".to_string(), false, HashMap::from([("locale".to_string(), serde_json::Value::String(("en").to_string()))]))).await;
-        { let __mock = (self.guild.general.send).clone(); __mock.set_return_py({ let __pyo_19 = &((__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(515151)).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_19), "SimpleNamespace".to_string(), __pyo_19.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }); }
+        { let __mock = (self.guild.general.send).clone(); __mock.set_return_py({ let __pyo_21 = &((__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(515151)).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_21), "SimpleNamespace".to_string(), __pyo_21.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }); }
         (self.cog.on_guild_join(self.guild)).await;
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(self.reload("localization".to_string()))), __XlatePyVal::Str(("locale").to_string())), __XlatePyVal::Str(("en").to_string()), self.__base.long_message, None);
         let mut view = __xlate_py_subscript((((self.guild.general.send).await_args()).kwargs_pyval()).clone(), __XlatePyVal::Str(("view").to_string()));
         let mut contents = __xlate_py_items(__xlate_py_attr((__xlate_py_subscript((__xlate_py_attr((view).clone(), "children")).clone(), __XlatePyVal::Int(((0)) as i128))).clone(), "children")).into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __xlate_py_attr((item).clone(), "content")).collect::<Vec<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("Thanks for adding").to_string()), __xlate_py_subscript(__XlatePyVal::List((contents).iter().map(|__pyv_22| ((__pyv_22)).clone()).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("Thanks for adding").to_string()), __xlate_py_subscript(__XlatePyVal::List((contents).iter().map(|__pyv_24| ((__pyv_24)).clone()).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_on_guild_join_shows_status_line_only_when_permissions_missing(&mut self) {
         self.guild.me = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlatePermissions::new(0i64).with_flags(vec![("view_channel", true), ("send_messages", true)]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(self.guild.top)).unwrap())]);
-        { let __mock = (self.guild.general.send).clone(); __mock.set_return_py({ let __pyo_25 = &((__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(434343)).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_25), "SimpleNamespace".to_string(), __pyo_25.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }); }
+        { let __mock = (self.guild.general.send).clone(); __mock.set_return_py({ let __pyo_27 = &((__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(434343)).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_27), "SimpleNamespace".to_string(), __pyo_27.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }); }
         (self.cog.on_guild_join(self.guild)).await;
         let mut view = __xlate_py_subscript((((self.guild.general.send).await_args()).kwargs_pyval()).clone(), __XlatePyVal::Str(("view").to_string()));
         let mut contents = __xlate_py_items(__xlate_py_attr((__xlate_py_subscript((__xlate_py_attr((view).clone(), "children")).clone(), __XlatePyVal::Int(((0)) as i128))).clone(), "children")).into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __xlate_py_attr((item).clone(), "content")).collect::<Vec<_>>();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((contents.iter().cloned().map(|c| c.contains(&"不足している権限があります"))).collect::<Vec<_>>()).iter().map(|__pyv_28| __XlatePyVal::Bool(*(__pyv_28))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((contents.iter().cloned().map(|c| c.contains(&"不足している権限があります"))).collect::<Vec<_>>()).iter().map(|__pyv_30| __XlatePyVal::Bool(*(__pyv_30))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_on_guild_join_skips_when_recently_welcomed(&mut self) {
         // import datetime (mapped)
@@ -9324,7 +9340,9 @@ impl WelcomeTest {
     pub fn new_store(&mut self) -> crate::core::support::guild_settings::GuildSettings {
         crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)))
     }
-    // UNIMPLEMENTED: return type of `reload` cannot be determined uniquely from its return statements (tests/test_server_setup.py:124:4)
+    pub fn reload(&mut self, section: String) -> Value {
+        __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
+    }
     // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
 }
 
@@ -9472,13 +9490,13 @@ impl AuthTest {
         self.guild.intro.hooks = { let __src: Vec<FakeWebhook> = (vec![FakeWebhook::new(serde_json::to_value(&(555)).unwrap(), "hook".to_string(), "t".to_string())]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         (self.modal(501, 602).on_submit(fake_interaction(self.guild, 42, Vec::new()))).await;
         __xlate_assert_eq(__XlatePyVal::Int(((((self.guild.intro.created).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(self.guild.intro.created), 0 as i64).name).to_string()), __XlatePyVal::Str((crate::core::support::auth::cog::WEBHOOK_NAME).to_string()), self.__base.long_message, None);
         (__xlate_index(&(self.guild.intro.created), 0 as i64).send).assert_awaited_once();
     }
     pub async fn test_add_roles_failure_tells_reason_and_skips_intro(&mut self) {
         let mut own = FakeWebhook::new(serde_json::to_value(&(1)).unwrap(), "hook".to_string(), "t".to_string());
         self.guild.intro.hooks = { let __src: Vec<FakeWebhook> = (vec![own]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
-        self.guild.top.position = 2;
+        self.guild.top.position = Some(serde_json::to_value(&(2)).unwrap());
         let mut interaction = fake_interaction(self.guild, 42, Vec::new());
         interaction.get_attr("user").get("add_roles").cloned().unwrap_or(serde_json::Value::Null).side_effect = discord.Forbidden(__XlateNamespace::new(vec![("status".to_string(), serde_json::to_value(&(403)).unwrap()), ("reason".to_string(), serde_json::to_value(&("x")).unwrap())]), "x");
         (self.modal(501, 602).on_submit(interaction)).await;
@@ -9506,7 +9524,9 @@ impl AuthTest {
     pub fn new_store(&mut self) -> crate::core::support::guild_settings::GuildSettings {
         crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)))
     }
-    // UNIMPLEMENTED: return type of `reload` cannot be determined uniquely from its return statements (tests/test_server_setup.py:124:4)
+    pub fn reload(&mut self, section: String) -> Value {
+        __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
+    }
     // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
 }
 

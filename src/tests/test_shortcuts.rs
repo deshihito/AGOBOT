@@ -7583,8 +7583,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 pub use crate::core::general::common::GENERAL_ACTIONS;
 pub use crate::core::general::common::GENERAL_GENRES;
-pub use crate::core::general::shortcuts::ShortcutManagerView;
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralPanel, GeneralCog, ShortcutRootPanel, ShortcutMessageInteraction (tests/test_shortcuts.py:4:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralPanel, GeneralCog, ShortcutManagerView, ShortcutRootPanel, ShortcutMessageInteraction (tests/test_shortcuts.py:4:0)
 
 pub use crate::core::game::hub::cog::GameHubView;
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView (tests/test_shortcuts.py:7:0)
@@ -7676,13 +7675,13 @@ impl ShortcutTest {
         __xlate_assert_in(__XlatePyVal::Str(("custom").to_string()), __XlatePyVal::Dict(GENERAL_GENRES.iter().map(|__pyv_0| (__XlatePyVal::Str((&__pyv_0.0).to_string()), { let __pyt_1 = (&__pyv_0.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_1.0).to_string()), __XlatePyVal::Str((&__pyt_1.1).to_string())]) })).collect()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::Dict(GENERAL_ACTIONS.iter().map(|__pyv_4| (__XlatePyVal::Str((&__pyv_4.0).to_string()), __XlatePyVal::List(((&__pyv_4.1)).iter().map(|__pyv_5| { let __pyt_6 = (__pyv_5); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_6.0).to_string()), __XlatePyVal::Str((&__pyt_6.1).to_string())]) }).collect()))).collect()), __XlatePyVal::Str(("custom").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Str(("ショートカットを管理").to_string()), __XlatePyVal::Str(("shortcut_manage").to_string())]), __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("チャットAIモデルを設定").to_string()), __XlatePyVal::Str(("ai_default").to_string())]), __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("AI思考強度を設定").to_string()), __XlatePyVal::Str(("reasoning_default").to_string())]), __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("自動翻訳を設定").to_string()), __XlatePyVal::Str(("translation_settings").to_string())]), __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("オプトアウト設定").to_string()), __XlatePyVal::Str(("optout_settings").to_string())]), __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("AIチャット（!ai）").to_string()), __XlatePyVal::Str(("ai_chat").to_string())])]), self.__base.long_message, None);
         let mut view = ShortcutRootPanel::new(());
-        __xlate_assert_eq(__XlatePyVal::Int(((((view.children[(0) as usize].options).len() as i64))) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((((view.children[((0) as i64) as usize].options).len() as i64))) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_general_custom_genre_keeps_components_v2_wrapper(&mut self) {
         let mut panel = GeneralPanel::new((), (), false, (), (), ());
         let mut wrapper = as_panel_v2(panel);
-        let mut select = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children[(1) as usize].children[(0) as usize];
+        let mut select = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children[((1) as i64) as usize].children[((0) as i64) as usize];
         select._values = vec!["custom".to_string()];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
         (select.callback(interaction)).await;
@@ -7694,9 +7693,9 @@ impl ShortcutTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(payload)), __XlatePyVal::Str(("attachments").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_shortcut_manager_register_button_opens_v2_root_panel(&mut self) {
-        let mut manager = ShortcutManagerView::new((), 1, 2);
+        let mut manager = ShortcutManagerView((), 1, 2);
         let mut wrapper = as_panel_v2(manager);
-        let mut register = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children[(1) as usize].children[(0) as usize];
+        let mut register = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children[((1) as i64) as usize].children[((0) as i64) as usize];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
         __xlate_assert_eq(__xlate_py_attr(match &(manager.embed({ None }).color) { Some(__pyv_9) => __XlatePyVal::Int((*(__pyv_9)) as i128), None => __XlatePyVal::Null }, "value"), __XlatePyVal::Int(((16777215)) as i128), self.__base.long_message, None);
         (register.callback(interaction)).await;
@@ -7706,7 +7705,7 @@ impl ShortcutTest {
     pub async fn test_game_selection_keeps_components_v2_wrapper(&mut self) {
         let mut panel = GameHubView::new({ let _ = (()); serde_json::Value::Null }, true, { None }, { None }, { None }, 0);
         let mut wrapper = as_panel_v2(panel);
-        let mut genre_select = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children[(1) as usize].children[(0) as usize];
+        let mut genre_select = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children[((1) as i64) as usize].children[((0) as i64) as usize];
         genre_select._values = vec!["party".to_string()];
         let mut genre_interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
         (genre_select.callback(genre_interaction)).await;
@@ -7716,7 +7715,7 @@ impl ShortcutTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(payload)), __XlatePyVal::Str(("content").to_string())), __XlatePyVal::Null, self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(payload)), __XlatePyVal::Str(("embed").to_string())), __XlatePyVal::Null, self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(payload)), __XlatePyVal::Str(("attachments").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        let mut game_select = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children[(2) as usize].children[(0) as usize];
+        let mut game_select = __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children[((2) as i64) as usize].children[((0) as i64) as usize];
         game_select._values = vec!["uno".to_string()];
         let mut game_interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
         (game_select.callback(game_interaction)).await;

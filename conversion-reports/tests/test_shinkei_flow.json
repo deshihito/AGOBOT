@@ -2,8 +2,8 @@
   "source": "tests/test_shinkei_flow.py",
   "from": "python",
   "to": "rust",
-  "total": 442,
-  "full": 402,
+  "total": 440,
+  "full": 400,
   "partial": 16,
   "unsupported": [
     {
@@ -45,14 +45,14 @@
     {
       "src": "tests/test_shinkei_flow.py:77:4",
       "node": "Function",
-      "rule": "py-stdlib-unittest",
-      "reason": "method `start` has unannotated parameter `joiners`"
+      "rule": "py-fn-def",
+      "reason": "return type of `start` cannot be determined uniquely from its return statements"
     },
     {
       "src": "tests/test_shinkei_flow.py:90:4",
       "node": "Function",
       "rule": "py-stdlib-unittest",
-      "reason": "method `flip` has unannotated parameter `user`"
+      "reason": "method `flip` has unannotated parameter `g`"
     },
     {
       "src": "tests/test_shinkei_flow.py:95:4",

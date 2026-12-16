@@ -1672,14 +1672,14 @@ impl UserAudioBuffer {
     }
     pub fn _is_voice_frame(&mut self, pcm_data: Vec<u8>, vad_speech: bool) -> bool {
         let (mut rms, mut band_ratio) = _frame_features(pcm_data);
-        let mut floor = if self.noise_floor.is_some() { self.noise_floor } else { Some(((rms).max(20.0)).min(300.0)) };
-        let mut is_voice = (vad_speech && rms >= std::cmp::max(MIN_VOICE_RMS, (__xlate_value_binop("*", &serde_json::to_value(&(floor)).unwrap(), &serde_json::to_value(&(VOICE_SNR_RATIO)).unwrap())).as_f64().unwrap()) && band_ratio >= MIN_VOICE_BAND_RATIO);
+        let mut floor = if self.noise_floor.is_some() { self.noise_floor } else { Some(f64::min(((f64::max(((rms) as f64), ((20.0) as f64))) as f64), ((300.0) as f64))) };
+        let mut is_voice = (vad_speech && rms >= f64::max(((MIN_VOICE_RMS) as f64), (((__xlate_value_binop("*", &serde_json::to_value(&(floor)).unwrap(), &serde_json::to_value(&(VOICE_SNR_RATIO)).unwrap())).as_f64().unwrap()) as f64)) && band_ratio >= MIN_VOICE_BAND_RATIO);
         if __xlate_value_compare("<", &serde_json::to_value(&(rms)).unwrap(), &serde_json::to_value(&(floor)).unwrap()) {
             floor = Some((__xlate_value_binop("*", &serde_json::to_value(&(floor)).unwrap(), &serde_json::to_value(&(0.8)).unwrap())).as_f64().unwrap() + rms * 0.2);
         } else {
             floor += ((__xlate_value_binop("-", &serde_json::to_value(&(rms)).unwrap(), &serde_json::to_value(&(floor)).unwrap())).as_f64().unwrap()) * (if is_voice { 0.0002 } else { 0.002 });
         }
-        self.noise_floor = Some(std::cmp::max(floor, 20.0));
+        self.noise_floor = Some(f64::max(((floor) as f64), ((20.0) as f64)));
         is_voice
     }
     pub fn append(&mut self, pcm_data: Vec<u8>, rtp_timestamp: Option<i64>) {

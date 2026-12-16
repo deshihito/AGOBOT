@@ -2,8 +2,8 @@
   "source": "core/vc/saito.py",
   "from": "python",
   "to": "rust",
-  "total": 245,
-  "full": 205,
+  "total": 235,
+  "full": 198,
   "partial": 7,
   "unsupported": [
     {
@@ -61,28 +61,10 @@
       "reason": "function `format_match_relay` has unannotated parameter(s): attachment_urls"
     },
     {
-      "src": "core/vc/saito.py:91:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/vc/saito.py:91:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .guild_a attribute is unsupported"
-    },
-    {
-      "src": "core/vc/saito.py:91:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .guild_b attribute is unsupported"
-    },
-    {
-      "src": "core/vc/saito.py:94:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `show_members` has unannotated parameter(s): interaction"
+      "src": "core/vc/saito.py:86:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
     },
     {
       "src": "core/vc/saito.py:110:30",

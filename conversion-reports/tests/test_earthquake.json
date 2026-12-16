@@ -2,9 +2,9 @@
   "source": "tests/test_earthquake.py",
   "from": "python",
   "to": "rust",
-  "total": 1127,
-  "full": 1070,
-  "partial": 35,
+  "total": 1135,
+  "full": 1077,
+  "partial": 36,
   "unsupported": [
     {
       "src": "tests/test_earthquake.py:21:0",
@@ -193,6 +193,12 @@
       "node": "MethodCall",
       "rule": "py-stdlib-datetime",
       "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+    },
+    {
+      "src": "tests/test_earthquake.py:63:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `REAL_DETAIL_SCALE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     },
     {
       "src": "tests/test_earthquake.py:100:14",

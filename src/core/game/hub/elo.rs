@@ -1505,7 +1505,7 @@ pub fn shared() -> EloStore {
 
 // UNIMPLEMENTED: function `record_match_safely` has unannotated parameter(s): guild_id, winner_id, loser_id (core/game/hub/elo.py:163:0)
 
-// UNIMPLEMENTED: function `record_draw_safely` has unannotated parameter(s): guild_id, user_a, user_b (core/game/hub/elo.py:171:0)
+// UNIMPLEMENTED: function `record_draw_safely` has unannotated parameter(s): user_a, user_b (core/game/hub/elo.py:171:0)
 
 // UNIMPLEMENTED: function `format_draw_line` has unannotated parameter(s): player_a, player_b (core/game/hub/elo.py:179:0)
 

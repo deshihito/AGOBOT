@@ -2264,16 +2264,16 @@ pub fn public_state_text(game: crate::core::game::loveletter::loveletter::LoveLe
     if !(game.removed).is_empty() {
         lines.push(format!("{}{}", "公開除外: ", (game.removed.iter().cloned().map(|r| card_name((r).as_i64().unwrap()))).collect::<Vec<_>>().join("、")));
     }
-    for pid in game.players.into_iter() {
+    for pid in { let __v = ((game.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let mut status: Vec<String> = Vec::new();
-        if !game.alive.contains(&pid) {
+        if __xlate_value_compare("not-in", &pid, &(game.alive).unwrap_or(serde_json::Value::Null)) {
             status.push("脱落".to_string());
         }
         if game.protected.contains(&pid) {
             status.push("侍女の守り".to_string());
         }
-        let mut discards = { let __v = (({ let __v = (((game.discards).as_ref().expect("NoneType is not subscriptable")).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|r| card_name((r).as_i64().unwrap()))).collect::<Vec<_>>().join("、")).clone(); if !(__v).is_empty() { __v } else { "なし".to_string() } };
-        lines.push(format!("{}{}", format!("{}: 手紙 {}通／捨て札: {}", __str_of(&(members).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&((game.tokens).as_ref().expect("NoneType is not subscriptable")).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()), discards), if !(status).is_empty() { format!("（{}）", status.join("・")) } else { "".to_string() }));
+        let mut discards = { let __v = (({ let __v = (((game.discards).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|r| card_name((r).as_i64().unwrap()))).collect::<Vec<_>>().join("、")).clone(); if !(__v).is_empty() { __v } else { "なし".to_string() } };
+        lines.push(format!("{}{}", format!("{}: 手紙 {}通／捨て札: {}", __str_of(&(members).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&((game.tokens).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone()), discards), if !(status).is_empty() { format!("（{}）", status.join("・")) } else { "".to_string() }));
     }
     lines.join("\n")
 }
@@ -2328,7 +2328,7 @@ impl LoveLetter {
         let mut game: LoveLetterGame = (session).get("game").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "game"))).clone();
         let mut members = (session).get("members").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "members"))).clone();
         let mut actor = game.begin_turn();
-        (session).get("turn_no").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_no"))).clone() += 1;
+        { let __v = 1; let __slot = &mut session["turn_no"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         { ((session).get("acted").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "acted"))).clone()).as_object_mut().unwrap().clear(); };
         session["pending_play"] = serde_json::to_value(&(())).unwrap();
         let mut body = format!("{}{}", public_state_text(game, &(members)), format!("\n\n{} さんの番です。", __str_of(&(members).get(((actor)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))));

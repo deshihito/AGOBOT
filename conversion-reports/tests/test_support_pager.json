@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 174,
-  "full": 153,
+  "full": 152,
   "partial": 15,
   "unsupported": [
     {
@@ -23,6 +23,12 @@
       "node": "Class",
       "rule": "py-class-data",
       "reason": "inheritance from unittest.TestCase is not supported in v1"
+    },
+    {
+      "src": "tests/test_support_pager.py:167:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.shortcuts` has unresolved symbol(s): ShortcutManagerView, ShortcutManageSelect"
     },
     {
       "src": "tests/test_support_pager.py:178:8",

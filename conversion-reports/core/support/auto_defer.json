@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 55,
-  "full": 40,
-  "partial": 4,
+  "full": 38,
+  "partial": 7,
   "unsupported": [
     {
       "src": "core/support/auto_defer.py:40:0",
@@ -61,12 +61,6 @@
       "reason": "function `_modal_scheduled_task_with_auto_defer` has unannotated parameter(s): self, interaction, components, namespace"
     },
     {
-      "src": "core/support/auto_defer.py:157:4",
-      "node": "Global",
-      "rule": "py-global",
-      "reason": "global variable has no statically known type/initial value"
-    },
-    {
       "src": "core/support/auto_defer.py:163:4",
       "node": "MethodCall",
       "rule": null,
@@ -97,6 +91,12 @@
       "node": "AnnAssign",
       "rule": "module-data-static",
       "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/support/auto_defer.py:59:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
     }
   ],
   "llm_filled": 0,

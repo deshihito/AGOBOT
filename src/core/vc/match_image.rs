@@ -108,6 +108,49 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 
 #[derive(Clone, Debug)]
 enum __XlatePilColor {
@@ -918,7 +961,7 @@ pub fn render_match_card(name_a: String, name_b: String, icon_a: Option<Vec<u8>>
     for ((cx, cy), name, icon, count, color) in zip(centers, names, icons, counts, colors) {
         let mut icon_img = _circle_icon(icon, if name { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } else { "?" }, icon_size, color);
         todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (box shape not proven)");
-        let mut name_font = _fit_font(draw, (name || !("サーバー").is_empty()), "MPLUSRounded1c-Regular.ttf".to_string(), 30, 16, 360);
+        let mut name_font = _fit_font(draw, __XlateOrStr::__xlate_or_str((name).clone(), || ("サーバー").to_string()), "MPLUSRounded1c-Regular.ttf".to_string(), 30, 16, 360);
         bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         if count.is_some() {

@@ -1849,7 +1849,7 @@ impl BingoCard {
             rng.shuffle(&mut nums);
             columns.push(__xlate_slice_vec(&nums, None, Some(SIZE as i64), None));
         }
-        let mut grid = (0..SIZE).collect::<Vec<i64>>().iter().map(|r| (0..SIZE).collect::<Vec<i64>>().iter().map(|c| __xlate_index(&(columns), (*c) as i64)[((*r)) as usize]).collect::<Vec<_>>()).collect::<Vec<_>>();
+        let mut grid = (0..SIZE).collect::<Vec<i64>>().iter().map(|r| (0..SIZE).collect::<Vec<i64>>().iter().map(|c| __xlate_index(&(columns), (*c) as i64)[(((*r)) as i64) as usize]).collect::<Vec<_>>()).collect::<Vec<_>>();
         // UNIMPLEMENTED: assignment target is unsupported (core/game/bingo/bingo.py:29:8)
         BingoCard::new(grid)
     }

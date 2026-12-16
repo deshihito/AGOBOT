@@ -1012,6 +1012,49 @@ fn __xlate_slice_value(__v: &serde_json::Value, __lo: Option<i64>, __hi: Option<
         _ => __xlate_raise("TypeError", "value is not subscriptable with a slice".to_string()),
     }
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -3035,7 +3078,7 @@ pub fn _pdf_text(data: Vec<u8>) -> String {
         let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
             // UNIMPLEMENTED: import `pypdf` has no Rust mapping (core/general/ai/ai_context.py:296:8)
-            return Some(_normalize((PdfReader(__XlateBytesIO::new(data)).pages.into_iter().map(|page| (page.extract_text() || !("").is_empty()))).collect::<Vec<_>>().join("\n")));
+            return Some(_normalize((PdfReader(__XlateBytesIO::new(data)).pages.into_iter().map(|page| __XlateOrStr::__xlate_or_str((page.extract_text()).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n")));
             None
         }));
         match __try_res_21 {

@@ -5987,7 +5987,7 @@ impl GenreDescriptionPolicyTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::Dict(VOICE_GENRES.iter().map(|__pyv_70| (__XlatePyVal::Str((&__pyv_70.0).to_string()), { let __pyt_71 = (&__pyv_70.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_71.0).to_string()), __XlatePyVal::Str((&__pyt_71.1).to_string())]) })).collect()), __XlatePyVal::Str(("effects").to_string())), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("ボイスチェンジャー").to_string()), self.__base.long_message, None);
     }
     pub fn test_no_genre_description_enumerates_action_labels(&mut self) {
-        let mut cases = vec![(GENERAL_GENRES, serde_json::to_value(&(GENERAL_ACTIONS)).unwrap()), (SUPPORT_GENRES, SUPPORT_ACTIONS_BY_GENRE), (VOICE_GENRES, crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE().clone())];
+        let mut cases = vec![(GENERAL_GENRES, serde_json::Value::Object((GENERAL_ACTIONS).iter().map(|(__k, __v)| (__k.to_string(), serde_json::to_value(__v).unwrap())).collect())), (SUPPORT_GENRES, SUPPORT_ACTIONS_BY_GENRE), (VOICE_GENRES, crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE().clone())];
         for (genres, actions_by_genre) in cases {
             for (genre, (_label, description)) in genres.iter() {
                 if !(!(description).is_empty()) {

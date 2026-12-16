@@ -814,7 +814,7 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         crate::core::game::hub::party_ranking::register("jinrou".to_string());
-        crate::core::game::jinrou::jinrou_guide::register_roles((HELP_ROLES).iter().map(|__x| serde_json::to_value(&(*__x)).unwrap()).collect::<Vec<_>>());
+        crate::core::game::jinrou::jinrou_guide::register_roles(serde_json::Value::Object((HELP_ROLES).iter().map(|(__k, __v)| (__k.to_string(), serde_json::to_value(__v).unwrap())).collect()));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

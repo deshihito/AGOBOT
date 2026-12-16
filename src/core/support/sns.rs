@@ -1008,6 +1008,49 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -3795,7 +3838,10 @@ pub fn _sns_env_int(name: String, default: i64, minimum: i64) -> i64 {
 
 pub const SNS_USER_AGENT: &str = "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
-pub const SNS_PLATFORMS: &[(&str, &[(&str, &str)])] = &[("youtube", &[("label", "YouTube"), ("emoji", "▶️"), ("color", 16711680), ("noun", "動画"), ("open", "YouTubeで開く")]), ("x", &[("label", "X"), ("emoji", "𝕏"), ("color", 16777215), ("noun", "ポスト"), ("open", "Xで開く")]), ("github", &[("label", "GitHub"), ("emoji", "🐙"), ("color", 2369839), ("noun", "更新"), ("open", "GitHubで開く")]), ("rss", &[("label", "RSS"), ("emoji", "📰"), ("color", 15885602), ("noun", "記事"), ("open", "記事を開く")])];
+pub fn __data_SNS_PLATFORMS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("youtube").to_string(), (serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&("YouTube")).unwrap()), (("emoji").to_string(), serde_json::to_value(&("▶️")).unwrap()), (("color").to_string(), serde_json::to_value(&(16711680)).unwrap()), (("noun").to_string(), serde_json::to_value(&("動画")).unwrap()), (("open").to_string(), serde_json::to_value(&("YouTubeで開く")).unwrap())].into_iter().collect())).clone()), (("x").to_string(), (serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&("X")).unwrap()), (("emoji").to_string(), serde_json::to_value(&("𝕏")).unwrap()), (("color").to_string(), serde_json::to_value(&(16777215)).unwrap()), (("noun").to_string(), serde_json::to_value(&("ポスト")).unwrap()), (("open").to_string(), serde_json::to_value(&("Xで開く")).unwrap())].into_iter().collect())).clone()), (("github").to_string(), (serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&("GitHub")).unwrap()), (("emoji").to_string(), serde_json::to_value(&("🐙")).unwrap()), (("color").to_string(), serde_json::to_value(&(2369839)).unwrap()), (("noun").to_string(), serde_json::to_value(&("更新")).unwrap()), (("open").to_string(), serde_json::to_value(&("GitHubで開く")).unwrap())].into_iter().collect())).clone()), (("rss").to_string(), (serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&("RSS")).unwrap()), (("emoji").to_string(), serde_json::to_value(&("📰")).unwrap()), (("color").to_string(), serde_json::to_value(&(15885602)).unwrap()), (("noun").to_string(), serde_json::to_value(&("記事")).unwrap()), (("open").to_string(), serde_json::to_value(&("記事を開く")).unwrap())].into_iter().collect())).clone())].into_iter().collect()))
+}
 
 pub const _SNS_NS: &[(&str, &str)] = &[("a", "http://www.w3.org/2005/Atom"), ("yt", "http://www.youtube.com/xml/schemas/2015"), ("media", "http://search.yahoo.com/mrss/")];
 
@@ -4011,16 +4057,16 @@ pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     let mut name = (root.findtext("a:author/a:name") || root.findtext("a:title")).strip();
     let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
     for entry in root.findall("a:entry", _SNS_NS) {
-        let mut video_id = (entry.findtext("yt:videoId") || !("").is_empty()).strip();
-        if !(video_id) {
+        let mut video_id = __XlateOrStr::__xlate_or_str((entry.findtext("yt:videoId")).clone(), || ("").to_string()).trim().to_string();
+        if !(!(video_id).is_empty()) {
             continue;
         }
         let mut link = entry.find("a:link[@rel='alternate']", _SNS_NS);
         let mut thumb = entry.find("media:group/media:thumbnail", _SNS_NS);
-        let mut thumb_url = (if thumb.is_some() { thumb.get("url") } else { () } || !("").is_empty());
+        let mut thumb_url = __XlateOrStr::__xlate_or_str((if thumb.is_some() { thumb.get("url") } else { () }).clone(), || ("").to_string());
         let mut star = entry.find("media:group/media:community/media:starRating", _SNS_NS);
-        let mut is_live = (thumb_url.contains(&"_live") || star.is_none());
-        items.push(SnsItem::new(video_id, (entry.findtext("a:title") || !("").is_empty()).strip(), (if link.is_some() { link.get("href") } else { () } || !(format!("https://www.youtube.com/watch?v={}", video_id)).is_empty()), name, entry.findtext("a:published"), (thumb_url || !(format!("https://i.ytimg.com/vi/{}/hqdefault.jpg", video_id)).is_empty()), is_live, { None }, { None }, { None }, Vec::new()));
+        let mut is_live = (thumb_url.contains("_live") || star.is_none());
+        items.push(SnsItem::new(video_id, __XlateOrStr::__xlate_or_str((entry.findtext("a:title")).clone(), || ("").to_string()).trim().to_string(), __XlateOrStr::__xlate_or_str((if link.is_some() { link.get("href") } else { () }).clone(), || (format!("https://www.youtube.com/watch?v={}", video_id)).to_string()), name, entry.findtext("a:published"), Some({ let __v = (thumb_url).clone(); if !(__v).is_empty() { __v } else { format!("https://i.ytimg.com/vi/{}/hqdefault.jpg", video_id) } }), is_live, { None }, { None }, { None }, Vec::new()));
     }
     (name, items)
 }
@@ -4037,11 +4083,11 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     let mut channel_title = _sns_text(root.findtext("channel/title"));
     let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
     for node in root.iter("item") {
-        let mut link = (node.findtext("link") || !("").is_empty()).strip();
-        let mut guid = (node.findtext("guid") || link).strip();
+        let mut link = __XlateOrStr::__xlate_or_str((node.findtext("link")).clone(), || ("").to_string()).trim().to_string();
+        let mut guid = __XlateOrStr::__xlate_or_str((node.findtext("guid")).clone(), || (link).to_string()).trim().to_string();
         let mut r#match = { let __v = (__XlatePattern::new(&"/status/(\\d+)").search(&link)).clone(); if (__v).as_ref().is_some_and(|__x| true) { Some(__v.unwrap()) } else { __XlatePattern::new(&"/status/(\\d+)").search(&guid) } };
         let mut item_id = if (r#match).as_ref().is_some_and(|__x| true) { r#match.clone().unwrap().group(1) } else { guid };
-        if !(item_id) {
+        if !(!(item_id).is_empty()) {
             continue;
         }
         let mut text = { let __v = (_sns_text(node.findtext("description"))).clone(); if !(__v).is_empty() { __v } else { _sns_text(node.findtext("title")) } };
@@ -4065,32 +4111,32 @@ pub fn normalize_rss_url(raw: String) -> String {
 pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (root) escape into enclosing scope (core/support/sns.py:290:4)
     if (root.tag.endswith("}feed") || root.tag == "feed") {
-        let mut title = (root.findtext("a:title") || !("").is_empty()).strip();
+        let mut title = __XlateOrStr::__xlate_or_str((root.findtext("a:title")).clone(), || ("").to_string()).trim().to_string();
         let mut items: Vec<SnsItem> = Vec::<SnsItem>::new();
         for entry in root.findall("a:entry", _SNS_NS) {
             let mut link_el = entry.find("a:link[@rel='alternate']", _SNS_NS);
             if link_el.is_none() {
                 link_el = entry.find("a:link", _SNS_NS);
             }
-            let mut link = (if link_el.is_some() { link_el.get("href") } else { "" } || !("").is_empty());
-            let mut item_id = (entry.findtext("a:id") || link).strip();
-            if !(item_id) {
+            let mut link = __XlateOrStr::__xlate_or_str((if link_el.is_some() { link_el.get("href") } else { "" }).clone(), || ("").to_string());
+            let mut item_id = __XlateOrStr::__xlate_or_str((entry.findtext("a:id")).clone(), || (link).to_string()).trim().to_string();
+            if !(!(item_id).is_empty()) {
                 continue;
             }
-            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !(__v).is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, (entry.findtext("a:published") || entry.findtext("a:updated")), { None }, false, { None }, { None }, { None }, Vec::new()));
+            items.push(SnsItem::new(__xlate_slice_str(&item_id, None, Some(300 as i64), None), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !(__v).is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, (entry.findtext("a:published") || entry.findtext("a:updated")), { None }, false, { None }, { None }, { None }, Vec::new()));
         }
         return (title, items);
     }
     let mut channel_title = _sns_text(root.findtext("channel/title"));
     let mut items: Vec<SnsItem> = Vec::new();
     for node in root.iter("item") {
-        let mut link = (node.findtext("link") || !("").is_empty()).strip();
-        let mut guid = (node.findtext("guid") || link).strip();
-        if !(guid) {
+        let mut link = __XlateOrStr::__xlate_or_str((node.findtext("link")).clone(), || ("").to_string()).trim().to_string();
+        let mut guid = __XlateOrStr::__xlate_or_str((node.findtext("guid")).clone(), || (link).to_string()).trim().to_string();
+        if !(!(guid).is_empty()) {
             continue;
         }
         let mut item_title = { let __v = (_sns_text(node.findtext("title"))).clone(); if !(__v).is_empty() { __v } else { _sns_text(node.findtext("description")) } };
-        items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }, Vec::new()));
+        items.push(SnsItem::new(__xlate_slice_str(&guid, None, Some(300 as i64), None), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }, Vec::new()));
     }
     (channel_title, items)
 }
@@ -4289,11 +4335,11 @@ impl SnsFetcher {
         }
         let mut page_url: String = String::new();
         if { let __s: &str = AsRef::<str>::as_ref(&(raw.to_lowercase())); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) } {
-            let mut host = (urlparse(raw).hostname || !("").is_empty()).lower();
-            if !((host == "youtube.com" || host.endswith(".youtube.com"))) {
+            let mut host = __XlateOrStr::__xlate_or_str((urlparse(raw).hostname).clone(), || ("").to_string()).to_lowercase();
+            if !((host.as_str() == "youtube.com" || host.ends_with(&".youtube.com"))) {
                 __xlate_raise("SnsError|Exception|Exception", format!("{}", "YouTubeのURLではありません。"));
             }
-            if (raw.contains("/watch") || host.contains(&"youtu.be")) {
+            if (raw.contains("/watch") || host.contains("youtu.be")) {
                 __xlate_raise("SnsError|Exception|Exception", format!("{}", "動画ではなく、チャンネルのURLまたは@ハンドルを入力してください。"));
             }
             page_url = __xlate_index(&(__xlate_index(&(raw.split(&"?").map(|__s| __s.to_string()).collect::<Vec<String>>()), 0 as i64).split(&"#").map(|__s| __s.to_string()).collect::<Vec<String>>()), 0 as i64);
@@ -4541,7 +4587,7 @@ impl SnsNotifyMessage {
         let __base: __XlateView = __XlateView::new_layout(Some(180.0f64));
         let mut __this = Self { __base };
         __this.__base = { let __ui_17 = None; __XlateView::new_layout(__ui_17) };
-        let mut meta = SNS_PLATFORMS.iter().find(|(__k, _)| *__k == (sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone()).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone())));
+        let mut meta = (__data_SNS_PLATFORMS()).get(((sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone()))).clone();
         let mut children: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
         if (role_id).as_ref().is_some_and(|__x| (*__x != 0)) {
             children.push((__XlateTextDisplay::new(format!("<@&{}>", role_id.unwrap()), None)).into_item());
@@ -4549,7 +4595,7 @@ impl SnsNotifyMessage {
         if (item.live && __xlate_value_compare("==", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&("youtube")).unwrap())) {
             let mut header = format!("### 🔴 {} がライブ配信を開始しました", discord.utils.escape_markdown((sub).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()));
         } else {
-            let mut header = format!("### {} {} の新着{}", meta.iter().find(|(__k, _)| *__k == "emoji").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "emoji"))), discord.utils.escape_markdown((sub).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), meta.iter().find(|(__k, _)| *__k == "noun").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "noun"))));
+            let mut header = format!("### {} {} の新着{}", __str_of(&(meta).get("emoji").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji"))).clone()), discord.utils.escape_markdown((sub).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), __str_of(&(meta).get("noun").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "noun"))).clone()));
         }
         let mut stamp = sns_epoch(item.published);
         if (stamp).as_ref().is_some_and(|__x| (*__x != 0)) {
@@ -4557,7 +4603,7 @@ impl SnsNotifyMessage {
         }
         children.push((todo!("UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable")).into_item());
         if __xlate_value_compare("in", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&(("youtube".to_string(), "github".to_string(), "rss".to_string()))).unwrap()) {
-            let mut title = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("(タイトルなし)").is_empty());
+            let mut title = __XlateOrStr::__xlate_or_str((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).clone(), || ("(タイトルなし)").to_string());
             children.push((__XlateTextDisplay::new(format!("**{}**", title), None)).into_item());
             if (item.thumbnail).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 children.push((__XlateMediaGallery::new(vec![todo!("UNIMPLEMENTED: discord.ui.MediaGalleryItem argument types are not provable")], None)).into_item());
@@ -4626,7 +4672,7 @@ impl SnsSupportMixin {
             __xlate_raise("SnsError|Exception|Exception", format!("{}", "通知機能の準備ができていません。少し待ってからやり直してください。"));
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1223:8)
-        format!("{}「{}」を追加しました。", SNS_PLATFORMS.iter().find(|(__k, _)| *__k == platform).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", platform))).iter().find(|(__k, _)| *__k == "label").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "label"))), found["name"])
+        format!("{}「{}」を追加しました。", __str_of(&((__data_SNS_PLATFORMS()).get(platform.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", platform.as_str()))).clone()).get("label").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label"))).clone()), found["name"])
     }
     pub async fn sns_remove_subscription(&self, guild_id: i64, value: String) -> String {
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1253:8)

@@ -1933,13 +1933,13 @@ impl GaugeGame {
             __xlate_raise("ValueError", format!("{}", "予想がまだ決まっていません"));
         }
         let mut gained = points_for((self.center).unwrap(), (self.guess).unwrap());
-        (self.scores).get(self.turn_team().as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", self.turn_team().as_str()))).clone() += gained;
+        { let __v = gained; let __slot = &mut self.scores[self.turn_team()]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         let mut counter_point = 0;
         if (gained < 4 && __xlate_value_compare("in", &serde_json::to_value(&(counter)).unwrap(), &serde_json::to_value(&(("left".to_string(), "right".to_string()))).unwrap())) {
             let mut actual = if __xlate_value_compare("<", &serde_json::to_value(&(self.center)).unwrap(), &serde_json::to_value(&(self.guess)).unwrap()) { "left" } else { if __xlate_value_compare(">", &serde_json::to_value(&(self.center)).unwrap(), &serde_json::to_value(&(self.guess)).unwrap()) { "right" } else { { let _ = (()); None } } };
             if (actual.is_some() && __xlate_value_compare("==", &serde_json::to_value(&(counter)).unwrap(), &serde_json::to_value(&(actual)).unwrap())) {
                 counter_point = 1;
-                (self.scores).get(self.other_team().as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", self.other_team().as_str()))).clone() += 1;
+                { let __v = 1; let __slot = &mut self.scores[self.other_team()]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
             }
         }
         let mut result = serde_json::Value::Object(vec![(("points").to_string(), serde_json::to_value(&(gained)).unwrap()), (("counter_point").to_string(), serde_json::to_value(&(counter_point)).unwrap()), (("center").to_string(), serde_json::to_value(&(self.center)).unwrap()), (("guess").to_string(), serde_json::to_value(&(self.guess)).unwrap())].into_iter().collect());

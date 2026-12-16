@@ -225,13 +225,13 @@ pub fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {
 pub const _BAND_CENTER_HZ: (f64, f64, f64) = (200.0, 1500.0, 9000.0);
 
 pub fn air_absorption_gains(distance_m: f64) -> (f64, f64, f64) {
-    let mut d = (0.0).max(((distance_m) as f64));
+    let mut d = f64::max(((0.0) as f64), ((((distance_m) as f64)) as f64));
     _BAND_ALPHA.iter().cloned().map(|alpha| __pypow_f64(10.0, __truediv(-alpha * d, 20.0))).collect::<Vec<_>>()
 }
 
 pub fn air_absorption_gain(distance_m: f64, freq_hz: f64) -> f64 {
     let mut alpha = _iso9613_alpha_db_per_m(freq_hz);
-    __pypow_f64(10.0, __truediv(-alpha * (0.0).max(((distance_m) as f64)), 20.0))
+    __pypow_f64(10.0, __truediv(-alpha * f64::max(((0.0) as f64), ((((distance_m) as f64)) as f64)), 20.0))
 }
 
 pub fn main() {

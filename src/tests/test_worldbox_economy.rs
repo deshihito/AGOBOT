@@ -7360,7 +7360,7 @@ impl TestAppliedLedger {
     }
     pub fn _age_claim(&mut self, op_id: String) {
         let mut record = (self.kv.store).get(op_id.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", op_id.as_str()))).clone();
-        ((record).get("claim").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim"))).clone()).get("at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "at"))).clone() -= ((crate::core::general::circulation::worldbox_economy::CLAIM_STALE_SECONDS * 1000.0) as i64) + 1000;
+        { let __v = ((crate::core::general::circulation::worldbox_economy::CLAIM_STALE_SECONDS * 1000.0) as i64) + 1000; let __slot = &mut (record).get("claim").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim"))).clone()["at"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur - __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur - (__v as f64)); } }
     }
     pub async fn test_result_write_failure_does_not_double_apply(&mut self) {
         self.wallet.balances.insert(ME.to_string(), 1000);
@@ -7637,7 +7637,7 @@ impl TestAdaptiveEconomyLoop {
         impl FlakyWorker {
             pub fn __xlate_placeholder() -> Self { Self {  } }
             pub async fn poll_once(&self) -> i64 {
-                (calls).get("n").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "n"))).clone() += 1;
+                { let __v = 1; let __slot = &mut calls["n"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
                 if __xlate_value_compare("==", &(calls).get("n").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "n"))).clone(), &serde_json::to_value(&(1)).unwrap()) {
                     __xlate_raise("RuntimeError", format!("{}", "boom"));
                 }

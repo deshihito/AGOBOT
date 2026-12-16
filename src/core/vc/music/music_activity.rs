@@ -1617,21 +1617,21 @@ pub fn extract_youtube_video_id(url: &Value) -> Option<String> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (host, parsed) escape into enclosing scope (core/vc/music/music_activity.py:16:4)
     let mut candidate = ();
     if host == "youtu.be" {
-        candidate = parsed.path.strip("/").split("/", 1)[(0) as usize];
+        candidate = parsed.path.strip("/").split("/", 1)[((0) as i64) as usize];
     } else if (host == "youtube.com" || host.endswith(".youtube.com")) {
-        let mut query_id = parse_qs(parsed.query).get("v", vec![()])[(0) as usize];
+        let mut query_id = parse_qs(parsed.query).get("v", vec![()])[((0) as i64) as usize];
         if query_id {
             candidate = query_id;
         } else {
             let mut parts = parsed.path.split("/").into_iter().filter(|part| part).map(|part| part).collect::<Vec<_>>();
-            if (((parts).len() as i64) >= 2 && std::collections::HashSet::from(["embed".to_string(), "shorts".to_string(), "live".to_string(), "v".to_string()]).contains(&parts[(0) as usize])) {
-                candidate = parts[(1) as usize];
+            if (((parts).len() as i64) >= 2 && std::collections::HashSet::from(["embed".to_string(), "shorts".to_string(), "live".to_string(), "v".to_string()]).contains(&parts[((0) as i64) as usize])) {
+                candidate = parts[((1) as i64) as usize];
             }
         }
     } else if (host == "youtube-nocookie.com" || host.endswith(".youtube-nocookie.com")) {
         let mut parts = parsed.path.split("/").into_iter().filter(|part| part).map(|part| part).collect::<Vec<_>>();
-        if (((parts).len() as i64) >= 2 && parts[(0) as usize] == "embed") {
-            candidate = parts[(1) as usize];
+        if (((parts).len() as i64) >= 2 && parts[((0) as i64) as usize] == "embed") {
+            candidate = parts[((1) as i64) as usize];
         }
     }
     { let _ = (if { let __v = (({ let _ = &candidate; false })).clone(); if __v { __data__VIDEO_ID().fullmatch(&candidate) } else { __v } } { { let _ = (candidate); None } } else { { let _ = (()); None } }); None }
@@ -1703,18 +1703,18 @@ pub fn build_music_activity_snapshot(state: &Value, is_playing: bool, now: Optio
     if (speed < 0.25 || speed > 4.0) {
         speed = 1.0;
     }
-    let mut position = (0.0).max(_finite_number(&(__get_or(&state, "elapsed_offset", serde_json::to_value(&(0.0)).unwrap())), 0.0));
+    let mut position = f64::max(((0.0) as f64), ((_finite_number(&(__get_or(&state, "elapsed_offset", serde_json::to_value(&(0.0)).unwrap())), 0.0)) as f64));
     let mut paused = __truthy(&(__get(&state, "is_paused")));
     let mut status = if paused { "paused" } else { if is_playing { "playing" } else { "loading" } };
     if status == "playing" {
         let mut started_at = _finite_number(&(__get_or(&state, "start_time", serde_json::to_value(&(server_time)).unwrap())), server_time);
         if started_at > 0.0 {
-            position += (0.0).max(server_time - started_at) * speed;
+            position += f64::max(((0.0) as f64), ((server_time - started_at) as f64)) * speed;
         }
     }
-    let mut duration = (0.0).max(_finite_number(&((track).get(((2)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()), 0.0));
+    let mut duration = f64::max(((0.0) as f64), ((_finite_number(&((track).get(((2)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()), 0.0)) as f64));
     if duration > 0.0 {
-        position = (position).min(duration);
+        position = f64::min(((position) as f64), ((duration) as f64));
     }
     { let __src = serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&(status)).unwrap()), (("videoId").to_string(), serde_json::to_value(&(video_id.clone().unwrap())).unwrap()), (("title").to_string(), serde_json::to_value(&(title)).unwrap()), (("positionSeconds").to_string(), serde_json::to_value(&(__xlate_round_f64(position, Some(3)))).unwrap()), (("durationSeconds").to_string(), serde_json::to_value(&(__xlate_round_f64(duration, Some(3)))).unwrap()), (("playbackRate").to_string(), serde_json::to_value(&(__xlate_round_f64(speed, Some(3)))).unwrap())].into_iter().collect()); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (result).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
     result

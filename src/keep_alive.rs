@@ -2805,7 +2805,10 @@ pub fn __global__video_errors() -> &'static std::sync::Mutex<HashMap<String, (f6
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub const _next_nonce_cleanup: f64 = 0.0;
+pub fn __global__next_nonce_cleanup() -> &'static std::sync::Mutex<f64> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<f64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(0.0))
+}
 
 pub const _WINDOW_SECONDS: i64 = 60;
 
@@ -2824,7 +2827,10 @@ pub const _HLS_ERROR_COOLDOWN_SECONDS: i64 = 20;
 
 pub const _WORKER_RETRY_AFTER_SECONDS: i64 = 30;
 
-pub const _worker_down_until: f64 = 0.0;
+pub fn __global__worker_down_until() -> &'static std::sync::Mutex<f64> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<f64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(0.0))
+}
 
 pub const _HLS_MANIFEST_WAIT_SECONDS: i64 = 25;
 
@@ -2908,13 +2914,13 @@ pub fn _authorized(expected_path: String) -> bool {
     }
     let mut now = __xlate_monotonic();
     let __lock_4 = { let __l = (_nonce_lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
-    if now >= _next_nonce_cleanup {
+    if now >= __global__next_nonce_cleanup().lock().unwrap().clone() {
         for (used_nonce, expires_at) in __global__used_nonces().lock().unwrap().clone().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>() {
             if expires_at <= now {
                 { let __k = used_nonce; if __global__used_nonces().lock().unwrap().clone().remove(&__k).is_none() { __xlate_raise("KeyError", format!("'{}'", __k)); } }
             }
         }
-        let mut _next_nonce_cleanup = now + 10.0;
+        *__global__next_nonce_cleanup().lock().unwrap() = now + 10.0;
     }
     if __global__used_nonces().lock().unwrap().clone().contains_key(&nonce) {
         return false;

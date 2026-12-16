@@ -125,7 +125,7 @@ pub fn __data_PACKS() -> &'static Value {
 pub const PACK_ORDER: &[&str] = &["modern_mystery", "modern_horror", "fantasy"];
 
 pub fn get_pack(pack_id: String) -> Value {
-    { let __v = (__get(&__data_PACKS(), &pack_id)).clone(); if __truthy(&(__v)) { (__v).clone() } else { (__data_PACKS()).get(PACK_ORDER[(0) as usize]).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", PACK_ORDER[(0) as usize]))).clone() } }
+    { let __v = (__get(&__data_PACKS(), &pack_id)).clone(); if __truthy(&(__v)) { (__v).clone() } else { (__data_PACKS()).get(PACK_ORDER[((0) as i64) as usize]).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", PACK_ORDER[((0) as i64) as usize]))).clone() } }
 }
 
 fn main() {}

@@ -2142,13 +2142,16 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 // UNIMPLEMENTED: return type of `_get_store` cannot be determined uniquely from its return statements (core/support/localization/cog.py:13:0)
 
-pub const _PATCHED: bool = false;
+pub fn __global__PATCHED() -> &'static std::sync::Mutex<bool> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<bool>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(false))
+}
 
 pub fn install_discord_localization() {
-    if _PATCHED {
+    if __global__PATCHED().lock().unwrap().clone() {
         return;
     }
-    let mut _PATCHED = true;
+    *__global__PATCHED().lock().unwrap() = true;
     // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/localization/cog.py:27:4)
     // UNIMPLEMENTED: import `discord.abc` has no Rust mapping (core/support/localization/cog.py:28:4)
     let mut targets = ((discord.abc.Messageable, "send".to_string()), (discord.InteractionResponse, "send_message".to_string()), (discord.InteractionResponse, "edit_message".to_string()), (discord.InteractionResponse, "send_modal".to_string()), (discord.Webhook, "send".to_string()), (discord.Webhook, "edit_message".to_string()), (discord.Message, "edit".to_string()), (discord.Interaction, "edit_original_response".to_string()));

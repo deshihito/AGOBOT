@@ -2738,7 +2738,7 @@ impl KVStore {
         let mut delay = self.retry_delay;
         while __truthy(&({ let __v = (self._pending).clone(); if __truthy(&(__v)) { serde_json::to_value(&(self.remote_enabled())).unwrap() } else { __v } })) {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            delay = (delay * 2.0).min(self.max_retry_delay);
+            delay = f64::min(((delay * 2.0) as f64), ((self.max_retry_delay) as f64));
             for key in { let __v = (self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
                 if !(self.remote_enabled()) {
                     return;

@@ -2736,7 +2736,10 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
-pub const YTDL_OPTIONS: &[(&str, &str)] = &[("format", "bestaudio[acodec!=none]/bestaudio/best"), ("noplaylist", true), ("quiet", true), ("no_warnings", true), ("default_search", "ytsearch"), ("source_address", "0.0.0.0"), ("extractor_args", &[("youtube", &[("player_client", &["android"])])])];
+pub fn __global_YTDL_OPTIONS() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![(("format").to_string(), serde_json::to_value(&("bestaudio[acodec!=none]/bestaudio/best")).unwrap()), (("noplaylist").to_string(), serde_json::to_value(&(true)).unwrap()), (("quiet").to_string(), serde_json::to_value(&(true)).unwrap()), (("no_warnings").to_string(), serde_json::to_value(&(true)).unwrap()), (("default_search").to_string(), serde_json::to_value(&("ytsearch")).unwrap()), (("source_address").to_string(), serde_json::to_value(&("0.0.0.0")).unwrap()), (("extractor_args").to_string(), (serde_json::Value::Object(vec![(("youtube").to_string(), (serde_json::Value::Object(vec![(("player_client").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("android").to_string())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())))
+}
 
 pub fn __data_YTDL_COOKIE_FILE() -> &'static Option<String> {
     static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
@@ -2814,7 +2817,7 @@ pub fn __data_MUSIC_VC_REQUIRED_MESSAGE() -> &'static String {
 // UNIMPLEMENTED: function `is_same_voice_channel` has unannotated parameter(s): user, voice_client (core/vc/music/common.py:126:0)
 
 pub fn build_atempo_filters(speed: f64) -> Vec<String> {
-    let mut remaining = (MIN_PLAYBACK_SPEED).max((MAX_PLAYBACK_SPEED).min(((speed) as f64)));
+    let mut remaining = f64::max(((MIN_PLAYBACK_SPEED) as f64), ((f64::min(((MAX_PLAYBACK_SPEED) as f64), ((((speed) as f64)) as f64))) as f64));
     let mut filters: Vec<String> = Vec::<String>::new();
     while remaining > 2.0 {
         filters.push("atempo=2.0".to_string());
@@ -2867,13 +2870,13 @@ pub fn build_ffmpeg_headers(headers: Option<Value>) -> String {
 pub fn encode_full_id(guild_id: i64, channel_id: i64, message_id: i64) -> String {
     let mut combined = guild_id << 128 | channel_id << 64 | message_id;
     if combined == 0 {
-        return BASE62[(0) as usize];
+        return BASE62[((0) as i64) as usize];
     }
     let mut arr = vec![];
     let mut base = ((BASE62).len() as i64);
     while (combined != 0) {
         let (mut combined, mut rem) = __xlate_divmod_i64(combined, base);
-        arr.push(BASE62[(rem) as usize]);
+        arr.push(BASE62[((rem) as i64) as usize]);
     }
     arr.reverse();
     arr.join("")
@@ -2897,7 +2900,7 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         if (__data_YTDL_COOKIE_FILE()).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/common.py:59:4)
+            { let __k = "cookiefile"; let __v = serde_json::to_value(&(__data_YTDL_COOKIE_FILE())).unwrap(); if let Some(__m) = __global_YTDL_OPTIONS().lock().unwrap().as_object_mut() { __m.insert(__k.to_string(), __v); } else { __xlate_raise("TypeError", "object does not support item assignment".to_string()); } }
         }
         let mut BASE62 = string.digits + string.ascii_lowercase + string.ascii_uppercase;
     })) {

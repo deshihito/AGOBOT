@@ -982,6 +982,49 @@ async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> 
     })
     .await
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -2396,7 +2439,7 @@ pub fn _retry_after(value: Option<String>) -> f64 {
             return __v;
         }
     }
-    std::cmp::max(1, (seconds).min(300))
+    std::cmp::max(1, f64::min(((seconds) as f64), ((300) as f64)))
 }
 
 pub async fn _call(route: Route, messages: Vec<Value>, max_tokens: i64, reasoning_effort: Option<String>) -> String {
@@ -2410,7 +2453,7 @@ pub async fn _call(route: Route, messages: Vec<Value>, max_tokens: i64, reasonin
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         let mut content = (content.into_iter().filter(|part| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).map(|part| part.get("text", ""))).collect::<Vec<_>>().join("\n");
     }
-    let mut text = format!("{}", (content || !("").is_empty())).trim().to_string();
+    let mut text = format!("{}", __XlateOrStr::__xlate_or_str((content).clone(), || ("").to_string())).trim().to_string();
     if !(!(text).is_empty()) {
         __xlate_raise("RuntimeError", format!("{}", "回答本文が空です"));
     }

@@ -1028,6 +1028,49 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -3465,7 +3508,7 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
         (grad).putpixel((0), (yy), __XlatePilColor::Tuple(_miq_mix((253, 221, 234), (247, 178, 205), __truediv((yy as f64), (std::cmp::max(1, H - 1) as f64)))));
     }
     let mut img = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)");
-    let mut seed_text = (items.iter().cloned().map(|e| format!("{}", (_miq_line_field(e, "text".to_string(), ()) || !("").is_empty())))).collect::<Vec<_>>().join("");
+    let mut seed_text = (items.iter().cloned().map(|e| format!("{}", __XlateOrStr::__xlate_or_str((_miq_line_field(e, "text".to_string(), ())).clone(), || ("").to_string())))).collect::<Vec<_>>().join("");
     let mut hearts = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     let mut hd = __XlateImageDraw { img: (hearts).clone() };
     let mut hrng = _miq_rng(seed_text, "pair-hearts".to_string());
@@ -3508,7 +3551,7 @@ pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> 
     let mut img = __XlateImage::new("RGB", (W), (H), __XlatePilColor::Tuple(vec![(24), (78), (207)]));
     let mut d = __XlateImageDraw { img: (img).clone() };
     (d).rectangle((0), (0), (__floordiv(W, 2)), (H), Some(__XlatePilColor::Tuple(vec![(206), (34), (44)])), None, 1);
-    let mut seed_text = (items.iter().cloned().map(|e| format!("{}", (_miq_line_field(e, "text".to_string(), ()) || !("").is_empty())))).collect::<Vec<_>>().join("");
+    let mut seed_text = (items.iter().cloned().map(|e| format!("{}", __XlateOrStr::__xlate_or_str((_miq_line_field(e, "text".to_string(), ())).clone(), || ("").to_string())))).collect::<Vec<_>>().join("");
     let mut lines_layer = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     let mut ld = __XlateImageDraw { img: (lines_layer).clone() };
     let mut lrng = _miq_rng(seed_text, "versus-lines".to_string());

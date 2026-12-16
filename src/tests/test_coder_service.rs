@@ -2527,16 +2527,16 @@ impl Drop for __XlatePatchGuard {
 pub fn test_coder_runs_harness_in_plan_mode_and_returns_reply() {
     // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_coder_service.py:8:4)
     if !(result == crate::core::general::ai::coder_service::CoderReply::new("調査結果の回答".to_string(), "ago-code".to_string(), "main".to_string())) { __xlate_raise("AssertionError", String::new()); }
-    let mut task = run.await_args.args[(0) as usize];
+    let mut task = run.await_args.args[((0) as i64) as usize];
     if !(task.contains(&"コードを見て")) { __xlate_raise("AssertionError", String::new()); }
     if !(task.contains(&"AGO Coder")) { __xlate_raise("AssertionError", String::new()); }
-    if !(run.await_args.args[(1) as usize] == "main") { __xlate_raise("AssertionError", String::new()); }
+    if !(run.await_args.args[((1) as i64) as usize] == "main") { __xlate_raise("AssertionError", String::new()); }
 }
 
 pub fn test_coder_profile_comes_from_env() {
     // UNIMPLEMENTED: unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven) (tests/test_coder_service.py:24:4)
     if !(result.model == "reviewer") { __xlate_raise("AssertionError", String::new()); }
-    if !(run.await_args.args[(1) as usize] == "reviewer") { __xlate_raise("AssertionError", String::new()); }
+    if !(run.await_args.args[((1) as i64) as usize] == "reviewer") { __xlate_raise("AssertionError", String::new()); }
 }
 
 pub fn test_coder_propagates_harness_failure_as_runtime_error() {

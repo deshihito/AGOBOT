@@ -4229,7 +4229,7 @@ pub fn _effect_rows(store: crate::core::general::items::items::ItemStore, user_i
     let mut effect_labels = crate::core::general::items::items::__data_ITEM_DEFS().as_object().unwrap().values().filter(|definition| __truthy(&(__get(&(**definition), "effect")))).map(|definition| (__get(&(*definition), "effect"), ((*definition)).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())).collect::<std::collections::HashMap<_, _>>();
     let mut rows: Vec<PanelRow> = Vec::new();
     for (effect_id, expires) in effects.iter() {
-        let mut remaining = (0.0).max(((expires ) - (now)).total_seconds());
+        let mut remaining = f64::max(((0.0) as f64), ((((expires ) - (now)).total_seconds()) as f64));
         rows.push(PanelRow::new(__str_of(&(effect_labels.get(&effect_id).cloned().unwrap_or(serde_json::to_value(&(effect_id)).unwrap()))), format!("あと{}", crate::core::game::hub::prison::format_remaining(remaining)), "".to_string(), { None }));
     }
     rows

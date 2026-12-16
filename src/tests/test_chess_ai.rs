@@ -120,6 +120,13 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+fn __xlate_slice_value(__v: &serde_json::Value, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(__xlate_slice_indices(__a.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __a[__i].clone()).collect()),
+        serde_json::Value::String(__s) => serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step)),
+        _ => __xlate_raise("TypeError", "value is not subscriptable with a slice".to_string()),
+    }
+}
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
         Ok(v) => v,
@@ -6524,8 +6531,8 @@ impl ChessAiTest {
             let __ut_res_0 = __xlate_catch(|| {
                 let mut board = START_BOARD.iter().map(|row| __xlate_slice_vec(&(*row), None, None, None)).collect::<Vec<_>>();
                 let mut r#move = choose_ai_move(board, "black", difficulty, (), ());
-                todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-                __xlate_assert_eq(__XlatePyVal::List((board).iter().map(|__pyv_4| __XlatePyVal::List((__pyv_4).iter().map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string())).collect())).collect()), __XlatePyVal::List((START_BOARD).iter().map(|__pyv_8| __XlatePyVal::List((__pyv_8).iter().map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string())).collect())).collect()), self.__base.long_message, None);
+                __xlate_assert_in(match &(r#move) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::List((legal_moves(board, "black", (), ())).iter().map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string())).collect()), self.__base.long_message, None);
+                __xlate_assert_eq(__XlatePyVal::List((board).iter().map(|__pyv_8| __XlatePyVal::List((__pyv_8).iter().map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string())).collect())).collect()), __XlatePyVal::List((START_BOARD).iter().map(|__pyv_12| __XlatePyVal::List((__pyv_12).iter().map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string())).collect())).collect()), self.__base.long_message, None);
             });
             if let Err((__kind, __msg)) = __ut_res_0 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_1, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
@@ -6533,20 +6540,20 @@ impl ChessAiTest {
     pub fn test_apply_move_does_not_mutate_original(&mut self) {
         let mut r#move = ((6, 4), (4, 4));
         let mut board = apply_move(START_BOARD, r#move, ());
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((START_BOARD).iter().map(|__pyv_16| __XlatePyVal::List((__pyv_16).iter().map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string())).collect())).collect()), __XlatePyVal::Int(((6)) as i128)), __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Str(("P").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((START_BOARD).iter().map(|__pyv_20| __XlatePyVal::List((__pyv_20).iter().map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string())).collect())).collect()), __XlatePyVal::Int(((6)) as i128)), __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Str(("P").to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_difficulty_selector_has_values_one_to_ten(&mut self) {
         let mut selector = ChessDifficultySelect::new(5);
-        __xlate_assert_eq(__XlatePyVal::List((selector.clone().get_options().iter().map(|option| __xlate_parse_int(&(*option).value)).collect::<Vec<_>>()).iter().map(|__pyv_19| __XlatePyVal::Int((*(__pyv_19)) as i128)).collect()), __xlate_py_list_of(__XlatePyVal::List(((1..11).collect::<Vec<i64>>()).iter().map(|__pyv_22| __XlatePyVal::Int((*(__pyv_22)) as i128)).collect())), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((selector.clone().get_options().iter().map(|option| __xlate_parse_int(&(*option).value)).collect::<Vec<_>>()).iter().map(|__pyv_23| __XlatePyVal::Int((*(__pyv_23)) as i128)).collect()), __xlate_py_list_of(__XlatePyVal::List(((1..11).collect::<Vec<i64>>()).iter().map(|__pyv_26| __XlatePyVal::Int((*(__pyv_26)) as i128)).collect())), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((__xlate_index(&(selector.clone().get_options()), 4 as i64).default)), self.__base.long_message, None);
     }
     pub fn test_chess_detail_view_exposes_mode_and_difficulty(&mut self) {
         let mut view = GameDetailView::new((r#type("Cog", (), serde_json::Value::Object(vec![].into_iter().collect())))(), "chess", false, (), ());
         let mut selects = view.children.into_iter().filter(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|child| child).collect::<Vec<_>>();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((selects.into_iter().map(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_25| __XlatePyVal::Bool(*(__pyv_25))).collect())]), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((selects.into_iter().map(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_28| __XlatePyVal::Bool(*(__pyv_28))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((selects.into_iter().map(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_29| __XlatePyVal::Bool(*(__pyv_29))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((selects.into_iter().map(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_32| __XlatePyVal::Bool(*(__pyv_32))).collect())]), self.__base.long_message, None);
     }
 }
 
@@ -6581,11 +6588,11 @@ impl ChessBoardSetupTest {
     }
     pub fn test_start_board_empty_rows_are_independent(&mut self) {
         let mut rows = __xlate_slice_vec(&START_BOARD, Some(2 as i64), Some(6 as i64), None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Set((rows.iter().map(|row| id((*row))).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128)).collect())]), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Set((rows.iter().map(|row| id((*row))).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_35| __XlatePyVal::Int((*(__pyv_35)) as i128)).collect())]), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
         let mut board = START_BOARD.iter().map(|row| __xlate_slice_vec(&(*row), None, None, None)).collect::<Vec<_>>();
         board[2 as usize][0 as usize] = "X".to_string();
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((board).iter().map(|__pyv_38| __XlatePyVal::List((__pyv_38).iter().map(|__pyv_39| __XlatePyVal::Str((__pyv_39).to_string())).collect())).collect()), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((START_BOARD).iter().map(|__pyv_46| __XlatePyVal::List((__pyv_46).iter().map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string())).collect())).collect()), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((board).iter().map(|__pyv_42| __XlatePyVal::List((__pyv_42).iter().map(|__pyv_43| __XlatePyVal::Str((__pyv_43).to_string())).collect())).collect()), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((START_BOARD).iter().map(|__pyv_50| __XlatePyVal::List((__pyv_50).iter().map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string())).collect())).collect()), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
     }
     pub fn test_white_sprite_mapping_uses_measured_rows(&mut self) {
         let mut sheet = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGBA");
@@ -6648,8 +6655,8 @@ impl ChessCastlingTest {
     pub fn test_castling_is_legal_and_moves_the_rook(&mut self) {
         let mut board = self.board();
         let mut moves = legal_moves(board, "white", (), ());
-        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((6)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_49| __XlatePyVal::Str((__pyv_49).to_string())).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((6)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string())).collect()), self.__base.long_message, None);
         let mut after = apply_move(board, ((7, 4), (7, 6)), ());
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6660,8 +6667,8 @@ impl ChessCastlingTest {
         let mut board = self.board();
         board[0 as usize][5 as usize] = "r".to_string();
         let mut moves = legal_moves(board, "white", (), ());
-        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((6)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string())).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((6)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_castling_out_of_check_is_illegal(&mut self) {
         let mut board = self.board();
@@ -6669,8 +6676,8 @@ impl ChessCastlingTest {
         board[1 as usize][4 as usize] = "r".to_string();
         __xlate_assert_true(__XlatePyVal::Bool((in_check(board, "white"))), self.__base.long_message, None);
         let mut moves = legal_moves(board, "white", (), ());
-        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((6)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string())).collect()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((6)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2)) as i128)])]), __XlatePyVal::List((moves).iter().map(|__pyv_63| __XlatePyVal::Str((__pyv_63).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_castling_rights_are_lost_after_king_or_rook_moves(&mut self) {
         let mut board = self.board();
@@ -6715,8 +6722,8 @@ impl ChessEnPassantTest {
         board[0 as usize][4 as usize] = "k".to_string();
         board[3 as usize][4 as usize] = "P".to_string();
         board[3 as usize][3 as usize] = "p".to_string();
-        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)])]), __XlatePyVal::List((legal_moves(board, "white", (), (2, 3))).iter().map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string())).collect()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)])]), __XlatePyVal::List((legal_moves(board, "white", (), ())).iter().map(|__pyv_63| __XlatePyVal::Str((__pyv_63).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)])]), __XlatePyVal::List((legal_moves(board, "white", (), (2, 3))).iter().map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)])]), __XlatePyVal::List((legal_moves(board, "white", (), ())).iter().map(|__pyv_67| __XlatePyVal::Str((__pyv_67).to_string())).collect()), self.__base.long_message, None);
         let mut after = apply_move(board, ((3, 4), (2, 3)), (2, 3));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6771,7 +6778,7 @@ impl ChessEndgameTest {
             ep = new_ep;
         }
         __xlate_assert_true(__XlatePyVal::Bool((in_check(board, "white"))), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((legal_moves(board, "white", castling, ep)).iter().map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((legal_moves(board, "white", castling, ep)).iter().map(|__pyv_69| __XlatePyVal::Str((__pyv_69).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_stalemate_position_has_no_legal_moves_without_check(&mut self) {
         let mut board = empty_board();
@@ -6779,7 +6786,7 @@ impl ChessEndgameTest {
         board[2 as usize][1 as usize] = "Q".to_string();
         board[7 as usize][2 as usize] = "K".to_string();
         __xlate_assert_false(__XlatePyVal::Bool((in_check(board, "black"))), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((legal_moves(board, "black", (), ())).iter().map(|__pyv_67| __XlatePyVal::Str((__pyv_67).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((legal_moves(board, "black", (), ())).iter().map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
 }
 
@@ -6922,13 +6929,13 @@ impl ChessPageTurnTest {
         g.selected = Some(serde_json::to_value(&((4, 3))).unwrap());
         let mut destinations = queen_destinations(g.board);
         let mut labels = destinations.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, dest) = __comp_item.clone(); Some((move_label(i), dest)) }).collect::<Vec<_>>();
-        let mut board_before = g.board.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
+        let mut board_before = { let __v = ((g.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| __xlate_slice_value(&row, None, None, None)).collect::<Vec<_>>();
         let mut interaction = self.make_interaction();
         (cog.handle_select(interaction, g, labels, "destination".to_string(), PAGE_NEXT_VALUE, 0)).await;
         __xlate_assert_false(__XlatePyVal::Bool((g.acted)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((g.turn).to_string()), __XlatePyVal::Str(("white").to_string()), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(match &(g.selected) { Some(__pyv_73) => __xlate_py_from_json((__pyv_73)), None => __XlatePyVal::Null }, __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(g.board) { Some(__pyv_75) => __xlate_py_from_json((__pyv_75)), None => __XlatePyVal::Null }, __XlatePyVal::List((board_before).iter().map(|__pyv_77| __xlate_py_from_json((__pyv_77))).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(g.selected) { Some(__pyv_79) => __xlate_py_from_json((__pyv_79)), None => __XlatePyVal::Null }, __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
         interaction.get_attr("message").get("edit").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
         let mut view = (interaction.get_attr("message").get("edit").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone();
         let mut select = view.get("select").cloned().unwrap_or(serde_json::Value::Null);
@@ -6945,13 +6952,13 @@ impl ChessPageTurnTest {
         let mut destinations = queen_destinations(g.board);
         let mut labels = destinations.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, dest) = __comp_item.clone(); Some((move_label(i), dest)) }).collect::<Vec<_>>();
         let (mut page_labels, _, _) = paginate_labels(labels, 1);
-        let (mut label, mut dest) = page_labels[(0) as usize];
+        let (mut label, mut dest) = page_labels[((0) as i64) as usize];
         let mut interaction = self.make_interaction();
         (cog.handle_select(interaction, g, labels, "destination".to_string(), label, 1)).await;
         __xlate_assert_true(__XlatePyVal::Bool((g.acted)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((g.turn).to_string()), __XlatePyVal::Str(("black").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_from_json(&((((g.board).as_ref().expect("NoneType is not subscriptable")).get(((dest[(0) as usize])) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((dest[(1) as usize])) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), __XlatePyVal::Str(("Q").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(g.board) { Some(__pyv_78) => __xlate_py_from_json((__pyv_78)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&((((g.board).as_ref().expect("NoneType is not subscriptable")).get(((dest[((0) as i64) as usize])) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((dest[((1) as i64) as usize])) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), __XlatePyVal::Str(("Q").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(g.board) { Some(__pyv_84) => __xlate_py_from_json((__pyv_84)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Str((".").to_string()), self.__base.long_message, None);
     }
 }
 

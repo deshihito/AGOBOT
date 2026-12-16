@@ -5912,7 +5912,7 @@ impl PrefixHandlerTest {
         let logs = __xlate_check_logs(__ut_res_78, __ut_records_79, "cogs.errorhandler".to_string(), 40i64, false, self.__base.long_message);
         let mut text = (ctx.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
         __xlate_assert_not_in(__XlatePyVal::Str(("secret-token-123").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
-        let mut error_id = text.split("`")[(1) as usize];
+        let mut error_id = text.split("`")[((1) as i64) as usize];
         __xlate_assert_eq(__XlatePyVal::Int(((((error_id).len() as i64))) as i128), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("secret-token-123").to_string()), __xlate_py_subscript(__XlatePyVal::List((logs.output).iter().map(|__pyv_82| __XlatePyVal::Str((__pyv_82).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);

@@ -2840,7 +2840,7 @@ impl RadioSupervisorSurvivalTest {
         cog.session_has_radio = __XlateMock::new("Mock");
         (crate::core::vc::radio::RadioCog::_supervisor.coro(cog)).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut called_guild = cog.start_radio.await_args.args[(0) as usize];
+        let mut called_guild = cog.start_radio.await_args.args[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }

@@ -2,8 +2,8 @@
   "source": "core/support/logs.py",
   "from": "python",
   "to": "rust",
-  "total": 70,
-  "full": 39,
+  "total": 41,
+  "full": 14,
   "partial": 4,
   "unsupported": [
     {
@@ -13,34 +13,10 @@
       "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
     },
     {
-      "src": "core/support/logs.py:55:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .parent_view attribute is unsupported"
-    },
-    {
-      "src": "core/support/logs.py:55:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .action attribute is unsupported"
-    },
-    {
-      "src": "core/support/logs.py:55:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .action_label attribute is unsupported"
-    },
-    {
-      "src": "core/support/logs.py:59:18",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `get` has no rule"
-    },
-    {
-      "src": "core/support/logs.py:63:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `callback` has unannotated parameter(s): interaction"
+      "src": "core/support/logs.py:53:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Button is not supported in v1"
     },
     {
       "src": "core/support/logs.py:67:0",

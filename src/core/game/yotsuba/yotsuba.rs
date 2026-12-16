@@ -869,6 +869,14 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1871,7 +1879,7 @@ impl YotsubaGame {
         ((self.hints).len() as i64) == ((self.players).len() as i64)
     }
     pub fn current_board_owner(&mut self) -> Option<i64> {
-        if self.solve_index >= ((self.solve_order).len() as i64) {
+        if self.solve_index >= __len((self.solve_order).as_ref().expect("object of type 'NoneType' has no len()")) {
             return { None };
         }
         Some((((self.solve_order).as_ref().expect("NoneType is not subscriptable")).get(((self.solve_index)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).as_i64().unwrap())
@@ -1880,7 +1888,7 @@ impl YotsubaGame {
         self.current_board_owner().is_none()
     }
     pub fn available_cards(&mut self) -> Vec<i64> {
-        (0..((self.pool).len() as i64)).collect::<Vec<i64>>().iter().filter(|i| !self.used.contains(&(**i))).map(|i| (*i)).collect::<Vec<_>>()
+        (0..__len((self.pool).as_ref().expect("object of type 'NoneType' has no len()"))).collect::<Vec<i64>>().iter().filter(|i| !self.used.contains(&(**i))).map(|i| (*i)).collect::<Vec<_>>()
     }
     pub fn place(&mut self, solver_id: i64, card_index: i64, rotation: i64) -> Option<Value> {
         let mut owner = self.current_board_owner();
@@ -1911,7 +1919,7 @@ impl YotsubaGame {
             return 0;
         }
         let mut placed = placed_words(card_words, rotation);
-        (0..4).collect::<Vec<i64>>().iter().filter(|i| placed[((**i)) as usize] == (((self.boards).as_ref().expect("NoneType is not subscriptable")).get(((owner)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get((((**i))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).count() as i64
+        (0..4).collect::<Vec<i64>>().iter().filter(|i| placed[(((**i)) as i64) as usize] == (((self.boards).as_ref().expect("NoneType is not subscriptable")).get(((owner)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get((((**i))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).count() as i64
     }
     pub fn total_score(&mut self) -> i64 {
         self.players.iter().map(|uid| self.score_board((*uid))).sum::<i64>()

@@ -2,51 +2,15 @@
   "source": "core/game/giveaway/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 284,
-  "full": 262,
+  "total": 247,
+  "full": 231,
   "partial": 13,
   "unsupported": [
     {
-      "src": "core/game/giveaway/cog.py:89:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/game/giveaway/cog.py:89:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .message_id attribute is unsupported"
-    },
-    {
-      "src": "core/game/giveaway/cog.py:97:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `interaction_check` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/game/giveaway/cog.py:109:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `_add` has unannotated parameter(s): style, handler"
-    },
-    {
-      "src": "core/game/giveaway/cog.py:114:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `on_end` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/game/giveaway/cog.py:118:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `on_cancel` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/game/giveaway/cog.py:122:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `on_reroll` has unannotated parameter(s): interaction"
+      "src": "core/game/giveaway/cog.py:78:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
     },
     {
       "src": "core/game/giveaway/cog.py:128:0",

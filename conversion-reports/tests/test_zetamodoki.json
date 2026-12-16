@@ -10,7 +10,7 @@
       "src": "tests/test_zetamodoki.py:4:0",
       "node": "Import",
       "rule": "project-import",
-      "reason": "project import `cogs.game` has unresolved symbol(s): CharacterSelect, ChatButtonView, CharacterSelectView, ZetaModoki"
+      "reason": "project import `cogs.game` has unresolved symbol(s): CharacterSelect, ChatButtonView, CharacterSelectView, ModeButton, ZetaModoki"
     },
     {
       "src": "tests/test_zetamodoki.py:15:8",

@@ -2,8 +2,8 @@
   "source": "core/general/miq/miq.py",
   "from": "python",
   "to": "rust",
-  "total": 1820,
-  "full": 1639,
+  "total": 1819,
+  "full": 1638,
   "partial": 97,
   "unsupported": [
     {

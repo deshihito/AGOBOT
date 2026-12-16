@@ -7393,35 +7393,35 @@ impl AggregationTest {
         __errs
     }
     pub fn test_general_sort_uses_level_then_total(&mut self) {
-        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "general".to_string(), 100);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "general".to_string(), Some(100));
         __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_1| __xlate_py_from_json((__pyv_1))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r)).get("rank").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rank"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_3| __xlate_py_from_json((__pyv_3))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("value").to_string())), __XlatePyVal::Int(((8500)) as i128), self.__base.long_message, None);
     }
     pub fn test_chat_sort_uses_chat_exp(&mut self) {
-        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "chat".to_string(), 100);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "chat".to_string(), Some(100));
         __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("value").to_string())), __XlatePyVal::Int(((5000)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_17| __xlate_py_from_json((__pyv_17))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("level").to_string())), __xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("level").to_string())), self.__base.long_message, None);
     }
     pub fn test_vc_sort_uses_vc_exp(&mut self) {
-        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "vc".to_string(), 100);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "vc".to_string(), Some(100));
         __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_23| __xlate_py_from_json((__pyv_23))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_global_merges_guilds(&mut self) {
-        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "chat".to_string(), ());
+        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "chat".to_string(), { None });
         let mut by_id = rows.iter().map(|r| (((*r)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone(), ((*r)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((by_id).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())), __XlatePyVal::Str(("chat_exp").to_string())), __XlatePyVal::Int(((5700)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((by_id).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())), __XlatePyVal::Str(("vc_exp").to_string())), __XlatePyVal::Int(((3100)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_31| __xlate_py_from_json((__pyv_31))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("user_id").to_string())), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
     }
     pub fn test_unknown_axis_falls_back_to_general(&mut self) {
-        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "bogus".to_string(), 100);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "bogus".to_string(), Some(100));
         __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_33| __xlate_py_from_json((__pyv_33))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_progress_within_unit_interval(&mut self) {
         for axis in { let __t = (crate::core::general::exp::exp_board::AXES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            for row in crate::core::general::exp::exp_board::build_rows(&(sample_data()), axis.to_string(), 100) {
+            for row in crate::core::general::exp::exp_board::build_rows(&(sample_data()), axis.to_string(), Some(100)) {
                 __xlate_assert_cmp(__xlate_py_subscript(__xlate_py_from_json(&(row)), __XlatePyVal::Str(("progress").to_string())), __XlatePyVal::Float((0.0)), "greater_equal", self.__base.long_message, None);
                 __xlate_assert_cmp(__xlate_py_subscript(__xlate_py_from_json(&(row)), __XlatePyVal::Str(("progress").to_string())), __XlatePyVal::Float((1.0)), "less_equal", self.__base.long_message, None);
             }
@@ -7462,7 +7462,7 @@ impl PaginateTest {
     }
     pub fn setUp(&mut self) {
         let mut data = serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object((0..25).collect::<Vec<i64>>().iter().map(|i| (format!("{}", (*i)), (serde_json::Value::Object(vec![(("chat_exp").to_string(), serde_json::to_value(&(1000 - (*i))).unwrap()), (("vc_exp").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())).collect::<serde_json::Map<_, _>>())).clone())].into_iter().collect());
-        self.rows = crate::core::general::exp::exp_board::build_rows(&(data), "chat".to_string(), 1);
+        self.rows = crate::core::general::exp::exp_board::build_rows(&(data), "chat".to_string(), Some(1));
     }
     pub fn test_pages_of_ten(&mut self) {
         let (mut page0, mut total, mut idx) = crate::core::general::exp::exp_board::paginate(self.rows, 0, 10);
@@ -7515,7 +7515,7 @@ impl RivalTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "chat".to_string(), 100);
+        self.rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "chat".to_string(), Some(100));
     }
     pub fn test_middle_user_has_rival_above(&mut self) {
         let mut info = crate::core::general::exp::exp_board::rival_info(self.rows, 2);
@@ -7534,7 +7534,7 @@ impl RivalTest {
         { let __v = match &(crate::core::general::exp::exp_board::find_rank(self.rows, 999)) { Some(__pyv_66) => __XlatePyVal::Int((*(__pyv_66)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_general_gap_uses_total_exp(&mut self) {
-        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "general".to_string(), 100);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "general".to_string(), Some(100));
         let mut info = crate::core::general::exp::exp_board::rival_info(rows, 1);
         let mut above = __xlate_index(&(rows), 0 as i64);
         let mut me = __xlate_index(&(rows), 1 as i64);
@@ -7577,7 +7577,7 @@ impl RenderTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "general".to_string(), 100);
+        self.rows = crate::core::general::exp::exp_board::build_rows(&(sample_data()), "general".to_string(), Some(100));
         self.names = HashMap::from([(1, "さくら".to_string()), (2, "たろう".to_string()), (3, "さん".to_string())]);
     }
     pub fn test_board_first_page_has_podium_layout(&mut self) {
@@ -7588,7 +7588,7 @@ impl RenderTest {
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
     }
     pub fn test_board_later_page_and_missing_avatars(&mut self) {
-        let mut rows = crate::core::general::exp::exp_board::build_rows(&(serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object((0..15).collect::<Vec<i64>>().iter().map(|i| (format!("{}", (*i)), (serde_json::Value::Object(vec![(("chat_exp").to_string(), serde_json::to_value(&(5000 - (*i) * 10)).unwrap()), (("vc_exp").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())).collect::<serde_json::Map<_, _>>())).clone())].into_iter().collect())), "chat".to_string(), 1);
+        let mut rows = crate::core::general::exp::exp_board::build_rows(&(serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object((0..15).collect::<Vec<i64>>().iter().map(|i| (format!("{}", (*i)), (serde_json::Value::Object(vec![(("chat_exp").to_string(), serde_json::to_value(&(5000 - (*i) * 10)).unwrap()), (("vc_exp").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())).collect::<serde_json::Map<_, _>>())).clone())].into_iter().collect())), "chat".to_string(), Some(1));
         let (mut page_rows, mut total, _) = crate::core::general::exp::exp_board::paginate(rows, 1, 10);
         let mut png = crate::core::general::exp::exp_board::render_board_png(page_rows, "chat".to_string(), "全体".to_string(), 1, total, Some(serde_json::Value::Object(vec![].into_iter().collect())), Some(serde_json::to_value(&(HashMap::from([(5, vec![110u8, 111u8, 116u8, 45u8, 97u8, 110u8, 45u8, 105u8, 109u8, 97u8, 103u8, 101u8])]))).unwrap()), ());
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");

@@ -2114,7 +2114,7 @@ impl NyokkiSession {
         __this.players = Some(serde_json::to_value(&(({ let __v = (player_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this.cpu_ids = Some(serde_json::to_value(&(({ let __v = (cpu_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>()))).unwrap());
         __this.rng = Some(if rng.is_some() { Some(rng.clone().unwrap()) } else { Some(__XlateRandom::new_unseeded()) });
-        __this.outs = Some(serde_json::to_value(&(__this.players.into_iter().map(|uid| (uid, 0)).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        __this.outs = Some(serde_json::to_value(&(({ let __v = ((__this.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|uid| (uid, 0)).collect::<std::collections::HashMap<_, _>>()))).unwrap());
         __this.eliminated = std::collections::HashSet::new();
         __this.round_no = 0;
         __this.finished = false;
@@ -2138,14 +2138,14 @@ impl NyokkiSession {
         todo!("UNIMPLEMENTED: method `is_cpu` has unannotated parameter `user_id`")
     }
     pub fn result_rows(&mut self) -> Vec<Value> {
-        todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type")
+        { let __src: Vec<(Value, Value, bool)> = ({ let __v = { let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|uid| (uid, ((self.outs).as_ref().expect("NoneType is not subscriptable")).get((uid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone(), self.eliminated.contains(&uid))).clone(); let __rev = false; let __kf = |__xlate_elem: (Value, Value, bool)| { let row = __xlate_elem; ((row).2, (row).1, self.players.index((row).0)) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }
     }
     pub fn start_round(&mut self, now: f64) {
         if self.finished {
             return;
         }
         self.round_no += 1;
-        self.active = self.players.into_iter().filter(|uid| !self.eliminated.contains(&uid)).map(|uid| uid).collect::<Vec<_>>();
+        self.active = { let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|uid| !self.eliminated.contains(&uid)).map(|uid| uid).collect::<Vec<_>>();
         self.escaped = std::collections::HashSet::new();
         self.round_out = std::collections::HashSet::new();
         self.target = 1;
@@ -2167,7 +2167,7 @@ impl NyokkiSession {
             return Vec::<serde_json::Value>::new();
         }
         let mut last = __xlate_index(&(rem), 0 as i64);
-        ((self.outs).as_ref().expect("NoneType is not subscriptable")).get((last).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", last))).clone() += 1;
+        { let __v = 1; let __k = last; let __slot = match &__k { serde_json::Value::String(__ks) => &mut (self.outs.as_mut().expect("NoneType is not subscriptable"))[__ks.as_str()], serde_json::Value::Number(__kn) if __kn.as_u64().is_some() => &mut (self.outs.as_mut().expect("NoneType is not subscriptable"))[__kn.as_u64().unwrap() as usize], __other => &mut (self.outs.as_mut().expect("NoneType is not subscriptable"))[__other.to_string().as_str()] }; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         { self.round_out.insert(last); };
         let mut events = vec![serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("last_one_out")).unwrap()), (("user").to_string(), (last).clone())].into_iter().collect())];
         events.extend(self._finish_round());
@@ -2221,20 +2221,20 @@ impl NyokkiSession {
         let mut newly = self.active.iter().filter(|uid| (__xlate_value_compare(">=", &((self.outs).as_ref().expect("NoneType is not subscriptable")).get(((**uid)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (**uid)))).clone(), &serde_json::to_value(&(MAX_OUTS)).unwrap()) && !self.eliminated.contains(&(**uid)))).map(|uid| ((*uid)).clone()).collect::<Vec<_>>();
         self.eliminated.extend(newly.iter().cloned());
         let mut events = vec![serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("round_end")).unwrap()), (("round").to_string(), serde_json::to_value(&(self.round_no)).unwrap()), (("eliminated").to_string(), serde_json::to_value(&(newly)).unwrap())].into_iter().collect())];
-        let mut alive = self.players.into_iter().filter(|uid| !self.eliminated.contains(&uid)).map(|uid| uid).collect::<Vec<_>>();
+        let mut alive = { let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|uid| !self.eliminated.contains(&uid)).map(|uid| uid).collect::<Vec<_>>();
         if ((alive).len() as i64) == 1 {
             self.finished = true;
-            self.champions = alive.into_iter().collect::<Vec<_>>();
-            events.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("match_end")).unwrap()), (("champions").to_string(), serde_json::to_value(&(alive.into_iter().collect::<Vec<_>>())).unwrap()), (("draw").to_string(), serde_json::to_value(&(false)).unwrap()), (("reason").to_string(), serde_json::to_value(&("last_alive")).unwrap())].into_iter().collect()));
-        } else if !(alive) {
+            self.champions = alive.iter().cloned().collect::<Vec<_>>();
+            events.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("match_end")).unwrap()), (("champions").to_string(), serde_json::to_value(&(alive.iter().cloned().collect::<Vec<_>>())).unwrap()), (("draw").to_string(), serde_json::to_value(&(false)).unwrap()), (("reason").to_string(), serde_json::to_value(&("last_alive")).unwrap())].into_iter().collect()));
+        } else if !(!(alive).is_empty()) {
             self.finished = true;
             self.draw = true;
             self.champions = Vec::<serde_json::Value>::new();
             events.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("match_end")).unwrap()), (("champions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("draw").to_string(), serde_json::to_value(&(true)).unwrap()), (("reason").to_string(), serde_json::to_value(&("all_out")).unwrap())].into_iter().collect()));
         } else if self.round_no >= MAX_ROUNDS {
             self.finished = true;
-            let mut fewest = alive.into_iter().map(|uid| ((self.outs).as_ref().expect("NoneType is not subscriptable")).get(((uid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "min() iterable argument is empty".to_string()));
-            self.champions = alive.into_iter().filter(|uid| __xlate_value_compare("==", &((self.outs).as_ref().expect("NoneType is not subscriptable")).get(((uid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &fewest)).map(|uid| uid).collect::<Vec<_>>();
+            let mut fewest = alive.iter().cloned().map(|uid| ((self.outs).as_ref().expect("NoneType is not subscriptable")).get((uid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone()).reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "min() iterable argument is empty".to_string()));
+            self.champions = alive.iter().filter(|uid| __xlate_value_compare("==", &((self.outs).as_ref().expect("NoneType is not subscriptable")).get(((**uid)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (**uid)))).clone(), &fewest)).map(|uid| ((*uid)).clone()).collect::<Vec<_>>();
             events.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("match_end")).unwrap()), (("champions").to_string(), serde_json::to_value(&(self.champions.iter().cloned().collect::<Vec<_>>())).unwrap()), (("draw").to_string(), serde_json::to_value(&(false)).unwrap()), (("reason").to_string(), serde_json::to_value(&("round_limit")).unwrap())].into_iter().collect()));
         }
         events

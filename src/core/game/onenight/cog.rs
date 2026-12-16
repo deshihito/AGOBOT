@@ -2193,15 +2193,17 @@ impl Runtime {
 #[derive(Clone)]
 pub struct NightPanel {
     pub __base: GamePanelView,
+    pub cog: OneNight,
+    pub runtime: Runtime,
     pub act: __XlateButton,
 }
 impl NightPanel {
-    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), act: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), cog: OneNight::__xlate_placeholder(), runtime: Runtime::__xlate_placeholder(), act: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
     pub fn new(cog: OneNight, runtime: Runtime, body: String) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.__base = GamePanelView::new(("🌙 夜になりました").to_string(), body, Some(((NIGHT_SECONDS + 30) as f64)), { None });
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/onenight/cog.py:94:8)
-        // UNIMPLEMENTED: assignment to discord UI .runtime attribute is unsupported (core/game/onenight/cog.py:94:8)
+        __this.cog = cog.clone();
+        __this.runtime = runtime.clone();
         __this.act = { let __ui_0 = Some("役職確認と夜の行動".to_string()); let __ui_1 = 1i64; __XlateButton::new(__ui_1, __ui_0, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/onenight/cog.py:96:8)
         __this.__base.add_row(vec![(__this.act).into_item()]);

@@ -1347,9 +1347,9 @@ pub fn _unwrap_result_url(href: String, base_url: String) -> String {
     let mut parsed = urlparse(absolute);
     let mut query = parse_qs(parsed.query);
     if query.get("uddg") {
-        return unquote(query["uddg"][(0) as usize]);
+        return unquote(query["uddg"][((0) as i64) as usize]);
     }
-    let mut encoded = query.get("u", vec!["".to_string()])[(0) as usize];
+    let mut encoded = query.get("u", vec!["".to_string()])[((0) as i64) as usize];
     if encoded.startswith("a1") {
         {
             __xlate_install_exc_hook();

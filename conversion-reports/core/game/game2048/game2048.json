@@ -2,51 +2,15 @@
   "source": "core/game/game2048/game2048.py",
   "from": "python",
   "to": "rust",
-  "total": 338,
-  "full": 309,
-  "partial": 22,
+  "total": 334,
+  "full": 310,
+  "partial": 23,
   "unsupported": [
     {
       "src": "core/game/game2048/game2048.py:16:0",
       "node": "Function",
       "rule": "py-fn-def",
       "reason": "return type of `_merge_line` cannot be determined uniquely from its return statements"
-    },
-    {
-      "src": "core/game/game2048/game2048.py:55:19",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `max` (no rule; not defined in this module)"
-    },
-    {
-      "src": "core/game/game2048/game2048.py:55:15",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `max` (no rule; not defined in this module)"
-    },
-    {
-      "src": "core/game/game2048/game2048.py:55:19",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `max` (no rule; not defined in this module)"
-    },
-    {
-      "src": "core/game/game2048/game2048.py:74:21",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "core/game/game2048/game2048.py:80:16",
-      "node": "Assign",
-      "rule": "py-assign-target",
-      "reason": "assignment target is unsupported"
-    },
-    {
-      "src": "core/game/game2048/game2048.py:107:33",
-      "node": "JoinedStr",
-      "rule": "py-fstring",
-      "reason": "f-string format spec `>5` on a value whose type is not statically known is unsupported"
     }
   ],
   "partial_notes": [
@@ -157,6 +121,12 @@
       "node": "ListComp",
       "rule": "py-listcomp",
       "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/game2048/game2048.py:74:21",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a dynamic Value (array/string only)"
     },
     {
       "src": "core/game/game2048/game2048.py:75:8",

@@ -3,26 +3,14 @@
   "from": "python",
   "to": "rust",
   "total": 728,
-  "full": 674,
+  "full": 678,
   "partial": 32,
   "unsupported": [
-    {
-      "src": "core/support/public_ranking/snapshot.py:275:4",
-      "node": "Import",
-      "rule": "project-import",
-      "reason": "project import `core.general.exp.exp_board` has unresolved symbol(s): build_rows"
-    },
     {
       "src": "core/support/public_ranking/snapshot.py:276:4",
       "node": "Import",
       "rule": "project-import",
       "reason": "project import `core.general.user_names` has unresolved symbol(s): resolve_display_names"
-    },
-    {
-      "src": "core/support/public_ranking/snapshot.py:279:15",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `build_rows` (no rule; not defined in this module)"
     },
     {
       "src": "core/support/public_ranking/snapshot.py:285:12",
@@ -107,18 +95,6 @@
       "node": "Call",
       "rule": "py-asyncio-runtime",
       "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
-    },
-    {
-      "src": "core/support/public_ranking/snapshot.py:338:15",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "core/support/public_ranking/snapshot.py:339:32",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `get` has no rule"
     },
     {
       "src": "core/support/public_ranking/snapshot.py:341:32",

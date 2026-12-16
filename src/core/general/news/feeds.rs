@@ -996,6 +996,49 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -2411,8 +2454,8 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
             let mut title = _child_text(entry, format!("{}title", ATOM_NS));
             let mut link = ("").to_string();
             for link_elem in entry.findall(format!("{}link", ATOM_NS)) {
-                let mut rel = (link_elem.get("rel") || !("alternate").is_empty());
-                if (rel == "alternate" && link_elem.get("href")) {
+                let mut rel = __XlateOrStr::__xlate_or_str((link_elem.get("rel")).clone(), || ("alternate").to_string());
+                if (rel.as_str() == "alternate" && link_elem.get("href")) {
                     link = link_elem.get("href", "").strip();
                     break;
                 }
@@ -2420,7 +2463,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
             if !(!(link).is_empty()) {
                 let mut first = entry.find(format!("{}link", ATOM_NS));
                 if first.is_some() {
-                    link = (first.get("href") || !("").is_empty()).strip();
+                    link = __XlateOrStr::__xlate_or_str((first.get("href")).clone(), || ("").to_string()).trim().to_string();
                 }
             }
             let mut published = { let __v = (_child_text(entry, format!("{}published", ATOM_NS))).clone(); if !(__v).is_empty() { __v } else { _child_text(entry, format!("{}updated", ATOM_NS)) } };
@@ -2443,7 +2486,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
         if !(!(link).is_empty()) {
             let mut guid = entry.find("guid");
             if (guid.is_some() && guid.get("isPermaLink") != "false") {
-                link = (guid.text || !("").is_empty()).strip();
+                link = __XlateOrStr::__xlate_or_str((guid.text).clone(), || ("").to_string()).trim().to_string();
             }
         }
         let mut published = _child_text(entry, "pubDate".to_string());

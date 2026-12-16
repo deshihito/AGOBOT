@@ -2,8 +2,8 @@
   "source": "core/game/jinrou/jinrou_guide.py",
   "from": "python",
   "to": "rust",
-  "total": 264,
-  "full": 248,
+  "total": 265,
+  "full": 249,
   "partial": 12,
   "unsupported": [
     {
@@ -84,7 +84,7 @@
       "src": "core/game/jinrou/jinrou_guide.py:73:0",
       "node": "Function",
       "rule": "param-type-inference",
-      "reason": "parameter type(s) of `register_roles` inferred from same-module call sites/defaults: help_roles: Vec<Value>"
+      "reason": "parameter type(s) of `register_roles` inferred from same-module call sites/defaults: help_roles: Value"
     },
     {
       "src": "core/game/jinrou/jinrou_guide.py:75:4",

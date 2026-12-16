@@ -5528,7 +5528,7 @@ impl CogConnectionTest {
         cog._apply_delta = fake_apply;
         let mut inter = FakeInteraction::new(self.member, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (cog.play(inter, 100, 2)).await;
-        let mut text = inter.response.sent[(0) as usize].text();
+        let mut text = inter.response.sent[((0) as i64) as usize].text();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut stats = crate::core::game::hub::game_records::shared().get_guess(&(serde_json::Value::String(("42").to_string())));

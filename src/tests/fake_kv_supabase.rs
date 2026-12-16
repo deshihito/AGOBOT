@@ -2,6 +2,10 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
@@ -1272,19 +1276,23 @@ impl _Result {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _Query {
-    pub contains_filters: Vec<Value>,
+    pub db: Option<Value>,
+    pub table: Option<Value>,
     pub op: String,
+    pub payload: Option<Value>,
+    pub filters: Vec<Value>,
     pub window: Option<Value>,
+    pub contains_filters: Vec<Value>,
 }
 impl _Query {
-    pub fn __xlate_placeholder() -> Self { Self { contains_filters: Vec::new(), op: String::new(), window: None } }
+    pub fn __xlate_placeholder() -> Self { Self { db: None, table: None, op: String::new(), payload: None, filters: Vec::new(), window: None, contains_filters: Vec::new() } }
     pub fn new(db: Value, table: Value) -> Self {
-        let mut __this = Self { contains_filters: Vec::new(), op: String::new(), window: None };
-        __this.db = db.clone();
-        __this.table = table.clone();
+        let mut __this = Self { db: None, table: None, op: String::new(), payload: None, filters: Vec::new(), window: None, contains_filters: Vec::new() };
+        __this.db = Some(db);
+        __this.table = Some(table);
         __this.op = "select".to_string();
-        __this.payload = ();
-        __this.filters = vec![];
+        __this.payload = None;
+        __this.filters = Vec::<serde_json::Value>::new();
         __this.window = None;
         __this.contains_filters = Vec::<serde_json::Value>::new();
         __this
@@ -1309,40 +1317,53 @@ impl _Query {
     pub fn range<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `range` has unannotated parameter `start`")
     }
-    pub fn _match<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_match` has unannotated parameter `row`")
+    pub fn _match(&mut self, row: &Value) -> bool {
+        if !(self.filters.iter().all(|(c, v)| __get(&row, c) == v)) {
+            return false;
+        }
+        for __row_0 in self.contains_filters {
+            let (column, expected) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
+            let mut value = (__get(&row, column)).clone();
+            if !((value.is_object())) {
+                return false;
+            }
+            if expected.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().any(|(k, v)| __get(&value, k) != v) {
+                return false;
+            }
+        }
+        true
     }
     pub fn execute(&mut self) -> _Result {
-        self.db.calls.push((self.op, self.table));
-        if self.db.error.is_some() {
-            __xlate_raise("Exception", format!("{}", self.db.error));
+        (self.db).as_ref().and_then(|__v| __v.get("calls")).cloned().unwrap_or(serde_json::Value::Null).push((self.op, self.table));
+        if __xlate_value_compare("is-not", &(self.db).as_ref().and_then(|__v| __v.get("error")).cloned().unwrap_or(serde_json::Value::Null), &{ let _ = (()); serde_json::Value::Null }) {
+            __xlate_raise("Exception", format!("{}", (self.db).as_ref().and_then(|__v| __v.get("error")).cloned().unwrap_or(serde_json::Value::Null)));
         }
-        if self.table != "bot_kv" {
+        if __xlate_value_compare("!=", &(self.table).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("bot_kv")).unwrap()) {
             __xlate_raise("APIError|Exception|Exception", format!("{}", format!("Could not find the table 'public.{}'", self.table)));
         }
-        let mut rows = self.db.rows;
+        let mut rows = (self.db).as_ref().and_then(|__v| __v.get("rows")).cloned().unwrap_or(serde_json::Value::Null);
         let mut found = ();
         if self.op.as_str() == "select" {
-            found = rows.into_iter().filter(|r| self._match(r)).map(|r| dict(r)).collect::<Vec<_>>();
+            found = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self._match(&(r))).map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>();
             if (self.window).as_ref().is_some_and(|__x| __truthy(__x)) {
                 found = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
             }
         }
-        if (self.db.gate.is_some() && !(self.db.gate_used) && self.db.gate_ops.contains(&self.op)) {
-            self.db.gate_used = true;
-            self.db.gate_started.set();
-            self.db.gate.wait(5);
+        if (__xlate_value_compare("is-not", &(self.db).as_ref().and_then(|__v| __v.get("gate")).cloned().unwrap_or(serde_json::Value::Null), &{ let _ = (()); serde_json::Value::Null }) && !(__truthy(&((self.db).as_ref().and_then(|__v| __v.get("gate_used")).cloned().unwrap_or(serde_json::Value::Null)))) && __xlate_value_compare("in", &serde_json::to_value(&(self.op)).unwrap(), &(self.db).as_ref().and_then(|__v| __v.get("gate_ops")).cloned().unwrap_or(serde_json::Value::Null))) {
+            self.db.gate_used = serde_json::to_value(&(true)).unwrap();
+            (self.db).as_ref().and_then(|__v| __v.get("gate_started")).cloned().unwrap_or(serde_json::Value::Null).set();
+            (self.db).as_ref().and_then(|__v| __v.get("gate")).cloned().unwrap_or(serde_json::Value::Null).wait(5);
         }
         if self.op.as_str() == "select" {
             return _Result::new(serde_json::to_value(&(found)).unwrap());
         }
         if self.op.as_str() == "upsert" {
-            let mut key = (self.payload["namespace"], self.payload["key"]);
-            self.db.rows = rows.into_iter().filter(|r| (r["namespace"], r["key"]) != key).map(|r| r).collect::<Vec<_>>() + vec![dict(self.payload)];
-            return _Result::new(serde_json::to_value(&(serde_json::Value::Array(vec![self.payload]))).unwrap());
+            let mut key = (((self.payload).as_ref().expect("NoneType is not subscriptable")).get("namespace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "namespace"))).clone(), ((self.payload).as_ref().expect("NoneType is not subscriptable")).get("key").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key"))).clone());
+            self.db.rows = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| ((r).get("namespace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "namespace"))).clone(), (r).get("key").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key"))).clone()) != key).map(|r| r).collect::<Vec<_>>() + vec![dict(self.payload)];
+            return _Result::new(serde_json::to_value(&(serde_json::Value::Array(vec![(self.payload).unwrap()]))).unwrap());
         }
         if self.op.as_str() == "delete" {
-            self.db.rows = rows.into_iter().filter(|r| !(self._match(r))).map(|r| r).collect::<Vec<_>>();
+            self.db.rows = serde_json::to_value(&({ let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| !(self._match(&(r)))).map(|r| r).collect::<Vec<_>>())).unwrap();
             return _Result::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         }
         __xlate_raise("AssertionError", format!("{}", self.op));
@@ -1389,7 +1410,14 @@ impl FakeKVSupabase {
     pub fn table<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `table` has unannotated parameter `name`")
     }
-    // UNIMPLEMENTED: return type of `value` cannot be determined uniquely from its return statements (tests/fake_kv_supabase.py:113:4)
+    pub fn value(&mut self, namespace: String, key: String) -> Option<Value> {
+        for r in { let __v = ((self.rows).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            if ((r).get("namespace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "namespace"))).clone(), (r).get("key").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key"))).clone()) == (namespace, key) {
+                return Some((r).get("value").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "value"))).clone());
+            }
+        }
+        { None }
+    }
 }
 
 pub fn missing_table_error() -> APIError {

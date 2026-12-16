@@ -1906,7 +1906,7 @@ pub fn _retry_after_seconds(retry_after: Option<String>) -> f64 {
                 return __v;
             }
         }
-        return ((value).max(0.0)).min(MAX_KEY_COOLDOWN_SECONDS);
+        return f64::min(((f64::max(((value) as f64), ((0.0) as f64))) as f64), ((MAX_KEY_COOLDOWN_SECONDS) as f64));
     }
     DEFAULT_KEY_COOLDOWN_SECONDS
 }

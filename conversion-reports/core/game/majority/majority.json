@@ -2,8 +2,8 @@
   "source": "core/game/majority/majority.py",
   "from": "python",
   "to": "rust",
-  "total": 224,
-  "full": 210,
+  "total": 223,
+  "full": 209,
   "partial": 12,
   "unsupported": [
     {

@@ -5720,7 +5720,7 @@ impl GuessTest {
         let (mut sent, mut played) = self.play(10, 1, 2);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("-15").to_string()), __XlatePyVal::Str((sent_text(sent[(0) as usize])).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("-15").to_string()), __XlatePyVal::Str((sent_text(sent[((0) as i64) as usize])).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.history()).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("reason").to_string())), __XlatePyVal::Str(("guess_loss").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.history()).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("amount").to_string())), __XlatePyVal::Int(((15)) as i128), self.__base.long_message, None);
     }
@@ -5729,7 +5729,7 @@ impl GuessTest {
         let (mut sent, mut played) = self.play(10, 3, 3);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("+28").to_string()), __XlatePyVal::Str((sent_text(sent[(0) as usize])).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("+28").to_string()), __XlatePyVal::Str((sent_text(sent[((0) as i64) as usize])).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.history()).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("reason").to_string())), __XlatePyVal::Str(("guess_win").to_string()), self.__base.long_message, None);
     }
     pub fn test_bet_above_balance_is_rejected(&mut self) {
@@ -5768,7 +5768,7 @@ impl GuessTest {
         self.cog._apply_delta = spend_first;
         let (mut sent, mut played) = self.play(60, 1, 2);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("-5").to_string()), __XlatePyVal::Str((sent_text(sent[(0) as usize])).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("-5").to_string()), __XlatePyVal::Str((sent_text(sent[((0) as i64) as usize])).to_string()), self.__base.long_message, None);
     }
     pub fn test_update_failure_is_reported_not_silent(&mut self) {
         self.set_balance(100);

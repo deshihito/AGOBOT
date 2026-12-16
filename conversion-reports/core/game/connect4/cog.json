@@ -2,8 +2,8 @@
   "source": "core/game/connect4/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 324,
-  "full": 287,
+  "total": 321,
+  "full": 284,
   "partial": 23,
   "unsupported": [
     {

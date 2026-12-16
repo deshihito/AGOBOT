@@ -4698,8 +4698,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // from unittest.mock import AsyncMock, patch (mapped)
 
-pub use crate::core::game::zeta::chat_ui::ModeButton;
-// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): CharacterSelect, ChatButtonView, CharacterSelectView, ZetaModoki (tests/test_zetamodoki.py:4:0)
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): CharacterSelect, ChatButtonView, CharacterSelectView, ModeButton, ZetaModoki (tests/test_zetamodoki.py:4:0)
 
 pub struct ZetaModokiDeepAITests {
     pub __base: __XlateTestCase,

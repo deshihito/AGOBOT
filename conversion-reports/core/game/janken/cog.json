@@ -2,9 +2,9 @@
   "source": "core/game/janken/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 665,
-  "full": 587,
-  "partial": 51,
+  "total": 729,
+  "full": 651,
+  "partial": 55,
   "unsupported": [
     {
       "src": "core/game/janken/cog.py:28:0",
@@ -19,40 +19,16 @@
       "reason": "function `auto_hand` has unannotated parameter(s): rng"
     },
     {
-      "src": "core/game/janken/cog.py:114:4",
-      "node": "Function",
-      "rule": "py-class-data",
-      "reason": "method `record` has unannotated parameter `channel_id`"
-    },
-    {
       "src": "core/game/janken/cog.py:125:4",
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `remove_user` has unannotated parameter `channel_id`"
     },
     {
-      "src": "core/game/janken/cog.py:136:4",
-      "node": "Function",
-      "rule": "py-class-data",
-      "reason": "method `clear_channel` has unannotated parameter `channel_id`"
-    },
-    {
       "src": "core/game/janken/cog.py:165:4",
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `name` has unannotated parameter `uid`"
-    },
-    {
-      "src": "core/game/janken/cog.py:173:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/game/janken/cog.py:173:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .game attribute is unsupported"
     },
     {
       "src": "core/game/janken/cog.py:184:4",
@@ -289,6 +265,30 @@
       "node": "MethodCall",
       "rule": "py-stdlib-logging",
       "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": "core/game/janken/cog.py:114:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `record` inferred from same-module call sites/defaults: channel_id: i64, guild_id: i64, wager: i64, user_id: Value"
+    },
+    {
+      "src": "core/game/janken/cog.py:118:16",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "core/game/janken/cog.py:136:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `clear_channel` inferred from same-module call sites/defaults: channel_id: i64"
+    },
+    {
+      "src": "core/game/janken/cog.py:138:11",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
     },
     {
       "src": "core/game/janken/cog.py:141:4",

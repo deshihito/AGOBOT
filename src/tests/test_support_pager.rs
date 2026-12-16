@@ -4900,8 +4900,7 @@ impl ShortcutManageDeleteTest {
     }
     pub fn test_delete_rerenders_without_deleted_option(&mut self) {
         // project import `core.general` resolved via crate::
-        use crate::core::general::shortcuts::ShortcutManagerView;
-        use crate::core::general::shortcuts::ShortcutManageSelect;
+        // UNIMPLEMENTED: project import `core.general.shortcuts` has unresolved symbol(s): ShortcutManagerView, ShortcutManageSelect (tests/test_support_pager.py:167:8)
         // project import `core.support` resolved via crate::
         let mut rows = vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("a1")).unwrap()), (("trigger").to_string(), serde_json::to_value(&("aaa")).unwrap()), (("action").to_string(), (serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("support")).unwrap()), (("value").to_string(), serde_json::to_value(&("x")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("b2")).unwrap()), (("trigger").to_string(), serde_json::to_value(&("bbb")).unwrap()), (("action").to_string(), (serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("support")).unwrap()), (("value").to_string(), serde_json::to_value(&("y")).unwrap())].into_iter().collect())).clone())].into_iter().collect())];
         let mut state = serde_json::Value::Object(vec![(("rows").to_string(), serde_json::to_value(&(rows.iter().cloned().collect::<Vec<_>>())).unwrap())].into_iter().collect());
@@ -4909,7 +4908,7 @@ impl ShortcutManageDeleteTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_support_pager.py:181:8)
         __xlate_assert_eq(__XlatePyVal::List(({ let __v = ((state).get("rows").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rows"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|r| (r).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_1| __xlate_py_from_json((__pyv_1))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("b2").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((((interaction.response.edits).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        let mut new_wrapper = interaction.response.edits[(0) as usize]["view"];
+        let mut new_wrapper = interaction.response.edits[((0) as i64) as usize]["view"];
         let mut new_selects = walk(new_wrapper).iter().filter(|item| ({ let _ = &(**item); false })).map(|item| ((*item)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((new_selects).iter().map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

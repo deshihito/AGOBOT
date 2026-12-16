@@ -2,8 +2,8 @@
   "source": "tests/test_worldbox_economy.py",
   "from": "python",
   "to": "rust",
-  "total": 4250,
-  "full": 4127,
+  "total": 4248,
+  "full": 4125,
   "partial": 86,
   "unsupported": [
     {

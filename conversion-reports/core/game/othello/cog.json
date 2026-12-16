@@ -2,8 +2,8 @@
   "source": "core/game/othello/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 408,
-  "full": 358,
+  "total": 405,
+  "full": 355,
   "partial": 28,
   "unsupported": [
     {

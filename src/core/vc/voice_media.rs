@@ -304,7 +304,7 @@ pub fn _mix_frames(mut frames: Vec<Vec<u8>>) -> Vec<u8> {
         let mut samples = array.array("h");
         samples.frombytes(frame);
         for (index, sample) in samples.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-            accum[(index) as usize] += sample;
+            accum[((index) as i64) as usize] += sample;
         }
     }
     let mut gain = __pypow_f64((((frames).len() as i64) as f64), -0.5);

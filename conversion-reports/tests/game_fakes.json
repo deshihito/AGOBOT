@@ -2,9 +2,9 @@
   "source": "tests/game_fakes.py",
   "from": "python",
   "to": "rust",
-  "total": 434,
-  "full": 360,
-  "partial": 52,
+  "total": 430,
+  "full": 350,
+  "partial": 58,
   "unsupported": [
     {
       "src": "tests/game_fakes.py:38:0",

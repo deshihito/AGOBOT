@@ -4,10 +4,6 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
-static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
-fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
-    v.get(k).unwrap_or(&__XLATE_NULL)
-}
 
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
@@ -862,12 +858,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
-    v.get(k).cloned().unwrap_or(default)
-}
-fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
-    v.get(k).and_then(|x| x.as_str()).map(|s| s.to_string()).unwrap_or_else(|| default.to_string())
-}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -973,23 +963,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
-}
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
-    let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
-    __out
-}
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
-}
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
@@ -2958,47 +2931,7 @@ pub fn shortcut_vc_params(value: String, params: &Value) -> Value {
     cleaned
 }
 
-#[derive(Clone)]
-pub struct ShortcutNameModal {
-    pub __base: __XlateModal,
-    pub trigger: __XlateTextInput,
-    pub params: Option<Value>,
-}
-impl ShortcutNameModal {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateModal::new(Some(String::new()), None, None), trigger: __XlateTextInput::new(None, 1i64, None, None, None, true, None, None, None, None), params: None } }
-    pub fn new(cog: GeneralCog, action: &Value, item: Option<Value>, params: Option<Value>) -> Self {
-        let __item_trigger: __XlateTextInput = { let __ui_4 = Some("メッセージで送るトリガー（空白なし）".to_string()); let __ui_5 = Some(80); let __ui_6 = Some("例: VC参加".to_string()); let __ui_7 = true; __XlateTextInput::new(__ui_4, 1i64, None, __ui_6, None, __ui_7, None, __ui_5, None, None) };
-        let __base: __XlateModal = { let __ui_8 = Some("ショートカット名".to_string()); __XlateModal::new(__ui_8, None, None) };
-        let mut __this = Self { __base, trigger: __item_trigger.clone(), params: None };
-        __this.__base = { let __ui_9 = Some("ショートカット名".to_string()); __XlateModal::new(__ui_9, None, None) };
-        __this.__base.init_children(vec![__item_trigger.clone().into_item()]);
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/general/shortcuts.py:37:8)
-        // UNIMPLEMENTED: assignment to discord UI .action attribute is unsupported (core/general/shortcuts.py:37:8)
-        // UNIMPLEMENTED: assignment to discord UI .item attribute is unsupported (core/general/shortcuts.py:37:8)
-        __this.params = params.clone();
-        if (item).as_ref().is_some_and(|__x| __truthy(__x)) {
-            __this.trigger.clone().set_default(Some(__get_str(&item.clone().unwrap(), "trigger", "")));
-        }
-        __this
-    }
-    pub fn add_item(&self, __item: __XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }
-    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self { self.__base.remove_item(__item); self.clone() }
-    pub fn clear_items(&self) -> Self { self.__base.clear_items(); self.clone() }
-    pub fn to_components(&self) -> serde_json::Value { self.__base.to_components() }
-    pub fn stop(&self) { self.__base.stop() }
-    pub fn is_finished(&self) -> bool { self.__base.is_finished() }
-    pub fn wait(&self) -> bool { self.__base.wait() }
-    pub fn to_dict(&self) -> serde_json::Value { self.__base.to_dict() }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.__base.get_children() }
-    pub fn get_timeout(&self) -> Option<f64> { self.__base.get_timeout() }
-    pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
-    pub fn get_title(&self) -> String { self.__base.get_title() }
-    pub fn set_title(&self, __v: String) { self.__base.set_title(__v) }
-    pub fn get_custom_id(&self) -> String { self.__base.get_custom_id() }
-    pub fn set_custom_id(&self, __v: String) { self.__base.set_custom_id(__v) }
-    pub fn get_id(&self) -> String { self.__base.get_id() }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/general/shortcuts.py:43:4)
-}
+// UNIMPLEMENTED: class ShortcutNameModal: inheritance from discord.ui.Modal is not supported in v1 (core/general/shortcuts.py:28:0)
 
 // UNIMPLEMENTED: class ShortcutParamSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/shortcuts.py:63:0)
 
@@ -3025,7 +2958,7 @@ impl ShortcutCommitButton {
     pub fn new(root: String) -> Self {
         let __base: __XlateButton = __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
-        __this.__base = { let __ui_10 = Some("この内容で決定".to_string()); let __ui_11 = 3i64; let __ui_12 = Some(4); let __ui_13 = Some(format!("panel:{}:commit", root)); __XlateButton::new(__ui_11, __ui_10, false, __ui_13, None, None, __ui_12, None, None) };
+        __this.__base = { let __ui_4 = Some("この内容で決定".to_string()); let __ui_5 = 3i64; let __ui_6 = Some(4); let __ui_7 = Some(format!("panel:{}:commit", root)); __XlateButton::new(__ui_5, __ui_4, false, __ui_7, None, None, __ui_6, None, None) };
         __this
     }
     pub fn to_component_dict(&self) -> serde_json::Value { self.__base.to_component_dict() }
@@ -3063,7 +2996,7 @@ impl RegisterShortcutButton {
     pub fn new(root: String, row: i64) -> Self {
         let __base: __XlateButton = __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
-        __this.__base = { let __ui_14 = Some("⭐ ショートカットに登録".to_string()); let __ui_15 = 2i64; let __ui_16 = Some(row); let __ui_17 = Some(format!("panel:{}:register", root)); __XlateButton::new(__ui_15, __ui_14, false, __ui_17, None, None, __ui_16, None, None) };
+        __this.__base = { let __ui_8 = Some("⭐ ショートカットに登録".to_string()); let __ui_9 = 2i64; let __ui_10 = Some(row); let __ui_11 = Some(format!("panel:{}:register", root)); __XlateButton::new(__ui_9, __ui_8, false, __ui_11, None, None, __ui_10, None, None) };
         __this
     }
     pub fn to_component_dict(&self) -> serde_json::Value { self.__base.to_component_dict() }
@@ -3090,113 +3023,20 @@ impl RegisterShortcutButton {
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/shortcuts.py:329:4)
 }
 
-#[derive(Clone)]
-pub struct ShortcutManageSelect {
-    pub __base: __XlateSelect,
-}
-impl ShortcutManageSelect {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateSelect::new(3i64, None, None, 1i64, 1i64, false, true, Vec::new(), Vec::new(), Vec::new(), None, None) } }
-    pub fn new(parent: ShortcutManagerView, mode: String) -> Self {
-        let __base: __XlateSelect = __XlateSelect::new(3i64, None, None, 1i64, 1i64, false, true, Vec::new(), Vec::new(), Vec::new(), None, None);
-        let mut __this = Self { __base };
-        // UNIMPLEMENTED: assignment to discord UI .parent_view attribute is unsupported (core/general/shortcuts.py:336:8)
-        // UNIMPLEMENTED: assignment to discord UI .mode attribute is unsupported (core/general/shortcuts.py:336:8)
-        let mut rows = crate::core::general::shortcut_settings::for_user(crate::core::support::guild_settings::get_store(), parent.guild_id, parent.user_id);
-        let mut options = __xlate_slice_vec(&rows.iter().map(|x| __XlateSelectOption::new(__xlate_slice_str(&format!("{}", __get_str(&(*x), "trigger", "不明")), None, Some(100 as i64), None), __str_of(&((*x)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()), None, None, false)).collect::<Vec<_>>(), None, Some(25 as i64), None);
-        if !(!(options).is_empty()) {
-            options = vec![__XlateSelectOption::new("登録されていません".to_string(), "__none__".to_string(), None, None, false)];
-        }
-        __this.__base = { let __ui_18 = Some("対象のショートカットを選択".to_string()); let __ui_19 = options.clone(); __XlateSelect::new(3i64, None, __ui_18, 1i64, 1i64, false, true, __ui_19, Vec::new(), Vec::new(), None, None) };
-        __this
-    }
-    pub fn to_component_dict(&self) -> serde_json::Value { self.__base.to_component_dict() }
-    pub fn into_item(&self) -> __XlateUiItem { self.__base.clone().into_item() }
-    pub fn append_option(&self, __opt: __XlateSelectOption) { self.__base.append_option(__opt) }
-    pub fn get_custom_id(&self) -> String { self.__base.get_custom_id() }
-    pub fn set_custom_id(&self, __v: String) { self.__base.set_custom_id(__v) }
-    pub fn get_placeholder(&self) -> Option<String> { self.__base.get_placeholder() }
-    pub fn set_placeholder(&self, __v: Option<String>) { self.__base.set_placeholder(__v) }
-    pub fn get_min_values(&self) -> i64 { self.__base.get_min_values() }
-    pub fn set_min_values(&self, __v: i64) { self.__base.set_min_values(__v) }
-    pub fn get_max_values(&self) -> i64 { self.__base.get_max_values() }
-    pub fn set_max_values(&self, __v: i64) { self.__base.set_max_values(__v) }
-    pub fn get_disabled(&self) -> bool { self.__base.get_disabled() }
-    pub fn set_disabled(&self, __v: bool) { self.__base.set_disabled(__v) }
-    pub fn get_required(&self) -> bool { self.__base.get_required() }
-    pub fn set_required(&self, __v: bool) { self.__base.set_required(__v) }
-    pub fn get_options(&self) -> Vec<__XlateSelectOption> { self.__base.get_options() }
-    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) { self.__base.set_options(__v) }
-    pub fn get_channel_types(&self) -> Vec<i64> { self.__base.get_channel_types() }
-    pub fn set_channel_types(&self, __v: Vec<i64>) { self.__base.set_channel_types(__v) }
-    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> { self.__base.get_default_values() }
-    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) { self.__base.set_default_values(__v) }
-    pub fn get_values(&self) -> Vec<String> { self.__base.get_values() }
-    pub fn get_row(&self) -> Option<i64> { self.__base.get_row() }
-    pub fn set_row(&self, __v: Option<i64>) { self.__base.set_row(__v) }
-    pub fn get_id(&self) -> Option<i64> { self.__base.get_id() }
-    pub fn set_id(&self, __v: Option<i64>) { self.__base.set_id(__v) }
-    pub fn get_width(&self) -> i64 { self.__base.get_width() }
-    // UNIMPLEMENTED: return type of `callback` cannot be determined uniquely from its return statements (core/general/shortcuts.py:345:4)
-}
+// UNIMPLEMENTED: class ShortcutManageSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/shortcuts.py:334:0)
 
-#[derive(Clone)]
-pub struct ShortcutManagerView {
-    pub __base: __XlateView,
-    pub register: __XlateButton,
-    pub edit: __XlateButton,
-    pub delete: __XlateButton,
-    pub refresh_list: __XlateButton,
-}
-impl ShortcutManagerView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateView::new(Some(180.0f64)), register: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), edit: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), delete: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), refresh_list: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
-    pub fn new(cog: GeneralCog, guild_id: i64, user_id: i64) -> Self {
-        let __item_register: __XlateButton = { let __ui_20 = Some("登録".to_string()); let __ui_21 = 3i64; let __ui_22 = Some(0); __XlateButton::new(__ui_21, __ui_20, false, None, None, None, __ui_22, None, None) };
-        let __item_edit: __XlateButton = { let __ui_23 = Some("編集".to_string()); let __ui_24 = 1i64; let __ui_25 = Some(0); __XlateButton::new(__ui_24, __ui_23, false, None, None, None, __ui_25, None, None) };
-        let __item_delete: __XlateButton = { let __ui_26 = Some("削除".to_string()); let __ui_27 = 4i64; let __ui_28 = Some(0); __XlateButton::new(__ui_27, __ui_26, false, None, None, None, __ui_28, None, None) };
-        let __item_refresh_list: __XlateButton = { let __ui_29 = Some("一覧更新".to_string()); let __ui_30 = 2i64; let __ui_31 = Some(0); __XlateButton::new(__ui_30, __ui_29, false, None, None, None, __ui_31, None, None) };
-        let __base: __XlateView = __XlateView::new(Some(180.0f64));
-        let mut __this = Self { __base, register: __item_register.clone(), edit: __item_edit.clone(), delete: __item_delete.clone(), refresh_list: __item_refresh_list.clone() };
-        __this.__base = { let __ui_32 = Some(300 as f64); __XlateView::new(__ui_32) };
-        __this.__base.init_children(vec![__item_register.clone().into_item(), __item_edit.clone().into_item(), __item_delete.clone().into_item(), __item_refresh_list.clone().into_item()]);
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/general/shortcuts.py:368:8)
-        // UNIMPLEMENTED: assignment to discord UI .guild_id attribute is unsupported (core/general/shortcuts.py:368:8)
-        // UNIMPLEMENTED: assignment to discord UI .user_id attribute is unsupported (core/general/shortcuts.py:368:8)
-        __this
-    }
-    pub fn add_item(&self, __item: __XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }
-    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self { self.__base.remove_item(__item); self.clone() }
-    pub fn clear_items(&self) -> Self { self.__base.clear_items(); self.clone() }
-    pub fn to_components(&self) -> serde_json::Value { self.__base.to_components() }
-    pub fn stop(&self) { self.__base.stop() }
-    pub fn is_finished(&self) -> bool { self.__base.is_finished() }
-    pub fn wait(&self) -> bool { self.__base.wait() }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.__base.get_children() }
-    pub fn get_timeout(&self) -> Option<f64> { self.__base.get_timeout() }
-    pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
-    pub fn get_id(&self) -> String { self.__base.get_id() }
-    // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/shortcuts.py:370:4)
-    pub fn embed(&self, notice: Option<String>) -> __XlateEmbed {
-        let mut rows = crate::core::general::shortcut_settings::for_user(crate::core::support::guild_settings::get_store(), self.guild_id, self.user_id);
-        let mut lines = rows.iter().map(|x| format!("`{}` → {}/{}", __str_of(&((*x)).get("trigger").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "trigger"))).clone()), __str_of(&__get(&__get_or(&(*x), "action", serde_json::Value::Object(vec![].into_iter().collect())), "root")), __str_of(&__get(&__get_or(&(*x), "action", serde_json::Value::Object(vec![].into_iter().collect())), "value")))).collect::<Vec<_>>();
-        let mut description = format!("{}{}", if (notice).as_ref().is_some_and(|__x| !__x.is_empty()) { format!("{}{}", notice.clone().unwrap(), "\n\n") } else { "".to_string() }, { let __v = (lines.join("\n")).clone(); if !(__v).is_empty() { __v } else { "登録はありません。".to_string() } });
-        description.push_str(&format!("\n\n登録数: {}/{}", ((rows).len() as i64), crate::core::general::shortcut_settings::MAX_SHORTCUTS));
-        __XlateEmbed::new(Some("ショートカット管理".to_string()), Some(description), None, Some(16777215), None)
-    }
-    // UNIMPLEMENTED: function `register` has unannotated parameter(s): interaction (core/general/shortcuts.py:382:4)
-    // UNIMPLEMENTED: function `edit` has unannotated parameter(s): interaction (core/general/shortcuts.py:387:4)
-    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): interaction (core/general/shortcuts.py:393:4)
-    // UNIMPLEMENTED: function `refresh_list` has unannotated parameter(s): interaction (core/general/shortcuts.py:399:4)
-}
+// UNIMPLEMENTED: class ShortcutManagerView: inheritance from discord.ui.View is not supported in v1 (core/general/shortcuts.py:365:0)
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct _MessageResponse {
+    pub source: Option<Value>,
     pub done: bool,
 }
 impl _MessageResponse {
-    pub fn __xlate_placeholder() -> Self { Self { done: false } }
+    pub fn __xlate_placeholder() -> Self { Self { source: None, done: false } }
     pub fn new(source: Value) -> Self {
-        let mut __this = Self { done: false };
-        __this.source = source.clone();
+        let mut __this = Self { source: None, done: false };
+        __this.source = Some(source);
         __this.done = false;
         __this
     }

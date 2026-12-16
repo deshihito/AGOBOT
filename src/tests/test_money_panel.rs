@@ -8023,7 +8023,7 @@ impl ViewStructureTest {
             }
             let mut selects = view.children.into_iter().filter(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|child| child).collect::<Vec<_>>();
             __xlate_assert_eq(__XlatePyVal::Int(((((selects).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, Some(format!("{}", value)));
-            __xlate_assert_eq(__XlatePyVal::Int(((((selects[(0) as usize].options).len() as i64))) as i128), __xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::money_panel::cog::__data_CATEGORIES()).iter().map(|__pyv_9| { let __pyt_10 = (__pyv_9); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_10.0).to_string()), __XlatePyVal::Str((&__pyt_10.1).to_string())]) }).collect())]), self.__base.long_message, Some(format!("{}", value)));
+            __xlate_assert_eq(__XlatePyVal::Int(((((selects[((0) as i64) as usize].options).len() as i64))) as i128), __xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::money_panel::cog::__data_CATEGORIES()).iter().map(|__pyv_9| { let __pyt_10 = (__pyv_9); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_10.0).to_string()), __XlatePyVal::Str((&__pyt_10.1).to_string())]) }).collect())]), self.__base.long_message, Some(format!("{}", value)));
         }
         __td_4.exit();
     }

@@ -3736,7 +3736,7 @@ pub fn command_choices(catalog: &Value, current: String) -> Vec<__XlateChoice> {
         }
         ranked.push((rank, key, entry));
     }
-    ranked.sort_by_cached_key(|item| ((*item)[(0) as usize], (*item)[(1) as usize]));
+    ranked.sort_by_cached_key(|item| ((*item)[((0) as i64) as usize], (*item)[((1) as i64) as usize]));
     __xlate_slice_vec(&ranked, None, Some(CHOICES as i64), None).iter().filter_map(|__comp_item| { let (_, key, entry) = __comp_item.clone(); Some(__XlateChoice::new(clip(Some(format!("{} — {}", key, entry["summary"])), CHOICE_TEXT), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null })) }).collect::<Vec<_>>()
 }
 
@@ -3908,19 +3908,21 @@ pub struct CommandView {
     pub __base: __XlateView,
     pub read_guide: __XlateButton,
     pub open_category: __XlateButton,
+    pub catalog: Value,
+    pub entry: Value,
     pub owner_id: Option<i64>,
 }
 impl CommandView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateView::new(Some(180.0f64)), read_guide: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), open_category: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), owner_id: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateView::new(Some(180.0f64)), read_guide: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), open_category: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), catalog: serde_json::Value::Null, entry: serde_json::Value::Null, owner_id: None } }
     pub fn new(catalog: &Value, entry: &Value, owner_id: Option<i64>) -> Self {
         let __item_read_guide: __XlateButton = { let __ui_8 = Some("ガイドを読む".to_string()); let __ui_9 = Some(__XlatePartialEmoji::from_str(BOOK.clone())); let __ui_10 = 3i64; let __ui_11 = Some("panel:help:read_guide".to_string()); __XlateButton::new(__ui_10, __ui_8, false, __ui_11, None, __ui_9, None, None, None) };
         let __item_open_category: __XlateButton = { let __ui_12 = Some("カテゴリの一覧を見る".to_string()); let __ui_13 = 1i64; let __ui_14 = Some("panel:help:open_category".to_string()); __XlateButton::new(__ui_13, __ui_12, false, __ui_14, None, None, None, None, None) };
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
-        let mut __this = Self { __base, read_guide: __item_read_guide.clone(), open_category: __item_open_category.clone(), owner_id: None };
+        let mut __this = Self { __base, read_guide: __item_read_guide.clone(), open_category: __item_open_category.clone(), catalog: serde_json::Value::Null, entry: serde_json::Value::Null, owner_id: None };
         __this.__base = { let __ui_15 = Some(VIEW_TIMEOUT as f64); __XlateView::new(__ui_15) };
         __this.__base.init_children(vec![__item_read_guide.clone().into_item(), __item_open_category.clone().into_item()]);
-        // UNIMPLEMENTED: assignment to discord UI .catalog attribute is unsupported (core/help/help/cog.py:408:8)
-        // UNIMPLEMENTED: assignment to discord UI .entry attribute is unsupported (core/help/help/cog.py:408:8)
+        __this.catalog = catalog.clone();
+        __this.entry = entry.clone();
         __this.owner_id = owner_id.clone();
         if !(__truthy(&((entry).get("guide").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide"))).clone()))) {
             __this.clone().remove_item(&__this.read_guide.clone().into_item());
@@ -3941,7 +3943,7 @@ impl CommandView {
     pub const delete_message_on_timeout: bool = true;
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/help/help/cog.py:414:4)
     pub fn embed(&self) -> __XlateEmbed {
-        command_embed(self.entry, self.catalog)
+        command_embed(&(self.entry), Some(self.catalog))
     }
     // UNIMPLEMENTED: function `read_guide` has unannotated parameter(s): interaction (core/help/help/cog.py:422:4)
     // UNIMPLEMENTED: function `open_category` has unannotated parameter(s): interaction (core/help/help/cog.py:429:4)
@@ -3977,10 +3979,10 @@ impl HelpCog {
     }
     pub fn catalog(&mut self) -> Value {
         let mut signature = { let mut __v = registered_commands(self.bot).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().collect::<Vec<_>>();
-        if (self._cache.is_none() || self._cache[(0) as usize] != signature) {
+        if (self._cache.is_none() || self._cache[((0) as i64) as usize] != signature) {
             self._cache = (signature, build_catalog(self.bot, { None }, { None }, { None }));
         }
-        self._cache[(1) as usize]
+        self._cache[((1) as i64) as usize]
     }
     pub async fn help(&self, interaction: __XlateInteraction, command: Option<String>) {
         // project import `core.support` resolved via crate::

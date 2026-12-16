@@ -5396,7 +5396,7 @@ impl RenderCacheTest {
     pub fn test_producer_called_once_per_key(&mut self) {
         let mut calls = serde_json::Value::Object(vec![(("n").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect());
         let mut producer = || -> Vec<u8> {
-            (calls).get("n").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "n"))).clone() += 1;
+            { let __v = 1; let __slot = &mut calls["n"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
             vec![112u8, 110u8, 103u8]
         };
         let mut key = ("test-cache".to_string(), __XlateObject::new());
@@ -5793,7 +5793,7 @@ impl PanelConstructionTest {
         // project import `core.game.minesweeper.cog` resolved via crate::
         use crate::core::game::hub::game_v2::count_buttons;
         // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits (tests/test_board_image.py:211:8)
-        use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
+        // UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard (tests/test_board_image.py:212:8)
         for key in { let __t = (("easy".to_string(), "wide".to_string(), "expert".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let mut panel = crate::core::game::minesweeper::cog::BoardPanel::new(__XlateMock::new("MagicMock"), self.owner(), MinesweeperBoard::new(key, __XlateRandom::new_seeded(0)));
             assert_within_limits(panel);

@@ -2,9 +2,9 @@
   "source": "tests/test_server_setup.py",
   "from": "python",
   "to": "rust",
-  "total": 1184,
-  "full": 1042,
-  "partial": 112,
+  "total": 1229,
+  "full": 1095,
+  "partial": 113,
   "unsupported": [
     {
       "src": "tests/test_server_setup.py:33:4",
@@ -43,22 +43,10 @@
       "reason": "method `get_channel` has unannotated parameter `channel_id`"
     },
     {
-      "src": "tests/test_server_setup.py:124:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `reload` cannot be determined uniquely from its return statements"
-    },
-    {
       "src": "tests/test_server_setup.py:129:4",
       "node": "Function",
       "rule": "py-fn-def",
       "reason": "function `labels` has unannotated parameter(s): view"
-    },
-    {
-      "src": "tests/test_server_setup.py:146:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     },
     {
       "src": "tests/test_server_setup.py:151:8",
@@ -95,42 +83,6 @@
       "node": "Call",
       "rule": null,
       "reason": "unknown function `walk` (no rule; not defined in this module)"
-    },
-    {
-      "src": "tests/test_server_setup.py:210:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_server_setup.py:211:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_server_setup.py:212:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_server_setup.py:214:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_server_setup.py:215:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_server_setup.py:221:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     },
     {
       "src": "tests/test_server_setup.py:224:23",
@@ -173,12 +125,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `assert_awaited_once` has no rule"
-    },
-    {
-      "src": "tests/test_server_setup.py:317:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     },
     {
       "src": "tests/test_server_setup.py:325:49",
@@ -361,6 +307,12 @@
       "node": "Function",
       "rule": "return-type-inference",
       "reason": "return type of `new_store` inferred as `GuildSettings`"
+    },
+    {
+      "src": "tests/test_server_setup.py:124:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `reload` inferred as `Value`"
     },
     {
       "src": ":0:0",

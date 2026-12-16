@@ -2,9 +2,9 @@
   "source": "tests/test_sns_fxtwitter.py",
   "from": "python",
   "to": "rust",
-  "total": 1251,
-  "full": 1211,
-  "partial": 36,
+  "total": 1261,
+  "full": 1216,
+  "partial": 41,
   "unsupported": [
     {
       "src": "tests/test_sns_fxtwitter.py:246:4",
@@ -73,6 +73,36 @@
       "node": "Call",
       "rule": "py-dict-method",
       "reason": "dict mutation on a Value receiver is not aliased"
+    },
+    {
+      "src": "tests/test_sns_fxtwitter.py:57:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `FX_PHOTO1` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_sns_fxtwitter.py:62:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `FX_PHOTO2` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_sns_fxtwitter.py:67:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `FX_VIDEO` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_sns_fxtwitter.py:74:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `FX_GIF` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_sns_fxtwitter.py:134:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `PROFILE_PAYLOAD` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     },
     {
       "src": "tests/test_sns_fxtwitter.py:144:25",

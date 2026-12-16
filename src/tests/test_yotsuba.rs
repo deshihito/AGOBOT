@@ -1,3 +1,5 @@
+use serde_json::Value;
+
 
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
@@ -6460,9 +6462,9 @@ impl YotsubaGameTest {
     pub fn test_pool_has_dummy(&mut self) {
         let mut game = make_game();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![match &(game.pool) { Some(__pyv_12) => __xlate_py_from_json((__pyv_12)), None => __XlatePyVal::Null }]), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
-        let mut owners = game.pool.into_iter().filter_map(|__comp_item| { let (owner, _w) = __comp_item.clone(); Some(owner) }).collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        let mut owners = { let __v = ((game.pool).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let (owner, _w) = __comp_item.clone(); Some(owner) }).collect::<Vec<_>>();
+        __xlate_assert_in(__XlatePyVal::Null, __XlatePyVal::List((owners).iter().map(|__pyv_14| __xlate_py_from_json((__pyv_14))).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List(((owners.iter().cloned().filter(|o| __xlate_value_compare("is-not", &o, &{ let _ = (()); serde_json::Value::Null })).map(|o| o)).collect::<Vec<_>>()).iter().map(|__pyv_17| __xlate_py_from_json((__pyv_17))).collect())), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_hints_submission(&mut self) {
         let mut game = make_game();
@@ -6474,34 +6476,34 @@ impl YotsubaGameTest {
     pub fn test_perfect_placement_scores_four(&mut self) {
         let mut game = make_game();
         let mut owner = game.current_board_owner();
-        let mut card_index = game.pool.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, (o, _w)) = __comp_item.clone(); if o == owner { Some(i) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut card_index = { let __v = ((game.pool).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().cloned().filter_map(|__comp_item| { let (i, (o, _w)) = __comp_item.clone(); if o == owner { Some(i) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut solver = game.players.iter().cloned().filter(|u| __xlate_value_compare("!=", &serde_json::to_value(&(u)).unwrap(), &serde_json::to_value(&(owner)).unwrap())).map(|u| u).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result = game.place(solver, card_index, 0);
-        __xlate_assert_eq(__xlate_py_subscript(match &(result) { Some(__pyv_15) => __xlate_py_from_json((__pyv_15)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("score").to_string())), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(result) { Some(__pyv_20) => __xlate_py_from_json((__pyv_20)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("score").to_string())), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.score_board((owner).unwrap()))) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.total_score())) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
     }
     pub fn test_rotated_placement_partial_score(&mut self) {
         let mut game = make_game();
         let mut owner = game.current_board_owner();
-        let mut card_index = game.pool.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, (o, _w)) = __comp_item.clone(); if o == owner { Some(i) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut card_index = { let __v = ((game.pool).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().cloned().filter_map(|__comp_item| { let (i, (o, _w)) = __comp_item.clone(); if o == owner { Some(i) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut solver = game.players.iter().cloned().filter(|u| __xlate_value_compare("!=", &serde_json::to_value(&(u)).unwrap(), &serde_json::to_value(&(owner)).unwrap())).map(|u| u).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result = game.place(solver, card_index, 1);
-        __xlate_assert_eq(__xlate_py_subscript(match &(result) { Some(__pyv_18) => __xlate_py_from_json((__pyv_18)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("score").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(result) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("score").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
     }
     pub fn test_wrong_card_scores_zero(&mut self) {
         let mut game = make_game();
         let mut owner = game.current_board_owner();
-        let mut card_index = game.pool.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, (o, _w)) = __comp_item.clone(); if (o.is_some() && o != owner) { Some(i) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut card_index = { let __v = ((game.pool).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().cloned().filter_map(|__comp_item| { let (i, (o, _w)) = __comp_item.clone(); if (o.is_some() && o != owner) { Some(i) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut solver = game.players.iter().cloned().filter(|u| __xlate_value_compare("!=", &serde_json::to_value(&(u)).unwrap(), &serde_json::to_value(&(owner)).unwrap())).map(|u| u).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result = game.place(solver, card_index, 0);
-        __xlate_assert_eq(__xlate_py_subscript(match &(result) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("score").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(result) { Some(__pyv_26) => __xlate_py_from_json((__pyv_26)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("score").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
     }
     pub fn test_owner_cannot_place_own_board(&mut self) {
         let mut game = make_game();
         let mut owner = game.current_board_owner();
         let mut card_index = __xlate_index(&(game.available_cards()), 0 as i64);
-        { let __v = match &(game.place((owner).unwrap(), card_index, 0)) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(game.place((owner).unwrap(), card_index, 0)) { Some(__pyv_28) => __xlate_py_from_json((__pyv_28)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_skip_and_finish(&mut self) {
         let mut game = make_game();

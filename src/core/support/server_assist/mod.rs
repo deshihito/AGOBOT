@@ -1610,7 +1610,7 @@ pub fn __global__features() -> &'static std::sync::Mutex<Option<Vec<Feature>>> {
 
 pub fn discover_features(refresh: bool) -> Vec<Feature> {
     if (__global__features().lock().unwrap().clone().is_some() && !(refresh)) {
-        return __global__features().lock().unwrap().clone().into_iter().collect::<Vec<_>>();
+        return (__global__features().lock().unwrap().clone()).as_ref().expect("NoneType is not iterable").iter().cloned().collect::<Vec<_>>();
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (package) escape into enclosing scope (core/support/server_assist/__init__.py:151:4)
     let mut found: Vec<Feature> = Vec::<Feature>::new();
@@ -1674,7 +1674,7 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
         }
     }
     *__global__features().lock().unwrap() = Some({ let __v = found.clone(); let __rev = false; let __kf = |__xlate_elem: Feature| { let item = __xlate_elem; (item.order, item.label) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() });
-    __global__features().lock().unwrap().clone().into_iter().collect::<Vec<_>>()
+    (__global__features().lock().unwrap().clone()).as_ref().expect("NoneType is not iterable").iter().cloned().collect::<Vec<_>>()
 }
 
 pub fn find_feature(key: String) -> Option<Feature> {

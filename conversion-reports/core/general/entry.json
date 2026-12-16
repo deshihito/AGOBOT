@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 114,
-  "full": 67,
-  "partial": 32,
+  "full": 66,
+  "partial": 33,
   "unsupported": [
     {
       "src": "core/general/entry.py:28:0",
@@ -289,6 +289,12 @@
       "node": "Import",
       "rule": "project-import",
       "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/general/entry.py:94:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `RTA_BOARD_PRESETS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     }
   ],
   "llm_filled": 0,

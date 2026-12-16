@@ -2,9 +2,9 @@
   "source": "core/general/shortcuts.py",
   "from": "python",
   "to": "rust",
-  "total": 247,
-  "full": 203,
-  "partial": 10,
+  "total": 102,
+  "full": 73,
+  "partial": 7,
   "unsupported": [
     {
       "src": "core/general/shortcuts.py:6:0",
@@ -13,28 +13,10 @@
       "reason": "project import `miq.miq` has unresolved symbol(s): is_miq_trigger"
     },
     {
-      "src": "core/general/shortcuts.py:37:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/general/shortcuts.py:37:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .action attribute is unsupported"
-    },
-    {
-      "src": "core/general/shortcuts.py:37:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .item attribute is unsupported"
-    },
-    {
-      "src": "core/general/shortcuts.py:43:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `on_submit` has unannotated parameter(s): interaction"
+      "src": "core/general/shortcuts.py:28:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Modal is not supported in v1"
     },
     {
       "src": "core/general/shortcuts.py:63:0",
@@ -103,70 +85,16 @@
       "reason": "function `callback` has unannotated parameter(s): interaction"
     },
     {
-      "src": "core/general/shortcuts.py:336:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .parent_view attribute is unsupported"
+      "src": "core/general/shortcuts.py:334:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Select is not supported in v1"
     },
     {
-      "src": "core/general/shortcuts.py:336:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .mode attribute is unsupported"
-    },
-    {
-      "src": "core/general/shortcuts.py:345:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `callback` cannot be determined uniquely from its return statements"
-    },
-    {
-      "src": "core/general/shortcuts.py:368:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/general/shortcuts.py:368:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .guild_id attribute is unsupported"
-    },
-    {
-      "src": "core/general/shortcuts.py:368:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .user_id attribute is unsupported"
-    },
-    {
-      "src": "core/general/shortcuts.py:370:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `interaction_check` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/general/shortcuts.py:382:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `register` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/general/shortcuts.py:387:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `edit` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/general/shortcuts.py:393:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `delete` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/general/shortcuts.py:399:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `refresh_list` has unannotated parameter(s): interaction"
+      "src": "core/general/shortcuts.py:365:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
     },
     {
       "src": "core/general/shortcuts.py:413:4",
@@ -235,24 +163,6 @@
       "node": "MethodCall",
       "rule": "py-stdlib-logging",
       "reason": "logging % args modelled with format!"
-    },
-    {
-      "src": "core/general/shortcuts.py:338:18",
-      "node": "ListComp",
-      "rule": "py-listcomp",
-      "reason": "list comprehension lowered to iterator chain"
-    },
-    {
-      "src": "core/general/shortcuts.py:374:4",
-      "node": "Function",
-      "rule": "return-type-inference",
-      "reason": "return type of `embed` inferred as `__XlateEmbed`"
-    },
-    {
-      "src": "core/general/shortcuts.py:376:16",
-      "node": "ListComp",
-      "rule": "py-listcomp",
-      "reason": "list comprehension lowered to iterator chain"
     },
     {
       "src": "core/general/shortcuts.py:403:0",

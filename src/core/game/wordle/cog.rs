@@ -4345,7 +4345,7 @@ pub fn score(mut guess: String, mut answer: String) -> Vec<Value> {
     for (i, g) in guess.chars().map(|__c| __c.to_string()).enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         if (__xlate_index(&(result), i as i64) != __data_GREEN() && __xlate_value_compare(">", &__get_or(&left, &g, serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(0)).unwrap())) {
             result[i as usize] = __data_YELLOW();
-            (left).get(g.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", g.as_str()))).clone() -= 1;
+            { let __v = 1; let __slot = &mut left[g]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur - __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur - (__v as f64)); } }
         }
     }
     { let __src: Vec<String> = (result); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }
@@ -4364,6 +4364,8 @@ pub fn check_guess(word: String) -> (String, Option<String>) {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct WordleGame {
+    pub channel_id: Option<Value>,
+    pub guild_id: Option<Value>,
     pub host: Option<Value>,
     pub answer: String,
     pub mode: String,
@@ -4379,11 +4381,11 @@ pub struct WordleGame {
     pub started_at: f64,
 }
 impl WordleGame {
-    pub fn __xlate_placeholder() -> Self { Self { host: None, answer: String::new(), mode: String::new(), daily: false, date_key: None, guesses: Vec::new(), winner: None, phase: String::new(), message: None, view: None, last_notice: None, finished: None, started_at: 0.0f64 } }
+    pub fn __xlate_placeholder() -> Self { Self { channel_id: None, guild_id: None, host: None, answer: String::new(), mode: String::new(), daily: false, date_key: None, guesses: Vec::new(), winner: None, phase: String::new(), message: None, view: None, last_notice: None, finished: None, started_at: 0.0f64 } }
     pub fn new(channel_id: Value, guild_id: Value, host: Value, answer: String, mode: String) -> Self {
-        let mut __this = Self { host: None, answer: String::new(), mode: String::new(), daily: false, date_key: None, guesses: Vec::new(), winner: None, phase: String::new(), message: None, view: None, last_notice: None, finished: None, started_at: 0.0f64 };
-        __this.channel_id = channel_id.clone();
-        __this.guild_id = guild_id.clone();
+        let mut __this = Self { channel_id: None, guild_id: None, host: None, answer: String::new(), mode: String::new(), daily: false, date_key: None, guesses: Vec::new(), winner: None, phase: String::new(), message: None, view: None, last_notice: None, finished: None, started_at: 0.0f64 };
+        __this.channel_id = Some(channel_id);
+        __this.guild_id = Some(guild_id);
         __this.host = Some(host);
         __this.answer = answer;
         __this.mode = mode;
@@ -4445,16 +4447,18 @@ impl WordleGame {
 #[derive(Clone)]
 pub struct BoardView {
     pub __base: GamePanelView,
+    pub cog: Wordle,
+    pub game: WordleGame,
     pub guess: __XlateButton,
     pub give_up: __XlateButton,
 }
 impl BoardView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), guess: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), give_up: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), cog: Wordle::__xlate_placeholder(), game: WordleGame::__xlate_placeholder(), guess: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), give_up: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
     pub fn new(cog: Wordle, game: WordleGame) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.__base = GamePanelView::new(game.board_title(), game.board_body(false), Some(((GAME_SECONDS + 60) as f64)), { None });
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/wordle/cog.py:163:8)
-        // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/wordle/cog.py:163:8)
+        __this.cog = cog.clone();
+        __this.game = game.clone();
         __this.guess = { let __ui_3 = Some("推理する".to_string()); let __ui_4 = 3i64; __XlateButton::new(__ui_4, __ui_3, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/wordle/cog.py:165:8)
         __this.give_up = { let __ui_5 = Some("ギブアップ".to_string()); let __ui_6 = 2i64; __XlateButton::new(__ui_6, __ui_5, false, None, None, None, None, None, None) };
@@ -4502,7 +4506,7 @@ impl Wordle {
             return;
         }
         let mut state = serde_json::Value::Object(vec![(("host").to_string(), (crate::core::game::hub::game_restore::member_ref(g.host)).clone()), (("answer").to_string(), serde_json::to_value(&(g.answer)).unwrap()), (("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("daily").to_string(), serde_json::to_value(&(g.daily)).unwrap()), (("date_key").to_string(), serde_json::to_value(&(g.date_key)).unwrap()), (("guesses").to_string(), serde_json::to_value(&(g.guesses.iter().filter_map(|__comp_item| { let (u, word, colors) = __comp_item.clone(); Some(serde_json::Value::Array(vec![crate::core::game::hub::game_restore::member_ref(u), word, colors.into_iter().collect::<Vec<_>>()])) }).collect::<Vec<_>>())).unwrap()), (("message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.message).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone()), (("started_at").to_string(), serde_json::to_value(&(g.started_at)).unwrap())].into_iter().collect());
-        crate::core::game::hub::game_restore::save_session("wordle".to_string(), g.channel_id, g.guild_id, &(state));
+        crate::core::game::hub::game_restore::save_session("wordle".to_string(), ((g.channel_id).unwrap()).as_i64().unwrap(), (g.guild_id).map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/wordle/cog.py:273:4)
     pub async fn restore_after_restart(&self) {

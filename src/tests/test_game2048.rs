@@ -2,6 +2,16 @@
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -111,6 +121,13 @@ fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>,
 fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+}
+fn __xlate_slice_value(__v: &serde_json::Value, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> serde_json::Value {
+    match __v {
+        serde_json::Value::Array(__a) => serde_json::Value::Array(__xlate_slice_indices(__a.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __a[__i].clone()).collect()),
+        serde_json::Value::String(__s) => serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step)),
+        _ => __xlate_raise("TypeError", "value is not subscriptable with a slice".to_string()),
+    }
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -5363,23 +5380,23 @@ impl MoveTest {
         __xlate_assert_true(__XlatePyVal::Bool((game.r#move("left".to_string()))), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(game.board) { Some(__pyv_27) => __xlate_py_from_json((__pyv_27)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.score)) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
-        let mut tiles = { let mut __sum: i64 = 0; for row in game.board.into_iter() { for v in row.into_iter() { if v { __sum += 1; }}} __sum };
+        let mut tiles = { let mut __sum: i64 = 0; for row in { let __v = ((game.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { for v in { let __v = (row); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { if __truthy(&(v)) { __sum += 1; }}} __sum };
         __xlate_assert_eq(__XlatePyVal::Int(((tiles)) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub fn test_ineffective_move_returns_false_and_no_spawn(&mut self) {
         let mut game = self.make(vec![vec![2, 4, 8, 16], vec![0, 0, 0, 0], vec![0, 0, 0, 0], vec![0, 0, 0, 0]]);
-        let mut before = game.board.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
+        let mut before = { let __v = ((game.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| __xlate_slice_value(&row, None, None, None)).collect::<Vec<_>>();
         __xlate_assert_false(__XlatePyVal::Bool((game.r#move("left".to_string()))), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match &(game.board) { Some(__pyv_29) => __xlate_py_from_json((__pyv_29)), None => __XlatePyVal::Null }, __XlatePyVal::List((before).iter().map(|__pyv_31| __xlate_py_from_json((__pyv_31))).collect()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.score)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
     }
     pub fn test_move_up_down_right(&mut self) {
         let mut game = self.make(vec![vec![2, 0, 0, 0], vec![2, 0, 0, 0], vec![0, 0, 0, 0], vec![0, 0, 0, 0]]);
         __xlate_assert_true(__XlatePyVal::Bool((game.r#move("up".to_string()))), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(game.board) { Some(__pyv_33) => __xlate_py_from_json((__pyv_33)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(game.board) { Some(__pyv_35) => __xlate_py_from_json((__pyv_35)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
         let mut game2 = self.make(vec![vec![2, 2, 0, 0], vec![0, 0, 0, 0], vec![0, 0, 0, 0], vec![0, 0, 0, 0]]);
         __xlate_assert_true(__XlatePyVal::Bool((game2.r#move("right".to_string()))), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(game2.board) { Some(__pyv_37) => __xlate_py_from_json((__pyv_37)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(game2.board) { Some(__pyv_39) => __xlate_py_from_json((__pyv_39)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
     }
     pub fn test_reaching_2048_sets_won_but_playable(&mut self) {
         let mut game = self.make(vec![vec![1024, 1024, 0, 0], vec![2, 0, 0, 0], vec![0, 0, 0, 0], vec![0, 0, 0, 0]]);

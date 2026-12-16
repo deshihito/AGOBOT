@@ -2,8 +2,8 @@
   "source": "core/game/wordle/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 631,
-  "full": 571,
+  "total": 632,
+  "full": 574,
   "partial": 39,
   "unsupported": [
     {
@@ -53,18 +53,6 @@
       "node": "Class",
       "rule": "py-class-data",
       "reason": "inheritance from discord.ui.Modal is not supported in v1"
-    },
-    {
-      "src": "core/game/wordle/cog.py:163:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/game/wordle/cog.py:163:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .game attribute is unsupported"
     },
     {
       "src": "core/game/wordle/cog.py:165:8",

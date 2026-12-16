@@ -860,6 +860,14 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -1283,7 +1291,7 @@ impl ThirtyOneGame {
         if self.finished {
             return { None };
         }
-        Some(((self.alive).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(((self.alive).len() as i64))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(((self.alive).len() as i64))).unwrap())))).clone())
+        Some(((self.alive).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())))).clone())
     }
     pub fn apply(&mut self, step: i64) -> Value {
         if self.finished {
@@ -1303,16 +1311,16 @@ impl ThirtyOneGame {
             let mut idx = self.alive.index(player);
             self.alive.pop(idx);
             self.total = 0;
-            if ((self.alive).len() as i64) == 1 {
+            if __len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")) == 1 {
                 self.finished = true;
                 self.winner = Some(((self.alive).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
                 self.turn_index = Some(serde_json::to_value(&(0)).unwrap());
             } else {
-                self.turn_index = Some(serde_json::to_value(&(__pymod(idx, ((self.alive).len() as i64)))).unwrap());
+                self.turn_index = Some(serde_json::to_value(&(__pymod(idx, __len((self.alive).as_ref().expect("object of type 'NoneType' has no len()"))))).unwrap());
             }
         } else {
             self.total += step;
-            self.turn_index = Some(__xlate_value_binop("%", &__xlate_value_binop("+", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(1)).unwrap()), &serde_json::to_value(&(((self.alive).len() as i64))).unwrap()));
+            self.turn_index = Some(__xlate_value_binop("%", &__xlate_value_binop("+", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(1)).unwrap()), &serde_json::to_value(&(__len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap()));
         }
         serde_json::Value::Object(vec![(("player").to_string(), serde_json::to_value(&(player)).unwrap()), (("said").to_string(), serde_json::to_value(&(said)).unwrap()), (("hit31").to_string(), serde_json::to_value(&(hit31)).unwrap()), (("eliminated").to_string(), serde_json::to_value(&(eliminated)).unwrap()), (("winner").to_string(), serde_json::to_value(&(self.winner)).unwrap())].into_iter().collect())
     }

@@ -2,8 +2,8 @@
   "source": "tests/test_yotsuba.py",
   "from": "python",
   "to": "rust",
-  "total": 298,
-  "full": 282,
+  "total": 309,
+  "full": 295,
   "partial": 9,
   "unsupported": [
     {
@@ -32,18 +32,6 @@
     },
     {
       "src": "tests/test_yotsuba.py:25:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_yotsuba.py:31:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_yotsuba.py:32:8",
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"

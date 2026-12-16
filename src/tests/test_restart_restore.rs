@@ -4724,31 +4724,34 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 #[derive(Clone)]
 pub struct FakeMember {
+    pub id: i64,
+    pub name: String,
+    pub display_name: String,
+    pub bot: bool,
     pub guild_permissions: __XlatePermissions,
     pub voice: (),
     pub guild: (),
 }
 impl FakeMember {
-    pub fn __xlate_placeholder() -> Self { Self { guild_permissions: __XlatePermissions::new(0), voice: (), guild: () } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), display_name: String::new(), bot: false, guild_permissions: __XlatePermissions::new(0), voice: (), guild: () } }
     pub fn new(user_id: i64, name: String, bot: bool) -> Self {
-        self.id = user_id;
-        self.name = name.clone();
-        self.display_name = name.clone();
-        self.bot = bot;
-        Self { guild_permissions: __XlatePermissions::none(), voice: (), guild: () }
+        let (mut __init_f_id, mut __init_f_name, mut __init_f_display_name, mut __init_f_bot) = (user_id, name.clone(), name, bot);
+        Self { id: __init_f_id, name: __init_f_name, display_name: __init_f_display_name, bot: __init_f_bot, guild_permissions: __XlatePermissions::none(), voice: (), guild: () }
     }
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeTextChannel {
+    pub id: i64,
+    pub guild: Option<Value>,
     pub fetched_message: Option<Value>,
 }
 impl FakeTextChannel {
-    pub fn __xlate_placeholder() -> Self { Self { fetched_message: None } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, guild: None, fetched_message: None } }
     pub fn new(guild: Value, channel_id: i64) -> Self {
-        let mut __this = Self { fetched_message: None };
+        let mut __this = Self { id: 0i64, guild: None, fetched_message: None };
         __this.id = channel_id;
-        __this.guild = guild.clone();
+        __this.guild = Some(guild);
         __this.fetched_message = None;
         __this
     }
@@ -4762,15 +4765,16 @@ impl FakeTextChannel {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeVC {
-    pub connected: bool,
     pub channel: Option<Value>,
+    pub guild: Option<Value>,
+    pub connected: bool,
 }
 impl FakeVC {
-    pub fn __xlate_placeholder() -> Self { Self { connected: false, channel: None } }
+    pub fn __xlate_placeholder() -> Self { Self { channel: None, guild: None, connected: false } }
     pub fn new(channel: Value) -> Self {
-        let mut __this = Self { connected: false, channel: None };
+        let mut __this = Self { channel: None, guild: None, connected: false };
         __this.channel = Some(channel);
-        __this.guild = channel.get("guild").cloned().unwrap_or(serde_json::Value::Null);
+        __this.guild = Some(channel.get("guild").cloned().unwrap_or(serde_json::Value::Null));
         __this.connected = true;
         __this
     }
@@ -4780,7 +4784,7 @@ impl FakeVC {
     pub async fn disconnect(&mut self, force: bool) {
         self.connected = false;
         if todo!("UNIMPLEMENTED: object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported") {
-            self.guild.voice_client = ();
+            self.guild.voice_client = { let _ = (()); serde_json::Value::Null };
         }
     }
     pub async fn move_to<__T0>(&mut self, __arg0: __T0) {
@@ -4790,15 +4794,18 @@ impl FakeVC {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeVoiceChannel {
+    pub id: Option<Value>,
+    pub guild: Option<Value>,
+    pub name: String,
     pub members: Option<Value>,
     pub connect_calls: i64,
 }
 impl FakeVoiceChannel {
-    pub fn __xlate_placeholder() -> Self { Self { members: None, connect_calls: 0i64 } }
+    pub fn __xlate_placeholder() -> Self { Self { id: None, guild: None, name: String::new(), members: None, connect_calls: 0i64 } }
     pub fn new(guild: Value, channel_id: Value, members: Value) -> Self {
-        let mut __this = Self { members: None, connect_calls: 0i64 };
-        __this.id = channel_id.clone();
-        __this.guild = guild.clone();
+        let mut __this = Self { id: None, guild: None, name: String::new(), members: None, connect_calls: 0i64 };
+        __this.id = Some(channel_id);
+        __this.guild = Some(guild);
         __this.name = format!("vc{}", __str_of(&channel_id));
         __this.members = Some(serde_json::to_value(&(({ let __v = (members); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this.connect_calls = 0;
@@ -4807,21 +4814,23 @@ impl FakeVoiceChannel {
     pub async fn connect(&mut self, kwargs: HashMap<String, Value>) -> FakeVC {
         self.connect_calls += 1;
         let mut vc = FakeVC::new(serde_json::to_value(&(self)).unwrap());
-        self.guild.voice_client = vc.clone();
+        self.guild.voice_client = serde_json::to_value(&(vc.clone())).unwrap();
         vc
     }
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeGuild {
+    pub id: i64,
+    pub name: String,
     pub voice_client: Option<Value>,
     pub channels: Value,
     pub members: Value,
 }
 impl FakeGuild {
-    pub fn __xlate_placeholder() -> Self { Self { voice_client: None, channels: serde_json::Value::Null, members: serde_json::Value::Null } }
+    pub fn __xlate_placeholder() -> Self { Self { id: 0i64, name: String::new(), voice_client: None, channels: serde_json::Value::Null, members: serde_json::Value::Null } }
     pub fn new(guild_id: i64) -> Self {
-        let mut __this = Self { voice_client: None, channels: serde_json::Value::Null, members: serde_json::Value::Null };
+        let mut __this = Self { id: 0i64, name: String::new(), voice_client: None, channels: serde_json::Value::Null, members: serde_json::Value::Null };
         __this.id = guild_id;
         __this.name = format!("guild{}", guild_id);
         __this.voice_client = None;

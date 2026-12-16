@@ -1267,7 +1267,7 @@ pub fn points_for(is_correct: bool, remaining_ratio: f64, streak_after: i64) -> 
     if !(is_correct) {
         return 0;
     }
-    let mut speed = (((0.0).max((1.0).min(remaining_ratio)) * (SPEED_BONUS_MAX as f64)) as i64);
+    let mut speed = ((f64::max(((0.0) as f64), ((f64::min(((1.0) as f64), ((remaining_ratio) as f64))) as f64)) * (SPEED_BONUS_MAX as f64)) as i64);
     let mut streak_bonus = std::cmp::min(STREAK_BONUS_MAX, std::cmp::max(0, streak_after - 1) * STREAK_BONUS_PER);
     BASE_POINTS + speed + streak_bonus
 }
@@ -1329,15 +1329,15 @@ impl QuizSession {
             }
             let (mut choice, mut ratio) = { let __seq = &((self.answers).get(uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone()); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
             let mut is_correct = __xlate_value_compare("==", &choice, &(q.clone().unwrap()).get("answer").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "answer"))).clone());
-            (entry).get("answered").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "answered"))).clone() += 1;
+            { let __v = 1; let __slot = &mut entry["answered"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
             if is_correct {
-                (entry).get("streak").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "streak"))).clone() += 1;
-                (entry).get("correct").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "correct"))).clone() += 1;
+                { let __v = 1; let __slot = &mut entry["streak"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
+                { let __v = 1; let __slot = &mut entry["correct"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
             } else {
                 entry["streak"] = serde_json::to_value(&(0)).unwrap();
             }
             let mut pts = points_for(is_correct, (ratio).as_f64().unwrap(), ((entry).get("streak").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "streak"))).clone()).as_i64().unwrap());
-            (entry).get("score").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "score"))).clone() += pts;
+            { let __v = pts; let __slot = &mut entry["score"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
             gained[uid] = serde_json::to_value(&(pts)).unwrap();
         }
         gained

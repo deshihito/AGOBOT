@@ -3982,45 +3982,7 @@ pub fn build_view(message_id: i64, g: &Value) -> __XlateView {
     view
 }
 
-#[derive(Clone)]
-pub struct ManageView {
-    pub __base: __XlateView,
-    pub host_id: Option<i64>,
-}
-impl ManageView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateView::new(Some(180.0f64)), host_id: None } }
-    pub fn new(cog: GiveawayCog, message_id: i64, status: String, host_id: Option<i64>) -> Self {
-        let __base: __XlateView = __XlateView::new(Some(180.0f64));
-        let mut __this = Self { __base, host_id: None };
-        __this.__base = { let __ui_8 = Some(300 as f64); __XlateView::new(__ui_8) };
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/giveaway/cog.py:89:8)
-        // UNIMPLEMENTED: assignment to discord UI .message_id attribute is unsupported (core/game/giveaway/cog.py:89:8)
-        __this.host_id = host_id.clone();
-        if status.as_str() == RUNNING {
-            __this._add("今すぐ抽選して終了".to_string(), 1i64, __this.on_end);
-            __this._add("中止（参加費は返金）".to_string(), 4i64, __this.on_cancel);
-        } else {
-            __this._add("再抽選".to_string(), 1i64, __this.on_reroll);
-        }
-        __this
-    }
-    pub fn add_item(&self, __item: __XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }
-    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self { self.__base.remove_item(__item); self.clone() }
-    pub fn clear_items(&self) -> Self { self.__base.clear_items(); self.clone() }
-    pub fn to_components(&self) -> serde_json::Value { self.__base.to_components() }
-    pub fn stop(&self) { self.__base.stop() }
-    pub fn is_finished(&self) -> bool { self.__base.is_finished() }
-    pub fn wait(&self) -> bool { self.__base.wait() }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> { self.__base.get_children() }
-    pub fn get_timeout(&self) -> Option<f64> { self.__base.get_timeout() }
-    pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
-    pub fn get_id(&self) -> String { self.__base.get_id() }
-    // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/game/giveaway/cog.py:97:4)
-    // UNIMPLEMENTED: function `_add` has unannotated parameter(s): style, handler (core/game/giveaway/cog.py:109:4)
-    // UNIMPLEMENTED: function `on_end` has unannotated parameter(s): interaction (core/game/giveaway/cog.py:114:4)
-    // UNIMPLEMENTED: function `on_cancel` has unannotated parameter(s): interaction (core/game/giveaway/cog.py:118:4)
-    // UNIMPLEMENTED: function `on_reroll` has unannotated parameter(s): interaction (core/game/giveaway/cog.py:122:4)
-}
+// UNIMPLEMENTED: class ManageView: inheritance from discord.ui.View is not supported in v1 (core/game/giveaway/cog.py:78:0)
 
 // UNIMPLEMENTED: class GiveawayCog: inheritance from commands.Cog is not supported in v1 (core/game/giveaway/cog.py:128:0)
 

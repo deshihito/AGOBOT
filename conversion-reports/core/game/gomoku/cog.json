@@ -2,8 +2,8 @@
   "source": "core/game/gomoku/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 406,
-  "full": 357,
+  "total": 403,
+  "full": 354,
   "partial": 30,
   "unsupported": [
     {

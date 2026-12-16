@@ -2,23 +2,10 @@
   "source": "tests/test_game2048.py",
   "from": "python",
   "to": "rust",
-  "total": 459,
-  "full": 450,
-  "partial": 7,
-  "unsupported": [
-    {
-      "src": "tests/test_game2048.py:38:18",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "tests/test_game2048.py:40:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    }
-  ],
+  "total": 460,
+  "full": 452,
+  "partial": 8,
+  "unsupported": [],
   "partial_notes": [
     {
       "src": "tests/test_game2048.py:3:0",
@@ -49,6 +36,12 @@
       "node": "ListComp",
       "rule": "py-listcomp",
       "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "tests/test_game2048.py:38:18",
+      "node": "Slice",
+      "rule": "py-slice",
+      "reason": "slice of a dynamic Value (array/string only)"
     },
     {
       "src": "tests/test_game2048.py:63:8",

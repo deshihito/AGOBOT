@@ -2,9 +2,9 @@
   "source": "tests/test_vc_feature_resume.py",
   "from": "python",
   "to": "rust",
-  "total": 446,
-  "full": 395,
-  "partial": 37,
+  "total": 432,
+  "full": 380,
+  "partial": 38,
   "unsupported": [
     {
       "src": "tests/test_vc_feature_resume.py:61:4",

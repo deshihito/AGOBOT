@@ -278,7 +278,7 @@ pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     let mut audio_16k = _highpass(audio_16k, 80.0, 16000);
     let mut peak = if audio_16k.size { ((np.max(np.abs(audio_16k))) as f64) } else { 0.0 };
     if peak > 0.0 {
-        let mut gain = (MAX_GAIN).min(__truediv(TARGET_PEAK * 32767.0, peak));
+        let mut gain = f64::min(((MAX_GAIN) as f64), ((__truediv(TARGET_PEAK * 32767.0, peak)) as f64));
         if gain > 1.0 {
             audio_16k = audio_16k * gain;
         }

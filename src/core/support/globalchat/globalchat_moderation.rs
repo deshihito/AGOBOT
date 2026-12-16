@@ -600,15 +600,19 @@ pub fn is_blocked_by(target_guild_id: i64, user_id: i64, source_guild_id: i64) -
 }
 
 pub struct RateLimiter {
+    pub limit: i64,
+    pub window: f64,
+    pub cooldown: f64,
+    pub max_cooldown: f64,
     pub clock: Option<Value>,
     pub _hits: HashMap<i64, __XlateDeque<Value>>,
     pub _until: HashMap<i64, f64>,
     pub _strikes: HashMap<i64, i64>,
 }
 impl RateLimiter {
-    pub fn __xlate_placeholder() -> Self { Self { clock: None, _hits: std::collections::HashMap::new(), _until: std::collections::HashMap::new(), _strikes: std::collections::HashMap::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { limit: 0i64, window: 0.0f64, cooldown: 0.0f64, max_cooldown: 0.0f64, clock: None, _hits: std::collections::HashMap::new(), _until: std::collections::HashMap::new(), _strikes: std::collections::HashMap::new() } }
     pub fn new(limit: i64, window: f64, cooldown: f64, max_cooldown: f64, clock: Value) -> Self {
-        let mut __this = Self { clock: None, _hits: std::collections::HashMap::new(), _until: std::collections::HashMap::new(), _strikes: std::collections::HashMap::new() };
+        let mut __this = Self { limit: 0i64, window: 0.0f64, cooldown: 0.0f64, max_cooldown: 0.0f64, clock: None, _hits: std::collections::HashMap::new(), _until: std::collections::HashMap::new(), _strikes: std::collections::HashMap::new() };
         __this.limit = limit;
         __this.window = window;
         __this.cooldown = cooldown;
@@ -623,7 +627,7 @@ impl RateLimiter {
         let mut now = self.clock();
         let mut until = self._until.get(&user_id).cloned().unwrap_or(0.0);
         if now < until {
-            self._until.insert(user_id, std::cmp::min(until + __truediv((self.cooldown as f64), 2.0), now + self.max_cooldown));
+            self._until.insert(user_id, f64::min(((until + __truediv(self.cooldown, 2.0)) as f64), ((now + self.max_cooldown) as f64)));
             return (false, (self._until).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone() - now, false);
         }
         let mut hits = (self._hits).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone();
@@ -632,7 +636,7 @@ impl RateLimiter {
         }
         if ((hits).len() as i64) >= self.limit {
             { let __v = 1; let __slot = self._strikes.get_mut(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
-            let mut length = std::cmp::min(self.cooldown * (self._strikes).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone(), self.max_cooldown);
+            let mut length = f64::min(((self.cooldown * ((self._strikes).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone() as f64)) as f64), ((self.max_cooldown) as f64));
             self._until.insert(user_id, now + length);
             (hits).clear();
             return (false, length, true);

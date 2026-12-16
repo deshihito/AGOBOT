@@ -520,7 +520,7 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 
 pub use crate::core::game::minesweeper::minesweeper::COLS;
 pub use crate::core::game::minesweeper::minesweeper::ROWS;
-pub use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
+// UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard (core/game/minesweeper/cog.py:30:0)
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/minesweeper/cog.py:31:0)
 

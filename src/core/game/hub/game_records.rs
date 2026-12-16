@@ -1679,10 +1679,10 @@ impl GameRecordsStore {
     pub fn record_guess(&mut self, user_id: &Value, bet: i64, won: bool, delta: i64) -> HashMap<String, i64> {
         let __lock_6 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("guess").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guess"))).clone()).as_object_mut().unwrap().entry(__str_of(&user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("wins").to_string(), serde_json::to_value(&(0)).unwrap()), (("total_bet").to_string(), serde_json::to_value(&(0)).unwrap()), (("net").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
-        (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
-        (entry).get("wins").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wins"))).clone() += if won { 1 } else { 0 };
-        (entry).get("total_bet").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_bet"))).clone() += ((bet) as i64);
-        (entry).get("net").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "net"))).clone() += ((delta) as i64);
+        { let __v = 1; let __slot = &mut entry["plays"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
+        { let __v = if won { 1 } else { 0 }; let __slot = &mut entry["wins"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
+        { let __v = ((bet) as i64); let __slot = &mut entry["total_bet"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
+        { let __v = ((delta) as i64); let __slot = &mut entry["net"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         self._dirty += 1;
         let mut result = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
         drop(__lock_6);
@@ -1738,107 +1738,113 @@ impl GameRecordsStore {
         }
         __xlate_value_compare("<", &(new).get("attempts").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "attempts"))).clone(), &(old).get("attempts").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "attempts"))).clone())
     }
-    // UNIMPLEMENTED: function `record_wordle_daily` has unannotated parameter(s): user_id, guild_id (core/game/hub/game_records.py:444:4)
-    // UNIMPLEMENTED: function `wordle_daily_for` has unannotated parameter(s): guild_id (core/game/hub/game_records.py:461:4)
-    pub fn get_guess(&self, user_id: &Value) -> Option<HashMap<String, i64>> {
+    // UNIMPLEMENTED: function `record_wordle_daily` has unannotated parameter(s): user_id (core/game/hub/game_records.py:444:4)
+    pub fn wordle_daily_for(&self, date_key: String, guild_id: Option<Value>) -> Vec<Value> {
         let __lock_13 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let mut day = __get_or(&(self._data).get("wordle_daily").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wordle_daily"))).clone(), &format!("{}", date_key), serde_json::Value::Object(vec![].into_iter().collect()));
+        let mut rows = day.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, e) = __comp_item.clone(); if (guild_id.is_none() || __xlate_value_compare("==", &(__get(&e, "guild_id")).clone(), &serde_json::to_value(&(__xlate_val_to_i64(&guild_id.clone().unwrap()))).unwrap())) { Some((__xlate_parse_int(&uid), serde_json::to_value(&(e)).unwrap_or(serde_json::Value::Null))) } else { None } }).collect::<Vec<_>>();
+        drop(__lock_13);
+        todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type")
+    }
+    pub fn get_guess(&self, user_id: &Value) -> Option<HashMap<String, i64>> {
+        let __lock_14 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = (__get(&(self._data).get("guess").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guess"))).clone(), &__str_of(&user_id))).clone();
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
-        drop(__lock_13);
+        drop(__lock_14);
     }
     pub fn record_justone(&mut self, user_id: i64, successes: i64) -> Value {
-        let __lock_14 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_15 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("justone").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "justone"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("best_successes").to_string(), serde_json::to_value(&(0)).unwrap()), (("total_successes").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
-        (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
-        (entry).get("total_successes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_successes"))).clone() += ((successes) as i64);
+        { let __v = 1; let __slot = &mut entry["plays"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
+        { let __v = ((successes) as i64); let __slot = &mut entry["total_successes"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         let mut best_updated = __xlate_value_compare(">", &serde_json::to_value(&(((successes) as i64))).unwrap(), &(entry).get("best_successes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best_successes"))).clone());
         if best_updated {
             entry["best_successes"] = serde_json::to_value(&(((successes) as i64))).unwrap();
         }
         self._dirty += 1;
         let mut result = { let mut __d = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null); if let serde_json::Value::Object(__m) = &mut __d { __m.insert("best_updated".to_string(), serde_json::to_value(&(best_updated)).unwrap()); } __d };
-        drop(__lock_14);
+        drop(__lock_15);
         self._maybe_flush();
         result
     }
     pub fn get_justone(&self, user_id: i64) -> Option<HashMap<String, i64>> {
-        let __lock_15 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_16 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = (__get(&(self._data).get("justone").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "justone"))).clone(), &format!("{}", user_id))).clone();
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
-        drop(__lock_15);
+        drop(__lock_16);
     }
     pub fn record_ito(&mut self, user_id: i64, clears: i64, rounds: i64) -> Value {
-        let __lock_16 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_17 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("ito").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ito"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("clears").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
-        (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
-        (entry).get("clears").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clears"))).clone() += ((clears) as i64);
+        { let __v = 1; let __slot = &mut entry["plays"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
+        { let __v = ((clears) as i64); let __slot = &mut entry["clears"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         self._dirty += 1;
         let mut result = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
-        drop(__lock_16);
+        drop(__lock_17);
         self._maybe_flush();
         result
     }
     // UNIMPLEMENTED: function `get_ito` has unannotated parameter(s): user_id (core/game/hub/game_records.py:506:4)
     pub fn record_hanabi(&mut self, user_id: i64, score: i64) -> Value {
-        let __lock_17 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_18 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("hanabi").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hanabi"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("best_score").to_string(), serde_json::to_value(&(0)).unwrap()), (("total_score").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
-        (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
-        (entry).get("total_score").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_score"))).clone() += ((score) as i64);
+        { let __v = 1; let __slot = &mut entry["plays"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
+        { let __v = ((score) as i64); let __slot = &mut entry["total_score"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         let mut best_updated = __xlate_value_compare(">", &serde_json::to_value(&(((score) as i64))).unwrap(), &(entry).get("best_score").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best_score"))).clone());
         if best_updated {
             entry["best_score"] = serde_json::to_value(&(((score) as i64))).unwrap();
         }
         self._dirty += 1;
         let mut result = { let mut __d = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null); if let serde_json::Value::Object(__m) = &mut __d { __m.insert("best_updated".to_string(), serde_json::to_value(&(best_updated)).unwrap()); } __d };
-        drop(__lock_17);
+        drop(__lock_18);
         self._maybe_flush();
         result
     }
     pub fn get_hanabi(&self, user_id: i64) -> Option<HashMap<String, i64>> {
-        let __lock_18 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_19 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = (__get(&(self._data).get("hanabi").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hanabi"))).clone(), &format!("{}", user_id))).clone();
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
-        drop(__lock_18);
+        drop(__lock_19);
     }
     pub fn record_wirecut(&mut self, user_id: i64, cleared: bool) -> Value {
-        let __lock_19 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_20 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("wirecut").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wirecut"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("clears").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
-        (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
+        { let __v = 1; let __slot = &mut entry["plays"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         if cleared {
-            (entry).get("clears").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "clears"))).clone() += 1;
+            { let __v = 1; let __slot = &mut entry["clears"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         }
         self._dirty += 1;
         let mut result = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
-        drop(__lock_19);
+        drop(__lock_20);
         self._maybe_flush();
         result
     }
     pub fn get_wirecut(&self, user_id: i64) -> Option<HashMap<String, i64>> {
-        let __lock_20 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_21 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = (__get(&(self._data).get("wirecut").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wirecut"))).clone(), &format!("{}", user_id))).clone();
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
-        drop(__lock_20);
+        drop(__lock_21);
     }
     pub fn record_yotsuba(&mut self, user_id: i64, score: i64) -> Value {
-        let __lock_21 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_22 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = ((self._data).get("yotsuba").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "yotsuba"))).clone()).as_object_mut().unwrap().entry(format!("{}", user_id)).or_insert(serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(0)).unwrap()), (("best_score").to_string(), serde_json::to_value(&(0)).unwrap()), (("total_score").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
-        (entry).get("plays").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "plays"))).clone() += 1;
-        (entry).get("total_score").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_score"))).clone() += ((score) as i64);
+        { let __v = 1; let __slot = &mut entry["plays"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
+        { let __v = ((score) as i64); let __slot = &mut entry["total_score"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         let mut best_updated = __xlate_value_compare(">", &serde_json::to_value(&(((score) as i64))).unwrap(), &(entry).get("best_score").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best_score"))).clone());
         if best_updated {
             entry["best_score"] = serde_json::to_value(&(((score) as i64))).unwrap();
         }
         self._dirty += 1;
         let mut result = { let mut __d = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null); if let serde_json::Value::Object(__m) = &mut __d { __m.insert("best_updated".to_string(), serde_json::to_value(&(best_updated)).unwrap()); } __d };
-        drop(__lock_21);
+        drop(__lock_22);
         self._maybe_flush();
         result
     }
     pub fn get_yotsuba(&self, user_id: i64) -> Option<HashMap<String, i64>> {
-        let __lock_22 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
+        let __lock_23 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         let mut entry = (__get(&(self._data).get("yotsuba").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "yotsuba"))).clone(), &format!("{}", user_id))).clone();
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { Some(serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)) } else { { let _ = (()); None } };
-        drop(__lock_22);
+        drop(__lock_23);
     }
 }
 
@@ -1888,7 +1894,7 @@ pub fn format_sweeper_line(entry: &Value, difficulty_label: String) -> String {
     line
 }
 
-// UNIMPLEMENTED: function `record_wordle_daily_safely` has unannotated parameter(s): user_id, guild_id (core/game/hub/game_records.py:637:0)
+// UNIMPLEMENTED: function `record_wordle_daily_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:637:0)
 
 // UNIMPLEMENTED: function `record_highlow_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:647:0)
 
@@ -1931,16 +1937,16 @@ pub fn format_timed_line(entry: &Value, label: String) -> String {
 pub fn record_justone_safely(user_id: i64, successes: i64) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_24: Option<Option<Value>> = None;
-        let mut __try_pend_25: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+        let mut __try_ret_25: Option<Option<Value>> = None;
+        let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
             return Some(Some(shared().record_justone(user_id, successes)));
             None
         }));
-        match __try_res_23 {
+        match __try_res_24 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_24 = __r;
+                    __try_ret_25 = __r;
                 } else {
                 }
             }
@@ -1948,27 +1954,27 @@ pub fn record_justone_safely(user_id: i64, successes: i64) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                        let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                             __data_logger().debug(&format!("{}", "justone record failed"));
                             return Some({ None });
                             None
                         }));
-                        match __h_res_26 {
-                            Ok(__hr) => { __try_ret_24 = __hr; }
-                            Err(__hp) => { __try_pend_25 = Some(__hp); }
+                        match __h_res_27 {
+                            Ok(__hr) => { __try_ret_25 = __hr; }
+                            Err(__hp) => { __try_pend_26 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_25 = Some(__payload);
+                        __try_pend_26 = Some(__payload);
                     }
                 } else {
-                    __try_pend_25 = Some(__payload);
+                    __try_pend_26 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_25 {
+        if let Some(__p) = __try_pend_26 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_24 {
+        if let Some(__v) = __try_ret_25 {
             return __v;
         }
     }
@@ -1978,16 +1984,16 @@ pub fn record_justone_safely(user_id: i64, successes: i64) -> Option<Value> {
 pub fn record_ito_safely(user_id: i64, clears: i64, rounds: i64) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_28: Option<Option<Value>> = None;
-        let mut __try_pend_29: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+        let mut __try_ret_29: Option<Option<Value>> = None;
+        let mut __try_pend_30: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
             return Some(Some(shared().record_ito(user_id, clears, rounds)));
             None
         }));
-        match __try_res_27 {
+        match __try_res_28 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_28 = __r;
+                    __try_ret_29 = __r;
                 } else {
                 }
             }
@@ -1995,27 +2001,27 @@ pub fn record_ito_safely(user_id: i64, clears: i64, rounds: i64) -> Option<Value
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_30 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                        let __h_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                             __data_logger().debug(&format!("{}", "ito record failed"));
                             return Some({ None });
                             None
                         }));
-                        match __h_res_30 {
-                            Ok(__hr) => { __try_ret_28 = __hr; }
-                            Err(__hp) => { __try_pend_29 = Some(__hp); }
+                        match __h_res_31 {
+                            Ok(__hr) => { __try_ret_29 = __hr; }
+                            Err(__hp) => { __try_pend_30 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_29 = Some(__payload);
+                        __try_pend_30 = Some(__payload);
                     }
                 } else {
-                    __try_pend_29 = Some(__payload);
+                    __try_pend_30 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_29 {
+        if let Some(__p) = __try_pend_30 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_28 {
+        if let Some(__v) = __try_ret_29 {
             return __v;
         }
     }
@@ -2025,16 +2031,16 @@ pub fn record_ito_safely(user_id: i64, clears: i64, rounds: i64) -> Option<Value
 pub fn record_hanabi_safely(user_id: i64, score: i64) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_32: Option<Option<Value>> = None;
-        let mut __try_pend_33: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+        let mut __try_ret_33: Option<Option<Value>> = None;
+        let mut __try_pend_34: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
             return Some(Some(shared().record_hanabi(user_id, score)));
             None
         }));
-        match __try_res_31 {
+        match __try_res_32 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_32 = __r;
+                    __try_ret_33 = __r;
                 } else {
                 }
             }
@@ -2042,27 +2048,27 @@ pub fn record_hanabi_safely(user_id: i64, score: i64) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_34 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                        let __h_res_35 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                             __data_logger().debug(&format!("{}", "hanabi record failed"));
                             return Some({ None });
                             None
                         }));
-                        match __h_res_34 {
-                            Ok(__hr) => { __try_ret_32 = __hr; }
-                            Err(__hp) => { __try_pend_33 = Some(__hp); }
+                        match __h_res_35 {
+                            Ok(__hr) => { __try_ret_33 = __hr; }
+                            Err(__hp) => { __try_pend_34 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_33 = Some(__payload);
+                        __try_pend_34 = Some(__payload);
                     }
                 } else {
-                    __try_pend_33 = Some(__payload);
+                    __try_pend_34 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_33 {
+        if let Some(__p) = __try_pend_34 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_32 {
+        if let Some(__v) = __try_ret_33 {
             return __v;
         }
     }
@@ -2072,16 +2078,16 @@ pub fn record_hanabi_safely(user_id: i64, score: i64) -> Option<Value> {
 pub fn record_wirecut_safely(user_id: i64, cleared: bool) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_36: Option<Option<Value>> = None;
-        let mut __try_pend_37: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_35 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+        let mut __try_ret_37: Option<Option<Value>> = None;
+        let mut __try_pend_38: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_36 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
             return Some(Some(shared().record_wirecut(user_id, cleared)));
             None
         }));
-        match __try_res_35 {
+        match __try_res_36 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_36 = __r;
+                    __try_ret_37 = __r;
                 } else {
                 }
             }
@@ -2089,27 +2095,27 @@ pub fn record_wirecut_safely(user_id: i64, cleared: bool) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_38 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                        let __h_res_39 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                             __data_logger().debug(&format!("{}", "wirecut record failed"));
                             return Some({ None });
                             None
                         }));
-                        match __h_res_38 {
-                            Ok(__hr) => { __try_ret_36 = __hr; }
-                            Err(__hp) => { __try_pend_37 = Some(__hp); }
+                        match __h_res_39 {
+                            Ok(__hr) => { __try_ret_37 = __hr; }
+                            Err(__hp) => { __try_pend_38 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_37 = Some(__payload);
+                        __try_pend_38 = Some(__payload);
                     }
                 } else {
-                    __try_pend_37 = Some(__payload);
+                    __try_pend_38 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_37 {
+        if let Some(__p) = __try_pend_38 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_36 {
+        if let Some(__v) = __try_ret_37 {
             return __v;
         }
     }
@@ -2119,16 +2125,16 @@ pub fn record_wirecut_safely(user_id: i64, cleared: bool) -> Option<Value> {
 pub fn record_yotsuba_safely(user_id: i64, score: i64) -> Option<Value> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_40: Option<Option<Value>> = None;
-        let mut __try_pend_41: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_39 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+        let mut __try_ret_41: Option<Option<Value>> = None;
+        let mut __try_pend_42: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_40 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
             return Some(Some(shared().record_yotsuba(user_id, score)));
             None
         }));
-        match __try_res_39 {
+        match __try_res_40 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_40 = __r;
+                    __try_ret_41 = __r;
                 } else {
                 }
             }
@@ -2136,27 +2142,27 @@ pub fn record_yotsuba_safely(user_id: i64, score: i64) -> Option<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_42 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                        let __h_res_43 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                             __data_logger().debug(&format!("{}", "yotsuba record failed"));
                             return Some({ None });
                             None
                         }));
-                        match __h_res_42 {
-                            Ok(__hr) => { __try_ret_40 = __hr; }
-                            Err(__hp) => { __try_pend_41 = Some(__hp); }
+                        match __h_res_43 {
+                            Ok(__hr) => { __try_ret_41 = __hr; }
+                            Err(__hp) => { __try_pend_42 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_41 = Some(__payload);
+                        __try_pend_42 = Some(__payload);
                     }
                 } else {
-                    __try_pend_41 = Some(__payload);
+                    __try_pend_42 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_41 {
+        if let Some(__p) = __try_pend_42 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_40 {
+        if let Some(__v) = __try_ret_41 {
             return __v;
         }
     }
@@ -2166,16 +2172,16 @@ pub fn record_yotsuba_safely(user_id: i64, score: i64) -> Option<Value> {
 pub fn record_guess_safely(user_id: String, bet: i64, won: bool, delta: i64) -> Option<HashMap<String, i64>> {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_44: Option<Option<HashMap<String, i64>>> = None;
-        let mut __try_pend_45: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_43 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<HashMap<String, i64>>> {
+        let mut __try_ret_45: Option<Option<HashMap<String, i64>>> = None;
+        let mut __try_pend_46: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_44 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<HashMap<String, i64>>> {
             return Some(Some(shared().record_guess(&(serde_json::to_value(&(user_id)).unwrap()), bet, won, delta)));
             None
         }));
-        match __try_res_43 {
+        match __try_res_44 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_44 = __r;
+                    __try_ret_45 = __r;
                 } else {
                 }
             }
@@ -2183,27 +2189,27 @@ pub fn record_guess_safely(user_id: String, bet: i64, won: bool, delta: i64) -> 
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_46 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<HashMap<String, i64>>> {
+                        let __h_res_47 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<HashMap<String, i64>>> {
                             __data_logger().debug(&format!("{}", "guess record failed"));
                             return Some({ None });
                             None
                         }));
-                        match __h_res_46 {
-                            Ok(__hr) => { __try_ret_44 = __hr; }
-                            Err(__hp) => { __try_pend_45 = Some(__hp); }
+                        match __h_res_47 {
+                            Ok(__hr) => { __try_ret_45 = __hr; }
+                            Err(__hp) => { __try_pend_46 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_45 = Some(__payload);
+                        __try_pend_46 = Some(__payload);
                     }
                 } else {
-                    __try_pend_45 = Some(__payload);
+                    __try_pend_46 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_45 {
+        if let Some(__p) = __try_pend_46 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_44 {
+        if let Some(__v) = __try_ret_45 {
             return __v;
         }
     }

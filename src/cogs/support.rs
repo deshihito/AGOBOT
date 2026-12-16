@@ -704,7 +704,6 @@ pub use crate::core::support::errorhandler::cog::ErrorHandler;
 pub use crate::core::support::emojis::CROCK;
 pub use crate::core::support::globalchat::cog::GlobalChatCog;
 
-pub use crate::core::support::localization::cog::_PATCHED;
 pub use crate::core::support::localization::cog::install_discord_localization;
 pub use crate::core::support::localization::cog::LanguageSelect;
 pub use crate::core::support::localization::cog::LanguageView;

@@ -2,8 +2,8 @@
   "source": "core/support/ngword/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 240,
-  "full": 217,
+  "total": 244,
+  "full": 223,
   "partial": 10,
   "unsupported": [
     {
@@ -23,18 +23,6 @@
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `hits` has unannotated parameter `uid`"
-    },
-    {
-      "src": "core/support/ngword/cog.py:96:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/support/ngword/cog.py:96:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .game attribute is unsupported"
     },
     {
       "src": "core/support/ngword/cog.py:98:8",

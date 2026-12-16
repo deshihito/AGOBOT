@@ -9314,7 +9314,9 @@ impl FakeTextChannel {
         __this.created = Vec::<serde_json::Value>::new();
         __this
     }
-    // UNIMPLEMENTED: return type of `webhooks` cannot be determined uniquely from its return statements (tests/test_luna_ai.py:428:4)
+    pub async fn webhooks(&mut self) -> Vec<Value> {
+        { let __v = ((self._webhooks).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()
+    }
     pub async fn create_webhook(&mut self, kwargs: HashMap<String, Value>) -> FakeWebhook {
         self.created.push(serde_json::to_value(&(kwargs.clone())).unwrap());
         let mut webhook = FakeWebhook::new(serde_json::to_value(&(crate::core::support::server_assist::features::luna_ai::WEBHOOK_NAME)).unwrap(), serde_json::Value::Null);
@@ -10709,7 +10711,7 @@ impl SarashinaTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        luna._sarashina_key_cursor = 0;
+        { let __v = 0; *crate::core::support::server_assist::features::luna_ai::__global__sarashina_key_cursor().lock().unwrap() = __v; }
         FakeSarashinaSession.responses = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         FakeSarashinaSession.captured = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
     }

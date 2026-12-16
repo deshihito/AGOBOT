@@ -6,6 +6,8 @@
 //! EXP 系の名前を差し替えるテスト互換のため、EXP の保存系を呼ぶ
 //! リスナー/タスク (on_message 等) はこのファイルに残している。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1274,6 +1276,11 @@ pub use crate::core::general::translation::TranslationMixin;
 
 pub use crate::core::general::shortcuts::ShortcutsMixin;
 
+pub fn __data_RTA_BOARD_PRESETS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("bump_leaderboard").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("up_leaderboard").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("bump_global_leaderboard").to_string(), (serde_json::Value::Object(vec![(("scope").to_string(), serde_json::to_value(&("global")).unwrap())].into_iter().collect())).clone()), (("up_global_leaderboard").to_string(), (serde_json::Value::Object(vec![(("scope").to_string(), serde_json::to_value(&("global")).unwrap())].into_iter().collect())).clone()), (("bump_slowest").to_string(), (serde_json::Value::Object(vec![(("slowest").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("up_slowest").to_string(), (serde_json::Value::Object(vec![(("slowest").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("bump_global_slowest").to_string(), (serde_json::Value::Object(vec![(("scope").to_string(), serde_json::to_value(&("global")).unwrap()), (("slowest").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("up_global_slowest").to_string(), (serde_json::Value::Object(vec![(("scope").to_string(), serde_json::to_value(&("global")).unwrap()), (("slowest").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone())].into_iter().collect()))
+}
+
 // UNIMPLEMENTED: class RankingsView: inheritance from discord.ui.View is not supported in v1 (core/general/entry.py:106:0)
 
 // UNIMPLEMENTED: class GeneralCog: inheritance from MiqMixin, MiqLineMixin, MemeMixin, FastHtmlMixin, BgCutoutMixin, Story54Mixin, LevelUpMixin, TranslationMixin, ShortcutsMixin, commands.Cog is not supported in v1 (core/general/entry.py:150:0)
@@ -1286,7 +1293,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut SHORTCUT_ROOTS = crate::core::general::action_registry::build_shortcut_roots({ None });
-        let mut RTA_BOARD_PRESETS = serde_json::Value::Object(vec![(("bump_leaderboard").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("up_leaderboard").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("bump_global_leaderboard").to_string(), (serde_json::Value::Object(vec![(("scope").to_string(), serde_json::to_value(&("global")).unwrap())].into_iter().collect())).clone()), (("up_global_leaderboard").to_string(), (serde_json::Value::Object(vec![(("scope").to_string(), serde_json::to_value(&("global")).unwrap())].into_iter().collect())).clone()), (("bump_slowest").to_string(), (serde_json::Value::Object(vec![(("slowest").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("up_slowest").to_string(), (serde_json::Value::Object(vec![(("slowest").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("bump_global_slowest").to_string(), (serde_json::Value::Object(vec![(("scope").to_string(), serde_json::to_value(&("global")).unwrap()), (("slowest").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone()), (("up_global_slowest").to_string(), (serde_json::Value::Object(vec![(("scope").to_string(), serde_json::to_value(&("global")).unwrap()), (("slowest").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone())].into_iter().collect());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

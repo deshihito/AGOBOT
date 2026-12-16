@@ -2,9 +2,9 @@
   "source": "core/support/server_assist/features/luna_ai.py",
   "from": "python",
   "to": "rust",
-  "total": 3760,
+  "total": 3759,
   "full": 3488,
-  "partial": 152,
+  "partial": 155,
   "unsupported": [
     {
       "src": "core/support/server_assist/features/luna_ai.py:45:0",
@@ -29,12 +29,6 @@
       "node": "AsyncWith",
       "rule": null,
       "reason": "statement AsyncWith is not supported in v1"
-    },
-    {
-      "src": "core/support/server_assist/features/luna_ai.py:318:4",
-      "node": "Global",
-      "rule": "py-global",
-      "reason": "global variable has no statically known type/initial value"
     },
     {
       "src": "core/support/server_assist/features/luna_ai.py:364:4",
@@ -571,24 +565,6 @@
       "reason": "variable(s) assigned inside `try`/`except` (new_memory) escape into enclosing scope"
     },
     {
-      "src": "core/support/server_assist/features/luna_ai.py:1530:17",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
-      "src": "core/support/server_assist/features/luna_ai.py:1531:7",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `startswith` has no rule"
-    },
-    {
-      "src": "core/support/server_assist/features/luna_ai.py:1537:65",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
       "src": "core/support/server_assist/features/luna_ai.py:1559:8",
       "node": "AsyncFor",
       "rule": null,
@@ -853,6 +829,12 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/server_assist/features/luna_ai.py:310:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
     },
     {
       "src": "core/support/server_assist/features/luna_ai.py:389:4",

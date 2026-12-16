@@ -4148,14 +4148,25 @@ impl EscrowLedger {
             }
         }
     }
-    pub fn record<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
-        todo!("UNIMPLEMENTED: method `record` has unannotated parameter `channel_id`")
+    pub fn record(&mut self, channel_id: i64, guild_id: i64, wager: i64, user_id: &Value) {
+        if wager <= 0 {
+            return;
+        }
+        let mut entry = (self.data).as_object_mut().unwrap().entry(format!("{}", channel_id)).or_insert(serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(((guild_id) as i64))).unwrap()), (("wager").to_string(), serde_json::to_value(&(((wager) as i64))).unwrap()), (("users").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())).clone();
+        entry["guild_id"] = serde_json::to_value(&(((guild_id) as i64))).unwrap();
+        entry["wager"] = serde_json::to_value(&(((wager) as i64))).unwrap();
+        if __xlate_value_compare("not-in", &serde_json::to_value(&(__xlate_val_to_i64(user_id))).unwrap(), &(entry).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()) {
+            (entry).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone().push(__xlate_val_to_i64(user_id));
+        }
+        self._save();
     }
     pub fn remove_user<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `remove_user` has unannotated parameter `channel_id`")
     }
-    pub fn clear_channel<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `clear_channel` has unannotated parameter `channel_id`")
+    pub fn clear_channel(&mut self, channel_id: i64) {
+        if __xlate_value_compare("is-not", &(self.data).as_object_mut().unwrap().shift_remove(&format!("{}", channel_id)).unwrap_or(serde_json::to_value(&(())).unwrap()), &{ let _ = (()); serde_json::Value::Null }) {
+            self._save();
+        }
     }
     pub fn entries(&mut self) -> HashMap<i64, Value> {
         self.data.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (ch, e) = __comp_item.clone(); if __truthy(&((e).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone())) { Some((__xlate_parse_int(&ch), serde_json::Value::Object(vec![(("guild_id").to_string(), ((e).get("guild_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id"))).clone()).clone()), (("wager").to_string(), ((e).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()).clone()), (("users").to_string(), serde_json::to_value(&({ let __v = ((e).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap())].into_iter().collect()))) } else { None } }).collect::<std::collections::HashMap<_, _>>()
@@ -4164,6 +4175,9 @@ impl EscrowLedger {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct JankenGame {
+    pub channel_id: i64,
+    pub guild_id: i64,
+    pub host_id: i64,
     pub players: Value,
     pub alive: Vec<Value>,
     pub choices: Value,
@@ -4175,9 +4189,9 @@ pub struct JankenGame {
     pub last_reveal: Option<Value>,
 }
 impl JankenGame {
-    pub fn __xlate_placeholder() -> Self { Self { players: serde_json::Value::Null, alive: Vec::new(), choices: serde_json::Value::Null, phase: String::new(), round: 0i64, log: Vec::new(), wager: 0i64, escrow: Vec::new(), last_reveal: None } }
+    pub fn __xlate_placeholder() -> Self { Self { channel_id: 0i64, guild_id: 0i64, host_id: 0i64, players: serde_json::Value::Null, alive: Vec::new(), choices: serde_json::Value::Null, phase: String::new(), round: 0i64, log: Vec::new(), wager: 0i64, escrow: Vec::new(), last_reveal: None } }
     pub fn new(channel_id: i64, guild_id: i64, host_id: i64) -> Self {
-        let mut __this = Self { players: serde_json::Value::Null, alive: Vec::new(), choices: serde_json::Value::Null, phase: String::new(), round: 0i64, log: Vec::new(), wager: 0i64, escrow: Vec::new(), last_reveal: None };
+        let mut __this = Self { channel_id: 0i64, guild_id: 0i64, host_id: 0i64, players: serde_json::Value::Null, alive: Vec::new(), choices: serde_json::Value::Null, phase: String::new(), round: 0i64, log: Vec::new(), wager: 0i64, escrow: Vec::new(), last_reveal: None };
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
@@ -4202,13 +4216,15 @@ impl JankenGame {
 
 pub struct JoinView {
     pub __base: LobbyView,
+    pub cog: Janken,
+    pub game: JankenGame,
 }
 impl JoinView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: LobbyView::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: LobbyView::__xlate_placeholder(), cog: Janken::__xlate_placeholder(), game: JankenGame::__xlate_placeholder() } }
     pub fn new(cog: Janken, game: JankenGame) -> Self {
         let mut __this = Self::__xlate_placeholder();
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/janken/cog.py:173:8)
-        // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/janken/cog.py:173:8)
+        __this.cog = cog.clone();
+        __this.game = game.clone();
         let mut host = (__get(&game.players, game.host_id)).clone();
         __this.__base = LobbyView::new(("じゃんけん 参加者募集").to_string(), host, 1, MAX_PLAYERS, format!("{}{}", format!("{}{}", format!("{} さんが募集中です。\n{}\n", __str_of(&if __truthy(&(host)) { host.get("mention").cloned().unwrap_or(serde_json::Value::Null) } else { serde_json::Value::String(("").to_string()) }), recruit_join_prompt(RECRUIT_SECONDS)), if (game.wager != 0) { format!("勝敗コイン: 1人 {} AGO（勝者へ配分）\n", game.wager) } else { "".to_string() }), "だれも来なければ Bot が相手をします。"), Some(((RECRUIT_SECONDS + 30) as f64)), _janken_join_hook(game), { None });
         __this

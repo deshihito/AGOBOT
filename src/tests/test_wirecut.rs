@@ -4846,11 +4846,11 @@ impl WireCutGameTest {
                 }
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
                 __xlate_assert_eq(__XlatePyVal::Int(((((slot).len() as i64))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
-                if slot[(1) as usize] == "even" {
+                if slot[((1) as i64) as usize] == "even" {
                     __xlate_assert_eq(__xlate_py_binop("%", __XlatePyVal::Int(((actual)) as i128), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-                } else if slot[(1) as usize] == "odd" {
+                } else if slot[((1) as i64) as usize] == "odd" {
                     __xlate_assert_eq(__xlate_py_binop("%", __XlatePyVal::Int(((actual)) as i128), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-                } else if slot[(1) as usize] == "red" {
+                } else if slot[((1) as i64) as usize] == "red" {
                     __xlate_assert_eq(__XlatePyVal::Int(((actual)) as i128), __XlatePyVal::Int(((RED)) as i128), self.__base.long_message, None);
                 } else {
                     todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");

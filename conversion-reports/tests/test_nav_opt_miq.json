@@ -3,9 +3,22 @@
   "from": "python",
   "to": "rust",
   "total": 89,
-  "full": 85,
+  "full": 83,
   "partial": 4,
-  "unsupported": [],
+  "unsupported": [
+    {
+      "src": "tests/test_nav_opt_miq.py:31:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.general.miq.miq_ui` has unresolved symbol(s): MiqSettingsView"
+    },
+    {
+      "src": "tests/test_nav_opt_miq.py:33:15",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `MiqSettingsView` (no rule; not defined in this module)"
+    }
+  ],
   "partial_notes": [
     {
       "src": "tests/test_nav_opt_miq.py:14:24",

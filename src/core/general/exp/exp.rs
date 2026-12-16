@@ -496,7 +496,7 @@ pub fn _merge_exp(dst: &Value, src: &Value) {
                 if { let __in_lhs = k; let __in_t = ("chat_exp".to_string(), "vc_exp".to_string()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
                     du[k] = serde_json::to_value(&(std::cmp::max(_as_int(__get(&du, k), 0), _as_int(v, 0)))).unwrap();
                 } else if { let __in_lhs = k; let __in_t = ("last_chat_grant".to_string(), "vc_last_tick".to_string(), "vc_accum_sec".to_string()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs || __in_t.2.as_str() == __in_lhs } {
-                    du[k] = serde_json::to_value(&((_as_float(__get(&du, k), 0.0)).max(_as_float(v, 0.0)))).unwrap();
+                    du[k] = serde_json::to_value(&(f64::max(((_as_float(__get(&du, k), 0.0)) as f64), ((_as_float(v, 0.0)) as f64)))).unwrap();
                 }
             }
         }
@@ -546,7 +546,7 @@ pub fn _grant_vc_exp(user: &Value, now: f64) -> bool {
         user["vc_last_tick"] = serde_json::to_value(&(now)).unwrap();
         return false;
     }
-    let mut delta = ((0.0).max(now - last)).min(crate::core::general::common::__data_VC_MAX_GAP_SECONDS());
+    let mut delta = f64::min(((f64::max(((0.0) as f64), ((now - last) as f64))) as f64), ((crate::core::general::common::__data_VC_MAX_GAP_SECONDS()) as f64));
     let mut accum = _as_float(__get(&user, "vc_accum_sec"), 0.0) + delta;
     user["vc_last_tick"] = serde_json::to_value(&(now)).unwrap();
     let mut granted = false;

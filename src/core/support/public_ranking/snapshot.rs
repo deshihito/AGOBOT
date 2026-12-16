@@ -1932,10 +1932,10 @@ pub fn build_snapshot(exp_rows: Vec<Value>, coin_rows: Vec<Value>, names: HashMa
 pub async fn collect_snapshot(bot: &Value) -> Value {
     // import asyncio (mapped)
     use crate::core::general::exp::exp::_exp_load;
-    // UNIMPLEMENTED: project import `core.general.exp.exp_board` has unresolved symbol(s): build_rows (core/support/public_ranking/snapshot.py:275:4)
+    use crate::core::general::exp::exp_board::build_rows;
     // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): resolve_display_names (core/support/public_ranking/snapshot.py:276:4)
     let mut exp_data = (_exp_load()).await;
-    let mut exp_rows = build_rows(exp_data, "general", ());
+    let mut exp_rows = build_rows(&(exp_data), "general".to_string(), { None });
     // project import `config` resolved via crate::
     fn _fetch_coins() -> Vec<Value> {
         let mut response = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).select("user_id, balance").order("balance").limit(TOP_N).execute();
@@ -2009,8 +2009,8 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
     }
     let (mut server_boards, mut server_guild_info) = (_collect_server_boards(bot)).await;
     let mut user_ids: Vec<i64> = Vec::<i64>::new();
-    for row in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
-        user_ids.push(_as_int(row.get("user_id")));
+    for row in __xlate_slice_vec(&exp_rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None) {
+        user_ids.push(_as_int(__get(&row, "user_id")));
     }
     for row in coin_rows {
         user_ids.push(_as_int(row.get("user_id")));

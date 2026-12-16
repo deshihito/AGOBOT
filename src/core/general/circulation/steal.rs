@@ -806,8 +806,8 @@ pub fn steal_amount(target_balance: i64, rate_multiplier: f64, cap_multiplier: f
     if balance < TARGET_MIN_BALANCE {
         return 0;
     }
-    let mut amount = (((balance as f64) * STEAL_BALANCE_RATE * (0.0).max(((rate_multiplier) as f64))) as i64);
-    let mut cap = (((STEAL_MAX_AMOUNT as f64) * (0.0).max(((cap_multiplier) as f64))) as i64);
+    let mut amount = (((balance as f64) * STEAL_BALANCE_RATE * f64::max(((0.0) as f64), ((((rate_multiplier) as f64)) as f64))) as i64);
+    let mut cap = (((STEAL_MAX_AMOUNT as f64) * f64::max(((0.0) as f64), ((((cap_multiplier) as f64)) as f64))) as i64);
     std::cmp::max(1, std::cmp::min(amount, cap))
 }
 

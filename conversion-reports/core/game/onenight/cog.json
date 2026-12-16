@@ -2,8 +2,8 @@
   "source": "core/game/onenight/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 82,
-  "full": 57,
+  "total": 86,
+  "full": 63,
   "partial": 8,
   "unsupported": [
     {
@@ -47,18 +47,6 @@
       "node": "Class",
       "rule": "py-class-data",
       "reason": "inheritance from discord.ui.Select is not supported in v1"
-    },
-    {
-      "src": "core/game/onenight/cog.py:94:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/game/onenight/cog.py:94:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .runtime attribute is unsupported"
     },
     {
       "src": "core/game/onenight/cog.py:96:8",

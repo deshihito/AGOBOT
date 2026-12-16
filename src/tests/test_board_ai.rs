@@ -5002,8 +5002,8 @@ impl ShogiMoveFlowTest {
         cog._update_board_msg = __XlateMock::new("AsyncMock");
         let mut session = ShogiSession::new(serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), "cpu".to_string(), 5);
         session.phase = "playing".to_string();
-        let mut source = session.game.get_selectable_pieces()[(0) as usize];
-        let mut destination = session.game._generate_moves(todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"))[(0) as usize];
+        let mut source = session.game.get_selectable_pieces()[((0) as i64) as usize];
+        let mut destination = session.game._generate_moves(todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"))[((0) as i64) as usize];
         let mut labels = vec![("A".to_string(), source), ("B".to_string(), destination)];
         #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {
@@ -5253,10 +5253,10 @@ impl ShogiPageTurnTest {
         let (_, mut kwargs) = cog._update_board_msg.call_args;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let (mut page_labels, _, _) = paginate_labels(labels, 1);
-        let (mut label, mut dest) = page_labels[(0) as usize];
+        let (mut label, mut dest) = page_labels[((0) as i64) as usize];
         (cog.handle_select(interaction, session, labels, label, 1)).await;
         __xlate_assert_true(__XlatePyVal::Bool((session.acted)), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_from_json(&((((session.game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((dest[(0) as usize])) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((dest[(1) as usize])) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("type").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Repr(format!("{:?}", (PieceType::ROOK)), "PieceType".to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&((((session.game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((dest[((0) as i64) as usize])) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((dest[((1) as i64) as usize])) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("type").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Repr(format!("{:?}", (PieceType::ROOK)), "PieceType".to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&((session.game).as_ref().and_then(|__v| __v.get("hands")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Repr(format!("{:?}", (Color::SENTE)), "Color".to_string())), __XlatePyVal::Repr(format!("{:?}", (PieceType::ROOK)), "PieceType".to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
     }
 }

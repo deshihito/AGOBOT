@@ -6466,7 +6466,7 @@ impl GameHubTest {
     pub async fn open_hub(&mut self) -> crate::tests::game_fakes::FakeMessage {
         let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         ((self.hub).as_ref().and_then(|__v| __v.get("game")).cloned().unwrap_or(serde_json::Value::Null).callback(self.hub, inter)).await;
-        let mut sent = inter.followup.sent[(0) as usize];
+        let mut sent = inter.followup.sent[((0) as i64) as usize];
         let mut panel = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { sent.view.panel } else { sent.view };
         FakeMessage::new(serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, panel.embed(), { let _ = (()); serde_json::Value::Null }, panel)
     }
@@ -6530,7 +6530,7 @@ impl GameHubTest {
                 __xlate_assert_eq(__XlatePyVal::List((labels).iter().map(|__pyv_18| __xlate_py_from_json((__pyv_18))).collect()), __xlate_py_binop("+", __xlate_py_binop("+", __xlate_py_binop("+", __xlate_py_binop("+", __XlatePyVal::List(vec![__XlatePyVal::Str(("ルール").to_string()), __XlatePyVal::Str(("募集する").to_string())]), if __xlate_py_truthy(&({ let __pyb_30 = __XlatePyVal::Bool({ let __pyc_26 = __XlatePyVal::Str((game_id).to_string()); let __pyc_29 = __XlatePyVal::Set((crate::core::game::hub::cog::__data_RANKED_GAMES()).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect()); __xlate_py_compare("in", &__pyc_26, &__pyc_29) }); if __xlate_py_truthy(&__pyb_30) { __pyb_30 } else { __XlatePyVal::Bool((crate::core::game::hub::party_ranking::is_ranked(game_id.to_string()))) } })) { __XlatePyVal::List(vec![__XlatePyVal::Str(("ランキング").to_string())]) } else { __XlatePyVal::List(vec![]) }), if __xlate_py_truthy(&(__XlatePyVal::Bool({ let __pyc_31 = __XlatePyVal::Str((game_id).to_string()); let __pyc_32 = __XlatePyVal::Str(("jinrou").to_string()); __xlate_py_compare("==", &__pyc_31, &__pyc_32) }))) { __XlatePyVal::List(vec![__XlatePyVal::Str(("レート").to_string())]) } else { __XlatePyVal::List(vec![]) }), if __xlate_py_truthy(&(__XlatePyVal::Bool({ let __pyc_33 = __XlatePyVal::Str((game_id).to_string()); let __pyc_34 = __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("jinrou").to_string()), __XlatePyVal::Str(("uno").to_string())]); __xlate_py_compare("in", &__pyc_33, &__pyc_34) }))) { __XlatePyVal::List(vec![__XlatePyVal::Str(("ゲームを終了").to_string())]) } else { __XlatePyVal::List(vec![]) }), __XlatePyVal::List(vec![__XlatePyVal::Str(("戻る").to_string())])), self.__base.long_message, None);
                 let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
                 (press(message.view, "rules", inter)).await;
-                let mut rules = inter.response.sent[(0) as usize];
+                let mut rules = inter.response.sent[((0) as i64) as usize];
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
                 embed_size_ok(self, rules.embed);
@@ -6627,7 +6627,7 @@ impl GameHubTest {
         let mut message = (self.open_detail("jinrou")).await;
         let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(message.view, "recruit", inter)).await;
-        let mut sent = inter.response.sent[(0) as usize];
+        let mut sent = inter.response.sent[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut g = ((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)).get(((self.channel.id)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
         __xlate_assert_true(__xlate_py_from_json(&(g.get("is_running").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);

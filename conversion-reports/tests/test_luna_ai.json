@@ -2,9 +2,9 @@
   "source": "tests/test_luna_ai.py",
   "from": "python",
   "to": "rust",
-  "total": 4001,
-  "full": 3716,
-  "partial": 170,
+  "total": 4004,
+  "full": 3718,
+  "partial": 172,
   "unsupported": [
     {
       "src": "tests/test_luna_ai.py:103:15",
@@ -53,12 +53,6 @@
       "node": "With",
       "rule": "py-with",
       "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-    },
-    {
-      "src": "tests/test_luna_ai.py:428:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `webhooks` cannot be determined uniquely from its return statements"
     },
     {
       "src": "tests/test_luna_ai.py:449:8",
@@ -1045,6 +1039,12 @@
       "node": "Class",
       "rule": "py-class-data",
       "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/test_luna_ai.py:428:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `webhooks` inferred as `Vec<Value>`"
     },
     {
       "src": "tests/test_luna_ai.py:431:4",

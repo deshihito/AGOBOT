@@ -3,9 +3,15 @@
   "from": "python",
   "to": "rust",
   "total": 437,
-  "full": 424,
+  "full": 423,
   "partial": 12,
   "unsupported": [
+    {
+      "src": "tests/test_minesweeper.py:7:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard"
+    },
     {
       "src": "tests/test_minesweeper.py:73:16",
       "node": "Call",

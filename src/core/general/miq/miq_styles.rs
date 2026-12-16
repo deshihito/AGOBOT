@@ -2563,9 +2563,9 @@ pub fn render_miq_gif(avatar_bytes: Option<Vec<u8>>, text: String, name: String,
         let mut small = frames.iter().map(|f| (*f).resize((width, height), Image.LANCZOS)).collect::<Vec<_>>();
         let mut buf = __XlateBytesIO::new(Vec::new());
         if ((small).len() as i64) == 1 {
-            small[(0) as usize].save(buf, "GIF");
+            small[((0) as i64) as usize].save(buf, "GIF");
         } else {
-            small[(0) as usize].save(buf, "GIF");
+            small[((0) as i64) as usize].save(buf, "GIF");
         }
         data = buf.getvalue();
         if ((data).len() as i64) <= max_bytes {

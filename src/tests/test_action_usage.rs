@@ -6125,7 +6125,7 @@ impl PanelHistorySelectTest {
         let mut panel = GeneralPanel::new((), (), false, (), specs, ());
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        let mut options = panel.children[(0) as usize].options;
+        let mut options = panel.children[((0) as i64) as usize].options;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__XlatePyVal::Bool((options.into_iter().all(|o| o.label.startswith("⭐ ")))), self.__base.long_message, None);
     }

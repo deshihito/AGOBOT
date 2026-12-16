@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 406,
-  "full": 357,
-  "partial": 31,
+  "full": 356,
+  "partial": 32,
   "unsupported": [
     {
       "src": "tests/test_memory_footprint.py:27:0",

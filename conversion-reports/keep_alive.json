@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 764,
-  "full": 644,
-  "partial": 62,
+  "full": 641,
+  "partial": 66,
   "unsupported": [
     {
       "src": "keep_alive.py:22:0",
@@ -65,12 +65,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `get_data` has no rule"
-    },
-    {
-      "src": "keep_alive.py:159:4",
-      "node": "Global",
-      "rule": "py-global",
-      "reason": "global variable has no statically known type/initial value"
     },
     {
       "src": "keep_alive.py:178:8",
@@ -519,10 +513,22 @@
       "reason": "dict literal lowered to HashMap"
     },
     {
+      "src": "keep_alive.py:46:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
       "src": "keep_alive.py:51:0",
       "node": "AnnAssign",
       "rule": "module-data-static",
       "reason": "module-level data `_HLS_CACHE_TTL_SECONDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "keep_alive.py:54:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
     },
     {
       "src": "keep_alive.py:128:0",

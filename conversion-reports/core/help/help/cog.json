@@ -2,8 +2,8 @@
   "source": "core/help/help/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 1060,
-  "full": 1000,
+  "total": 1064,
+  "full": 1006,
   "partial": 24,
   "unsupported": [
     {
@@ -89,18 +89,6 @@
       "node": "Class",
       "rule": "py-class-data",
       "reason": "inheritance from discord.ui.View is not supported in v1"
-    },
-    {
-      "src": "core/help/help/cog.py:408:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .catalog attribute is unsupported"
-    },
-    {
-      "src": "core/help/help/cog.py:408:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .entry attribute is unsupported"
     },
     {
       "src": "core/help/help/cog.py:414:4",

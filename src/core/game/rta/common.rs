@@ -21,8 +21,6 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2282,8 +2280,8 @@ pub fn __data_EVENT_TYPE_CHOICES() -> &'static Vec<__XlateChoice> {
 
 pub const SERVICE_LABELS: &[(&str, &str)] = &[("bump", "bump"), ("up", "up"), ("vote", "鯖ちゃんねる"), ("takasumi", "TakasumiBOT"), ("dicoall", "Dicoall"), ("dcafe", "Discord Cafe"), ("sharkbot", "SharkBot"), ("dsio", "DiscordServers.io"), ("discom", "DISCOM")];
 
-pub fn __data_RTA_SERVICE_TYPES() -> &'static Vec<Value> {
-    static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
+pub fn __data_RTA_SERVICE_TYPES() -> &'static Vec<(&str, &str)> {
+    static DATA: std::sync::OnceLock<Vec<(&str, &str)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| (SERVICE_LABELS).iter().cloned().collect::<Vec<_>>())
 }
 

@@ -1566,7 +1566,7 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
     let mut sub = format!("{} 〜 {}（検知のあった {} 日の平均）", profile.window_start.isoformat(), profile.window_end.isoformat(), profile.days);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut max_avg = if !(profile.averages).is_empty() { profile.averages.iter().cloned().reduce(|__a: f64, __b: f64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) } else { 0.0 };
-    let mut y_max = (max_avg * 1.15).max(0.5);
+    let mut y_max = f64::max(((max_avg * 1.15) as f64), ((0.5) as f64));
     for frac in { let __t = ((0.0, 0.5, 1.0)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
         let mut y = (base_y as f64) - (plot_h as f64) * frac;
         (draw).line(&vec![((margin_left), ((y) as i64)), ((width - margin_right), ((y) as i64))], { let __pilcol_1 = _GRID; __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2]) });

@@ -6322,6 +6322,8 @@ impl FakeResponse {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeQuery {
+    pub db: Option<Value>,
+    pub table: Option<Value>,
     pub filters: Value,
     pub orders: Vec<Value>,
     pub limit_n: Option<i64>,
@@ -6330,11 +6332,11 @@ pub struct FakeQuery {
     pub payload: Option<Value>,
 }
 impl FakeQuery {
-    pub fn __xlate_placeholder() -> Self { Self { filters: serde_json::Value::Null, orders: Vec::new(), limit_n: None, range_span: None, op: String::new(), payload: None } }
+    pub fn __xlate_placeholder() -> Self { Self { db: None, table: None, filters: serde_json::Value::Null, orders: Vec::new(), limit_n: None, range_span: None, op: String::new(), payload: None } }
     pub fn new(db: Value, table: Value) -> Self {
-        let mut __this = Self { filters: serde_json::Value::Null, orders: Vec::new(), limit_n: None, range_span: None, op: String::new(), payload: None };
-        __this.db = db.clone();
-        __this.table = table.clone();
+        let mut __this = Self { db: None, table: None, filters: serde_json::Value::Null, orders: Vec::new(), limit_n: None, range_span: None, op: String::new(), payload: None };
+        __this.db = Some(db);
+        __this.table = Some(table);
         __this.filters = serde_json::Value::Object(vec![].into_iter().collect());
         __this.orders = Vec::<serde_json::Value>::new();
         __this.limit_n = None;
@@ -6374,14 +6376,17 @@ impl FakeQuery {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRpcCall {
+    pub db: Option<Value>,
+    pub name: Option<Value>,
+    pub params: Option<Value>,
 }
 impl FakeRpcCall {
-    pub fn __xlate_placeholder() -> Self { Self {  } }
+    pub fn __xlate_placeholder() -> Self { Self { db: None, name: None, params: None } }
     pub fn new(db: Value, name: Value, params: Value) -> Self {
-        let mut __this = Self {  };
-        __this.db = db.clone();
-        __this.name = name.clone();
-        __this.params = params.clone();
+        let mut __this = Self { db: None, name: None, params: None };
+        __this.db = Some(db);
+        __this.name = Some(name);
+        __this.params = Some(params);
         __this
     }
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:83:4)

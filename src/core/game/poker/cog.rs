@@ -903,6 +903,14 @@ fn __truthy(v: &serde_json::Value) -> bool {
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2639,7 +2647,7 @@ impl BettingRound {
         let mut __this = Self { order: None, stacks: None, contributions: None, folded: std::collections::HashSet::new(), current_bet: None, raises: 0i64, _acted: None, _next: None };
         __this.order = Some(serde_json::to_value(&(({ let __v = (order); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this.stacks = Some(stacks);
-        __this.contributions = Some(serde_json::to_value(&(__this.order.into_iter().map(|uid| (uid, 0)).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        __this.contributions = Some(serde_json::to_value(&(({ let __v = ((__this.order).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|uid| (uid, 0)).collect::<std::collections::HashMap<_, _>>()))).unwrap());
         __this.folded = std::collections::HashSet::new();
         __this.current_bet = Some(serde_json::to_value(&(0)).unwrap());
         __this.raises = 0;
@@ -2647,27 +2655,32 @@ impl BettingRound {
         __this._next = Some(serde_json::to_value(&(0)).unwrap());
         __this
     }
-    // UNIMPLEMENTED: return type of `live` cannot be determined uniquely from its return statements (core/game/poker/cog.py:169:4)
+    pub fn live(&mut self) -> Vec<Value> {
+        { let __v = ((self.order).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|uid| !self.folded.contains(&uid)).map(|uid| uid).collect::<Vec<_>>()
+    }
     pub fn to_call<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `to_call` has unannotated parameter `uid`")
     }
-    pub fn _needs_action<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_needs_action` has unannotated parameter `uid`")
+    pub fn _needs_action(&mut self, uid: &Value) -> bool {
+        if (self.folded.contains(&uid) || __xlate_value_compare("<=", &((self.stacks).as_ref().expect("NoneType is not subscriptable")).get((uid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone(), &serde_json::to_value(&(0)).unwrap())) {
+            return false;
+        }
+        (__xlate_value_compare("not-in", &(uid).clone(), &(self._acted).unwrap_or(serde_json::Value::Null)) || __xlate_value_compare("<", &((self.contributions).as_ref().expect("NoneType is not subscriptable")).get((uid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", uid))).clone(), &(self.current_bet).unwrap_or(serde_json::Value::Null)))
     }
     pub fn is_complete(&mut self) -> bool {
         let mut live = self.live();
         if ((live).len() as i64) <= 1 {
             return true;
         }
-        live.into_iter().all(|uid| !(self._needs_action(uid)))
+        live.iter().all(|uid| !(self._needs_action(&((*uid)))))
     }
     pub fn current_player(&mut self) -> Option<Value> {
         if ((self.live()).len() as i64) <= 1 {
             return { None };
         }
-        for n in 0..((self.order).len() as i64) {
-            let mut uid = ((self.order).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &__xlate_value_binop("+", &(self._next).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(n)).unwrap()), &serde_json::to_value(&(((self.order).len() as i64))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &__xlate_value_binop("+", &(self._next).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(n)).unwrap()), &serde_json::to_value(&(((self.order).len() as i64))).unwrap())))).clone();
-            if self._needs_action(uid) {
+        for n in 0..__len((self.order).as_ref().expect("object of type 'NoneType' has no len()")) {
+            let mut uid = ((self.order).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &__xlate_value_binop("+", &(self._next).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(n)).unwrap()), &serde_json::to_value(&(__len((self.order).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &__xlate_value_binop("+", &(self._next).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(n)).unwrap()), &serde_json::to_value(&(__len((self.order).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())))).clone();
+            if self._needs_action(&(uid)) {
                 return Some(uid);
             }
         }
@@ -2815,6 +2828,9 @@ impl ChipCustodyStore {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct PokerTable {
+    pub channel_id: Option<Value>,
+    pub guild_id: Option<Value>,
+    pub host_id: Option<Value>,
     pub players: Value,
     pub stacks: Value,
     pub hands: Value,
@@ -2829,12 +2845,12 @@ pub struct PokerTable {
     pub phase: String,
 }
 impl PokerTable {
-    pub fn __xlate_placeholder() -> Self { Self { players: serde_json::Value::Null, stacks: serde_json::Value::Null, hands: serde_json::Value::Null, deck: Vec::new(), submitted: std::collections::HashSet::new(), leaving: std::collections::HashSet::new(), ready: std::collections::HashSet::new(), start_requested: false, close_requested: false, pending_action: None, hands_played: 0i64, phase: String::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, stacks: serde_json::Value::Null, hands: serde_json::Value::Null, deck: Vec::new(), submitted: std::collections::HashSet::new(), leaving: std::collections::HashSet::new(), ready: std::collections::HashSet::new(), start_requested: false, close_requested: false, pending_action: None, hands_played: 0i64, phase: String::new() } }
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value) -> Self {
-        let mut __this = Self { players: serde_json::Value::Null, stacks: serde_json::Value::Null, hands: serde_json::Value::Null, deck: Vec::new(), submitted: std::collections::HashSet::new(), leaving: std::collections::HashSet::new(), ready: std::collections::HashSet::new(), start_requested: false, close_requested: false, pending_action: None, hands_played: 0i64, phase: String::new() };
-        __this.channel_id = channel_id.clone();
-        __this.guild_id = guild_id.clone();
-        __this.host_id = host_id.clone();
+        let mut __this = Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, stacks: serde_json::Value::Null, hands: serde_json::Value::Null, deck: Vec::new(), submitted: std::collections::HashSet::new(), leaving: std::collections::HashSet::new(), ready: std::collections::HashSet::new(), start_requested: false, close_requested: false, pending_action: None, hands_played: 0i64, phase: String::new() };
+        __this.channel_id = Some(channel_id);
+        __this.guild_id = Some(guild_id);
+        __this.host_id = Some(host_id);
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.stacks = serde_json::Value::Object(vec![].into_iter().collect());
         __this.hands = serde_json::Value::Object(vec![].into_iter().collect());
@@ -2874,11 +2890,13 @@ pub fn _round_signature(r: BettingRound) -> (Option<Value>, Option<Value>, i64, 
 #[derive(Clone)]
 pub struct Poker {
     pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub games: Value,
     pub custody: ChipCustodyStore,
     pub _refunded: bool,
 }
 impl Poker {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("Poker".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![serde_json::Value::String("on_ready".to_string())])); serde_json::Value::Object(__m) }), custody: ChipCustodyStore::__xlate_placeholder(), _refunded: false } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("Poker".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![serde_json::Value::String("on_ready".to_string())])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), games: serde_json::Value::Null, custody: ChipCustodyStore::__xlate_placeholder(), _refunded: false } }
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
@@ -2890,7 +2908,9 @@ impl Poker {
     pub fn __xlate_cog_meta(&self) -> serde_json::Value { self.__base.meta.clone() }
     pub fn get_qualified_name(&self) -> String { "Poker".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
-    // UNIMPLEMENTED: return type of `_wallet` cannot be determined uniquely from its return statements (core/game/poker/cog.py:572:4)
+    pub fn _wallet(&self) -> Option<Value> {
+        if hasattr(self.bot, "get_cog") { self.bot.get_cog_meta("WalletCog") } else { { let _ = (()); None } }
+    }
     // UNIMPLEMENTED: function `_record_history` has unannotated parameter(s): sender_id, receiver_id, amount, reason (core/game/poker/cog.py:575:4)
     pub async fn buy_in(&self, mut t: PokerTable, user: __XlateNamespace, amount: i64) -> (bool, Option<String>) {
         let mut blocked = crate::core::game::hub::prison::block_message(__str_of(&user.get_attr("id")), { None }, { None });
@@ -2916,7 +2936,7 @@ impl Poker {
         if wallet.is_none() {
             return (false, Some("コイン機能が読み込まれていません。".to_string()));
         }
-        let mut result = (wallet._change_balance(__str_of(&user.get_attr("id")), -amount)).await;
+        let mut result = (wallet.clone().unwrap()._change_balance(__str_of(&user.get_attr("id")), -amount)).await;
         if result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
             return (false, Some(format!("残高が不足しています（{} AGO 必要です）。", __xlate_pyformat_i64(amount, ","))));
         }
@@ -2928,30 +2948,7 @@ impl Poker {
         self.custody.set(t.channel_id, user.get_attr("id"), &((t.stacks).get((user.get_attr("id")).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", user.get_attr("id")))).clone()));
         (true, Some(format!("{} チップをバイインしました（残りスタック {}）。", __xlate_pyformat_i64(amount, ","), __xlate_pyformat_value(&(t.stacks).get((user.get_attr("id")).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", user.get_attr("id")))).clone(), ","))))
     }
-    pub async fn cash_out(&self, mut t: PokerTable, uid: &Value) -> bool {
-        if (crate::core::game::hub::prison::block_message(__str_of(&uid), { None }, { None })).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            return false;
-        }
-        let mut amount = __get_or(&t.stacks, uid, serde_json::to_value(&(0)).unwrap());
-        if __xlate_value_compare("<=", &amount, &serde_json::to_value(&(0)).unwrap()) {
-            (t.stacks).as_object_mut().unwrap().shift_remove(&uid).unwrap_or(serde_json::to_value(&(())).unwrap());
-            self.custody.set(t.channel_id, uid, &(serde_json::to_value(&(0)).unwrap()));
-            return true;
-        }
-        let mut wallet = self._wallet();
-        if wallet.is_none() {
-            return false;
-        }
-        let mut result = (wallet._change_balance(__str_of(&uid), amount)).await;
-        if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
-            __data_logger().critical(&format!("poker: 精算に失敗しました。台帳に残し再起動時に返金します user={} amount={}", __str_of(&(uid)), __str_of(&(amount))));
-            return false;
-        }
-        (self._record_history(POKER_HOUSE_ID, __str_of(&uid), amount, "poker_cashout")).await;
-        { let __vk_16 = uid; let __vv_17 = serde_json::to_value(&(0)).unwrap(); match &__vk_16 { serde_json::Value::String(__ks) => t.stacks[__ks.as_str()] = __vv_17, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { t.stacks[__ki as usize] = __vv_17; } else { t.stacks[__kn.to_string().as_str()] = __vv_17; }, __other => { t.stacks[__other.to_string().as_str()] = __vv_17; } } }
-        self.custody.set(t.channel_id, uid, &(serde_json::to_value(&(0)).unwrap()));
-        true
-    }
+    // UNIMPLEMENTED: function `cash_out` has unannotated parameter(s): t, uid (core/game/poker/cog.py:615:4)
     pub async fn _refund_orphaned(&mut self) {
         if self._refunded {
             return;
@@ -2961,7 +2958,7 @@ impl Poker {
             return;
         }
         let mut entries = self.custody.entries();
-        let mut live = self.games.into_iter().collect::<std::collections::HashSet<_>>();
+        let mut live = { let __v = (self.games); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
         self._refunded = true;
         for (channel_id, users) in entries.iter() {
             if live.contains(&channel_id) {
@@ -2970,24 +2967,24 @@ impl Poker {
             for (uid, amount) in users.iter() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_20: Option<()> = None;
-                    let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
-                    let mut __try_jump_18: u8 = 0;
-                    let __try_res_19 = __xlate_catch_future((async || -> Option<()> {
-                        let mut result = (wallet._change_balance(format!("{}", uid), amount)).await;
+                    let mut __try_ret_18: Option<()> = None;
+                    let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_16: u8 = 0;
+                    let __try_res_17 = __xlate_catch_future((async || -> Option<()> {
+                        let mut result = (wallet.clone().unwrap()._change_balance(format!("{}", uid), amount)).await;
                         if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                             __data_logger().critical(&format!("poker: 未精算チップの返金に失敗しました。手動対応が必要です user={} amount={}", uid, amount));
-                            { __try_jump_18 = 2; return None; }
+                            { __try_jump_16 = 2; return None; }
                         }
                         (self._record_history(POKER_HOUSE_ID, format!("{}", uid), amount, "poker_chips_refund")).await;
                         self.custody.set(channel_id, uid, &(serde_json::to_value(&(0)).unwrap()));
                         __data_logger().info(&format!("poker: 未精算チップを返金しました user={} amount={}", uid, amount));
                         None
                     })()).await;
-                    match __try_res_19 {
+                    match __try_res_17 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_20 = __r;
+                                __try_ret_18 = __r;
                             } else {
                             }
                         }
@@ -2995,29 +2992,29 @@ impl Poker {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         __data_logger().exception(&format!("poker: 未精算チップの返金で例外 user={}", uid));
                                         None
                                     }));
-                                    match __h_res_22 {
-                                        Ok(__hr) => { __try_ret_20 = __hr; }
-                                        Err(__hp) => { __try_pend_21 = Some(__hp); }
+                                    match __h_res_20 {
+                                        Ok(__hr) => { __try_ret_18 = __hr; }
+                                        Err(__hp) => { __try_pend_19 = Some(__hp); }
                                     }
                                 } else {
-                                    __try_pend_21 = Some(__payload);
+                                    __try_pend_19 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_21 = Some(__payload);
+                                __try_pend_19 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_21 {
+                    if let Some(__p) = __try_pend_19 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_20 {
+                    if let Some(__v) = __try_ret_18 {
                         return;
                     }
-                    if __try_jump_18 == 1 { break; } else if __try_jump_18 == 2 { continue; }
+                    if __try_jump_16 == 1 { break; } else if __try_jump_16 == 2 { continue; }
                 }
             }
         }

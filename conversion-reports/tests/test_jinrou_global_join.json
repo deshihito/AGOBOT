@@ -2,27 +2,15 @@
   "source": "tests/test_jinrou_global_join.py",
   "from": "python",
   "to": "rust",
-  "total": 333,
-  "full": 303,
-  "partial": 21,
+  "total": 378,
+  "full": 343,
+  "partial": 28,
   "unsupported": [
     {
-      "src": "tests/test_jinrou_global_join.py:24:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `interaction` has unannotated parameter(s): chan"
-    },
-    {
-      "src": "tests/test_jinrou_global_join.py:41:4",
-      "node": "Function",
-      "rule": "py-stdlib-unittest",
-      "reason": "method `press` has unannotated parameter `chan`"
-    },
-    {
-      "src": "tests/test_jinrou_global_join.py:54:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
+      "src": "tests/test_jinrou_global_join.py:46:18",
+      "node": "MethodCall",
+      "rule": "py-discord-ui",
+      "reason": "discord UI method callback has no rule"
     },
     {
       "src": "tests/test_jinrou_global_join.py:73:14",
@@ -99,10 +87,52 @@
       "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
     },
     {
+      "src": "tests/test_jinrou_global_join.py:24:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `interaction` inferred from same-module call sites/defaults: uid: i64, chan: Chan"
+    },
+    {
+      "src": "tests/test_jinrou_global_join.py:24:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `interaction` inferred as `(__XlateNamespace, Vec<String>)`"
+    },
+    {
+      "src": "tests/test_jinrou_global_join.py:29:11",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_jinrou_global_join.py:29:38",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_jinrou_global_join.py:30:42",
+      "node": "Call",
+      "rule": "py-import-types",
+      "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
       "src": "tests/test_jinrou_global_join.py:39:19",
       "node": "Call",
       "rule": "py-import-types",
       "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": "tests/test_jinrou_global_join.py:41:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `press` inferred from same-module call sites/defaults: uid: i64, chan: Chan"
+    },
+    {
+      "src": "tests/test_jinrou_global_join.py:41:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `press` inferred as `Vec<String>`"
     },
     {
       "src": "tests/test_jinrou_global_join.py:52:25",

@@ -1980,7 +1980,7 @@ impl DeepAIClient {
                     let mut __try_ret_10: Option<(i64, Value)> = None;
                     let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                        wait_s = (__xlate_val_to_f64(&wait)).min(30.0);
+                        wait_s = f64::min(((__xlate_val_to_f64(&wait)) as f64), ((30.0) as f64));
                         None
                     }));
                     match __try_res_9 {

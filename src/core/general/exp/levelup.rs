@@ -2192,7 +2192,7 @@ pub fn levelup_xp_info(chat_exp: i64, vc_exp: i64) -> (f64, i64, i64) {
     if vneed > 0 {
         frac += __truediv((vcur as f64), (vneed as f64));
     }
-    ((1.0).min(__truediv(frac, 2.0)), std::cmp::max(0, cneed - ccur), std::cmp::max(0, vneed - vcur))
+    (f64::min(((1.0) as f64), ((__truediv(frac, 2.0)) as f64)), std::cmp::max(0, cneed - ccur), std::cmp::max(0, vneed - vcur))
 }
 
 pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: i64, after: i64, seed: i64, bot_avatar_bytes: Option<Vec<u8>>, theme: String, xp_progress: Option<f64>, xp_remain_chat: Option<i64>, xp_remain_vc: Option<i64>) -> Vec<u8> {
@@ -2340,7 +2340,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     if xp_progress.is_some() {
-        let mut prog = (1.0).min((0.0).max(((xp_progress.unwrap()) as f64)));
+        let mut prog = f64::min(((1.0) as f64), ((f64::max(((0.0) as f64), ((((xp_progress.unwrap()) as f64)) as f64))) as f64));
         let mut label: String = String::new();
         if (xp_remain_chat.is_some() && xp_remain_vc.is_some()) {
             label = format!("次のレベルまで あと {} EXP（チャット {} / VC {}）", __xlate_pyformat_i64(xp_remain_chat.unwrap() + xp_remain_vc.unwrap(), ","), __xlate_pyformat_i64(xp_remain_chat.unwrap(), ","), __xlate_pyformat_i64(xp_remain_vc.unwrap(), ","));

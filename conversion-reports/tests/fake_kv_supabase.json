@@ -2,9 +2,9 @@
   "source": "tests/fake_kv_supabase.py",
   "from": "python",
   "to": "rust",
-  "total": 268,
-  "full": 240,
-  "partial": 12,
+  "total": 326,
+  "full": 284,
+  "partial": 29,
   "unsupported": [
     {
       "src": "tests/fake_kv_supabase.py:26:4",
@@ -29,18 +29,6 @@
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `range` has unannotated parameter `start`"
-    },
-    {
-      "src": "tests/fake_kv_supabase.py:47:4",
-      "node": "Function",
-      "rule": "py-class-data",
-      "reason": "method `_match` has unannotated parameter `row`"
-    },
-    {
-      "src": "tests/fake_kv_supabase.py:67:21",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `dict` (no rule; not defined in this module)"
     },
     {
       "src": "tests/fake_kv_supabase.py:69:24",
@@ -95,12 +83,6 @@
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `table` has unannotated parameter `name`"
-    },
-    {
-      "src": "tests/fake_kv_supabase.py:113:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `value` cannot be determined uniquely from its return statements"
     }
   ],
   "partial_notes": [
@@ -133,6 +115,24 @@
       "node": "Function",
       "rule": "return-type-inference",
       "reason": "return type of `delete` inferred as `_Query`"
+    },
+    {
+      "src": "tests/fake_kv_supabase.py:47:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_match` inferred from same-module call sites/defaults: row: Value"
+    },
+    {
+      "src": "tests/fake_kv_supabase.py:47:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_match` inferred as `bool`"
+    },
+    {
+      "src": "tests/fake_kv_supabase.py:50:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
     },
     {
       "src": "tests/fake_kv_supabase.py:58:4",
@@ -169,6 +169,24 @@
       "node": "Class",
       "rule": "py-class-data",
       "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+    },
+    {
+      "src": "tests/fake_kv_supabase.py:113:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `value` inferred from same-module call sites/defaults: namespace: String, key: String"
+    },
+    {
+      "src": "tests/fake_kv_supabase.py:113:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `value` inferred as `Option<Value>`"
+    },
+    {
+      "src": "tests/fake_kv_supabase.py:114:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
     },
     {
       "src": "tests/fake_kv_supabase.py:120:0",

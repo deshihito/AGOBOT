@@ -158,13 +158,21 @@ pub const MODEL: &str = "gpt-6-luna";
 
 pub const BATCH_SIZE: i64 = 80;
 
-pub const schema: &[(&str, &str)] = &[("type", "json_schema"), ("json_schema", &[("name", "translations"), ("strict", true), ("schema", &[("type", "object"), ("additionalProperties", false), ("properties", &[("translations", &[("type", "array"), ("items", &[("type", "object"), ("additionalProperties", false), ("properties", &[("id", &[("type", "integer")]), ("en", &[("type", "string")])]), ("required", &["id", "en"])])])]), ("required", &["translations"])])])];
+pub fn __data_schema() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("json_schema")).unwrap()), (("json_schema").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("translations")).unwrap()), (("strict").to_string(), serde_json::to_value(&(true)).unwrap()), (("schema").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("object")).unwrap()), (("additionalProperties").to_string(), serde_json::to_value(&(false)).unwrap()), (("properties").to_string(), (serde_json::Value::Object(vec![(("translations").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("array")).unwrap()), (("items").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("object")).unwrap()), (("additionalProperties").to_string(), serde_json::to_value(&(false)).unwrap()), (("properties").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap())].into_iter().collect())).clone()), (("en").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("required").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("id").to_string()), serde_json::Value::String(("en").to_string())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("required").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("translations").to_string())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect()))
+}
 
 // UNIMPLEMENTED: function `translate` has unannotated parameter(s): batch (scripts/translate_l10n_catalog.py:43:0)
 
+pub fn __global_merged() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
+}
+
 pub fn __data_catalog() -> &'static HashMap<Value, Value> {
     static DATA: std::sync::OnceLock<HashMap<Value, Value>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| { let __v = (items); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|item| ((item).get("text").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text"))).clone(), (merged).get(((item).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (item).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()))).clone())).collect::<std::collections::HashMap<_, _>>())
+    DATA.get_or_init(|| { let __v = (items); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|item| ((item).get("text").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text"))).clone(), (__global_merged().lock().unwrap().clone()).get(((item).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (item).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()))).clone())).collect::<std::collections::HashMap<_, _>>())
 }
 
 pub fn main() {
@@ -176,7 +184,6 @@ pub fn main() {
             item["id"] = serde_json::to_value(&(index)).unwrap();
         }
         let mut batches = { let __start = 0; let __stop = __len(&items); let __step = BATCH_SIZE; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().map(|i| __xlate_slice_value(&items, Some((*i) as i64), Some((*i) + BATCH_SIZE as i64), None)).collect::<Vec<_>>();
-        let mut merged = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: `with` context manager is unsupported (scripts/translate_l10n_catalog.py:79:0)
         { let __s = &format!("{}{}", serde_json::to_string(&__data_catalog()).unwrap(), "\n"); std::fs::write(&__data_OUTPUT(), __s).unwrap(); __s.chars().count() as i64 };
         println!("wrote {} translations to {}", ((__data_catalog()).len() as i64), __data_OUTPUT().display());
