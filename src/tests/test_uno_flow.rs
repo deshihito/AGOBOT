@@ -5270,7 +5270,7 @@ impl UnoFlowTest {
     }
     pub async fn select(&mut self, game: crate::core::game::uno::cog::UnoGame, member: crate::tests::game_fakes::FakeMember, value: String) -> crate::tests::game_fakes::FakeInteraction {
         let mut view = game.active_view;
-        let mut select = view.walk_children().into_iter().filter(|s| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && s.options.into_iter().any(|o| (*o).value == value))).map(|s| s).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut select = view.walk_children().into_iter().filter(|s| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && s.options.into_iter().any(|o| o.value == value))).map(|s| s).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut inter = FakeInteraction::new(member, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (choose(select, value, inter)).await;
         inter
@@ -5382,7 +5382,7 @@ impl UnoFlowTest {
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((selects.into_iter().map(|s| { let __cmp_28 = ((s.options).len() as i64); (1 <= __cmp_28) && (__cmp_28 <= 25) })).collect::<Vec<_>>()).iter().map(|__pyv_29| __XlatePyVal::Bool(*(__pyv_29))).collect())]), self.__base.long_message, None);
         let mut values = { let mut __out: Vec<_> = Vec::new(); for s in selects.into_iter() { for o in s.options.into_iter() { __out.push(o.value); }} __out };
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::Int(((((values).len() as i64))) as i128), __XlatePyVal::Int(((((values.into_iter().copied().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((((values).len() as i64))) as i128), __XlatePyVal::Int(((((values.into_iter().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
         let mut rows = view.walk_children().into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
         __xlate_assert_cmp(__XlatePyVal::Int(((((rows).len() as i64))) as i128), __XlatePyVal::Int(((5)) as i128), "less_equal", self.__base.long_message, None);
     }

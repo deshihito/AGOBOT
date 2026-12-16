@@ -1972,7 +1972,7 @@ impl GameLoopMixin {
                 let mut display_r = _get_display_role(game, p_id, false);
                 roles_for_display.push(display_r.clone());
             }
-            roles_list = roles_for_display.iter().copied().collect::<std::collections::HashSet<_>>().join(" / ");
+            roles_list = roles_for_display.iter().cloned().collect::<std::collections::HashSet<_>>().join(" / ");
         }
         let mut role_check_view = RoleCheckView(game, self);
         role_check_view.__base.set_content(Some("ゲーム開始".to_string()), Some(format!("{}{}\n今回の役職内訳: {}\n下のボタンで自分の役職確認を行ってください。", SUCCESS, mentions, roles_list)));

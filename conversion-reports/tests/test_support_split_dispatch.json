@@ -2,8 +2,8 @@
   "source": "tests/test_support_split_dispatch.py",
   "from": "python",
   "to": "rust",
-  "total": 790,
-  "full": 675,
+  "total": 791,
+  "full": 676,
   "partial": 88,
   "unsupported": [
     {

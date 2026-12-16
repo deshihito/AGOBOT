@@ -161,11 +161,11 @@ pub fn data_path(filename: String) -> PathBuf {
 }
 
 pub fn asset_path(parts: Vec<String>) -> PathBuf {
-    __data_ASSETS_DIR().join(&todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"))
+    { let mut __p = (__data_ASSETS_DIR()).to_path_buf(); for __part in parts.iter().cloned() { __p = __p.join(__part); } __p }
 }
 
 pub fn shared_asset_path(parts: Vec<String>) -> PathBuf {
-    __data_SHARED_ASSETS_DIR().join(&todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"))
+    { let mut __p = (__data_SHARED_ASSETS_DIR()).to_path_buf(); for __part in parts.iter().cloned() { __p = __p.join(__part); } __p }
 }
 
 pub fn font_path(filename: String) -> PathBuf {

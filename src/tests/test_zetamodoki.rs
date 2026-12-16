@@ -4854,7 +4854,7 @@ impl ZetaModokiDeepAITests {
         __xlate_assert_eq(__XlatePyVal::Int(((((sent).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__XlatePyVal::Bool((webhook.calls.into_iter().all(|call| (*call)["wait"]))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((webhook.calls.into_iter().all(|call| call["wait"]))), self.__base.long_message, None);
         webhook.calls.clear();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_zetamodoki.py:134:8)
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((webhook.calls.into_iter().map(|call| !call.contains(&"view"))).collect::<Vec<_>>()).iter().map(|__pyv_18| __XlatePyVal::Bool(*(__pyv_18))).collect())]), self.__base.long_message, None);

@@ -2675,7 +2675,7 @@ pub const MONEY_ACCENT: (i64, i64, i64) = (217, 164, 32);
 
 pub fn __data_CATEGORIES() -> &'static Vec<(String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (("home".to_string(), "概要".to_string()), ("market".to_string(), "市場（交換）".to_string()), ("items".to_string(), "アイテム".to_string()), ("craft".to_string(), "合成・工房（生産）".to_string()), ("play".to_string(), "あそぶ".to_string()), ("more".to_string(), "その他".to_string())))
+    DATA.get_or_init(|| vec![("home".to_string(), "概要".to_string()), ("market".to_string(), "市場（交換）".to_string()), ("items".to_string(), "アイテム".to_string()), ("craft".to_string(), "合成・工房（生産）".to_string()), ("play".to_string(), "あそぶ".to_string()), ("more".to_string(), "その他".to_string())])
 }
 
 pub fn __data_CATEGORY_LABELS() -> &'static HashMap<String, String> {

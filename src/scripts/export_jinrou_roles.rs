@@ -1351,7 +1351,7 @@ pub fn load_help_roles(path: &PathBuf) -> Vec<Value> {
 
 pub fn load_use_slug(path: &PathBuf) -> bool {
     for node in ast.parse(std::fs::read_to_string(path).unwrap()).body {
-        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && node.targets.into_iter().any(|t| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && (*t).id == "ROLE_URL_USE_SLUG"))) {
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && node.targets.into_iter().any(|t| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && t.id == "ROLE_URL_USE_SLUG"))) {
             return ast.literal_eval(node.value);
         }
     }

@@ -271,7 +271,7 @@ pub fn validate_custom_fields(mut name: String, mut persona: String, mut situati
         return ({ None }, Some("キャラクター名は32文字以内にしてください。".to_string()));
     }
     let mut lowered = name.to_lowercase();
-    if { let __t = (_FORBIDDEN_NAME_WORDS); vec![__t.0.clone(), __t.1.clone()].into_iter() }.any(|word| lowered.contains((*word))) {
+    if { let __t = (_FORBIDDEN_NAME_WORDS); vec![__t.0.clone(), __t.1.clone()].into_iter() }.any(|word| lowered.contains(word)) {
         return ({ None }, Some("キャラクター名に「discord」「clyde」は使用できません（Discordの制限）。".to_string()));
     }
     if !(!(persona).is_empty()) {

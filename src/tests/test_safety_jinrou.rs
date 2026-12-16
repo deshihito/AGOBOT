@@ -8898,7 +8898,7 @@ impl SetupRolesTest {
         let mut values = { let mut __out: Vec<_> = Vec::new(); for s in exc_selects.into_iter() { for opt in s.options.into_iter() { __out.push(opt.value); }} __out };
         __xlate_assert_eq(__XlatePyVal::Int(((((crate::core::game::jinrou::views::SetupView::__classvar_ALL_ROLES()).len() as i64))) as i128), __XlatePyVal::Int(((26)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::Int(((((values).len() as i64))) as i128), __XlatePyVal::Int(((((values.into_iter().copied().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((((values).len() as i64))) as i128), __XlatePyVal::Int(((((values.into_iter().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_yandere_selectable_via_second_exclude_select(&mut self) {
@@ -9098,7 +9098,7 @@ impl AssignRolesSystemRandomTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_safety_jinrou.py:322:8)
         __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(game.roles))), __XlatePyVal::Set((self.players.iter().map(|p| ((*p).id).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_37| match (__pyv_37) { Some(__pyv_38) => __xlate_py_from_json((__pyv_38)), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_builtin("all", vec![__xlate_py_method(__xlate_py_from_json(&(game.roles)), "values", vec![])]), self.__base.long_message, None);
-        let mut wolves = game.roles.as_object().unwrap().values().filter(|r| __xlate_value_compare("in", &(r).clone(), &serde_json::to_value(&(("人狼".to_string(), "デカ狼".to_string()))).unwrap())).map(|r| r).collect::<Vec<_>>();
+        let mut wolves = game.roles.as_object().unwrap().values().filter(|r| __xlate_value_compare("in", &((**r)).clone(), &serde_json::to_value(&(("人狼".to_string(), "デカ狼".to_string()))).unwrap())).map(|r| ((*r)).clone()).collect::<Vec<_>>();
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((wolves).iter().map(|__pyv_41| __xlate_py_from_json((__pyv_41))).collect())]), __XlatePyVal::Int(((1)) as i128), "greater_equal", self.__base.long_message, None);
     }
 }

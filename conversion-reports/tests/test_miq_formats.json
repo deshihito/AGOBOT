@@ -2,8 +2,8 @@
   "source": "tests/test_miq_formats.py",
   "from": "python",
   "to": "rust",
-  "total": 3297,
-  "full": 3065,
+  "total": 3299,
+  "full": 3067,
   "partial": 127,
   "unsupported": [
     {

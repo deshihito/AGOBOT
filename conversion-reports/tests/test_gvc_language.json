@@ -2,8 +2,8 @@
   "source": "tests/test_gvc_language.py",
   "from": "python",
   "to": "rust",
-  "total": 341,
-  "full": 299,
+  "total": 340,
+  "full": 298,
   "partial": 31,
   "unsupported": [
     {

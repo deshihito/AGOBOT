@@ -7536,7 +7536,7 @@ impl GameStartNoticeSourceTest {
         for (rel, markers) in GameStartNoticeSourceTest::__classvar_START_FILES().as_object().unwrap().iter() {
             let mut lines = __xlate_splitlines(&std::fs::read_to_string(&ROOT.join(rel)).unwrap());
             for (lineno, line) in lines.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
-                if { let __v = (markers); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|marker| __xlate_value_compare("in", &(*marker), &serde_json::to_value(&(line)).unwrap())) {
+                if { let __v = (markers); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|marker| __xlate_value_compare("in", &marker, &serde_json::to_value(&(line)).unwrap())) {
                     let mut window = __xlate_slice_vec(&lines, Some(lineno - 1 as i64), Some(lineno + 1 as i64), None).join("\n");
                     __xlate_assert_not_in(__XlatePyVal::Str(("ephemeral=True").to_string()), __XlatePyVal::Str((window).to_string()), self.__base.long_message, Some(format!("{}", format!("{}:{} の開始通知が ephemeral のままです", rel, lineno))));
                 }

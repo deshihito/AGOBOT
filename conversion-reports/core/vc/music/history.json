@@ -2,8 +2,8 @@
   "source": "core/vc/music/history.py",
   "from": "python",
   "to": "rust",
-  "total": 365,
-  "full": 333,
+  "total": 362,
+  "full": 330,
   "partial": 22,
   "unsupported": [
     {

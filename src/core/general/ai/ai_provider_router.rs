@@ -2309,7 +2309,7 @@ pub fn supported_reasoning_efforts(provider: String, model: String) -> Vec<Strin
     }
     let mut model_id = { let __s = &model.to_lowercase(); __s.strip_prefix(&"free/").unwrap_or(__s).to_string() };
     let mut supported_families = ("deepseek-".to_string(), "deepseek/".to_string(), "gemini-".to_string(), "gemini/".to_string(), "claude-".to_string(), "claude/".to_string(), "gpt-".to_string(), "gpt/".to_string(), "glm-".to_string(), "glm/".to_string(), "grok-".to_string());
-    if model_id.starts_with(&supported_families) {
+    if { let __s: &str = AsRef::<str>::as_ref(&(model_id)); let __t = &(supported_families); __s.starts_with(AsRef::<str>::as_ref(&__t.0)) || __s.starts_with(AsRef::<str>::as_ref(&__t.1)) || __s.starts_with(AsRef::<str>::as_ref(&__t.2)) || __s.starts_with(AsRef::<str>::as_ref(&__t.3)) || __s.starts_with(AsRef::<str>::as_ref(&__t.4)) || __s.starts_with(AsRef::<str>::as_ref(&__t.5)) || __s.starts_with(AsRef::<str>::as_ref(&__t.6)) || __s.starts_with(AsRef::<str>::as_ref(&__t.7)) || __s.starts_with(AsRef::<str>::as_ref(&__t.8)) || __s.starts_with(AsRef::<str>::as_ref(&__t.9)) || __s.starts_with(AsRef::<str>::as_ref(&__t.10)) } {
         return vec!["low".to_string(), "medium".to_string(), "high".to_string()];
     }
     Vec::<String>::new()
@@ -2320,7 +2320,7 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
     if name.as_str() == "apinex" {
         let mut model_id = { let __s = &model.to_lowercase(); __s.strip_prefix(&"free/").unwrap_or(__s).to_string() };
         let mut documented = ("gemini-3.8-flash".to_string(), "gemini-3.1-pro".to_string(), "claude-sonnet-5.5".to_string(), "claude-opus-5.5".to_string(), "gpt-5.6-luna".to_string(), "gpt-5.6-sol".to_string(), "gpt-6-luna".to_string(), "gpt-6-astra".to_string());
-        return { let __t = (documented); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone()].into_iter() }.any(|candidate| (model_id == (*candidate) || model_id.starts_with(&format!("{}{}", (*candidate), "-"))));
+        return { let __t = (documented); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone()].into_iter() }.any(|candidate| (model_id == candidate || model_id.starts_with(&format!("{}{}", candidate, "-"))));
     }
     if !((metadata).as_ref().map_or(false, |__v| (__v.is_object()))) {
         return false;
@@ -2328,7 +2328,7 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
     let mut chat = { let __v = (match &(metadata) { Some(__xlate_dict) => __get(&__xlate_dict, "chat_capabilities"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
     let mut upstream = { let __v = (match &(metadata) { Some(__xlate_dict) => __get(&__xlate_dict, "upstream_metadata"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
     let mut modality_values = (match &(metadata) { Some(__xlate_dict) => __get(&__xlate_dict, "input_modalities"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }, match &(metadata) { Some(__xlate_dict) => __get(&__xlate_dict, "modalities"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }, if (chat.is_object()) { Some((__get(&chat, "input_modalities")).clone()) } else { { let _ = (()); None } }, if (upstream.is_object()) { Some((__get(&upstream, "input_modalities")).clone()) } else { { let _ = (()); None } });
-    modality_values.into_iter().any(|values| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && (*values).into_iter().any(|value| std::collections::HashSet::from(["image".to_string(), "images".to_string(), "vision".to_string()]).contains(&format!("{}", (*value)).to_lowercase()))))
+    modality_values.into_iter().any(|values| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && values.into_iter().any(|value| std::collections::HashSet::from(["image".to_string(), "images".to_string(), "vision".to_string()]).contains(&format!("{}", value).to_lowercase()))))
 }
 
 pub async fn chat_with_model(provider: String, model: String, messages: Vec<Value>, max_tokens: i64, mut reasoning_effort: Option<String>) -> Answer {

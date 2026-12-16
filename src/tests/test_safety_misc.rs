@@ -7864,7 +7864,7 @@ impl AIToolsRiskTest {
     pub fn test_candidates_exclude_message_shortcut_blocked(&mut self) {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
-        let mut candidates = registry.all().iter().filter(|spec| ((**spec).surfaces.contains(&"aitools") && (**spec).risk.as_str() != "blocked" && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&(**spec).id))).map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>();
+        let mut candidates = registry.all().iter().filter(|spec| ((**spec).surfaces.contains("aitools") && (**spec).risk.as_str() != "blocked" && !crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&(**spec).id))).map(|spec| ((*spec).id).clone()).collect::<std::collections::HashSet<_>>();
         for action_id in crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().iter().cloned() {
             __xlate_assert_not_in(__XlatePyVal::Str((action_id).to_string()), __XlatePyVal::Set((candidates).iter().map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string())).collect()), self.__base.long_message, None);
         }

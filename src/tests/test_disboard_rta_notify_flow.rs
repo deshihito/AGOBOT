@@ -8125,7 +8125,7 @@ impl FakeTable {
         if self._action.as_str() == "upsert" {
             let mut keys = { let __v = (self._on_conflict).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }.split(",").into_iter().filter(|k| k.strip()).map(|k| k.strip()).collect::<Vec<_>>();
             for row in { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-                if (keys && keys.into_iter().all(|k| __str_of(&__get(&row, (*k))) == __str_of(&match &(self._values) { Some(__xlate_dict) => __get(&__xlate_dict, (*k)), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }))) {
+                if (keys && keys.into_iter().all(|k| __str_of(&__get(&row, k)) == __str_of(&match &(self._values) { Some(__xlate_dict) => __get(&__xlate_dict, k), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }))) {
                     if !(self._ignore) {
                         { let __src = serde_json::to_value(&(self._values)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (row).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
                     }

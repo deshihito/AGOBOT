@@ -1439,7 +1439,7 @@ impl JustOneSession {
         if (!(!(hint).is_empty()) || self.hints.contains_key(&user_id)) {
             return false;
         }
-        if hint.chars().map(|__c| __c.to_string()).any(|ch| (!(*ch).is_empty() && (*ch).chars().all(|__c| __c.is_whitespace()))) {
+        if hint.chars().map(|__c| __c.to_string()).any(|ch| (!ch.is_empty() && ch.chars().all(|__c| __c.is_whitespace()))) {
             return false;
         }
         self.hints.insert(user_id, hint);

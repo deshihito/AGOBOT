@@ -8002,7 +8002,7 @@ impl RegistryTest {
             let mut spec = registry.by_id(action_id);
             __xlate_assert_eq(__XlatePyVal::Str((spec.genre).to_string()), __XlatePyVal::Str(("trade_craft").to_string()), self.__base.long_message, Some(format!("{}", action_id)));
             __xlate_assert_eq(__XlatePyVal::Str((spec.risk).to_string()), __XlatePyVal::Str(("blocked").to_string()), self.__base.long_message, Some(format!("{}", action_id)));
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_112| __XlatePyVal::Str((__pyv_112).to_string())).collect()), self.__base.long_message, Some(format!("{}", action_id)));
         }
     }
 }

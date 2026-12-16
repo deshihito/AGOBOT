@@ -1861,7 +1861,7 @@ impl YotsubaGame {
         if (((cleaned).len() as i64) != 4 || cleaned.iter().any(|h| !(!((*h)).is_empty()))) {
             return false;
         }
-        if cleaned.iter().any(|h| (*h).chars().map(|__c| __c.to_string()).any(|ch| (!(*ch).is_empty() && (*ch).chars().all(|__c| __c.is_whitespace())))) {
+        if cleaned.iter().any(|h| (*h).chars().map(|__c| __c.to_string()).any(|ch| (!ch.is_empty() && ch.chars().all(|__c| __c.is_whitespace())))) {
             return false;
         }
         self.hints.insert(user_id, cleaned);

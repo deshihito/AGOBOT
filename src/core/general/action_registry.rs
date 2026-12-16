@@ -1370,6 +1370,26 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -1696,7 +1716,7 @@ impl ParamSpec {
             __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: 未知の型 {}", __xlate_repr_str(&self.name), __xlate_repr_str(&self.r#type))));
         }
         let mut values = if self.choices { self.choices.into_iter().filter_map(|__comp_item| { let (_label, value) = __comp_item.clone(); Some(value) }).collect::<Vec<_>>() } else { vec![] };
-        if ((values).len() as i64) != ((values.into_iter().copied().collect::<std::collections::HashSet<_>>()).len() as i64) {
+        if ((values).len() as i64) != ((values.into_iter().collect::<std::collections::HashSet<_>>()).len() as i64) {
             __xlate_raise("ValueError", format!("{}", format!("ParamSpec {}: choices の値が重複しています", __xlate_repr_str(&self.name))));
         }
         if (self.r#type.as_str() == "choice" && !(self.choices)) {
@@ -1733,8 +1753,10 @@ pub struct ActionSpec {
     pub genre: String,
     pub genre_label: String,
     pub description: String,
+    pub params: Vec<ParamSpec>,
     pub permission: Option<String>,
     pub risk: String,
+    pub surfaces: HashSet<String>,
     pub executor: String,
 }
 impl std::fmt::Display for ActionSpec {
@@ -1754,22 +1776,24 @@ impl std::fmt::Display for ActionSpec {
         write!(__f, ", ")?;
         write!(__f, "description='{}'", self.description.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ", ")?;
+        write!(__f, "params={:?}", self.params)?;
+        write!(__f, ", ")?;
         write!(__f, "permission={:?}", self.permission)?;
         write!(__f, ", ")?;
         write!(__f, "risk='{}'", self.risk.replace('\\', "\\\\").replace('\'', "\\'"))?;
+        write!(__f, ", ")?;
+        write!(__f, "surfaces={:?}", self.surfaces)?;
         write!(__f, ", ")?;
         write!(__f, "executor='{}'", self.executor.replace('\\', "\\\\").replace('\'', "\\'"))?;
         write!(__f, ")")
     }
 }
 impl ActionSpec {
-    pub fn __xlate_placeholder() -> Self { Self { id: String::new(), root: String::new(), value: String::new(), label: String::new(), genre: String::new(), genre_label: String::new(), description: String::new(), permission: None, risk: String::new(), executor: String::new() } }
-    pub fn new(id: String, root: String, value: String, label: String, genre: String, genre_label: String, description: String, permission: Option<String>, risk: String, executor: String) -> Self {
-        Self { id, root, value, label, genre, genre_label, description, permission, risk, executor }
+    pub fn __xlate_placeholder() -> Self { Self { id: String::new(), root: String::new(), value: String::new(), label: String::new(), genre: String::new(), genre_label: String::new(), description: String::new(), params: Vec::new(), permission: None, risk: String::new(), surfaces: std::collections::HashSet::new(), executor: String::new() } }
+    pub fn new(id: String, root: String, value: String, label: String, genre: String, genre_label: String, description: String, params: Vec<ParamSpec>, permission: Option<String>, risk: String, surfaces: HashSet<String>, executor: String) -> Self {
+        Self { id, root, value, label, genre, genre_label, description, params, permission, risk, surfaces, executor }
     }
     // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:222:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:223:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/action_registry.py:226:4)
     pub fn __post_init__(&self) {
         if self.id != format!("{}:{}", self.root, self.value) {
             __xlate_raise("ValueError", format!("{}", format!("ActionSpec: id {} が root:value と一致しません", __xlate_repr_str(&self.id))));
@@ -1777,15 +1801,15 @@ impl ActionSpec {
         if !__data_RISK_LEVELS().contains(&self.risk) {
             __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: 未知の risk {}", __xlate_repr_str(&self.id), __xlate_repr_str(&self.risk))));
         }
-        let mut unknown = self.surfaces.into_iter().copied().collect::<std::collections::HashSet<_>>() - __data_SURFACE_NAMES();
-        if unknown {
-            __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: 未知の surfaces {}", __xlate_repr_str(&self.id), { let mut __v = unknown.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v })));
+        let mut unknown = (self.surfaces.iter().cloned().collect::<std::collections::HashSet<_>>()).difference(&(__data_SURFACE_NAMES())).cloned().collect::<std::collections::HashSet<_>>();
+        if !(unknown).is_empty() {
+            __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: 未知の surfaces {}", __xlate_repr_str(&self.id), { let mut __v = unknown.iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v })));
         }
-        if !(self.surfaces) {
+        if !(!(self.surfaces).is_empty()) {
             __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: surfaces が空です", __xlate_repr_str(&self.id))));
         }
-        let mut names = self.params.into_iter().map(|param| param.name).collect::<Vec<_>>();
-        if ((names).len() as i64) != ((names.into_iter().copied().collect::<std::collections::HashSet<_>>()).len() as i64) {
+        let mut names = self.params.iter().map(|param| ((*param).name).clone()).collect::<Vec<_>>();
+        if ((names).len() as i64) != ((names.iter().cloned().collect::<std::collections::HashSet<_>>()).len() as i64) {
             __xlate_raise("ValueError", format!("{}", format!("ActionSpec {}: params の名前が重複しています", __xlate_repr_str(&self.id))));
         }
     }
@@ -1885,27 +1909,74 @@ pub fn validate_params(spec: ActionSpec, params: Option<Value>) -> Value {
     if !(({ let __v = &(params.clone().unwrap()); (__v.is_object()) })) {
         __xlate_raise("ValueError", format!("{}", "params は辞書で指定してください。"));
     }
-    let mut by_name = spec.params.into_iter().map(|param| (param.name, param)).collect::<std::collections::HashMap<_, _>>();
+    let mut by_name = spec.params.iter().map(|param| (((*param).name).clone(), (*param))).collect::<std::collections::HashMap<_, _>>();
     let mut cleaned: Value = serde_json::Value::Object(vec![].into_iter().collect());
     for (name, value) in params.clone().unwrap().as_object().unwrap().iter() {
-        let mut param = by_name.get(name);
+        let mut param = by_name.get(name).cloned();
         if param.is_none() {
             __xlate_raise("ValueError", format!("{}", format!("{}: 未知のパラメータです: {}", spec.label, name)));
         }
-        cleaned[name] = serde_json::to_value(&(_validate_param_value(param, value))).unwrap();
+        cleaned[name] = serde_json::to_value(&(_validate_param_value(param.clone().unwrap(), value))).unwrap();
     }
     cleaned
 }
 
-// UNIMPLEMENTED: function `_validate_param_value` has unannotated parameter(s): param (core/general/action_registry.py:318:0)
+pub fn _validate_param_value(param: ParamSpec, value: &Value) -> Value {
+    let mut label = { let __v = (param.label).clone(); if !(__v).is_empty() { __v } else { param.name } };
+    if param.r#type.as_str() == "bool" {
+        if !((value.is_boolean())) {
+            __xlate_raise("ValueError", format!("{}", format!("{}: オン/オフで指定してください。", label)));
+        }
+        return serde_json::to_value(&(value.as_bool().unwrap())).unwrap();
+    }
+    if param.r#type.as_str() == "int" {
+        if ((value.is_boolean()) || !(((value.is_boolean() || value.is_i64() || value.is_u64())))) {
+            __xlate_raise("ValueError", format!("{}", format!("{}: 整数で指定してください。", label)));
+        }
+        _check_param_range(param, (({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) as f64));
+        return serde_json::to_value(&({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap();
+    }
+    if std::collections::HashSet::from(["number".to_string(), "duration".to_string()]).contains(&param.r#type) {
+        if ((value.is_boolean()) || !(((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64()))) {
+            __xlate_raise("ValueError", format!("{}", format!("{}: 数値で指定してください。", label)));
+        }
+        _check_param_range(param, value);
+        return serde_json::to_value(&(__xlate_val_to_f64(value))).unwrap();
+    }
+    if param.r#type.as_str() == "choice" {
+        let mut values = param.choices.into_iter().filter_map(|__comp_item| { let (_choice_label, choice_value) = __comp_item.clone(); Some(choice_value) }).collect::<Vec<_>>();
+        if !values.contains(&value) {
+            __xlate_raise("ValueError", format!("{}", format!("{}: 選択肢の中から指定してください。", label)));
+        }
+        return (value).clone();
+    }
+    if param.r#type.as_str() == "text" {
+        if !((value.is_string())) {
+            __xlate_raise("ValueError", format!("{}", format!("{}: 文字列で指定してください。", label)));
+        }
+        return serde_json::to_value(&(value.as_str().unwrap().to_string())).unwrap();
+    }
+    if ((value.is_boolean()) || !(((value.is_boolean() || value.is_i64() || value.is_u64())))) {
+        __xlate_raise("ValueError", format!("{}", format!("{}: ID（整数）で指定してください。", label)));
+    }
+    serde_json::to_value(&({ let __v = &(value); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap()
+}
 
-// UNIMPLEMENTED: function `_check_param_range` has unannotated parameter(s): param (core/general/action_registry.py:349:0)
+pub fn _check_param_range(param: ParamSpec, value: f64) {
+    let mut label = { let __v = (param.label).clone(); if !(__v).is_empty() { __v } else { param.name } };
+    if (param.min_value.is_some() && __xlate_value_compare("<", &serde_json::to_value(&(value)).unwrap(), &serde_json::to_value(&(param.min_value)).unwrap())) {
+        __xlate_raise("ValueError", format!("{}", format!("{}: {} 以上で指定してください。", label, param.min_value)));
+    }
+    if (param.max_value.is_some() && __xlate_value_compare(">", &serde_json::to_value(&(value)).unwrap(), &serde_json::to_value(&(param.max_value)).unwrap())) {
+        __xlate_raise("ValueError", format!("{}", format!("{}: {} 以下で指定してください。", label, param.max_value)));
+    }
+}
 
 pub fn make_action(root: String, value: String, label: String, genre: String, genre_label: String, mut kwargs: HashMap<String, Value>) -> ActionSpec {
     let mut action_id = format!("{}:{}", root, value);
     if __data_AI_BLOCKED_IDS().contains(&action_id) {
         kwargs.entry("risk".to_string()).or_insert(serde_json::Value::String(("blocked").to_string())).clone();
-        let mut surfaces = { let __v = (kwargs.get("surfaces").cloned().unwrap_or(serde_json::to_value(&(__data_ALL_SURFACES())).unwrap())); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.cloned().collect::<std::collections::HashSet<_>>();
+        let mut surfaces = { let __v = (kwargs.get("surfaces").cloned().unwrap_or(serde_json::to_value(&(__data_ALL_SURFACES())).unwrap())); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
         { surfaces.remove("aitools"); };
         kwargs.insert("surfaces".to_string(), serde_json::to_value(&(surfaces.iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap());
     } else if __data_AI_CONFIRM_IDS().contains(&action_id) {
@@ -1980,7 +2051,7 @@ pub fn build_general_actions(general_actions: &Value, general_genres: &Value) ->
 
 pub fn __data_VC_SHORTCUT_ACTIONS() -> &'static Vec<(String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (("VC参加".to_string(), "join".to_string()), ("VC退出".to_string(), "leave".to_string()), ("VC状態".to_string(), "status".to_string()), ("音楽操作パネル".to_string(), "music_panel".to_string()), ("ラジオ".to_string(), "radio_panel".to_string()), ("プレイリスト管理".to_string(), "music_playlist".to_string()), ("立体音響設定".to_string(), "music_spatial".to_string()), ("自動再生・再生履歴管理".to_string(), "music_autoplay".to_string()), ("キュー表示".to_string(), "music_queue".to_string()), ("楽曲検索・追加".to_string(), "music_search".to_string()), ("音声ファイルID一覧".to_string(), "music_files".to_string()), ("グロチャ自動接続設定".to_string(), "gvc_auto_connect".to_string()), ("録音開始".to_string(), "record_start".to_string()), ("録音停止".to_string(), "record_stop".to_string()), ("やまびこ開始".to_string(), "echo_start".to_string()), ("やまびこ停止".to_string(), "echo_stop".to_string()), ("文字起こし開始".to_string(), "transcribe_start".to_string()), ("文字起こし停止".to_string(), "transcribe_stop".to_string()), ("カラオケ開始".to_string(), "karaoke_start".to_string()), ("カラオケ停止".to_string(), "karaoke_stop".to_string()), ("ランダム通話開始".to_string(), "match_start".to_string()), ("ランダム通話終了".to_string(), "match_stop".to_string()), ("グローバルVC開始".to_string(), "global_start".to_string()), ("グローバルVC終了".to_string(), "global_stop".to_string()), ("録音状態".to_string(), "record_status".to_string()), ("録音音程解析".to_string(), "record_pitch".to_string()), ("やまびこ状態".to_string(), "echo_status".to_string()), ("カラオケ採点".to_string(), "karaoke_score".to_string()), ("ボイスチェンジャー開始".to_string(), "changer_start".to_string()), ("ボイスチェンジャー停止".to_string(), "changer_stop".to_string()), ("ボイスチェンジャー状態".to_string(), "changer_status".to_string()), ("グローバルVCルーム一覧".to_string(), "gvc_room_list".to_string()), ("メンバー確認".to_string(), "gvc_members".to_string()), ("グロチャ接続解除".to_string(), "gvc_chat_disconnect".to_string()), ("グローバルVC言語設定".to_string(), "gvc_lang_setting".to_string()), ("読み上げ停止".to_string(), "tts_stop".to_string()), ("音声トリガー一覧・削除".to_string(), "trigger_panel".to_string()), ("グローバルVCルーム作成".to_string(), "gvc_room_create".to_string()), ("グローバルVC常設ルームテーマ変更".to_string(), "gvc_room_theme".to_string()), ("グローバルVCルーム情報".to_string(), "gvc_room_info".to_string()), ("グローバルVCルーム削除".to_string(), "gvc_room_delete".to_string()), ("グロチャ接続".to_string(), "gvc_chat_connect".to_string()), ("読み上げ開始".to_string(), "tts_start".to_string()), (("読み上げ: 1回だけ読む").to_string(), "tts_say".to_string()), ("読み上げ設定".to_string(), "tts_config".to_string()), ("音声トリガー登録".to_string(), "trigger_register".to_string()), ("やまびこ遅延変更".to_string(), "echo_delay".to_string())))
+    DATA.get_or_init(|| vec![("VC参加".to_string(), "join".to_string()), ("VC退出".to_string(), "leave".to_string()), ("VC状態".to_string(), "status".to_string()), ("音楽操作パネル".to_string(), "music_panel".to_string()), ("ラジオ".to_string(), "radio_panel".to_string()), ("プレイリスト管理".to_string(), "music_playlist".to_string()), ("立体音響設定".to_string(), "music_spatial".to_string()), ("自動再生・再生履歴管理".to_string(), "music_autoplay".to_string()), ("キュー表示".to_string(), "music_queue".to_string()), ("楽曲検索・追加".to_string(), "music_search".to_string()), ("音声ファイルID一覧".to_string(), "music_files".to_string()), ("グロチャ自動接続設定".to_string(), "gvc_auto_connect".to_string()), ("録音開始".to_string(), "record_start".to_string()), ("録音停止".to_string(), "record_stop".to_string()), ("やまびこ開始".to_string(), "echo_start".to_string()), ("やまびこ停止".to_string(), "echo_stop".to_string()), ("文字起こし開始".to_string(), "transcribe_start".to_string()), ("文字起こし停止".to_string(), "transcribe_stop".to_string()), ("カラオケ開始".to_string(), "karaoke_start".to_string()), ("カラオケ停止".to_string(), "karaoke_stop".to_string()), ("ランダム通話開始".to_string(), "match_start".to_string()), ("ランダム通話終了".to_string(), "match_stop".to_string()), ("グローバルVC開始".to_string(), "global_start".to_string()), ("グローバルVC終了".to_string(), "global_stop".to_string()), ("録音状態".to_string(), "record_status".to_string()), ("録音音程解析".to_string(), "record_pitch".to_string()), ("やまびこ状態".to_string(), "echo_status".to_string()), ("カラオケ採点".to_string(), "karaoke_score".to_string()), ("ボイスチェンジャー開始".to_string(), "changer_start".to_string()), ("ボイスチェンジャー停止".to_string(), "changer_stop".to_string()), ("ボイスチェンジャー状態".to_string(), "changer_status".to_string()), ("グローバルVCルーム一覧".to_string(), "gvc_room_list".to_string()), ("メンバー確認".to_string(), "gvc_members".to_string()), ("グロチャ接続解除".to_string(), "gvc_chat_disconnect".to_string()), ("グローバルVC言語設定".to_string(), "gvc_lang_setting".to_string()), ("読み上げ停止".to_string(), "tts_stop".to_string()), ("音声トリガー一覧・削除".to_string(), "trigger_panel".to_string()), ("グローバルVCルーム作成".to_string(), "gvc_room_create".to_string()), ("グローバルVC常設ルームテーマ変更".to_string(), "gvc_room_theme".to_string()), ("グローバルVCルーム情報".to_string(), "gvc_room_info".to_string()), ("グローバルVCルーム削除".to_string(), "gvc_room_delete".to_string()), ("グロチャ接続".to_string(), "gvc_chat_connect".to_string()), ("読み上げ開始".to_string(), "tts_start".to_string()), (("読み上げ: 1回だけ読む").to_string(), "tts_say".to_string()), ("読み上げ設定".to_string(), "tts_config".to_string()), ("音声トリガー登録".to_string(), "trigger_register".to_string()), ("やまびこ遅延変更".to_string(), "echo_delay".to_string())])
 }
 
 pub fn __data_VC_FORM_ACTION_VALUES() -> &'static HashSet<String> {
@@ -1988,20 +2059,20 @@ pub fn __data_VC_FORM_ACTION_VALUES() -> &'static HashSet<String> {
     DATA.get_or_init(|| std::collections::HashSet::from(["gvc_room_create".to_string(), "gvc_room_theme".to_string(), "gvc_room_info".to_string(), "gvc_room_delete".to_string(), "gvc_lang_setting".to_string(), "gvc_chat_connect".to_string(), "tts_start".to_string(), "tts_say".to_string(), "tts_config".to_string(), "trigger_register".to_string(), "echo_delay".to_string(), "music_search".to_string(), "gvc_auto_connect".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
-pub fn __data__CHANGER_PARAMS() -> &'static (ParamSpec, ParamSpec, ParamSpec) {
-    static DATA: std::sync::OnceLock<(ParamSpec, ParamSpec, ParamSpec)> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (ParamSpec::new("pitch".to_string(), "ピッチ（半音）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(-24.0), Some(24.0), "声の高さのずらし幅".to_string()), ParamSpec::new("buffer_ms".to_string(), "目標バッファ（ms）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(20.0), Some(2000.0), "".to_string()), ParamSpec::new("max_ms".to_string(), "上限バッファ（ms）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(20.0), Some(4000.0), "".to_string())))
+pub fn __data__CHANGER_PARAMS() -> &'static Vec<ParamSpec> {
+    static DATA: std::sync::OnceLock<Vec<ParamSpec>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| vec![ParamSpec::new("pitch".to_string(), "ピッチ（半音）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(-24.0), Some(24.0), "声の高さのずらし幅".to_string()), ParamSpec::new("buffer_ms".to_string(), "目標バッファ（ms）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(20.0), Some(2000.0), "".to_string()), ParamSpec::new("max_ms".to_string(), "上限バッファ（ms）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(20.0), Some(4000.0), "".to_string())])
 }
 
-pub fn __data_VC_ACTION_PARAMS() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![(("echo_start").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()))).unwrap(),))).unwrap()), (("karaoke_start").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("lyrics".to_string(), "お題の歌詞".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "カラオケのお題にする歌詞".to_string()))).unwrap(),))).unwrap()), (("changer_start").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("changer_status").to_string(), serde_json::to_value(&(__data__CHANGER_PARAMS())).unwrap()), (("echo_delay").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), true, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string()))).unwrap(),))).unwrap()), (("gvc_room_create").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("max_servers".to_string(), "最大参加サーバー数（0=無制限）".to_string(), "int".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(((0) as f64)), Some(((9999) as f64)), "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "入力すると非公開ルーム".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("desc".to_string(), "説明".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "話の話題（空欄でテーマなし）".to_string()))).unwrap()))).unwrap()), (("gvc_lang_setting").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("lang".to_string(), "表示言語".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, ("空欄=サーバーの言語設定と同じ / all=すべて表示 / ja・en・zh・ko・id・th・ar・hi").to_string()))).unwrap(),))).unwrap()), (("gvc_room_theme").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "「自動」で日替わり、「なし」でテーマなし、それ以外はそのテーマで固定".to_string()))).unwrap()))).unwrap()), (("gvc_room_info").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(),))).unwrap()), (("gvc_room_delete").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(),))).unwrap()), (("gvc_chat_connect").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのみ".to_string()))).unwrap()))).unwrap()), (("gvc_auto_connect").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()))).unwrap(),))).unwrap()), (("global_start").to_string(), serde_json::to_value(&((serde_json::to_value(&(ParamSpec::new("room".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "参加するグローバルVCルーム名".to_string()))).unwrap(), serde_json::to_value(&(ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのパスワード".to_string()))).unwrap()))).unwrap())].into_iter().collect()))
+pub fn __data_VC_ACTION_PARAMS() -> &'static HashMap<String, Vec<ParamSpec>> {
+    static DATA: std::sync::OnceLock<HashMap<String, Vec<ParamSpec>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::from([("echo_start".to_string(), vec![ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string())]), ("karaoke_start".to_string(), vec![ParamSpec::new("lyrics".to_string(), "お題の歌詞".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "カラオケのお題にする歌詞".to_string())]), ("changer_start".to_string(), __data__CHANGER_PARAMS().clone()), ("changer_status".to_string(), __data__CHANGER_PARAMS().clone()), ("echo_delay".to_string(), vec![ParamSpec::new("delay".to_string(), "遅延（秒）".to_string(), "number".to_string(), true, { let _ = (()); &serde_json::Value::Null }, Some(0.1), Some(30.0), "やまびこの遅延時間".to_string())]), ("gvc_room_create".to_string(), vec![ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("max_servers".to_string(), "最大参加サーバー数（0=無制限）".to_string(), "int".to_string(), false, { let _ = (()); &serde_json::Value::Null }, Some(((0) as f64)), Some(((9999) as f64)), "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "入力すると非公開ルーム".to_string()), ParamSpec::new("desc".to_string(), "説明".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "話の話題（空欄でテーマなし）".to_string())]), ("gvc_lang_setting".to_string(), vec![ParamSpec::new("lang".to_string(), "表示言語".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, ("空欄=サーバーの言語設定と同じ / all=すべて表示 / ja・en・zh・ko・id・th・ar・hi").to_string())]), ("gvc_room_theme".to_string(), vec![ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("theme".to_string(), "テーマ".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "「自動」で日替わり、「なし」でテーマなし、それ以外はそのテーマで固定".to_string())]), ("gvc_room_info".to_string(), vec![ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string())]), ("gvc_room_delete".to_string(), vec![ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string())]), ("gvc_chat_connect".to_string(), vec![ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのみ".to_string())]), ("gvc_auto_connect".to_string(), vec![ParamSpec::new("name".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "".to_string())]), ("global_start".to_string(), vec![ParamSpec::new("room".to_string(), "ルーム名".to_string(), "text".to_string(), true, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "参加するグローバルVCルーム名".to_string()), ParamSpec::new("password".to_string(), "パスワード".to_string(), "text".to_string(), false, { let _ = (()); &serde_json::Value::Null }, { None }, { None }, "非公開ルームのパスワード".to_string())])]))
 }
 
 pub fn build_vc_actions() -> Vec<ActionSpec> {
     let mut specs: Vec<ActionSpec> = Vec::<ActionSpec>::new();
     for (label, value) in __data_VC_SHORTCUT_ACTIONS() {
-        let mut kwargs: Value = serde_json::Value::Object(vec![(("params").to_string(), (__get_or(&__data_VC_ACTION_PARAMS(), &value, serde_json::to_value(&(())).unwrap())).clone())].into_iter().collect());
+        let mut kwargs: Value = serde_json::Value::Object(vec![(("params").to_string(), serde_json::to_value(&(__data_VC_ACTION_PARAMS().get(&value).cloned().map(|__v| Some(__v)).unwrap_or({ let _ = (()); None }))).unwrap())].into_iter().collect());
         if __data_VC_FORM_ACTION_VALUES().contains(&value) {
             kwargs["surfaces"] = serde_json::to_value(&(std::collections::HashSet::from(["panel".to_string(), "shortcut".to_string(), "palette".to_string()]).iter().cloned().collect::<std::collections::HashSet<_>>())).unwrap();
         }
@@ -2078,7 +2149,7 @@ pub fn build_shortcut_roots(mut specs: Option<Vec<ActionSpec>>) -> HashMap<Strin
     }
     let mut by_root: HashMap<String, Vec<Value>> = { let __t = (ROOT_ORDER); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|root| (root.to_string(), vec![])).collect::<std::collections::HashMap<_, _>>();
     for spec in specs.clone().unwrap() {
-        if (spec.surfaces.contains(&"shortcut") && by_root.contains_key(&spec.root)) {
+        if (spec.surfaces.contains("shortcut") && by_root.contains_key(&spec.root)) {
             (by_root).get(&spec.root).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root))).clone().push(serde_json::to_value(&((spec.label, spec.value))).unwrap());
         }
     }

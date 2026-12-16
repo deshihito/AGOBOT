@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 801,
-  "full": 740,
+  "full": 742,
   "partial": 53,
   "unsupported": [
     {
@@ -13,16 +13,10 @@
       "reason": "project import `cogs.general` has unresolved symbol(s): SHORTCUT_ROOTS"
     },
     {
-      "src": "tests/test_action_registry.py:277:12",
+      "src": "tests/test_action_registry.py:303:12",
       "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_action_registry.py:283:12",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
+      "rule": null,
+      "reason": "keyword arguments are not supported"
     },
     {
       "src": "tests/test_action_registry.py:310:12",
@@ -47,12 +41,6 @@
       "node": "Call",
       "rule": null,
       "reason": "keyword arguments are not supported"
-    },
-    {
-      "src": "tests/test_action_registry.py:340:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

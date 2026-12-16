@@ -5877,7 +5877,7 @@ pub fn validate_custom(name: &Value, persona: &Value, icon_url: &Value) -> (Opti
         return ({ None }, Some(format!("名前は{}文字以内にしてください。", CUSTOM_NAME_MAX_CHARS)));
     }
     let mut lowered = name.lower();
-    if { let __t = (FORBIDDEN_NAME_WORDS); vec![__t.0.clone(), __t.1.clone()].into_iter() }.any(|word| lowered.contains(&(*word))) {
+    if { let __t = (FORBIDDEN_NAME_WORDS); vec![__t.0.clone(), __t.1.clone()].into_iter() }.any(|word| lowered.contains(&word)) {
         return ({ None }, Some("名前に「discord」「clyde」は使用できません（Discordの制限）。".to_string()));
     }
     if !(__truthy(&(persona))) {
@@ -6091,7 +6091,7 @@ pub fn classify_message(enabled: bool, target_channel_id: &Value, channel_id: &V
         return "not_target".to_string();
     }
     let mut text = __str_of(&{ let __v = (content).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim_start().to_string();
-    if (text.starts_with(&"!") || text.starts_with(&"！") || text.starts_with(&"/")) {
+    if { let __s: &str = AsRef::<str>::as_ref(&(text)); __s.starts_with(AsRef::<str>::as_ref(&("!"))) || __s.starts_with(AsRef::<str>::as_ref(&("！"))) || __s.starts_with(AsRef::<str>::as_ref(&("/"))) } {
         return "command".to_string();
     }
     if (!(!(text).is_empty()) && !(has_attachment)) {
@@ -6528,7 +6528,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
 }
 
 pub fn _is_content_term(term: String) -> bool {
-    term.chars().map(|__c| __c.to_string()).any(|char| ({ let __cmp_37 = (*char); ("一" <= __cmp_37.as_str()) && (__cmp_37.as_str() <= "龥") } || { let __cmp_38 = (*char); ("ァ" <= __cmp_38.as_str()) && (__cmp_38.as_str() <= "ヶ") } || (((*char).isascii() && (!(*char).is_empty() && (*char).chars().all(|__c| __c.is_alphanumeric()))))))
+    term.chars().map(|__c| __c.to_string()).any(|char| ({ let __cmp_37 = char; ("一" <= __cmp_37.as_str()) && (__cmp_37.as_str() <= "龥") } || { let __cmp_38 = char; ("ァ" <= __cmp_38.as_str()) && (__cmp_38.as_str() <= "ヶ") } || ((char.isascii() && (!char.is_empty() && char.chars().all(|__c| __c.is_alphanumeric()))))))
 }
 
 pub fn _query_terms(query: String) -> HashSet<String> {
@@ -6556,7 +6556,7 @@ pub fn _query_terms(query: String) -> HashSet<String> {
 pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) -> (i64, bool) {
     let mut title = __str_of(&{ let __v = (__get(&chunk, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
     let mut haystack = format!("{}\n{}", title, __str_of(&{ let __v = (__get(&chunk, "text")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })).to_lowercase();
-    let mut boosted = { let __v = (__get(&chunk, "keys")).clone(); if __truthy(&(__v)) { Some((__v).clone()) } else { { let _ = (()); None } } }.into_iter().any(|key| (((format!("{}", (*key)).to_lowercase()).chars().count() as i64) >= 2 && query_lower.contains(&format!("{}", (*key)).to_lowercase())));
+    let mut boosted = { let __v = (__get(&chunk, "keys")).clone(); if __truthy(&(__v)) { Some((__v).clone()) } else { { let _ = (()); None } } }.into_iter().any(|key| (((format!("{}", key).to_lowercase()).chars().count() as i64) >= 2 && query_lower.contains(&format!("{}", key).to_lowercase())));
     let mut score = if boosted { RAG_KEY_BOOST } else { 0 };
     let mut title_lower = title.to_lowercase();
     for term in terms.iter().cloned() {
@@ -6621,10 +6621,10 @@ pub fn search_query_for(text: &Value) -> Option<String> {
     if !(!(cleaned).is_empty()) {
         return { None };
     }
-    if { let __t = (SEARCH_CUES_STRONG); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.any(|cue| cleaned.contains((*cue))) {
+    if { let __t = (SEARCH_CUES_STRONG); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.any(|cue| cleaned.contains(cue)) {
         return Some(cleaned);
     }
-    if ({ let __t = (SEARCH_CUES_INFO); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone()].into_iter() }.any(|cue| cleaned.contains((*cue))) && { let __t = (SEARCH_QUESTION_HINTS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone(), __t.9.clone(), __t.10.clone(), __t.11.clone()].into_iter() }.any(|hint| cleaned.contains((*hint)))) {
+    if ({ let __t = (SEARCH_CUES_INFO); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone()].into_iter() }.any(|cue| cleaned.contains(cue)) && { let __t = (SEARCH_QUESTION_HINTS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone(), __t.9.clone(), __t.10.clone(), __t.11.clone()].into_iter() }.any(|hint| cleaned.contains(hint))) {
         return Some(cleaned);
     }
     { None }

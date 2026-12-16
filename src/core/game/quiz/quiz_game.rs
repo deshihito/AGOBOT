@@ -1313,7 +1313,7 @@ impl QuizSession {
         todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
     }
     pub fn all_answered(&mut self) -> bool {
-        (__truthy(&(self.players)) && { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.all(|uid| __xlate_value_compare("in", &(*uid), &self.answers)))
+        (__truthy(&(self.players)) && { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.all(|uid| __xlate_value_compare("in", &uid, &self.answers)))
     }
     pub fn close_question(&mut self) -> Value {
         let mut q = self.current();

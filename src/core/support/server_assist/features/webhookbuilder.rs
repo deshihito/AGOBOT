@@ -2138,7 +2138,7 @@ pub fn sanitize_username(name: Option<String>) -> Option<String> {
 
 pub fn valid_avatar_url(value: Option<String>) -> Option<String> {
     let mut text = { let __v = (value).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }.trim().to_string();
-    if ((text.starts_with(&"http://") || text.starts_with(&"https://")) && ((text).chars().count() as i64) > 10) {
+    if ({ let __s: &str = AsRef::<str>::as_ref(&(text)); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) } && ((text).chars().count() as i64) > 10) {
         return Some(__xlate_slice_str(&text, None, Some(1000 as i64), None));
     }
     { None }

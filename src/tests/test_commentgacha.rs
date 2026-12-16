@@ -5008,7 +5008,7 @@ impl CommentGachaCogTest {
         {};
     }
     pub async fn test_trigger_reposts_drawn_message_via_webhook(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), Some(make_author("名言の主".to_string(), false, 7)), (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), Some(make_author("名言の主".to_string(), false, 7)), (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         let mut message = FakeMessage::new("コメントガチャ".to_string(), channel, false, true, ());
         let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(message)).await;
@@ -5023,14 +5023,14 @@ impl CommentGachaCogTest {
         __xlate_assert_false({ let __pyb_1 = ((__xlate_py_attr((mentions).clone(), "everyone"))).clone(); if __xlate_py_truthy(&__pyb_1) { __pyb_1 } else { { let __pyb_0 = ((__xlate_py_attr((mentions).clone(), "users"))).clone(); if __xlate_py_truthy(&__pyb_0) { __pyb_0 } else { ((__xlate_py_attr((mentions).clone(), "roles"))).clone() } } } }, self.__base.long_message, None);
     }
     pub async fn test_trigger_phrase_inside_longer_message_also_fires(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "掘り起こし".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "掘り起こし".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         let mut message = FakeMessage::new("ねえコメントガチャして".to_string(), channel, false, true, ());
         let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(message)).await;
         (channel.webhook.send).assert_awaited_once();
     }
     pub async fn test_bot_fixer_blocked_guild_does_not_repost(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         let mut cog = self.make_cog(|| 1000.0);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha.py:147:8)
         guard.assert_awaited_once();
@@ -5038,26 +5038,26 @@ impl CommentGachaCogTest {
         (channel.create_webhook).assert_not_awaited();
     }
     pub async fn test_no_trigger_no_repost(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(FakeMessage::new("関係ない言葉".to_string(), channel, false, true, ()))).await;
         (channel.create_webhook).assert_not_awaited();
     }
     pub async fn test_bot_author_and_dm_are_ignored(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(FakeMessage::new("コメントガチャ".to_string(), channel, true, true, ()))).await;
         (cog.on_message(FakeMessage::new("コメントガチャ".to_string(), channel, false, false, ()))).await;
         (channel.create_webhook).assert_not_awaited();
     }
     pub async fn test_trigger_calls_are_not_candidates(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(9, "前のコメントガチャして".to_string(), { None }, (), (), (), ()), hist_message(8, "コメントガチャ".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(9, "前のコメントガチャして".to_string(), { None }, (), (), Vec::new(), Vec::new()), hist_message(8, "コメントガチャ".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(FakeMessage::new("コメントガチャ".to_string(), channel, false, true, ()))).await;
         (channel.create_webhook).assert_not_awaited();
     }
     pub async fn test_cooldown_is_one_second(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         let mut now = vec![1000.0];
         let mut cog = self.make_cog(|| __xlate_index(&(now), 0 as i64));
         (cog.on_message(FakeMessage::new("コメントガチャ".to_string(), channel, false, true, ()))).await;
@@ -5080,7 +5080,7 @@ impl CommentGachaCogTest {
     }
     pub async fn test_channel_mention_targets_other_channel(&mut self) {
         let mut here = FakeChannel::new(vec![], true, true, 100, "general");
-        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言".to_string(), { None }, (), (), (), ())], true, true, 200, "雑談");
+        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 200, "雑談");
         let mut cog = self.make_cog(|| 1000.0);
         let mut message = FakeMessage::new(("コメントガチャ <#200>").to_string(), here, false, make_guild(vec![serde_json::to_value(&(here)).unwrap(), serde_json::to_value(&(there)).unwrap()]), vec![there]);
         (cog.on_message(message)).await;
@@ -5090,7 +5090,7 @@ impl CommentGachaCogTest {
     }
     pub async fn test_trailing_channel_name_targets_other_channel(&mut self) {
         let mut here = FakeChannel::new(vec![], true, true, 100, "general");
-        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言".to_string(), { None }, (), (), (), ())], true, true, 200, "雑談");
+        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 200, "雑談");
         let mut cog = self.make_cog(|| 1000.0);
         let mut message = FakeMessage::new("コメントガチャ#雑談".to_string(), here, false, make_guild(vec![serde_json::to_value(&(here)).unwrap(), serde_json::to_value(&(there)).unwrap()]), ());
         (cog.on_message(message)).await;
@@ -5098,7 +5098,7 @@ impl CommentGachaCogTest {
         __xlate_assert_eq(__xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("content").to_string())), __XlatePyVal::Str(("雑談の名発言").to_string()), self.__base.long_message, None);
     }
     pub async fn test_unknown_channel_name_does_nothing(&mut self) {
-        let mut here = FakeChannel::new(vec![hist_message(700, "ここの発言".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut here = FakeChannel::new(vec![hist_message(700, "ここの発言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         let mut cog = self.make_cog(|| 1000.0);
         let mut message = FakeMessage::new("コメントガチャ#存在しない".to_string(), here, false, make_guild(vec![serde_json::to_value(&(here)).unwrap()]), ());
         (cog.on_message(message)).await;
@@ -5106,25 +5106,25 @@ impl CommentGachaCogTest {
         (here.create_webhook).assert_not_awaited();
     }
     pub async fn test_without_webhook_permission_no_repost(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), (), ())], false, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), { None }, (), (), Vec::new(), Vec::new())], false, true, 100, "general");
         let mut cog = self.make_cog(|| 1000.0);
         (cog.on_message(FakeMessage::new("コメントガチャ".to_string(), channel, false, true, ()))).await;
         (channel.create_webhook).assert_not_awaited();
         (channel.webhook.send).assert_not_awaited();
     }
     pub async fn test_draw_picks_candidate_after_random_pivot(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(300, "最新の発言".to_string(), { None }, (), (), (), ()), hist_message(200, "真ん中の発言".to_string(), { None }, (), (), (), ()), hist_message(100, "最古の発言".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(300, "最新の発言".to_string(), { None }, (), (), Vec::new(), Vec::new()), hist_message(200, "真ん中の発言".to_string(), { None }, (), (), Vec::new(), Vec::new()), hist_message(100, "最古の発言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha.py:264:8)
         roll.assert_called_once_with(100, 300);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_draw_skips_ineligible_messages_after_pivot(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(300, "対象の発言".to_string(), { None }, (), (), (), ()), hist_message(200, "ボット".to_string(), Some(make_author("bot".to_string(), true, 10)), (), (), (), ()), hist_message(100, "最古の発言".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(300, "対象の発言".to_string(), { None }, (), (), Vec::new(), Vec::new()), hist_message(200, "ボット".to_string(), Some(make_author("bot".to_string(), true, 10)), (), (), Vec::new(), Vec::new()), hist_message(100, "最古の発言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha.py:276:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_draw_uses_no_oldest_fetch_on_fast_path(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(300, "最新の発言".to_string(), { None }, (), (), (), ()), hist_message(200, "真ん中の発言".to_string(), { None }, (), (), (), ()), hist_message(100, "最古の発言".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(300, "最新の発言".to_string(), { None }, (), (), Vec::new(), Vec::new()), hist_message(200, "真ん中の発言".to_string(), { None }, (), (), Vec::new(), Vec::new()), hist_message(100, "最古の発言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         let mut calls = vec![];
         let mut original = channel.history;
         // UNIMPLEMENTED: return type of `recording` cannot be determined uniquely from its return statements (tests/test_commentgacha.py:290:8)
@@ -5135,14 +5135,14 @@ impl CommentGachaCogTest {
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((calls.iter().cloned().map(|c| c.get("limit") == crate::core::general::commentgacha::cog::DRAW_WINDOW)).collect::<Vec<_>>()).iter().map(|__pyv_6| __XlatePyVal::Bool(*(__pyv_6))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_draw_falls_back_to_fetching_latest_without_cache(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(300, "最新の発言".to_string(), { None }, (), (), (), ()), hist_message(200, "真ん中の発言".to_string(), { None }, (), (), (), ()), hist_message(100, "最古の発言".to_string(), { None }, (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(300, "最新の発言".to_string(), { None }, (), (), Vec::new(), Vec::new()), hist_message(200, "真ん中の発言".to_string(), { None }, (), (), Vec::new(), Vec::new()), hist_message(100, "最古の発言".to_string(), { None }, (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         channel.last_message_id = ();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha.py:311:8)
         roll.assert_called_once_with(100, 300);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_draw_returns_none_without_candidates(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(200, "ボット2".to_string(), Some(make_author("bot".to_string(), true, 10)), (), (), (), ()), hist_message(100, "ボット1".to_string(), Some(make_author("bot".to_string(), true, 10)), (), (), (), ())], true, true, 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(200, "ボット2".to_string(), Some(make_author("bot".to_string(), true, 10)), (), (), Vec::new(), Vec::new()), hist_message(100, "ボット1".to_string(), Some(make_author("bot".to_string(), true, 10)), (), (), Vec::new(), Vec::new())], true, true, 100, "general");
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha.py:322:8)
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }

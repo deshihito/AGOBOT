@@ -7004,7 +7004,7 @@ impl CharacterTest {
     }
     pub fn test_horror_pack_has_mental(&mut self) {
         let mut pack = get_pack("modern_horror".to_string());
-        let mut character = crate::core::game::trpg::system::create_character("ユイ".to_string(), "高校生".to_string(), "".to_string(), &(pack), (), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 60)).collect::<std::collections::HashMap<_, _>>()));
+        let mut character = crate::core::game::trpg::system::create_character("ユイ".to_string(), "高校生".to_string(), "".to_string(), &(pack), Vec::new(), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 60)).collect::<std::collections::HashMap<_, _>>()));
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(character)), __XlatePyVal::Str(("mental").to_string())), __XlatePyVal::Int(((60)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(character)), __XlatePyVal::Str(("max_mental").to_string())), __XlatePyVal::Int(((60)) as i128), self.__base.long_message, None);
     }
@@ -7016,7 +7016,7 @@ impl CharacterTest {
     pub fn test_create_character_uses_given_abilities_as_is(&mut self) {
         let mut pack = get_pack("modern_horror".to_string());
         let mut given = serde_json::Value::Object(vec![(("筋力").to_string(), serde_json::to_value(&(70)).unwrap()), (("敏捷").to_string(), serde_json::to_value(&(65)).unwrap()), (("体力").to_string(), serde_json::to_value(&(60)).unwrap()), (("知力").to_string(), serde_json::to_value(&(55)).unwrap()), (("精神").to_string(), serde_json::to_value(&(80)).unwrap()), (("魅力").to_string(), serde_json::to_value(&(45)).unwrap())].into_iter().collect());
-        let mut character = crate::core::game::trpg::system::create_character("レン".to_string(), "看護師".to_string(), "".to_string(), &(pack), (), { None }, given);
+        let mut character = crate::core::game::trpg::system::create_character("レン".to_string(), "看護師".to_string(), "".to_string(), &(pack), Vec::new(), { None }, given);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(character)), __XlatePyVal::Str(("abilities").to_string())), __xlate_py_from_json(&(given)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(character)), __XlatePyVal::Str(("max_hp").to_string())), __xlate_py_binop("+", __xlate_py_binop("//", __XlatePyVal::Int(((60)) as i128), __XlatePyVal::Int(((5)) as i128)), __XlatePyVal::Int(((10)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(character)), __XlatePyVal::Str(("dodge").to_string())), __xlate_py_binop("//", __XlatePyVal::Int(((65)) as i128), __XlatePyVal::Int(((2)) as i128)), self.__base.long_message, None);
@@ -7024,7 +7024,7 @@ impl CharacterTest {
     }
     pub fn test_full_sheet_text_includes_all_skills(&mut self) {
         let mut pack = get_pack("fantasy".to_string());
-        let mut character = crate::core::game::trpg::system::create_character("アレン".to_string(), "戦士".to_string(), "村育ち".to_string(), &(pack), (), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()));
+        let mut character = crate::core::game::trpg::system::create_character("アレン".to_string(), "戦士".to_string(), "村育ち".to_string(), &(pack), Vec::new(), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()));
         let mut text = crate::core::game::trpg::system::full_sheet_text(&(character));
         for (skill, value) in (character).get("skills").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skills"))).clone().as_object().unwrap().iter() {
             __xlate_assert_in(__XlatePyVal::Str((format!("{}{}", skill, __str_of(&value))).to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
@@ -7089,7 +7089,7 @@ impl PackTest {
 
 pub fn _session(pack_id: String) -> crate::core::game::trpg::session::TrpgSession {
     let mut pack = get_pack(pack_id);
-    let mut characters = serde_json::Value::Object(vec![((111).to_string(), (crate::core::game::trpg::system::create_character("探偵A".to_string(), "探偵".to_string(), "".to_string(), &(pack), (), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()))).clone()), ((222).to_string(), (crate::core::game::trpg::system::create_character("記者B".to_string(), "記者".to_string(), "".to_string(), &(pack), (), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()))).clone())].into_iter().collect());
+    let mut characters = serde_json::Value::Object(vec![((111).to_string(), (crate::core::game::trpg::system::create_character("探偵A".to_string(), "探偵".to_string(), "".to_string(), &(pack), Vec::new(), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()))).clone()), ((222).to_string(), (crate::core::game::trpg::system::create_character("記者B".to_string(), "記者".to_string(), "".to_string(), &(pack), Vec::new(), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()))).clone())].into_iter().collect());
     TrpgSession::new(serde_json::to_value(&(999)).unwrap(), 555, Some(111), (pack).as_i64().unwrap(), (pack).get("scenario").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario"))).clone(), characters)
 }
 
@@ -7262,7 +7262,7 @@ impl StoreTest {
         let tmp = __td_75.name();
         let mut store = CharacterStore::new(serde_json::to_value(&(std::path::PathBuf::from(tmp).join("chars.json"))).unwrap());
         let mut pack = get_pack("modern_mystery".to_string());
-        let mut character = crate::core::game::trpg::system::create_character("A".to_string(), "探偵".to_string(), "".to_string(), &(pack), (), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()));
+        let mut character = crate::core::game::trpg::system::create_character("A".to_string(), "探偵".to_string(), "".to_string(), &(pack), Vec::new(), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()));
         store.put(111, &(character));
         let mut reloaded = CharacterStore::new(serde_json::to_value(&(std::path::PathBuf::from(tmp).join("chars.json"))).unwrap());
         __xlate_assert_eq(__xlate_py_subscript(match &(reloaded.get(111, "modern_mystery".to_string())) { Some(__pyv_78) => __xlate_py_from_json((__pyv_78)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("name").to_string())), __XlatePyVal::Str(("A").to_string()), self.__base.long_message, None);
@@ -7277,7 +7277,7 @@ impl StoreTest {
         let mut path = std::path::PathBuf::from(tmp).join("chars.json");
         let mut store = CharacterStore::new(serde_json::to_value(&(path)).unwrap());
         let mut pack = get_pack("modern_mystery".to_string());
-        let mut character = crate::core::game::trpg::system::create_character("A".to_string(), "探偵".to_string(), "".to_string(), &(pack), (), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()));
+        let mut character = crate::core::game::trpg::system::create_character("A".to_string(), "探偵".to_string(), "".to_string(), &(pack), Vec::new(), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()));
         __xlate_assert_false(__XlatePyVal::Bool((store.delete(111, "modern_mystery".to_string()))), self.__base.long_message, None);
         store.put(111, &(character));
         __xlate_assert_true(__XlatePyVal::Bool((store.delete(111, "modern_mystery".to_string()))), self.__base.long_message, None);

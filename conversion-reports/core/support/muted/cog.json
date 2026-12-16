@@ -2,8 +2,8 @@
   "source": "core/support/muted/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 423,
-  "full": 369,
+  "total": 421,
+  "full": 367,
   "partial": 25,
   "unsupported": [
     {

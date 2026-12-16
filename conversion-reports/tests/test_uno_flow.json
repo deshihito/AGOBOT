@@ -2,8 +2,8 @@
   "source": "tests/test_uno_flow.py",
   "from": "python",
   "to": "rust",
-  "total": 897,
-  "full": 839,
+  "total": 896,
+  "full": 838,
   "partial": 22,
   "unsupported": [
     {

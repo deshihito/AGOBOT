@@ -5617,7 +5617,7 @@ impl ExpVoiceStateSaveTests {
         __errs
     }
     pub async fn _run_update(&mut self, data: &Value, user_id: i64, before_ch: Option<__XlateObject>, after_ch: Option<__XlateObject>) -> __XlateMock {
-        let mut cog = _make_cog(());
+        let mut cog = _make_cog(Vec::new());
         let mut save = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Bool((true))); __mock };
         let mut member = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("id".to_string(), serde_json::to_value(&(user_id)).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap())]);
         let mut before = __XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(before_ch)).unwrap())]);

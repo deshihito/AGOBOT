@@ -6672,7 +6672,7 @@ impl ApiAllowlistTest {
         let mut tree = ast.parse(std::fs::read_to_string(&__data_ROOT().join("api").join("app.py")).unwrap());
         let mut tables = ();
         for node in ast.walk(tree) {
-            if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && node.targets.into_iter().any(|t| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && (*t).id == "TABLES"))) {
+            if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && node.targets.into_iter().any(|t| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && t.id == "TABLES"))) {
                 let mut container = node.value;
                 if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && container.args) {
                     container = container.args[(0) as usize];

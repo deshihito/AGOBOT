@@ -2,8 +2,8 @@
   "source": "tests/test_luna_ai.py",
   "from": "python",
   "to": "rust",
-  "total": 3999,
-  "full": 3713,
+  "total": 4001,
+  "full": 3716,
   "partial": 170,
   "unsupported": [
     {
@@ -20,12 +20,6 @@
     },
     {
       "src": "tests/test_luna_ai.py:350:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_luna_ai.py:358:8",
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"

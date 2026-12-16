@@ -2,8 +2,8 @@
   "source": "tests/test_gambling.py",
   "from": "python",
   "to": "rust",
-  "total": 3753,
-  "full": 3528,
+  "total": 3755,
+  "full": 3531,
   "partial": 182,
   "unsupported": [
     {
@@ -254,12 +254,6 @@
     },
     {
       "src": "tests/test_gambling.py:999:16",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_gambling.py:1021:12",
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"

@@ -2073,7 +2073,7 @@ pub const STAGE_MATURE: &str = "mature";
 
 pub fn __data__STAGE_THRESHOLDS() -> &'static Vec<(f64, String)> {
     static DATA: std::sync::OnceLock<Vec<(f64, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ((0.45, STAGE_GROWING.to_string()), (0.12, STAGE_SPROUT.to_string()), (0.0, STAGE_SEED.to_string())))
+    DATA.get_or_init(|| vec![(0.45, STAGE_GROWING.to_string()), (0.12, STAGE_SPROUT.to_string()), (0.0, STAGE_SEED.to_string())])
 }
 
 pub fn __data__STAGE_LABELS() -> &'static Value {
@@ -2083,12 +2083,12 @@ pub fn __data__STAGE_LABELS() -> &'static Value {
 
 pub fn __data_BONSAI_TRAITS() -> &'static Vec<String> {
     static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ("直幹".to_string(), "斜幹".to_string(), "曲幹".to_string(), "懸崖".to_string()))
+    DATA.get_or_init(|| vec!["直幹".to_string(), "斜幹".to_string(), "曲幹".to_string(), "懸崖".to_string()])
 }
 
 pub fn __data_BONSAI_FORM_BANDS() -> &'static Vec<(f64, String)> {
     static DATA: std::sync::OnceLock<Vec<(f64, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ((100.0, "国宝級".to_string()), (60.0, "逸品".to_string()), (30.0, "名品".to_string()), (10.0, "佳作".to_string()), (0.0, "若木".to_string())))
+    DATA.get_or_init(|| vec![(100.0, "国宝級".to_string()), (60.0, "逸品".to_string()), (30.0, "名品".to_string()), (10.0, "佳作".to_string()), (0.0, "若木".to_string())])
 }
 
 pub const FLUSH_EVERY_EVENTS: i64 = 20;

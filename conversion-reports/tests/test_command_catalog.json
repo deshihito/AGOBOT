@@ -2,8 +2,8 @@
   "source": "tests/test_command_catalog.py",
   "from": "python",
   "to": "rust",
-  "total": 1518,
-  "full": 1326,
+  "total": 1497,
+  "full": 1305,
   "partial": 109,
   "unsupported": [
     {

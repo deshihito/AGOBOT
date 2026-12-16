@@ -4998,7 +4998,7 @@ impl JinrouRolesExportTest {
     pub fn test_ids_unique_and_images_exist(&mut self) {
         let mut roles = exporter.build_roles();
         let mut ids = roles.into_iter().map(|r| r["id"]).collect::<Vec<_>>();
-        __xlate_assert_eq(__XlatePyVal::Int(((((ids).len() as i64))) as i128), __XlatePyVal::Int(((((ids.into_iter().copied().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((((ids).len() as i64))) as i128), __XlatePyVal::Int(((((ids.into_iter().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
         for r in roles {
             if r["image"] {
                 __xlate_assert_true(__XlatePyVal::Bool((__data_ROOT().join("web").join("public").join(r["image"].lstrip("/")).exists())), self.__base.long_message, Some(format!("{}", r["image"])));

@@ -2,8 +2,8 @@
   "source": "tests/test_bg_cutout.py",
   "from": "python",
   "to": "rust",
-  "total": 919,
-  "full": 872,
+  "total": 921,
+  "full": 875,
   "partial": 41,
   "unsupported": [
     {
@@ -32,12 +32,6 @@
     },
     {
       "src": "tests/test_bg_cutout.py:316:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_bg_cutout.py:353:8",
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"

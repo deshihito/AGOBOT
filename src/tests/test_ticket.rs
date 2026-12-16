@@ -6728,21 +6728,21 @@ impl CanOperateTests {
         __XlateNamespace::new(vec![("topic".to_string(), serde_json::to_value(&(topic)).unwrap())])
     }
     pub async fn test_admin_always_allowed(&mut self) {
-        let mut ok = (self._cog()._can_operate(self._interaction(1, (), true, false), self._room("support-ticket-owner:7".to_string()), &(self._settings(HashMap::new())))).await;
+        let mut ok = (self._cog()._can_operate(self._interaction(1, Vec::new(), true, false), self._room("support-ticket-owner:7".to_string()), &(self._settings(HashMap::new())))).await;
         __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
     }
     pub async fn test_operator_role_and_user_allowed(&mut self) {
         let mut cog = self._cog();
         __xlate_assert_true(__XlatePyVal::Bool(((cog._can_operate(self._interaction(1, vec![10], false, false), self._room("support-ticket-owner:7".to_string()), &(self._settings(HashMap::new())))).await)), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool(((cog._can_operate(self._interaction(99, (), false, false), self._room("support-ticket-owner:7".to_string()), &(self._settings(HashMap::new())))).await)), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool(((cog._can_operate(self._interaction(99, Vec::new(), false, false), self._room("support-ticket-owner:7".to_string()), &(self._settings(HashMap::new())))).await)), self.__base.long_message, None);
     }
     pub async fn test_stranger_denied(&mut self) {
-        let mut ok = (self._cog()._can_operate(self._interaction(5, (), false, false), self._room("support-ticket-owner:7".to_string()), &(self._settings(HashMap::new())))).await;
+        let mut ok = (self._cog()._can_operate(self._interaction(5, Vec::new(), false, false), self._room("support-ticket-owner:7".to_string()), &(self._settings(HashMap::new())))).await;
         __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
     }
     pub async fn test_owner_allowed_only_when_user_manage_on(&mut self) {
         let mut cog = self._cog();
-        let mut interaction = self._interaction(7, (), false, false);
+        let mut interaction = self._interaction(7, Vec::new(), false, false);
         __xlate_assert_false(__XlatePyVal::Bool(((cog._can_operate(interaction, self._room("support-ticket-owner:7".to_string()), &(self._settings(HashMap::from([("user_manage".to_string(), serde_json::to_value(&(false)).unwrap())]))))).await)), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool(((cog._can_operate(interaction, self._room("support-ticket-owner:7".to_string()), &(self._settings(HashMap::from([("user_manage".to_string(), serde_json::to_value(&(true)).unwrap())]))))).await)), self.__base.long_message, None);
     }

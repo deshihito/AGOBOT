@@ -3537,7 +3537,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
 }
 
 pub fn _is_http_url(value: String) -> bool {
-    ((value.starts_with(&"http://") || value.starts_with(&"https://")) && ((value).chars().count() as i64) > 10)
+    ({ let __s: &str = AsRef::<str>::as_ref(&(value)); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) } && ((value).chars().count() as i64) > 10)
 }
 
 pub fn settings(guild_id: i64) -> Value {
@@ -3567,7 +3567,7 @@ pub fn parse_extra_lines(text: String) -> Value {
             extra["image_url"] = serde_json::to_value(&(__xlate_slice_str(&line, Some(3 as i64), None, None).trim().to_string())).unwrap();
         } else if (line.starts_with(&"サムネ:") || line.starts_with(&"サムネ：")) {
             extra["thumbnail_url"] = serde_json::to_value(&(__xlate_slice_str(&line, Some(4 as i64), None, None).trim().to_string())).unwrap();
-        } else if (line.starts_with(&"F:") || line.starts_with(&"F：")) {
+        } else if { let __s: &str = AsRef::<str>::as_ref(&(line)); __s.starts_with(AsRef::<str>::as_ref(&("F:"))) || __s.starts_with(AsRef::<str>::as_ref(&("F："))) } {
             let mut parts = __xlate_slice_str(&line, Some(2 as i64), None, None).split(&"|").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().map(|part| (*part).trim().to_string()).collect::<Vec<_>>();
             if __truthy(&({ let __v = (((parts).len() as i64) >= 2).clone(); if __v { { let __v = (__xlate_index(&(parts), 0 as i64)).clone(); if !(__v).is_empty() { serde_json::to_value(&(__xlate_index(&(parts), 1 as i64))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } } } else { serde_json::to_value(&(__v)).unwrap() } })) {
                 (extra).get("fields").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fields"))).clone().push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(__xlate_slice_str(&__xlate_index(&(parts), 0 as i64), None, Some(256 as i64), None))).unwrap()), (("value").to_string(), serde_json::to_value(&(__xlate_slice_str(&__xlate_index(&(parts), 1 as i64), None, Some(1024 as i64), None))).unwrap()), (("inline").to_string(), serde_json::to_value(&((((parts).len() as i64) >= 3 && { let __in_lhs = __xlate_index(&(parts), 2 as i64).to_lowercase(); let __in_t = ("inline".to_string(), "横並び".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }))).unwrap())].into_iter().collect()));

@@ -2106,7 +2106,7 @@ pub fn _value_matches(value: &Value, r#match: &Value) -> bool {
 
 pub fn is_missing_table(error: Exception) -> bool {
     let mut text = format!("{} {} {}", getattr(error, "code", ""), getattr(error, "message", ""), error);
-    { let __t = (("TABLE_NOT_FOUND".to_string(), "TABLE_NOT_ALLOWED".to_string(), "PGRST205".to_string(), "42P01".to_string(), ("does not exist").to_string(), ("Could not find the table").to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.any(|s| text.contains(&(*s)))
+    { let __t = (("TABLE_NOT_FOUND".to_string(), "TABLE_NOT_ALLOWED".to_string(), "PGRST205".to_string(), "42P01".to_string(), ("does not exist").to_string(), ("Could not find the table").to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.any(|s| text.contains(&s))
 }
 
 pub struct KVStore {
@@ -2394,7 +2394,7 @@ impl KVStore {
         if pending {
             return false;
         }
-        (!(__truthy(&(self._pending))) && done.into_iter().all(|task| ((*task).cancelled() == false && (*task).exception().is_none() && (*task).result() == true)))
+        (!(__truthy(&(self._pending))) && done.into_iter().all(|task| (task.cancelled() == false && task.exception().is_none() && task.result() == true)))
     }
     pub async fn aclose(&self) {
         let mut tasks = self._tasks.iter().cloned().collect::<Vec<_>>();
@@ -2757,7 +2757,7 @@ pub async fn flush_all(timeout: f64) -> bool {
         return true;
     }
     let mut results = (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-    results.into_iter().all(|result| (*result) == true)
+    results.into_iter().all(|result| result == true)
 }
 
 pub fn main() {

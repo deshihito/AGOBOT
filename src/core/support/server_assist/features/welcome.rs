@@ -4165,7 +4165,7 @@ pub fn _font_covers_japanese(path: String) -> bool {
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (cmap) escape into enclosing scope (core/support/server_assist/features/welcome.py:84:8)
-            return Some(_JP_PROBE.chars().map(|__c| __c.to_string()).all(|ch| cmap.contains(&__xlate_ord(&(*ch)))));
+            return Some(_JP_PROBE.chars().map(|__c| __c.to_string()).all(|ch| cmap.contains(&__xlate_ord(&ch))));
             None
         }));
         match __try_res_4 {

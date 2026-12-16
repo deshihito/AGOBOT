@@ -1527,7 +1527,7 @@ pub fn _selected_columns(value: &Value, types: HashMap<String, String>) -> Compo
     }
     let mut names = if (value.is_string()) { serde_json::to_value(&(value.as_str().unwrap().to_string().split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>())).unwrap() } else { (value).clone() };
     names = { let __v = (names); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|name| name.strip()).collect::<Vec<_>>();
-    if (!(names) || names.into_iter().any(|name| !((*name)))) {
+    if (!(names) || names.into_iter().any(|name| !(name))) {
         __xlate_raise("HTTPException", String::new());
     }
     sql.SQL(", ").join(names.into_iter().map(|name| _identifier(name, types)))
@@ -1546,7 +1546,7 @@ pub fn _execute_rpc(conn: Connection, request: RPCRequest) -> Value {
     if __xlate_value_compare("is", &allowed, &{ let _ = (()); serde_json::Value::Null }) {
         __xlate_raise("HTTPException", String::new());
     }
-    if (!(__truthy(&(RPCRequest::__classvar_params()))) || !({ let __v = (RPCRequest::__classvar_params()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.cloned().collect::<std::collections::HashSet<_>>().is_subset(&allowed))) {
+    if (!(__truthy(&(RPCRequest::__classvar_params()))) || !({ let __v = (RPCRequest::__classvar_params()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>().is_subset(&allowed))) {
         __xlate_raise("HTTPException", String::new());
     }
     let mut args = RPCRequest::__classvar_params().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().collect::<Vec<_>>();

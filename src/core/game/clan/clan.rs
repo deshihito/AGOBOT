@@ -2030,7 +2030,7 @@ pub const ACTIVITIES: (&str, &str, &str) = ("mining", "craft", "gacha");
 
 pub fn __data_LEVEL_TABLE() -> &'static Vec<(i64, i64, i64)> {
     static DATA: std::sync::OnceLock<Vec<(i64, i64, i64)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ((1, 0, 10), (2, 500, 15), (3, 2000, 20), (4, 5000, 30), (5, 12000, 50)))
+    DATA.get_or_init(|| vec![(1, 0, 10), (2, 500, 15), (3, 2000, 20), (4, 5000, 30), (5, 12000, 50)])
 }
 
 pub const STATS_LEVEL: i64 = 3;

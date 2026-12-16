@@ -3857,7 +3857,7 @@ pub fn github_items_from_pulls(pulls: &Value, full_name: String) -> Vec<Value> {
             continue;
         }
         let mut published = (__get(&pr, "created_at")).clone();
-        items.push(serde_json::to_value(&(SnsItem::new(format!("gh:pr:{}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }), format!("新しいPR #{}: {}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }, __str_of(&{ let __v = (__get(&pr, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string()), __str_of(&{ let __v = (__get(&pr, "html_url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://github.com/{}/pull/{}", full_name, { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }))).unwrap() } }), full_name, if (published.is_string()) { Some(published.as_str().unwrap().to_string()) } else { { let _ = (()); None } }, { None }, false, { None }, { None }, { None }, ()))).unwrap());
+        items.push(serde_json::to_value(&(SnsItem::new(format!("gh:pr:{}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }), format!("新しいPR #{}: {}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }, __str_of(&{ let __v = (__get(&pr, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string()), __str_of(&{ let __v = (__get(&pr, "html_url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://github.com/{}/pull/{}", full_name, { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }))).unwrap() } }), full_name, if (published.is_string()) { Some(published.as_str().unwrap().to_string()) } else { { let _ = (()); None } }, { None }, false, { None }, { None }, { None }, Vec::new()))).unwrap());
     }
     items
 }
@@ -3873,7 +3873,7 @@ pub fn github_items_from_issues(issues: &Value, full_name: String) -> Vec<Value>
             continue;
         }
         let mut published = (__get(&issue, "created_at")).clone();
-        items.push(serde_json::to_value(&(SnsItem::new(format!("gh:issue:{}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }), format!("新しいIssue #{}: {}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }, __str_of(&{ let __v = (__get(&issue, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string()), __str_of(&{ let __v = (__get(&issue, "html_url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://github.com/{}/issues/{}", full_name, { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }))).unwrap() } }), full_name, if (published.is_string()) { Some(published.as_str().unwrap().to_string()) } else { { let _ = (()); None } }, { None }, false, { None }, { None }, { None }, ()))).unwrap());
+        items.push(serde_json::to_value(&(SnsItem::new(format!("gh:issue:{}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }), format!("新しいIssue #{}: {}", { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }, __str_of(&{ let __v = (__get(&issue, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string()), __str_of(&{ let __v = (__get(&issue, "html_url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://github.com/{}/issues/{}", full_name, { let __v = &(number); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }))).unwrap() } }), full_name, if (published.is_string()) { Some(published.as_str().unwrap().to_string()) } else { { let _ = (()); None } }, { None }, false, { None }, { None }, { None }, Vec::new()))).unwrap());
     }
     items
 }
@@ -3896,7 +3896,7 @@ pub fn github_items_from_commits(commits: &Value, full_name: String) -> Vec<Valu
             let mut author = if ({ let __v = &(__get(&commit, "author")); (__v.is_object()) }) { (__get(&commit, "author")).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) };
             published = (__get(&author, "date")).clone();
         }
-        items.push(serde_json::to_value(&(SnsItem::new(format!("gh:commit:{}", sha), format!("新しいコミット: {}", if !(lines).is_empty() { __xlate_index(&(lines), 0 as i64) } else { __xlate_slice_str(&sha, None, Some(7 as i64), None) }), __str_of(&{ let __v = (__get(&row, "html_url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://github.com/{}/commit/{}", full_name, sha))).unwrap() } }), full_name, if (published.is_string()) { Some(published.as_str().unwrap().to_string()) } else { { let _ = (()); None } }, { None }, false, { None }, { None }, { None }, ()))).unwrap());
+        items.push(serde_json::to_value(&(SnsItem::new(format!("gh:commit:{}", sha), format!("新しいコミット: {}", if !(lines).is_empty() { __xlate_index(&(lines), 0 as i64) } else { __xlate_slice_str(&sha, None, Some(7 as i64), None) }), __str_of(&{ let __v = (__get(&row, "html_url")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(format!("https://github.com/{}/commit/{}", full_name, sha))).unwrap() } }), full_name, if (published.is_string()) { Some(published.as_str().unwrap().to_string()) } else { { let _ = (()); None } }, { None }, false, { None }, { None }, { None }, Vec::new()))).unwrap());
     }
     items
 }
@@ -4020,7 +4020,7 @@ pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
         let mut thumb_url = (if thumb.is_some() { thumb.get("url") } else { () } || !("").is_empty());
         let mut star = entry.find("media:group/media:community/media:starRating", _SNS_NS);
         let mut is_live = (thumb_url.contains(&"_live") || star.is_none());
-        items.push(SnsItem::new(video_id, (entry.findtext("a:title") || !("").is_empty()).strip(), (if link.is_some() { link.get("href") } else { () } || !(format!("https://www.youtube.com/watch?v={}", video_id)).is_empty()), name, entry.findtext("a:published"), (thumb_url || !(format!("https://i.ytimg.com/vi/{}/hqdefault.jpg", video_id)).is_empty()), is_live, { None }, { None }, { None }, ()));
+        items.push(SnsItem::new(video_id, (entry.findtext("a:title") || !("").is_empty()).strip(), (if link.is_some() { link.get("href") } else { () } || !(format!("https://www.youtube.com/watch?v={}", video_id)).is_empty()), name, entry.findtext("a:published"), (thumb_url || !(format!("https://i.ytimg.com/vi/{}/hqdefault.jpg", video_id)).is_empty()), is_live, { None }, { None }, { None }, Vec::new()));
     }
     (name, items)
 }
@@ -4045,7 +4045,7 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             continue;
         }
         let mut text = { let __v = (_sns_text(node.findtext("description"))).clone(); if !(__v).is_empty() { __v } else { _sns_text(node.findtext("title")) } };
-        items.push(SnsItem::new(item_id, text, link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }, ()));
+        items.push(SnsItem::new(item_id, text, link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }, Vec::new()));
     }
     (channel_title, items)
 }
@@ -4077,7 +4077,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             if !(item_id) {
                 continue;
             }
-            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !(__v).is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, (entry.findtext("a:published") || entry.findtext("a:updated")), { None }, false, { None }, { None }, { None }, ()));
+            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !(__v).is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, (entry.findtext("a:published") || entry.findtext("a:updated")), { None }, false, { None }, { None }, { None }, Vec::new()));
         }
         return (title, items);
     }
@@ -4090,7 +4090,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             continue;
         }
         let mut item_title = { let __v = (_sns_text(node.findtext("title"))).clone(); if !(__v).is_empty() { __v } else { _sns_text(node.findtext("description")) } };
-        items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }, ()));
+        items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }, Vec::new()));
     }
     (channel_title, items)
 }
@@ -4141,7 +4141,7 @@ pub fn _fx_count(row: &Value, key: String) -> Option<i64> {
 pub fn _fx_media(row: &Value) -> Vec<SnsMedia> {
     let mut media = (__get(&row, "media")).clone();
     if !((media.is_object())) {
-        return ();
+        return Vec::new();
     }
     let mut found: Vec<SnsMedia> = Vec::<SnsMedia>::new();
     for entry in { let __v = ({ let __v = (__get(&media, "all")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
@@ -4149,7 +4149,7 @@ pub fn _fx_media(row: &Value) -> Vec<SnsMedia> {
             continue;
         }
         let mut url = (__get(&entry, "url")).clone();
-        if (!((url.is_string())) || !((url.as_str().unwrap().to_string().starts_with(&"http://") || url.as_str().unwrap().to_string().starts_with(&"https://")))) {
+        if (!((url.is_string())) || !({ let __s: &str = AsRef::<str>::as_ref(&(url.as_str().unwrap().to_string())); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) })) {
             continue;
         }
         let mut kind = (__get(&entry, "type")).clone();
@@ -4157,7 +4157,7 @@ pub fn _fx_media(row: &Value) -> Vec<SnsMedia> {
             found.push(SnsMedia::new("photo".to_string(), url.as_str().unwrap().to_string(), { None }));
         } else if __xlate_value_compare("in", &kind, &serde_json::to_value(&(("video".to_string(), "gif".to_string()))).unwrap()) {
             let mut thumb = (__get(&entry, "thumbnail_url")).clone();
-            found.push(SnsMedia::new("video".to_string(), url.as_str().unwrap().to_string(), if ((thumb.is_string()) && (thumb.as_str().unwrap().to_string().starts_with(&"http://") || thumb.as_str().unwrap().to_string().starts_with(&"https://"))) { Some(thumb.as_str().unwrap().to_string()) } else { { let _ = (()); None } }));
+            found.push(SnsMedia::new("video".to_string(), url.as_str().unwrap().to_string(), if ((thumb.is_string()) && { let __s: &str = AsRef::<str>::as_ref(&(thumb.as_str().unwrap().to_string())); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) }) { Some(thumb.as_str().unwrap().to_string()) } else { { let _ = (()); None } }));
         }
     }
     found.iter().cloned().collect::<Vec<_>>()
@@ -4288,7 +4288,7 @@ impl SnsFetcher {
             return r#match.clone().unwrap().group(1);
         }
         let mut page_url: String = String::new();
-        if (raw.to_lowercase().starts_with(&"http://") || raw.to_lowercase().starts_with(&"https://")) {
+        if { let __s: &str = AsRef::<str>::as_ref(&(raw.to_lowercase())); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) } {
             let mut host = (urlparse(raw).hostname || !("").is_empty()).lower();
             if !((host == "youtube.com" || host.endswith(".youtube.com"))) {
                 __xlate_raise("SnsError|Exception|Exception", format!("{}", "YouTubeのURLではありません。"));

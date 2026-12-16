@@ -2402,12 +2402,12 @@ pub fn _normalize(content: Option<String>) -> String {
 
 pub fn is_nurupo(content: String) -> bool {
     let mut text = _normalize(Some(content));
-    { let __t = (NURUPO_PHRASES); vec![__t.0.clone(), __t.1.clone()].into_iter() }.any(|phrase| text.contains((*phrase)))
+    { let __t = (NURUPO_PHRASES); vec![__t.0.clone(), __t.1.clone()].into_iter() }.any(|phrase| text.contains(phrase))
 }
 
 pub fn is_ga(content: Option<String>) -> bool {
     let mut text = _normalize(content);
-    ({ let __cmp_0 = ((text).chars().count() as i64); (0 < __cmp_0) && (__cmp_0 <= GA_MAX_CHARS) } && { let __t = (GA_CHARS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.any(|c| text.contains((*c))))
+    ({ let __cmp_0 = ((text).chars().count() as i64); (0 < __cmp_0) && (__cmp_0 <= GA_MAX_CHARS) } && { let __t = (GA_CHARS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.any(|c| text.contains(c)))
 }
 
 // UNIMPLEMENTED: function `_fmt_time` has unannotated parameter(s): elapsed_ms (core/game/nurupo_rta/cog.py:64:0)

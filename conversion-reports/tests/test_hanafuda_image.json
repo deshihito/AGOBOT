@@ -2,8 +2,8 @@
   "source": "tests/test_hanafuda_image.py",
   "from": "python",
   "to": "rust",
-  "total": 661,
-  "full": 591,
+  "total": 643,
+  "full": 573,
   "partial": 42,
   "unsupported": [
     {

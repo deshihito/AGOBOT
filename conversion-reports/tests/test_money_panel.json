@@ -2,8 +2,8 @@
   "source": "tests/test_money_panel.py",
   "from": "python",
   "to": "rust",
-  "total": 893,
-  "full": 751,
+  "total": 899,
+  "full": 760,
   "partial": 90,
   "unsupported": [
     {
@@ -299,24 +299,6 @@
       "node": "MethodCall",
       "rule": "py-discord-ui",
       "reason": "discord UI method callback has no rule"
-    },
-    {
-      "src": "tests/test_money_panel.py:341:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_money_panel.py:342:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_money_panel.py:344:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

@@ -2730,8 +2730,8 @@ impl QuickDeadEndTest {
     pub fn test_help_overview_not_in_palette(&mut self) {
         use crate::core::general::action_registry::build_help_actions;
         let (mut spec) = { let __seq = &(build_help_actions()); (__seq[0].clone()) };
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_not_in(__XlatePyVal::Str(("palette").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("shortcut").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string())).collect()), self.__base.long_message, None);
     }
 }
 

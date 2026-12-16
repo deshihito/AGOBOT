@@ -2,8 +2,8 @@
   "source": "core/game/poker/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 939,
-  "full": 819,
+  "total": 937,
+  "full": 817,
   "partial": 79,
   "unsupported": [
     {

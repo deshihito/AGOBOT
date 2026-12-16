@@ -6490,7 +6490,7 @@ impl SelectMenuTest {
     }
     pub fn test_othello_uses_numbered_select(&mut self) {
         let mut view = OthelloMoveView::new((), __XlateObject::new(), legal_moves(new_board(), WHITE), "");
-        __xlate_assert_true(__XlatePyVal::Bool((__xlate_index(&(view.selects), 0 as i64).options.into_iter().all(|option| (*option).label.endswith("番")))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((__xlate_index(&(view.selects), 0 as i64).options.into_iter().all(|option| option.label.endswith("番")))), self.__base.long_message, None);
     }
     pub fn test_shogi_uses_numbered_select(&mut self) {
         let mut view = ShogiMoveView::new((), __XlateObject::new(), vec![("1".to_string(), (0, 0))], 0, "");

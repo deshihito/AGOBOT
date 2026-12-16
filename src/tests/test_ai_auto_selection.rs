@@ -4900,7 +4900,7 @@ impl AiAutoSelectionTest {
         let mut general = load_cog("general".to_string());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_ai_auto_selection.py:89:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__XlatePyVal::Bool((view.select.options.into_iter().any(|option| ((*option).default && (*option).value == "deepaicode::muse-ember")))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((view.select.options.into_iter().any(|option| (option.default && option.value == "deepaicode::muse-ember")))), self.__base.long_message, None);
     }
     pub async fn test_ai_uses_selected_omnirush_cli_model(&mut self) {
         let mut ai = load_cog("ai".to_string());

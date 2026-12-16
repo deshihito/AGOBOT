@@ -2579,7 +2579,7 @@ pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, mut y: i64) -> i64 
     let mut bar_w = std::cmp::max(6, ((slot * 0.58) as i64));
     let mut baseline = y + bar_area_h;
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
-    let mut peak_hours = card.peaks.iter().copied().collect::<std::collections::HashSet<_>>();
+    let mut peak_hours = card.peaks.iter().cloned().collect::<std::collections::HashSet<_>>();
     for (hour, count) in hist.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         if (count <= 0 || peak_value <= 0) {
             continue;

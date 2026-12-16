@@ -4576,7 +4576,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
     if __xlate_val_to_i64(&{ let __v = (__get(&pool_raw, "pool")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }) != RESET_POOL {
         return false;
     }
-    if { let __t = (_POOL_RESET_KEYS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone()].into_iter() }.any(|key| __xlate_val_to_i64(&{ let __v = (__get(&pool_raw, (*key))).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }) != 0) {
+    if { let __t = (_POOL_RESET_KEYS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone()].into_iter() }.any(|key| __xlate_val_to_i64(&{ let __v = (__get(&pool_raw, key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }) != 0) {
         return false;
     }
     rows.iter().all(|row| (__xlate_val_to_i64(&{ let __v = (__get(&(*row), "balance")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }) == RESET_BALANCE && __xlate_val_to_i64(&{ let __v = (__get(&(*row), "debt")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }) == 0))

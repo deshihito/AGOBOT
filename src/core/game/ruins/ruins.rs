@@ -1951,7 +1951,7 @@ impl RuinsGame {
                 }
             }
         }
-        self.in_ruin = self.players.iter().copied().collect::<std::collections::HashSet<_>>();
+        self.in_ruin = self.players.iter().cloned().collect::<std::collections::HashSet<_>>();
         self.carrying = self.players.iter().map(|uid| ((*uid), 0)).collect::<std::collections::HashMap<_, _>>();
         self.path_gems = Some(serde_json::to_value(&(0)).unwrap());
         self.path_artifacts = Vec::<i64>::new();

@@ -2,8 +2,8 @@
   "source": "core/general/wallet/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 338,
-  "full": 281,
+  "total": 336,
+  "full": 279,
   "partial": 27,
   "unsupported": [
     {
