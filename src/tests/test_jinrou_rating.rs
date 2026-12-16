@@ -4931,7 +4931,6 @@ impl RatingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "cog" => __xlate_catch(|| { self.cog(); }),
                         "test_village_win_saves_everyone" => __xlate_catch(|| { __xlate_block_on(async { (self.test_village_win_saves_everyone()).await; }); }),
                         "test_result_does_not_depend_on_order" => __xlate_catch(|| { __xlate_block_on(async { (self.test_result_does_not_depend_on_order()).await; }); }),
                         "test_second_game_updates_existing_rows" => __xlate_catch(|| { __xlate_block_on(async { (self.test_second_game_updates_existing_rows()).await; }); }),
@@ -4954,7 +4953,6 @@ impl RatingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "cog" => __xlate_catch(|| { self.cog(); }),
                         "test_village_win_saves_everyone" => __xlate_catch_future(async { (self.test_village_win_saves_everyone()).await; }).await,
                         "test_result_does_not_depend_on_order" => __xlate_catch_future(async { (self.test_result_does_not_depend_on_order()).await; }).await,
                         "test_second_game_updates_existing_rows" => __xlate_catch_future(async { (self.test_second_game_updates_existing_rows()).await; }).await,
@@ -4974,7 +4972,9 @@ impl RatingTest {
     pub fn r#use<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `use` has unannotated parameter `db`")
     }
-    // UNIMPLEMENTED: return type of `cog` cannot be determined uniquely from its return statements (tests/test_jinrou_rating.py:79:4)
+    pub fn cog(&mut self) {
+        todo!("UNIMPLEMENTED: return type of `cog` cannot be determined uniquely from its return statements (tests/test_jinrou_rating.py:79:4)")
+    }
     pub fn by_id<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `by_id` has unannotated parameter `db`")
     }

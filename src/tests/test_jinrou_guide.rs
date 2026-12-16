@@ -8185,7 +8185,6 @@ impl YandereTeamTest {
                         "assert_victory_embed" => __xlate_catch(|| { self.assert_victory_embed(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "game" => __xlate_catch(|| { self.game(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "cog" => __xlate_catch(|| { self.cog(); }),
                         "test_yandere_is_wolf_side" => __xlate_catch(|| { self.test_yandere_is_wolf_side(); }),
                         "test_parity_counts_yandere" => __xlate_catch(|| { __xlate_block_on(async { (self.test_parity_counts_yandere()).await; }); }),
                         "test_yandere_alone_does_not_keep_game_going" => __xlate_catch(|| { __xlate_block_on(async { (self.test_yandere_alone_does_not_keep_game_going()).await; }); }),
@@ -8209,7 +8208,6 @@ impl YandereTeamTest {
                         "assert_victory_embed" => __xlate_catch(|| { self.assert_victory_embed(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "game" => __xlate_catch(|| { self.game(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "cog" => __xlate_catch(|| { self.cog(); }),
                         "test_yandere_is_wolf_side" => __xlate_catch(|| { self.test_yandere_is_wolf_side(); }),
                         "test_parity_counts_yandere" => __xlate_catch_future(async { (self.test_parity_counts_yandere()).await; }).await,
                         "test_yandere_alone_does_not_keep_game_going" => __xlate_catch_future(async { (self.test_yandere_alone_does_not_keep_game_going()).await; }).await,
@@ -8252,7 +8250,9 @@ impl YandereTeamTest {
         game.game_channel = Some(serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(5)).unwrap())]))).unwrap())]))).unwrap());
         game
     }
-    // UNIMPLEMENTED: return type of `cog` cannot be determined uniquely from its return statements (tests/test_jinrou_guide.py:201:4)
+    pub fn cog(&mut self) {
+        todo!("UNIMPLEMENTED: return type of `cog` cannot be determined uniquely from its return statements (tests/test_jinrou_guide.py:201:4)")
+    }
     pub fn test_yandere_is_wolf_side(&mut self) {
         let mut game = self.game(HashMap::from([(1, "ヤンデレ".to_string()), (2, "占い師".to_string())]), { None });
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::game::jinrou::common::_is_wolf_side(game, 1))), self.__base.long_message, None);

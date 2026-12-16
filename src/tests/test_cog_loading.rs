@@ -3064,6 +3064,10 @@ impl CogLoadingTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar__cwd() -> &'static std::sync::Mutex<String> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<String>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(String::new()))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -3083,10 +3087,6 @@ impl CogLoadingTest {
             }
         }
         __errs
-    }
-    pub fn __classvar__cwd() -> &'static std::sync::Mutex<String> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(String::new()))
     }
     pub fn setUpClass() {
         *CogLoadingTest::__classvar__cwd().lock().unwrap() = std::env::current_dir().unwrap().to_string_lossy().into_owned();

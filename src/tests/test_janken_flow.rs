@@ -5417,7 +5417,6 @@ impl JankenFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "hand_view" => __xlate_catch(|| { __xlate_block_on(async { (self.hand_view(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_duplicate_recruit_refused" => __xlate_catch(|| { __xlate_block_on(async { (self.test_duplicate_recruit_refused()).await; }); }),
                         "test_multiplayer_draw_then_win" => __xlate_catch(|| { __xlate_block_on(async { (self.test_multiplayer_draw_then_win()).await; }); }),
                         "test_timeout_loses" => __xlate_catch(|| { __xlate_block_on(async { (self.test_timeout_loses()).await; }); }),
@@ -5440,7 +5439,6 @@ impl JankenFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "hand_view" => __xlate_catch_future(async { (self.hand_view(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_duplicate_recruit_refused" => __xlate_catch_future(async { (self.test_duplicate_recruit_refused()).await; }).await,
                         "test_multiplayer_draw_then_win" => __xlate_catch_future(async { (self.test_multiplayer_draw_then_win()).await; }).await,
                         "test_timeout_loses" => __xlate_catch_future(async { (self.test_timeout_loses()).await; }).await,
@@ -5465,7 +5463,9 @@ impl JankenFlowTest {
     pub async fn start<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
     }
-    // UNIMPLEMENTED: return type of `hand_view` cannot be determined uniquely from its return statements (tests/test_janken_flow.py:48:4)
+    pub async fn hand_view<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `hand_view` cannot be determined uniquely from its return statements (tests/test_janken_flow.py:48:4)")
+    }
     pub async fn test_duplicate_recruit_refused(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_janken_flow.py:56:8)
         __xlate_assert_eq(__xlate_py_from_json(&(self.cog.games)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);

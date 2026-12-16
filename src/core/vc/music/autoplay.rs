@@ -1637,11 +1637,11 @@ impl AutoplayMixin {
         }
         let mut store = crate::core::vc::music::history::get_store();
         store.__base.maybe_flush();
-        let mut histories = members.iter().map(|m| ((*m).id, store.user_tracks((*m).id))).collect::<std::collections::HashMap<_, _>>();
+        let mut histories = members.iter().map(|m| (((*m).id).clone(), store.user_tracks((*m).id))).collect::<std::collections::HashMap<_, _>>();
         let mut related = (self._fetch_related_tracks(guild_id, state)).await;
         let mut global_pool = store.all_tracks();
         let mut exclude = self._autoplay_exclude_keys(state);
-        let mut member_names = members.iter().map(|m| ((*m).id, { let __v = ({ let _ = &(*m); () }).clone(); if { let _ = (__v); false } { __v } else { { let __v = ({ let _ = &(*m); "" }).clone(); if !(__v).is_empty() { __v } else { "メンバー" } } } })).collect::<std::collections::HashMap<_, _>>();
+        let mut member_names = members.iter().map(|m| (((*m).id).clone(), { let __v = ({ let _ = &(*m); () }).clone(); if { let _ = (__v); false } { __v } else { { let __v = ({ let _ = &(*m); "" }).clone(); if !(__v).is_empty() { __v } else { "メンバー" } } } })).collect::<std::collections::HashMap<_, _>>();
         for _attempt in 0..3 {
             let mut picked = crate::core::vc::music::history::select_autoplay_candidate(histories, Some(related), Some(global_pool), exclude, todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch"), state.get("autoplay_last_user_id"));
             if picked.is_none() {

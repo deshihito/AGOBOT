@@ -5376,7 +5376,6 @@ impl NGWordTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_contains_ng_case_insensitive" => __xlate_catch(|| { self.test_contains_ng_case_insensitive(); }),
                         "test_word_list_is_large_enough" => __xlate_catch(|| { self.test_word_list_is_large_enough(); }),
                         "test_not_enough_players_cleans_state" => __xlate_catch(|| { __xlate_block_on(async { (self.test_not_enough_players_cleans_state()).await; }); }),
@@ -5401,7 +5400,6 @@ impl NGWordTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_contains_ng_case_insensitive" => __xlate_catch(|| { self.test_contains_ng_case_insensitive(); }),
                         "test_word_list_is_large_enough" => __xlate_catch(|| { self.test_word_list_is_large_enough(); }),
                         "test_not_enough_players_cleans_state" => __xlate_catch_future(async { (self.test_not_enough_players_cleans_state()).await; }).await,
@@ -5425,7 +5423,9 @@ impl NGWordTest {
         self.members = { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|i| FakeMember::new(serde_json::to_value(&(i)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null })).collect::<Vec<_>>();
         self.cog = crate::core::support::ngword::cog::NGWord::new(__XlateNamespace::new(vec![]));
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_ngword_flow.py:24:4)
+    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_ngword_flow.py:24:4)")
+    }
     pub fn test_contains_ng_case_insensitive(&mut self) {
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::ngword::cog::contains_ng("WWW笑".to_string(), "w".to_string()))), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((crate::core::support::ngword::cog::contains_ng("こんにちは".to_string(), "なるほど".to_string()))), self.__base.long_message, None);

@@ -7745,7 +7745,6 @@ impl QuickCommandFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "run_quick" => __xlate_catch(|| { __xlate_block_on(async { (self.run_quick(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_unknown_action_replies_error" => __xlate_catch(|| { __xlate_block_on(async { (self.test_unknown_action_replies_error()).await; }); }),
                         "test_simple_action_dispatches_directly" => __xlate_catch(|| { __xlate_block_on(async { (self.test_simple_action_dispatches_directly()).await; }); }),
                         "test_required_param_action_enters_completion_flow" => __xlate_catch(|| { __xlate_block_on(async { (self.test_required_param_action_enters_completion_flow()).await; }); }),
@@ -7770,7 +7769,6 @@ impl QuickCommandFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "run_quick" => __xlate_catch_future(async { (self.run_quick(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_unknown_action_replies_error" => __xlate_catch_future(async { (self.test_unknown_action_replies_error()).await; }).await,
                         "test_simple_action_dispatches_directly" => __xlate_catch_future(async { (self.test_simple_action_dispatches_directly()).await; }).await,
                         "test_required_param_action_enters_completion_flow" => __xlate_catch_future(async { (self.test_required_param_action_enters_completion_flow()).await; }).await,
@@ -7791,7 +7789,9 @@ impl QuickCommandFlowTest {
     pub fn make_cog(&mut self, cogs: HashMap<String, Value>) -> crate::core::general::quick::cog::QuickCog {
         crate::core::general::quick::cog::QuickCog::new(todo!("UNIMPLEMENTED: keyword arguments are not supported"))
     }
-    // UNIMPLEMENTED: return type of `run_quick` cannot be determined uniquely from its return statements (tests/test_quick_palette.py:134:4)
+    pub async fn run_quick<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: return type of `run_quick` cannot be determined uniquely from its return statements (tests/test_quick_palette.py:134:4)")
+    }
     pub async fn test_unknown_action_replies_error(&mut self) {
         let mut cog = self.make_cog(HashMap::new());
         let mut interaction = fake_interaction(42);

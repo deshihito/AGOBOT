@@ -1032,21 +1032,31 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 #[allow(dead_code)]
 #[derive(Clone)]
-struct __XlateObject(std::rc::Rc<()>);
+struct __XlateObject(std::sync::Arc<()>);
 impl __XlateObject {
     fn new() -> Self {
-        Self(std::rc::Rc::new(()))
+        Self(std::sync::Arc::new(()))
     }
 }
 impl PartialEq for __XlateObject {
     fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<__XlateObject> for &__XlateObject {
+    fn eq(&self, __other: &__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<&__XlateObject> for __XlateObject {
+    fn eq(&self, __other: &&__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
     }
 }
 impl Eq for __XlateObject {}
 impl std::hash::Hash for __XlateObject {
     fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
-        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+        (std::sync::Arc::as_ptr(&self.0) as usize).hash(__state);
     }
 }
 impl std::fmt::Debug for __XlateObject {
@@ -1054,7 +1064,7 @@ impl std::fmt::Debug for __XlateObject {
         write!(
             __f,
             "<object object at {:#x}>",
-            std::rc::Rc::as_ptr(&self.0) as usize
+            std::sync::Arc::as_ptr(&self.0) as usize
         )
     }
 }
@@ -9210,7 +9220,7 @@ impl LunaSettingsStoreTest {
         { let __cleanup_arg_0 = { let _ = (()); &serde_json::Value::Null }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::server_assist::features::luna_ai::shutdown(__cleanup_arg_0); }))); };
     }
     pub fn test_feature_is_discovered(&mut self) {
-        let mut features = discover_features(true).iter().map(|feature| (((*feature).key).clone(), (*feature))).collect::<std::collections::HashMap<_, _>>();
+        let mut features = discover_features(true).iter().map(|feature| (((*feature).key).clone(), ((*feature)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_in(__XlatePyVal::Str(("luna_ai").to_string()), __XlatePyVal::Dict((features).iter().map(|(__pyk_132, __pyv_133)| (__XlatePyVal::Str((__pyk_132).to_string()), { let __pyo_134 = (__pyv_133); __XlatePyVal::Object(format!("{:?}", __pyo_134), "Feature".to_string(), vec![("key".to_string(), __XlatePyVal::Str((&__pyo_134.key).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_134.label).to_string())), ("description".to_string(), __XlatePyVal::Str((&__pyo_134.description).to_string())), ("order".to_string(), __XlatePyVal::Int((*(&__pyo_134.order)) as i128)), ("module_name".to_string(), __XlatePyVal::Str((&__pyo_134.module_name).to_string()))], vec!["Feature".to_string()]) })).collect()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str(((features).get("luna_ai").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "luna_ai"))).clone().label).to_string()), __XlatePyVal::Str(("Luna AI").to_string()), self.__base.long_message, None);
     }
@@ -9241,7 +9251,7 @@ impl LunaSettingsStoreTest {
     }
     pub fn test_action_registry_spec(&mut self) {
         use crate::core::general::action_registry::default_action_specs;
-        let mut specs = default_action_specs().iter().map(|spec| (((*spec).id).clone(), (*spec))).collect::<std::collections::HashMap<_, _>>();
+        let mut specs = default_action_specs().iter().map(|spec| (((*spec).id).clone(), ((*spec)).clone())).collect::<std::collections::HashMap<_, _>>();
         let mut spec = (specs).get("support:assist_luna_ai").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "support:assist_luna_ai"))).clone();
         __xlate_assert_eq(__XlatePyVal::Str((spec.label).to_string()), __XlatePyVal::Str(("Luna AI").to_string()), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_142| __XlatePyVal::Str((__pyv_142).to_string())).collect()), self.__base.long_message, None);

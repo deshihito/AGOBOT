@@ -6347,7 +6347,7 @@ pub fn _action_select(panel: crate::core::general::panel::GeneralPanel) -> __Xla
 }
 
 pub fn _buttons(panel: crate::core::general::panel::GeneralPanel) -> HashMap<Option<String>, __XlateUiItem> {
-    panel.clone().get_children().iter().filter(|c| { let _ = (((**c)).get_custom_id()); false }).map(|c| ((*c).clone().get_custom_id(), (*c))).collect::<std::collections::HashMap<_, _>>()
+    panel.clone().get_children().iter().filter(|c| { let _ = (((**c)).get_custom_id()); false }).map(|c| (((*c).clone().get_custom_id()).clone(), ((*c)).clone())).collect::<std::collections::HashMap<_, _>>()
 }
 
 pub fn __data__OLD_MONEY_VALUES() -> &'static HashSet<String> {

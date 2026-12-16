@@ -7575,7 +7575,7 @@ impl SupportPanelWarpRenderTest {
     pub fn _warp_ids(&mut self, genre: String) -> HashMap<Option<String>, Option<String>> {
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView (tests/test_panel_warps.py:93:8)
         let mut view = SupportPanelView::new((), genre, false, (), (), ());
-        view.clone().get_children().iter().filter(|item| ({ let _ = (((**item)).get_custom_id()); false } && __xlate_value_compare("in", &serde_json::to_value(&(":warp_")).unwrap(), &serde_json::to_value(&((**item).clone().get_custom_id())).unwrap()))).map(|item| ((*item).clone().get_custom_id(), (*item).clone().get_label())).collect::<std::collections::HashMap<_, _>>()
+        view.clone().get_children().iter().filter(|item| ({ let _ = (((**item)).get_custom_id()); false } && __xlate_value_compare("in", &serde_json::to_value(&(":warp_")).unwrap(), &serde_json::to_value(&((**item).clone().get_custom_id())).unwrap()))).map(|item| (((*item).clone().get_custom_id()).clone(), ((*item).clone().get_label()).clone())).collect::<std::collections::HashMap<_, _>>()
     }
     pub fn test_boardnotify_has_warp(&mut self) {
         __xlate_assert_eq(__XlatePyVal::Dict((self._warp_ids("boardnotify".to_string())).iter().map(|(__pyk_119, __pyv_120)| (match (__pyk_119) { Some(__pyv_121) => __XlatePyVal::Str((__pyv_121).to_string()), None => __XlatePyVal::Null }, match (__pyv_120) { Some(__pyv_122) => __XlatePyVal::Str((__pyv_122).to_string()), None => __XlatePyVal::Null })).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("panel:support:warp_general_boardnotify_rta").to_string()), __XlatePyVal::Str(("RTAランキングへ移動").to_string()))]), self.__base.long_message, None);

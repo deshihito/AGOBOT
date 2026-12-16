@@ -6803,6 +6803,10 @@ impl ParseTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_parsed() -> &'static std::sync::Mutex<AreaForecast> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<AreaForecast>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::weather::forecast::AreaForecast::__xlate_placeholder()))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -6827,10 +6831,6 @@ impl ParseTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_parsed() -> &'static std::sync::Mutex<AreaForecast> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<AreaForecast>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::weather::forecast::AreaForecast::__xlate_placeholder()))
     }
     pub fn setUpClass() {
         *ParseTest::__classvar_parsed().lock().unwrap() = crate::core::general::weather::forecast::parse_forecast(&(load_fixture("130000".to_string())), "130000".to_string(), __data_FETCHED());
@@ -6938,6 +6938,10 @@ impl RenderTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_parsed() -> &'static std::sync::Mutex<AreaForecast> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<AreaForecast>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::weather::forecast::AreaForecast::__xlate_placeholder()))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -6956,10 +6960,6 @@ impl RenderTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_parsed() -> &'static std::sync::Mutex<AreaForecast> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<AreaForecast>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::weather::forecast::AreaForecast::__xlate_placeholder()))
     }
     pub fn setUpClass() {
         *RenderTest::__classvar_parsed().lock().unwrap() = crate::core::general::weather::forecast::parse_forecast(&(load_fixture("130000".to_string())), "130000".to_string(), __data_FETCHED());

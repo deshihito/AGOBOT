@@ -1909,7 +1909,7 @@ pub fn validate_params(spec: ActionSpec, params: Option<Value>) -> Value {
     if !(({ let __v = &(params.clone().unwrap()); (__v.is_object()) })) {
         __xlate_raise("ValueError", format!("{}", "params は辞書で指定してください。"));
     }
-    let mut by_name = spec.params.iter().map(|param| (((*param).name).clone(), (*param))).collect::<std::collections::HashMap<_, _>>();
+    let mut by_name = spec.params.iter().map(|param| (((*param).name).clone(), ((*param)).clone())).collect::<std::collections::HashMap<_, _>>();
     let mut cleaned: Value = serde_json::Value::Object(vec![].into_iter().collect());
     for (name, value) in params.clone().unwrap().as_object().unwrap().iter() {
         let mut param = by_name.get(name).cloned();

@@ -5959,6 +5959,14 @@ impl MusicActivityApiTest {
         let mut __this = Self { __base: __XlateTestCase::new(), bot: FakeBot::__xlate_placeholder(), client: None, environment: __XlateMockPatcher::for_env(Vec::new(), false) };
         __this
     }
+    pub fn __classvar_loop() -> &'static std::sync::Mutex<Option<Value>> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(None))
+    }
+    pub fn __classvar_loop_thread() -> &'static std::sync::Mutex<Option<Value>> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(None))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -5967,7 +5975,6 @@ impl MusicActivityApiTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "tearDown" => __xlate_catch(|| { self.tearDown(); }),
-                        "post_signed" => __xlate_catch(|| { self.post_signed(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "valid_payload" => __xlate_catch(|| { self.valid_payload(); }),
                         "test_hmac_authorized_state_contains_only_video_metadata" => __xlate_catch(|| { self.test_hmac_authorized_state_contains_only_video_metadata(); }),
                         "test_unsigned_or_wrong_path_requests_are_rejected" => __xlate_catch(|| { self.test_unsigned_or_wrong_path_requests_are_rejected(); }),
@@ -5984,14 +5991,6 @@ impl MusicActivityApiTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_loop() -> &'static std::sync::Mutex<Option<Value>> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(None))
-    }
-    pub fn __classvar_loop_thread() -> &'static std::sync::Mutex<Option<Value>> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(None))
     }
     pub fn setUpClass() {
         *MusicActivityApiTest::__classvar_loop().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: `asyncio.new_event_loop()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null });
@@ -6021,7 +6020,9 @@ impl MusicActivityApiTest {
     pub fn tearDown(&mut self) {
         keep_alive._bot = ();
     }
-    // UNIMPLEMENTED: return type of `post_signed` cannot be determined uniquely from its return statements (tests/test_music_activity_api.py:103:4)
+    pub fn post_signed<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+        todo!("UNIMPLEMENTED: return type of `post_signed` cannot be determined uniquely from its return statements (tests/test_music_activity_api.py:103:4)")
+    }
     pub fn valid_payload(&mut self) -> Value {
         serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(format!("{}", MusicActivityApiTest::guild_id))).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(format!("{}", MusicActivityApiTest::channel_id))).unwrap()), (("user_id").to_string(), serde_json::to_value(&(format!("{}", MusicActivityApiTest::user_id))).unwrap())].into_iter().collect())
     }

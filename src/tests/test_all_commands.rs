@@ -7997,29 +7997,6 @@ impl AllCommandsTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "runs" => __xlate_catch(|| { self.runs(); }),
-                        "test_every_command_has_arguments" => __xlate_catch(|| { self.test_every_command_has_arguments(); }),
-                        "test_commands_do_not_raise" => __xlate_catch(|| { self.test_commands_do_not_raise(); }),
-                        "test_commands_reply" => __xlate_catch(|| { self.test_commands_reply(); }),
-                        "test_known_issues_are_still_present" => __xlate_catch(|| { self.test_known_issues_are_still_present(); }),
-                        "test_nothing_is_written_into_the_repository" => __xlate_catch(|| { self.test_nothing_is_written_into_the_repository(); }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res { __errs.push(__e); }
-                }
-                __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
-                }
-            }
-        }
-        __errs
-    }
     pub fn __classvar__cwd() -> &'static std::sync::Mutex<String> {
         static DATA: std::sync::OnceLock<std::sync::Mutex<String>> = std::sync::OnceLock::new();
         DATA.get_or_init(|| std::sync::Mutex::new(String::new()))
@@ -8059,6 +8036,29 @@ impl AllCommandsTest {
     pub fn __classvar_prefix() -> &'static std::sync::Mutex<Option<Value>> {
         static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
         DATA.get_or_init(|| std::sync::Mutex::new(None))
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "runs" => __xlate_catch(|| { self.runs(); }),
+                        "test_every_command_has_arguments" => __xlate_catch(|| { self.test_every_command_has_arguments(); }),
+                        "test_commands_do_not_raise" => __xlate_catch(|| { self.test_commands_do_not_raise(); }),
+                        "test_commands_reply" => __xlate_catch(|| { self.test_commands_reply(); }),
+                        "test_known_issues_are_still_present" => __xlate_catch(|| { self.test_known_issues_are_still_present(); }),
+                        "test_nothing_is_written_into_the_repository" => __xlate_catch(|| { self.test_nothing_is_written_into_the_repository(); }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res { __errs.push(__e); }
+                }
+                __XlateCleanup::Closure(__f) => {
+                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
+                }
+            }
+        }
+        __errs
     }
     pub fn setUpClass() {
         *AllCommandsTest::__classvar__cwd().lock().unwrap() = std::env::current_dir().unwrap().to_string_lossy().into_owned();

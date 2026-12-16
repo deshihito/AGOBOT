@@ -2967,7 +2967,7 @@ impl WebApp {
     pub fn _start_job(&mut self, job: &Value) {
         let mut project = self.store.project(__str_of(&((job).get("project_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "project_id"))).clone())));
         let mut workspace = std::path::PathBuf::from((((project).as_ref().expect("NoneType is not subscriptable")).get("workspace").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "workspace"))).clone()).as_str().unwrap_or(""));
-        let mut job_dir = self.data.join("jobs").join((job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone());
+        let mut job_dir = self.data.join("jobs").join(((job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_str().unwrap_or(""));
         { let __r = if true { std::fs::create_dir_all(&job_dir) } else { std::fs::create_dir(&job_dir) }; match __r { Ok(()) => (), Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (), Err(__e) => __xlate_raise("OSError", __e.to_string()) } };
         let mut branch = format!("harness/{}", __str_of(&(job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()));
         let mut units = { let __v = (self.repo_units(&(serde_json::to_value(&(project)).unwrap()))).clone(); if !(__v).is_empty() { __v } else { vec![serde_json::Value::Object(vec![(("dir").to_string(), serde_json::to_value(&(workspace)).unwrap()), (("full").to_string(), (match &(project) { Some(__xlate_dict) => __get(&__xlate_dict, "github_full_name"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone())].into_iter().collect())] } };
@@ -2977,7 +2977,7 @@ impl WebApp {
             let mut wt_root = job_dir.join("wt");
             for unit in git_units {
                 let mut d = (unit).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone();
-                let mut target = if ((git_units).len() as i64) == 1 { wt_root } else { wt_root.join(d.get("name").cloned().unwrap_or(serde_json::Value::Null)) };
+                let mut target = if ((git_units).len() as i64) == 1 { wt_root } else { wt_root.join((d.get("name").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")) };
                 let (_, mut st) = _git(d, vec!["status".to_string(), "--porcelain".to_string()], 300);
                 if !(!(__xlate_splitlines(&st).iter().filter(|ln| (!((**ln).trim().to_string()).is_empty() && !(**ln).contains(".ago-harness"))).map(|ln| ((*ln)).clone()).collect::<Vec<_>>()).is_empty()) {
                     for cand in { let __t = (("main".to_string(), "master".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
@@ -3181,7 +3181,7 @@ impl WebApp {
         self.repo_units(&(project.clone().unwrap())).iter().any(|u| __xlate_value_binop("/", &((*u)).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone(), &serde_json::to_value(&(".git")).unwrap()).exists())
     }
     pub fn _job_units(&mut self, job: &Value, project: &Value) -> Vec<Value> {
-        let mut wt = self.data.join("jobs").join((job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).join("wt");
+        let mut wt = self.data.join("jobs").join(((job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_str().unwrap_or("")).join("wt");
         if wt.exists() {
             let mut view = serde_json::to_value(&(project.clone().unwrap())).unwrap_or(serde_json::Value::Null);
             view["workspace"] = serde_json::to_value(&(wt.to_string_lossy().into_owned())).unwrap();
@@ -3488,7 +3488,7 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
         _git(&(tmp_ws), vec!["-c".to_string(), "user.email=harness@agobot.app".to_string(), "-c".to_string(), ("user.name=AGO CODE HARNESS").to_string(), "commit".to_string(), "-q".to_string(), "-m".to_string(), ("Initial commit").to_string()], 300);
         project = app.store.create_project(((user).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_i64().unwrap(), name, "blank".to_string(), { None }, tmp_ws.to_string_lossy().into_owned(), { None });
     }
-    let mut final_ws = workspace_root.join((project).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone());
+    let mut final_ws = workspace_root.join(((project).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_str().unwrap_or(""));
     { std::fs::rename(&tmp_ws, &final_ws).unwrap(); std::path::PathBuf::from(&final_ws) };
     app.store._exec(("UPDATE projects SET workspace=? WHERE id=?").to_string(), (final_ws.to_string_lossy().into_owned(), (project).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()));
     project["workspace"] = serde_json::to_value(&(final_ws.to_string_lossy().into_owned())).unwrap();

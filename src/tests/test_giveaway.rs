@@ -7593,7 +7593,6 @@ impl EntryTest {
                         "test_cancel_refunds_everyone" => __xlate_catch(|| { __xlate_block_on(async { (self.test_cancel_refunds_everyone()).await; }); }),
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "new_cog" => __xlate_catch(|| { self.new_cog(); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7618,7 +7617,6 @@ impl EntryTest {
                         "test_cancel_refunds_everyone" => __xlate_catch_future(async { (self.test_cancel_refunds_everyone()).await; }).await,
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "new_cog" => __xlate_catch(|| { self.new_cog(); }),
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7682,7 +7680,9 @@ impl EntryTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)
+    pub async fn start<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)")
+    }
 }
 
 pub struct DrawTest {
@@ -7714,7 +7714,6 @@ impl DrawTest {
                         "test_timer_finishes" => __xlate_catch(|| { __xlate_block_on(async { (self.test_timer_finishes()).await; }); }),
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "new_cog" => __xlate_catch(|| { self.new_cog(); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7739,7 +7738,6 @@ impl DrawTest {
                         "test_timer_finishes" => __xlate_catch_future(async { (self.test_timer_finishes()).await; }).await,
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "new_cog" => __xlate_catch(|| { self.new_cog(); }),
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7809,7 +7807,9 @@ impl DrawTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)
+    pub async fn start<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)")
+    }
 }
 
 pub struct PersistenceTest {
@@ -7839,7 +7839,6 @@ impl PersistenceTest {
                         "test_old_finished_ones_are_dropped" => __xlate_catch(|| { __xlate_block_on(async { (self.test_old_finished_ones_are_dropped()).await; }); }),
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "new_cog" => __xlate_catch(|| { self.new_cog(); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7862,7 +7861,6 @@ impl PersistenceTest {
                         "test_old_finished_ones_are_dropped" => __xlate_catch_future(async { (self.test_old_finished_ones_are_dropped()).await; }).await,
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "new_cog" => __xlate_catch(|| { self.new_cog(); }),
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7918,7 +7916,9 @@ impl PersistenceTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)
+    pub async fn start<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)")
+    }
 }
 
 pub struct UiTest {
@@ -7947,7 +7947,6 @@ impl UiTest {
                         "test_buttons_route" => __xlate_catch(|| { __xlate_block_on(async { (self.test_buttons_route()).await; }); }),
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "new_cog" => __xlate_catch(|| { self.new_cog(); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -7969,7 +7968,6 @@ impl UiTest {
                         "test_buttons_route" => __xlate_catch_future(async { (self.test_buttons_route()).await; }).await,
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "new_cog" => __xlate_catch(|| { self.new_cog(); }),
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -8020,7 +8018,9 @@ impl UiTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)
+    pub async fn start<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)")
+    }
 }
 
 pub fn main() {

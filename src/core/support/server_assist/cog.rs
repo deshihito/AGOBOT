@@ -558,7 +558,7 @@ impl ServerAssistCog {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
         __this.features = discover_features(true);
-        __this.by_key = __this.features.iter().map(|feature| (((*feature).key).clone(), (*feature))).collect::<std::collections::HashMap<_, _>>();
+        __this.by_key = __this.features.iter().map(|feature| (((*feature).key).clone(), ((*feature)).clone())).collect::<std::collections::HashMap<_, _>>();
         __this.modules = serde_json::Value::Object(vec![].into_iter().collect());
         __this._feature_tasks = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         for feature in __this.features {

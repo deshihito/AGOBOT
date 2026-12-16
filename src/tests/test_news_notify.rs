@@ -8701,7 +8701,6 @@ impl OpenPanelTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_interaction" => __xlate_catch(|| { self._interaction(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_admin_gets_settings_view" => __xlate_catch(|| { __xlate_block_on(async { (self.test_admin_gets_settings_view()).await; }); }),
                         "test_non_admin_gets_summary_only" => __xlate_catch(|| { __xlate_block_on(async { (self.test_non_admin_gets_summary_only()).await; }); }),
                         "test_no_standalone_app_command" => __xlate_catch(|| { self.test_no_standalone_app_command(); }),
@@ -8723,7 +8722,6 @@ impl OpenPanelTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_interaction" => __xlate_catch(|| { self._interaction(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_admin_gets_settings_view" => __xlate_catch_future(async { (self.test_admin_gets_settings_view()).await; }).await,
                         "test_non_admin_gets_summary_only" => __xlate_catch_future(async { (self.test_non_admin_gets_summary_only()).await; }).await,
                         "test_no_standalone_app_command" => __xlate_catch(|| { self.test_no_standalone_app_command(); }),
@@ -8742,7 +8740,9 @@ impl OpenPanelTest {
         use_temp_settings(self);
         self.cog = NewsCog::new(FakeBot::new(serde_json::to_value(&(FakeChannel::new())).unwrap()), (), ());
     }
-    // UNIMPLEMENTED: return type of `_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:209:4)
+    pub fn _interaction<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:209:4)")
+    }
     pub async fn test_admin_gets_settings_view(&mut self) {
         let mut interaction = self._interaction(true);
         (self.cog.open_panel(interaction)).await;
@@ -9214,8 +9214,6 @@ impl CustomFeedPanelTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_view" => __xlate_catch(|| { self._view(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "_edit_interaction" => __xlate_catch(|| { self._edit_interaction(); }),
                         "test_modal_adds_feed" => __xlate_catch(|| { __xlate_block_on(async { (self.test_modal_adds_feed()).await; }); }),
                         "test_modal_rejects_bad_url" => __xlate_catch(|| { __xlate_block_on(async { (self.test_modal_rejects_bad_url()).await; }); }),
                         "test_save_persists_custom_feeds" => __xlate_catch(|| { __xlate_block_on(async { (self.test_save_persists_custom_feeds()).await; }); }),
@@ -9238,8 +9236,6 @@ impl CustomFeedPanelTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_view" => __xlate_catch(|| { self._view(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "_edit_interaction" => __xlate_catch(|| { self._edit_interaction(); }),
                         "test_modal_adds_feed" => __xlate_catch_future(async { (self.test_modal_adds_feed()).await; }).await,
                         "test_modal_rejects_bad_url" => __xlate_catch_future(async { (self.test_modal_rejects_bad_url()).await; }).await,
                         "test_save_persists_custom_feeds" => __xlate_catch_future(async { (self.test_save_persists_custom_feeds()).await; }).await,
@@ -9261,8 +9257,12 @@ impl CustomFeedPanelTest {
         self.view_cls = Some(serde_json::to_value(&(NewsSettingsView)).unwrap());
         self.cog = NewsCog::new(FakeBot::new(serde_json::to_value(&(FakeChannel::new())).unwrap()), (), ());
     }
-    // UNIMPLEMENTED: return type of `_view` cannot be determined uniquely from its return statements (tests/test_news_notify.py:441:4)
-    // UNIMPLEMENTED: return type of `_edit_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:447:4)
+    pub fn _view<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_view` cannot be determined uniquely from its return statements (tests/test_news_notify.py:441:4)")
+    }
+    pub fn _edit_interaction(&mut self) {
+        todo!("UNIMPLEMENTED: return type of `_edit_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:447:4)")
+    }
     pub async fn test_modal_adds_feed(&mut self) {
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedModal (tests/test_news_notify.py:455:8)
         let mut view = self._view({ let _ = (()); &serde_json::Value::Null });

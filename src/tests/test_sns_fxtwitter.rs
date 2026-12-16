@@ -7738,7 +7738,7 @@ impl ParseFxMetricsMediaTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.items = parse_fx_statuses(&(MEDIA_PAYLOAD), "jack".to_string()).iter().map(|i| (((*i).id).clone(), (*i))).collect::<std::collections::HashMap<_, _>>();
+        self.items = parse_fx_statuses(&(MEDIA_PAYLOAD), "jack".to_string()).iter().map(|i| (((*i).id).clone(), ((*i)).clone())).collect::<std::collections::HashMap<_, _>>();
     }
     pub fn test_metrics_parsed(&mut self) {
         let mut item = (self.items).get("3001").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3001"))).clone();
@@ -7859,7 +7859,6 @@ impl XNotifyMessageTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_texts" => __xlate_catch(|| { self._texts(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_gallery_urls" => __xlate_catch(|| { self._gallery_urls(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_message_with_photos_and_metrics" => __xlate_catch(|| { self.test_message_with_photos_and_metrics(); }),
                         "test_message_with_video_uses_playable_url" => __xlate_catch(|| { self.test_message_with_video_uses_playable_url(); }),
@@ -7875,7 +7874,9 @@ impl XNotifyMessageTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_texts` cannot be determined uniquely from its return statements (tests/test_sns_fxtwitter.py:259:4)
+    pub fn _texts<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_texts` cannot be determined uniquely from its return statements (tests/test_sns_fxtwitter.py:259:4)")
+    }
     pub fn _gallery_urls(&mut self, view: crate::core::support::sns::SnsNotifyMessage) -> Vec<String> {
         let mut urls = vec![];
         for item in _walk_items(view) {

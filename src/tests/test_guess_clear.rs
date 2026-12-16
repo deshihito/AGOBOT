@@ -132,21 +132,31 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 #[allow(dead_code)]
 #[derive(Clone)]
-struct __XlateObject(std::rc::Rc<()>);
+struct __XlateObject(std::sync::Arc<()>);
 impl __XlateObject {
     fn new() -> Self {
-        Self(std::rc::Rc::new(()))
+        Self(std::sync::Arc::new(()))
     }
 }
 impl PartialEq for __XlateObject {
     fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<__XlateObject> for &__XlateObject {
+    fn eq(&self, __other: &__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<&__XlateObject> for __XlateObject {
+    fn eq(&self, __other: &&__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
     }
 }
 impl Eq for __XlateObject {}
 impl std::hash::Hash for __XlateObject {
     fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
-        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+        (std::sync::Arc::as_ptr(&self.0) as usize).hash(__state);
     }
 }
 impl std::fmt::Debug for __XlateObject {
@@ -154,7 +164,7 @@ impl std::fmt::Debug for __XlateObject {
         write!(
             __f,
             "<object object at {:#x}>",
-            std::rc::Rc::as_ptr(&self.0) as usize
+            std::sync::Arc::as_ptr(&self.0) as usize
         )
     }
 }
@@ -5662,9 +5672,7 @@ impl GuessTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "set_balance" => __xlate_catch(|| { self.set_balance(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "balance" => __xlate_catch(|| { self.balance(); }),
                         "history" => __xlate_catch(|| { self.history(); }),
-                        "play" => __xlate_catch(|| { self.play(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_zero_balance_cannot_bet_even_if_it_would_win" => __xlate_catch(|| { self.test_zero_balance_cannot_bet_even_if_it_would_win(); }),
                         "test_new_user_without_row_cannot_bet" => __xlate_catch(|| { self.test_new_user_without_row_cannot_bet(); }),
                         "test_loss_deducts_one_and_a_half_times" => __xlate_catch(|| { self.test_loss_deducts_one_and_a_half_times(); }),
@@ -5696,11 +5704,15 @@ impl GuessTest {
     pub fn set_balance(&mut self, balance: i64) {
         self.db.table("users".to_string()).insert(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(format!("{}", USER_ID))).unwrap()), (("balance").to_string(), serde_json::to_value(&(balance)).unwrap())].into_iter().collect())).execute();
     }
-    // UNIMPLEMENTED: return type of `balance` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:72:4)
+    pub fn balance(&mut self) {
+        todo!("UNIMPLEMENTED: return type of `balance` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:72:4)")
+    }
     pub fn history(&mut self) -> Vec<Value> {
         self.db.tables.get("transaction_history").cloned().unwrap_or({ let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() })
     }
-    // UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:78:4)
+    pub fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:78:4)")
+    }
     pub fn test_zero_balance_cannot_bet_even_if_it_would_win(&mut self) {
         self.set_balance(0);
         let (mut sent, mut played) = self.play(1000000, 1, 1);

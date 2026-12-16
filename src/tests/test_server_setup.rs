@@ -9073,7 +9073,9 @@ impl Base {
     pub fn reload(&mut self, section: String) -> Value {
         __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
     }
-    // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
+    pub fn labels() {
+        todo!("UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)")
+    }
 }
 
 pub struct SettingsStorageTest {
@@ -9172,7 +9174,9 @@ impl SettingsStorageTest {
     pub fn reload(&mut self, section: String) -> Value {
         __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
     }
-    // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
+    pub fn labels() {
+        todo!("UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)")
+    }
 }
 
 pub struct WelcomeTest {
@@ -9343,7 +9347,9 @@ impl WelcomeTest {
     pub fn reload(&mut self, section: String) -> Value {
         __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
     }
-    // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
+    pub fn labels() {
+        todo!("UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)")
+    }
 }
 
 pub struct AuthTest {
@@ -9527,7 +9533,9 @@ impl AuthTest {
     pub fn reload(&mut self, section: String) -> Value {
         __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
     }
-    // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
+    pub fn labels() {
+        todo!("UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)")
+    }
 }
 
 pub fn main() {

@@ -6840,7 +6840,6 @@ impl ShinkeiFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_two_player_game_records_winner" => __xlate_catch(|| { __xlate_block_on(async { (self.test_two_player_game_records_winner()).await; }); }),
                         "test_timeout_uses_autoplay" => __xlate_catch(|| { __xlate_block_on(async { (self.test_timeout_uses_autoplay()).await; }); }),
                         "test_timeout_autoplay_off_skips_turn" => __xlate_catch(|| { __xlate_block_on(async { (self.test_timeout_autoplay_off_skips_turn()).await; }); }),
@@ -6865,7 +6864,6 @@ impl ShinkeiFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_two_player_game_records_winner" => __xlate_catch_future(async { (self.test_two_player_game_records_winner()).await; }).await,
                         "test_timeout_uses_autoplay" => __xlate_catch_future(async { (self.test_timeout_uses_autoplay()).await; }).await,
                         "test_timeout_autoplay_off_skips_turn" => __xlate_catch_future(async { (self.test_timeout_autoplay_off_skips_turn()).await; }).await,
@@ -6890,7 +6888,9 @@ impl ShinkeiFlowTest {
         self.m2 = FakeMember::new(serde_json::to_value(&(2)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         self.cog = crate::core::game::shinkei::cog::Shinkei::new(__XlateNamespace::new(vec![]));
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_shinkei_flow.py:77:4)
+    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_shinkei_flow.py:77:4)")
+    }
     pub async fn flip<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `flip` has unannotated parameter `g`")
     }

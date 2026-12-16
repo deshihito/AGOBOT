@@ -4813,7 +4813,6 @@ impl DoubtButtonTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "ctx" => __xlate_catch(|| { self.ctx(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "new_game" => __xlate_catch(|| { self.new_game(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "play" => __xlate_catch(|| { __xlate_block_on(async { (self.play(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_doubt_button_catches_lie" => __xlate_catch(|| { __xlate_block_on(async { (self.test_doubt_button_catches_lie()).await; }); }),
                         "test_doubt_button_outside_window_is_refused" => __xlate_catch(|| { __xlate_block_on(async { (self.test_doubt_button_outside_window_is_refused()).await; }); }),
                         "test_pass_button_advances_turn" => __xlate_catch(|| { __xlate_block_on(async { (self.test_pass_button_advances_turn()).await; }); }),
@@ -4839,7 +4838,6 @@ impl DoubtButtonTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "ctx" => __xlate_catch(|| { self.ctx(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "new_game" => __xlate_catch(|| { self.new_game(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "play" => __xlate_catch_future(async { (self.play(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_doubt_button_catches_lie" => __xlate_catch_future(async { (self.test_doubt_button_catches_lie()).await; }).await,
                         "test_doubt_button_outside_window_is_refused" => __xlate_catch_future(async { (self.test_doubt_button_outside_window_is_refused()).await; }).await,
                         "test_pass_button_advances_turn" => __xlate_catch_future(async { (self.test_pass_button_advances_turn()).await; }).await,
@@ -4871,7 +4869,9 @@ impl DoubtButtonTest {
         self.cog.games[self.channel.id] = serde_json::to_value(&(game)).unwrap();
         game
     }
-    // UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_doubt_buttons.py:30:4)
+    pub async fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_doubt_buttons.py:30:4)")
+    }
     pub async fn test_doubt_button_catches_lie(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-9]".to_string()], vec!["[H-2]".to_string(), "[H-3]".to_string()], vec!["[D-4]".to_string()]]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_buttons.py:40:8)

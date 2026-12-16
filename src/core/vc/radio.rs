@@ -1923,7 +1923,7 @@ pub fn __data_STATIONS() -> &'static Vec<Station> {
 
 pub fn __data_STATION_BY_ID() -> &'static HashMap<String, Station> {
     static DATA: std::sync::OnceLock<HashMap<String, Station>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| __data_STATIONS().iter().map(|s| (((*s).id).clone(), (*s))).collect::<std::collections::HashMap<_, _>>())
+    DATA.get_or_init(|| __data_STATIONS().iter().map(|s| (((*s).id).clone(), ((*s)).clone())).collect::<std::collections::HashMap<_, _>>())
 }
 
 pub const DEFAULT_STATION: &str = "groovesalad";

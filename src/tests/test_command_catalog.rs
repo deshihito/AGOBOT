@@ -8327,6 +8327,22 @@ impl CommandCatalogTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_environment() -> &'static std::sync::Mutex<Option<Value>> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(None))
+    }
+    pub fn __classvar_loop() -> &'static std::sync::Mutex<Option<Value>> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(None))
+    }
+    pub fn __classvar_catalog() -> &'static std::sync::Mutex<Value> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Null))
+    }
+    pub fn __classvar_cog() -> &'static std::sync::Mutex<Option<Value>> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(None))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -8368,22 +8384,6 @@ impl CommandCatalogTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_environment() -> &'static std::sync::Mutex<Option<Value>> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(None))
-    }
-    pub fn __classvar_loop() -> &'static std::sync::Mutex<Option<Value>> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(None))
-    }
-    pub fn __classvar_catalog() -> &'static std::sync::Mutex<Value> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Null))
-    }
-    pub fn __classvar_cog() -> &'static std::sync::Mutex<Option<Value>> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(None))
     }
     pub fn setUpClass() {
         *CommandCatalogTest::__classvar_environment().lock().unwrap() = Some(serde_json::to_value(&(crate::tools::export_commands::offline_environment())).unwrap());
