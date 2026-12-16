@@ -1934,7 +1934,7 @@ pub fn roll_outcome(recipe: &Value, rng: __XlateRandom, rare_boost: f64) -> (Str
             return (__str_of(&(item_id)), (count).as_i64().unwrap());
         }
     }
-    let (mut item_id, mut count, mut _w, mut _r) = { let __seq = &(((recipe).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()).get(((-1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null), __seq.get(2).cloned().unwrap_or(serde_json::Value::Null), __seq.get(3).cloned().unwrap_or(serde_json::Value::Null)) };
+    let (mut item_id, mut count, mut _w, mut _r) = { let __seq = &({ let __v = &((recipe).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let __i: i64 = (-1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null), __seq.get(2).cloned().unwrap_or(serde_json::Value::Null), __seq.get(3).cloned().unwrap_or(serde_json::Value::Null)) };
     (__str_of(&(item_id)), (count).as_i64().unwrap())
 }
 

@@ -2050,7 +2050,7 @@ impl RadioCog {
         if has_audio_source(vc, SOURCE_KEY) {
             return;
         }
-        self._play(guild_id, vc, (__data_STATION_BY_ID()).get(&state.station_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", state.station_id))).clone());
+        self._play(guild_id, vc, (__data_STATION_BY_ID()).get((state.station_id).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", state.station_id))).clone());
     }
     pub async fn stop_radio(&self, guild_id: i64) -> bool {
         let mut state = self._states.get(&guild_id).cloned();

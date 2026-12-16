@@ -4010,7 +4010,7 @@ impl JustOne {
         let mut guess_btn = { let __ui_8 = Some("回答する".to_string()); let __ui_9 = 3i64; __XlateButton::new(__ui_9, __ui_8, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/justone/cog.py:218:8)
         panel.add_row(vec![(guess_btn).into_item()]);
-        let mut msg = (self.messages).get(((channel_id)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut msg = { let __v = &(self.messages); let __i: i64 = (channel_id) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         (msg.edit()).await;
     }
     // UNIMPLEMENTED: function `apply_guess` has unannotated parameter(s): interaction (core/game/justone/cog.py:223:4)

@@ -1719,7 +1719,7 @@ pub fn ensure_official_rooms() -> Vec<String> {
     let mut created: Vec<String> = Vec::<String>::new();
     for (code, (theme_name, theme_desc, free_name, free_desc)) in __data_OFFICIAL_ROOMS().iter() {
         for (name, desc, auto) in { let __t = (((theme_name, theme_desc, true), (free_name, free_desc, false))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            if __global_ROOMS().lock().unwrap().clone().contains_key(&name) {
+            if __global_ROOMS().lock().unwrap().clone().contains_key((name).as_str()) {
                 continue;
             }
             { let __k = name; let __v = RoomConfig::new(name, 0, 0, 0, false, "".to_string(), desc, std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(), true, "".to_string(), auto, false, code); __global_ROOMS().lock().unwrap().insert(__k, __v); }
@@ -1846,7 +1846,7 @@ pub fn _load_rooms() {
     }
     for (name, data) in saved.as_object().unwrap().iter() {
         let mut room = _room_from_dict(data);
-        if (room.is_some() && !__global_ROOMS().lock().unwrap().clone().contains_key(&room.clone().unwrap().name)) {
+        if (room.is_some() && !__global_ROOMS().lock().unwrap().clone().contains_key((room.clone().unwrap().name).as_str())) {
             { let __k = room.clone().unwrap().name; let __v = room.clone().unwrap(); __global_ROOMS().lock().unwrap().insert(__k, __v); }
         }
     }

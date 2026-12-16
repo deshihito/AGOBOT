@@ -1294,7 +1294,7 @@ pub fn is_opted_out(user_id: Option<i64>, feature: String, store: Option<FakeSto
     if (user_id.is_none() || !{ let __in_lhs = feature; let __in_t = __data_FEATURES(); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }) {
         return false;
     }
-    (get_optouts(user_id.unwrap(), store)).get(&feature).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", feature))).clone()
+    (get_optouts(user_id.unwrap(), store)).get((feature).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", feature))).clone()
 }
 
 pub async fn set_optout(user_id: i64, feature: String, value: bool, mut store: Option<FakeStore>) -> HashMap<String, bool> {

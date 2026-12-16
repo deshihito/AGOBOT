@@ -1856,7 +1856,7 @@ impl BingoCard {
     pub fn mark(&mut self, number: i64) -> bool {
         for r in 0..SIZE {
             for c in 0..SIZE {
-                if __xlate_value_compare("==", &(((self.grid).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((c)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &serde_json::to_value(&(number)).unwrap()) {
+                if __xlate_value_compare("==", &{ let __v = &({ let __v = &((self.grid).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (r) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); let __i: i64 = (c) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, &serde_json::to_value(&(number)).unwrap()) {
                     self.marked[r as usize][c as usize] = true;
                     return true;
                 }
@@ -1897,7 +1897,7 @@ pub fn format_card(card: BingoCard) -> String {
     for r in 0..SIZE {
         let mut cells: Vec<String> = Vec::new();
         for c in 0..SIZE {
-            let mut value = (((card.grid).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((c)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+            let mut value = { let __v = &({ let __v = &((card.grid).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (r) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); let __i: i64 = (c) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
             if __xlate_value_compare("is", &value, &{ let _ = (()); serde_json::Value::Null }) {
                 cells.push((" ★ ").to_string());
             } else if __xlate_index(&(__xlate_index(&(card.marked), r as i64)), c as i64) {

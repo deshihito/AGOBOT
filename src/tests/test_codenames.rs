@@ -6496,7 +6496,7 @@ impl HintTest {
         });
         let _ = __xlate_check_raises(__ut_res_35, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_36 = __xlate_catch(|| {
-            game.give_hint("red".to_string(), __str_of(&(((game.words).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), 1);
+            game.give_hint("red".to_string(), __str_of(&({ let __v = &((game.words).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } })), 1);
         });
         let _ = __xlate_check_raises(__ut_res_36, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_37 = __xlate_catch(|| {

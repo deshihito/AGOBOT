@@ -1936,8 +1936,8 @@ pub fn create_character(name: String, occupation: String, background: String, pa
         }
     }
     for skill in interest_skills {
-        if skills.contains_key(&skill) {
-            skills.insert(skill, std::cmp::min(SKILL_CAP, (skills).get(&skill).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", skill))).clone() + INTEREST_BONUS));
+        if skills.contains_key((skill).as_str()) {
+            skills.insert(skill, std::cmp::min(SKILL_CAP, (skills).get((skill).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", skill))).clone() + INTEREST_BONUS));
         }
     }
     let mut rolled = if (abilities).as_ref().is_some_and(|__x| !__x.is_empty()) { abilities.clone().unwrap().clone() } else { roll_abilities(rng) };

@@ -682,12 +682,12 @@ impl WorkerMixin {
         let mut newest = serde_json::Value::Object(vec![].into_iter().collect());
         for rem in candidates {
             let mut key = (rem.guild_id, rem.kind);
-            if (!newest.get(&key).is_some() || rem.due_ts > (newest).get(((key)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("due_ts").cloned().unwrap_or(serde_json::Value::Null)) {
+            if (!newest.get(&key).is_some() || rem.due_ts > { let __v = &(newest); let __i: i64 = (key) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("due_ts").cloned().unwrap_or(serde_json::Value::Null)) {
                 newest[key] = serde_json::to_value(&(rem)).unwrap();
             }
         }
         for rem in candidates {
-            if (newest).get((((rem.guild_id, rem.kind))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() == rem {
+            if { let __v = &(newest); let __i: i64 = ((rem.guild_id, rem.kind)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } } == rem {
                 self._register(rem);
             } else {
                 self._cancel(rem.message_id);

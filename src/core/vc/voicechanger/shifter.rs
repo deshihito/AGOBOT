@@ -308,7 +308,7 @@ impl AdaptiveWSOLAPitchShifter {
         }
         if !(self.reset_tail) {
             let mut out_len = resampled.shape[((0) as i64) as usize];
-            let mut fade_len = std::cmp::min(std::cmp::min(self.win_size, out_len), ((self.prev_tail).as_ref().and_then(|__v| __v.get("shape")).cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
+            let mut fade_len = std::cmp::min(std::cmp::min(self.win_size, out_len), { let __v = &((self.prev_tail).as_ref().and_then(|__v| __v.get("shape")).cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } });
             if fade_len > 0 {
                 let mut fade_in = np.linspace(0, 1, fade_len)[(todo!("UNIMPLEMENTED: slice object outside a subscript is unsupported"), ())];
                 let mut fade_out = 1.0 - fade_in;

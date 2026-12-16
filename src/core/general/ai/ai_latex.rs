@@ -1473,8 +1473,8 @@ pub fn _script(kind: String, mut body: String) -> String {
         body = __xlate_slice_str(&body, Some(1 as i64), Some(-1 as i64), None);
     }
     let mut table = if kind.as_str() == "^" { _SUP } else { _SUB };
-    if (!(body).is_empty() && body.chars().map(|__c| __c.to_string()).all(|ch| table.contains_key(&ch))) {
-        return (body.chars().map(|__c| __c.to_string()).map(|ch| (table).get(&ch).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ch))).clone())).collect::<Vec<_>>().join("");
+    if (!(body).is_empty() && body.chars().map(|__c| __c.to_string()).all(|ch| table.contains_key((ch).as_str()))) {
+        return (body.chars().map(|__c| __c.to_string()).map(|ch| (table).get((ch).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ch))).clone())).collect::<Vec<_>>().join("");
     }
     if ((body).chars().count() as i64) == 1 { format!("{}{}", kind, body) } else { format!("{}({})", kind, body) }
 }

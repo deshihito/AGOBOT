@@ -1313,7 +1313,7 @@ impl ThirtyOneGame {
             self.total = 0;
             if __len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")) == 1 {
                 self.finished = true;
-                self.winner = Some(((self.alive).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
+                self.winner = Some(({ let __v = &((self.alive).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }));
                 self.turn_index = Some(serde_json::to_value(&(0)).unwrap());
             } else {
                 self.turn_index = Some(serde_json::to_value(&(__pymod(idx, __len((self.alive).as_ref().expect("object of type 'NoneType' has no len()"))))).unwrap());

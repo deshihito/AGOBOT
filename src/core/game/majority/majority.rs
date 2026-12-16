@@ -1456,10 +1456,10 @@ impl MajoritySession {
     }
     pub fn winners(&mut self) -> Vec<Value> {
         let mut rows = self.standings();
-        if (!(!(rows).is_empty()) || __xlate_value_compare("<=", &(__xlate_index(&(rows), 0 as i64)).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &serde_json::to_value(&(0)).unwrap())) {
+        if (!(!(rows).is_empty()) || __xlate_value_compare("<=", &{ let __v = &(__xlate_index(&(rows), 0 as i64)); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, &serde_json::to_value(&(0)).unwrap())) {
             return Vec::<serde_json::Value>::new();
         }
-        let mut top = (__xlate_index(&(rows), 0 as i64)).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut top = { let __v = &(__xlate_index(&(rows), 0 as i64)); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         rows.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let uid = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let score = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); if __xlate_value_compare("==", &score, &top) { Some(uid) } else { None } }).collect::<Vec<_>>()
     }
 }

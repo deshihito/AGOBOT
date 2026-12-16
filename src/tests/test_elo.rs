@@ -5287,7 +5287,7 @@ impl EloStoreTest {
     }
     pub fn test_draw_counts(&mut self) {
         self.store.record_draw(Some(serde_json::to_value(&(100)).unwrap()), "othello".to_string(), 1, 2);
-        let mut rows = self.store.top(100, "othello".to_string(), 10).iter().cloned().map(|r| ((r).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), r)).into_iter().collect::<std::collections::HashMap<_, _>>();
+        let mut rows = self.store.top(100, "othello".to_string(), 10).iter().cloned().map(|r| ({ let __v = &(r); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, r)).into_iter().collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((rows).get(&serde_json::to_value(&(1)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())), __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((rows).get(&serde_json::to_value(&(2)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2))).clone())), __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }

@@ -2174,7 +2174,7 @@ impl NyokkiSession {
         events
     }
     pub fn _confirm_escape(&mut self, now: f64) -> Vec<Value> {
-        let mut user_id = ((self.pending).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut user_id = { let __v = &((self.pending).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         let mut number = self.target;
         self.pending = None;
         { self.escaped.insert(user_id); };
@@ -2197,7 +2197,7 @@ impl NyokkiSession {
             return events;
         }
         if self.pending.is_some() {
-            if __xlate_value_compare(">=", &serde_json::to_value(&(now)).unwrap(), &((self.pending).as_ref().expect("NoneType is not subscriptable")).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()) {
+            if __xlate_value_compare(">=", &serde_json::to_value(&(now)).unwrap(), &{ let __v = &((self.pending).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }) {
                 events.extend(self._confirm_escape(now));
             }
             return events;

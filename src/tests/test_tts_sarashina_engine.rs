@@ -7025,7 +7025,7 @@ impl ApplyConfigTests {
     }
     pub async fn test_apply_sarashina_engine(&mut self) {
         let mut text = (self.cog._apply_config(7, (), (), ())).await;
-        let mut cfg = ((self.cog).as_ref().and_then(|__v| __v.get("settings")).cloned().unwrap_or(serde_json::Value::Null)).get(((7)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut cfg = { let __v = &((self.cog).as_ref().and_then(|__v| __v.get("settings")).cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (7) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_from_json(&(cfg.get("engine").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("sarashina").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(cfg.get("sarashina_voice").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("haruka").to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

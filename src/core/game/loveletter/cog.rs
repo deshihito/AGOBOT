@@ -2317,7 +2317,7 @@ impl LoveLetter {
                 (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             }
         }
-        let mut winner = (members).get(((game.game_winner)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut winner = { let __v = &(members); let __i: i64 = (game.game_winner) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         (crate::core::game::hub::party_ranking::shared().record_win((session).get("guild_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id"))).clone(), game.game_winner, GAME_ID.to_string())).await;
         (crate::core::game::hub::game_panels::clear(channel, "party".to_string())).await;
         (channel.send()).await;
@@ -2331,7 +2331,7 @@ impl LoveLetter {
         { let __v = 1; let __slot = &mut session["turn_no"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         { ((session).get("acted").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "acted"))).clone()).as_object_mut().unwrap().clear(); };
         session["pending_play"] = serde_json::to_value(&(())).unwrap();
-        let mut body = format!("{}{}", public_state_text(game, &(members)), format!("\n\n{} さんの番です。", __str_of(&(members).get(((actor)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))));
+        let mut body = format!("{}{}", public_state_text(game, &(members)), format!("\n\n{} さんの番です。", __str_of(&{ let __v = &(members); let __i: i64 = (actor) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("mention").cloned().unwrap_or(serde_json::Value::Null))));
         (crate::core::game::hub::game_panels::replace(channel, "party".to_string(), Vec::<serde_json::Value>::new(), HashMap::from([("view".to_string(), TurnPanel::new(self, session, body))]))).await;
         let mut prefix = ("").to_string();
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (guess, rank, target) escape into enclosing scope (core/game/loveletter/cog.py:252:8)

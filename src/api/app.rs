@@ -1457,7 +1457,7 @@ pub fn _primary_key(conn: Connection, table: String) -> Vec<String> {
 }
 
 pub fn _identifier(name: String, columns: HashMap<String, String>) -> Identifier {
-    if !columns.contains_key(&name) {
+    if !columns.contains_key((name).as_str()) {
         __xlate_raise("HTTPException", String::new());
     }
     sql.Identifier(name)

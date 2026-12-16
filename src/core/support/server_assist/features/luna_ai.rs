@@ -6057,7 +6057,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
     let mut channel_id: Option<i64> = { None };
     let mut raw_channel = (__get(&raw, "channel_id")).clone();
     if (__xlate_value_compare("is", &raw_channel, &{ let _ = (()); serde_json::Value::Null }) && ({ let __v = &(__get(&raw, "channel_ids")); (__v.is_array()) }) && __truthy(&((raw).get("channel_ids").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_ids"))).clone()))) {
-        raw_channel = ((raw).get("channel_ids").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_ids"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        raw_channel = { let __v = &((raw).get("channel_ids").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_ids"))).clone()); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
     }
     {
         __xlate_install_exc_hook();
@@ -7409,8 +7409,8 @@ pub fn __global__custom_icon_cache() -> &'static std::sync::Mutex<HashMap<String
 }
 
 pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
-    if __global__custom_icon_cache().lock().unwrap().clone().contains_key(&url) {
-        return (__global__custom_icon_cache().lock().unwrap().clone()).get(&url).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", url))).clone();
+    if __global__custom_icon_cache().lock().unwrap().clone().contains_key((url).as_str()) {
+        return (__global__custom_icon_cache().lock().unwrap().clone()).get((url).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", url))).clone();
     }
     let mut data: Option<Vec<u8>> = { None };
     {

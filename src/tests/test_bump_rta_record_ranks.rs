@@ -6500,7 +6500,7 @@ impl RecordRanksTest {
         let mut db = FakeDb::new(false, true, false);
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 90, "111".to_string(), 321)).await;
-        let mut event = ((db.tables).get("bump_rta_events").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut event = { let __v = &((db.tables).get("bump_rta_events").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))).clone()); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(event)), __XlatePyVal::Str(("rank_fast_local").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(event)), __XlatePyVal::Str(("rank_fast_global").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(event)), __XlatePyVal::Str(("rank_slow_local").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -6578,7 +6578,7 @@ impl RecordRanksTest {
         let mut db = FakeDb::new(false, false, true);
         let mut cog = make_cog(db);
         (self.record(cog, db, __data_T0(), 90, "111".to_string(), 321)).await;
-        let mut event = ((db.tables).get("bump_rta_events").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut event = { let __v = &((db.tables).get("bump_rta_events").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))).clone()); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(event)), __XlatePyVal::Str(("rank_fast_local").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("rank_all_fast_local").to_string()), __xlate_py_from_json(&(event)), self.__base.long_message, None);
         let mut description = sent_embed(cog).description;
@@ -6608,7 +6608,7 @@ impl RecordRanksTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_worst_records").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("elapsed_ms").to_string())), __XlatePyVal::Int(((90000)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_pending").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         cog._send_timed.assert_awaited();
-        let mut event = ((db.tables).get("bump_rta_events").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut event = { let __v = &((db.tables).get("bump_rta_events").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bump_rta_events"))).clone()); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_not_in(__XlatePyVal::Str(("rank_fast_local").to_string()), __xlate_py_from_json(&(event)), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
     }

@@ -5732,7 +5732,7 @@ impl WordleRealMessageTest {
         let mut cog2 = crate::core::game::wordle::cog::Wordle::new(__XlateNamespace::new(vec![("get_channel".to_string(), serde_json::Value::Null)]));
         let mut ok = (cog2._restore_session(800, serde_json::Value::Object(vec![(("state").to_string(), ((captured).get("state").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "state"))).clone()).clone()), (("guild_id").to_string(), serde_json::to_value(&(88)).unwrap())].into_iter().collect()))).await;
         __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
-        let mut g2 = (cog2.games).get(((800)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut g2 = { let __v = &(cog2.games); let __i: i64 = (800) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("REACT").to_string()), __XlatePyVal::Str((panel.text()).to_string()), self.__base.long_message, None);
         let mut edits = ((panel.edits).len() as i64);

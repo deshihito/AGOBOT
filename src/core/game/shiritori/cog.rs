@@ -4128,7 +4128,7 @@ pub fn normalize(text: String) -> String {
     for c in to_hiragana({ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string()).translate(SMALL) {
         if c == "ー" {
             if (!(out).is_empty() && __global_VOWELS().lock().unwrap().clone().get(&__xlate_index(&(out), -1 as i64)).is_some()) {
-                out.push((__global_VOWELS().lock().unwrap().clone()).get(((__xlate_index(&(out), -1 as i64))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
+                out.push({ let __v = &(__global_VOWELS().lock().unwrap().clone()); let __i: i64 = (__xlate_index(&(out), -1 as i64)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } });
             } else if !(out).is_empty() {
                 out.push(__xlate_index(&(out), -1 as i64));
             }

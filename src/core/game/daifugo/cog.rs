@@ -2381,7 +2381,7 @@ pub fn legal_plays(hand: Vec<Value>, table: Option<Value>, revolution: bool, spa
         }
     }
     if (table).as_ref().is_some_and(|__x| __truthy(__x)) {
-        let (mut need, mut top) = (__len(&table.clone().unwrap()), strength(rank(__str_of(&((table.clone().unwrap()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()))), revolution));
+        let (mut need, mut top) = (__len(&table.clone().unwrap()), strength(rank(__str_of(&({ let __v = &(table.clone().unwrap()); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }))), revolution));
         let mut legal = plays.iter().filter(|p| ((((**p)).len() as i64) == need && strength(rank((**p)[((0) as i64) as usize]), revolution) > top)).map(|p| ((*p)).clone()).collect::<Vec<_>>();
         if (spade3 && { let __v = (table.clone().unwrap()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() == (JOKER.to_string(),) && plays.contains(&(("S3".to_string(),))) && !legal.contains(&(("S3".to_string(),)))) {
             legal.push(("S3".to_string(),));

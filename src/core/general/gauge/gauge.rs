@@ -1886,7 +1886,7 @@ impl GaugeGame {
     }
     pub fn psychic(&mut self) -> i64 {
         let mut members = (self.teams).get(self.turn_team().as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", self.turn_team().as_str()))).clone();
-        ((members).get(((__pymod(__floordiv(self.round_index, 2), __len(&members)))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).as_i64().unwrap()
+        ({ let __v = &(members); let __i: i64 = (__pymod(__floordiv(self.round_index, 2), __len(&members))) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).as_i64().unwrap()
     }
     pub fn team_of(&mut self, user_id: i64) -> Option<String> {
         for (name, members) in self.teams.as_object().unwrap().iter() {

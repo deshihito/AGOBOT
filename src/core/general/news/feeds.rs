@@ -2270,7 +2270,7 @@ impl NewsItem {
 }
 
 pub fn build_url(topic_key: String) -> String {
-    let (mut _label, mut query) = (__data_TOPICS()).get(&topic_key).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", topic_key))).clone();
+    let (mut _label, mut query) = (__data_TOPICS()).get((topic_key).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", topic_key))).clone();
     let mut params = serde_json::Value::Object(vec![(("query").to_string(), serde_json::to_value(&(query)).unwrap()), (("mode").to_string(), serde_json::to_value(&("ArtList")).unwrap()), (("format").to_string(), serde_json::to_value(&("json")).unwrap()), (("maxrecords").to_string(), serde_json::to_value(&(format!("{}", MAX_RECORDS))).unwrap()), (("sort").to_string(), serde_json::to_value(&("datedesc")).unwrap()), (("timespan").to_string(), serde_json::to_value(&(TIMESPAN)).unwrap())].into_iter().collect());
     format!("{}?{}", API_URL, urlencode(params))
 }

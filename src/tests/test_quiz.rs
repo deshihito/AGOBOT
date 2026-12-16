@@ -6549,7 +6549,7 @@ impl SessionTest {
         __xlate_assert_true(__XlatePyVal::Bool((s.submit(9, 1, 1.0))), self.__base.long_message, None);
         let mut gained = s.close_question();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(gained)), __XlatePyVal::Int(((9)) as i128)), __XlatePyVal::Int(((150)) as i128), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Int(((9)) as i128), __XlatePyVal::List((s.standings().iter().map(|r| ((*r)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).collect::<Vec<_>>()).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Int(((9)) as i128), __XlatePyVal::List((s.standings().iter().map(|r| { let __v = &((*r)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).collect::<Vec<_>>()).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect()), self.__base.long_message, None);
     }
     pub fn test_unanswered_resets_streak(&mut self) {
         let mut s = self.make_session();

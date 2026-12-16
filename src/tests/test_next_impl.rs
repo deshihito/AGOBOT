@@ -7928,7 +7928,7 @@ impl PartyBonusTest {
         let mut pools = rarities.iter().cloned().collect::<std::collections::HashSet<_>>().iter().map(|rarity| (((*rarity)).clone(), gacha_core.CHARACTERS.iter().filter(|c| __xlate_value_compare("==", &((**c)).get("rarity").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity"))).clone(), &serde_json::to_value(&((*rarity))).unwrap())).map(|c| ((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>())).collect::<std::collections::HashMap<_, _>>();
         let mut party = vec![];
         for rarity in rarities {
-            let mut char_id = { let __i = 0; let __len = (pools).get(&rarity).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity))).clone().len() as i64; let __pos = if __i < 0 { __len + __i } else { __i }; if __pos < 0 || __pos >= __len { __xlate_raise("IndexError", "pop index out of range".to_string()); } (pools).get(&rarity).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity))).clone().remove(__pos as usize) };
+            let mut char_id = { let __i = 0; let __len = (pools).get((rarity).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity))).clone().len() as i64; let __pos = if __i < 0 { __len + __i } else { __i }; if __pos < 0 || __pos >= __len { __xlate_raise("IndexError", "pop index out of range".to_string()); } (pools).get((rarity).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rarity))).clone().remove(__pos as usize) };
             store.add("1".to_string(), __str_of(&(char_id)));
             party.push(char_id.clone());
         }

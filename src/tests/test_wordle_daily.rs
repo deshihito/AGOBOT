@@ -5534,7 +5534,7 @@ impl DailyRecordTest {
         self.store.record_wordle_daily(3, Some(serde_json::to_value(&(100)).unwrap()), "2026-11-06".to_string(), 6, false, false);
         self.store.record_wordle_daily(4, Some(serde_json::to_value(&(200)).unwrap()), "2026-11-06".to_string(), 2, true, false);
         let mut rows = self.store.wordle_daily_for("2026-11-06".to_string(), Some(serde_json::to_value(&(100)).unwrap()));
-        __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).collect::<Vec<_>>()).iter().map(|__pyv_6| __xlate_py_from_json((__pyv_6))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| { let __v = &((*r)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).collect::<Vec<_>>()).iter().map(|__pyv_6| __xlate_py_from_json((__pyv_6))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
     }
 }
 

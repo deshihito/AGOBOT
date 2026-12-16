@@ -6085,7 +6085,7 @@ impl DispatchTest {
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "bumprta_status".to_string())).await;
         rta.get_attr("bumprta_command").assert_awaited_once();
-        let mut choice = (rta.get_attr("bumprta_command").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut choice = { let __v = &(rta.get_attr("bumprta_command").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_from_json(&(choice.get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("status").to_string()), self.__base.long_message, None);
     }
     pub async fn test_legacy_sokunuke_values_still_dispatch(&mut self) {
@@ -6094,7 +6094,7 @@ impl DispatchTest {
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_off".to_string())).await;
         sokunuke.get_attr("sokunuke_command").assert_awaited_once();
-        let mut choice = (sokunuke.get_attr("sokunuke_command").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut choice = { let __v = &(sokunuke.get_attr("sokunuke_command").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_from_json(&(choice.get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("off").to_string()), self.__base.long_message, None);
     }
     pub async fn test_sokunuke_settings_dispatches_to_cog(&mut self) {
@@ -6103,7 +6103,7 @@ impl DispatchTest {
         let mut interaction = make_interaction();
         (cog.dispatch(interaction, "sokunuke_settings".to_string())).await;
         sokunuke.get_attr("sokunuke_command").assert_awaited_once();
-        let mut choice = (sokunuke.get_attr("sokunuke_command").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut choice = { let __v = &(sokunuke.get_attr("sokunuke_command").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_from_json(&(choice.get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("settings").to_string()), self.__base.long_message, None);
     }
     pub async fn test_bumprta_service_opens_service_panel_not_fallthrough(&mut self) {
