@@ -4988,7 +4988,7 @@ impl RankingButtonTest {
         let mut channel = FakeChannel::new(serde_json::to_value(&(700)).unwrap(), guild, "game".to_string());
         let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, { let _ = (()); serde_json::Value::Null });
         let mut view = crate::core::game::hub::cog::GameDetailView::new(__XlateNamespace::new(vec![]), "ngword".to_string(), false, { None }, { None });
-        let mut inter = FakeInteraction::new(host, serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(host, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (crate::tests::game_fakes::press(view, "ranking".to_string(), inter)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

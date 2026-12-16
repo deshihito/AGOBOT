@@ -4760,7 +4760,7 @@ impl TestCodenamesPrivacy {
         let mut key = _key();
         let mut revealed = { let __seq = (vec![false]); let __n = ((25)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() };
         revealed[0 as usize] = true;
-        let mut cells = crate::core::game::hub::board_image::codenames_public_cells(Some(serde_json::to_value(&(key)).unwrap()), revealed);
+        let mut cells = crate::core::game::hub::board_image::codenames_public_cells(key, revealed);
         for (i, (kind, rev)) in cells.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             if i == 0 {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -4771,12 +4771,12 @@ impl TestCodenamesPrivacy {
         }
     }
     pub fn test_key_cells_keep_all_kinds(&mut self) {
-        let mut cells = crate::core::game::hub::board_image::codenames_key_cells(Some(serde_json::to_value(&(_key())).unwrap()), { let __seq = (vec![false]); let __n = ((25)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
+        let mut cells = crate::core::game::hub::board_image::codenames_key_cells(_key(), { let __seq = (vec![false]); let __n = ((25)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
         let mut kinds = cells.iter().filter_map(|__comp_item| { let (k, _) = __comp_item.clone(); Some(k) }).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_eq(__XlatePyVal::Set((kinds).iter().map(|__pyv_1| __xlate_py_from_json((__pyv_1))).collect()), __XlatePyVal::Set(vec![__XlatePyVal::Str(("red").to_string()), __XlatePyVal::Str(("blue").to_string()), __XlatePyVal::Str(("neutral").to_string()), __XlatePyVal::Str(("assassin").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Set((kinds).iter().map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string())).collect()), __XlatePyVal::Set(vec![__XlatePyVal::Str(("red").to_string()), __XlatePyVal::Str(("blue").to_string()), __XlatePyVal::Str(("neutral").to_string()), __XlatePyVal::Str(("assassin").to_string())]), self.__base.long_message, None);
     }
     pub fn test_render_deterministic(&mut self) {
-        let mut cells = crate::core::game::hub::board_image::codenames_public_cells(Some(serde_json::to_value(&(_key())).unwrap()), (0..25).collect::<Vec<i64>>().iter().map(|i| __pymod((*i), 3) == 0).collect::<Vec<_>>());
+        let mut cells = crate::core::game::hub::board_image::codenames_public_cells(_key(), (0..25).collect::<Vec<i64>>().iter().map(|i| __pymod((*i), 3) == 0).collect::<Vec<_>>());
         let mut a = crate::core::game::hub::board_image::render_codenames_board(Some(serde_json::to_value(&(_words())).unwrap()), cells, 168, 84);
         let mut b = crate::core::game::hub::board_image::render_codenames_board(Some(serde_json::to_value(&(_words())).unwrap()), cells.iter().cloned().collect::<Vec<_>>(), 168, 84);
         __xlate_assert_eq(__XlatePyVal::Bytes((a).clone()), __XlatePyVal::Bytes((b).clone()), self.__base.long_message, None);

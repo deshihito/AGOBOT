@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 793,
-  "full": 738,
+  "full": 739,
   "partial": 36,
   "unsupported": [
     {
@@ -41,12 +41,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `wait` has no rule"
-    },
-    {
-      "src": "tests/test_muted.py:87:12",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `cog_unload` has no rule"
     },
     {
       "src": "tests/test_muted.py:121:8",

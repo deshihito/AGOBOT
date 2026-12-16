@@ -3949,12 +3949,17 @@ pub const PAIRS: i64 = 12;
 
 pub const ROW_SIZES: (i64, i64, i64, i64, i64) = (5, 5, 5, 5, 4);
 
+pub fn __data_SYMBOLS() -> &'static Vec<String> {
+    static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| "ABCDEFGHIJKL".chars().map(|__c| __c.to_string()).collect::<Vec<_>>())
+}
+
 pub const BACK: &str = "?";
 
 pub fn deal(rng: __XlateRandom) -> Vec<Value> {
-    let mut cards = { let mut __out: Vec<_> = Vec::new(); for s in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter() { for _ in (0..2).collect::<Vec<i64>>().iter() { __out.push((s).clone()); }} __out };
-    rng.shuffle(cards);
-    cards
+    let mut cards = { let mut __out: Vec<_> = Vec::new(); for s in __xlate_slice_vec(&__data_SYMBOLS(), None, Some(PAIRS as i64), None).iter() { for _ in (0..2).collect::<Vec<i64>>().iter() { __out.push(((*s)).clone()); }} __out };
+    rng.shuffle(&mut cards);
+    { let __src: Vec<String> = (cards); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }
 }
 
 pub fn row_of(index: i64) -> i64 {
@@ -4214,7 +4219,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
-        let mut SYMBOLS = "ABCDEFGHIJKL".chars().map(|__c| __c.to_string()).collect::<Vec<_>>();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

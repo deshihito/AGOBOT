@@ -3106,8 +3106,8 @@ pub fn make_interaction(user_id: i64, guild_id: i64) -> __XlateNamespace {
 pub struct TranslationPanelV2Test {
     pub __base: __XlateTestCase,
     pub settings: Value,
-    pub settings_mock: Option<Value>,
-    pub update_mock: Option<Value>,
+    pub settings_mock: __XlateMock,
+    pub update_mock: __XlateMock,
     pub view: crate::core::general::translation::TranslationView,
     pub wrapper: crate::core::support::panel_v2::PanelLayoutView,
     pub source_select: Option<Value>,
@@ -3115,9 +3115,9 @@ pub struct TranslationPanelV2Test {
     pub toggle: Option<Value>,
 }
 impl TranslationPanelV2Test {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), settings: serde_json::Value::Null, settings_mock: None, update_mock: None, view: TranslationView::__xlate_placeholder(), wrapper: crate::core::support::panel_v2::PanelLayoutView::__xlate_placeholder(), source_select: None, target_select: None, toggle: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), settings: serde_json::Value::Null, settings_mock: __XlateMock::new("Mock"), update_mock: __XlateMock::new("Mock"), view: TranslationView::__xlate_placeholder(), wrapper: crate::core::support::panel_v2::PanelLayoutView::__xlate_placeholder(), source_select: None, target_select: None, toggle: None } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), settings: serde_json::Value::Null, settings_mock: None, update_mock: None, view: TranslationView::__xlate_placeholder(), wrapper: crate::core::support::panel_v2::PanelLayoutView::__xlate_placeholder(), source_select: None, target_select: None, toggle: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), settings: serde_json::Value::Null, settings_mock: __XlateMock::new("Mock"), update_mock: __XlateMock::new("Mock"), view: TranslationView::__xlate_placeholder(), wrapper: crate::core::support::panel_v2::PanelLayoutView::__xlate_placeholder(), source_select: None, target_select: None, toggle: None };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -3172,8 +3172,8 @@ impl TranslationPanelV2Test {
         let mut update_patch = todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)");
         { let __cleanup_recv = (settings_patch).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         { let __cleanup_recv = (update_patch).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
-        self.settings_mock = Some(serde_json::to_value(&((settings_patch).start())).unwrap());
-        self.update_mock = Some(serde_json::to_value(&((update_patch).start())).unwrap());
+        self.settings_mock = (settings_patch).start();
+        self.update_mock = (update_patch).start();
         self.view = TranslationView(42, 999);
         self.wrapper = as_panel_v2(self.view);
         let mut items = walk(self.wrapper);
@@ -3193,7 +3193,7 @@ impl TranslationPanelV2Test {
         let mut interaction = make_interaction(42, 999);
         self.target_select._values = serde_json::to_value(&(vec!["en".to_string()])).unwrap();
         (self.target_select.callback(interaction)).await;
-        self.update_mock.assert_awaited_once_with(42);
+        (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("target_locale".to_string(), __XlatePyVal::Str(("en").to_string()))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
         let mut edited = kwargs["view"];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -3207,7 +3207,7 @@ impl TranslationPanelV2Test {
         let mut interaction = make_interaction(42, 999);
         self.source_select._values = serde_json::to_value(&(vec!["ja".to_string()])).unwrap();
         (self.source_select.callback(interaction)).await;
-        self.update_mock.assert_awaited_once_with(42);
+        (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("source_locale".to_string(), __XlatePyVal::Str(("ja").to_string()))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
         __xlate_assert_in(__XlatePyVal::Str(("翻訳前: **日本語**").to_string()), __XlatePyVal::Str((rendered_text(kwargs["view"])).to_string()), self.__base.long_message, None);
     }
@@ -3215,7 +3215,7 @@ impl TranslationPanelV2Test {
         let mut send_flags = payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
         let mut interaction = make_interaction(42, 999);
         (self.toggle.callback(interaction)).await;
-        self.update_mock.assert_awaited_once_with(42);
+        (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("enabled".to_string(), __XlatePyVal::Bool((true)))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
         __xlate_assert_in(__XlatePyVal::Str(("状態: **オン**").to_string()), __XlatePyVal::Str((rendered_text(kwargs["view"])).to_string()), self.__base.long_message, None);
     }

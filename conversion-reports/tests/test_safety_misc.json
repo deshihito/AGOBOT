@@ -3,15 +3,9 @@
   "from": "python",
   "to": "rust",
   "total": 1343,
-  "full": 1126,
+  "full": 1127,
   "partial": 142,
   "unsupported": [
-    {
-      "src": "tests/test_safety_misc.py:59:8",
-      "node": "Import",
-      "rule": "project-import",
-      "reason": "project import `core.support.allstats.cog` has unresolved symbol(s): SystemStatsCog"
-    },
     {
       "src": "tests/test_safety_misc.py:69:8",
       "node": "Call",

@@ -5323,7 +5323,7 @@ impl GenerateTest {
             let __ut_label_1 = vec![format!("difficulty={}", __xlate_py_repr(&__XlatePyVal::Str((key).to_string())))].join(", ");
             let __ut_res_0 = __xlate_catch(|| {
                 let (mut puzzle, mut solution) = generate(__XlateRandom::new_seeded(11), key.to_string());
-                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                __xlate_assert_eq(__XlatePyVal::Int(((givens_count(puzzle))) as i128), __xlate_py_binop("-", __XlatePyVal::Int(((81)) as i128), __XlatePyVal::Int(((removed)) as i128)), self.__base.long_message, None);
                 __xlate_assert_true(__XlatePyVal::Bool((is_complete_and_valid(solution))), self.__base.long_message, None);
                 for r in 0..9 {
                     for c in 0..9 {
@@ -5389,7 +5389,7 @@ impl DailyTest {
     }
     pub fn test_daily_is_normal_difficulty(&mut self) {
         let (mut puzzle, _) = daily_puzzle("2026-11-06".to_string());
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::Int(((givens_count(puzzle))) as i128), __xlate_py_binop("-", __XlatePyVal::Int(((81)) as i128), __xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::Dict(DIFFICULTIES.iter().map(|__pyv_43| (__XlatePyVal::Str((&__pyv_43.0).to_string()), { let __pyt_44 = (&__pyv_43.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_44.0).to_string()), __XlatePyVal::Int((*(&__pyt_44.1)) as i128)]) })).collect()), __XlatePyVal::Str(("daily").to_string())), __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((count_solutions(puzzle, 2))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
 }

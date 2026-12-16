@@ -3462,7 +3462,7 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
     let mut items = __xlate_slice_vec(&{ let __v = (entries).clone(); if !(__v).is_empty() { __v } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().cloned().collect::<Vec<_>>(), Some(-2 as i64), None, None);
     let mut grad = __XlateImage::new("RGB", (1), (H), __XlatePilColor::Int(0));
     for yy in 0..H {
-        todo!("UNIMPLEMENTED: PIL Image.putpixel is unsupported (color shape not proven)");
+        (grad).putpixel((0), (yy), __XlatePilColor::Tuple(_miq_mix((253, 221, 234), (247, 178, 205), __truediv((yy as f64), (std::cmp::max(1, H - 1) as f64)))));
     }
     let mut img = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)");
     let mut seed_text = (items.iter().cloned().map(|e| format!("{}", (_miq_line_field(e, "text".to_string(), ()) || !("").is_empty())))).collect::<Vec<_>>().join("");
@@ -3771,7 +3771,7 @@ impl MiqLineMixin {
             let mut eid = __xlate_parse_int(&m.group(3));
             if __xlate_value_compare("not-in", &serde_json::to_value(&(eid)).unwrap(), &emoji_cache) {
                 let mut ext = if !(m.group(1)).is_empty() { "gif" } else { "png" };
-                emoji_cache[eid] = serde_json::to_value(&((self._meme_fetch_url_image(format!("https://cdn.discordapp.com/emojis/{}.{}?size=64", eid, ext), limit)).await)).unwrap();
+                emoji_cache[(eid) as usize] = serde_json::to_value(&((self._meme_fetch_url_image(format!("https://cdn.discordapp.com/emojis/{}.{}?size=64", eid, ext), limit)).await)).unwrap();
             }
         }
         _miq_line_split_segments(__str_of(&(raw)), &(emoji_cache))
@@ -3829,7 +3829,7 @@ impl MiqLineMixin {
             let mut author = msg.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
             let mut author_key = author.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
             if __xlate_value_compare("not-in", &author_key, &avatar_cache) {
-                avatar_cache[author_key] = serde_json::to_value(&(if __xlate_value_compare("is-not", &author, &{ let _ = (()); serde_json::Value::Null }) { (self._miq_fetch_avatar_bytes(author)).await } else { () })).unwrap();
+                { let __vk_20 = author_key; let __vv_21 = serde_json::to_value(&(if __xlate_value_compare("is-not", &author, &{ let _ = (()); serde_json::Value::Null }) { (self._miq_fetch_avatar_bytes(author)).await } else { () })).unwrap(); match &__vk_20 { serde_json::Value::String(__ks) => avatar_cache[__ks.as_str()] = __vv_21, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { avatar_cache[__ki as usize] = __vv_21; } else { avatar_cache[__kn.to_string().as_str()] = __vv_21; }, __other => { avatar_cache[__other.to_string().as_str()] = __vv_21; } } }
             }
             entries.push(serde_json::Value::Object(vec![(("name").to_string(), ({ let __v = (author.get("display_name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { { let __v = (author.get("name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } } } }).clone()), (("text").to_string(), serde_json::to_value(&(text)).unwrap()), (("created_at").to_string(), (msg.get("created_at").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone()), (("avatar_bytes").to_string(), ((avatar_cache).get((author_key).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", author_key))).clone()).clone()), (("author_key").to_string(), (author_key).clone()), (("segments").to_string(), serde_json::to_value(&(segments)).unwrap()), (("images").to_string(), serde_json::to_value(&(images)).unwrap()), (("stickers").to_string(), serde_json::to_value(&(stickers)).unwrap())].into_iter().collect()));
         }
@@ -3849,7 +3849,7 @@ impl MiqLineMixin {
             let mut author = msg.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
             let mut author_key = author.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
             if __xlate_value_compare("not-in", &author_key, &avatar_cache) {
-                avatar_cache[author_key] = serde_json::to_value(&(if __xlate_value_compare("is-not", &author, &{ let _ = (()); serde_json::Value::Null }) { (self._miq_fetch_avatar_bytes(author)).await } else { () })).unwrap();
+                { let __vk_22 = author_key; let __vv_23 = serde_json::to_value(&(if __xlate_value_compare("is-not", &author, &{ let _ = (()); serde_json::Value::Null }) { (self._miq_fetch_avatar_bytes(author)).await } else { () })).unwrap(); match &__vk_22 { serde_json::Value::String(__ks) => avatar_cache[__ks.as_str()] = __vv_23, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { avatar_cache[__ki as usize] = __vv_23; } else { avatar_cache[__kn.to_string().as_str()] = __vv_23; }, __other => { avatar_cache[__other.to_string().as_str()] = __vv_23; } } }
             }
             entries.push(serde_json::Value::Object(vec![(("name").to_string(), ({ let __v = (author.get("display_name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { { let __v = (author.get("name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } } } }).clone()), (("username").to_string(), ({ let __v = (author.get("name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }).clone()), (("text").to_string(), serde_json::to_value(&(text)).unwrap()), (("created_at").to_string(), (msg.get("created_at").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone()), (("avatar_bytes").to_string(), ((avatar_cache).get((author_key).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", author_key))).clone()).clone()), (("author_key").to_string(), (author_key).clone())].into_iter().collect()));
         }
@@ -3870,7 +3870,7 @@ impl MiqLineMixin {
             let mut author = msg.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
             let mut author_key = author.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
             if __xlate_value_compare("not-in", &author_key, &avatar_cache) {
-                avatar_cache[author_key] = serde_json::to_value(&(if __xlate_value_compare("is-not", &author, &{ let _ = (()); serde_json::Value::Null }) { (self._miq_fetch_avatar_bytes(author)).await } else { () })).unwrap();
+                { let __vk_24 = author_key; let __vv_25 = serde_json::to_value(&(if __xlate_value_compare("is-not", &author, &{ let _ = (()); serde_json::Value::Null }) { (self._miq_fetch_avatar_bytes(author)).await } else { () })).unwrap(); match &__vk_24 { serde_json::Value::String(__ks) => avatar_cache[__ks.as_str()] = __vv_25, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { avatar_cache[__ki as usize] = __vv_25; } else { avatar_cache[__kn.to_string().as_str()] = __vv_25; }, __other => { avatar_cache[__other.to_string().as_str()] = __vv_25; } } }
             }
             entries.push(serde_json::Value::Object(vec![(("name").to_string(), ({ let __v = (author.get("display_name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { { let __v = (author.get("name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } } } }).clone()), (("username").to_string(), ({ let __v = (author.get("name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }).clone()), (("text").to_string(), serde_json::to_value(&(text)).unwrap()), (("created_at").to_string(), (msg.get("created_at").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone()), (("avatar_bytes").to_string(), ((avatar_cache).get((author_key).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", author_key))).clone()).clone()), (("author_key").to_string(), (author_key).clone())].into_iter().collect()));
         }

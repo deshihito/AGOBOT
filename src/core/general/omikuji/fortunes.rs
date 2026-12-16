@@ -1025,6 +1025,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+    }
+}
 struct __XlateMt19937 { mt: [u32; 624], index: usize }
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
@@ -1836,6 +1848,26 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -1927,7 +1959,7 @@ impl Fortune {
         if !__data_FORMATS().contains(&(fmt)) {
             fmt = "normal".to_string();
         }
-        cls()
+        Fortune::new(__xlate_val_to_i64(&(raw).get("number").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "number"))).clone()), __str_of(&(raw).get("rank").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rank"))).clone()), (__str_of(&((raw).get("waka").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "waka"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()), __str_of(&((raw).get("waka").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "waka"))).clone()).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), __str_of(&(raw).get("summary").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "summary"))).clone()), { let __v = ((raw).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let (name, text) = __comp_item.clone(); Some((format!("{}", name), format!("{}", text))) }).collect::<Vec<_>>(), fmt)
     }
 }
 

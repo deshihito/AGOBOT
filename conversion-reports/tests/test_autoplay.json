@@ -2,9 +2,9 @@
   "source": "tests/test_autoplay.py",
   "from": "python",
   "to": "rust",
-  "total": 355,
-  "full": 303,
-  "partial": 15,
+  "total": 354,
+  "full": 311,
+  "partial": 9,
   "unsupported": [
     {
       "src": "tests/test_autoplay.py:12:0",
@@ -187,22 +187,10 @@
       "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
     },
     {
-      "src": "tests/test_autoplay.py:132:95",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `text` has no rule"
-    },
-    {
       "src": "tests/test_autoplay.py:136:8",
       "node": "With",
       "rule": "py-with",
       "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-    },
-    {
-      "src": "tests/test_autoplay.py:139:89",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `text` has no rule"
     },
     {
       "src": "tests/test_autoplay.py:144:8",
@@ -215,12 +203,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `assert_not_called` has no rule"
-    },
-    {
-      "src": "tests/test_autoplay.py:148:89",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `text` has no rule"
     },
     {
       "src": "tests/test_autoplay.py:151:0",

@@ -506,7 +506,9 @@ pub fn __data_JST() -> __XlateTimezone {
     *DATA.get_or_init(|| __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0)))
 }
 
-// UNIMPLEMENTED: return type of `get_now` cannot be determined uniquely from its return statements (config.py:47:0)
+pub fn get_now() -> __XlateDatetime {
+    __XlateDatetime::now(Some(__data_JST()))
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

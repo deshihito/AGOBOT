@@ -2,8 +2,8 @@
   "source": "tests/test_server_assist.py",
   "from": "python",
   "to": "rust",
-  "total": 815,
-  "full": 714,
+  "total": 835,
+  "full": 734,
   "partial": 80,
   "unsupported": [
     {
@@ -115,10 +115,10 @@
       "reason": "unknown function `getattr` (no rule; not defined in this module)"
     },
     {
-      "src": "tests/test_server_assist.py:316:12",
-      "node": "GeneratorExp",
-      "rule": "py-list-comprehension",
-      "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
+      "src": "tests/test_server_assist.py:318:24",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
     },
     {
       "src": "tests/test_server_assist.py:332:14",

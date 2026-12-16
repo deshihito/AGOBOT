@@ -2,9 +2,9 @@
   "source": "core/game/shogi/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 956,
-  "full": 844,
-  "partial": 50,
+  "total": 994,
+  "full": 881,
+  "partial": 53,
   "unsupported": [
     {
       "src": "core/game/shogi/cog.py:8:0",
@@ -55,12 +55,6 @@
       "reason": "function `choose_ai_move` has unannotated parameter(s): game, difficulty"
     },
     {
-      "src": "core/game/shogi/cog.py:172:12",
-      "node": "Call",
-      "rule": "py-pil",
-      "reason": "PIL Image.putpixel is unsupported (color shape not proven)"
-    },
-    {
       "src": "core/game/shogi/cog.py:173:14",
       "node": "Call",
       "rule": "py-pil",
@@ -83,12 +77,6 @@
       "node": "For",
       "rule": "py-for-else",
       "reason": "`for ... else` is unsupported"
-    },
-    {
-      "src": "core/game/shogi/cog.py:215:8",
-      "node": "Call",
-      "rule": "py-pil",
-      "reason": "PIL Image.putpixel is unsupported (color shape not proven)"
     },
     {
       "src": "core/game/shogi/cog.py:216:11",
@@ -459,6 +447,18 @@
       "reason": "module-level data `IMG_H` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     },
     {
+      "src": "core/game/shogi/cog.py:51:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `MOVE_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/shogi/cog.py:51:14",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
       "src": "core/game/shogi/cog.py:75:0",
       "node": "AnnAssign",
       "rule": "module-data-static",
@@ -475,6 +475,12 @@
       "node": "AnnAssign",
       "rule": "py-global",
       "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
+      "src": "core/game/shogi/cog.py:172:35",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
     },
     {
       "src": "core/game/shogi/cog.py:176:8",
@@ -499,6 +505,12 @@
       "node": "Function",
       "rule": "return-type-inference",
       "reason": "return type of `_piece_font` inferred as `FreeTypeFont`"
+    },
+    {
+      "src": "core/game/shogi/cog.py:215:31",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
     },
     {
       "src": "core/game/shogi/cog.py:247:0",
@@ -631,12 +643,6 @@
       "node": "MethodCall",
       "rule": "py-stdlib-logging",
       "reason": "logging % args modelled with format!"
-    },
-    {
-      "src": "core/game/shogi/cog.py:51:14",
-      "node": "Call",
-      "rule": "py-builtin-tuple",
-      "reason": "tuple() lowered to Vec"
     }
   ],
   "llm_filled": 0,

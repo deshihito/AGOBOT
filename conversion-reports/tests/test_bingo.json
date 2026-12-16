@@ -2,27 +2,15 @@
   "source": "tests/test_bingo.py",
   "from": "python",
   "to": "rust",
-  "total": 510,
-  "full": 470,
-  "partial": 20,
+  "total": 518,
+  "full": 482,
+  "partial": 18,
   "unsupported": [
     {
       "src": "tests/test_bingo.py:7:0",
       "node": "Import",
       "rule": "project-import",
       "reason": "project import `core.game.bingo.bingo` has unresolved symbol(s): BingoSession"
-    },
-    {
-      "src": "tests/test_bingo.py:21:16",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_bingo.py:24:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     },
     {
       "src": "tests/test_bingo.py:69:12",

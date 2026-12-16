@@ -4,7 +4,7 @@
   "to": "rust",
   "total": 1018,
   "full": 974,
-  "partial": 34,
+  "partial": 35,
   "unsupported": [
     {
       "src": "tests/test_server_ranking.py:16:0",
@@ -53,12 +53,6 @@
       "node": "Import",
       "rule": "project-import",
       "reason": "project import `core.support.server_analytics.store` has unresolved symbol(s): ServerAnalyticsStore"
-    },
-    {
-      "src": "tests/test_server_ranking.py:212:24",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `today` has no rule"
     },
     {
       "src": "tests/test_server_ranking.py:212:24",
@@ -223,6 +217,12 @@
       "node": "With",
       "rule": "py-with",
       "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": "tests/test_server_ranking.py:212:24",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "date.today() modelled via system UTC clock"
     },
     {
       "src": "tests/test_server_ranking.py:216:16",

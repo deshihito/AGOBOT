@@ -136,7 +136,7 @@
       "src": "core/leaderboard_image.py:190:0",
       "node": "Function",
       "rule": "py-fn-def",
-      "reason": "function `_card_rect` has unannotated parameter(s): box, fill, border"
+      "reason": "function `_card_rect` has unannotated parameter(s): box, border"
     },
     {
       "src": "core/leaderboard_image.py:204:4",

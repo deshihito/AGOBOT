@@ -965,6 +965,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
     if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
@@ -6767,7 +6775,7 @@ pub fn __data_EMOJI() -> &'static __XlatePattern {
 pub fn game(hands: HashMap<i64, Vec<String>>, turn: i64) -> crate::core::game::daifugo::cog::DaifugoGame {
     let mut g = crate::core::game::daifugo::cog::DaifugoGame::new(1, 1, 1);
     for uid in (hands).keys().cloned().collect::<Vec<_>>().into_iter() {
-        g.players[uid] = serde_json::to_value(&(uid)).unwrap();
+        g.players[(uid) as usize] = serde_json::to_value(&(uid)).unwrap();
     }
     g.hands = serde_json::to_value(&(hands.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (u, h) = __comp_item.clone(); Some((u, h.iter().cloned().collect::<Vec<_>>())) }).collect::<std::collections::HashMap<_, _>>())).unwrap();
     g.phase = "playing".to_string();
@@ -6960,15 +6968,15 @@ impl DaifugoFlowTest {
     }
     // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_daifugo_flow.py:116:4)
     pub fn assert_no_emoji(&mut self) {
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::List((self.channel.texts().iter().filter(|t| (__data_EMOJI().search(&(**t))).as_ref().is_some_and(|__x| true)).map(|t| ((*t)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_54| __XlatePyVal::Str((__pyv_54).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_three_humans_play_by_menu(&mut self) {
         let mut before = __get_or(&crate::core::game::hub::party_ranking::shared().memory, (66, "daifugo".to_string()), serde_json::Value::Object(vec![].into_iter().collect())).as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().sum::<i64>();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_daifugo_flow.py:130:8)
         let mut texts = self.channel.texts();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("大富豪 終了").to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         for t in { let __t = (("大富豪:".to_string(), "平民:".to_string(), "大貧民:".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_in(__XlatePyVal::Str((t).to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_60| __XlatePyVal::Str((__pyv_60).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         }
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         self.assert_no_emoji();
@@ -6979,22 +6987,22 @@ impl DaifugoFlowTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_daifugo_flow.py:168:8)
         take_idle_turn.assert_not_called();
         let mut texts = self.channel.texts();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"時間切れのため"))).collect::<Vec<_>>()).iter().map(|__pyv_55| __XlatePyVal::Bool(*(__pyv_55))).collect())]), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("時間切れのため"))).collect::<Vec<_>>()).iter().map(|__pyv_63| __XlatePyVal::Bool(*(__pyv_63))).collect())]), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("Bot1").to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_66| __XlatePyVal::Str((__pyv_66).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ランキングに数えません").to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_69| __XlatePyVal::Str((__pyv_69).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         self.assert_no_emoji();
         __xlate_assert_eq(__xlate_py_dict_of(__xlate_py_method(__xlate_py_from_json(&(crate::core::game::hub::party_ranking::shared().memory)), "get", vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((66)) as i128), __XlatePyVal::Str(("daifugo").to_string())]), __XlatePyVal::Dict(vec![])])), __xlate_py_from_json(&(before)), self.__base.long_message, None);
     }
     pub async fn test_autoplay_off_passes(&mut self) {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_daifugo_flow.py:180:8)
         let mut texts = self.channel.texts();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"時間切れのため"))).collect::<Vec<_>>()).iter().map(|__pyv_58| __XlatePyVal::Bool(*(__pyv_58))).collect())]), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("時間切れのため"))).collect::<Vec<_>>()).iter().map(|__pyv_72| __XlatePyVal::Bool(*(__pyv_72))).collect())]), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("大富豪 終了").to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_75| __XlatePyVal::Str((__pyv_75).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         self.assert_no_emoji();
     }
     pub async fn test_finish_auto_ended_message_and_cleanup(&mut self) {
         let mut g = game(HashMap::from([(1, vec!["S3".to_string()]), (-1, vec!["H2".to_string()]), (-2, vec!["D4".to_string()])]), 1);
-        g.players[1] = serde_json::to_value(&((self.members).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())).unwrap();
+        g.players[(1) as usize] = serde_json::to_value(&((self.members).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())).unwrap();
         g.auto_ended = true;
         g.finished = { let __src: Vec<i64> = (vec![-1, 1, -2]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         g.phase = "done".to_string();
@@ -7002,10 +7010,10 @@ impl DaifugoFlowTest {
         self.cog._logs[self.channel.id] = serde_json::to_value(&(log_msg)).unwrap();
         (self.cog.finish(self.channel, g)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut last = self.channel.texts()[(-1) as usize];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut last = __xlate_index(&(self.channel.texts()), -1 as i64);
+        __xlate_assert_in(__XlatePyVal::Str(("大富豪 終了").to_string()), __XlatePyVal::Str((last).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("自動終了").to_string()), __XlatePyVal::Str((last).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("残り手札の少ない順").to_string()), __XlatePyVal::Str((last).to_string()), self.__base.long_message, None);
     }
     pub async fn test_duplicate_recruit_refused(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_daifugo_flow.py:205:8)

@@ -4668,7 +4668,7 @@ impl FakeGuild {
         let __chain_0 = FakeMember::new(serde_json::to_value(&(user_id)).unwrap(), serde_json::to_value(&(self)).unwrap());
         let __chain_1 = __chain_0.clone();
         let mut m = __chain_1;
-        self.members[user_id] = serde_json::to_value(&(__chain_0)).unwrap();
+        self.members[(user_id) as usize] = serde_json::to_value(&(__chain_0)).unwrap();
         m.roles.push(serde_json::to_value(&(self.role)).unwrap());
         m
     }
@@ -4710,7 +4710,7 @@ pub struct Base {
     pub db: crate::tests::fake_kv_supabase::FakeKVSupabase,
     pub guild: FakeGuild,
     pub bot: FakeBot,
-    pub cogs: Vec<Value>,
+    pub cogs: Vec<crate::core::support::muted::cog::Muted>,
 }
 impl Base {
     pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), path: String::new(), db: FakeKVSupabase::__xlate_placeholder(), guild: FakeGuild::__xlate_placeholder(), bot: FakeBot::__xlate_placeholder(), cogs: Vec::new() } }
@@ -4767,7 +4767,7 @@ impl Base {
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         self.guild = FakeGuild::new(1);
         self.bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(self.guild)).unwrap()]))).unwrap(), true);
-        self.cogs = Vec::<serde_json::Value>::new();
+        self.cogs = Vec::<Muted>::new();
     }
     pub async fn asyncTearDown(&mut self) {
         for cog in self.cogs {
@@ -4791,7 +4791,7 @@ pub struct LoopTest {
     pub db: crate::tests::fake_kv_supabase::FakeKVSupabase,
     pub guild: FakeGuild,
     pub bot: FakeBot,
-    pub cogs: Vec<Value>,
+    pub cogs: Vec<crate::core::support::muted::cog::Muted>,
 }
 impl LoopTest {
     pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), path: String::new(), db: FakeKVSupabase::__xlate_placeholder(), guild: FakeGuild::__xlate_placeholder(), bot: FakeBot::__xlate_placeholder(), cogs: Vec::new() } }
@@ -4917,7 +4917,7 @@ impl LoopTest {
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         self.guild = FakeGuild::new(1);
         self.bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(self.guild)).unwrap()]))).unwrap(), true);
-        self.cogs = Vec::<serde_json::Value>::new();
+        self.cogs = Vec::<Muted>::new();
     }
     pub async fn asyncTearDown(&mut self) {
         for cog in self.cogs {
@@ -4941,7 +4941,7 @@ pub struct PersistenceTest {
     pub db: crate::tests::fake_kv_supabase::FakeKVSupabase,
     pub guild: FakeGuild,
     pub bot: FakeBot,
-    pub cogs: Vec<Value>,
+    pub cogs: Vec<crate::core::support::muted::cog::Muted>,
 }
 impl PersistenceTest {
     pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), path: String::new(), db: FakeKVSupabase::__xlate_placeholder(), guild: FakeGuild::__xlate_placeholder(), bot: FakeBot::__xlate_placeholder(), cogs: Vec::new() } }
@@ -5099,7 +5099,7 @@ impl PersistenceTest {
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         self.guild = FakeGuild::new(1);
         self.bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(self.guild)).unwrap()]))).unwrap(), true);
-        self.cogs = Vec::<serde_json::Value>::new();
+        self.cogs = Vec::<Muted>::new();
     }
     pub async fn asyncTearDown(&mut self) {
         for cog in self.cogs {

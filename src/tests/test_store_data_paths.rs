@@ -5283,13 +5283,13 @@ impl DefaultPathRegressionTest {
 pub struct _MigrationBase {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl _MigrationBase {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5315,8 +5315,8 @@ impl _MigrationBase {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -5479,13 +5479,13 @@ impl DataPathsHelperTest {
 pub struct ItemsMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl ItemsMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5511,13 +5511,13 @@ impl ItemsMigrationTest {
         __errs
     }
     pub fn test_stray_only_is_loaded(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(3)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(3)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::general::items::items::ItemStore::new((), { None }, 20, 60.0);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("111".to_string(), "scrap".to_string(), { None }))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
     }
     pub fn test_both_paths_canonical_wins_stray_ignored(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(3)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(9)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("222").to_string(), (serde_json::Value::Object(vec![(("metal_piece").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(2)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(3)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(9)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("222").to_string(), (serde_json::Value::Object(vec![(("metal_piece").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(2)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::general::items::items::ItemStore::new((), { None }, 20, 60.0);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("111".to_string(), "scrap".to_string(), { None }))) as i128), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("222".to_string(), "metal_piece".to_string(), { None }))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
@@ -5525,7 +5525,7 @@ impl ItemsMigrationTest {
     pub fn test_env_override_disables_migration(&mut self) {
         let mut env_path = std::path::PathBuf::from(self.tmp.name()).join("env").join("items.json");
         self.write(&(env_path), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("999").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(4)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(3)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("scrap").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(3)).unwrap()), (("expires").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("effects").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
         let __patcher_29 = __XlateMockPatcher::for_env(vec![("ITEMS_DATA_PATH".to_string(), env_path.to_string_lossy().into_owned())], false);
         let _ = __patcher_29.start();
         let __patchguard_30 = __XlatePatchGuard { patcher: __patcher_29 };
@@ -5538,8 +5538,8 @@ impl ItemsMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -5557,13 +5557,13 @@ impl ItemsMigrationTest {
 pub struct MarketMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl MarketMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5587,8 +5587,8 @@ impl MarketMigrationTest {
         __errs
     }
     pub fn test_both_paths_canonical_state_wins_wholesale(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("rate").to_string(), serde_json::to_value(&(123.0)).unwrap()), (("pool_aga").to_string(), serde_json::to_value(&(900000)).unwrap()), (("pool_token").to_string(), serde_json::to_value(&(999990.0)).unwrap()), (("balances").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(10.0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("rate").to_string(), serde_json::to_value(&(55.0)).unwrap()), (("pool_aga").to_string(), serde_json::to_value(&(800000)).unwrap()), (("pool_token").to_string(), serde_json::to_value(&(999995.0)).unwrap()), (("balances").to_string(), (serde_json::Value::Object(vec![(("222").to_string(), serde_json::to_value(&(5.0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("rate").to_string(), serde_json::to_value(&(123.0)).unwrap()), (("pool_aga").to_string(), serde_json::to_value(&(900000)).unwrap()), (("pool_token").to_string(), serde_json::to_value(&(999990.0)).unwrap()), (("balances").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(10.0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("rate").to_string(), serde_json::to_value(&(55.0)).unwrap()), (("pool_aga").to_string(), serde_json::to_value(&(800000)).unwrap()), (("pool_token").to_string(), serde_json::to_value(&(999995.0)).unwrap()), (("balances").to_string(), (serde_json::Value::Object(vec![(("222").to_string(), serde_json::to_value(&(5.0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())));
         let mut store = crate::core::general::market::market::MarketStore::new((), { None }, 20, 60.0);
         __xlate_assert_eq(__XlatePyVal::Float((store.rate())), __XlatePyVal::Float((55.0)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Float((store.token_balance("222".to_string()))), __XlatePyVal::Float((5.0)), self.__base.long_message, None);
@@ -5598,8 +5598,8 @@ impl MarketMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -5617,13 +5617,13 @@ impl MarketMigrationTest {
 pub struct EconomyPoolMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl EconomyPoolMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5648,14 +5648,14 @@ impl EconomyPoolMigrationTest {
         __errs
     }
     pub fn test_both_paths_canonical_balances_win(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("pool").to_string(), serde_json::to_value(&(777)).unwrap()), (("treasury").to_string(), serde_json::to_value(&(333)).unwrap())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("pool").to_string(), serde_json::to_value(&(1)).unwrap()), (("treasury").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("pool").to_string(), serde_json::to_value(&(777)).unwrap()), (("treasury").to_string(), serde_json::to_value(&(333)).unwrap())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("pool").to_string(), serde_json::to_value(&(1)).unwrap()), (("treasury").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())));
         let mut store = crate::core::general::circulation::economy_pool::EconomyPoolStore::new((), 20, 60.0, { None });
         __xlate_assert_eq(__XlatePyVal::Int(((store.pool_balance())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.treasury_balance())) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub fn test_stray_only_is_loaded(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("pool").to_string(), serde_json::to_value(&(42)).unwrap()), (("treasury").to_string(), serde_json::to_value(&(5)).unwrap())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("pool").to_string(), serde_json::to_value(&(42)).unwrap()), (("treasury").to_string(), serde_json::to_value(&(5)).unwrap())].into_iter().collect())));
         let mut store = crate::core::general::circulation::economy_pool::EconomyPoolStore::new((), 20, 60.0, { None });
         __xlate_assert_eq(__XlatePyVal::Int(((store.pool_balance())) as i128), __XlatePyVal::Int(((42)) as i128), self.__base.long_message, None);
     }
@@ -5663,8 +5663,8 @@ impl EconomyPoolMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -5682,13 +5682,13 @@ impl EconomyPoolMigrationTest {
 pub struct GamblingMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl GamblingMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5712,8 +5712,8 @@ impl GamblingMigrationTest {
         __errs
     }
     pub fn test_both_paths_canonical_sessions_win_wholesale(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("slot")).unwrap()), (("remaining").to_string(), serde_json::to_value(&(5)).unwrap()), (("total").to_string(), serde_json::to_value(&(10)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("duels").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("222").to_string(), (serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("slot")).unwrap()), (("remaining").to_string(), serde_json::to_value(&(3)).unwrap()), (("total").to_string(), serde_json::to_value(&(10)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("duels").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("slot")).unwrap()), (("remaining").to_string(), serde_json::to_value(&(5)).unwrap()), (("total").to_string(), serde_json::to_value(&(10)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("duels").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("222").to_string(), (serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("slot")).unwrap()), (("remaining").to_string(), serde_json::to_value(&(3)).unwrap()), (("total").to_string(), serde_json::to_value(&(10)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("duels").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::game::gambling::gambling::GamblingStore::new((), { None }, 20, 60.0);
         { let __v = match &(store.session("222".to_string())) { Some(__pyv_32) => __xlate_py_from_json((__pyv_32)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         { let __v = match &(store.session("111".to_string())) { Some(__pyv_34) => __xlate_py_from_json((__pyv_34)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
@@ -5722,8 +5722,8 @@ impl GamblingMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -5741,13 +5741,13 @@ impl GamblingMigrationTest {
 pub struct EloMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl EloMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5771,8 +5771,8 @@ impl EloMigrationTest {
         __errs
     }
     pub fn test_both_paths_canonical_wins(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("100:chess:1").to_string(), (serde_json::Value::Object(vec![(("rating").to_string(), serde_json::to_value(&(1600.0)).unwrap()), (("wins").to_string(), serde_json::to_value(&(3)).unwrap()), (("losses").to_string(), serde_json::to_value(&(0)).unwrap()), (("draws").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("100:chess:1").to_string(), (serde_json::Value::Object(vec![(("rating").to_string(), serde_json::to_value(&(1400.0)).unwrap()), (("wins").to_string(), serde_json::to_value(&(0)).unwrap()), (("losses").to_string(), serde_json::to_value(&(3)).unwrap()), (("draws").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone()), (("100:chess:2").to_string(), (serde_json::Value::Object(vec![(("rating").to_string(), serde_json::to_value(&(1500.0)).unwrap()), (("wins").to_string(), serde_json::to_value(&(1)).unwrap()), (("losses").to_string(), serde_json::to_value(&(1)).unwrap()), (("draws").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("100:chess:1").to_string(), (serde_json::Value::Object(vec![(("rating").to_string(), serde_json::to_value(&(1600.0)).unwrap()), (("wins").to_string(), serde_json::to_value(&(3)).unwrap()), (("losses").to_string(), serde_json::to_value(&(0)).unwrap()), (("draws").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("100:chess:1").to_string(), (serde_json::Value::Object(vec![(("rating").to_string(), serde_json::to_value(&(1400.0)).unwrap()), (("wins").to_string(), serde_json::to_value(&(0)).unwrap()), (("losses").to_string(), serde_json::to_value(&(3)).unwrap()), (("draws").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone()), (("100:chess:2").to_string(), (serde_json::Value::Object(vec![(("rating").to_string(), serde_json::to_value(&(1500.0)).unwrap()), (("wins").to_string(), serde_json::to_value(&(1)).unwrap()), (("losses").to_string(), serde_json::to_value(&(1)).unwrap()), (("draws").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::game::hub::elo::EloStore::new(());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.get(100, "chess".to_string(), 1))), __XlatePyVal::Str(("rating").to_string())), __XlatePyVal::Float((1400.0)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.get(100, "chess".to_string(), 2))), __XlatePyVal::Str(("wins").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -5781,8 +5781,8 @@ impl EloMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -5800,13 +5800,13 @@ impl EloMigrationTest {
 pub struct GameRecordsMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl GameRecordsMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5831,8 +5831,8 @@ impl GameRecordsMigrationTest {
     }
     pub fn test_both_paths_canonical_wins(&mut self) {
         let mut key = crate::core::game::hub::game_records::flash_setting_key(5, 2, 0.5);
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("flash").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![((key).to_string(), (serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(7)).unwrap()), (("correct").to_string(), serde_json::to_value(&(6)).unwrap()), (("best_streak").to_string(), serde_json::to_value(&(3)).unwrap()), (("streak").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("flash").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![((key).to_string(), (serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(99)).unwrap()), (("correct").to_string(), serde_json::to_value(&(99)).unwrap()), (("best_streak").to_string(), serde_json::to_value(&(9)).unwrap()), (("streak").to_string(), serde_json::to_value(&(9)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("222").to_string(), (serde_json::Value::Object(vec![((key).to_string(), (serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(2)).unwrap()), (("correct").to_string(), serde_json::to_value(&(1)).unwrap()), (("best_streak").to_string(), serde_json::to_value(&(1)).unwrap()), (("streak").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("flash").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![((key).to_string(), (serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(7)).unwrap()), (("correct").to_string(), serde_json::to_value(&(6)).unwrap()), (("best_streak").to_string(), serde_json::to_value(&(3)).unwrap()), (("streak").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("flash").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![((key).to_string(), (serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(99)).unwrap()), (("correct").to_string(), serde_json::to_value(&(99)).unwrap()), (("best_streak").to_string(), serde_json::to_value(&(9)).unwrap()), (("streak").to_string(), serde_json::to_value(&(9)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("222").to_string(), (serde_json::Value::Object(vec![((key).to_string(), (serde_json::Value::Object(vec![(("plays").to_string(), serde_json::to_value(&(2)).unwrap()), (("correct").to_string(), serde_json::to_value(&(1)).unwrap()), (("best_streak").to_string(), serde_json::to_value(&(1)).unwrap()), (("streak").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::game::hub::game_records::GameRecordsStore::new((), 20, 60.0);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(store._data)), __XlatePyVal::Str(("flash").to_string())), __XlatePyVal::Str(("111").to_string())), __XlatePyVal::Str((key).to_string())), __XlatePyVal::Str(("plays").to_string())), __XlatePyVal::Int(((99)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(store._data)), __XlatePyVal::Str(("flash").to_string())), __XlatePyVal::Str(("222").to_string())), __XlatePyVal::Str((key).to_string())), __XlatePyVal::Str(("plays").to_string())), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
@@ -5841,8 +5841,8 @@ impl GameRecordsMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -5860,13 +5860,13 @@ impl GameRecordsMigrationTest {
 pub struct GameRestoreMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl GameRestoreMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5890,8 +5890,8 @@ impl GameRestoreMigrationTest {
         __errs
     }
     pub fn test_both_paths_canonical_snapshot_wins_wholesale(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("shogi").to_string(), (serde_json::Value::Object(vec![(("room1").to_string(), (serde_json::Value::Object(vec![(("board").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap()]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("shogi").to_string(), (serde_json::Value::Object(vec![(("room2").to_string(), (serde_json::Value::Object(vec![(("board").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap()]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("chess").to_string(), (serde_json::Value::Object(vec![(("room3").to_string(), (serde_json::Value::Object(vec![(("board").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap()]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("shogi").to_string(), (serde_json::Value::Object(vec![(("room1").to_string(), (serde_json::Value::Object(vec![(("board").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap()]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("shogi").to_string(), (serde_json::Value::Object(vec![(("room2").to_string(), (serde_json::Value::Object(vec![(("board").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap()]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("chess").to_string(), (serde_json::Value::Object(vec![(("room3").to_string(), (serde_json::Value::Object(vec![(("board").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap()]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::game::hub::game_restore::GameRestoreStore::new((), 5, 10.0);
         __xlate_assert_in(__XlatePyVal::Str(("room2").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(store._data)), __XlatePyVal::Str(("shogi").to_string())), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("room1").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(store._data)), __XlatePyVal::Str(("shogi").to_string())), self.__base.long_message, None);
@@ -5901,8 +5901,8 @@ impl GameRestoreMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -5920,13 +5920,13 @@ impl GameRestoreMigrationTest {
 pub struct LotteryMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl LotteryMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5954,8 +5954,8 @@ impl LotteryMigrationTest {
         serde_json::Value::Object(vec![(("round_id").to_string(), serde_json::to_value(&(round_id)).unwrap()), (("drawn_at").to_string(), serde_json::to_value(&(drawn_at)).unwrap()), (("pool").to_string(), serde_json::to_value(&(pool)).unwrap()), (("payout").to_string(), serde_json::to_value(&(0)).unwrap()), (("burned").to_string(), serde_json::to_value(&(0)).unwrap()), (("carryover").to_string(), serde_json::to_value(&(0)).unwrap()), (("boost").to_string(), serde_json::to_value(&(0)).unwrap()), (("winners").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())
     }
     pub fn test_both_paths_canonical_round_and_history_win(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("round").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(3)).unwrap()), (("pool").to_string(), serde_json::to_value(&(500)).unwrap()), (("tickets").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone()), (("closes_at").to_string(), serde_json::to_value(&("2026-11-07T21:00:00+09:00")).unwrap()), (("boost").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; LotteryMigrationTest::_history(2, "2026-11-06T21:00:00+09:00".to_string(), 100) }]))).unwrap())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("round").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(9)).unwrap()), (("pool").to_string(), serde_json::to_value(&(999)).unwrap()), (("tickets").to_string(), (serde_json::Value::Object(vec![(("222").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone()), (("closes_at").to_string(), serde_json::to_value(&("2026-11-05T21:00:00+09:00")).unwrap()), (("boost").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; LotteryMigrationTest::_history(1, "2026-11-05T21:00:00+09:00".to_string(), 50) }, { let _ = &self; LotteryMigrationTest::_history(2, "2026-11-06T21:00:00+09:00".to_string(), 70) }]))).unwrap())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("round").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(3)).unwrap()), (("pool").to_string(), serde_json::to_value(&(500)).unwrap()), (("tickets").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone()), (("closes_at").to_string(), serde_json::to_value(&("2026-11-07T21:00:00+09:00")).unwrap()), (("boost").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; LotteryMigrationTest::_history(2, "2026-11-06T21:00:00+09:00".to_string(), 100) }]))).unwrap())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("round").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(9)).unwrap()), (("pool").to_string(), serde_json::to_value(&(999)).unwrap()), (("tickets").to_string(), (serde_json::Value::Object(vec![(("222").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone()), (("closes_at").to_string(), serde_json::to_value(&("2026-11-05T21:00:00+09:00")).unwrap()), (("boost").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; LotteryMigrationTest::_history(1, "2026-11-05T21:00:00+09:00".to_string(), 50) }, { let _ = &self; LotteryMigrationTest::_history(2, "2026-11-06T21:00:00+09:00".to_string(), 70) }]))).unwrap())].into_iter().collect())));
         let mut store = crate::core::game::lottery::LotteryStore::new((), { None }, 20, 60.0);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(store._state)), __XlatePyVal::Str(("round").to_string())), __XlatePyVal::Str(("id").to_string())), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(store._state)), __XlatePyVal::Str(("round").to_string())), __XlatePyVal::Str(("pool").to_string())), __XlatePyVal::Int(((999)) as i128), self.__base.long_message, None);
@@ -5964,7 +5964,7 @@ impl LotteryMigrationTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(history)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("pool").to_string())), __XlatePyVal::Int(((70)) as i128), self.__base.long_message, None);
     }
     pub fn test_stray_only_is_loaded(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("round").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(3)).unwrap()), (("pool").to_string(), serde_json::to_value(&(500)).unwrap()), (("tickets").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone()), (("closes_at").to_string(), serde_json::to_value(&("2026-11-07T21:00:00+09:00")).unwrap()), (("boost").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; LotteryMigrationTest::_history(2, "2026-11-06T21:00:00+09:00".to_string(), 100) }]))).unwrap())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("round").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(3)).unwrap()), (("pool").to_string(), serde_json::to_value(&(500)).unwrap()), (("tickets").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone()), (("closes_at").to_string(), serde_json::to_value(&("2026-11-07T21:00:00+09:00")).unwrap()), (("boost").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; LotteryMigrationTest::_history(2, "2026-11-06T21:00:00+09:00".to_string(), 100) }]))).unwrap())].into_iter().collect())));
         let mut store = crate::core::game::lottery::LotteryStore::new((), { None }, 20, 60.0);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(store._state)), __XlatePyVal::Str(("round").to_string())), __XlatePyVal::Str(("id").to_string())), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(store._state)), __XlatePyVal::Str(("round").to_string())), __XlatePyVal::Str(("pool").to_string())), __XlatePyVal::Int(((500)) as i128), self.__base.long_message, None);
@@ -5973,8 +5973,8 @@ impl LotteryMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -5992,13 +5992,13 @@ impl LotteryMigrationTest {
 pub struct MiningMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl MiningMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6022,8 +6022,8 @@ impl MiningMigrationTest {
         __errs
     }
     pub fn test_both_paths_canonical_wins(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("last").to_string(), serde_json::to_value(&(())).unwrap()), (("session_left").to_string(), serde_json::to_value(&(5)).unwrap()), (("direct").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("last").to_string(), serde_json::to_value(&(())).unwrap()), (("session_left").to_string(), serde_json::to_value(&(19)).unwrap()), (("direct").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("222").to_string(), (serde_json::Value::Object(vec![(("last").to_string(), serde_json::to_value(&(())).unwrap()), (("session_left").to_string(), serde_json::to_value(&(7)).unwrap()), (("direct").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("last").to_string(), serde_json::to_value(&(())).unwrap()), (("session_left").to_string(), serde_json::to_value(&(5)).unwrap()), (("direct").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("last").to_string(), serde_json::to_value(&(())).unwrap()), (("session_left").to_string(), serde_json::to_value(&(19)).unwrap()), (("direct").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone()), (("222").to_string(), (serde_json::Value::Object(vec![(("last").to_string(), serde_json::to_value(&(())).unwrap()), (("session_left").to_string(), serde_json::to_value(&(7)).unwrap()), (("direct").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::game::mining::MiningStore::new((), { None }, 20, 60.0);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.status("111".to_string(), { None }))), __XlatePyVal::Str(("session_left").to_string())), __XlatePyVal::Int(((19)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.status("222".to_string(), { None }))), __XlatePyVal::Str(("session_left").to_string())), __XlatePyVal::Int(((7)) as i128), self.__base.long_message, None);
@@ -6032,8 +6032,8 @@ impl MiningMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -6051,13 +6051,13 @@ impl MiningMigrationTest {
 pub struct PrisonMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl PrisonMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6081,8 +6081,8 @@ impl PrisonMigrationTest {
         __errs
     }
     pub fn test_both_paths_canonical_wins(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("until").to_string(), serde_json::to_value(&(PrisonMigrationTest::FUTURE)).unwrap()), (("reason").to_string(), serde_json::to_value(&("stray")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("until").to_string(), serde_json::to_value(&(PrisonMigrationTest::FUTURE)).unwrap()), (("reason").to_string(), serde_json::to_value(&("canon")).unwrap())].into_iter().collect())).clone()), (("222").to_string(), (serde_json::Value::Object(vec![(("until").to_string(), serde_json::to_value(&(PrisonMigrationTest::FUTURE)).unwrap()), (("reason").to_string(), serde_json::to_value(&("canon")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("until").to_string(), serde_json::to_value(&(PrisonMigrationTest::FUTURE)).unwrap()), (("reason").to_string(), serde_json::to_value(&("stray")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("until").to_string(), serde_json::to_value(&(PrisonMigrationTest::FUTURE)).unwrap()), (("reason").to_string(), serde_json::to_value(&("canon")).unwrap())].into_iter().collect())).clone()), (("222").to_string(), (serde_json::Value::Object(vec![(("until").to_string(), serde_json::to_value(&(PrisonMigrationTest::FUTURE)).unwrap()), (("reason").to_string(), serde_json::to_value(&("canon")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::game::hub::prison::PrisonStore::new((), { None }, 20, 60.0);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(store._state)), __XlatePyVal::Str(("users").to_string())), __XlatePyVal::Str(("111").to_string())), __XlatePyVal::Str(("reason").to_string())), __XlatePyVal::Str(("canon").to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("222").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(store._state)), __XlatePyVal::Str(("users").to_string())), self.__base.long_message, None);
@@ -6092,8 +6092,8 @@ impl PrisonMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -6112,13 +6112,13 @@ impl PrisonMigrationTest {
 pub struct UsageStatsMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl UsageStatsMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6143,8 +6143,8 @@ impl UsageStatsMigrationTest {
         __errs
     }
     pub fn test_both_paths_canonical_wins(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("started_at").to_string(), serde_json::to_value(&("2026-11-06T00:00:00+09:00")).unwrap()), (("commands").to_string(), (serde_json::Value::Object(vec![(("!a").to_string(), serde_json::to_value(&(5)).unwrap()), (("!b").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect())).clone()), (("actions").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("daily").to_string(), (serde_json::Value::Object(vec![(("2026-11-06").to_string(), (serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(5)).unwrap()), (("actions").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("started_at").to_string(), serde_json::to_value(&("2026-11-01T00:00:00+09:00")).unwrap()), (("commands").to_string(), (serde_json::Value::Object(vec![(("!a").to_string(), serde_json::to_value(&(9)).unwrap()), (("!c").to_string(), serde_json::to_value(&(7)).unwrap())].into_iter().collect())).clone()), (("actions").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone()), (("daily").to_string(), (serde_json::Value::Object(vec![(("2026-11-05").to_string(), (serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(4)).unwrap()), (("actions").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone()), (("2026-11-06").to_string(), (serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(8)).unwrap()), (("actions").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("started_at").to_string(), serde_json::to_value(&("2026-11-06T00:00:00+09:00")).unwrap()), (("commands").to_string(), (serde_json::Value::Object(vec![(("!a").to_string(), serde_json::to_value(&(5)).unwrap()), (("!b").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect())).clone()), (("actions").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("daily").to_string(), (serde_json::Value::Object(vec![(("2026-11-06").to_string(), (serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(5)).unwrap()), (("actions").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("started_at").to_string(), serde_json::to_value(&("2026-11-01T00:00:00+09:00")).unwrap()), (("commands").to_string(), (serde_json::Value::Object(vec![(("!a").to_string(), serde_json::to_value(&(9)).unwrap()), (("!c").to_string(), serde_json::to_value(&(7)).unwrap())].into_iter().collect())).clone()), (("actions").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone()), (("daily").to_string(), (serde_json::Value::Object(vec![(("2026-11-05").to_string(), (serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(4)).unwrap()), (("actions").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone()), (("2026-11-06").to_string(), (serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(8)).unwrap()), (("actions").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::support::usage_stats::usage_stats::UsageStatsStore::new((), 100, 300.0);
         let mut snap = store.snapshot();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snap)), __XlatePyVal::Str(("commands").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("!a").to_string()), __XlatePyVal::Int(((9)) as i128)), (__XlatePyVal::Str(("!c").to_string()), __XlatePyVal::Int(((7)) as i128))]), self.__base.long_message, None);
@@ -6154,7 +6154,7 @@ impl UsageStatsMigrationTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snap)), __XlatePyVal::Str(("started_at").to_string())), __XlatePyVal::Str(("2026-11-01T00:00:00+09:00").to_string()), self.__base.long_message, None);
     }
     pub fn test_stray_only_is_loaded(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("started_at").to_string(), serde_json::to_value(&("2026-11-06T00:00:00+09:00")).unwrap()), (("commands").to_string(), (serde_json::Value::Object(vec![(("!a").to_string(), serde_json::to_value(&(5)).unwrap())].into_iter().collect())).clone()), (("actions").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("daily").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("started_at").to_string(), serde_json::to_value(&("2026-11-06T00:00:00+09:00")).unwrap()), (("commands").to_string(), (serde_json::Value::Object(vec![(("!a").to_string(), serde_json::to_value(&(5)).unwrap())].into_iter().collect())).clone()), (("actions").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("daily").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::support::usage_stats::usage_stats::UsageStatsStore::new((), 100, 300.0);
         let mut snap = store.snapshot();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snap)), __XlatePyVal::Str(("commands").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("!a").to_string()), __XlatePyVal::Int(((5)) as i128))]), self.__base.long_message, None);
@@ -6164,8 +6164,8 @@ impl UsageStatsMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -6183,13 +6183,13 @@ impl UsageStatsMigrationTest {
 pub struct VoiceRestoreMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl VoiceRestoreMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6213,8 +6213,8 @@ impl VoiceRestoreMigrationTest {
         __errs
     }
     pub fn test_both_paths_canonical_snapshot_wins_wholesale(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("sessions").to_string(), (serde_json::Value::Object(vec![(("100").to_string(), (serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("sessions").to_string(), (serde_json::Value::Object(vec![(("200").to_string(), (serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("gvc_rooms").to_string(), (serde_json::Value::Object(vec![(("roomA").to_string(), (serde_json::Value::Object(vec![(("owner").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.stray), &(serde_json::Value::Object(vec![(("sessions").to_string(), (serde_json::Value::Object(vec![(("100").to_string(), (serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.write(&(self.canon), &(serde_json::Value::Object(vec![(("sessions").to_string(), (serde_json::Value::Object(vec![(("200").to_string(), (serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("gvc_rooms").to_string(), (serde_json::Value::Object(vec![(("roomA").to_string(), (serde_json::Value::Object(vec![(("owner").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         let mut store = crate::core::vc::voice_restore::VoiceRestoreStore::new((), 5, 10.0);
         __xlate_assert_in(__XlatePyVal::Str(("200").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(store._data)), __XlatePyVal::Str(("sessions").to_string())), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("100").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(store._data)), __XlatePyVal::Str(("sessions").to_string())), self.__base.long_message, None);
@@ -6224,8 +6224,8 @@ impl VoiceRestoreMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("store.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("core_data").join("store.json"))).unwrap());
+        self.canon = root.join("data").join("store.json");
+        self.stray = root.join("core_data").join("store.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -6243,13 +6243,13 @@ impl VoiceRestoreMigrationTest {
 pub struct ZetaMigrationTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub canon: Option<Value>,
-    pub stray: Option<Value>,
+    pub canon: PathBuf,
+    pub stray: PathBuf,
 }
 impl ZetaMigrationTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: None, stray: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), tmp: __XlateTempDir::new(None, None, None, true, true), canon: std::path::PathBuf::new(), stray: std::path::PathBuf::new() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6277,8 +6277,8 @@ impl ZetaMigrationTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         let mut root = std::path::PathBuf::from(self.tmp.name());
-        self.canon = Some(serde_json::to_value(&(root.join("data").join("zetamodoki_custom.json"))).unwrap());
-        self.stray = Some(serde_json::to_value(&(root.join("stray").join("zetamodoki_custom.json"))).unwrap());
+        self.canon = root.join("data").join("zetamodoki_custom.json");
+        self.stray = root.join("stray").join("zetamodoki_custom.json");
         let mut patchers = vec![todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"), todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported except for os.environ (the patched mapping cannot be proven)")];
         for patcher in patchers {
             (patcher).start();
@@ -6293,15 +6293,15 @@ impl ZetaMigrationTest {
         serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(entry_id)).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("persona").to_string(), serde_json::to_value(&("p")).unwrap()), (("situation").to_string(), serde_json::to_value(&("s")).unwrap()), (("first_message").to_string(), serde_json::to_value(&("f")).unwrap()), (("icon_url").to_string(), serde_json::to_value(&("")).unwrap())].into_iter().collect())
     }
     pub fn test_both_paths_canonical_wins(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("aaa".to_string(), "Stray".to_string()) }]))).unwrap())].into_iter().collect())));
-        self.write(self.canon, &(serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("bbb".to_string(), "Canon".to_string()) }]))).unwrap()), (("222").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("ccc".to_string(), "Canon2".to_string()) }]))).unwrap())].into_iter().collect())));
-        let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
+        self.write(&((self.stray).clone()), &(serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("aaa".to_string(), "Stray".to_string()) }]))).unwrap())].into_iter().collect())));
+        self.write(&((self.canon).clone()), &(serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("bbb".to_string(), "Canon".to_string()) }]))).unwrap()), (("222").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("ccc".to_string(), "Canon2".to_string()) }]))).unwrap())].into_iter().collect())));
+        let mut store = crate::core::game::zeta::store::CustomSituationStore::new(&(self.canon));
         __xlate_assert_eq(__XlatePyVal::List((store.list(111).iter().map(|e| ((*e)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_38| __xlate_py_from_json((__pyv_38))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("bbb").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((store.list(222).iter().map(|e| ((*e)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_40| __xlate_py_from_json((__pyv_40))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("ccc").to_string())]), self.__base.long_message, None);
     }
     pub fn test_stray_only_is_loaded(&mut self) {
-        self.write(self.stray, &(serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("aaa".to_string(), "Stray".to_string()) }]))).unwrap())].into_iter().collect())));
-        let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
+        self.write(&((self.stray).clone()), &(serde_json::Value::Object(vec![(("111").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![{ let _ = &self; ZetaMigrationTest::_entry("aaa".to_string(), "Stray".to_string()) }]))).unwrap())].into_iter().collect())));
+        let mut store = crate::core::game::zeta::store::CustomSituationStore::new(&(self.canon));
         __xlate_assert_eq(__XlatePyVal::List((store.list(111).iter().map(|e| ((*e)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_42| __xlate_py_from_json((__pyv_42))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("aaa").to_string())]), self.__base.long_message, None);
     }
 }

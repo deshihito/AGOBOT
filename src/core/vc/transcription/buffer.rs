@@ -1,5 +1,3 @@
-use serde_json::Value;
-
 
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
@@ -1624,7 +1622,7 @@ pub struct UserAudioBuffer {
     pub avatar_url: Option<String>,
     pub buffer: Vec<u8>,
     pub pre_roll: __XlateDeque<Vec<u8>>,
-    pub last_speech_time: Option<Value>,
+    pub last_speech_time: f64,
     pub is_speaking: bool,
     pub loud_frames: i64,
     pub speech_detector: crate::core::vc::transcription::speech_vad::SpeechDetector,
@@ -1635,15 +1633,15 @@ pub struct UserAudioBuffer {
     pub _last_arrival: Option<f64>,
 }
 impl UserAudioBuffer {
-    pub fn __xlate_placeholder() -> Self { Self { user_id: 0i64, display_name: String::new(), avatar_url: None, buffer: Vec::new(), pre_roll: __XlateDeque::new(None), last_speech_time: None, is_speaking: false, loud_frames: 0i64, speech_detector: SpeechDetector::__xlate_placeholder(), noise_floor: None, voice_run: 0i64, voiced_end: 0i64, _last_rtp_end: None, _last_arrival: None } }
+    pub fn __xlate_placeholder() -> Self { Self { user_id: 0i64, display_name: String::new(), avatar_url: None, buffer: Vec::new(), pre_roll: __XlateDeque::new(None), last_speech_time: 0.0f64, is_speaking: false, loud_frames: 0i64, speech_detector: SpeechDetector::__xlate_placeholder(), noise_floor: None, voice_run: 0i64, voiced_end: 0i64, _last_rtp_end: None, _last_arrival: None } }
     pub fn new(user_id: i64, display_name: String, avatar_url: Option<String>) -> Self {
-        let mut __this = Self { user_id: 0i64, display_name: String::new(), avatar_url: None, buffer: Vec::new(), pre_roll: __XlateDeque::new(None), last_speech_time: None, is_speaking: false, loud_frames: 0i64, speech_detector: SpeechDetector::__xlate_placeholder(), noise_floor: None, voice_run: 0i64, voiced_end: 0i64, _last_rtp_end: None, _last_arrival: None };
+        let mut __this = Self { user_id: 0i64, display_name: String::new(), avatar_url: None, buffer: Vec::new(), pre_roll: __XlateDeque::new(None), last_speech_time: 0.0f64, is_speaking: false, loud_frames: 0i64, speech_detector: SpeechDetector::__xlate_placeholder(), noise_floor: None, voice_run: 0i64, voiced_end: 0i64, _last_rtp_end: None, _last_arrival: None };
         __this.user_id = user_id;
         __this.display_name = display_name;
         __this.avatar_url = avatar_url;
         __this.buffer = bytearray();
         __this.pre_roll = __XlateDeque::<Vec<u8>>::new(Some(std::cmp::max(1, ((__truediv(PRE_ROLL_SEC, FRAME_SEC)) as i64))));
-        __this.last_speech_time = Some(serde_json::to_value(&(__xlate_monotonic())).unwrap());
+        __this.last_speech_time = __xlate_monotonic();
         __this.is_speaking = false;
         __this.loud_frames = 0;
         __this.speech_detector = SpeechDetector::new(VAD_AGGRESSIVENESS);
@@ -1709,7 +1707,7 @@ impl UserAudioBuffer {
             }
             self.is_speaking = true;
             self.loud_frames = self.voice_run - 1;
-            self.last_speech_time = Some(serde_json::to_value(&(now)).unwrap());
+            self.last_speech_time = now;
             for chunk in (self.pre_roll).to_vec().into_iter() {
                 self.buffer.extend(chunk);
             }
@@ -1719,11 +1717,11 @@ impl UserAudioBuffer {
             self.buffer.extend({ let __n = missing * crate::core::vc::transcription::common::__data_FRAME_SIZE(); if __n < 0 { __xlate_raise("ValueError", "negative count".to_string()); } vec![0u8; __n as usize] });
         }
         if (is_voice && self.voice_run >= CONFIRM_FRAMES) {
-            self.last_speech_time = Some(serde_json::to_value(&(now)).unwrap());
+            self.last_speech_time = now;
             self.loud_frames += 1;
             self.buffer.extend(pcm_data);
             self.voiced_end = ((self.buffer).len() as i64);
-        } else if (__xlate_value_binop("-", &serde_json::to_value(&(now)).unwrap(), &(self.last_speech_time).unwrap_or(serde_json::Value::Null))).as_f64().unwrap() <= HANGOVER_SEC {
+        } else if now - self.last_speech_time <= HANGOVER_SEC {
             self.buffer.extend(pcm_data);
         } else {
             self.buffer.extend({ let __n = ((pcm_data).len() as i64); if __n < 0 { __xlate_raise("ValueError", "negative count".to_string()); } vec![0u8; __n as usize] });
@@ -1733,7 +1731,7 @@ impl UserAudioBuffer {
         if (!(self.is_speaking) || ((self.buffer).len() as i64) == 0) {
             return false;
         }
-        ((__xlate_value_binop("-", &serde_json::to_value(&(__xlate_monotonic())).unwrap(), &(self.last_speech_time).unwrap_or(serde_json::Value::Null))).as_f64().unwrap() > SILENCE_THRESHOLD_SEC || ((self.buffer).len() as i64) >= DISCORD_SAMPLE_RATE * crate::core::vc::transcription::common::__data_FRAME_SIZE() * MAX_UTTERANCE_SECONDS)
+        (__xlate_monotonic() - self.last_speech_time > SILENCE_THRESHOLD_SEC || ((self.buffer).len() as i64) >= DISCORD_SAMPLE_RATE * crate::core::vc::transcription::common::__data_FRAME_SIZE() * MAX_UTTERANCE_SECONDS)
     }
     pub fn pop_audio(&mut self) -> Option<(Vec<u8>, i64)> {
         if ((self.buffer).len() as i64) == 0 {

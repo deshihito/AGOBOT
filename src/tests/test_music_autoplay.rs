@@ -7850,10 +7850,10 @@ impl SnapshotAutoplayTest {
         state
     }
     pub fn test_idle_without_autoplay_has_no_snapshot(&mut self) {
-        { let __v = match &(self._cog(&(self._state(HashMap::new())))._serialize_music_state(1)) { Some(__pyv_35) => __xlate_py_from_json((__pyv_35)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(self._cog(&((self._state(HashMap::new())).clone()))._serialize_music_state(1)) { Some(__pyv_35) => __xlate_py_from_json((__pyv_35)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_idle_with_autoplay_keeps_snapshot_with_flag(&mut self) {
-        let mut snapshot = self._cog(&(self._state(HashMap::from([("autoplay_enabled".to_string(), serde_json::to_value(&(true)).unwrap())]))))._serialize_music_state(1);
+        let mut snapshot = self._cog(&((self._state(HashMap::from([("autoplay_enabled".to_string(), serde_json::to_value(&(true)).unwrap())]))).clone()))._serialize_music_state(1);
         { let __v = match &(snapshot) { Some(__pyv_37) => __xlate_py_from_json((__pyv_37)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_true(__xlate_py_subscript(match &(snapshot) { Some(__pyv_40) => __xlate_py_from_json((__pyv_40)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("autoplay_enabled").to_string())), self.__base.long_message, None);
     }

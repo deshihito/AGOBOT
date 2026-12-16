@@ -2707,12 +2707,12 @@ impl WordWolfSessionsTest {
         { let __v = self.saved; *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
     }
     pub async fn _start(&mut self, channel: crate::tests::game_fakes::FakeChannel, members: Vec<crate::tests::game_fakes::FakeMember>) -> crate::core::game::wordwolf::cog::WordWolfSession {
-        let mut inter = FakeInteraction::new(__xlate_index(&(members), 0 as i64), serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(__xlate_index(&(members), 0 as i64), channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         (real_sleep(0.02)).await;
         let mut view = inter.response.sent[(0) as usize].view;
         for member in members {
-            (press(view, "join", FakeInteraction::new(member, serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+            (press(view, "join", FakeInteraction::new(member, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         }
         (task).await;
         (self.cog.sessions).get(&channel.id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", channel.id))).clone()

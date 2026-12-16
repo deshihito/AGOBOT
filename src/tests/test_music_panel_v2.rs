@@ -6472,7 +6472,7 @@ pub fn fake_cog() -> __XlateNamespace {
 // UNIMPLEMENTED: function `container_of` has unannotated parameter(s): layout (tests/test_music_panel_v2.py:30:0)
 
 pub fn structure_signature(layout: __XlateView) -> Vec<String> {
-    let mut signature = vec![];
+    let mut signature: Vec<Vec<(String, ())>> = Vec::new();
     for item in container_of(layout).children {
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             signature.push(item.children.into_iter().map(|child| (r#type(child).__name__, getattr(child, "label", ()))).collect::<Vec<_>>());

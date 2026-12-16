@@ -2050,8 +2050,19 @@ impl CipherGame {
     pub fn submit_intercept<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> bool {
         todo!("UNIMPLEMENTED: method `submit_intercept` has unannotated parameter `code`")
     }
-    pub fn submit_decode<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> bool {
-        todo!("UNIMPLEMENTED: method `submit_decode` has unannotated parameter `code`")
+    pub fn submit_decode(&mut self, team: i64, user_id: i64, mut code: Option<Value>) -> bool {
+        if self.phase.as_str() != "guesses" {
+            return false;
+        }
+        if (__xlate_value_compare("!=", &serde_json::to_value(&(self.team_of(user_id))).unwrap(), &serde_json::to_value(&(team)).unwrap()) || __xlate_value_compare("in", &serde_json::to_value(&(team)).unwrap(), &self.decodes)) {
+            return false;
+        }
+        code = Some(serde_json::to_value(&(code.into_iter().map(|d| ((d) as i64)).collect::<Vec<_>>())).unwrap());
+        if __xlate_value_compare("not-in", &code.clone().unwrap(), &serde_json::to_value(&(ALL_CODES)).unwrap()) {
+            return false;
+        }
+        self.decodes[(team) as usize] = serde_json::to_value(&(code.clone().unwrap())).unwrap();
+        true
     }
     pub fn guesses_complete(&mut self) -> bool {
         if __len(&self.decodes) < 2 {
@@ -2078,7 +2089,7 @@ impl CipherGame {
                 __xlate_index(&(self.miscom_tokens), team as i64) += 1;
             }
             (self.history).get(&team).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", team))).clone().push(serde_json::Value::Object(vec![(("code").to_string(), (((self.codes).as_ref().expect("NoneType is not subscriptable")).get(((team)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone()), (("hints").to_string(), serde_json::to_value(&(self.hints.get(&team).cloned().unwrap_or(vec![]).iter().cloned().collect::<Vec<_>>())).unwrap()), (("intercepted").to_string(), serde_json::to_value(&(intercepted)).unwrap()), (("decoded").to_string(), serde_json::to_value(&(decoded)).unwrap())].into_iter().collect()));
-            events[team] = serde_json::to_value(&(serde_json::Value::Object(vec![(("intercepted").to_string(), serde_json::to_value(&(intercepted)).unwrap()), (("decoded").to_string(), serde_json::to_value(&(decoded)).unwrap())].into_iter().collect()))).unwrap();
+            events[(team) as usize] = serde_json::to_value(&(serde_json::Value::Object(vec![(("intercepted").to_string(), serde_json::to_value(&(intercepted)).unwrap()), (("decoded").to_string(), serde_json::to_value(&(decoded)).unwrap())].into_iter().collect()))).unwrap();
         }
         self.phase = "resolved".to_string();
         self._check_end();

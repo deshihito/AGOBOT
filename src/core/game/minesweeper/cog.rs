@@ -547,7 +547,7 @@ pub fn board_states(board: crate::core::game::minesweeper::minesweeper::Mineswee
         for c in 0..board.cols {
             let mut cell = (r, c);
             if board.opened.contains(&cell) {
-                row.push(("open".to_string(), board.count_around(cell)));
+                row.push(("open".to_string(), board.count_around(Some(serde_json::to_value(&(cell)).unwrap()))));
             } else if (reveal && board.mines.contains(&cell)) {
                 row.push(if cell == board.exploded { ("exploded".to_string(), ()) } else { ("mine".to_string(), ()) });
             } else if board.flags.contains(&cell) {

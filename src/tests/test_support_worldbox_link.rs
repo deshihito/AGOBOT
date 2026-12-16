@@ -7847,7 +7847,7 @@ pub fn _guild(channel_ids: (i64, i64)) -> __XlateNamespace {
     for cid in { let __t = (channel_ids); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
         let mut ch = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(cid)).unwrap()), ("name".to_string(), serde_json::to_value(&(format!("ch{}", cid))).unwrap()), ("guild".to_string(), serde_json::to_value(&(guild)).unwrap())]);
         ch.set_attr("permissions_for", serde_json::Value::Null);
-        channels[cid] = serde_json::to_value(&(ch)).unwrap();
+        channels[(cid) as usize] = serde_json::to_value(&(ch)).unwrap();
     }
     guild.set_attr("get_channel", serde_json::Value::Null);
     guild.set_attr("me", serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]))).unwrap());

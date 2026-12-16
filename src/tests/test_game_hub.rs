@@ -6643,7 +6643,7 @@ impl GameHubTest {
     pub async fn test_recruit_doubt_and_refuse_duplicate(&mut self) {
         let mut message = (self.open_detail("doubt")).await;
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_game_hub.py:266:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("人数不足").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_73| __XlatePyVal::Str((__pyv_73).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((self.doubt).as_ref().and_then(|__v| __v.get("recruiting")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Set(vec![]), self.__base.long_message, None);
     }
     pub async fn test_recruit_wordwolf_with_selected_list(&mut self) {
@@ -6654,7 +6654,7 @@ impl GameHubTest {
         __xlate_assert_eq(__xlate_py_from_json(&((view).as_ref().and_then(|__v| __v.get("wordlist")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("genshin").to_string()), self.__base.long_message, None);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_game_hub.py:286:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("人数不足").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_76| __XlatePyVal::Str((__pyv_76).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
     }
     pub fn test_guide_for_discord_truncates_at_section(&mut self) {
         let mut text = crate::core::game::hub::game_guides::guide_for_discord("jinrou".to_string(), 600);
@@ -6670,7 +6670,7 @@ impl GameHubTest {
         let mut message = (self.open_detail("uno")).await;
         let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(message.view, "recruit", inter)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("現在利用できません").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_79| __XlatePyVal::Str((__pyv_79).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
 }
 

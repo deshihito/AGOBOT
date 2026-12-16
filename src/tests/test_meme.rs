@@ -6717,8 +6717,8 @@ impl RenderMemeTest {
         let mut base_img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
         let mut px = rendered.load();
-        let mut whites = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().sum::<i64>();
-        todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
+        let mut whites = { let mut __sum: i64 = 0; for y in (0..120).collect::<Vec<i64>>().iter() { for x in { let __start = 0; let __stop = 800; let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter() { if px[((*x), (*y))] == (255, 255, 255) { __sum += 1; }}} __sum };
+        __xlate_assert_cmp(__XlatePyVal::Int(((whites)) as i128), __XlatePyVal::Int(((50)) as i128), "greater", self.__base.long_message, Some(format!("{}", "上テキストの白文字が描かれていません")));
     }
     pub fn test_top_only_and_bottom_only(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));

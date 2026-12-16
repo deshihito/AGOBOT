@@ -4877,20 +4877,20 @@ impl DoubtButtonTest {
     pub async fn test_doubt_button_catches_lie(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-9]".to_string()], vec!["[H-2]".to_string(), "[H-3]".to_string()], vec!["[D-4]".to_string()]]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_buttons.py:40:8)
-        __xlate_assert_in(__XlatePyVal::Str(("ダウト成功").to_string()), __XlatePyVal::Str((self.channel.texts().join(" ")).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(match &(game.hands) { Some(__pyv_2) => __xlate_py_from_json((__pyv_2)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::List(vec![__XlatePyVal::Str(("[S-9]").to_string())]), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ダウト成功").to_string()), __xlate_py_method(__XlatePyVal::Str((" ").to_string()), "join", vec![__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string())).collect())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(game.hands) { Some(__pyv_5) => __xlate_py_from_json((__pyv_5)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::List(vec![__XlatePyVal::Str(("[S-9]").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_doubt_button_outside_window_is_refused(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-9]".to_string()], vec!["[H-2]".to_string()], vec!["[D-4]".to_string()]]);
         let mut panel = crate::core::game::doubt::cog::GameControlView::new(game, self.cog, "".to_string());
-        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 1 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 1 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(panel, "doubt", inter)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("タイミングではありません").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_pass_button_advances_turn(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-9]".to_string()], vec!["[H-2]".to_string()], vec!["[D-4]".to_string()]]);
         let mut panel = crate::core::game::doubt::cog::GameControlView::new(game, self.cog, "".to_string());
-        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(panel, "pass_turn", inter)).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::Int(((game.pass_count)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -4898,9 +4898,9 @@ impl DoubtButtonTest {
     pub async fn test_pass_button_by_wrong_player_is_refused(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-9]".to_string()], vec!["[H-2]".to_string()], vec!["[D-4]".to_string()]]);
         let mut panel = crate::core::game::doubt::cog::GameControlView::new(game, self.cog, "".to_string());
-        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 1 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 1 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(panel, "pass_turn", inter)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("番ではありません").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_prefix_start_records_usage(&mut self) {

@@ -2,9 +2,9 @@
   "source": "tests/test_shinkei_flow.py",
   "from": "python",
   "to": "rust",
-  "total": 434,
-  "full": 393,
-  "partial": 15,
+  "total": 442,
+  "full": 402,
+  "partial": 16,
   "unsupported": [
     {
       "src": "tests/test_shinkei_flow.py:11:0",
@@ -73,12 +73,6 @@
       "reason": "argument type cannot be proven for assertion comparison"
     },
     {
-      "src": "tests/test_shinkei_flow.py:121:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
       "src": "tests/test_shinkei_flow.py:128:8",
       "node": "Function",
       "rule": "py-fn-def",
@@ -98,12 +92,6 @@
     },
     {
       "src": "tests/test_shinkei_flow.py:138:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_shinkei_flow.py:139:8",
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"
@@ -189,6 +177,18 @@
       "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
     },
     {
+      "src": "tests/test_shinkei_flow.py:15:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `ORDERED` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_shinkei_flow.py:15:10",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
       "src": "tests/test_shinkei_flow.py:24:8",
       "node": "For",
       "rule": "py-for-iter",
@@ -244,12 +244,6 @@
     },
     {
       "src": "tests/test_shinkei_flow.py:170:48",
-      "node": "ListComp",
-      "rule": "py-listcomp",
-      "reason": "list comprehension lowered to iterator chain"
-    },
-    {
-      "src": "tests/test_shinkei_flow.py:15:10",
       "node": "ListComp",
       "rule": "py-listcomp",
       "reason": "list comprehension lowered to iterator chain"

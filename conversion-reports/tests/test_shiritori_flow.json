@@ -2,8 +2,8 @@
   "source": "tests/test_shiritori_flow.py",
   "from": "python",
   "to": "rust",
-  "total": 365,
-  "full": 340,
+  "total": 371,
+  "full": 347,
   "partial": 13,
   "unsupported": [
     {
@@ -35,12 +35,6 @@
       "node": "With",
       "rule": "py-with",
       "reason": "`with` context manager is unsupported"
-    },
-    {
-      "src": "tests/test_shiritori_flow.py:95:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     },
     {
       "src": "tests/test_shiritori_flow.py:99:8",

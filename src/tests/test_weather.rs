@@ -6879,8 +6879,8 @@ impl ParseTest {
                 }
             }
             if __xlate_value_compare("in", &serde_json::to_value(&("tempsMin")).unwrap(), &area) {
-                (area).get("tempsMin").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tempsMin"))).clone()[0] = serde_json::to_value(&("13")).unwrap();
-                (area).get("tempsMax").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tempsMax"))).clone()[0] = serde_json::to_value(&("13")).unwrap();
+                (area).get("tempsMin").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tempsMin"))).clone()[(0) as usize] = serde_json::to_value(&("13")).unwrap();
+                (area).get("tempsMax").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tempsMax"))).clone()[(0) as usize] = serde_json::to_value(&("13")).unwrap();
             }
         }
         let mut parsed = crate::core::general::weather::forecast::parse_forecast(&(payload), "130000".to_string(), __data_FETCHED());

@@ -2,8 +2,8 @@
   "source": "tests/test_nonogram.py",
   "from": "python",
   "to": "rust",
-  "total": 238,
-  "full": 223,
+  "total": 250,
+  "full": 238,
   "partial": 7,
   "unsupported": [
     {
@@ -35,24 +35,6 @@
       "node": "Call",
       "rule": null,
       "reason": "unknown function `clues_for` (no rule; not defined in this module)"
-    },
-    {
-      "src": "tests/test_nonogram.py:37:12",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_nonogram.py:38:12",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_nonogram.py:39:12",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

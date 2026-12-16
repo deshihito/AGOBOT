@@ -7516,11 +7516,11 @@ pub use crate::core::game::jinrou::game::JinrouGame;
 
 pub fn make_game(guild: crate::tests::game_fakes::FakeGuild, channel: crate::tests::game_fakes::FakeChannel, n: i64) -> crate::core::game::jinrou::game::JinrouGame {
     let mut game = JinrouGame::new();
-    game.game_channel = Some(serde_json::to_value(&(channel.clone())).unwrap());
+    game.game_channel = channel;
     game.players = (1..n + 1).collect::<Vec<i64>>().iter().map(|i| FakeMember::new(serde_json::to_value(&((*i))).unwrap(), guild, { let _ = (()); serde_json::Value::Null })).collect::<Vec<_>>();
     game.alive_players = game.players.iter().cloned().collect::<Vec<_>>();
     game.roles = (1..n + 1).collect::<Vec<i64>>().iter().map(|i| ((*i), "一般通過あごむに")).collect::<std::collections::HashMap<_, _>>();
-    game.roles[1] = serde_json::to_value(&("人狼")).unwrap();
+    game.roles[(1) as usize] = serde_json::to_value(&("人狼")).unwrap();
     game.host_id = Some(serde_json::to_value(&(1)).unwrap());
     game.day_count = 2;
     game.is_running = true;
@@ -7640,11 +7640,11 @@ impl RestoreRecoveryTest {
             __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, Some(format!("{}", boundary)));
             resume.assert_awaited_once();
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.sent).iter().map(|__pyv_4| __xlate_py_from_json((__pyv_4))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+            __xlate_assert_eq(__XlatePyVal::Int(((((channel.sent).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
             let mut message = __xlate_index(&(channel.sent), 0 as i64);
-            __xlate_assert_is_instance(__xlate_py_from_json(&(message.get("view").cloned().unwrap_or(serde_json::Value::Null))), &["RoleCheckView"], false, self.__base.long_message, None);
-            __xlate_assert_is_instance(__xlate_py_from_json(&(message.get("view").cloned().unwrap_or(serde_json::Value::Null))), &["LayoutView"], false, self.__base.long_message, None);
-            __xlate_assert_eq(__xlate_py_from_json(&(message.get("embeds").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+            todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
+            todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
+            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             let mut text = message.text();
             todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7705,8 +7705,8 @@ impl VotePanelCleanupTest {
         cog._autoplay_votes = __XlateMock::new("AsyncMock");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_jinrou_v2.py:130:8)
         let mut panel_messages = channel.sent.iter().filter(|m| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|m| ((*m)).clone()).collect::<Vec<_>>();
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel_messages).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_from_json(&(__xlate_index(&(panel_messages), 0 as i64).get("deleted").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((((panel_messages).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
 

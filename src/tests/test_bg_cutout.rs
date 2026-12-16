@@ -5518,7 +5518,7 @@ impl FlowTest {
     }
     pub async fn test_start_cooldown_blocks_reissue(&mut self) {
         let mut harness = _Harness::new(());
-        harness._bgcut_last_issue[42] = serde_json::to_value(&(__xlate_monotonic())).unwrap();
+        harness._bgcut_last_issue[(42) as usize] = serde_json::to_value(&(__xlate_monotonic())).unwrap();
         let mut interaction = _FakeInteraction::new(42, 7, 100);
         (harness.__base._bgcut_start(interaction)).await;
         let (mut _args, mut kwargs) = { let __c = ((interaction.response).attr("send_message")).call_args(); (__c.args_pyval(), __c.kwargs_pyval()) };

@@ -8451,7 +8451,7 @@ impl SendFailureVisibilityTest {
     }
     pub async fn test_rta_embed_forbidden_still_records_and_logs(&mut self) {
         let mut db = FakeDB::new();
-        let mut channel = ForbiddenChannel::new();
+        let mut channel = ForbiddenChannel::new(555);
         let mut bot = __XlateNamespace::new(vec![("db_api".to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap()), ("get_channel".to_string(), serde_json::Value::Null)]);
         let mut cog = BumpRta(bot);
         cog.db = db.clone();
@@ -8497,7 +8497,7 @@ impl SendFailureVisibilityTest {
     }
     pub async fn test_reminder_forbidden_finishes_with_warning(&mut self) {
         let mut db = FakeDB::new();
-        let mut channel = ForbiddenChannel::new();
+        let mut channel = ForbiddenChannel::new(555);
         let mut bot = __XlateNamespace::new(vec![("db_api".to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap()), ("get_channel".to_string(), serde_json::Value::Null)]);
         let mut cog = BumpRta(bot);
         cog.db = db.clone();

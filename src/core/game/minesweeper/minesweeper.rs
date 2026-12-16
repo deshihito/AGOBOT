@@ -960,6 +960,23 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let mut __out = Vec::new();
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+}
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1835,11 +1852,73 @@ impl MinesweeperBoard {
         // UNIMPLEMENTED: assignment target is unsupported (core/game/minesweeper/minesweeper.py:33:8)
         Self { difficulty, rng: { let __v = (rng).clone(); if { let _ = &(__v); true } { __v } else { __XlateRandom::new_unseeded() } }, mines: std::collections::HashSet::new(), opened: std::collections::HashSet::new(), flags: std::collections::HashSet::new(), started: false, exploded: (), cleared: false }
     }
-    // UNIMPLEMENTED: function `neighbors` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:43:4)
-    // UNIMPLEMENTED: function `count_around` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:53:4)
-    // UNIMPLEMENTED: function `_place_mines` has unannotated parameter(s): safe_cell (core/game/minesweeper/minesweeper.py:57:4)
-    // UNIMPLEMENTED: function `open` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:64:4)
-    // UNIMPLEMENTED: function `toggle_flag` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:89:4)
+    pub fn neighbors(&self, cell: Option<Value>) {
+        let (mut r, mut c) = cell;
+        for dr in { let __t = ((-1, 0, 1)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
+            for dc in { let __t = ((-1, 0, 1)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
+                if (dr == 0 && dc == 0) {
+                    continue;
+                }
+                let (mut nr, mut nc) = (r + dr, c + dc);
+                if ({ let __cmp_0 = nr; (0 <= __cmp_0) && (__cmp_0 < self.rows) } && { let __cmp_1 = nc; (0 <= __cmp_1) && (__cmp_1 < self.cols) }) {
+                    // UNIMPLEMENTED: expression Yield is not supported in v1 (core/game/minesweeper/minesweeper.py:51:20)
+                }
+            }
+        }
+    }
+    pub fn count_around(&self, cell: Option<Value>) -> i64 {
+        self.neighbors(cell).into_iter().filter(|n| self.mines.contains(&n)).count() as i64
+    }
+    pub fn _place_mines(&mut self, safe_cell: Option<Value>) {
+        let mut safe = std::collections::HashSet::from([safe_cell]) | self.neighbors(safe_cell).into_iter().collect::<std::collections::HashSet<_>>();
+        let mut candidates = { let mut __out: Vec<_> = Vec::new(); for r in (0..self.rows).collect::<Vec<i64>>().iter() { for c in (0..self.cols).collect::<Vec<i64>>().iter() { if !safe.contains(&((*r), (*c))) { __out.push(((*r), (*c))); }}} __out };
+        self.rng.shuffle(&mut candidates);
+        self.mines = { let __src: HashSet<(i64, i64)> = (__xlate_slice_vec(&candidates, None, Some(self.mine_total as i64), None).iter().cloned().collect::<std::collections::HashSet<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<HashSet<Value>>() };
+        self.started = true;
+    }
+    pub fn open(&mut self, cell: Option<Value>) -> HashSet<Value> {
+        if (self.cleared || self.exploded.is_some()) {
+            return std::collections::HashSet::new();
+        }
+        if (self.flags.contains(&cell) || self.opened.contains(&cell)) {
+            return std::collections::HashSet::new();
+        }
+        if !(self.started) {
+            self._place_mines(cell);
+        }
+        if self.mines.contains(&cell) {
+            self.exploded = cell.clone();
+            return std::collections::HashSet::new();
+        }
+        let mut newly = std::collections::HashSet::new();
+        let mut stack = vec![cell];
+        while !(stack).is_empty() {
+            let mut cur = stack.pop().unwrap();
+            if (self.opened.contains(&cur) || self.flags.contains(&cur) || self.mines.contains(&cur)) {
+                continue;
+            }
+            { self.opened.insert((cur).unwrap()); };
+            { newly.insert((cur).unwrap()); };
+            if self.count_around(cur) == 0 {
+                stack.extend(self.neighbors(cur).into_iter().filter(|n| !self.opened.contains(&n)).map(|n| n));
+            }
+        }
+        if ((self.opened).len() as i64) == self.rows * self.cols - self.mine_total {
+            self.cleared = true;
+        }
+        newly
+    }
+    pub fn toggle_flag(&mut self, cell: Option<(Option<i64>, Option<i64>)>) -> bool {
+        if (self.cleared || self.exploded.is_some() || self.opened.contains(&cell)) {
+            return self.flags.contains(&cell);
+        }
+        if self.flags.contains(&cell) {
+            { self.flags.remove(&cell); };
+            return false;
+        }
+        { self.flags.insert(serde_json::to_value(&((cell).unwrap())).unwrap()); };
+        true
+    }
     pub fn mines_left(&self) -> i64 {
         self.mine_total - ((self.flags).len() as i64)
     }

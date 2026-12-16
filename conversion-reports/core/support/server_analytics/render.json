@@ -2,9 +2,9 @@
   "source": "core/support/server_analytics/render.py",
   "from": "python",
   "to": "rust",
-  "total": 1124,
-  "full": 1017,
-  "partial": 41,
+  "total": 1159,
+  "full": 1051,
+  "partial": 42,
   "unsupported": [
     {
       "src": "core/support/server_analytics/render.py:23:0",
@@ -331,10 +331,10 @@
       "reason": "unknown function `render_cached` (no rule; not defined in this module)"
     },
     {
-      "src": "core/support/server_analytics/render.py:333:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `_heat_color` cannot be determined uniquely from its return statements"
+      "src": "core/support/server_analytics/render.py:339:11",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `_tint` (no rule; not defined in this module)"
     },
     {
       "src": "core/support/server_analytics/render.py:360:16",
@@ -601,6 +601,12 @@
       "node": "Call",
       "rule": "py-builtin-tuple",
       "reason": "tuple() lowered to Vec"
+    },
+    {
+      "src": "core/support/server_analytics/render.py:333:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_heat_color` inferred as `Value`"
     },
     {
       "src": "core/support/server_analytics/render.py:357:28",

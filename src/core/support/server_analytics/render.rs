@@ -11,6 +11,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1779,7 +1781,14 @@ pub fn _heatmap_version(data: HeatmapImage) -> String {
     __xlate_slice_str(&h.hexdigest(), None, Some(16 as i64), None)
 }
 
-// UNIMPLEMENTED: return type of `_heat_color` cannot be determined uniquely from its return statements (core/support/server_analytics/render.py:333:0)
+pub fn _heat_color(ratio: f64) -> Value {
+    if ratio <= 0.0 {
+        return serde_json::Value::Array(vec![serde_json::to_value(&(255)).unwrap(), serde_json::to_value(&(255)).unwrap(), serde_json::to_value(&(255)).unwrap()]);
+    }
+    let mut steps = vec![0.85, 0.62, 0.4, 0.18, 0.0];
+    let mut index = std::cmp::min(4, ((ratio * 5.0) as i64));
+    if index < 4 { serde_json::to_value(&(_tint(__data_ACCENT(), __xlate_index(&(steps), index as i64)))).unwrap() } else { serde_json::to_value(&(__data_ACCENT())).unwrap() }
+}
 
 pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
     let mut grid_top = 196;

@@ -5271,7 +5271,7 @@ impl UnoFlowTest {
     pub async fn select(&mut self, game: crate::core::game::uno::cog::UnoGame, member: crate::tests::game_fakes::FakeMember, value: String) -> crate::tests::game_fakes::FakeInteraction {
         let mut view = game.active_view;
         let mut select = view.walk_children().into_iter().filter(|s| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && s.options.into_iter().any(|o| o.value == value))).map(|s| s).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut inter = FakeInteraction::new(member, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(member, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (choose(select, value, inter)).await;
         inter
     }
@@ -5282,7 +5282,7 @@ impl UnoFlowTest {
         let mut game = self.new_game(vec![vec!["Wild".to_string(), "赤の1".to_string(), "赤の2".to_string()], vec!["赤の3".to_string(), "緑の4".to_string()], vec!["青の1".to_string(), "緑の7".to_string()]], "赤の5".to_string());
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
         (self.select(game, __xlate_index(&(self.players), 0 as i64), "Wild".to_string())).await;
-        (press(game.active_view, "blue", FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+        (press(game.active_view, "blue", FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         __xlate_assert_eq(match &(game.current_color) { Some(__pyv_1) => __xlate_py_from_json((__pyv_1)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("青").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.current(game))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         (self.select(game, __xlate_index(&(self.players), 1 as i64), "DRAW_PASS".to_string())).await;
@@ -5304,7 +5304,7 @@ impl UnoFlowTest {
         __xlate_assert_eq(__xlate_py_from_json(&(self.current(game))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_is_instance(match &(game.active_view) { Some(__pyv_9) => __xlate_py_from_json((__pyv_9)), None => __XlatePyVal::Null }, &["GameControlView"], false, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(wild_view, "red", inter)).await;
         __xlate_assert_eq(match &(game.current_color) { Some(__pyv_11) => __xlate_py_from_json((__pyv_11)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("緑").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.current(game))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
@@ -5348,25 +5348,25 @@ impl UnoFlowTest {
         let mut game = self.new_game(vec![vec!["赤の1".to_string()], vec!["赤の3".to_string()], vec!["青の1".to_string()]], "赤の5".to_string());
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
         let mut stranger = FakeMember::new(serde_json::to_value(&(99)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
-        let mut inter = FakeInteraction::new(stranger, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(stranger, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (self.cog.force_end(inter)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(match &(self.channel.id) { Some(__pyv_19) => __xlate_py_from_json((__pyv_19)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
-        inter = FakeInteraction::new(__xlate_index(&(self.players), 2 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        __xlate_assert_in(__XlatePyVal::Str(("参加者・ホスト・管理者").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_in(match &(self.channel.id) { Some(__pyv_22) => __xlate_py_from_json((__pyv_22)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
+        inter = FakeInteraction::new(__xlate_index(&(self.players), 2 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (self.cog.force_end(inter)).await;
-        __xlate_assert_not_in(match &(self.channel.id) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
-        { let __v = match &(game.active_view) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __xlate_assert_not_in(match &(self.channel.id) { Some(__pyv_24) => __xlate_py_from_json((__pyv_24)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
+        { let __v = match &(game.active_view) { Some(__pyv_26) => __xlate_py_from_json((__pyv_26)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (self.cog.force_end(inter)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("ありません").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_uno_end_by_admin(&mut self) {
         self.new_game(vec![vec!["赤の1".to_string()], vec!["赤の3".to_string()], vec!["青の1".to_string()]], "赤の5".to_string());
         let mut admin = FakeMember::new(serde_json::to_value(&(98)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         admin.guild_permissions = __XlatePermissions::new(0i64).with_flags(vec![("administrator", true)]);
-        (self.cog.force_end(FakeInteraction::new(admin, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
-        __xlate_assert_not_in(match &(self.channel.id) { Some(__pyv_25) => __xlate_py_from_json((__pyv_25)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
+        (self.cog.force_end(FakeInteraction::new(admin, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+        __xlate_assert_not_in(match &(self.channel.id) { Some(__pyv_31) => __xlate_py_from_json((__pyv_31)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
     }
     pub async fn test_cancelled_recruit_does_not_start(&mut self) {
         let mut host = __xlate_index(&(self.players), 0 as i64);
@@ -5379,7 +5379,7 @@ impl UnoFlowTest {
         let mut view = crate::core::game::uno::cog::GameControlView::new(game, { let __src: Vec<String> = ((many).iter().cloned().chain((__xlate_slice_vec(&many, None, Some(10 as i64), None)).iter().cloned()).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }, self.cog, "".to_string(), ());
         let mut selects = view.walk_children().into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
         __xlate_assert_cmp(__XlatePyVal::Int(((((selects).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), "greater", self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((selects.into_iter().map(|s| { let __cmp_28 = ((s.options).len() as i64); (1 <= __cmp_28) && (__cmp_28 <= 25) })).collect::<Vec<_>>()).iter().map(|__pyv_29| __XlatePyVal::Bool(*(__pyv_29))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((selects.into_iter().map(|s| { let __cmp_34 = ((s.options).len() as i64); (1 <= __cmp_34) && (__cmp_34 <= 25) })).collect::<Vec<_>>()).iter().map(|__pyv_35| __XlatePyVal::Bool(*(__pyv_35))).collect())]), self.__base.long_message, None);
         let mut values = { let mut __out: Vec<_> = Vec::new(); for s in selects.into_iter() { for o in s.options.into_iter() { __out.push(o.value); }} __out };
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::Int(((((values).len() as i64))) as i128), __XlatePyVal::Int(((((values.into_iter().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
@@ -5398,9 +5398,9 @@ impl UnoFlowTest {
         let mut game = self.new_game(vec![vec!["赤の1".to_string(), "青の2".to_string()], vec!["赤の3".to_string()], vec!["青の1".to_string()]], "赤の5".to_string());
         let mut view = crate::core::game::uno::cog::GameControlView::new(game, vec![serde_json::Value::String(("赤の1").to_string()), serde_json::Value::String(("青の2").to_string())], self.cog, "".to_string(), ());
         let mut select = view.walk_children().into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (choose(select, "青の2", inter)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("出せません").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_38| __XlatePyVal::Str((__pyv_38).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(game.hands)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::List(vec![__XlatePyVal::Str(("赤の1").to_string()), __XlatePyVal::Str(("青の2").to_string())]), self.__base.long_message, None);
     }
 }

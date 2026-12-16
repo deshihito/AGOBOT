@@ -2452,9 +2452,9 @@ pub fn assign_preset_roles(mut game: crate::core::game::jinrou::game::JinrouGame
     let mut pool = (ROLE_PRESET).iter().cloned().collect::<Vec<_>>();
     rng.shuffle(&mut pool);
     for (i, p) in game.players.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-        game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap();
-        game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap();
-        game.ura_reveal_triggers[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(false)).unwrap();
+        { let __vk_0 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_1 = serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => game.roles[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.roles[__ki as usize] = __vv_1; } else { game.roles[__kn.to_string().as_str()] = __vv_1; }, __other => { game.roles[__other.to_string().as_str()] = __vv_1; } } }
+        { let __vk_2 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_3 = serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap(); match &__vk_2 { serde_json::Value::String(__ks) => game.display_roles[__ks.as_str()] = __vv_3, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.display_roles[__ki as usize] = __vv_3; } else { game.display_roles[__kn.to_string().as_str()] = __vv_3; }, __other => { game.display_roles[__other.to_string().as_str()] = __vv_3; } } }
+        { let __vk_4 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_5 = serde_json::to_value(&(false)).unwrap(); match &__vk_4 { serde_json::Value::String(__ks) => game.ura_reveal_triggers[__ks.as_str()] = __vv_5, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.ura_reveal_triggers[__ki as usize] = __vv_5; } else { game.ura_reveal_triggers[__kn.to_string().as_str()] = __vv_5; }, __other => { game.ura_reveal_triggers[__other.to_string().as_str()] = __vv_5; } } }
     }
 }
 
@@ -2487,17 +2487,17 @@ pub async fn _pick_model() -> Option<String> {
     let mut models: Vec<Value> = Vec::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<Option<String>> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = __xlate_catch_future((async || -> Option<Option<String>> {
+        let mut __try_ret_7: Option<Option<String>> = None;
+        let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_6 = __xlate_catch_future((async || -> Option<Option<String>> {
             // project import `core.general.ai` resolved via crate::
             models = (crate::core::general::ai::ai_deepai_code::fetch_models()).await;
             None
         })()).await;
-        match __try_res_0 {
+        match __try_res_6 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_7 = __r;
                 } else {
                 }
             }
@@ -2505,27 +2505,27 @@ pub async fn _pick_model() -> Option<String> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                        let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                             __data_logger().debug(&format!("{}", "人狼AI: モデル一覧の取得に失敗しました"));
                             return Some({ None });
                             None
                         }));
-                        match __h_res_3 {
-                            Ok(__hr) => { __try_ret_1 = __hr; }
-                            Err(__hp) => { __try_pend_2 = Some(__hp); }
+                        match __h_res_9 {
+                            Ok(__hr) => { __try_ret_7 = __hr; }
+                            Err(__hp) => { __try_pend_8 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_8 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_8 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_8 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_7 {
             return __v;
         }
     }
@@ -2545,17 +2545,17 @@ pub async fn _chat(messages: Vec<Value>) -> Option<String> {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<Option<String>> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+        let mut __try_ret_11: Option<Option<String>> = None;
+        let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
             // project import `core.general.ai` resolved via crate::
             // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/game/jinrou/ai_fill.py:291:8)
             None
         }));
-        match __try_res_4 {
+        match __try_res_10 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_11 = __r;
                 } else {
                 }
             }
@@ -2563,27 +2563,27 @@ pub async fn _chat(messages: Vec<Value>) -> Option<String> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                        let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                             __data_logger().info(&format!("{}", "人狼AI: 生成の呼び出しに失敗したため定型処理に落とします"));
                             return Some({ None });
                             None
                         }));
-                        match __h_res_7 {
-                            Ok(__hr) => { __try_ret_5 = __hr; }
-                            Err(__hp) => { __try_pend_6 = Some(__hp); }
+                        match __h_res_13 {
+                            Ok(__hr) => { __try_ret_11 = __hr; }
+                            Err(__hp) => { __try_pend_12 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_12 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_12 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_12 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_11 {
             return __v;
         }
     }
@@ -2602,16 +2602,16 @@ pub fn parse_response(text: Option<String>, scene: String, legal_names: Vec<Valu
     let mut data: Value = serde_json::Value::Null;
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_9: Option<Option<Value>> = None;
-        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+        let mut __try_ret_15: Option<Option<Value>> = None;
+        let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
             data = serde_json::from_str::<serde_json::Value>(&__xlate_slice_str(&stripped, Some(start as i64), Some(end + 1 as i64), None)).unwrap();
             None
         }));
-        match __try_res_8 {
+        match __try_res_14 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_9 = __r;
+                    __try_ret_15 = __r;
                 } else {
                 }
             }
@@ -2619,26 +2619,26 @@ pub fn parse_response(text: Option<String>, scene: String, legal_names: Vec<Valu
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
-                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                        let __h_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
                             return Some({ None });
                             None
                         }));
-                        match __h_res_11 {
-                            Ok(__hr) => { __try_ret_9 = __hr; }
-                            Err(__hp) => { __try_pend_10 = Some(__hp); }
+                        match __h_res_17 {
+                            Ok(__hr) => { __try_ret_15 = __hr; }
+                            Err(__hp) => { __try_pend_16 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_16 = Some(__payload);
                     }
                 } else {
-                    __try_pend_10 = Some(__payload);
+                    __try_pend_16 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_10 {
+        if let Some(__p) = __try_pend_16 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_9 {
+        if let Some(__v) = __try_ret_15 {
             return __v;
         }
     }

@@ -2,8 +2,8 @@
   "source": "tests/test_game_hub.py",
   "from": "python",
   "to": "rust",
-  "total": 1061,
-  "full": 947,
+  "total": 1077,
+  "full": 966,
   "partial": 73,
   "unsupported": [
     {
@@ -205,12 +205,6 @@
       "reason": "`with` context manager is unsupported"
     },
     {
-      "src": "tests/test_game_hub.py:277:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
       "src": "tests/test_game_hub.py:283:52",
       "node": "Call",
       "rule": "py-isinstance",
@@ -235,22 +229,10 @@
       "reason": "argument type cannot be proven for assertion comparison"
     },
     {
-      "src": "tests/test_game_hub.py:290:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
       "src": "tests/test_game_hub.py:305:14",
       "node": "Call",
       "rule": null,
       "reason": "unknown function `press` (no rule; not defined in this module)"
-    },
-    {
-      "src": "tests/test_game_hub.py:306:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

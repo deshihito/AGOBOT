@@ -3,15 +3,9 @@
   "from": "python",
   "to": "rust",
   "total": 486,
-  "full": 450,
+  "full": 452,
   "partial": 24,
   "unsupported": [
-    {
-      "src": "core/game/loveletter/loveletter.py:72:27",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `pop` has no rule"
-    },
     {
       "src": "core/game/loveletter/loveletter.py:80:26",
       "node": "MethodCall",
@@ -23,12 +17,6 @@
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `current_cards` has unannotated parameter `player`"
-    },
-    {
-      "src": "core/game/loveletter/loveletter.py:104:25",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `pop` has no rule"
     },
     {
       "src": "core/game/loveletter/loveletter.py:127:4",

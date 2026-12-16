@@ -6555,7 +6555,7 @@ impl KanaLogicTest {
     pub fn test_turn_order_and_elimination(&mut self) {
         let mut g = crate::core::game::shiritori::cog::ShiritoriGame::new(1, 1, 1);
         for uid in { let __t = ((1, 2, 3, 4)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-            g.players[uid] = serde_json::to_value(&(uid)).unwrap();
+            g.players[(uid) as usize] = serde_json::to_value(&(uid)).unwrap();
         }
         __xlate_assert_eq(match &(g.next_player()) { Some(__pyv_24) => __xlate_py_from_json((__pyv_24)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         g.accept(Some(serde_json::to_value(&(1)).unwrap()), Some(serde_json::Value::String(("ごりら").to_string())));
@@ -6648,7 +6648,7 @@ impl ShiritoriFlowTest {
     // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_shiritori_flow.py:81:4)
     pub async fn test_not_enough_players_cleans_state(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shiritori_flow.py:91:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("人数不足").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.cog.games)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
     pub async fn test_duplicate_recruit_refused(&mut self) {
@@ -6667,7 +6667,7 @@ impl ShiritoriFlowTest {
         __xlate_assert_in(__XlatePyVal::Str(("時間切れ").to_string()), __XlatePyVal::Str((texts).to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List(((crate::core::game::hub::party_ranking::shared().top(self.guild.id, "shiritori".to_string(), 10)).await).iter().map(|__pyv_34| __xlate_py_from_json((__pyv_34))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((1)) as i128)])]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(((crate::core::game::hub::party_ranking::shared().top(self.guild.id, "shiritori".to_string(), 10)).await).iter().map(|__pyv_37| __xlate_py_from_json((__pyv_37))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((1)) as i128)])]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.cog.games)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
     pub async fn test_topic_vote_ng_eliminates(&mut self) {

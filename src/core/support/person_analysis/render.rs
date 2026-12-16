@@ -2586,7 +2586,7 @@ pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, mut y: i64) -> i64 
         }
         let mut bar_h = std::cmp::max(4, ((__truediv((bar_area_h * count as f64), (peak_value as f64))) as i64));
         let mut x0 = (((chart_x0 as f64) + (hour as f64) * slot + __truediv(slot - (bar_w as f64), 2.0)) as i64);
-        let mut color = if peak_hours.contains(&hour) { _darken(__data_ACCENT(), 0.8) } else { __data_ACCENT() };
+        let mut color = if peak_hours.contains(&hour) { serde_json::to_value(&(_darken(__data_ACCENT(), 0.8))).unwrap() } else { serde_json::to_value(&(__data_ACCENT())).unwrap() };
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     }
     let mut axis_font = _font(20);

@@ -2284,6 +2284,11 @@ pub const RECRUIT_SECONDS: i64 = 30;
 
 pub const TURN_SECONDS: i64 = 90;
 
+pub fn __data_MOVE_LABELS() -> &'static Vec<String> {
+    static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".chars().map(|__c| __c.to_string()).collect::<Vec<_>>())
+}
+
 pub const PAGE_NEXT_VALUE: &str = "__next_page__";
 
 pub const PAGE_PREV_VALUE: &str = "__prev_page__";
@@ -2496,7 +2501,6 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
         let mut ASSET = asset_path(vec!["chess".to_string(), "IMG_4904.png".to_string()]);
-        let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".chars().map(|__c| __c.to_string()).collect::<Vec<_>>();
         let mut START_BOARD = { let mut __star_4: Vec<Vec<String>> = Vec::new(); __star_4.push(BACK_RANK.to_lowercase().chars().map(|__c| __c.to_string()).collect::<Vec<_>>()); __star_4.push("pppppppp".chars().map(|__c| __c.to_string()).collect::<Vec<_>>()); __star_4.extend((0..4).collect::<Vec<i64>>().iter().map(|_| "........".chars().map(|__c| __c.to_string()).collect::<Vec<_>>()).collect::<Vec<_>>().iter().cloned()); __star_4.push("PPPPPPPP".chars().map(|__c| __c.to_string()).collect::<Vec<_>>()); __star_4.push(BACK_RANK.chars().map(|__c| __c.to_string()).collect::<Vec<_>>()); __star_4 };
         let mut ChessMoveView = ChessMovePanel;
     })) {

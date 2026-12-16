@@ -150,7 +150,7 @@ pub fn legal_moves(board: Vec<Vec<String>>) -> Vec<(i64, i64)> {
 }
 
 pub fn is_full(board: Vec<Vec<String>>) -> bool {
-    todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().all(|__x| __x)
+    { let mut __all = true; '__xlate_gen_0: { for row in board.iter() { for cell in (*row).iter() { if !((*cell).as_str() != EMPTY) { __all = false; break '__xlate_gen_0; } }} } __all }
 }
 
 // UNIMPLEMENTED: function `_pattern_score` has unannotated parameter(s): board, r, c (core/game/gomoku/gomoku.py:67:0)

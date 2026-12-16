@@ -5374,7 +5374,7 @@ impl TakeIdleTurnTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_autoplay.py:100:8)
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         ask.assert_not_called();
-        __xlate_assert_eq(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        { let __v = &(self.channel.sent); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "list is not empty".to_string(), None); } };
     }
 }
 
@@ -5384,12 +5384,12 @@ pub struct UnoAutoplayTest {
     pub channel: crate::tests::game_fakes::FakeChannel,
     pub players: Vec<crate::tests::game_fakes::FakeMember>,
     pub cog: crate::core::game::uno::cog::Uno,
-    pub game: Option<Value>,
+    pub game: crate::core::game::uno::cog::UnoGame,
 }
 impl UnoAutoplayTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), players: Vec::new(), cog: crate::core::game::uno::cog::Uno::__xlate_placeholder(), game: None } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), players: Vec::new(), cog: crate::core::game::uno::cog::Uno::__xlate_placeholder(), game: crate::core::game::uno::cog::UnoGame::__xlate_placeholder() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), players: Vec::new(), cog: crate::core::game::uno::cog::Uno::__xlate_placeholder(), game: None };
+        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), players: Vec::new(), cog: crate::core::game::uno::cog::Uno::__xlate_placeholder(), game: crate::core::game::uno::cog::UnoGame::__xlate_placeholder() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5448,29 +5448,29 @@ impl UnoAutoplayTest {
         game.current_color = Some(serde_json::Value::String(("赤").to_string()));
         game.is_started = true;
         self.cog.games[self.channel.id] = serde_json::to_value(&(game)).unwrap();
-        self.game = Some(serde_json::to_value(&(game)).unwrap());
+        self.game = game;
     }
     pub async fn test_d1_plays_a_card_on_timeout(&mut self) {
         (self.cog.send_game_panel(self.channel, self.game, "".to_string())).await;
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_autoplay.py:127:8)
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((self.game).as_ref().and_then(|__v| __v.get("hands")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::List(vec![__XlatePyVal::Str(("青の2").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((self.game).as_ref().and_then(|__v| __v.get("discard_pile")).cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("赤の1").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((self.game).as_ref().and_then(|__v| __v.get("players")).cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&((self.game).as_ref().and_then(|__v| __v.get("current_player_idx")).cloned().unwrap_or(serde_json::Value::Null)))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.sent.iter().cloned().map(|m| m.text().contains(&"放置したため、代わりに[赤の1] を出しました"))).collect::<Vec<_>>()).iter().map(|__pyv_14| __XlatePyVal::Bool(*(__pyv_14))).collect())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(self.game.hands)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::List(vec![__XlatePyVal::Str(("青の2").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(self.game.discard_pile) { Some(__pyv_10) => __xlate_py_from_json((__pyv_10)), None => __XlatePyVal::Null }, __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("赤の1").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((self.game.players).iter().map(|__pyv_14| __xlate_py_from_json((__pyv_14))).collect()), match &(self.game.current_player_idx) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.sent.iter().cloned().map(|m| m.text().contains(&"放置したため、代わりに[赤の1] を出しました"))).collect::<Vec<_>>()).iter().map(|__pyv_19| __XlatePyVal::Bool(*(__pyv_19))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_d1_down_draws_like_before(&mut self) {
         (self.cog.send_game_panel(self.channel, self.game, "".to_string())).await;
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_autoplay.py:136:8)
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&((self.game).as_ref().and_then(|__v| __v.get("hands")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((1)) as i128))]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.sent.iter().cloned().map(|m| m.text().contains(&"代わりに山札から1枚引いてパスしました"))).collect::<Vec<_>>()).iter().map(|__pyv_19| __XlatePyVal::Bool(*(__pyv_19))).collect())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(self.game.hands)), __XlatePyVal::Int(((1)) as i128))]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.sent.iter().cloned().map(|m| m.text().contains(&"代わりに山札から1枚引いてパスしました"))).collect::<Vec<_>>()).iter().map(|__pyv_22| __XlatePyVal::Bool(*(__pyv_22))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_off_keeps_original_message(&mut self) {
         (crate::core::support::guild_settings::get_store().update(self.guild.id, crate::core::support::guild_settings::AUTOPLAY_SECTION, false, HashMap::from([("enabled".to_string(), serde_json::to_value(&(false)).unwrap())]))).await;
         (self.cog.send_game_panel(self.channel, self.game, "".to_string())).await;
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_autoplay.py:144:8)
         ask.assert_not_called();
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&((self.game).as_ref().and_then(|__v| __v.get("hands")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((1)) as i128))]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.sent.iter().cloned().map(|m| m.text().contains(&"時間切れのため、山札から1枚引いてパス"))).collect::<Vec<_>>()).iter().map(|__pyv_24| __XlatePyVal::Bool(*(__pyv_24))).collect())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(self.game.hands)), __XlatePyVal::Int(((1)) as i128))]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.sent.iter().cloned().map(|m| m.text().contains(&"時間切れのため、山札から1枚引いてパス"))).collect::<Vec<_>>()).iter().map(|__pyv_25| __XlatePyVal::Bool(*(__pyv_25))).collect())]), self.__base.long_message, None);
     }
 }
 

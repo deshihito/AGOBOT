@@ -2,9 +2,9 @@
   "source": "core/game/gambling/blackjack_image.py",
   "from": "python",
   "to": "rust",
-  "total": 739,
-  "full": 680,
-  "partial": 14,
+  "total": 762,
+  "full": 703,
+  "partial": 15,
   "unsupported": [
     {
       "src": "core/game/gambling/blackjack_image.py:28:0",
@@ -163,12 +163,6 @@
       "reason": "function `_draw_badge` has unannotated parameter(s): fill, ink"
     },
     {
-      "src": "core/game/gambling/blackjack_image.py:246:8",
-      "node": "Call",
-      "rule": "py-pil",
-      "reason": "PIL ImageDraw.line is unsupported (fill shape not proven)"
-    },
-    {
       "src": "core/game/gambling/blackjack_image.py:253:4",
       "node": "Call",
       "rule": "py-pil",
@@ -325,6 +319,12 @@
       "node": "ListComp",
       "rule": "py-listcomp",
       "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/gambling/blackjack_image.py:246:43",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
     },
     {
       "src": "core/game/gambling/blackjack_image.py:280:13",

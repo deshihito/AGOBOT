@@ -1364,7 +1364,7 @@ impl HarnessConfig {
         Self { main, subagents, settings }
     }
     pub fn defaults() -> HarnessConfig {
-        let mut cfg = cls();
+        let mut cfg = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         cfg.subagents = vec![AgentProfile::new("researcher".to_string(), ("research / investigation").to_string(), "mimo-2.6-flash".to_string(), true, 15, { let __src: Vec<&str> = ((READONLY_TOOLS).iter().cloned().collect::<Vec<_>>()); __src.into_iter().map(|__x| __x.to_string()).collect::<Vec<String>>() }, ("Investigate only. Do not edit files. Report concrete findings with file paths.").to_string()), AgentProfile::new("implementer".to_string(), "implementation".to_string(), "glm-5.3-flash".to_string(), true, 40, { let __src: Vec<&str> = ((ALL_TOOLS).iter().cloned().collect::<Vec<_>>()); __src.into_iter().map(|__x| __x.to_string()).collect::<Vec<String>>() }, "".to_string()), AgentProfile::new("reviewer".to_string(), ("diff review and test verification").to_string(), "qwen-3.8-flash".to_string(), true, 30, vec!["list_files".to_string(), "read_file".to_string(), "search_code".to_string(), "run_command".to_string()], __data_REVIEWER_EXTRA().clone())];
         cfg
     }

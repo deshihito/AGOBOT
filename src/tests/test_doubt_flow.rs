@@ -6036,70 +6036,70 @@ impl DoubtFlowTest {
     pub async fn test_too_few_players_closes_recruitment(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_flow.py:64:8)
         __xlate_assert_not_in(match &(self.channel.id) { Some(__pyv_1) => __xlate_py_from_json((__pyv_1)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__xlate_py_from_json(&(__xlate_index(&(self.channel.sent), 0 as i64).get("view").cloned().unwrap_or(serde_json::Value::Null).get("closed").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("人数不足").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_second_doubt_in_running_channel_is_refused(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-1]".to_string()], vec!["[S-2]".to_string()], vec!["[S-3]".to_string()]]);
         (self.cog.start_game.callback(self.cog, self.ctx(__xlate_index(&(self.players), 1 as i64)))).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("既にダウトが進行中").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
     }
     pub async fn test_last_card_without_doubt_wins(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-5]".to_string()], vec!["[H-2]".to_string(), "[H-3]".to_string()], vec!["[D-4]".to_string()]]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_flow.py:78:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_not_in(match &(self.channel.id) { Some(__pyv_3) => __xlate_py_from_json((__pyv_3)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("勝者: P1").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_not_in(match &(self.channel.id) { Some(__pyv_12) => __xlate_py_from_json((__pyv_12)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
     }
     pub async fn test_last_card_truthfully_doubted_still_wins(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-1]".to_string()], vec!["[H-2]".to_string(), "[H-3]".to_string()], vec!["[D-4]".to_string()]]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_flow.py:85:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_subscript(match &(game.hands) { Some(__pyv_7) => __xlate_py_from_json((__pyv_7)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128))), __XlatePyVal::List(vec![__XlatePyVal::Str(("[H-2]").to_string()), __XlatePyVal::Str(("[H-3]").to_string()), __XlatePyVal::Str(("[S-1]").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List(((self.channel.texts().into_iter().map(|t| t.contains(&"勝者"))).collect::<Vec<_>>()).iter().map(|__pyv_10| __XlatePyVal::Bool(*(__pyv_10))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ダウト失敗").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((2)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("勝者: P1").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_subscript(match &(game.hands) { Some(__pyv_22) => __xlate_py_from_json((__pyv_22)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128))), __XlatePyVal::List(vec![__XlatePyVal::Str(("[H-2]").to_string()), __XlatePyVal::Str(("[H-3]").to_string()), __XlatePyVal::Str(("[S-1]").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List(((self.channel.texts().iter().cloned().map(|t| t.contains("勝者"))).collect::<Vec<_>>()).iter().map(|__pyv_25| __XlatePyVal::Bool(*(__pyv_25))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_last_card_lie_doubted_takes_back(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-9]".to_string()], vec!["[H-2]".to_string(), "[H-3]".to_string()], vec!["[D-4]".to_string()]]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_flow.py:97:8)
-        __xlate_assert_in(__XlatePyVal::Str(("ダウト成功").to_string()), __XlatePyVal::Str((self.channel.texts().join(" ")).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(match &(game.hands) { Some(__pyv_13) => __xlate_py_from_json((__pyv_13)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::List(vec![__XlatePyVal::Str(("[S-9]").to_string())]), self.__base.long_message, None);
-        __xlate_assert_in(match &(self.channel.id) { Some(__pyv_15) => __xlate_py_from_json((__pyv_15)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
-        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.texts().into_iter().map(|t| t.contains(&"勝者"))).collect::<Vec<_>>()).iter().map(|__pyv_18| __XlatePyVal::Bool(*(__pyv_18))).collect())]), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ダウト成功").to_string()), __xlate_py_method(__XlatePyVal::Str((" ").to_string()), "join", vec![__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(game.hands) { Some(__pyv_31) => __xlate_py_from_json((__pyv_31)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::List(vec![__XlatePyVal::Str(("[S-9]").to_string())]), self.__base.long_message, None);
+        __xlate_assert_in(match &(self.channel.id) { Some(__pyv_33) => __xlate_py_from_json((__pyv_33)), None => __XlatePyVal::Null }, __xlate_py_from_json(&(self.cog.games)), self.__base.long_message, None);
+        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.texts().iter().cloned().map(|t| t.contains("勝者"))).collect::<Vec<_>>()).iter().map(|__pyv_36| __XlatePyVal::Bool(*(__pyv_36))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_cannot_play_during_doubt_window(&mut self) {
         let mut game = self.new_game(vec![vec!["[S-1]".to_string(), "[S-4]".to_string()], vec!["[H-2]".to_string(), "[H-3]".to_string()], vec!["[D-4]".to_string()]]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_flow.py:109:8)
-        __xlate_assert_eq(__xlate_py_subscript(match &(game.hands) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::List(vec![__XlatePyVal::Str(("[H-2]").to_string()), __XlatePyVal::Str(("[H-3]").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(game.hands) { Some(__pyv_39) => __xlate_py_from_json((__pyv_39)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::List(vec![__XlatePyVal::Str(("[H-2]").to_string()), __XlatePyVal::Str(("[H-3]").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_empty_hand_play_button_is_graceful(&mut self) {
         let mut game = self.new_game(vec![Vec::<String>::new(), vec!["[H-2]".to_string()], vec!["[D-4]".to_string()]]);
-        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(crate::core::game::doubt::cog::GameControlView::new(game, self.cog, "".to_string()), "play", inter)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("手札がありません").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_42| __XlatePyVal::Str((__pyv_42).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_every_card_is_selectable_with_big_hand(&mut self) {
         let mut big = ({ let mut __out: Vec<_> = Vec::new(); for s in "SH".chars().map(|__c| __c.to_string()) { for r in (1..14).collect::<Vec<i64>>().iter() { __out.push(format!("[{}-{}]", s, (*r))); }} __out }).iter().cloned().chain((vec!["[JK-1]".to_string()]).iter().cloned()).collect::<Vec<_>>();
         let mut game = self.new_game(vec![big, vec!["[D-1]".to_string()], vec!["[D-2]".to_string()]]);
-        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(crate::core::game::doubt::cog::GameControlView::new(game, self.cog, "".to_string()), "play", inter)).await;
         let mut view = inter.response.sent[(0) as usize].view;
         let mut values = { let mut __out: Vec<_> = Vec::new(); for s in view.children.into_iter() { for o in s.options.into_iter() { __out.push(o.value); }} __out };
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((view.children.into_iter().map(|s| { let __cmp_24 = ((s.options).len() as i64); (1 <= __cmp_24) && (__cmp_24 <= 25) })).collect::<Vec<_>>()).iter().map(|__pyv_25| __XlatePyVal::Bool(*(__pyv_25))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((view.children.into_iter().map(|s| { let __cmp_45 = ((s.options).len() as i64); (1 <= __cmp_45) && (__cmp_45 <= 25) })).collect::<Vec<_>>()).iter().map(|__pyv_46| __XlatePyVal::Bool(*(__pyv_46))).collect())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((((view.children).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_flow.py:135:8)
-        __xlate_assert_not_in(__XlatePyVal::Str(("[JK-1]").to_string()), __xlate_py_subscript(match &(game.hands) { Some(__pyv_28) => __xlate_py_from_json((__pyv_28)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("[JK-1]").to_string()), __xlate_py_subscript(match &(game.hands) { Some(__pyv_49) => __xlate_py_from_json((__pyv_49)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), self.__base.long_message, None);
     }
     pub fn test_cards_sorted_by_rank(&mut self) {
         let mut hand = vec!["[C-10]".to_string(), "[JK-1]".to_string(), "[S-2]".to_string(), "[H-1]".to_string(), "[C-2]".to_string(), "[D-13]".to_string()];
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut engine = crate::core::game::doubt::cog::DoubtEngine::new(vec![1, 2, 3]);
         for hand in (engine.hands).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>() {
-            __xlate_assert_eq(__xlate_py_from_json(&(hand)), __XlatePyVal::List(({ let __v = hand.clone(); let __rev = false; let __kf = |__xlate_elem: Value| crate::core::game::doubt::cog::card_sort_key(__str_of(&(__xlate_elem))); let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }).iter().map(|__pyv_30| __xlate_py_from_json((__pyv_30))).collect()), self.__base.long_message, None);
+            __xlate_assert_eq(__xlate_py_from_json(&(hand)), __XlatePyVal::List(({ let __v = hand.clone(); let __rev = false; let __kf = |__xlate_elem: Value| crate::core::game::doubt::cog::card_sort_key(__str_of(&(__xlate_elem))); let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }).iter().map(|__pyv_51| __xlate_py_from_json((__pyv_51))).collect()), self.__base.long_message, None);
         }
-        __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((((engine.hands).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|h| __len(&h))).collect::<Vec<_>>()).iter().map(|__pyv_33| __XlatePyVal::Int((*(__pyv_33)) as i128)).collect())]), __XlatePyVal::Int(((54)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((((engine.hands).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|h| __len(&h))).collect::<Vec<_>>()).iter().map(|__pyv_54| __XlatePyVal::Int((*(__pyv_54)) as i128)).collect())]), __XlatePyVal::Int(((54)) as i128), self.__base.long_message, None);
     }
 }
 

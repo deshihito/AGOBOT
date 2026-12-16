@@ -6727,6 +6727,11 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.hub` resolved via crate::
 
+pub fn __data_ORDERED() -> &'static Vec<String> {
+    static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| { let mut __out: Vec<_> = Vec::new(); for sym in crate::core::game::shinkei::cog::__data_SYMBOLS().iter() { for _ in (0..2).collect::<Vec<i64>>().iter() { __out.push(((*sym)).clone()); }} __out })
+}
+
 pub struct LogicTest {
     pub __base: __XlateTestCase,
 }
@@ -6765,15 +6770,15 @@ impl LogicTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((cards).iter().map(|__pyv_2| __xlate_py_from_json((__pyv_2))).collect())]), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("sum", vec![{ let __pyt_5 = (crate::core::game::shinkei::cog::ROW_SIZES).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_5.0)) as i128), __XlatePyVal::Int((*(&__pyt_5.1)) as i128), __XlatePyVal::Int((*(&__pyt_5.2)) as i128), __XlatePyVal::Int((*(&__pyt_5.3)) as i128), __XlatePyVal::Int((*(&__pyt_5.4)) as i128)]) }]), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((cards).iter().map(|__pyv_8| __xlate_py_from_json((__pyv_8))).collect())]), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
-        for sym in s.SYMBOLS {
-            __xlate_assert_eq(__XlatePyVal::Int((({ let __v = sym; cards.iter().filter(|__x| *__x == &__v).count() as i64 })) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        for sym in crate::core::game::shinkei::cog::__data_SYMBOLS() {
+            __xlate_assert_eq(__xlate_py_method(__XlatePyVal::List((cards).iter().map(|__pyv_11| __xlate_py_from_json((__pyv_11))).collect()), "count", vec![__XlatePyVal::Str((sym).to_string())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         }
-        __xlate_assert_eq(__XlatePyVal::List(({ let __t = ((0, 4, 5, 19, 20, 23)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|i| crate::core::game::shinkei::cog::row_of(i)).collect::<Vec<_>>()).iter().map(|__pyv_11| __XlatePyVal::Int((*(__pyv_11)) as i128)).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((4)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(({ let __t = ((0, 4, 5, 19, 20, 23)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|i| crate::core::game::shinkei::cog::row_of(i)).collect::<Vec<_>>()).iter().map(|__pyv_13| __XlatePyVal::Int((*(__pyv_13)) as i128)).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((4)) as i128)]), self.__base.long_message, None);
     }
     pub fn game(&mut self, n: i64) -> crate::core::game::shinkei::cog::ShinkeiGame {
-        let mut g = crate::core::game::shinkei::cog::ShinkeiGame::new(1, 1, 1, ORDERED.into_iter().collect::<Vec<_>>());
+        let mut g = crate::core::game::shinkei::cog::ShinkeiGame::new(1, 1, 1, __data_ORDERED().iter().cloned().collect::<Vec<_>>());
         for uid in 1..n + 1 {
-            g.players[uid] = serde_json::to_value(&(uid)).unwrap();
+            g.players[(uid) as usize] = serde_json::to_value(&(uid)).unwrap();
         }
         g.phase = "playing".to_string();
         g
@@ -6795,12 +6800,12 @@ impl LogicTest {
         __xlate_assert_eq(__XlatePyVal::Str((g.flip(1, 4)).to_string()), __XlatePyVal::Str(("invalid").to_string()), self.__base.long_message, None);
         g.next_turn();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((g.hidden()).iter().map(|__pyv_14| __xlate_py_from_json((__pyv_14))).collect())]), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((g.hidden()).iter().map(|__pyv_16| __xlate_py_from_json((__pyv_16))).collect())]), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
     }
     pub fn test_winners_tie(&mut self) {
         let mut g = self.game(3);
         g.scores = serde_json::to_value(&(HashMap::from([(1, 5), (2, 5), (3, 2)]))).unwrap();
-        __xlate_assert_eq(__XlatePyVal::List((g.winners()).iter().map(|__pyv_16| __xlate_py_from_json((__pyv_16))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((g.winners()).iter().map(|__pyv_18| __xlate_py_from_json((__pyv_18))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_board_view_has_24_buttons(&mut self) {
         let mut g = self.game(2);
@@ -6810,7 +6815,7 @@ impl LogicTest {
     }
     pub fn test_registered(&mut self) {
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::game::hub::party_ranking::is_ranked("shinkei".to_string()))), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("shinkei").to_string()), { let __pyt_18 = (crate::core::game::hub::party_ranking::KNOWN_GAMES).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_18.0).to_string()), __XlatePyVal::Str((&__pyt_18.1).to_string()), __XlatePyVal::Str((&__pyt_18.2).to_string()), __XlatePyVal::Str((&__pyt_18.3).to_string()), __XlatePyVal::Str((&__pyt_18.4).to_string()), __XlatePyVal::Str((&__pyt_18.5).to_string()), __XlatePyVal::Str((&__pyt_18.6).to_string()), __XlatePyVal::Str((&__pyt_18.7).to_string()), __XlatePyVal::Str((&__pyt_18.8).to_string()), __XlatePyVal::Str((&__pyt_18.9).to_string()), __XlatePyVal::Str((&__pyt_18.10).to_string()), __XlatePyVal::Str((&__pyt_18.11).to_string()), __XlatePyVal::Str((&__pyt_18.12).to_string()), __XlatePyVal::Str((&__pyt_18.13).to_string()), __XlatePyVal::Str((&__pyt_18.14).to_string()), __XlatePyVal::Str((&__pyt_18.15).to_string()), __XlatePyVal::Str((&__pyt_18.16).to_string()), __XlatePyVal::Str((&__pyt_18.17).to_string()), __XlatePyVal::Str((&__pyt_18.18).to_string()), __XlatePyVal::Str((&__pyt_18.19).to_string()), __XlatePyVal::Str((&__pyt_18.20).to_string()), __XlatePyVal::Str((&__pyt_18.21).to_string()), __XlatePyVal::Str((&__pyt_18.22).to_string()), __XlatePyVal::Str((&__pyt_18.23).to_string()), __XlatePyVal::Str((&__pyt_18.24).to_string()), __XlatePyVal::Str((&__pyt_18.25).to_string()), __XlatePyVal::Str((&__pyt_18.26).to_string()), __XlatePyVal::Str((&__pyt_18.27).to_string()), __XlatePyVal::Str((&__pyt_18.28).to_string()), __XlatePyVal::Str((&__pyt_18.29).to_string()), __XlatePyVal::Str((&__pyt_18.30).to_string()), __XlatePyVal::Str((&__pyt_18.31).to_string()), __XlatePyVal::Str((&__pyt_18.32).to_string())]) }, self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("shinkei").to_string()), { let __pyt_20 = (crate::core::game::hub::party_ranking::KNOWN_GAMES).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_20.0).to_string()), __XlatePyVal::Str((&__pyt_20.1).to_string()), __XlatePyVal::Str((&__pyt_20.2).to_string()), __XlatePyVal::Str((&__pyt_20.3).to_string()), __XlatePyVal::Str((&__pyt_20.4).to_string()), __XlatePyVal::Str((&__pyt_20.5).to_string()), __XlatePyVal::Str((&__pyt_20.6).to_string()), __XlatePyVal::Str((&__pyt_20.7).to_string()), __XlatePyVal::Str((&__pyt_20.8).to_string()), __XlatePyVal::Str((&__pyt_20.9).to_string()), __XlatePyVal::Str((&__pyt_20.10).to_string()), __XlatePyVal::Str((&__pyt_20.11).to_string()), __XlatePyVal::Str((&__pyt_20.12).to_string()), __XlatePyVal::Str((&__pyt_20.13).to_string()), __XlatePyVal::Str((&__pyt_20.14).to_string()), __XlatePyVal::Str((&__pyt_20.15).to_string()), __XlatePyVal::Str((&__pyt_20.16).to_string()), __XlatePyVal::Str((&__pyt_20.17).to_string()), __XlatePyVal::Str((&__pyt_20.18).to_string()), __XlatePyVal::Str((&__pyt_20.19).to_string()), __XlatePyVal::Str((&__pyt_20.20).to_string()), __XlatePyVal::Str((&__pyt_20.21).to_string()), __XlatePyVal::Str((&__pyt_20.22).to_string()), __XlatePyVal::Str((&__pyt_20.23).to_string()), __XlatePyVal::Str((&__pyt_20.24).to_string()), __XlatePyVal::Str((&__pyt_20.25).to_string()), __XlatePyVal::Str((&__pyt_20.26).to_string()), __XlatePyVal::Str((&__pyt_20.27).to_string()), __XlatePyVal::Str((&__pyt_20.28).to_string()), __XlatePyVal::Str((&__pyt_20.29).to_string()), __XlatePyVal::Str((&__pyt_20.30).to_string()), __XlatePyVal::Str((&__pyt_20.31).to_string()), __XlatePyVal::Str((&__pyt_20.32).to_string())]) }, self.__base.long_message, None);
     }
 }
 
@@ -6900,7 +6905,7 @@ impl ShinkeiFlowTest {
         let mut before = __get_or(&__get_or(&crate::core::game::hub::party_ranking::shared().memory, (99, "shinkei".to_string()), serde_json::Value::Object(vec![].into_iter().collect())), 1, serde_json::to_value(&(0)).unwrap());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shinkei_flow.py:101:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("勝者: <@1>").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::game::hub::party_ranking::shared().memory)), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((99)) as i128), __XlatePyVal::Str(("shinkei").to_string())])), __XlatePyVal::Int(((1)) as i128)), __xlate_py_binop("+", __xlate_py_from_json(&(before)), __XlatePyVal::Int(((1)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.cog.games)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
@@ -6911,25 +6916,25 @@ impl ShinkeiFlowTest {
         { let __v = &(calls); if __v.is_empty() { __xlate_assert_fail(self.__base.long_message, "[] is not true".to_string(), None); } };
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("ひとり遊び").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
     }
     pub async fn test_timeout_autoplay_off_skips_turn(&mut self) {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_shinkei_flow.py:142:8)
         let mut texts = self.channel.texts();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"手番を飛ばします"))).collect::<Vec<_>>()).iter().map(|__pyv_23| __XlatePyVal::Bool(*(__pyv_23))).collect())]), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"だれもめくらない"))).collect::<Vec<_>>()).iter().map(|__pyv_26| __XlatePyVal::Bool(*(__pyv_26))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("手番を飛ばします"))).collect::<Vec<_>>()).iter().map(|__pyv_31| __XlatePyVal::Bool(*(__pyv_31))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("だれもめくらない"))).collect::<Vec<_>>()).iter().map(|__pyv_34| __XlatePyVal::Bool(*(__pyv_34))).collect())]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_autoplay_real_fallback_when_d1_down(&mut self) {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_shinkei_flow.py:151:8)
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.texts().into_iter().map(|t| t.contains(&"放置したため"))).collect::<Vec<_>>()).iter().map(|__pyv_29| __XlatePyVal::Bool(*(__pyv_29))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.texts().iter().cloned().map(|t| t.contains("放置したため"))).collect::<Vec<_>>()).iter().map(|__pyv_37| __XlatePyVal::Bool(*(__pyv_37))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_no_emoji_anywhere(&mut self) {
         // import re (mapped)
         let mut emoji = __XlatePattern::new(&"[🀀-🿿☀-➿⬀-⯿⏩-⏺]");
-        let mut g = crate::core::game::shinkei::cog::ShinkeiGame::new(1, 99, 1, ORDERED.into_iter().collect::<Vec<_>>());
-        g.players[1] = serde_json::to_value(&(self.m1)).unwrap();
+        let mut g = crate::core::game::shinkei::cog::ShinkeiGame::new(1, 99, 1, __data_ORDERED().iter().cloned().collect::<Vec<_>>());
+        g.players[(1) as usize] = serde_json::to_value(&(self.m1)).unwrap();
         g.phase = "playing".to_string();
         g.matched = serde_json::to_value(&(HashMap::from([(0, 1), (1, 1)]))).unwrap();
         g.face_up = { let __src: Vec<i64> = (vec![2]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
@@ -6947,7 +6952,6 @@ impl ShinkeiFlowTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ORDERED = { let mut __out: Vec<_> = Vec::new(); for sym in s.SYMBOLS.into_iter() { for _ in (0..2).collect::<Vec<i64>>().iter() { __out.push((sym).clone()); }} __out };
         {
 let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
 let mut __ut_result = __XlateTestResult::new(&__ut_opts);

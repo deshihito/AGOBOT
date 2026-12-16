@@ -2817,7 +2817,7 @@ pub fn render_miq_rpg_png(avatar_bytes: Option<Vec<u8>>, text: String, name: Str
     let mut wd = __XlateImageDraw { img: (win).clone() };
     let (mut top_c, mut bot_c) = ((24, 36, 84), (8, 12, 36));
     for yy in 0..wy1 - wy0 {
-        todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (fill shape not proven)");
+        (wd).line(&vec![((0), (yy)), ((wx1 - wx0), (yy))], __XlatePilColor::Tuple(_miq_mix(top_c, bot_c, __truediv((yy as f64), (std::cmp::max(1, wy1 - wy0 - 1) as f64)))));
     }
     (img).paste(&(win), (wx0), (wy0), None);
     d = __XlateImageDraw { img: (img).clone() };

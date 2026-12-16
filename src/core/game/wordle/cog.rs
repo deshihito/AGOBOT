@@ -4412,7 +4412,7 @@ impl WordleGame {
             let (_, word, colors) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(2).cloned().unwrap_or(serde_json::Value::Null));
             for (c, col) in { let __v = (word); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip({ let __v = (colors); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
                 if (__xlate_value_compare("not-in", &c, &status) || __xlate_value_compare(">", &(rank).get((col).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", col))).clone(), &(rank).get(((status).get((c).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", c))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (status).get((c).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", c))).clone()))).clone())) {
-                    status[c] = serde_json::to_value(&(col)).unwrap();
+                    { let __vk_1 = c; let __vv_2 = serde_json::to_value(&(col)).unwrap(); match &__vk_1 { serde_json::Value::String(__ks) => status[__ks.as_str()] = __vv_2, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { status[__ki as usize] = __vv_2; } else { status[__kn.to_string().as_str()] = __vv_2; }, __other => { status[__other.to_string().as_str()] = __vv_2; } } }
                 }
             }
         }
@@ -4455,9 +4455,9 @@ impl BoardView {
         __this.__base = GamePanelView::new(game.board_title(), game.board_body(false), Some(((GAME_SECONDS + 60) as f64)), { None });
         // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/wordle/cog.py:163:8)
         // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/wordle/cog.py:163:8)
-        __this.guess = { let __ui_1 = Some("推理する".to_string()); let __ui_2 = 3i64; __XlateButton::new(__ui_2, __ui_1, false, None, None, None, None, None, None) };
+        __this.guess = { let __ui_3 = Some("推理する".to_string()); let __ui_4 = 3i64; __XlateButton::new(__ui_4, __ui_3, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/wordle/cog.py:165:8)
-        __this.give_up = { let __ui_3 = Some("ギブアップ".to_string()); let __ui_4 = 2i64; __XlateButton::new(__ui_4, __ui_3, false, None, None, None, None, None, None) };
+        __this.give_up = { let __ui_5 = Some("ギブアップ".to_string()); let __ui_6 = 2i64; __XlateButton::new(__ui_6, __ui_5, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/wordle/cog.py:167:8)
         __this.__base.add_row(vec![(__this.guess).into_item(), (__this.give_up).into_item()]);
         __this
@@ -4511,16 +4511,16 @@ impl Wordle {
             let mut restored: bool = false;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_6: Option<()> = None;
-                let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_8: Option<()> = None;
+                let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_7 = __xlate_catch_future((async || -> Option<()> {
                     restored = (self._restore_session(channel_id, entry)).await;
                     None
                 })()).await;
-                match __try_res_5 {
+                match __try_res_7 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_6 = __r;
+                            __try_ret_8 = __r;
                         } else {
                         }
                     }
@@ -4528,27 +4528,27 @@ impl Wordle {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!("channel {}: Wordle の復旧に失敗しました", channel_id));
                                     restored = false;
                                     None
                                 }));
-                                match __h_res_8 {
-                                    Ok(__hr) => { __try_ret_6 = __hr; }
-                                    Err(__hp) => { __try_pend_7 = Some(__hp); }
+                                match __h_res_10 {
+                                    Ok(__hr) => { __try_ret_8 = __hr; }
+                                    Err(__hp) => { __try_pend_9 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_7 = Some(__payload);
+                                __try_pend_9 = Some(__payload);
                             }
                         } else {
-                            __try_pend_7 = Some(__payload);
+                            __try_pend_9 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_7 {
+                if let Some(__p) = __try_pend_9 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_6 {
+                if let Some(__v) = __try_ret_8 {
                     return;
                 }
             }
@@ -4564,8 +4564,8 @@ impl Wordle {
     pub fn _record_daily(&self, g: WordleGame) -> String {
         let mut attempts = ((g.guesses).len() as i64);
         let mut guessers = vec![];
-        for __row_9 in g.guesses {
-            let (user, _word, _colors) = (__row_9.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_9.get(1).cloned().unwrap_or(serde_json::Value::Null), __row_9.get(2).cloned().unwrap_or(serde_json::Value::Null));
+        for __row_11 in g.guesses {
+            let (user, _word, _colors) = (__row_11.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_11.get(1).cloned().unwrap_or(serde_json::Value::Null), __row_11.get(2).cloned().unwrap_or(serde_json::Value::Null));
             if (__xlate_value_compare("is-not", &user, &{ let _ = (()); serde_json::Value::Null }) && !guessers.iter().map(|u| ((*u).id).clone()).collect::<Vec<_>>().contains(&user.get("id").cloned().unwrap_or(serde_json::Value::Null))) {
                 guessers.push(user.clone());
             }
@@ -4578,8 +4578,8 @@ impl Wordle {
             return "".to_string();
         }
         let mut lines = vec![format!("📅 今日（{}）のデイリー結果:", g.date_key)];
-        for __row_10 in __xlate_slice_vec(&rows, None, Some(10 as i64), None) {
-            let (uid, entry) = (__row_10.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_10.get(1).cloned().unwrap_or(serde_json::Value::Null));
+        for __row_12 in __xlate_slice_vec(&rows, None, Some(10 as i64), None) {
+            let (uid, entry) = (__row_12.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_12.get(1).cloned().unwrap_or(serde_json::Value::Null));
             let mut mark = if __truthy(&((entry).get("won").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "won"))).clone())) { "🏆" } else { "―" };
             lines.push(format!("{}{}", format!("{} <@{}> — {}/{}", mark, __str_of(&uid), __str_of(&(entry).get("attempts").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "attempts"))).clone()), MAX_GUESSES), if __truthy(&((entry).get("won").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "won"))).clone())) { " 正解！" } else { "" }));
         }

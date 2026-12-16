@@ -7145,8 +7145,8 @@ impl AllStatsGateTest {
         __errs
     }
     pub async fn test_allowed_user_ids_check(&mut self) {
+        use crate::core::support::allstats::cog::SystemStatsCog;
         use crate::core::support::allstats::cog::is_all_stats_allowed;
-        // UNIMPLEMENTED: project import `core.support.allstats.cog` has unresolved symbol(s): SystemStatsCog (tests/test_safety_misc.py:59:8)
         let mut allowed = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().iter().cloned().next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new())))).unwrap())]))).unwrap())]);
         let mut denied = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999999999999999999)).unwrap())]))).unwrap())]);
         __xlate_assert_true(__XlatePyVal::Bool(((is_all_stats_allowed(allowed)).await)), self.__base.long_message, None);

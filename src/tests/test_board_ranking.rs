@@ -4914,7 +4914,7 @@ impl OthelloRecordTest {
     pub async fn test_human_win_recorded(&mut self) {
         let mut g = self.make_game("human".to_string());
         g.board = Some(serde_json::to_value(&((0..8).collect::<Vec<i64>>().iter().map(|_| { let __seq = (vec![crate::core::game::othello::cog::BLACK.to_string()]); let __n = ((8)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }).collect::<Vec<_>>())).unwrap());
-        ((g.board).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[0] = serde_json::to_value(&(crate::core::game::othello::cog::WHITE)).unwrap();
+        ((g.board).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(0) as usize] = serde_json::to_value(&(crate::core::game::othello::cog::WHITE)).unwrap();
         (crate::core::game::othello::cog::record_result(g)).await;
         __xlate_assert_eq(__xlate_py_method(__xlate_py_from_json(&((self.ranking).as_ref().and_then(|__v| __v.get("memory")).cloned().unwrap_or(serde_json::Value::Null))), "get", vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((55)) as i128), __XlatePyVal::Str(("othello").to_string())])]), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
     }

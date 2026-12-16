@@ -6026,7 +6026,7 @@ impl MusicActivityApiTest {
         serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(format!("{}", MusicActivityApiTest::guild_id))).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(format!("{}", MusicActivityApiTest::channel_id))).unwrap()), (("user_id").to_string(), serde_json::to_value(&(format!("{}", MusicActivityApiTest::user_id))).unwrap())].into_iter().collect())
     }
     pub fn test_hmac_authorized_state_contains_only_video_metadata(&mut self) {
-        let mut response = self.post_signed(&(self.valid_payload()), { None }, "/internal/activity/music-state".to_string(), { None });
+        let mut response = self.post_signed(&((self.valid_payload()).clone()), { None }, "/internal/activity/music-state".to_string(), { None });
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut data = response.get_json();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6038,7 +6038,7 @@ impl MusicActivityApiTest {
     pub fn test_unsigned_or_wrong_path_requests_are_rejected(&mut self) {
         let mut response = self.client.post("/internal/activity/music-state");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        response = self.post_signed(&(self.valid_payload()), { None }, "/internal/coder/run".to_string(), Some("/internal/activity/music-state".to_string()));
+        response = self.post_signed(&((self.valid_payload()).clone()), { None }, "/internal/coder/run".to_string(), Some("/internal/activity/music-state".to_string()));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_nonce_replay_is_rejected(&mut self) {
@@ -6048,7 +6048,7 @@ impl MusicActivityApiTest {
     }
     pub fn test_only_members_in_the_same_voice_channel_can_read(&mut self) {
         self.bot.guild.get_member = |_user_id| ();
-        let mut response = self.post_signed(&(self.valid_payload()), { None }, "/internal/activity/music-state".to_string(), { None });
+        let mut response = self.post_signed(&((self.valid_payload()).clone()), { None }, "/internal/activity/music-state".to_string(), { None });
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_invalid_identifiers_are_rejected(&mut self) {

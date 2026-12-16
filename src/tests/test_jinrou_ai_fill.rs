@@ -6575,8 +6575,8 @@ pub fn make_ai_game(humans: i64, seed: i64) -> crate::core::game::jinrou::game::
     LifecycleMixin::new().assign_roles(game);
     let mut fixed = vec!["一般通過あごむに".to_string(), "騎士".to_string(), "人狼".to_string(), "人狼".to_string(), "占い師".to_string(), "霊媒師".to_string(), "一般通過あごむに".to_string()];
     for (p, role) in game.players.iter().zip(fixed.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
-        game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(role)).unwrap();
-        game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(role)).unwrap();
+        { let __vk_0 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_1 = serde_json::to_value(&(role)).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => game.roles[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.roles[__ki as usize] = __vv_1; } else { game.roles[__kn.to_string().as_str()] = __vv_1; }, __other => { game.roles[__other.to_string().as_str()] = __vv_1; } } }
+        { let __vk_2 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_3 = serde_json::to_value(&(role)).unwrap(); match &__vk_2 { serde_json::Value::String(__ks) => game.display_roles[__ks.as_str()] = __vv_3, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.display_roles[__ki as usize] = __vv_3; } else { game.display_roles[__kn.to_string().as_str()] = __vv_3; }, __other => { game.display_roles[__other.to_string().as_str()] = __vv_3; } } }
     }
     game.alive_players = game.players.iter().cloned().collect::<Vec<_>>();
     game.is_running = true;
@@ -6627,9 +6627,9 @@ impl FillAndRolesTest {
         let mut game = make_ai_game(2, 7);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(game.ai_players))]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         let mut names = game.players.iter().map(|p| ((*p).get("display_name").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>();
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_set_of(__XlatePyVal::List((names).iter().map(|__pyv_3| __xlate_py_from_json((__pyv_3))).collect()))]), __XlatePyVal::Int(((7)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_set_of(__XlatePyVal::List((names).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()))]), __XlatePyVal::Int(((7)) as i128), self.__base.long_message, None);
         let mut strengths = { let mut __v = game.ai_players.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|p| (p).get("strength").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "strength"))).clone()).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
-        __xlate_assert_eq(__XlatePyVal::List((strengths).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("中").to_string()), __XlatePyVal::Str(("中").to_string()), __XlatePyVal::Str(("弱").to_string()), __XlatePyVal::Str(("弱").to_string()), __XlatePyVal::Str(("強").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((strengths).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("中").to_string()), __XlatePyVal::Str(("中").to_string()), __XlatePyVal::Str(("弱").to_string()), __XlatePyVal::Str(("弱").to_string()), __XlatePyVal::Str(("強").to_string())]), self.__base.long_message, None);
     }
     pub fn test_preset_roles(&mut self) {
         let mut game = make_ai_game(2, 7);
@@ -6639,7 +6639,7 @@ impl FillAndRolesTest {
     pub fn test_no_fill_when_enough_humans(&mut self) {
         let mut game = JinrouGame::new();
         game.players = { let __src: Vec<__XlateNamespace> = ((1..8).collect::<Vec<i64>>().iter().map(|i| member((*i), ())).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::game::jinrou::ai_fill::fill_seats(game, Some(__XlateRandom::new_seeded(1)))).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::game::jinrou::ai_fill::fill_seats(game, Some(__XlateRandom::new_seeded(1)))).iter().map(|__pyv_11| __xlate_py_from_json((__pyv_11))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(game.ai_players)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
 }
@@ -6681,7 +6681,7 @@ impl ContextIsolationTest {
         let mut game = make_ai_game(2, 7);
         let mut villager = game.players.iter().cloned().filter(|p| (crate::core::game::jinrou::ai_fill::is_ai(game, p.get("id").cloned().unwrap_or(serde_json::Value::Null)) && __xlate_value_compare("==", &(game.roles).get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p.get("id").cloned().unwrap_or(serde_json::Value::Null)))).clone(), &serde_json::to_value(&("一般通過あごむに")).unwrap()))).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut ctx = crate::core::game::jinrou::ai_fill::build_context(game, villager.get("id").cloned().unwrap_or(serde_json::Value::Null), "discussion".to_string());
-        __xlate_assert_not_in(__XlatePyVal::Str(("roles").to_string()), __XlatePyVal::Set((self._all_keys(ctx)).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("roles").to_string()), __XlatePyVal::Set((self._all_keys(ctx)).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(ctx)), __XlatePyVal::Str(("self").to_string())), __XlatePyVal::Str(("role").to_string())), __XlatePyVal::Str(("一般通過あごむに").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(ctx)), __XlatePyVal::Str(("self").to_string())), __XlatePyVal::Str(("divine_results").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(ctx)), __XlatePyVal::Str(("self").to_string())), __XlatePyVal::Str(("wolf_partners").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
@@ -6739,20 +6739,20 @@ impl ParseResponseTest {
     }
     pub fn test_valid_json(&mut self) {
         let mut out = crate::core::game::jinrou::ai_fill::parse_response(Some(("{\"speech\": \"あの人が怪しい\", \"memo\": \"様子見\"}").to_string()), "discussion".to_string(), vec![serde_json::Value::String(("A").to_string()), serde_json::Value::String(("B").to_string())]);
-        __xlate_assert_eq(__xlate_py_subscript(match &(out) { Some(__pyv_12) => __xlate_py_from_json((__pyv_12)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("speech").to_string())), __XlatePyVal::Str(("あの人が怪しい").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(out) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("speech").to_string())), __XlatePyVal::Str(("あの人が怪しい").to_string()), self.__base.long_message, None);
     }
     pub fn test_fenced_json_and_truncation(&mut self) {
         let mut out = crate::core::game::jinrou::ai_fill::parse_response(Some(format!("{}{}", format!("{}{}", "```json\n{\"speech\": \"", ("あ").repeat(((200)).max(0) as usize)), "\"}\n```")), "discussion".to_string(), Vec::<serde_json::Value>::new());
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(match &(out) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("speech").to_string()))]), __XlatePyVal::Int(((crate::core::game::jinrou::ai_fill::SPEECH_MAX_CHARS)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(match &(out) { Some(__pyv_20) => __xlate_py_from_json((__pyv_20)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("speech").to_string()))]), __XlatePyVal::Int(((crate::core::game::jinrou::ai_fill::SPEECH_MAX_CHARS)) as i128), self.__base.long_message, None);
     }
     pub fn test_target_must_match_legal_names(&mut self) {
-        { let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(Some(("{\"target_name\": \"別人\"}").to_string()), "vote".to_string(), vec![serde_json::Value::String(("A").to_string()), serde_json::Value::String(("B").to_string())])) { Some(__pyv_18) => __xlate_py_from_json((__pyv_18)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(Some(("{\"target_name\": \"別人\"}").to_string()), "vote".to_string(), vec![serde_json::Value::String(("A").to_string()), serde_json::Value::String(("B").to_string())])) { Some(__pyv_22) => __xlate_py_from_json((__pyv_22)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         let mut out = crate::core::game::jinrou::ai_fill::parse_response(Some(("{\"target_name\": \"B\"}").to_string()), "vote".to_string(), vec![serde_json::Value::String(("A").to_string()), serde_json::Value::String(("B").to_string())]);
-        __xlate_assert_eq(__xlate_py_subscript(match &(out) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("target_name").to_string())), __XlatePyVal::Str(("B").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(out) { Some(__pyv_25) => __xlate_py_from_json((__pyv_25)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("target_name").to_string())), __XlatePyVal::Str(("B").to_string()), self.__base.long_message, None);
     }
     pub fn test_broken_json_is_none(&mut self) {
-        { let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(Some(("not json").to_string()), "vote".to_string(), vec![serde_json::Value::String(("A").to_string())])) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        { let __v = match &(crate::core::game::jinrou::ai_fill::parse_response({ None }, "vote".to_string(), vec![serde_json::Value::String(("A").to_string())])) { Some(__pyv_25) => __xlate_py_from_json((__pyv_25)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(crate::core::game::jinrou::ai_fill::parse_response(Some(("not json").to_string()), "vote".to_string(), vec![serde_json::Value::String(("A").to_string())])) { Some(__pyv_27) => __xlate_py_from_json((__pyv_27)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(crate::core::game::jinrou::ai_fill::parse_response({ None }, "vote".to_string(), vec![serde_json::Value::String(("A").to_string())])) { Some(__pyv_29) => __xlate_py_from_json((__pyv_29)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
 }
 
@@ -6790,7 +6790,7 @@ impl FallbackTest {
         let mut speaker = __xlate_index(&(game.alive_players), 2 as i64);
         let mut speech = crate::core::game::jinrou::ai_fill::fallback_speech(game, speaker.get("id").cloned().unwrap_or(serde_json::Value::Null), Some(__XlateRandom::new_seeded(3)));
         let mut others = game.alive_players.iter().filter(|p| __xlate_value_compare("!=", &(**p).get("id").cloned().unwrap_or(serde_json::Value::Null), &speaker.get("id").cloned().unwrap_or(serde_json::Value::Null))).map(|p| ((*p).get("display_name").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((others.iter().cloned().map(|name| __xlate_value_compare("in", &name, &serde_json::to_value(&(speech)).unwrap()))).collect::<Vec<_>>()).iter().map(|__pyv_28| __XlatePyVal::Bool(*(__pyv_28))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((others.iter().cloned().map(|name| __xlate_value_compare("in", &name, &serde_json::to_value(&(speech)).unwrap()))).collect::<Vec<_>>()).iter().map(|__pyv_32| __XlatePyVal::Bool(*(__pyv_32))).collect())]), self.__base.long_message, None);
     }
     pub fn test_fallback_vote_picks_most_suspected(&mut self) {
         let mut game = make_ai_game(2, 7);
@@ -6860,7 +6860,7 @@ impl OrchestrationFallbackTest {
         game.day_count = 1;
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_jinrou_ai_fill.py:179:8)
         let mut wolves = game.players.iter().filter(|p| __xlate_value_compare("==", &(game.roles).get(((**p).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (**p).get("id").cloned().unwrap_or(serde_json::Value::Null)))).clone(), &serde_json::to_value(&("人狼")).unwrap())).map(|p| ((*p)).clone()).collect::<Vec<_>>();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((wolves.iter().cloned().map(|w| __xlate_value_compare("in", &w.get("id").cloned().unwrap_or(serde_json::Value::Null), &game.night_actions))).collect::<Vec<_>>()).iter().map(|__pyv_31| __XlatePyVal::Bool(*(__pyv_31))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((wolves.iter().cloned().map(|w| __xlate_value_compare("in", &w.get("id").cloned().unwrap_or(serde_json::Value::Null), &game.night_actions))).collect::<Vec<_>>()).iter().map(|__pyv_35| __XlatePyVal::Bool(*(__pyv_35))).collect())]), self.__base.long_message, None);
         let mut seer = role_of(game, "占い師".to_string());
         __xlate_assert_in(__xlate_py_from_json(&(seer.get("id").cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&(game.night_actions)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(game.ai_private)), __xlate_py_from_json(&(seer.get("id").cloned().unwrap_or(serde_json::Value::Null)))), __XlatePyVal::Str(("divine").to_string()))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -6872,11 +6872,11 @@ impl OrchestrationFallbackTest {
         for p in game.players {
             if crate::core::game::jinrou::ai_fill::is_ai(game, p.get("id").cloned().unwrap_or(serde_json::Value::Null)) {
                 let mut voted = __xlate_val_to_i64(&(game.voted_count).get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p.get("id").cloned().unwrap_or(serde_json::Value::Null)))).clone());
-                __xlate_assert_in(__XlatePyVal::Int(((voted)) as i128), __XlatePyVal::Set((game.alive_players.iter().map(|q| ((*q).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_33| __xlate_py_from_json((__pyv_33))).collect()), self.__base.long_message, None);
+                __xlate_assert_in(__XlatePyVal::Int(((voted)) as i128), __XlatePyVal::Set((game.alive_players.iter().map(|q| ((*q).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_37| __xlate_py_from_json((__pyv_37))).collect()), self.__base.long_message, None);
                 __xlate_assert_ne(__XlatePyVal::Int(((voted)) as i128), __xlate_py_from_json(&(p.get("id").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
             }
         }
-        __xlate_assert_true(__XlatePyVal::List((game.ai_fallbacks).iter().map(|__pyv_35| __xlate_py_from_json((__pyv_35))).collect()), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::List((game.ai_fallbacks).iter().map(|__pyv_39| __xlate_py_from_json((__pyv_39))).collect()), self.__base.long_message, None);
     }
     pub async fn test_discussion_posts_speeches_and_log(&mut self) {
         let mut game = make_ai_game(2, 7);
@@ -6884,9 +6884,9 @@ impl OrchestrationFallbackTest {
         // UNIMPLEMENTED: function `fake_call` has unannotated parameter(s): g, pid, scene (tests/test_jinrou_ai_fill.py:204:8)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_jinrou_ai_fill.py:208:8)
         let mut speeches = { let __v = ((game.game_channel).as_ref().and_then(|__v| __v.get("sent")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| __truthy(&({ let __v = (c).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__str_of(&c).contains("："))).unwrap() } else { __v } }))).map(|c| c).collect::<Vec<_>>();
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((speeches).iter().map(|__pyv_38| __xlate_py_from_json((__pyv_38))).collect())]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((speeches.iter().cloned().map(|c| __str_of(&c).contains("🤖"))).collect::<Vec<_>>()).iter().map(|__pyv_41| __XlatePyVal::Bool(*(__pyv_41))).collect())]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((game.ai_public_log).iter().map(|__pyv_44| __xlate_py_from_json((__pyv_44))).collect())]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((speeches).iter().map(|__pyv_42| __xlate_py_from_json((__pyv_42))).collect())]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((speeches.iter().cloned().map(|c| __str_of(&c).contains("🤖"))).collect::<Vec<_>>()).iter().map(|__pyv_45| __XlatePyVal::Bool(*(__pyv_45))).collect())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((game.ai_public_log).iter().map(|__pyv_48| __xlate_py_from_json((__pyv_48))).collect())]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         for pid in { let __v = (game.ai_players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(game.ai_private)), __xlate_py_from_json(&(pid))), __XlatePyVal::Str(("memo").to_string())), __XlatePyVal::Str(("メモ").to_string()), self.__base.long_message, None);
         }
@@ -6980,18 +6980,18 @@ impl SnapshotAiTest {
         let mut wolf = role_of(game, "人狼".to_string());
         crate::core::game::jinrou::ai_fill::_set_seer_action(game, seer.get("id").cloned().unwrap_or(serde_json::Value::Null), wolf.get("id").cloned().unwrap_or(serde_json::Value::Null));
         let mut state = crate::core::game::jinrou::jinrou_snapshot::build_state(game, "day_start".to_string());
-        { let __v = match &(state) { Some(__pyv_46) => __xlate_py_from_json((__pyv_46)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(state) { Some(__pyv_50) => __xlate_py_from_json((__pyv_50)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         serde_json::to_string(&state).unwrap();
         let mut ai_refs = { let __v = (((state).as_ref().expect("NoneType is not subscriptable")).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| __truthy(&(__get(&r, "ai")))).map(|r| r).collect::<Vec<_>>();
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((ai_refs).iter().map(|__pyv_49| __xlate_py_from_json((__pyv_49))).collect())]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_subscript(match &(state) { Some(__pyv_52) => __xlate_py_from_json((__pyv_52)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("ai_fill").to_string())), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((ai_refs).iter().map(|__pyv_53| __xlate_py_from_json((__pyv_53))).collect())]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_subscript(match &(state) { Some(__pyv_56) => __xlate_py_from_json((__pyv_56)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("ai_fill").to_string())), self.__base.long_message, None);
         // UNIMPLEMENTED: function `resolve` has unannotated parameter(s): ref (tests/test_jinrou_ai_fill.py:243:8)
         let mut restored = JinrouGame::new();
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::game::jinrou::jinrou_snapshot::apply_state(restored, &(serde_json::to_value(&(state)).unwrap()), resolve))), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((restored.ai_fill)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(restored.ai_players))]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(restored.ai_private)), __xlate_py_from_json(&(seer.get("id").cloned().unwrap_or(serde_json::Value::Null)))), __XlatePyVal::Str(("divine").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("result").to_string())), __XlatePyVal::Str(("黒").to_string()), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((restored.players.iter().cloned().filter(|p| __xlate_value_compare("in", &p.get("id").cloned().unwrap_or(serde_json::Value::Null), &restored.ai_players)).map(|p| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_55| __XlatePyVal::Bool(*(__pyv_55))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((restored.players.iter().cloned().filter(|p| __xlate_value_compare("in", &p.get("id").cloned().unwrap_or(serde_json::Value::Null), &restored.ai_players)).map(|p| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).collect::<Vec<_>>()).iter().map(|__pyv_59| __XlatePyVal::Bool(*(__pyv_59))).collect())]), self.__base.long_message, None);
     }
 }
 

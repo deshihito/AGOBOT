@@ -5925,9 +5925,9 @@ pub fn form_fields(form: &Value) -> Value {
         let (headers, _meta, value) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(2).cloned().unwrap_or(serde_json::Value::Null));
         let mut name = (headers).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone();
         if __xlate_value_compare("in", &serde_json::to_value(&("filename")).unwrap(), &headers) {
-            out[name] = serde_json::to_value(&((value, (headers).get("filename").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "filename"))).clone()))).unwrap();
+            { let __vk_1 = name; let __vv_2 = serde_json::to_value(&((value, (headers).get("filename").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "filename"))).clone()))).unwrap(); match &__vk_1 { serde_json::Value::String(__ks) => out[__ks.as_str()] = __vv_2, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { out[__ki as usize] = __vv_2; } else { out[__kn.to_string().as_str()] = __vv_2; }, __other => { out[__other.to_string().as_str()] = __vv_2; } } }
         } else {
-            out[name] = serde_json::to_value(&(value)).unwrap();
+            { let __vk_3 = name; let __vv_4 = serde_json::to_value(&(value)).unwrap(); match &__vk_3 { serde_json::Value::String(__ks) => out[__ks.as_str()] = __vv_4, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { out[__ki as usize] = __vv_4; } else { out[__kn.to_string().as_str()] = __vv_4; }, __other => { out[__other.to_string().as_str()] = __vv_4; } } }
         }
     }
     out
@@ -5939,7 +5939,7 @@ pub struct SarashinaTestCase {
 impl SarashinaTestCase {
     pub fn __xlate_placeholder() -> Self { Self {  } }
     pub fn setUp(&mut self) {
-        self._saved_env = ENV_NAMES.into_iter().map(|name| (name, std::env::var(&name).ok())).collect::<std::collections::HashMap<_, _>>();
+        self._saved_env = ENV_NAMES.iter().map(|name| (((*name)).clone(), std::env::var(&(*name)).ok())).collect::<std::collections::HashMap<_, _>>();
         for name in ENV_NAMES {
             { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         }
@@ -6003,29 +6003,29 @@ impl ApiKeysParsingTests {
     }
     pub fn test_order_dedupe_and_blank_exclusion(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string())), ("SARASHINA_API_KEY_2".to_string(), serde_json::Value::String(("key-b").to_string())), ("SARASHINA_API_KEY_3".to_string(), serde_json::Value::String(("").to_string())), ("SARASHINA_API_KEYS".to_string(), serde_json::Value::String(("key-c, key-a,,key-d ,key-c").to_string()))]));
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-a").to_string()), __XlatePyVal::Str(("key-b").to_string()), __XlatePyVal::Str(("key-c").to_string()), __XlatePyVal::Str(("key-d").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(match &(crate::core::general::ai::sarashina::api_key()) { Some(__pyv_4) => __XlatePyVal::Str((__pyv_4).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("key-a").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-a").to_string()), __XlatePyVal::Str(("key-b").to_string()), __XlatePyVal::Str(("key-c").to_string()), __XlatePyVal::Str(("key-d").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(crate::core::general::ai::sarashina::api_key()) { Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("key-a").to_string()), self.__base.long_message, None);
     }
     pub fn test_numbered_keys_up_to_10(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-1").to_string())), ("SARASHINA_API_KEY_2".to_string(), serde_json::Value::String(("key-2").to_string())), ("SARASHINA_API_KEY_5".to_string(), serde_json::Value::String(("key-5").to_string())), ("SARASHINA_API_KEY_9".to_string(), serde_json::Value::String(("key-9").to_string())), ("SARASHINA_API_KEY_10".to_string(), serde_json::Value::String(("key-10").to_string()))]));
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-2").to_string()), __XlatePyVal::Str(("key-5").to_string()), __XlatePyVal::Str(("key-9").to_string()), __XlatePyVal::Str(("key-10").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-1").to_string()), __XlatePyVal::Str(("key-2").to_string()), __XlatePyVal::Str(("key-5").to_string()), __XlatePyVal::Str(("key-9").to_string()), __XlatePyVal::Str(("key-10").to_string())]), self.__base.long_message, None);
     }
     pub fn test_numbered_keys_fill_after_primary_in_numeric_order(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY_10".to_string(), serde_json::Value::String(("key-10").to_string())), ("SARASHINA_API_KEY_3".to_string(), serde_json::Value::String(("key-3").to_string())), ("SARASHINA_API_KEYS".to_string(), serde_json::Value::String(("key-x").to_string()))]));
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-3").to_string()), __XlatePyVal::Str(("key-10").to_string()), __XlatePyVal::Str(("key-x").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(match &(crate::core::general::ai::sarashina::api_key()) { Some(__pyv_10) => __XlatePyVal::Str((__pyv_10).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("key-3").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-3").to_string()), __XlatePyVal::Str(("key-10").to_string()), __XlatePyVal::Str(("key-x").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(crate::core::general::ai::sarashina::api_key()) { Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("key-3").to_string()), self.__base.long_message, None);
     }
     pub fn test_no_keys(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        { let __v = match &(crate::core::general::ai::sarashina::api_key()) { Some(__pyv_14) => __XlatePyVal::Str((__pyv_14).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        { let __v = match &(crate::core::general::ai::sarashina::api_key()) { Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_keys_env_only(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEYS".to_string(), serde_json::Value::String(("key-x,key-y").to_string()))]));
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-x").to_string()), __XlatePyVal::Str(("key-y").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(match &(crate::core::general::ai::sarashina::api_key()) { Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("key-x").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::sarashina::api_keys()).iter().map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("key-x").to_string()), __XlatePyVal::Str(("key-y").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(crate::core::general::ai::sarashina::api_key()) { Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("key-x").to_string()), self.__base.long_message, None);
     }
     pub fn setUp(&mut self) {
-        self._saved_env = Some(serde_json::to_value(&(ENV_NAMES.into_iter().map(|name| (name, std::env::var(&name).ok())).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        self._saved_env = Some(serde_json::to_value(&(ENV_NAMES.iter().map(|name| (((*name)).clone(), std::env::var(&(*name)).ok())).collect::<std::collections::HashMap<_, _>>())).unwrap());
         for name in ENV_NAMES {
             { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         }
@@ -6121,7 +6121,7 @@ impl TranscribeTests {
         let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&("  こんにちは  ")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:168:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((http.requests).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((http.requests).iter().map(|__pyv_25| __xlate_py_from_json((__pyv_25))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut req = __xlate_index(&(http.requests), 0 as i64);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(req)), __XlatePyVal::Str(("url").to_string())), __XlatePyVal::Str(("https://api.sarashina.ai/v1/audio/transcriptions").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(req)), __XlatePyVal::Str(("headers").to_string())), __XlatePyVal::Str(("Authorization").to_string())), __XlatePyVal::Str(("Bearer key-a").to_string()), self.__base.long_message, None);
@@ -6147,31 +6147,31 @@ impl TranscribeTests {
         let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(429, (), serde_json::Value::Object(vec![(("Retry-After").to_string(), serde_json::to_value(&("120")).unwrap())].into_iter().collect()), Vec::<u8>::new()))).unwrap(), serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&("認識できました")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:202:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((http.auths()).iter().map(|__pyv_23| __xlate_py_from_json((__pyv_23))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-a").to_string()), __XlatePyVal::Str(("Bearer key-b").to_string())]), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("key-a").to_string()), __XlatePyVal::Dict((crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap().clone()).iter().map(|(__pyk_26, __pyv_27)| (__XlatePyVal::Str((__pyk_26).to_string()), __XlatePyVal::Float(*(__pyv_27)))).collect()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("key-b").to_string()), __XlatePyVal::Dict((crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap().clone()).iter().map(|(__pyk_30, __pyv_31)| (__XlatePyVal::Str((__pyk_30).to_string()), __XlatePyVal::Float(*(__pyv_31)))).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((http.auths()).iter().map(|__pyv_27| __xlate_py_from_json((__pyv_27))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-a").to_string()), __XlatePyVal::Str(("Bearer key-b").to_string())]), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("key-a").to_string()), __XlatePyVal::Dict((crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap().clone()).iter().map(|(__pyk_30, __pyv_31)| (__XlatePyVal::Str((__pyk_30).to_string()), __XlatePyVal::Float(*(__pyv_31)))).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("key-b").to_string()), __XlatePyVal::Dict((crate::core::general::ai::sarashina::__global__key_cooldown_until().lock().unwrap().clone()).iter().map(|(__pyk_34, __pyv_35)| (__XlatePyVal::Str((__pyk_34).to_string()), __XlatePyVal::Float(*(__pyv_35)))).collect()), self.__base.long_message, None);
     }
     pub async fn test_non_429_does_not_fall_back(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string())), ("SARASHINA_API_KEY_2".to_string(), serde_json::Value::String(("key-b").to_string()))]));
         let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(403, (), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:212:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((http.requests).iter().map(|__pyv_34| __xlate_py_from_json((__pyv_34))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((http.requests).iter().map(|__pyv_38| __xlate_py_from_json((__pyv_38))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_all_keys_429_raises_last_429(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string())), ("SARASHINA_API_KEY_5".to_string(), serde_json::Value::String(("key-e").to_string()))]));
         let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(429, (), (), Vec::<u8>::new()))).unwrap(), serde_json::to_value(&(FakeResponse::new(429, (), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:221:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((http.auths()).iter().map(|__pyv_36| __xlate_py_from_json((__pyv_36))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-a").to_string()), __XlatePyVal::Str(("Bearer key-e").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((http.auths()).iter().map(|__pyv_40| __xlate_py_from_json((__pyv_40))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-a").to_string()), __XlatePyVal::Str(("Bearer key-e").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_no_key_raises_runtime_error(&mut self) {
         let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:229:8)
-        __xlate_assert_eq(__XlatePyVal::List((http.requests).iter().map(|__pyv_38| __xlate_py_from_json((__pyv_38))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((http.requests).iter().map(|__pyv_42| __xlate_py_from_json((__pyv_42))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn setUp(&mut self) {
-        self._saved_env = Some(serde_json::to_value(&(ENV_NAMES.into_iter().map(|name| (name, std::env::var(&name).ok())).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        self._saved_env = Some(serde_json::to_value(&(ENV_NAMES.iter().map(|name| (((*name)).clone(), std::env::var(&(*name)).ok())).collect::<std::collections::HashMap<_, _>>())).unwrap());
         for name in ENV_NAMES {
             { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         }
@@ -6272,29 +6272,29 @@ impl SynthesizeTests {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
         let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, (), (), vec![119u8, 97u8, 118u8]))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:256:8)
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((http.requests).iter().map(|__pyv_43| __xlate_py_from_json((__pyv_43))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("json").to_string())), __XlatePyVal::Str(("speed").to_string())), __XlatePyVal::Float((1.5)), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((http.requests).iter().map(|__pyv_47| __xlate_py_from_json((__pyv_47))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("json").to_string())), __XlatePyVal::Str(("speed").to_string())), __XlatePyVal::Float((1.5)), self.__base.long_message, None);
     }
     pub async fn test_invalid_voice_rejected_before_request(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
         let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:263:8)
-        __xlate_assert_eq(__XlatePyVal::List((http.requests).iter().map(|__pyv_45| __xlate_py_from_json((__pyv_45))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((http.requests).iter().map(|__pyv_49| __xlate_py_from_json((__pyv_49))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_too_long_text_rejected_before_request(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
         let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:271:8)
-        __xlate_assert_eq(__XlatePyVal::List((http.requests).iter().map(|__pyv_47| __xlate_py_from_json((__pyv_47))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((http.requests).iter().map(|__pyv_51| __xlate_py_from_json((__pyv_51))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_429_falls_back_to_second_key(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string())), ("SARASHINA_API_KEY_10".to_string(), serde_json::Value::String(("key-j").to_string()))]));
         let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(429, (), (), Vec::<u8>::new()))).unwrap(), serde_json::to_value(&(FakeResponse::new(200, (), (), vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8]))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:279:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((http.auths()).iter().map(|__pyv_49| __xlate_py_from_json((__pyv_49))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-a").to_string()), __XlatePyVal::Str(("Bearer key-j").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((http.auths()).iter().map(|__pyv_53| __xlate_py_from_json((__pyv_53))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-a").to_string()), __XlatePyVal::Str(("Bearer key-j").to_string())]), self.__base.long_message, None);
     }
     pub fn setUp(&mut self) {
-        self._saved_env = Some(serde_json::to_value(&(ENV_NAMES.into_iter().map(|name| (name, std::env::var(&name).ok())).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        self._saved_env = Some(serde_json::to_value(&(ENV_NAMES.iter().map(|name| (((*name)).clone(), std::env::var(&(*name)).ok())).collect::<std::collections::HashMap<_, _>>())).unwrap());
         for name in ENV_NAMES {
             { let __k = name.to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         }
@@ -6349,10 +6349,10 @@ impl VoiceCatalogTests {
         __errs
     }
     pub fn test_57_voices_and_default(&mut self) {
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::ai::sarashina::__data_VOICES()).iter().map(|__pyv_52| __XlatePyVal::Str((__pyv_52).to_string())).collect())]), __XlatePyVal::Int(((57)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_set_of(__XlatePyVal::List((crate::core::general::ai::sarashina::__data_VOICES()).iter().map(|__pyv_56| __XlatePyVal::Str((__pyv_56).to_string())).collect()))]), __XlatePyVal::Int(((57)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::ai::sarashina::__data_VOICES()).iter().map(|__pyv_56| __XlatePyVal::Str((__pyv_56).to_string())).collect())]), __XlatePyVal::Int(((57)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_set_of(__XlatePyVal::List((crate::core::general::ai::sarashina::__data_VOICES()).iter().map(|__pyv_60| __XlatePyVal::Str((__pyv_60).to_string())).collect()))]), __XlatePyVal::Int(((57)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::ai::sarashina::__data_DEFAULT_VOICE()).to_string()), __XlatePyVal::Str(("aiku").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((crate::core::general::ai::sarashina::__data_VOICES()).iter().map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((crate::core::general::ai::sarashina::__data_DEFAULT_VOICE()).to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((crate::core::general::ai::sarashina::__data_VOICES()).iter().map(|__pyv_63| __XlatePyVal::Str((__pyv_63).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str((crate::core::general::ai::sarashina::__data_DEFAULT_VOICE()).to_string()), self.__base.long_message, None);
     }
 }
 

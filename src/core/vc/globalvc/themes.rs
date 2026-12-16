@@ -921,9 +921,9 @@ pub fn pool_for(lang: Option<String>) -> Vec<String> {
 }
 
 pub fn theme_day(mut now: Option<__XlateDatetime>) -> __XlateDate {
-    now = ((now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(__data_JST()));
-    if now.tzinfo.is_none() {
-        now = now.replace();
+    now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(__data_JST())) } });
+    if now.clone().unwrap().tzinfo.is_none() {
+        now = Some({ let __obj = now.clone().unwrap(); let __xlate_kw_tzinfo = Some(__data_JST()); __XlateDatetime::new(__obj.date.year, __obj.date.month, __obj.date.day, __obj.hour, __obj.minute, __obj.second, __obj.microsecond, __xlate_kw_tzinfo) });
     }
     now.astimezone(__data_JST()).date()
 }

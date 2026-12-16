@@ -1079,7 +1079,7 @@ pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Ve
 
 // UNIMPLEMENTED: function `_tint` has unannotated parameter(s): color (core/leaderboard_image.py:185:0)
 
-// UNIMPLEMENTED: function `_card_rect` has unannotated parameter(s): box, fill, border (core/leaderboard_image.py:190:0)
+// UNIMPLEMENTED: function `_card_rect` has unannotated parameter(s): box, border (core/leaderboard_image.py:190:0)
 
 pub fn _medal(draw: __XlateImageDraw, cx: i64, cy: i64, r: i64, rank: i64) {
     let mut color = MEDAL_FILLS.iter().find(|(__k, _)| *__k == rank).map(|(_, __v)| *__v);

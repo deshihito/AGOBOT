@@ -7303,7 +7303,7 @@ impl BankrollPayoutTest {
     pub fn test_credit_failure_refunds_bankroll(&mut self) {
         let __td_17 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_17.name();
-        let mut wallet = _CreditFailWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()));
+        let mut wallet = _CreditFailWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut economy = _economy(tmp, 20000, 0);
         let mut rng = _ScriptedRandom::new((), (), (), vec![7]);
         let (mut cog, mut _store) = _cog(tmp, wallet, economy, rng, ());

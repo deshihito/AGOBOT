@@ -4787,7 +4787,7 @@ pub fn make_game(n: i64) -> crate::core::game::jinrou::game::JinrouGame {
     game.players = { let __src: Vec<__XlateNamespace> = ((1..n + 1).collect::<Vec<i64>>().iter().map(|i| member((*i), ())).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
     game.alive_players = game.players.iter().cloned().collect::<Vec<_>>();
     game.roles = (1..n + 1).collect::<Vec<i64>>().iter().map(|i| ((*i), "一般通過あごむに")).collect::<std::collections::HashMap<_, _>>();
-    game.roles[1] = serde_json::to_value(&("人狼")).unwrap();
+    game.roles[(1) as usize] = serde_json::to_value(&("人狼")).unwrap();
     game.host_id = Some(serde_json::to_value(&(1)).unwrap());
     game.day_count = 2;
     game

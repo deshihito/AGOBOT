@@ -7726,7 +7726,7 @@ impl ShortcutTest {
     pub async fn test_game_detail_back_keeps_components_v2_wrapper(&mut self) {
         let mut panel = GameDetailView::new((), "othello", false, (), ());
         let mut wrapper = as_panel_v2(panel);
-        let mut back = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut back = { let mut __next = None; '__xlate_gen_10: { for row in __xlate_index(&(wrapper.clone().get_children()), 0 as i64).children.into_iter() { for item in getattr(row, "children", vec![]).iter() { if { let _ = &(*item); () } == "戻る" { __next = Some(((*item)).clone()); break '__xlate_gen_10; }}} } __next }.unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
         (back.callback(interaction)).await;
         let mut next_view = (interaction.get_attr("response").get("edit_message").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone();
@@ -7737,25 +7737,25 @@ impl ShortcutTest {
         for index in 0..crate::core::general::shortcut_settings::MAX_SHORTCUTS {
             (crate::core::general::shortcut_settings::add(store, 1, 2, format!("t{}", index), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())), { None })).await;
         }
-        let __ut_res_10 = __xlate_catch_future(async {
+        let __ut_res_11 = __xlate_catch_future(async {
             (crate::core::general::shortcut_settings::add(store, 1, 2, "overflow".to_string(), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())), { None })).await;
         }).await;
-        let _ = __xlate_check_raises(__ut_res_10, "ValueError", "ValueError", None, self.__base.long_message, None);
-        let __ut_res_11 = __xlate_catch_future(async {
+        let _ = __xlate_check_raises(__ut_res_11, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let __ut_res_12 = __xlate_catch_future(async {
             (crate::core::general::shortcut_settings::add(store, 1, 2, "t1".to_string(), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())), { None })).await;
         }).await;
-        let _ = __xlate_check_raises(__ut_res_11, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_12, "ValueError", "ValueError", None, self.__base.long_message, None);
         let mut rows = crate::core::general::shortcut_settings::for_user(store, 1, 2);
         __xlate_assert_true(__XlatePyVal::Bool(((crate::core::general::shortcut_settings::remove(store, 1, 2, __str_of(&((__xlate_index(&(rows), 0 as i64)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())))).await)), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::shortcut_settings::for_user(store, 1, 2)).iter().map(|__pyv_14| __xlate_py_from_json((__pyv_14))).collect())]), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::shortcut_settings::for_user(store, 1, 2)).iter().map(|__pyv_15| __xlate_py_from_json((__pyv_15))).collect())]), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
     }
     pub async fn test_matching_can_be_restricted_to_shortcut_owner(&mut self) {
         let mut store = MemoryStore::new();
         (crate::core::general::shortcut_settings::add(store, 1, 10, "hello".to_string(), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())), { None })).await;
         (crate::core::general::shortcut_settings::add(store, 1, 20, "hello".to_string(), &(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())), { None })).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::shortcut_settings::matching(store, 1, "hello".to_string(), { None })).iter().map(|__pyv_17| __xlate_py_from_json((__pyv_17))).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::shortcut_settings::matching(store, 1, "hello".to_string(), Some(10)).iter().map(|x| ((*x)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_19| __xlate_py_from_json((__pyv_19))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((10)) as i128)]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::shortcut_settings::matching(store, 1, "hello".to_string(), Some(99))).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::general::shortcut_settings::matching(store, 1, "hello".to_string(), { None })).iter().map(|__pyv_18| __xlate_py_from_json((__pyv_18))).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::shortcut_settings::matching(store, 1, "hello".to_string(), Some(10)).iter().map(|x| ((*x)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_20| __xlate_py_from_json((__pyv_20))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((10)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::shortcut_settings::matching(store, 1, "hello".to_string(), Some(99))).iter().map(|__pyv_22| __xlate_py_from_json((__pyv_22))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_message_shortcut_does_not_trigger_for_another_user(&mut self) {
         let mut store = MemoryStore::new();

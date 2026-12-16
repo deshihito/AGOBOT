@@ -1546,9 +1546,9 @@ pub const KIND_MARK: &[(&str, &str)] = &[("red", "🔴"), ("blue", "🔵"), ("ne
 // UNIMPLEMENTED: function `status_text` has unannotated parameter(s): session (core/game/codenames/cog.py:34:0)
 
 pub fn board_png(game: crate::core::game::codenames::codenames::CodenamesGame, key_view: bool) -> Vec<u8> {
-    let mut cells: Vec<(Option<Value>, bool)> = Vec::new();
+    let mut cells: Vec<(Option<String>, bool)> = Vec::new();
     if key_view {
-        cells = { let __src: Vec<(Value, bool)> = (codenames_key_cells(game.key, game.revealed)); __src.into_iter().map(|__x| { let __t = (__x); (Some(__t.0), __t.1) }).collect::<Vec<(Option<Value>, bool)>>() };
+        cells = { let __src: Vec<(String, bool)> = (codenames_key_cells(game.key, game.revealed)); __src.into_iter().map(|__x| { let __t = (__x); (Some(__t.0), __t.1) }).collect::<Vec<(Option<String>, bool)>>() };
     } else {
         cells = codenames_public_cells(game.key, game.revealed);
     }

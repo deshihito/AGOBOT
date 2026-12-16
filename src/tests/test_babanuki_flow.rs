@@ -6898,16 +6898,16 @@ impl BabanukiFlowTest {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
     }
     pub fn assert_no_emoji(&mut self) {
-        let mut bad = self.channel.texts().into_iter().filter(|t| (__data_EMOJI().search(&t)).as_ref().is_some_and(|__x| true)).map(|t| t).collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        let mut bad = self.channel.texts().iter().filter(|t| (__data_EMOJI().search(&(**t))).as_ref().is_some_and(|__x| true)).map(|t| ((*t)).clone()).collect::<Vec<_>>();
+        __xlate_assert_eq(__XlatePyVal::List((bad).iter().map(|__pyv_45| __XlatePyVal::Str((__pyv_45).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_two_players_by_buttons(&mut self) {
         let mut before = __get_or(&crate::core::game::hub::party_ranking::shared().memory, (55, "babanuki".to_string()), serde_json::Value::Object(vec![].into_iter().collect()));
         before = serde_json::to_value(&(before)).unwrap_or(serde_json::Value::Null);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_babanuki_flow.py:91:8)
         let mut texts = self.channel.texts();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("ババ抜き 終了").to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ジョーカー").to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         let mut after = __get_or(&crate::core::game::hub::party_ranking::shared().memory, (55, "babanuki".to_string()), serde_json::Value::Object(vec![].into_iter().collect()));
         __xlate_assert_eq(__xlate_py_builtin("sum", vec![__xlate_py_method(__xlate_py_from_json(&(after)), "values", vec![])]), __xlate_py_binop("+", __xlate_py_builtin("sum", vec![__xlate_py_method(__xlate_py_from_json(&(before)), "values", vec![])]), __XlatePyVal::Int(((1)) as i128)), self.__base.long_message, None);
         self.assert_no_emoji();
@@ -6920,16 +6920,16 @@ impl BabanukiFlowTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_babanuki_flow.py:134:8)
         { let __v = &(calls); if __v.is_empty() { __xlate_assert_fail(self.__base.long_message, "[] is not true".to_string(), None); } };
         let mut texts = self.channel.texts();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"放置したため"))).collect::<Vec<_>>()).iter().map(|__pyv_48| __XlatePyVal::Bool(*(__pyv_48))).collect())]), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("放置したため"))).collect::<Vec<_>>()).iter().map(|__pyv_56| __XlatePyVal::Bool(*(__pyv_56))).collect())]), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("Bot").to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         self.assert_no_emoji();
         __xlate_assert_eq(__xlate_py_dict_of(__xlate_py_method(__xlate_py_from_json(&(crate::core::game::hub::party_ranking::shared().memory)), "get", vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((55)) as i128), __XlatePyVal::Str(("babanuki").to_string())]), __XlatePyVal::Dict(vec![])])), __xlate_py_from_json(&(before)), self.__base.long_message, None);
     }
     pub async fn test_autoplay_off_draws_randomly(&mut self) {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_babanuki_flow.py:145:8)
         let mut texts = self.channel.texts();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"ランダムに"))).collect::<Vec<_>>()).iter().map(|__pyv_51| __XlatePyVal::Bool(*(__pyv_51))).collect())]), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("ランダムに"))).collect::<Vec<_>>()).iter().map(|__pyv_62| __XlatePyVal::Bool(*(__pyv_62))).collect())]), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ババ抜き 終了").to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         self.assert_no_emoji();
     }
     pub async fn test_duplicate_recruit_refused(&mut self) {

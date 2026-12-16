@@ -21,6 +21,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2280,6 +2282,11 @@ pub fn __data_EVENT_TYPE_CHOICES() -> &'static Vec<__XlateChoice> {
 
 pub const SERVICE_LABELS: &[(&str, &str)] = &[("bump", "bump"), ("up", "up"), ("vote", "鯖ちゃんねる"), ("takasumi", "TakasumiBOT"), ("dicoall", "Dicoall"), ("dcafe", "Discord Cafe"), ("sharkbot", "SharkBot"), ("dsio", "DiscordServers.io"), ("discom", "DISCOM")];
 
+pub fn __data_RTA_SERVICE_TYPES() -> &'static Vec<Value> {
+    static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| (SERVICE_LABELS).iter().cloned().collect::<Vec<_>>())
+}
+
 pub fn __data_LEADERBOARD_SCOPE_CHOICES() -> &'static Vec<__XlateChoice> {
     static DATA: std::sync::OnceLock<Vec<__XlateChoice>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| vec![__XlateChoice::new("自分のベスト".to_string(), serde_json::to_value(&("me")).unwrap()), __XlateChoice::new("このサーバー".to_string(), serde_json::to_value(&("local")).unwrap()), __XlateChoice::new("全サーバー".to_string(), serde_json::to_value(&("global")).unwrap())])
@@ -2288,7 +2295,6 @@ pub fn __data_LEADERBOARD_SCOPE_CHOICES() -> &'static Vec<__XlateChoice> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut RTA_SERVICE_TYPES = (SERVICE_LABELS).iter().cloned().collect::<Vec<_>>();
         let mut ALLOWED_CHANNEL_TYPES = std::collections::HashSet::from([0i64, 5i64, 11i64, 12i64, 10i64]);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

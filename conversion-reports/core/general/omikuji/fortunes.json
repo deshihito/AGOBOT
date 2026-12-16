@@ -2,22 +2,10 @@
   "source": "core/general/omikuji/fortunes.py",
   "from": "python",
   "to": "rust",
-  "total": 1102,
-  "full": 1068,
-  "partial": 31,
+  "total": 1137,
+  "full": 1104,
+  "partial": 32,
   "unsupported": [
-    {
-      "src": "core/general/omikuji/fortunes.py:364:15",
-      "node": "Call",
-      "rule": null,
-      "reason": "keyword arguments are not supported"
-    },
-    {
-      "src": "core/general/omikuji/fortunes.py:364:15",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `cls` (no rule; not defined in this module)"
-    },
     {
       "src": "core/general/omikuji/fortunes.py:417:11",
       "node": "Call",
@@ -193,6 +181,12 @@
       "node": "ListComp",
       "rule": "py-listcomp",
       "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/general/omikuji/fortunes.py:369:18",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
     },
     {
       "src": "core/general/omikuji/fortunes.py:374:0",

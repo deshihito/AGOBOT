@@ -2,9 +2,9 @@
   "source": "core/game/poker/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 937,
-  "full": 817,
-  "partial": 79,
+  "total": 952,
+  "full": 829,
+  "partial": 83,
   "unsupported": [
     {
       "src": "core/game/poker/cog.py:41:0",
@@ -161,12 +161,6 @@
       "node": "Class",
       "rule": "py-class-data",
       "reason": "inheritance from GamePanelView is not supported in v1"
-    },
-    {
-      "src": "core/game/poker/cog.py:558:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `_round_signature` cannot be determined uniquely from its return statements"
     },
     {
       "src": "core/game/poker/cog.py:572:4",
@@ -529,6 +523,24 @@
       "node": "Call",
       "rule": "py-builtin-set",
       "reason": "set lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/game/poker/cog.py:558:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_round_signature` inferred from same-module call sites/defaults: r: BettingRound"
+    },
+    {
+      "src": "core/game/poker/cog.py:558:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_round_signature` inferred as `(Option<Value>, Option<Value>, i64, Vec<(String, Value)>)`"
+    },
+    {
+      "src": "core/game/poker/cog.py:560:12",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
     },
     {
       "src": "core/game/poker/cog.py:585:4",

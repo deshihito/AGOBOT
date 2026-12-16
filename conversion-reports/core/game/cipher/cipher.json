@@ -2,9 +2,9 @@
   "source": "core/game/cipher/cipher.py",
   "from": "python",
   "to": "rust",
-  "total": 673,
-  "full": 649,
-  "partial": 20,
+  "total": 713,
+  "full": 688,
+  "partial": 22,
   "unsupported": [
     {
       "src": "core/game/cipher/cipher.py:54:47",
@@ -23,12 +23,6 @@
       "node": "Function",
       "rule": "py-class-data",
       "reason": "method `submit_intercept` has unannotated parameter `code`"
-    },
-    {
-      "src": "core/game/cipher/cipher.py:124:4",
-      "node": "Function",
-      "rule": "py-class-data",
-      "reason": "method `submit_decode` has unannotated parameter `code`"
     }
   ],
   "partial_notes": [
@@ -109,6 +103,18 @@
       "node": "ListComp",
       "rule": "py-listcomp",
       "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/cipher/cipher.py:124:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `submit_decode` inferred from same-module call sites/defaults: code: Option<Value>"
+    },
+    {
+      "src": "core/game/cipher/cipher.py:129:15",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
     },
     {
       "src": "core/game/cipher/cipher.py:148:8",

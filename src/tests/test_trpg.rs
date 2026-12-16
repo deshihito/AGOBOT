@@ -7164,9 +7164,9 @@ impl SessionTest {
         session.apply_deltas(vec![serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("mental")).unwrap()), (("user_id").to_string(), serde_json::to_value(&(111)).unwrap()), (("amount").to_string(), serde_json::to_value(&(-5)).unwrap())].into_iter().collect())]);
         let mut data = session.to_dict();
         let mut restored = crate::core::game::trpg::session::TrpgSession::from_dict(&(data), &(get_pack("modern_horror".to_string())));
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match &(restored.thread_id) { Some(__pyv_68) => __XlatePyVal::Int((*(__pyv_68)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((555)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(restored.character_of(111)) { Some(__pyv_71) => __xlate_py_from_json((__pyv_71)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("mental").to_string())), __xlate_py_subscript(match &(session.character_of(111)) { Some(__pyv_74) => __xlate_py_from_json((__pyv_74)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("mental").to_string())), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((restored.player_ids()).iter().map(|__pyv_76| __XlatePyVal::Int((*(__pyv_76)) as i128)).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((111)) as i128), __XlatePyVal::Int(((222)) as i128)]), self.__base.long_message, None);
     }
 }
 
@@ -7200,10 +7200,10 @@ impl GmParseTest {
         __errs
     }
     pub fn test_parse_plain_and_fenced(&mut self) {
-        __xlate_assert_eq(match &(crate::core::game::trpg::gm::parse_gm_json(Some(("{\"narration\": \"x\"}").to_string()))) { Some(__pyv_68) => __xlate_py_from_json((__pyv_68)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("narration").to_string()), __XlatePyVal::Str(("x").to_string()))]), self.__base.long_message, None);
-        __xlate_assert_eq(match &(crate::core::game::trpg::gm::parse_gm_json(Some(("前置き\n```json\n{\"a\": 1}\n```").to_string()))) { Some(__pyv_70) => __xlate_py_from_json((__pyv_70)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        { let __v = match &(crate::core::game::trpg::gm::parse_gm_json(Some(("json ではない").to_string()))) { Some(__pyv_72) => __xlate_py_from_json((__pyv_72)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        { let __v = match &(crate::core::game::trpg::gm::parse_gm_json({ None })) { Some(__pyv_74) => __xlate_py_from_json((__pyv_74)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __xlate_assert_eq(match &(crate::core::game::trpg::gm::parse_gm_json(Some(("{\"narration\": \"x\"}").to_string()))) { Some(__pyv_78) => __xlate_py_from_json((__pyv_78)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("narration").to_string()), __XlatePyVal::Str(("x").to_string()))]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(crate::core::game::trpg::gm::parse_gm_json(Some(("前置き\n```json\n{\"a\": 1}\n```").to_string()))) { Some(__pyv_80) => __xlate_py_from_json((__pyv_80)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
+        { let __v = match &(crate::core::game::trpg::gm::parse_gm_json(Some(("json ではない").to_string()))) { Some(__pyv_82) => __xlate_py_from_json((__pyv_82)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(crate::core::game::trpg::gm::parse_gm_json({ None })) { Some(__pyv_84) => __xlate_py_from_json((__pyv_84)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_fallback_resolution_shape(&mut self) {
         let mut session = _session("modern_mystery".to_string());
@@ -7258,22 +7258,22 @@ impl StoreTest {
     pub fn test_roundtrip(&mut self) {
         // import tempfile (mapped)
         // import pathlib (mapped)
-        let __td_75 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_75.name();
+        let __td_85 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_85.name();
         let mut store = CharacterStore::new(serde_json::to_value(&(std::path::PathBuf::from(tmp).join("chars.json"))).unwrap());
         let mut pack = get_pack("modern_mystery".to_string());
         let mut character = crate::core::game::trpg::system::create_character("A".to_string(), "探偵".to_string(), "".to_string(), &(pack), Vec::new(), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()));
         store.put(111, &(character));
         let mut reloaded = CharacterStore::new(serde_json::to_value(&(std::path::PathBuf::from(tmp).join("chars.json"))).unwrap());
-        __xlate_assert_eq(__xlate_py_subscript(match &(reloaded.get(111, "modern_mystery".to_string())) { Some(__pyv_78) => __xlate_py_from_json((__pyv_78)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("name").to_string())), __XlatePyVal::Str(("A").to_string()), self.__base.long_message, None);
-        { let __v = match &(reloaded.get(111, "fantasy".to_string())) { Some(__pyv_80) => __xlate_py_from_json((__pyv_80)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __td_75.exit();
+        __xlate_assert_eq(__xlate_py_subscript(match &(reloaded.get(111, "modern_mystery".to_string())) { Some(__pyv_88) => __xlate_py_from_json((__pyv_88)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("name").to_string())), __XlatePyVal::Str(("A").to_string()), self.__base.long_message, None);
+        { let __v = match &(reloaded.get(111, "fantasy".to_string())) { Some(__pyv_90) => __xlate_py_from_json((__pyv_90)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __td_85.exit();
     }
     pub fn test_delete_roundtrip(&mut self) {
         // import tempfile (mapped)
         // import pathlib (mapped)
-        let __td_81 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_81.name();
+        let __td_91 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_91.name();
         let mut path = std::path::PathBuf::from(tmp).join("chars.json");
         let mut store = CharacterStore::new(serde_json::to_value(&(path)).unwrap());
         let mut pack = get_pack("modern_mystery".to_string());
@@ -7281,10 +7281,10 @@ impl StoreTest {
         __xlate_assert_false(__XlatePyVal::Bool((store.delete(111, "modern_mystery".to_string()))), self.__base.long_message, None);
         store.put(111, &(character));
         __xlate_assert_true(__XlatePyVal::Bool((store.delete(111, "modern_mystery".to_string()))), self.__base.long_message, None);
-        { let __v = match &(store.get(111, "modern_mystery".to_string())) { Some(__pyv_83) => __xlate_py_from_json((__pyv_83)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(store.get(111, "modern_mystery".to_string())) { Some(__pyv_93) => __xlate_py_from_json((__pyv_93)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_false(__XlatePyVal::Bool((store.delete(111, "modern_mystery".to_string()))), self.__base.long_message, None);
-        { let __v = match &(CharacterStore::new(serde_json::to_value(&(path)).unwrap()).get(111, "modern_mystery".to_string())) { Some(__pyv_85) => __xlate_py_from_json((__pyv_85)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __td_81.exit();
+        { let __v = match &(CharacterStore::new(serde_json::to_value(&(path)).unwrap()).get(111, "modern_mystery".to_string())) { Some(__pyv_95) => __xlate_py_from_json((__pyv_95)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __td_91.exit();
     }
 }
 
