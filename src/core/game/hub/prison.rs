@@ -2045,7 +2045,7 @@ pub fn shared_store() -> PrisonStore {
 }
 
 pub fn format_remaining(mut seconds: f64) -> String {
-    seconds = (0.0).max(((seconds) as f64));
+    seconds = f64::max(((0.0) as f64), ((((seconds) as f64)) as f64));
     if seconds < 60.0 {
         return "1分未満".to_string();
     }

@@ -5784,7 +5784,7 @@ impl AllStatsEmbedTests {
         let mut sent = vec![];
         let mut ctx = __XlateNamespace::new(vec![("typing".to_string(), serde_json::Value::Null), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("display_avatar".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("url".to_string(), serde_json::to_value(&("https://example.com/a.png")).unwrap())]))).unwrap())]))).unwrap()), ("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         (cog.all_stats.callback(cog, ctx)).await;
-        __xlate_index(&(sent), 0 as i64)[(1) as usize]["embed"]
+        __xlate_index(&(sent), 0 as i64)[((1) as i64) as usize]["embed"]
     }
     pub async fn test_many_cogs_fields_within_limit_and_remainder_shown(&mut self) {
         let mut embed = (self._run_all_stats((0..120).collect::<Vec<i64>>().iter().map(|i| format!("cog_{}", __xlate_pyformat_i64((*i), "03d"))).collect::<Vec<_>>())).await;
@@ -5857,7 +5857,7 @@ impl GgrksTests {
         let mut sent = vec![];
         let mut ctx = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         (cog.ggrks.callback(cog, ctx)).await;
-        let mut embed = __xlate_index(&(sent), 0 as i64)[(1) as usize]["embed"];
+        let mut embed = __xlate_index(&(sent), 0 as i64)[((1) as i64) as usize]["embed"];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }

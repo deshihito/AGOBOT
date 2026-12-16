@@ -4109,6 +4109,11 @@ pub const MAX_PLAYERS: i64 = 8;
 
 pub const TOPICS: &[(&str, &[&str])] = &[("食べ物", &["りんご", "すし"]), ("動物", &["ねこ", "いぬ"]), ("国・都市", &["いたりあ", "ぱり"]), ("スポーツ", &["さっかー", "てにす"]), ("乗り物", &["くるま", "でんしゃ"]), ("職業", &["いしゃ", "けいさつ"]), ("植物", &["さくら", "ひまわり"]), ("学校にあるもの", &["ちょーく", "つくえ"]), ("家にあるもの", &["てれび", "れいぞうこ"]), ("色", &["あか", "みどり"])];
 
+pub fn __global_VOWELS() -> &'static std::sync::Mutex<Value> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(serde_json::Value::Object(vec![].into_iter().collect())))
+}
+
 pub fn to_hiragana(text: String) -> String {
     (text.chars().map(|__c| __c.to_string()).map(|c| if { let __cmp_0 = c; ("ァ" <= __cmp_0.as_str()) && (__cmp_0.as_str() <= "ヶ") } { __xlate_chr(__xlate_ord(&c) - 96) } else { c })).collect::<Vec<_>>().join("")
 }
@@ -4122,8 +4127,8 @@ pub fn normalize(text: String) -> String {
     let mut out = vec![];
     for c in to_hiragana({ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string()).translate(SMALL) {
         if c == "ー" {
-            if { let __v = (out).clone(); if !(__v).is_empty() { VOWELS.get(&__xlate_index(&(out), -1 as i64)).is_some() } else { __v } } {
-                out.push((VOWELS).get(((__xlate_index(&(out), -1 as i64))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
+            if { let __v = (out).clone(); if !(__v).is_empty() { __global_VOWELS().lock().unwrap().clone().get(&__xlate_index(&(out), -1 as i64)).is_some() } else { __v } } {
+                out.push((__global_VOWELS().lock().unwrap().clone()).get(((__xlate_index(&(out), -1 as i64))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
             } else if !(out).is_empty() {
                 out.push(__xlate_index(&(out), -1 as i64));
             }
@@ -4222,13 +4227,15 @@ pub fn topic_verdict(ok_votes: i64, ng_votes: i64) -> bool {
 
 pub struct JoinView {
     pub __base: LobbyView,
+    pub cog: OdaiShiritori,
+    pub game: ShiritoriGame,
 }
 impl JoinView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: LobbyView::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: LobbyView::__xlate_placeholder(), cog: OdaiShiritori::__xlate_placeholder(), game: ShiritoriGame::__xlate_placeholder() } }
     pub fn new(cog: OdaiShiritori, game: ShiritoriGame) -> Self {
         let mut __this = Self::__xlate_placeholder();
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/shiritori/cog.py:175:8)
-        // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/shiritori/cog.py:175:8)
+        __this.cog = cog.clone();
+        __this.game = game.clone();
         let mut host = (__get(&game.players, game.host_id)).clone();
         __this.__base = LobbyView::new(("お題しりとり 参加者募集").to_string(), host, MIN_PLAYERS, MAX_PLAYERS, format!("{} さんが募集中です。\n{}", __str_of(&if __truthy(&(host)) { host.get("mention").cloned().unwrap_or(serde_json::Value::Null) } else { serde_json::Value::String(("").to_string()) }), recruit_join_prompt(RECRUIT_SECONDS)), Some(((RECRUIT_SECONDS + 30) as f64)), (), { None });
         __this
@@ -4250,17 +4257,19 @@ impl JoinView {
 #[derive(Clone)]
 pub struct VoteView {
     pub __base: GamePanelView,
+    pub game: ShiritoriGame,
+    pub answerer: i64,
     pub votes: Value,
     pub vote_ok: __XlateButton,
     pub vote_ng: __XlateButton,
 }
 impl VoteView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), votes: serde_json::Value::Null, vote_ok: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), vote_ng: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), game: ShiritoriGame::__xlate_placeholder(), answerer: 0i64, votes: serde_json::Value::Null, vote_ok: __XlateButton::new(2i64, None, false, None, None, None, None, None, None), vote_ng: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
     pub fn new(game: ShiritoriGame, answerer: i64, body: String) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.__base = GamePanelView::new(("お題しりとり 投票").to_string(), body, Some(((VOTE_SECONDS + 30) as f64)), { None });
-        // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/shiritori/cog.py:196:8)
-        // UNIMPLEMENTED: assignment to discord UI .answerer attribute is unsupported (core/game/shiritori/cog.py:196:8)
+        __this.game = game.clone();
+        __this.answerer = answerer;
         __this.votes = serde_json::Value::Object(vec![].into_iter().collect());
         __this.vote_ok = { let __ui_2 = Some("OK".to_string()); let __ui_3 = 3i64; __XlateButton::new(__ui_3, __ui_2, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/shiritori/cog.py:199:8)
@@ -4280,7 +4289,9 @@ impl VoteView {
     pub fn get_timeout(&self) -> Option<f64> { self.__base.get_timeout() }
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
-    // UNIMPLEMENTED: return type of `voters` cannot be determined uniquely from its return statements (core/game/shiritori/cog.py:205:4)
+    pub fn voters(&self) -> Vec<Value> {
+        self.game.alive().iter().filter(|uid| __xlate_value_compare("!=", &(**uid), &serde_json::to_value(&(self.answerer)).unwrap())).map(|uid| ((*uid)).clone()).collect::<Vec<_>>()
+    }
     pub fn tally(&self) -> (i64, i64) {
         let mut ok = self.votes.as_object().unwrap().values().filter(|v| __truthy(&(v))).count() as i64;
         (ok, __len(&self.votes) - ok)
@@ -4389,10 +4400,9 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut SMALL = str.maketrans("ぁぃぅぇぉっゃゅょゎゕゖ", "あいうえおつやゆよわかけ");
-        let mut VOWELS = serde_json::Value::Object(vec![].into_iter().collect());
         for (_vowel, _row) in { let __t = ((("あ".to_string(), "あかさたなはまやらわがざだばぱ".to_string()), ("い".to_string(), "いきしちにひみりぎじぢびぴ".to_string()), ("う".to_string(), "うくすつぬふむゆるぐずづぶぷゔ".to_string()), ("え".to_string(), "えけせてねへめれげぜでべぺ".to_string()), ("お".to_string(), "おこそとのほもよろをごぞどぼぽ".to_string()))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
             for _c in _row.chars().map(|__c| __c.to_string()) {
-                VOWELS[_c] = serde_json::to_value(&(_vowel)).unwrap();
+                { let __k = _c; let __v = serde_json::to_value(&(_vowel)).unwrap(); if let Some(__m) = __global_VOWELS().lock().unwrap().as_object_mut() { __m.insert(__k.to_string(), __v); } else { __xlate_raise("TypeError", "object does not support item assignment".to_string()); } }
             }
         }
     })) {

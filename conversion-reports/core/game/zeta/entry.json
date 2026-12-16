@@ -22,7 +22,7 @@
       "src": "core/game/zeta/entry.py:14:0",
       "node": "Import",
       "rule": "project-import",
-      "reason": "project import `core.game.zeta.chat_ui` has unresolved symbol(s): ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeBackButton, CharacterSelect, CharacterSelectView"
+      "reason": "project import `core.game.zeta.chat_ui` has unresolved symbol(s): ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeButton, ModeBackButton, CharacterSelect, CharacterSelectView"
     },
     {
       "src": "core/game/zeta/entry.py:15:0",

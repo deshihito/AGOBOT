@@ -2,8 +2,8 @@
   "source": "tests/test_board_image.py",
   "from": "python",
   "to": "rust",
-  "total": 780,
-  "full": 725,
+  "total": 779,
+  "full": 723,
   "partial": 20,
   "unsupported": [
     {
@@ -143,6 +143,12 @@
       "node": "Import",
       "rule": "project-import",
       "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits"
+    },
+    {
+      "src": "tests/test_board_image.py:212:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard"
     },
     {
       "src": "tests/test_board_image.py:216:12",

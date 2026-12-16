@@ -6084,7 +6084,7 @@ impl DoubtFlowTest {
         let mut game = self.new_game(vec![big, vec!["[D-1]".to_string()], vec!["[D-2]".to_string()]]);
         let mut inter = FakeInteraction::new(__xlate_index(&(self.players), 0 as i64), self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(crate::core::game::doubt::cog::GameControlView::new(game, self.cog, "".to_string()), "play", inter)).await;
-        let mut view = inter.response.sent[(0) as usize].view;
+        let mut view = inter.response.sent[((0) as i64) as usize].view;
         let mut values = { let mut __out: Vec<_> = Vec::new(); for s in view.children.into_iter() { for o in s.options.into_iter() { __out.push(o.value); }} __out };
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((view.children.into_iter().map(|s| { let __cmp_45 = ((s.options).len() as i64); (1 <= __cmp_45) && (__cmp_45 <= 25) })).collect::<Vec<_>>()).iter().map(|__pyv_46| __XlatePyVal::Bool(*(__pyv_46))).collect())]), self.__base.long_message, None);

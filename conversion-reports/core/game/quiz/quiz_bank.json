@@ -2,9 +2,9 @@
   "source": "core/game/quiz/quiz_bank.py",
   "from": "python",
   "to": "rust",
-  "total": 459,
-  "full": 456,
-  "partial": 2,
+  "total": 539,
+  "full": 535,
+  "partial": 3,
   "unsupported": [
     {
       "src": "core/game/quiz/quiz_bank.py:69:0",
@@ -19,6 +19,12 @@
       "node": "Import",
       "rule": "py-import-stdlib",
       "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/quiz/quiz_bank.py:11:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `QUESTIONS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     },
     {
       "src": "core/game/quiz/quiz_bank.py:59:20",

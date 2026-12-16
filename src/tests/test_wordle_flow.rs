@@ -5454,12 +5454,14 @@ pub struct WordleFlowTest {
     pub __base: __XlateTestCase,
     pub guild: crate::tests::game_fakes::FakeGuild,
     pub channel: crate::tests::game_fakes::FakeChannel,
+    pub m1: crate::tests::game_fakes::FakeMember,
+    pub m2: crate::tests::game_fakes::FakeMember,
     pub cog: crate::core::game::wordle::cog::Wordle,
 }
 impl WordleFlowTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), cog: crate::core::game::wordle::cog::Wordle::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), m1: FakeMember::__xlate_placeholder(), m2: FakeMember::__xlate_placeholder(), cog: crate::core::game::wordle::cog::Wordle::__xlate_placeholder() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), cog: crate::core::game::wordle::cog::Wordle::__xlate_placeholder() };
+        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), m1: FakeMember::__xlate_placeholder(), m2: FakeMember::__xlate_placeholder(), cog: crate::core::game::wordle::cog::Wordle::__xlate_placeholder() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5521,7 +5523,7 @@ impl WordleFlowTest {
     }
     // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_wordle_flow.py:60:4)
     pub async fn guess<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `user`")
+        todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `g`")
     }
     pub async fn test_shared_win_records_ranking(&mut self) {
         let mut before = __get_or(&__get_or(&crate::core::game::hub::party_ranking::shared().memory, (88, "wordle".to_string()), serde_json::Value::Object(vec![].into_iter().collect())), 2, serde_json::to_value(&(0)).unwrap());
@@ -5616,12 +5618,14 @@ pub struct WordleRealMessageTest {
     pub __base: __XlateTestCase,
     pub guild: crate::tests::game_fakes::FakeGuild,
     pub channel: crate::tests::game_fakes::FakeChannel,
+    pub m1: crate::tests::game_fakes::FakeMember,
+    pub m2: crate::tests::game_fakes::FakeMember,
     pub cog: crate::core::game::wordle::cog::Wordle,
 }
 impl WordleRealMessageTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), cog: crate::core::game::wordle::cog::Wordle::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), m1: FakeMember::__xlate_placeholder(), m2: FakeMember::__xlate_placeholder(), cog: crate::core::game::wordle::cog::Wordle::__xlate_placeholder() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), cog: crate::core::game::wordle::cog::Wordle::__xlate_placeholder() };
+        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), m1: FakeMember::__xlate_placeholder(), m2: FakeMember::__xlate_placeholder(), cog: crate::core::game::wordle::cog::Wordle::__xlate_placeholder() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5681,7 +5685,7 @@ impl WordleRealMessageTest {
     }
     // UNIMPLEMENTED: return type of `start_real` cannot be determined uniquely from its return statements (tests/test_wordle_flow.py:180:4)
     pub async fn guess<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
-        todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `user`")
+        todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `g`")
     }
     pub async fn test_board_is_edited_in_place(&mut self) {
         let (mut g, mut task, mut real) = (self.start_real()).await;

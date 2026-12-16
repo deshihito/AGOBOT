@@ -2810,12 +2810,12 @@ impl PanelMixin {
             let mut duration_str = if duration { format!("{}:{}", m, __xlate_pyformat_i64(s, "02d")) } else { "不明".to_string() };
             let mut elapsed = state.get("elapsed_offset", 0.0);
             if !(state.get("is_paused")) {
-                elapsed += (0.0).max(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - state.get("start_time", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64())) * state.get("speed", 1.0);
+                elapsed += f64::max(((0.0) as f64), ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - state.get("start_time", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64())) as f64)) * state.get("speed", 1.0);
             }
             elapsed = if duration { std::cmp::min(elapsed, duration) } else { elapsed };
             let (mut elapsed_m, mut elapsed_s) = __xlate_divmod_i64(((elapsed) as i64), 60);
             if duration {
-                let mut ratio = (1.0).min(__truediv((elapsed as f64), (duration as f64)));
+                let mut ratio = f64::min(((1.0) as f64), ((__truediv((elapsed as f64), (duration as f64))) as f64));
                 let mut filled = __xlate_round_f64(ratio * 16, None) as i64;
                 let mut progress_bar = format!("{}{}", ("█").repeat(((filled)).max(0) as usize), ("░").repeat(((16 - filled)).max(0) as usize));
                 progress_info = format!("`{}:{}` {} `{}`", elapsed_m, __xlate_pyformat_i64(elapsed_s, "02d"), progress_bar, duration_str);
@@ -2926,7 +2926,7 @@ impl PanelMixin {
         let mut current_track = state.get("current_track");
         let mut queue_items = state["queue"]._queue.into_iter().collect::<Vec<_>>();
         let mut embed = __XlateEmbed::new(Some(format!("{}{}", MUSIC, " 再生キュー")), None, None, Some(16777215), None);
-        embed.add_field("再生中".to_string(), if current_track { format!("**{}**", current_track[(1) as usize]) } else { "なし".to_string() }, false);
+        embed.add_field("再生中".to_string(), if current_track { format!("**{}**", current_track[((1) as i64) as usize]) } else { "なし".to_string() }, false);
         if queue_items {
             let mut requesters = (state.get("queue_requesters") || !(vec![]).is_empty());
             // UNIMPLEMENTED: function `_queue_line` has unannotated parameter(s): i, item (core/vc/music/panel.py:277:12)

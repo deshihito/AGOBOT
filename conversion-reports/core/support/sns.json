@@ -2,9 +2,9 @@
   "source": "core/support/sns.py",
   "from": "python",
   "to": "rust",
-  "total": 2236,
-  "full": 2065,
-  "partial": 54,
+  "total": 2241,
+  "full": 2081,
+  "partial": 55,
   "unsupported": [
     {
       "src": "core/support/sns.py:6:0",
@@ -121,12 +121,6 @@
       "reason": "method `findtext` has no rule"
     },
     {
-      "src": "core/support/sns.py:217:19",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
       "src": "core/support/sns.py:220:15",
       "node": "MethodCall",
       "rule": null,
@@ -161,12 +155,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `findtext` has no rule"
-    },
-    {
-      "src": "core/support/sns.py:230:22",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
     },
     {
       "src": "core/support/sns.py:231:21",
@@ -211,22 +199,10 @@
       "reason": "method `findtext` has no rule"
     },
     {
-      "src": "core/support/sns.py:258:15",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
       "src": "core/support/sns.py:259:16",
       "node": "MethodCall",
       "rule": null,
       "reason": "method `findtext` has no rule"
-    },
-    {
-      "src": "core/support/sns.py:259:15",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
     },
     {
       "src": "core/support/sns.py:264:25",
@@ -277,12 +253,6 @@
       "reason": "method `findtext` has no rule"
     },
     {
-      "src": "core/support/sns.py:297:16",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
       "src": "core/support/sns.py:299:21",
       "node": "MethodCall",
       "rule": null,
@@ -317,18 +287,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `findtext` has no rule"
-    },
-    {
-      "src": "core/support/sns.py:304:22",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
-      "src": "core/support/sns.py:309:23",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
     },
     {
       "src": "core/support/sns.py:310:36",
@@ -397,22 +355,10 @@
       "reason": "method `findtext` has no rule"
     },
     {
-      "src": "core/support/sns.py:324:15",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
       "src": "core/support/sns.py:325:16",
       "node": "MethodCall",
       "rule": null,
       "reason": "method `findtext` has no rule"
-    },
-    {
-      "src": "core/support/sns.py:325:15",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
     },
     {
       "src": "core/support/sns.py:328:31",
@@ -425,12 +371,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `findtext` has no rule"
-    },
-    {
-      "src": "core/support/sns.py:331:19",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
     },
     {
       "src": "core/support/sns.py:335:26",
@@ -467,18 +407,6 @@
       "node": "Call",
       "rule": null,
       "reason": "unknown function `urlparse` (no rule; not defined in this module)"
-    },
-    {
-      "src": "core/support/sns.py:516:19",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `lower` has no rule"
-    },
-    {
-      "src": "core/support/sns.py:517:45",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `endswith` has no rule"
     },
     {
       "src": "core/support/sns.py:526:51",
@@ -715,6 +643,12 @@
       "node": "Import",
       "rule": "project-import",
       "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+    },
+    {
+      "src": "core/support/sns.py:31:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `SNS_PLATFORMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     },
     {
       "src": "core/support/sns.py:43:0",

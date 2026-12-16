@@ -997,6 +997,49 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1706,7 +1749,7 @@ impl GatewayGitBackend {
                                     let mut __try_ret_11: Option<(i64, Value)> = None;
                                     let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
                                     let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                                        return Some((exc.code, serde_json::from_str::<serde_json::Value>(&(raw || !("{}").is_empty())).unwrap()));
+                                        return Some((exc.code, serde_json::from_str::<serde_json::Value>(&__XlateOrStr::__xlate_or_str((raw).clone(), || ("{}").to_string())).unwrap()));
                                         None
                                     }));
                                     match __try_res_10 {

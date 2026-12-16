@@ -91,10 +91,11 @@ pub use crate::core::general::exp::exp::level_from_exp;
 
 pub use crate::core::general::exp::exp_board::AXIS_LABELS;
 pub use crate::core::general::exp::exp_board::PAGE_SIZE;
+pub use crate::core::general::exp::exp_board::build_rows;
 pub use crate::core::general::exp::exp_board::paginate;
 pub use crate::core::general::exp::exp_board::render_card_png;
 pub use crate::core::general::exp::exp_board::top_clan;
-// UNIMPLEMENTED: project import `exp_board` has unresolved symbol(s): build_rows, find_rank, render_board_png, rival_info (core/general/exp/exp_ui.py:20:0)
+// UNIMPLEMENTED: project import `exp_board` has unresolved symbol(s): find_rank, render_board_png, rival_info (core/general/exp/exp_ui.py:20:0)
 
 // project import `core.support` resolved via crate::
 

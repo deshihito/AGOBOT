@@ -2,8 +2,8 @@
   "source": "core/support/bot_status/snapshot.py",
   "from": "python",
   "to": "rust",
-  "total": 439,
-  "full": 404,
+  "total": 438,
+  "full": 403,
   "partial": 29,
   "unsupported": [
     {

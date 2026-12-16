@@ -2811,10 +2811,10 @@ impl Guess {
     pub async fn _get_profile(&self, user_id: String) -> Value {
         let mut result = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         if result.data {
-            return result.data[(0) as usize];
+            return result.data[((0) as i64) as usize];
         }
         let mut inserted = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        inserted.data[(0) as usize]
+        inserted.data[((0) as i64) as usize]
     }
     pub async fn _apply_delta(&self, user_id: String, delta: i64, won: bool) -> Option<(i64, i64)> {
         for _ in 0..UPDATE_ATTEMPTS {
@@ -2822,7 +2822,7 @@ impl Guess {
             if !(current.data) {
                 return { None };
             }
-            let mut old_balance = (((current.data[(0) as usize].get("balance") || (0 != 0))) as i64);
+            let mut old_balance = (((current.data[((0) as i64) as usize].get("balance") || (0 != 0))) as i64);
             let mut new_balance = std::cmp::max(0, old_balance + delta);
             let mut result = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             if !(result.data) {

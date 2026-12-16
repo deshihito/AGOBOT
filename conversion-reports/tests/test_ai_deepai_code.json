@@ -2,9 +2,9 @@
   "source": "tests/test_ai_deepai_code.py",
   "from": "python",
   "to": "rust",
-  "total": 833,
-  "full": 751,
-  "partial": 51,
+  "total": 843,
+  "full": 760,
+  "partial": 52,
   "unsupported": [
     {
       "src": "tests/test_ai_deepai_code.py:9:0",
@@ -229,6 +229,12 @@
       "node": "AnnAssign",
       "rule": "module-data-static",
       "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_ai_deepai_code.py:23:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `MODELS_PAYLOAD` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     },
     {
       "src": "tests/test_ai_deepai_code.py:46:4",

@@ -2,9 +2,9 @@
   "source": "core/game/shiritori/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 550,
-  "full": 493,
-  "partial": 28,
+  "total": 567,
+  "full": 511,
+  "partial": 32,
   "unsupported": [
     {
       "src": "core/game/shiritori/cog.py:26:0",
@@ -37,34 +37,10 @@
       "reason": "augmented assignment to dynamically typed field `turn_index` is unsupported"
     },
     {
-      "src": "core/game/shiritori/cog.py:175:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .cog attribute is unsupported"
-    },
-    {
-      "src": "core/game/shiritori/cog.py:175:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .game attribute is unsupported"
-    },
-    {
       "src": "core/game/shiritori/cog.py:183:4",
       "node": "Function",
       "rule": "py-fn-def",
       "reason": "function `on_members_changed` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/game/shiritori/cog.py:196:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .game attribute is unsupported"
-    },
-    {
-      "src": "core/game/shiritori/cog.py:196:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .answerer attribute is unsupported"
     },
     {
       "src": "core/game/shiritori/cog.py:199:8",
@@ -77,12 +53,6 @@
       "node": "Assign",
       "rule": "py-discord-ui",
       "reason": "assignment to discord UI .callback attribute is unsupported"
-    },
-    {
-      "src": "core/game/shiritori/cog.py:205:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `voters` cannot be determined uniquely from its return statements"
     },
     {
       "src": "core/game/shiritori/cog.py:212:4",
@@ -225,6 +195,12 @@
       "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     },
     {
+      "src": "core/game/shiritori/cog.py:56:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+    },
+    {
       "src": "core/game/shiritori/cog.py:77:4",
       "node": "For",
       "rule": "py-for-iter",
@@ -295,6 +271,18 @@
       "node": "Function",
       "rule": "param-type-inference",
       "reason": "parameter type(s) of `accept` inferred from same-module call sites/defaults: uid: Option<Value>, word: Option<Value>"
+    },
+    {
+      "src": "core/game/shiritori/cog.py:205:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `voters` inferred as `Vec<Value>`"
+    },
+    {
+      "src": "core/game/shiritori/cog.py:206:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
     },
     {
       "src": "core/game/shiritori/cog.py:208:4",

@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 226,
-  "full": 185,
+  "full": 184,
   "partial": 22,
   "unsupported": [
     {
@@ -65,6 +65,12 @@
       "node": "Import",
       "rule": "project-import",
       "reason": "project import `core.game.minesweeper.cog` has unresolved symbol(s): BoardPanel"
+    },
+    {
+      "src": "tests/test_tothread_renders.py:74:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard"
     },
     {
       "src": "tests/test_tothread_renders.py:77:16",

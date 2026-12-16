@@ -3240,8 +3240,8 @@ impl StickySettingsView {
     pub fn get_timeout(&self) -> Option<f64> { self.__base.get_timeout() }
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
-    pub fn __classvar_feature_key() -> &str {
-        static DATA: std::sync::OnceLock<&str> = std::sync::OnceLock::new();
+    pub fn __classvar_feature_key() -> &'static str {
+        static DATA: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
         DATA.get_or_init(|| KEY).clone()
     }
     pub fn embed(&self) -> __XlateEmbed {

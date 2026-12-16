@@ -1884,7 +1884,7 @@ pub fn combine_rare_boost(factors: Vec<f64>) -> f64 {
     for factor in factors {
         boost *= ((factor) as f64);
     }
-    (boost).min(RARE_BOOST_CAP)
+    f64::min(((boost) as f64), ((RARE_BOOST_CAP) as f64))
 }
 
 pub fn outcome_weights(recipe: &Value, rare_boost: f64) -> Vec<f64> {

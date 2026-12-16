@@ -2,9 +2,9 @@
   "source": "core/general/ai_ui.py",
   "from": "python",
   "to": "rust",
-  "total": 491,
-  "full": 463,
-  "partial": 12,
+  "total": 268,
+  "full": 256,
+  "partial": 6,
   "unsupported": [
     {
       "src": "core/general/ai_ui.py:10:0",
@@ -19,82 +19,22 @@
       "reason": "function `callback` has unannotated parameter(s): interaction"
     },
     {
-      "src": "core/general/ai_ui.py:54:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .owner_view attribute is unsupported"
+      "src": "core/general/ai_ui.py:52:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.Button is not supported in v1"
     },
     {
-      "src": "core/general/ai_ui.py:54:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .direction attribute is unsupported"
-    },
-    {
-      "src": "core/general/ai_ui.py:58:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `callback` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/general/ai_ui.py:78:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .models attribute is unsupported"
-    },
-    {
-      "src": "core/general/ai_ui.py:78:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .load_error attribute is unsupported"
-    },
-    {
-      "src": "core/general/ai_ui.py:87:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `interaction_check` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/general/ai_ui.py:118:46",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `removeprefix` has no rule"
-    },
-    {
-      "src": "core/general/ai_ui.py:158:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .user_id attribute is unsupported"
-    },
-    {
-      "src": "core/general/ai_ui.py:158:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .model_id attribute is unsupported"
+      "src": "core/general/ai_ui.py:74:0",
+      "node": "Class",
+      "rule": "py-class-data",
+      "reason": "inheritance from discord.ui.View is not supported in v1"
     },
     {
       "src": "core/general/ai_ui.py:169:4",
       "node": "Function",
       "rule": "py-fn-def",
       "reason": "function `callback` has unannotated parameter(s): interaction"
-    },
-    {
-      "src": "core/general/ai_ui.py:196:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .user_id attribute is unsupported"
-    },
-    {
-      "src": "core/general/ai_ui.py:196:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .model_id attribute is unsupported"
-    },
-    {
-      "src": "core/general/ai_ui.py:196:8",
-      "node": "Assign",
-      "rule": "py-discord-ui",
-      "reason": "assignment to discord UI .efforts attribute is unsupported"
     },
     {
       "src": "core/general/ai_ui.py:201:4",
@@ -121,42 +61,6 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
-    },
-    {
-      "src": "core/general/ai_ui.py:96:4",
-      "node": "Function",
-      "rule": "return-type-inference",
-      "reason": "return type of `create` inferred as `AIDefaultView`"
-    },
-    {
-      "src": "core/general/ai_ui.py:112:16",
-      "node": "MethodCall",
-      "rule": "py-stdlib-logging",
-      "reason": "logging exc_info traceback is not reproduced"
-    },
-    {
-      "src": "core/general/ai_ui.py:121:16",
-      "node": "MethodCall",
-      "rule": "py-stdlib-logging",
-      "reason": "logging exc_info traceback is not reproduced"
-    },
-    {
-      "src": "core/general/ai_ui.py:130:16",
-      "node": "MethodCall",
-      "rule": "py-stdlib-logging",
-      "reason": "logging exc_info traceback is not reproduced"
-    },
-    {
-      "src": "core/general/ai_ui.py:134:16",
-      "node": "MethodCall",
-      "rule": "py-stdlib-logging",
-      "reason": "logging exc_info traceback is not reproduced"
-    },
-    {
-      "src": "core/general/ai_ui.py:140:4",
-      "node": "Function",
-      "rule": "return-type-inference",
-      "reason": "return type of `embed` inferred as `__XlateEmbed`"
     },
     {
       "src": "core/general/ai_ui.py:159:23",

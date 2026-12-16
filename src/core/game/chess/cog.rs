@@ -2357,6 +2357,9 @@ pub fn turn_description(g: ChessGame) -> String {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct ChessGame {
+    pub channel_id: Option<Value>,
+    pub guild_id: Option<Value>,
+    pub host_id: Option<Value>,
     pub players: Value,
     pub board: Option<Value>,
     pub turn: String,
@@ -2370,12 +2373,12 @@ pub struct ChessGame {
     pub ep_square: Option<Value>,
 }
 impl ChessGame {
-    pub fn __xlate_placeholder() -> Self { Self { players: serde_json::Value::Null, board: None, turn: String::new(), phase: String::new(), acted: false, selected: None, current_msg: None, mode: String::new(), difficulty: 0i64, castling: None, ep_square: None } }
+    pub fn __xlate_placeholder() -> Self { Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, board: None, turn: String::new(), phase: String::new(), acted: false, selected: None, current_msg: None, mode: String::new(), difficulty: 0i64, castling: None, ep_square: None } }
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value, mode: String, difficulty: i64) -> Self {
-        let mut __this = Self { players: serde_json::Value::Null, board: None, turn: String::new(), phase: String::new(), acted: false, selected: None, current_msg: None, mode: String::new(), difficulty: 0i64, castling: None, ep_square: None };
-        __this.channel_id = channel_id.clone();
-        __this.guild_id = guild_id.clone();
-        __this.host_id = host_id.clone();
+        let mut __this = Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, board: None, turn: String::new(), phase: String::new(), acted: false, selected: None, current_msg: None, mode: String::new(), difficulty: 0i64, castling: None, ep_square: None };
+        __this.channel_id = Some(channel_id);
+        __this.guild_id = Some(guild_id);
+        __this.host_id = Some(host_id);
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.board = Some(serde_json::to_value(&(clone_board(START_BOARD))).unwrap());
         __this.turn = "white".to_string();
@@ -2406,9 +2409,11 @@ impl ChessGame {
 #[derive(Clone)]
 pub struct Chess {
     pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub games: Value,
 }
 impl Chess {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("Chess".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }) } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("Chess".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), games: serde_json::Value::Null } }
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
@@ -2431,8 +2436,8 @@ impl Chess {
         }
         let mut white = (__get(&g.players, "white")).clone();
         let mut black = (__get(&g.players, "black")).clone();
-        let mut state = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("difficulty").to_string(), serde_json::to_value(&(g.difficulty)).unwrap()), (("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![(("white").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &white, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(white) } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("black").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &black, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(black) } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect())).clone()), (("board").to_string(), serde_json::to_value(&(g.board.into_iter().map(|row| row.join("")).collect::<Vec<_>>())).unwrap()), (("turn").to_string(), serde_json::to_value(&(g.turn)).unwrap()), (("castling").to_string(), serde_json::to_value(&({ let mut __v = g.castling.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v })).unwrap()), (("ep_square").to_string(), serde_json::to_value(&(if g.ep_square.is_some() { g.ep_square.into_iter().collect::<Vec<_>>() } else { () })).unwrap()), (("board_message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.current_msg).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone())].into_iter().collect());
-        crate::core::game::hub::game_restore::save_session("chess".to_string(), g.channel_id, g.guild_id, &(state));
+        let mut state = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("difficulty").to_string(), serde_json::to_value(&(g.difficulty)).unwrap()), (("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![(("white").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &white, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(white) } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("black").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &black, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(black) } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect())).clone()), (("board").to_string(), serde_json::to_value(&({ let __v = ((g.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| row.join("")).collect::<Vec<_>>())).unwrap()), (("turn").to_string(), serde_json::to_value(&(g.turn)).unwrap()), (("castling").to_string(), serde_json::to_value(&({ let mut __v = g.castling.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v })).unwrap()), (("ep_square").to_string(), serde_json::to_value(&(if g.ep_square.is_some() { serde_json::to_value(&({ let __v = ((g.ep_square).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("board_message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.current_msg).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone())].into_iter().collect());
+        crate::core::game::hub::game_restore::save_session("chess".to_string(), ((g.channel_id).unwrap()).as_i64().unwrap(), (g.guild_id).map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/chess/cog.py:657:4)
     pub async fn restore_after_restart(&self) {

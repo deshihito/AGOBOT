@@ -2,8 +2,8 @@
   "source": "core/game/nyokki/nyokki.py",
   "from": "python",
   "to": "rust",
-  "total": 521,
-  "full": 487,
+  "total": 528,
+  "full": 494,
   "partial": 26,
   "unsupported": [
     {
@@ -19,10 +19,10 @@
       "reason": "method `is_cpu` has unannotated parameter `user_id`"
     },
     {
-      "src": "core/game/nyokki/nyokki.py:95:15",
-      "node": "Call",
-      "rule": "py-builtin-sorted",
-      "reason": "sorted() key function cannot be proven callable over the element type"
+      "src": "core/game/nyokki/nyokki.py:97:45",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `index` has no rule"
     },
     {
       "src": "core/game/nyokki/nyokki.py:119:4",

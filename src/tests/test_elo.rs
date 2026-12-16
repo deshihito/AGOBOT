@@ -5272,7 +5272,7 @@ impl EloStoreTest {
         self.tmp.cleanup();
     }
     pub fn test_record_match_and_top(&mut self) {
-        let mut result = self.store.record_match(100, "chess".to_string(), 1, 2);
+        let mut result = self.store.record_match(Some(serde_json::to_value(&(100)).unwrap()), "chess".to_string(), 1, 2);
         __xlate_assert_almost_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("winner").to_string())), __XlatePyVal::Str(("rating").to_string())), __XlatePyVal::Float((1516.0)), None, None, false, self.__base.long_message, None);
         __xlate_assert_almost_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("loser").to_string())), __XlatePyVal::Str(("rating").to_string())), __XlatePyVal::Float((1484.0)), None, None, false, self.__base.long_message, None);
         let mut rows = self.store.top(100, "chess".to_string(), 10);
@@ -5281,21 +5281,21 @@ impl EloStoreTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_11| __xlate_py_from_json((__pyv_11))).collect()), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn test_games_and_guilds_are_separate(&mut self) {
-        self.store.record_match(100, "chess".to_string(), 1, 2);
+        self.store.record_match(Some(serde_json::to_value(&(100)).unwrap()), "chess".to_string(), 1, 2);
         __xlate_assert_eq(__XlatePyVal::List((self.store.top(100, "shogi".to_string(), 10)).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((self.store.top(200, "chess".to_string(), 10)).iter().map(|__pyv_15| __xlate_py_from_json((__pyv_15))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_draw_counts(&mut self) {
-        self.store.record_draw(100, "othello".to_string(), 1, 2);
+        self.store.record_draw(Some(serde_json::to_value(&(100)).unwrap()), "othello".to_string(), 1, 2);
         let mut rows = self.store.top(100, "othello".to_string(), 10).iter().cloned().map(|r| ((r).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), r)).into_iter().collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((rows).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())), __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((rows).get(&2).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2))).clone())), __XlatePyVal::Int(((4)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn test_unknown_game_ignored(&mut self) {
-        __xlate_assert_eq(__xlate_py_from_json(&(self.store.record_match(100, "uno".to_string(), 1, 2))), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&(self.store.record_match(Some(serde_json::to_value(&(100)).unwrap()), "uno".to_string(), 1, 2))), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
     pub fn test_persistence(&mut self) {
-        self.store.record_match(100, "shogi".to_string(), 5, 6);
+        self.store.record_match(Some(serde_json::to_value(&(100)).unwrap()), "shogi".to_string(), 5, 6);
         let mut reloaded = crate::core::game::hub::elo::EloStore::new(std::path::PathBuf::from(self.tmp.name()).join("elo.json"));
         __xlate_assert_almost_eq(__xlate_py_subscript(__xlate_py_from_json(&(reloaded.get(100, "shogi".to_string(), 5))), __XlatePyVal::Str(("rating").to_string())), __XlatePyVal::Float((1516.0)), None, None, false, self.__base.long_message, None);
     }

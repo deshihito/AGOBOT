@@ -2,9 +2,9 @@
   "source": "tests/test_jinrou_rating.py",
   "from": "python",
   "to": "rust",
-  "total": 450,
-  "full": 365,
-  "partial": 37,
+  "total": 438,
+  "full": 357,
+  "partial": 41,
   "unsupported": [
     {
       "src": "tests/test_jinrou_rating.py:24:4",
@@ -37,58 +37,10 @@
       "reason": "method `limit` has unannotated parameter `n`"
     },
     {
-      "src": "tests/test_jinrou_rating.py:41:66",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `items` has no rule"
-    },
-    {
-      "src": "tests/test_jinrou_rating.py:41:66",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `items` has no rule"
-    },
-    {
-      "src": "tests/test_jinrou_rating.py:41:40",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `get` has no rule"
-    },
-    {
       "src": "tests/test_jinrou_rating.py:43:18",
       "node": "DictLit",
       "rule": "py-dict-unpack",
       "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-    },
-    {
-      "src": "tests/test_jinrou_rating.py:48:16",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `update` has no rule"
-    },
-    {
-      "src": "tests/test_jinrou_rating.py:52:20",
-      "node": "Call",
-      "rule": "py-builtin-sorted",
-      "reason": "sorted() key function cannot be proven callable over the element type"
-    },
-    {
-      "src": "tests/test_jinrou_rating.py:53:60",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "tests/test_jinrou_rating.py:53:60",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "tests/test_jinrou_rating.py:53:43",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `dict` (no rule; not defined in this module)"
     },
     {
       "src": "tests/test_jinrou_rating.py:60:4",
@@ -355,6 +307,12 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_jinrou_rating.py:48:16",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
     },
     {
       "src": "tests/test_jinrou_rating.py:49:19",

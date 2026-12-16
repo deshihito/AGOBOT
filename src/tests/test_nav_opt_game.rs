@@ -7779,7 +7779,7 @@ impl GameHubPagerTest {
         use crate::core::support::panel_v2::PanelLayoutView;
         let mut view = GameHubView::new({ let _ = (()); serde_json::Value::Null }, false, { None }, { None }, { None }, 1);
         let mut select = view.clone().get_children().iter().cloned().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut target = GAME_ORDER[(-1) as usize];
+        let mut target = GAME_ORDER[((-1) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_nav_opt_game.py:156:8)
         let mut interaction = fake_interaction();
@@ -7795,7 +7795,7 @@ impl GameHubPagerTest {
         use crate::core::game::hub::cog::GameSelect;
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView (tests/test_nav_opt_game.py:167:8)
         use crate::core::game::hub::game_guides::GAME_ORDER;
-        let mut target = GAME_ORDER[(-1) as usize];
+        let mut target = GAME_ORDER[((-1) as i64) as usize];
         let mut detail = GameDetailView::new((), target, false, (), ());
         let mut back_button = detail.children.into_iter().filter(|c| getattr(c, "custom_id", ()) == "panel:game:back").map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = fake_interaction();

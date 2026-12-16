@@ -2,9 +2,9 @@
   "source": "tests/test_restart_restore.py",
   "from": "python",
   "to": "rust",
-  "total": 598,
-  "full": 534,
-  "partial": 39,
+  "total": 584,
+  "full": 519,
+  "partial": 40,
   "unsupported": [
     {
       "src": "tests/test_restart_restore.py:50:4",

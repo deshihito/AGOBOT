@@ -991,6 +991,49 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -8893,7 +8936,7 @@ impl SetupRolesTest {
         for sel in selects {
             __xlate_assert_cmp(__XlatePyVal::Int(((((sel.options).len() as i64))) as i128), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
         }
-        let mut exc_selects = selects.into_iter().filter(|s| (s.placeholder || !("").is_empty()).contains(&"除外")).map(|s| s).collect::<Vec<_>>();
+        let mut exc_selects = selects.into_iter().filter(|s| __XlateOrStr::__xlate_or_str((s.placeholder).clone(), || ("").to_string()).contains("除外")).map(|s| s).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((exc_selects).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         let mut values = { let mut __out: Vec<_> = Vec::new(); for s in exc_selects.into_iter() { for opt in s.options.into_iter() { __out.push(opt.value); }} __out };
         __xlate_assert_eq(__XlatePyVal::Int(((((crate::core::game::jinrou::views::SetupView::__classvar_ALL_ROLES()).len() as i64))) as i128), __XlatePyVal::Int(((26)) as i128), self.__base.long_message, None);

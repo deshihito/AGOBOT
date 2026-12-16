@@ -2327,7 +2327,7 @@ pub async fn chat(model_id: String, mut prompt: String, reasoning_effort: Option
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut MODEL_NAMES = { let __t = (MODEL_CHOICES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|item| (item.iter().find(|(__k, _)| *__k == "id").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "id"))), item.iter().find(|(__k, _)| *__k == "name").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "name"))).split(" · ", 1)[(1) as usize])).collect::<std::collections::HashMap<_, _>>();
+        let mut MODEL_NAMES = { let __t = (MODEL_CHOICES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|item| (item.iter().find(|(__k, _)| *__k == "id").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "id"))), item.iter().find(|(__k, _)| *__k == "name").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "name"))).split(" · ", 1)[((1) as i64) as usize])).collect::<std::collections::HashMap<_, _>>();
         let mut _request_lock = todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

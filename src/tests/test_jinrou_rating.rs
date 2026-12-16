@@ -6,6 +6,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -116,6 +120,23 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let mut __out = Vec::new();
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+}
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -4809,18 +4830,22 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeQuery {
+    pub db: Option<Value>,
+    pub table: Option<Value>,
     pub op: String,
+    pub values: Option<Value>,
+    pub filters: Value,
     pub order_desc: Option<Value>,
     pub lim: Option<Value>,
 }
 impl FakeQuery {
-    pub fn __xlate_placeholder() -> Self { Self { op: String::new(), order_desc: None, lim: None } }
+    pub fn __xlate_placeholder() -> Self { Self { db: None, table: None, op: String::new(), values: None, filters: serde_json::Value::Null, order_desc: None, lim: None } }
     pub fn new(db: Value, table: Value) -> Self {
-        let mut __this = Self { op: String::new(), order_desc: None, lim: None };
-        __this.db = db.clone();
-        __this.table = table.clone();
+        let mut __this = Self { db: None, table: None, op: String::new(), values: None, filters: serde_json::Value::Null, order_desc: None, lim: None };
+        __this.db = Some(db);
+        __this.table = Some(table);
         __this.op = "select".to_string();
-        __this.values = ();
+        __this.values = None;
         __this.filters = serde_json::Value::Object(vec![].into_iter().collect());
         __this.order_desc = None;
         __this.lim = None;
@@ -4846,8 +4871,8 @@ impl FakeQuery {
         todo!("UNIMPLEMENTED: method `limit` has unannotated parameter `n`")
     }
     pub fn execute(&mut self) -> __XlateNamespace {
-        let mut rows = self.db.rows;
-        let mut r#match = rows.into_iter().filter(|r| self.filters.items().into_iter().all(|(k, v)| r.get(k) == v)).map(|r| r).collect::<Vec<_>>();
+        let mut rows = (self.db).as_ref().and_then(|__v| __v.get("rows")).cloned().unwrap_or(serde_json::Value::Null);
+        let mut r#match = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self.filters.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().all(|(k, v)| __get(&r, k) == v)).map(|r| r).collect::<Vec<_>>();
         if self.op.as_str() == "insert" {
             let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
             rows.push(row.clone());
@@ -4855,15 +4880,15 @@ impl FakeQuery {
         }
         if self.op.as_str() == "update" {
             for r in r#match {
-                r.update(self.values);
+                { let __src = serde_json::to_value(&(self.values)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (r).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
             }
             return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(r#match)).unwrap())]);
         }
         if (self.order_desc).as_ref().is_some_and(|__x| __truthy(__x)) {
             let (mut col, mut desc) = self.order_desc;
-            r#match = todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type");
+            r#match = { let __v = r#match.clone(); let __rev = desc; let __kf = |__xlate_elem: Value| { let r = __xlate_elem; (r).get((col).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", col))).clone() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
         }
-        __XlateNamespace::new(vec![("data".to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|r| dict(r)).collect::<Vec<_>>()); serde_json::Value::Null })])
+        __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(__xlate_slice_vec(&r#match, None, Some({ let __v = (self.lim).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(__v.unwrap()) } else { { let _ = (()); None } } } as i64), None).iter().map(|r| serde_json::to_value(&((*r))).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>())).unwrap())])
     }
 }
 

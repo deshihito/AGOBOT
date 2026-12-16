@@ -5387,8 +5387,8 @@ impl MinesweeperOrderTest {
     }
     pub fn test_x_select_above_y_select(&mut self) {
         // project import `core.game.minesweeper.cog` resolved via crate::
-        use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
-        let mut panel = crate::core::game::minesweeper::cog::BoardPanel::new(__XlateMock::new("MagicMock"), owner(4242), MinesweeperBoard::new("easy".to_string(), __XlateRandom::new_seeded(0)));
+        // UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard (tests/test_coordinate_order.py:45:8)
+        let mut panel = crate::core::game::minesweeper::cog::BoardPanel::new(__XlateMock::new("MagicMock"), owner(4242), MinesweeperBoard::new("easy", __XlateRandom::new_seeded(0)));
         let mut placeholders = select_placeholders(panel);
         __xlate_assert_true(__xlate_py_method(__xlate_py_subscript(__XlatePyVal::List((placeholders).iter().map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), "startswith", vec![__XlatePyVal::Str(("X").to_string())]), self.__base.long_message, Some(format!("{}", placeholders)));
         __xlate_assert_true(__xlate_py_method(__xlate_py_subscript(__XlatePyVal::List((placeholders).iter().map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string())).collect()), __XlatePyVal::Int(((1)) as i128)), "startswith", vec![__XlatePyVal::Str(("Y").to_string())]), self.__base.long_message, Some(format!("{}", placeholders)));
@@ -5515,8 +5515,8 @@ impl GomokuOrderTest {
         __xlate_assert_eq(__XlatePyVal::Int(((((selects).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__XlatePyVal::Bool((selects[(0) as usize].options.into_iter().all(|o| o.label.startswith("X=")))), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((selects[(1) as usize].options.into_iter().all(|o| o.label.startswith("Y=")))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((selects[((0) as i64) as usize].options.into_iter().all(|o| o.label.startswith("X=")))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((selects[((1) as i64) as usize].options.into_iter().all(|o| o.label.startswith("Y=")))), self.__base.long_message, None);
     }
 }
 
@@ -5554,7 +5554,7 @@ impl Connect4NotationTest {
         let mut selects = view.walk_children().into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((selects).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__XlatePyVal::Bool((selects[(0) as usize].options.into_iter().all(|o| o.label.startswith("X=")))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((selects[((0) as i64) as usize].options.into_iter().all(|o| o.label.startswith("X=")))), self.__base.long_message, None);
     }
 }
 

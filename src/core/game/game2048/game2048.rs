@@ -963,6 +963,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
     if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
@@ -1873,7 +1881,7 @@ impl Game2048 {
         ((self.board).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(c) as usize] = serde_json::to_value(&(if self.rng.random() < 0.1 { 4 } else { 2 })).unwrap();
     }
     pub fn max_tile(&mut self) -> i64 {
-        max(self.board.into_iter().map(|row| max(row)))
+        ({ let __v = ((self.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| { let __v = (row); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()))).reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()))).as_i64().unwrap()
     }
     pub fn _lines(&mut self, direction: String) -> Vec<Vec<(i64, i64)>> {
         let mut b = self.board;
@@ -1894,13 +1902,13 @@ impl Game2048 {
         }
         let mut changed = false;
         let mut total_score = 0;
-        let mut new_board = self.board.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
+        let mut new_board = { let __v = ((self.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| __xlate_slice_value(&row, None, None, None)).collect::<Vec<_>>();
         for coords in self._lines(direction) {
             let mut line = coords.iter().filter_map(|__comp_item| { let (r, c) = __comp_item.clone(); Some((((self.board).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((c)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()) }).collect::<Vec<_>>();
             let (mut merged, mut score) = _merge_line(line);
             total_score += score;
             for ((r, c), value) in coords.iter().zip(merged.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
-                // UNIMPLEMENTED: assignment target is unsupported (core/game/game2048/game2048.py:80:16)
+                __xlate_index(&(new_board), r as i64)[(c) as usize] = serde_json::to_value(&(value)).unwrap();
                 if __xlate_value_compare("!=", &serde_json::to_value(&(value)).unwrap(), &(((self.board).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((c)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()) {
                     changed = true;
                 }
@@ -1936,8 +1944,8 @@ impl Game2048 {
     }
     pub fn text(&mut self) -> String {
         let mut rows: Vec<String> = Vec::new();
-        for row in self.board.into_iter() {
-            rows.push((row.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>5` on a value whose type is not statically known is unsupported")) } else { ("    ·").to_string() })).collect::<Vec<_>>().join(" "));
+        for row in { let __v = ((self.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            rows.push(({ let __v = (row); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|v| if __truthy(&(v)) { format!("{}", __xlate_pyformat_value(&v, ">5")) } else { ("    ·").to_string() })).collect::<Vec<_>>().join(" "));
         }
         rows.join("\n")
     }

@@ -1912,13 +1912,13 @@ impl KoikoiMatch {
             self.rng.shuffle(&mut deck);
             self.hands = serde_json::to_value(&(serde_json::Value::Object(vec![(__str_of(&(((self.players).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (__str_of(&(((self.players).as_ref().expect("NoneType is not subscriptable")).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect()))).unwrap();
             for _ in 0..8 {
-                for pid in self.players.into_iter() {
-                    (self.hands).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().push(deck.pop().unwrap());
+                for pid in { let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+                    (self.hands).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone().push(deck.pop().unwrap());
                 }
             }
             self.field = Some(serde_json::to_value(&((0..8).collect::<Vec<i64>>().iter().map(|_| deck.pop().unwrap()).collect::<Vec<_>>())).unwrap());
             let mut counts = serde_json::Value::Object(vec![].into_iter().collect());
-            for c in self.field.into_iter() {
+            for c in { let __v = ((self.field).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 { let __vk_0 = ((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone(); let __vv_1 = serde_json::to_value(&(__xlate_value_binop("+", &__get_or(&counts, ((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone(), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(1)).unwrap()))).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => counts[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { counts[__ki as usize] = __vv_1; } else { counts[__kn.to_string().as_str()] = __vv_1; }, __other => { counts[__other.to_string().as_str()] = __vv_1; } } }
             }
             if __xlate_value_compare("<", &counts.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())), &serde_json::to_value(&(3)).unwrap()) {
@@ -1926,9 +1926,9 @@ impl KoikoiMatch {
                 break;
             }
         }
-        self.captured = Some(serde_json::to_value(&(self.players.into_iter().map(|pid| (pid, vec![])).collect::<std::collections::HashMap<_, _>>())).unwrap());
-        self.koikoi_counts = Some(serde_json::to_value(&(self.players.into_iter().map(|pid| (pid, 0)).collect::<std::collections::HashMap<_, _>>())).unwrap());
-        self.checked_points = Some(serde_json::to_value(&(self.players.into_iter().map(|pid| (pid, 0)).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        self.captured = Some(serde_json::to_value(&(({ let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| (pid, vec![])).collect::<std::collections::HashMap<_, _>>()))).unwrap());
+        self.koikoi_counts = Some(serde_json::to_value(&(({ let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| (pid, 0)).collect::<std::collections::HashMap<_, _>>()))).unwrap());
+        self.checked_points = Some(serde_json::to_value(&(({ let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| (pid, 0)).collect::<std::collections::HashMap<_, _>>()))).unwrap());
         self.current = Some(dealer);
         self.phase = "play".to_string();
         self.pending = serde_json::Value::Null;
@@ -1940,7 +1940,7 @@ impl KoikoiMatch {
     }
     pub fn _field_matches(&mut self, card_id: i64) -> Vec<Value> {
         let mut month = ((CARDS).get(&card_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", card_id))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone();
-        self.field.into_iter().filter(|c| __xlate_value_compare("==", &((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone(), &month)).map(|c| c).collect::<Vec<_>>()
+        { let __v = ((self.field).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| __xlate_value_compare("==", &((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone(), &month)).map(|c| c).collect::<Vec<_>>()
     }
     pub fn play_hand<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `play_hand` has unannotated parameter `player`")

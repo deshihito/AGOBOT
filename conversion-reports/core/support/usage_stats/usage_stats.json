@@ -2,8 +2,8 @@
   "source": "core/support/usage_stats/usage_stats.py",
   "from": "python",
   "to": "rust",
-  "total": 624,
-  "full": 566,
+  "total": 622,
+  "full": 564,
   "partial": 55,
   "unsupported": [
     {

@@ -4812,7 +4812,6 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
-pub use crate::core::support::sns::SNS_PLATFORMS;
 pub use crate::core::support::sns::SnsError;
 pub use crate::core::support::sns::get_sns_settings;
 pub use crate::core::support::sns::normalize_rss_url;
@@ -4961,7 +4960,7 @@ impl RssSettingsTest {
         __errs
     }
     pub fn test_rss_platform_registered(&mut self) {
-        __xlate_assert_in(__XlatePyVal::Str(("rss").to_string()), __XlatePyVal::Dict(SNS_PLATFORMS.iter().map(|__pyv_2| (__XlatePyVal::Str((&__pyv_2.0).to_string()), __XlatePyVal::List(((&__pyv_2.1)).iter().map(|__pyv_3| { let __pyt_4 = (__pyv_3); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_4.0).to_string()), __XlatePyVal::Str((&__pyt_4.1).to_string())]) }).collect()))).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("rss").to_string()), __xlate_py_from_json(&(crate::core::support::sns::__data_SNS_PLATFORMS())), self.__base.long_message, None);
     }
     pub fn test_rss_sub_round_trip(&mut self) {
         let mut raw = serde_json::Value::Object(vec![(("subs").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("platform").to_string(), serde_json::to_value(&("rss")).unwrap()), (("key").to_string(), serde_json::to_value(&("https://example.com/feed")).unwrap()), (("name").to_string(), serde_json::to_value(&("Blog")).unwrap()), (("seen").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("a").to_string())]))).unwrap())].into_iter().collect())]))).unwrap())].into_iter().collect());

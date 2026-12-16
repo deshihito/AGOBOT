@@ -964,6 +964,49 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1726,11 +1769,11 @@ impl std::fmt::Display for AttachmentInputError {
 }
 
 pub fn attachment_mime(attachment: &Value) -> String {
-    let mut content_type = { let __v = (attachment.get("content_type").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.split(";", 1)[(0) as usize].lower();
+    let mut content_type = { let __v = (attachment.get("content_type").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.split(";", 1)[((0) as i64) as usize].lower();
     if content_type {
         return content_type;
     }
-    (mimetypes.guess_type(attachment.get("filename").cloned().unwrap_or(serde_json::to_value(&("")).unwrap()))[(0) as usize] || !("application/octet-stream").is_empty())
+    __XlateOrStr::__xlate_or_str((mimetypes.guess_type(attachment.get("filename").cloned().unwrap_or(serde_json::to_value(&("")).unwrap()))[((0) as i64) as usize]).clone(), || ("application/octet-stream").to_string())
 }
 
 pub fn has_image_attachment(attachments: Vec<Value>) -> bool {
@@ -1769,7 +1812,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
             image_parts.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("image_url")).unwrap()), (("image_url").to_string(), (serde_json::Value::Object(vec![(("url").to_string(), serde_json::to_value(&(format!("data:{};base64,{}", mime, encoded))).unwrap())].into_iter().collect())).clone())].into_iter().collect()));
             continue;
         }
-        let mut suffix = if __xlate_value_compare("in", &serde_json::to_value(&(".")).unwrap(), &filename) { format!("{}{}", ".", filename.rsplit(".", 1)[(-1) as usize].lower()) } else { "".to_string() };
+        let mut suffix = if __xlate_value_compare("in", &serde_json::to_value(&(".")).unwrap(), &filename) { format!("{}{}", ".", filename.rsplit(".", 1)[((-1) as i64) as usize].lower()) } else { "".to_string() };
         let mut is_pdf = (suffix.as_str() == ".pdf" || mime.as_str() == "application/pdf");
         let mut is_docx = (suffix.as_str() == ".docx" || mime.as_str() == DOCX_MIME);
         if (!__data_TEXT_EXTENSIONS().contains(&suffix) && !(mime.starts_with(&"text/")) && !(is_pdf) && !(is_docx)) {
@@ -1791,7 +1834,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
                 let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                     // UNIMPLEMENTED: import `pypdf` has no Rust mapping (core/general/ai/ai_input.py:90:16)
-                    text = (PdfReader(BytesIO(data)).pages.into_iter().map(|page| (page.extract_text() || !("").is_empty()))).collect::<Vec<_>>().join("\n");
+                    text = (PdfReader(BytesIO(data)).pages.into_iter().map(|page| __XlateOrStr::__xlate_or_str((page.extract_text()).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n");
                     None
                 }));
                 match __try_res_0 {

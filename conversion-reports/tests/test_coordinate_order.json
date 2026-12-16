@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 334,
-  "full": 302,
+  "full": 301,
   "partial": 10,
   "unsupported": [
     {
@@ -17,6 +17,12 @@
       "node": "Function",
       "rule": "py-fn-def",
       "reason": "function `select_options` has unannotated parameter(s): panel"
+    },
+    {
+      "src": "tests/test_coordinate_order.py:45:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard"
     },
     {
       "src": "tests/test_coordinate_order.py:88:8",

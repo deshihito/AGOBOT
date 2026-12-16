@@ -6164,7 +6164,7 @@ impl PokerMoneyTest {
     }
     pub async fn test_cashout_returns_coins_and_clears_custody(&mut self) {
         (self.cog.buy_in(self.table, user(1), 500)).await;
-        let mut ok = (self.cog.cash_out(self.table, &(serde_json::to_value(&(1)).unwrap()))).await;
+        let mut ok = (self.cog.cash_out(self.table, 1)).await;
         __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(self.wallet.balances)), __XlatePyVal::Str(("1").to_string())), __XlatePyVal::Int(((1000)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6173,7 +6173,7 @@ impl PokerMoneyTest {
     pub async fn test_cashout_failure_keeps_custody(&mut self) {
         (self.cog.buy_in(self.table, user(1), 500)).await;
         self.wallet.fail_credit = true;
-        let mut ok = (self.cog.cash_out(self.table, &(serde_json::to_value(&(1)).unwrap()))).await;
+        let mut ok = (self.cog.cash_out(self.table, 1)).await;
         __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }

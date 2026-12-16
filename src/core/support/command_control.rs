@@ -1785,7 +1785,7 @@ impl RateCounter {
         let mut key = (guild_id, user_id, action_id);
         let mut hits = self._prune(key, ((window_seconds) as f64), now);
         if ((hits).len() as i64) >= count {
-            return (0.0).max(window_seconds - (now - (hits).get(0 as i64)));
+            return f64::max(((0.0) as f64), ((window_seconds - (now - (hits).get(0 as i64))) as f64));
         }
         hits.push(now);
         self._hits.insert(key, hits);

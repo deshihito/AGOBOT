@@ -2,9 +2,9 @@
   "source": "core/game/hub/game_records.py",
   "from": "python",
   "to": "rust",
-  "total": 1683,
-  "full": 1559,
-  "partial": 104,
+  "total": 1706,
+  "full": 1578,
+  "partial": 108,
   "unsupported": [
     {
       "src": "core/game/hub/game_records.py:199:4",
@@ -64,13 +64,13 @@
       "src": "core/game/hub/game_records.py:444:4",
       "node": "Function",
       "rule": "py-fn-def",
-      "reason": "function `record_wordle_daily` has unannotated parameter(s): user_id, guild_id"
+      "reason": "function `record_wordle_daily` has unannotated parameter(s): user_id"
     },
     {
-      "src": "core/game/hub/game_records.py:461:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `wordle_daily_for` has unannotated parameter(s): guild_id"
+      "src": "core/game/hub/game_records.py:467:15",
+      "node": "Call",
+      "rule": "py-builtin-sorted",
+      "reason": "sorted() key function cannot be proven callable over the element type"
     },
     {
       "src": "core/game/hub/game_records.py:506:4",
@@ -94,7 +94,7 @@
       "src": "core/game/hub/game_records.py:637:0",
       "node": "Function",
       "rule": "py-fn-def",
-      "reason": "function `record_wordle_daily_safely` has unannotated parameter(s): user_id, guild_id"
+      "reason": "function `record_wordle_daily_safely` has unannotated parameter(s): user_id"
     },
     {
       "src": "core/game/hub/game_records.py:647:0",
@@ -433,6 +433,18 @@
       "node": "Function",
       "rule": "param-type-inference",
       "reason": "parameter type(s) of `get_sweeper` inferred from same-module call sites/defaults: user_id: i64"
+    },
+    {
+      "src": "core/game/hub/game_records.py:461:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `wordle_daily_for` inferred from same-module call sites/defaults: guild_id: Option<Value>"
+    },
+    {
+      "src": "core/game/hub/game_records.py:465:19",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
     },
     {
       "src": "core/game/hub/game_records.py:469:4",

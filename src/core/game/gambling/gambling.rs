@@ -1984,7 +1984,10 @@ pub const SLOT_MIN_SPINS: i64 = 10;
 
 pub const SLOT_MAX_SPINS: i64 = 1000;
 
-pub const SLOT_BASE_MULTIPLIERS: &[(i64, f64)] = &[(2, 1.1), (3, 6), (4, 25), (5, 120), (6, 500), (7, 2000)];
+pub fn __data_SLOT_BASE_MULTIPLIERS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![((2).to_string(), serde_json::to_value(&(1.1)).unwrap()), ((3).to_string(), serde_json::to_value(&(6)).unwrap()), ((4).to_string(), serde_json::to_value(&(25)).unwrap()), ((5).to_string(), serde_json::to_value(&(120)).unwrap()), ((6).to_string(), serde_json::to_value(&(500)).unwrap()), ((7).to_string(), serde_json::to_value(&(2000)).unwrap())].into_iter().collect()))
+}
 
 pub const SLOT_PITY_STREAK: i64 = 3;
 

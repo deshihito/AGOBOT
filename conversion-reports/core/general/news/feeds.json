@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 506,
-  "full": 452,
+  "full": 454,
   "partial": 19,
   "unsupported": [
     {
@@ -163,12 +163,6 @@
       "reason": "method `get` has no rule"
     },
     {
-      "src": "core/general/news/feeds.py:236:27",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
-    },
-    {
       "src": "core/general/news/feeds.py:240:29",
       "node": "Call",
       "rule": null,
@@ -197,12 +191,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `get` has no rule"
-    },
-    {
-      "src": "core/general/news/feeds.py:255:23",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `strip` has no rule"
     },
     {
       "src": "core/general/news/feeds.py:258:25",

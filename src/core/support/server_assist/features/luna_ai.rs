@@ -1059,6 +1059,49 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -5625,15 +5668,18 @@ pub fn _sarashina_config() -> (Vec<String>, String) {
     (_sarashina_api_keys(), base_url)
 }
 
-pub const _sarashina_key_cursor: i64 = 0;
+pub fn __global__sarashina_key_cursor() -> &'static std::sync::Mutex<i64> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<i64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(0))
+}
 
 pub fn _sarashina_key_order() -> Vec<(i64, String)> {
     let mut keys = _sarashina_api_keys();
     if !(!(keys).is_empty()) {
         return Vec::<(i64, String)>::new();
     }
-    let mut start = __pymod(_sarashina_key_cursor, ((keys).len() as i64));
-    _sarashina_key_cursor += 1;
+    let mut start = __pymod(__global__sarashina_key_cursor().lock().unwrap().clone(), ((keys).len() as i64));
+    *__global__sarashina_key_cursor().lock().unwrap() += 1;
     let mut indexed = keys.iter().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x.clone())).collect::<Vec<_>>().iter().cloned().collect::<Vec<_>>();
     (__xlate_slice_vec(&indexed, Some(start as i64), None, None)).iter().cloned().chain((__xlate_slice_vec(&indexed, None, Some(start as i64), None)).iter().cloned()).collect::<Vec<_>>()
 }
@@ -6331,7 +6377,7 @@ pub fn _log_db_error(action: String, exc: BaseException) {
 pub fn _load_memory_sync(client: &Value, guild_id: i64, key: String) -> String {
     let mut rows = client.table("luna_ai_memories").select("memory_text").eq("guild_id", guild_id).eq("persona_key", key).execute().data;
     if rows {
-        return format!("{}", (rows[(0) as usize].get("memory_text") || !("").is_empty()));
+        return format!("{}", __XlateOrStr::__xlate_or_str((rows[((0) as i64) as usize].get("memory_text")).clone(), || ("").to_string()));
     }
     "".to_string()
 }
@@ -6556,7 +6602,7 @@ pub fn _query_terms(query: String) -> HashSet<String> {
 pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) -> (i64, bool) {
     let mut title = __str_of(&{ let __v = (__get(&chunk, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
     let mut haystack = format!("{}\n{}", title, __str_of(&{ let __v = (__get(&chunk, "text")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })).to_lowercase();
-    let mut boosted = { let __v = (__get(&chunk, "keys")).clone(); if __truthy(&(__v)) { Some((__v).clone()) } else { { let _ = (()); None } } }.into_iter().any(|key| (((format!("{}", key).to_lowercase()).chars().count() as i64) >= 2 && query_lower.contains(&format!("{}", key).to_lowercase())));
+    let mut boosted = { let __v = (({ let __v = (__get(&chunk, "keys")).clone(); if __truthy(&(__v)) { Some((__v).clone()) } else { { let _ = (()); None } } }).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|key| (((__str_of(&key).to_lowercase()).chars().count() as i64) >= 2 && query_lower.contains(&__str_of(&key).to_lowercase())));
     let mut score = if boosted { RAG_KEY_BOOST } else { 0 };
     let mut title_lower = title.to_lowercase();
     for term in terms.iter().cloned() {
@@ -6949,14 +6995,14 @@ pub async fn _integrate_memory(runtime: _Runtime, client: &Value) {
     let mut memory_text = { let __v = (loaded_memory).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } };
     let mut prompt = build_integration_prompt(&(memory_text), &(turns));
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (new_memory) escape into enclosing scope (core/support/server_assist/features/luna_ai.py:1514:4)
-    let mut new_memory = (new_memory || !("").is_empty()).strip();
-    if new_memory.startswith("```") {
+    let mut new_memory = __XlateOrStr::__xlate_or_str((new_memory).clone(), || ("").to_string()).trim().to_string();
+    if new_memory.starts_with(&"```") {
         new_memory = __XlatePattern::new(&"^```[a-zA-Z]*\\n|\\n```$").sub(&"", &new_memory).trim().to_string();
     }
-    if !(new_memory) {
+    if !(!(new_memory).is_empty()) {
         return;
     }
-    let (mut saved_ok, mut _saved) = (_db_call("記憶保存".to_string(), || _save_memory_sync(client, runtime.guild_id, key, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).await;
+    let (mut saved_ok, mut _saved) = (_db_call("記憶保存".to_string(), || _save_memory_sync(client, runtime.guild_id, key, __xlate_slice_str(&new_memory, None, Some(MEMORY_MAX_CHARS as i64), None)))).await;
     if !(saved_ok) {
         return;
     }
@@ -7715,8 +7761,8 @@ impl LunaSettingsView {
     pub fn get_timeout(&self) -> Option<f64> { self.__base.get_timeout() }
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
-    pub fn __classvar_feature_key() -> &str {
-        static DATA: std::sync::OnceLock<&str> = std::sync::OnceLock::new();
+    pub fn __classvar_feature_key() -> &'static str {
+        static DATA: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
         DATA.get_or_init(|| KEY).clone()
     }
     // UNIMPLEMENTED: function `reopen` has unannotated parameter(s): interaction (core/support/server_assist/features/luna_ai.py:2046:4)

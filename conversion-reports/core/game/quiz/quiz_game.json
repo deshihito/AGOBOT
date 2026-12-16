@@ -2,8 +2,8 @@
   "source": "core/game/quiz/quiz_game.py",
   "from": "python",
   "to": "rust",
-  "total": 242,
-  "full": 231,
+  "total": 238,
+  "full": 227,
   "partial": 9,
   "unsupported": [
     {

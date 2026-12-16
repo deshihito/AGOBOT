@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 130,
-  "full": 117,
+  "full": 116,
   "partial": 6,
   "unsupported": [
     {
@@ -11,6 +11,12 @@
       "node": "Import",
       "rule": "project-import",
       "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_minesweeper"
+    },
+    {
+      "src": "core/game/minesweeper/cog.py:30:0",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard"
     },
     {
       "src": "core/game/minesweeper/cog.py:31:0",

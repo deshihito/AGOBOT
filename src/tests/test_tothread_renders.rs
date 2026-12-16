@@ -6067,8 +6067,8 @@ impl MinesweeperRefreshTest {
     }
     pub async fn test_refresh_renders_board_off_loop(&mut self) {
         // UNIMPLEMENTED: project import `core.game.minesweeper.cog` has unresolved symbol(s): BoardPanel (tests/test_tothread_renders.py:73:8)
-        use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
-        let mut board = MinesweeperBoard::new("easy".to_string(), __XlateRandom::new_seeded(42));
+        // UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard (tests/test_tothread_renders.py:74:8)
+        let mut board = MinesweeperBoard::new("easy", __XlateRandom::new_seeded(42));
         let mut panel = BoardPanel(__XlateMock::new("MagicMock"), __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]), board);
         let mut recorder = _ThreadRecorder::new(serde_json::to_value(&(__XlateMock::new_named("MagicMock", "board-file"))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_tothread_renders.py:79:8)

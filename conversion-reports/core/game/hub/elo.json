@@ -52,7 +52,7 @@
       "src": "core/game/hub/elo.py:171:0",
       "node": "Function",
       "rule": "py-fn-def",
-      "reason": "function `record_draw_safely` has unannotated parameter(s): guild_id, user_a, user_b"
+      "reason": "function `record_draw_safely` has unannotated parameter(s): user_a, user_b"
     },
     {
       "src": "core/game/hub/elo.py:179:0",

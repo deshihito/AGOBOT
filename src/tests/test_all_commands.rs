@@ -19,6 +19,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 
 fn __xlate_value_type_name(__v: &serde_json::Value) -> &'static str {
     match __v {
@@ -7633,6 +7637,16 @@ pub const USER_ID: i64 = 4242;
 
 pub const OPTIONAL_COGS: &[(&str, &str)] = &[("judgement", "needle")];
 
+pub fn __data_SLASH_ARGUMENTS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("general").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("vc").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("support").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("game").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("help").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("quick").to_string(), (serde_json::Value::Object(vec![(("action").to_string(), serde_json::to_value(&("存在しない機能")).unwrap())].into_iter().collect())).clone())].into_iter().collect()))
+}
+
+pub fn __data_PREFIX_ARGUMENTS() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("all_stats").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("mood").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("doubt").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("terminal").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("guild").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("d1ping").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("check_api").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("ggrks").to_string(), (serde_json::Value::Object(vec![(("keyword").to_string(), serde_json::to_value(&("discord")).unwrap())].into_iter().collect())).clone()), (("coin").to_string(), (serde_json::Value::Object(vec![(("amount").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone()), (("ffversion").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("ai").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("gvcperm").to_string(), (serde_json::Value::Object(vec![(("room_name").to_string(), serde_json::to_value(&("room")).unwrap())].into_iter().collect())).clone()), (("logs").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("usage_stats").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("wbstate").to_string(), (serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("123456789012345678")).unwrap())].into_iter().collect())).clone())].into_iter().collect()))
+}
+
 pub fn __data_KNOWN_ISSUES() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
@@ -7647,35 +7661,42 @@ pub fn __data_BUILTIN_PREFIX() -> &'static HashSet<String> {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
+    pub data: Option<Value>,
+    pub count: Option<Value>,
 }
 impl FakeResponse {
-    pub fn __xlate_placeholder() -> Self { Self {  } }
+    pub fn __xlate_placeholder() -> Self { Self { data: None, count: None } }
     pub fn new(data: Value, count: Value) -> Self {
-        let mut __this = Self {  };
-        __this.data = data.clone();
-        __this.count = if __xlate_value_compare("is-not", &count, &{ let _ = (()); serde_json::Value::Null }) { count } else { serde_json::to_value(&(__len(&{ let __v = (data).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }))).unwrap() };
+        let mut __this = Self { data: None, count: None };
+        __this.data = Some(data);
+        __this.count = Some(if __xlate_value_compare("is-not", &count, &{ let _ = (()); serde_json::Value::Null }) { count } else { serde_json::to_value(&(__len(&{ let __v = (data).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }))).unwrap() });
         __this
     }
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeQuery {
+    pub db: Option<Value>,
+    pub table: Option<Value>,
     pub action: String,
+    pub payload: Option<Value>,
+    pub on_conflict: Option<Value>,
+    pub filters: Vec<Value>,
     pub negate: bool,
     pub _order: Option<Value>,
     pub _limit: Option<Value>,
     pub _single: bool,
 }
 impl FakeQuery {
-    pub fn __xlate_placeholder() -> Self { Self { action: String::new(), negate: false, _order: None, _limit: None, _single: false } }
+    pub fn __xlate_placeholder() -> Self { Self { db: None, table: None, action: String::new(), payload: None, on_conflict: None, filters: Vec::new(), negate: false, _order: None, _limit: None, _single: false } }
     pub fn new(db: Value, table: Value) -> Self {
-        let mut __this = Self { action: String::new(), negate: false, _order: None, _limit: None, _single: false };
-        __this.db = db.clone();
-        __this.table = table.clone();
+        let mut __this = Self { db: None, table: None, action: String::new(), payload: None, on_conflict: None, filters: Vec::new(), negate: false, _order: None, _limit: None, _single: false };
+        __this.db = Some(db);
+        __this.table = Some(table);
         __this.action = "select".to_string();
-        __this.payload = ();
-        __this.on_conflict = ();
-        __this.filters = vec![];
+        __this.payload = None;
+        __this.on_conflict = None;
+        __this.filters = Vec::<serde_json::Value>::new();
         __this.negate = false;
         __this._order = None;
         __this._limit = None;
@@ -7748,55 +7769,55 @@ impl FakeQuery {
         self
     }
     // UNIMPLEMENTED: class variable `maybe_single` has no determinable type (tests/test_all_commands.py:159:4)
-    pub fn _match<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `_match` has unannotated parameter `row`")
+    pub fn _match(&mut self, row: &Value) -> bool {
+        self.filters.iter().all(|(column, test)| test(__get(&row, column)))
     }
     pub fn execute(&mut self) -> FakeResponse {
-        let mut rows = self.db.tables.setdefault(self.table, vec![]);
+        let mut rows = ((self.db).as_ref().and_then(|__v| __v.get("tables")).cloned().unwrap_or(serde_json::Value::Null)).as_object_mut().unwrap().entry(self.table).or_insert(serde_json::Value::Array(vec![])).clone();
         if { let __in_lhs = self.action; let __in_t = ("insert".to_string(), "upsert".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
-            let mut payloads = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { self.payload } else { vec![self.payload] };
+            let mut payloads = if (self.payload).as_ref().map_or(false, |__v| (__v.is_array())) { self.payload } else { Some(serde_json::to_value(&(vec![self.payload])).unwrap()) };
             let mut out = vec![];
-            let mut keys = if self.on_conflict { (self.on_conflict || !("").is_empty()).split(",") } else { () };
-            for payload in payloads {
+            let mut keys = if (self.on_conflict).as_ref().is_some_and(|__x| __truthy(__x)) { { let __v = (self.on_conflict).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }.split(",") } else { () };
+            for payload in { let __v = ((payloads).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 let mut existing = ();
                 if self.action.as_str() == "upsert" {
-                    let mut match_keys = (keys || !(__xlate_slice_vec(&{ let __t = (("id".to_string(), "user_id".to_string(), "guild_id".to_string(), "name".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.filter(|k| payload.contains(&k)).map(|k| k).collect::<Vec<_>>(), None, Some(1 as i64), None)).is_empty());
-                    existing = rows.into_iter().filter(|r| (match_keys && match_keys.into_iter().all(|k| r.get(k) == payload.get(k)))).map(|r| r).next();
+                    let mut match_keys = (keys || !(__xlate_slice_vec(&{ let __t = (("id".to_string(), "user_id".to_string(), "guild_id".to_string(), "name".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.filter(|k| __xlate_value_compare("in", &serde_json::to_value(&(k)).unwrap(), &payload)).map(|k| k).collect::<Vec<_>>(), None, Some(1 as i64), None)).is_empty());
+                    existing = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| (match_keys && match_keys.into_iter().all(|k| __xlate_value_compare("==", &(__get(&r, k)).clone(), &(__get(&payload, k)).clone())))).map(|r| r).next();
                 }
                 if existing.is_some() {
                     existing.update(payload);
                     out.push(dict(existing));
                 } else {
-                    let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+                    let mut row = { let mut __dict_0 = serde_json::Map::new(); __dict_0.insert(("id").to_string(), serde_json::to_value(&(__len(&rows) + 1)).unwrap()); match &(payload) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_0.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } serde_json::Value::Object(__dict_0) };
                     rows.push(row.clone());
                     out.push(serde_json::to_value(&(row)).unwrap_or(serde_json::Value::Null));
                 }
             }
             return FakeResponse::new(serde_json::to_value(&(out)).unwrap(), serde_json::Value::Null);
         }
-        let mut matched = rows.into_iter().filter(|r| self._match(r)).map(|r| r).collect::<Vec<_>>();
+        let mut matched = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self._match(&(r))).map(|r| r).collect::<Vec<_>>();
         if self.action.as_str() == "update" {
             for row in matched {
-                row.update(self.payload);
+                { let __src = serde_json::to_value(&(self.payload)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (row).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
             }
-            return FakeResponse::new(serde_json::to_value(&(matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>())).unwrap(), serde_json::Value::Null);
+            return FakeResponse::new(serde_json::to_value(&(matched.iter().map(|r| serde_json::to_value(&((*r))).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>())).unwrap(), serde_json::Value::Null);
         }
         if self.action.as_str() == "delete" {
             for row in matched {
                 rows.remove(row);
             }
-            return FakeResponse::new(serde_json::to_value(&(matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>())).unwrap(), serde_json::Value::Null);
+            return FakeResponse::new(serde_json::to_value(&(matched.iter().map(|r| serde_json::to_value(&((*r))).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>())).unwrap(), serde_json::Value::Null);
         }
         if (self._order).as_ref().is_some_and(|__x| __truthy(__x)) {
             let (mut column, mut desc) = self._order;
-            matched = todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type");
+            matched = { let __v = matched.clone(); let __rev = desc; let __kf = |__xlate_elem: Value| { let r = __xlate_elem; (__xlate_value_compare("is", &(__get(&r, column)).clone(), &{ let _ = (()); serde_json::Value::Null }), { let __v = (__get(&r, column)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
         }
         if self._limit.is_some() {
-            matched = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+            matched = __xlate_slice_vec(&matched, None, Some(self._limit as i64), None);
         }
-        let mut data = matched.into_iter().map(|r| dict(r)).collect::<Vec<_>>();
+        let mut data = matched.iter().map(|r| serde_json::to_value(&((*r))).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>();
         if self._single {
-            return FakeResponse::new(serde_json::to_value(&(if data { data[(0) as usize] } else { () })).unwrap(), serde_json::to_value(&(((data).len() as i64))).unwrap());
+            return FakeResponse::new(serde_json::to_value(&(if data { data[((0) as i64) as usize] } else { () })).unwrap(), serde_json::to_value(&(((data).len() as i64))).unwrap());
         }
         FakeResponse::new(serde_json::to_value(&(data)).unwrap(), serde_json::Value::Null)
     }
@@ -7843,17 +7864,17 @@ pub async fn _no_history(args: Vec<Value>, kwargs: HashMap<String, Value>) {
 pub fn fake_member(user_id: i64, guild: __XlateMock, recorder: Recorder, name: String) -> __XlateMock {
     let mut member = __XlateMock::new("MagicMock");
     { let __mock = (member).clone(); __mock.set_attr_py("id", __XlatePyVal::Int(((user_id)) as i128)); }
-    let __chain_0 = name;
-    let __chain_1 = __chain_0.clone();
-    { let __mock = (member).clone(); __mock.set_attr_py("name", __XlatePyVal::Str((__chain_1).to_string())); }
-    let __chain_2 = __chain_0.clone();
-    { let __mock = (member).clone(); __mock.set_attr_py("display_name", __XlatePyVal::Str((__chain_2).to_string())); }
-    { let __mock = (member).clone(); __mock.set_attr_py("global_name", __XlatePyVal::Str((__chain_0).to_string())); }
+    let __chain_1 = name;
+    let __chain_2 = __chain_1.clone();
+    { let __mock = (member).clone(); __mock.set_attr_py("name", __XlatePyVal::Str((__chain_2).to_string())); }
+    let __chain_3 = __chain_1.clone();
+    { let __mock = (member).clone(); __mock.set_attr_py("display_name", __XlatePyVal::Str((__chain_3).to_string())); }
+    { let __mock = (member).clone(); __mock.set_attr_py("global_name", __XlatePyVal::Str((__chain_1).to_string())); }
     { let __mock = (member).clone(); __mock.set_attr_py("mention", __XlatePyVal::Str((format!("<@{}>", user_id)).to_string())); }
     { let __mock = (member).clone(); __mock.set_attr_py("bot", __XlatePyVal::Bool((false))); }
     { let __mock = (member).clone(); __mock.set_attr_mock("display_avatar", ({ let __mock = __XlateMock::new("MagicMock"); __mock.set_attr_py("url", __XlatePyVal::Str(("https://example.invalid/a.png").to_string())); __mock }).clone()); }
     { let __mock = (member).clone(); __mock.set_attr_mock("avatar", ((member).attr("display_avatar")).clone()); }
-    { let __mock = (member).clone(); __mock.set_attr_py("guild_permissions", { let __pyo_5 = &((__XlatePermissions::all())); __XlatePyVal::Object(format!("{:?}", __pyo_5), "Permissions".to_string(), vec![("value".to_string(), __XlatePyVal::Int(__pyo_5.get_value() as i128)), ("create_instant_invite".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("create_instant_invite"))), ("kick_members".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("kick_members"))), ("ban_members".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("ban_members"))), ("administrator".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("administrator"))), ("manage_channels".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_channels"))), ("manage_guild".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_guild"))), ("add_reactions".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("add_reactions"))), ("view_audit_log".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("view_audit_log"))), ("priority_speaker".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("priority_speaker"))), ("stream".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("stream"))), ("read_messages".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("read_messages"))), ("view_channel".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("view_channel"))), ("send_messages".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("send_messages"))), ("send_tts_messages".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("send_tts_messages"))), ("manage_messages".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_messages"))), ("embed_links".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("embed_links"))), ("attach_files".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("attach_files"))), ("read_message_history".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("read_message_history"))), ("mention_everyone".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("mention_everyone"))), ("external_emojis".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("external_emojis"))), ("use_external_emojis".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("use_external_emojis"))), ("view_guild_insights".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("view_guild_insights"))), ("connect".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("connect"))), ("speak".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("speak"))), ("mute_members".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("mute_members"))), ("deafen_members".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("deafen_members"))), ("move_members".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("move_members"))), ("use_voice_activation".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("use_voice_activation"))), ("change_nickname".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("change_nickname"))), ("manage_nicknames".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_nicknames"))), ("manage_roles".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_roles"))), ("manage_permissions".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_permissions"))), ("manage_webhooks".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_webhooks"))), ("manage_expressions".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_expressions"))), ("manage_emojis".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_emojis"))), ("manage_emojis_and_stickers".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_emojis_and_stickers"))), ("use_application_commands".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("use_application_commands"))), ("request_to_speak".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("request_to_speak"))), ("manage_events".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_events"))), ("manage_threads".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("manage_threads"))), ("create_public_threads".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("create_public_threads"))), ("create_private_threads".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("create_private_threads"))), ("external_stickers".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("external_stickers"))), ("use_external_stickers".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("use_external_stickers"))), ("send_messages_in_threads".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("send_messages_in_threads"))), ("use_embedded_activities".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("use_embedded_activities"))), ("moderate_members".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("moderate_members"))), ("view_creator_monetization_analytics".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("view_creator_monetization_analytics"))), ("use_soundboard".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("use_soundboard"))), ("create_expressions".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("create_expressions"))), ("create_events".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("create_events"))), ("use_external_sounds".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("use_external_sounds"))), ("send_voice_messages".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("send_voice_messages"))), ("set_voice_channel_status".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("set_voice_channel_status"))), ("send_polls".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("send_polls"))), ("create_polls".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("create_polls"))), ("use_external_apps".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("use_external_apps"))), ("pin_messages".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("pin_messages"))), ("bypass_slowmode".to_string(), __XlatePyVal::Bool(__pyo_5.get_flag("bypass_slowmode")))], vec!["Permissions".to_string()]) }); }
+    { let __mock = (member).clone(); __mock.set_attr_py("guild_permissions", { let __pyo_6 = &((__XlatePermissions::all())); __XlatePyVal::Object(format!("{:?}", __pyo_6), "Permissions".to_string(), vec![("value".to_string(), __XlatePyVal::Int(__pyo_6.get_value() as i128)), ("create_instant_invite".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("create_instant_invite"))), ("kick_members".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("kick_members"))), ("ban_members".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("ban_members"))), ("administrator".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("administrator"))), ("manage_channels".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_channels"))), ("manage_guild".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_guild"))), ("add_reactions".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("add_reactions"))), ("view_audit_log".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("view_audit_log"))), ("priority_speaker".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("priority_speaker"))), ("stream".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("stream"))), ("read_messages".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("read_messages"))), ("view_channel".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("view_channel"))), ("send_messages".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("send_messages"))), ("send_tts_messages".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("send_tts_messages"))), ("manage_messages".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_messages"))), ("embed_links".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("embed_links"))), ("attach_files".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("attach_files"))), ("read_message_history".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("read_message_history"))), ("mention_everyone".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("mention_everyone"))), ("external_emojis".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("external_emojis"))), ("use_external_emojis".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("use_external_emojis"))), ("view_guild_insights".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("view_guild_insights"))), ("connect".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("connect"))), ("speak".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("speak"))), ("mute_members".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("mute_members"))), ("deafen_members".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("deafen_members"))), ("move_members".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("move_members"))), ("use_voice_activation".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("use_voice_activation"))), ("change_nickname".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("change_nickname"))), ("manage_nicknames".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_nicknames"))), ("manage_roles".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_roles"))), ("manage_permissions".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_permissions"))), ("manage_webhooks".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_webhooks"))), ("manage_expressions".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_expressions"))), ("manage_emojis".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_emojis"))), ("manage_emojis_and_stickers".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_emojis_and_stickers"))), ("use_application_commands".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("use_application_commands"))), ("request_to_speak".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("request_to_speak"))), ("manage_events".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_events"))), ("manage_threads".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("manage_threads"))), ("create_public_threads".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("create_public_threads"))), ("create_private_threads".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("create_private_threads"))), ("external_stickers".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("external_stickers"))), ("use_external_stickers".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("use_external_stickers"))), ("send_messages_in_threads".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("send_messages_in_threads"))), ("use_embedded_activities".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("use_embedded_activities"))), ("moderate_members".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("moderate_members"))), ("view_creator_monetization_analytics".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("view_creator_monetization_analytics"))), ("use_soundboard".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("use_soundboard"))), ("create_expressions".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("create_expressions"))), ("create_events".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("create_events"))), ("use_external_sounds".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("use_external_sounds"))), ("send_voice_messages".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("send_voice_messages"))), ("set_voice_channel_status".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("set_voice_channel_status"))), ("send_polls".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("send_polls"))), ("create_polls".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("create_polls"))), ("use_external_apps".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("use_external_apps"))), ("pin_messages".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("pin_messages"))), ("bypass_slowmode".to_string(), __XlatePyVal::Bool(__pyo_6.get_flag("bypass_slowmode")))], vec!["Permissions".to_string()]) }); }
     { let __mock = (member).clone(); __mock.set_attr_py("roles", __XlatePyVal::List(vec![])); }
     { let __mock = (member).clone(); __mock.set_attr_py("voice", __XlatePyVal::Null); }
     { let __mock = (member).clone(); __mock.set_attr_mock("guild", (guild).clone()); }
@@ -7862,8 +7883,8 @@ pub fn fake_member(user_id: i64, guild: __XlateMock, recorder: Recorder, name: S
     { let __mock = (member).clone(); __mock.set_attr_mock("remove_roles", (__XlateMock::new("AsyncMock")).clone()); }
     { let __mock = (member).clone(); __mock.set_attr_mock("timeout", (__XlateMock::new("AsyncMock")).clone()); }
     { let __mock = (member).clone(); __mock.set_attr_mock("edit", (__XlateMock::new("AsyncMock")).clone()); }
-    { let __mock = (member).clone(); __mock.set_attr_py("created_at", { let __pyo_8 = &((__XlateDatetime::new(2020, 1, 1, 0, 0, 0, 0, Some(__XlateTimezone::utc())))); __XlatePyVal::Object(format!("{:?}", __pyo_8), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_8.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_8.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_8.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_8.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_8.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_8.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_8.microsecond as i128)), ("tzinfo".to_string(), match __pyo_8.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }); }
-    { let __mock = (member).clone(); __mock.set_attr_py("joined_at", { let __pyo_11 = &((__XlateDatetime::new(2021, 1, 1, 0, 0, 0, 0, Some(__XlateTimezone::utc())))); __XlatePyVal::Object(format!("{:?}", __pyo_11), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_11.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_11.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_11.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_11.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_11.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_11.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_11.microsecond as i128)), ("tzinfo".to_string(), match __pyo_11.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }); }
+    { let __mock = (member).clone(); __mock.set_attr_py("created_at", { let __pyo_9 = &((__XlateDatetime::new(2020, 1, 1, 0, 0, 0, 0, Some(__XlateTimezone::utc())))); __XlatePyVal::Object(format!("{:?}", __pyo_9), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_9.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_9.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_9.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_9.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_9.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_9.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_9.microsecond as i128)), ("tzinfo".to_string(), match __pyo_9.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }); }
+    { let __mock = (member).clone(); __mock.set_attr_py("joined_at", { let __pyo_12 = &((__XlateDatetime::new(2021, 1, 1, 0, 0, 0, 0, Some(__XlateTimezone::utc())))); __XlatePyVal::Object(format!("{:?}", __pyo_12), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_12.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_12.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_12.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_12.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_12.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_12.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_12.microsecond as i128)), ("tzinfo".to_string(), match __pyo_12.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }); }
     member
 }
 
@@ -7878,7 +7899,7 @@ pub fn fake_env(bot: __XlateBot) -> (Recorder, __XlateMock, __XlateMock, __Xlate
     { let __mock = (guild).clone(); __mock.set_attr_py("text_channels", __XlatePyVal::List(vec![])); }
     { let __mock = (guild).clone(); __mock.set_attr_py("channels", __XlatePyVal::List(vec![])); }
     { let __mock = (guild).clone(); __mock.set_attr_py("categories", __XlatePyVal::List(vec![])); }
-    { let __mock = (guild).clone(); __mock.set_attr_mock("me", ({ let __mock = __XlateMock::new("MagicMock"); __mock.set_attr_py("guild_permissions", { let __pyo_14 = &((__XlatePermissions::all())); __XlatePyVal::Object(format!("{:?}", __pyo_14), "Permissions".to_string(), vec![("value".to_string(), __XlatePyVal::Int(__pyo_14.get_value() as i128)), ("create_instant_invite".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("create_instant_invite"))), ("kick_members".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("kick_members"))), ("ban_members".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("ban_members"))), ("administrator".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("administrator"))), ("manage_channels".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_channels"))), ("manage_guild".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_guild"))), ("add_reactions".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("add_reactions"))), ("view_audit_log".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("view_audit_log"))), ("priority_speaker".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("priority_speaker"))), ("stream".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("stream"))), ("read_messages".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("read_messages"))), ("view_channel".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("view_channel"))), ("send_messages".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("send_messages"))), ("send_tts_messages".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("send_tts_messages"))), ("manage_messages".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_messages"))), ("embed_links".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("embed_links"))), ("attach_files".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("attach_files"))), ("read_message_history".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("read_message_history"))), ("mention_everyone".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("mention_everyone"))), ("external_emojis".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("external_emojis"))), ("use_external_emojis".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("use_external_emojis"))), ("view_guild_insights".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("view_guild_insights"))), ("connect".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("connect"))), ("speak".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("speak"))), ("mute_members".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("mute_members"))), ("deafen_members".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("deafen_members"))), ("move_members".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("move_members"))), ("use_voice_activation".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("use_voice_activation"))), ("change_nickname".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("change_nickname"))), ("manage_nicknames".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_nicknames"))), ("manage_roles".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_roles"))), ("manage_permissions".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_permissions"))), ("manage_webhooks".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_webhooks"))), ("manage_expressions".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_expressions"))), ("manage_emojis".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_emojis"))), ("manage_emojis_and_stickers".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_emojis_and_stickers"))), ("use_application_commands".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("use_application_commands"))), ("request_to_speak".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("request_to_speak"))), ("manage_events".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_events"))), ("manage_threads".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("manage_threads"))), ("create_public_threads".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("create_public_threads"))), ("create_private_threads".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("create_private_threads"))), ("external_stickers".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("external_stickers"))), ("use_external_stickers".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("use_external_stickers"))), ("send_messages_in_threads".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("send_messages_in_threads"))), ("use_embedded_activities".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("use_embedded_activities"))), ("moderate_members".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("moderate_members"))), ("view_creator_monetization_analytics".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("view_creator_monetization_analytics"))), ("use_soundboard".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("use_soundboard"))), ("create_expressions".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("create_expressions"))), ("create_events".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("create_events"))), ("use_external_sounds".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("use_external_sounds"))), ("send_voice_messages".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("send_voice_messages"))), ("set_voice_channel_status".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("set_voice_channel_status"))), ("send_polls".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("send_polls"))), ("create_polls".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("create_polls"))), ("use_external_apps".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("use_external_apps"))), ("pin_messages".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("pin_messages"))), ("bypass_slowmode".to_string(), __XlatePyVal::Bool(__pyo_14.get_flag("bypass_slowmode")))], vec!["Permissions".to_string()]) }); __mock.set_attr_py("id", __XlatePyVal::Int(((1)) as i128)); __mock }).clone()); }
+    { let __mock = (guild).clone(); __mock.set_attr_mock("me", ({ let __mock = __XlateMock::new("MagicMock"); __mock.set_attr_py("guild_permissions", { let __pyo_15 = &((__XlatePermissions::all())); __XlatePyVal::Object(format!("{:?}", __pyo_15), "Permissions".to_string(), vec![("value".to_string(), __XlatePyVal::Int(__pyo_15.get_value() as i128)), ("create_instant_invite".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("create_instant_invite"))), ("kick_members".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("kick_members"))), ("ban_members".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("ban_members"))), ("administrator".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("administrator"))), ("manage_channels".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_channels"))), ("manage_guild".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_guild"))), ("add_reactions".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("add_reactions"))), ("view_audit_log".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("view_audit_log"))), ("priority_speaker".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("priority_speaker"))), ("stream".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("stream"))), ("read_messages".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("read_messages"))), ("view_channel".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("view_channel"))), ("send_messages".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("send_messages"))), ("send_tts_messages".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("send_tts_messages"))), ("manage_messages".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_messages"))), ("embed_links".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("embed_links"))), ("attach_files".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("attach_files"))), ("read_message_history".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("read_message_history"))), ("mention_everyone".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("mention_everyone"))), ("external_emojis".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("external_emojis"))), ("use_external_emojis".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("use_external_emojis"))), ("view_guild_insights".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("view_guild_insights"))), ("connect".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("connect"))), ("speak".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("speak"))), ("mute_members".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("mute_members"))), ("deafen_members".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("deafen_members"))), ("move_members".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("move_members"))), ("use_voice_activation".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("use_voice_activation"))), ("change_nickname".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("change_nickname"))), ("manage_nicknames".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_nicknames"))), ("manage_roles".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_roles"))), ("manage_permissions".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_permissions"))), ("manage_webhooks".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_webhooks"))), ("manage_expressions".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_expressions"))), ("manage_emojis".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_emojis"))), ("manage_emojis_and_stickers".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_emojis_and_stickers"))), ("use_application_commands".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("use_application_commands"))), ("request_to_speak".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("request_to_speak"))), ("manage_events".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_events"))), ("manage_threads".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("manage_threads"))), ("create_public_threads".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("create_public_threads"))), ("create_private_threads".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("create_private_threads"))), ("external_stickers".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("external_stickers"))), ("use_external_stickers".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("use_external_stickers"))), ("send_messages_in_threads".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("send_messages_in_threads"))), ("use_embedded_activities".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("use_embedded_activities"))), ("moderate_members".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("moderate_members"))), ("view_creator_monetization_analytics".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("view_creator_monetization_analytics"))), ("use_soundboard".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("use_soundboard"))), ("create_expressions".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("create_expressions"))), ("create_events".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("create_events"))), ("use_external_sounds".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("use_external_sounds"))), ("send_voice_messages".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("send_voice_messages"))), ("set_voice_channel_status".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("set_voice_channel_status"))), ("send_polls".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("send_polls"))), ("create_polls".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("create_polls"))), ("use_external_apps".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("use_external_apps"))), ("pin_messages".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("pin_messages"))), ("bypass_slowmode".to_string(), __XlatePyVal::Bool(__pyo_15.get_flag("bypass_slowmode")))], vec!["Permissions".to_string()]) }); __mock.set_attr_py("id", __XlatePyVal::Int(((1)) as i128)); __mock }).clone()); }
     { let __mock = (guild).clone(); __mock.set_attr_mock("create_text_channel", (__XlateMock::new("AsyncMock")).clone()); }
     { let __mock = (guild).clone(); __mock.set_attr_mock("create_role", (__XlateMock::new("AsyncMock")).clone()); }
     { let __mock = (guild).clone(); __mock.set_attr_mock("fetch_member", (__XlateMock::new("AsyncMock")).clone()); }
@@ -8067,16 +8088,16 @@ impl AllCommandsTest {
         // UNIMPLEMENTED: assignment to undeclared class attribute `cls.prefix_results` is unsupported (tests/test_all_commands.py:438:8)
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_16: Option<()> = None;
-            let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_17: Option<()> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 AllCommandsTest::__classvar_loop().lock().unwrap().clone().run_until_complete({ let _ = &AllCommandsTest; AllCommandsTest::_run_all() });
                 None
             }));
-            match __try_res_15 {
+            match __try_res_16 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_16 = __r;
+                        __try_ret_17 = __r;
                     } else {
                     }
                 }
@@ -8084,27 +8105,27 @@ impl AllCommandsTest {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 { let _ = &AllCommandsTest; AllCommandsTest::tearDownClass() };
                                 __xlate_raise(&__exc.kind, __exc.msg.clone());
                                 None
                             }));
-                            match __h_res_18 {
-                                Ok(__hr) => { __try_ret_16 = __hr; }
-                                Err(__hp) => { __try_pend_17 = Some(__hp); }
+                            match __h_res_19 {
+                                Ok(__hr) => { __try_ret_17 = __hr; }
+                                Err(__hp) => { __try_pend_18 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_17 = Some(__payload);
+                            __try_pend_18 = Some(__payload);
                         }
                     } else {
-                        __try_pend_17 = Some(__payload);
+                        __try_pend_18 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_17 {
+            if let Some(__p) = __try_pend_18 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_16 {
+            if let Some(__v) = __try_ret_17 {
                 return;
             }
         }
@@ -8116,16 +8137,16 @@ impl AllCommandsTest {
             }
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_20: Option<()> = None;
-                let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut __try_ret_21: Option<()> = None;
+                let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     AllCommandsTest::__classvar_loop().lock().unwrap().clone().run_until_complete(todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"));
                     None
                 }));
-                match __try_res_19 {
+                match __try_res_20 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_20 = __r;
+                            __try_ret_21 = __r;
                         } else {
                         }
                     }
@@ -8133,25 +8154,25 @@ impl AllCommandsTest {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     None
                                 }));
-                                match __h_res_22 {
-                                    Ok(__hr) => { __try_ret_20 = __hr; }
-                                    Err(__hp) => { __try_pend_21 = Some(__hp); }
+                                match __h_res_23 {
+                                    Ok(__hr) => { __try_ret_21 = __hr; }
+                                    Err(__hp) => { __try_pend_22 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_21 = Some(__payload);
+                                __try_pend_22 = Some(__payload);
                             }
                         } else {
-                            __try_pend_21 = Some(__payload);
+                            __try_pend_22 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_21 {
+                if let Some(__p) = __try_pend_22 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_20 {
+                if let Some(__v) = __try_ret_21 {
                     return;
                 }
             }
@@ -8160,16 +8181,16 @@ impl AllCommandsTest {
         for item in { let mut __v = AllCommandsTest.patches.clone(); __v.reverse(); __v } {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_24: Option<()> = None;
-                let mut __try_pend_25: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut __try_ret_25: Option<()> = None;
+                let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     item.stop();
                     None
                 }));
-                match __try_res_23 {
+                match __try_res_24 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_24 = __r;
+                            __try_ret_25 = __r;
                         } else {
                         }
                     }
@@ -8177,25 +8198,25 @@ impl AllCommandsTest {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "RuntimeError") {
-                                let __h_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     None
                                 }));
-                                match __h_res_26 {
-                                    Ok(__hr) => { __try_ret_24 = __hr; }
-                                    Err(__hp) => { __try_pend_25 = Some(__hp); }
+                                match __h_res_27 {
+                                    Ok(__hr) => { __try_ret_25 = __hr; }
+                                    Err(__hp) => { __try_pend_26 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_25 = Some(__payload);
+                                __try_pend_26 = Some(__payload);
                             }
                         } else {
-                            __try_pend_25 = Some(__payload);
+                            __try_pend_26 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_25 {
+                if let Some(__p) = __try_pend_26 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_24 {
+                if let Some(__v) = __try_ret_25 {
                     return;
                 }
             }
@@ -8217,17 +8238,17 @@ impl AllCommandsTest {
             let mut module = __xlate_slice_str(&name, None, Some(-3 as i64), None);
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_29: Option<()> = None;
-                let mut __try_pend_30: Option<Box<dyn std::any::Any + Send>> = None;
-                let mut __try_jump_27: u8 = 0;
-                let __try_res_28 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_30: Option<()> = None;
+                let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_28: u8 = 0;
+                let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
                     (todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported")).await;
                     None
                 })()).await;
-                match __try_res_28 {
+                match __try_res_29 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_29 = __r;
+                            __try_ret_30 = __r;
                         } else {
                         }
                     }
@@ -8235,35 +8256,35 @@ impl AllCommandsTest {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "commands.ExtensionFailed") {
-                                let __h_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     let error: String = __exc.msg.clone();
                                     let mut optional = OPTIONAL_COGS.iter().find(|(__k, _)| *__k == module).map(|(_, __v)| *__v);
                                     if __truthy(&({ let __v = (optional).clone(); if !(__v).is_empty() { { let __v = (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).clone(); if __v { serde_json::to_value(&(format!("{}", error.original).contains(optional))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } } } else { serde_json::Value::String((__v).to_string()) } })) {
                                         AllCommandsTest::__classvar_skipped().lock().unwrap().clone()[module] = serde_json::to_value(&(optional)).unwrap();
-                                        { __try_jump_27 = 2; return None; }
+                                        { __try_jump_28 = 2; return None; }
                                     }
                                     __xlate_raise(&__exc.kind, __exc.msg.clone());
                                     None
                                 }));
-                                match __h_res_31 {
-                                    Ok(__hr) => { __try_ret_29 = __hr; }
-                                    Err(__hp) => { __try_pend_30 = Some(__hp); }
+                                match __h_res_32 {
+                                    Ok(__hr) => { __try_ret_30 = __hr; }
+                                    Err(__hp) => { __try_pend_31 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_30 = Some(__payload);
+                                __try_pend_31 = Some(__payload);
                             }
                         } else {
-                            __try_pend_30 = Some(__payload);
+                            __try_pend_31 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_30 {
+                if let Some(__p) = __try_pend_31 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_29 {
+                if let Some(__v) = __try_ret_30 {
                     return;
                 }
-                if __try_jump_27 == 1 { break; } else if __try_jump_27 == 2 { continue; }
+                if __try_jump_28 == 1 { break; } else if __try_jump_28 == 2 { continue; }
             }
         }
         *AllCommandsTest::__classvar_slash().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported").into_iter().filter(|c| !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).map(|c| (c.qualified_name, c)).collect::<std::collections::HashMap<_, _>>()); serde_json::Value::Null });
@@ -8296,12 +8317,12 @@ impl AllCommandsTest {
         }
     }
     pub fn test_every_command_has_arguments(&mut self) {
-        let mut known_slash = SLASH_ARGUMENTS.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if __xlate_value_compare("is-not", &v, &{ let _ = (()); serde_json::Value::Null }) { Some(k) } else { None } }).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_slash().lock().unwrap().clone()) { Some(__pyv_38) => __xlate_py_from_json((__pyv_38)), None => __XlatePyVal::Null }), __XlatePyVal::Set((known_slash).iter().map(|__pyv_40| __XlatePyVal::Str((__pyv_40).to_string())).collect()))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "SLASH_ARGUMENTS に追加してください")));
-        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_45) => __xlate_py_from_json((__pyv_45)), None => __XlatePyVal::Null }), __xlate_py_set_of(__xlate_py_from_json(&(PREFIX_ARGUMENTS))))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "PREFIX_ARGUMENTS に追加してください")));
-        let mut loaded_or_optional = AllCommandsTest::__classvar_slash().lock().unwrap().clone().into_iter().collect::<std::collections::HashSet<_>>() | SLASH_ARGUMENTS.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if __xlate_value_compare("is", &v, &{ let _ = (()); serde_json::Value::Null }) { Some(k) } else { None } }).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::Set(({ let __v = (SLASH_ARGUMENTS); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() - loaded_or_optional).iter().map(|__pyv_48| __xlate_py_from_json((__pyv_48))).collect())), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないスラッシュコマンドが残っています")));
-        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(__xlate_py_from_json(&(PREFIX_ARGUMENTS))), __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_53) => __xlate_py_from_json((__pyv_53)), None => __XlatePyVal::Null }))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないプレフィックスコマンドが残っています")));
+        let mut known_slash = __data_SLASH_ARGUMENTS().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if __xlate_value_compare("is-not", &v, &{ let _ = (()); serde_json::Value::Null }) { Some(k) } else { None } }).collect::<std::collections::HashSet<_>>();
+        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_slash().lock().unwrap().clone()) { Some(__pyv_39) => __xlate_py_from_json((__pyv_39)), None => __XlatePyVal::Null }), __XlatePyVal::Set((known_slash).iter().map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string())).collect()))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "SLASH_ARGUMENTS に追加してください")));
+        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_46) => __xlate_py_from_json((__pyv_46)), None => __XlatePyVal::Null }), __xlate_py_set_of(__xlate_py_from_json(&(__data_PREFIX_ARGUMENTS()))))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "PREFIX_ARGUMENTS に追加してください")));
+        let mut loaded_or_optional = ({ let __v = ((AllCommandsTest::__classvar_slash().lock().unwrap().clone()).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>()).union(&(__data_SLASH_ARGUMENTS().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if __xlate_value_compare("is", &v, &{ let _ = (()); serde_json::Value::Null }) { Some(k) } else { None } }).collect::<std::collections::HashSet<_>>())).cloned().collect::<std::collections::HashSet<_>>();
+        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::Set(({ let __v = (__data_SLASH_ARGUMENTS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() - loaded_or_optional).iter().map(|__pyv_49| __xlate_py_from_json((__pyv_49))).collect())), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないスラッシュコマンドが残っています")));
+        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(__xlate_py_from_json(&(__data_PREFIX_ARGUMENTS()))), __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_54) => __xlate_py_from_json((__pyv_54)), None => __XlatePyVal::Null }))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないプレフィックスコマンドが残っています")));
     }
     pub fn test_commands_do_not_raise(&mut self) {
         for (label, name, result) in self.runs() {
@@ -8322,12 +8343,12 @@ impl AllCommandsTest {
     pub fn test_known_issues_are_still_present(&mut self) {
         let mut results = self.runs().into_iter().filter_map(|__comp_item| { let (label, _, result) = __comp_item.clone(); Some((label, result)) }).collect::<std::collections::HashMap<_, _>>();
         for (label, reason) in { let mut __v = __data_KNOWN_ISSUES().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v } {
-            let __ut_label_57 = vec![format!("command={}", __xlate_py_repr(&__XlatePyVal::Str((label).to_string()))), format!("reason={}", __xlate_py_repr(&__XlatePyVal::Str((reason).to_string())))].join(", ");
-            let __ut_res_56 = __xlate_catch(|| {
+            let __ut_label_58 = vec![format!("command={}", __xlate_py_repr(&__XlatePyVal::Str((label).to_string()))), format!("reason={}", __xlate_py_repr(&__XlatePyVal::Str((reason).to_string())))].join(", ");
+            let __ut_res_57 = __xlate_catch(|| {
                 let mut result = results[label];
                 todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             });
-            if let Err((__kind, __msg)) = __ut_res_56 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_57, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
+            if let Err((__kind, __msg)) = __ut_res_57 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_58, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
     }
     pub fn test_nothing_is_written_into_the_repository(&mut self) {
@@ -8345,8 +8366,6 @@ pub fn main() {
         for (_name, _value) in serde_json::Value::Object(vec![(("BOT_API_BASE_URL").to_string(), serde_json::to_value(&("http://127.0.0.1:8787")).unwrap()), (("BOT_API_KEY").to_string(), serde_json::to_value(&("dummy-key")).unwrap()), (("GROQ_API_KEY").to_string(), serde_json::to_value(&("dummy-key")).unwrap()), (("GEMINI_API_KEY").to_string(), serde_json::to_value(&("dummy-key")).unwrap()), (("USAGE_STATS_PATH").to_string(), serde_json::to_value(&(std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_usage_stats.json").to_string_lossy().into_owned())).unwrap()), (("VOICE_RESTORE_DATA_PATH").to_string(), serde_json::to_value(&(std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_voice_restore.json").to_string_lossy().into_owned())).unwrap())].into_iter().collect()).as_object().unwrap().iter() {
             { let __k = _name.to_string(); let __d = _value.to_string(); match std::env::var(&__k) { Ok(__v) => __v, Err(_) => { std::env::set_var(&__k, &__d); __d } } };
         }
-        let mut SLASH_ARGUMENTS = serde_json::Value::Object(vec![(("general").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("vc").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("support").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("game").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("help").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("quick").to_string(), (serde_json::Value::Object(vec![(("action").to_string(), serde_json::to_value(&("存在しない機能")).unwrap())].into_iter().collect())).clone())].into_iter().collect());
-        let mut PREFIX_ARGUMENTS = serde_json::Value::Object(vec![(("all_stats").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("mood").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("doubt").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("terminal").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("guild").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("d1ping").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("check_api").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("ggrks").to_string(), (serde_json::Value::Object(vec![(("keyword").to_string(), serde_json::to_value(&("discord")).unwrap())].into_iter().collect())).clone()), (("coin").to_string(), (serde_json::Value::Object(vec![(("amount").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone()), (("ffversion").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("ai").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("gvcperm").to_string(), (serde_json::Value::Object(vec![(("room_name").to_string(), serde_json::to_value(&("room")).unwrap())].into_iter().collect())).clone()), (("logs").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("usage_stats").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("wbstate").to_string(), (serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("123456789012345678")).unwrap())].into_iter().collect())).clone())].into_iter().collect());
         {
 let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
 let mut __ut_result = __XlateTestResult::new(&__ut_opts);

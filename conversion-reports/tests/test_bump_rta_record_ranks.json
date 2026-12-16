@@ -2,8 +2,8 @@
   "source": "tests/test_bump_rta_record_ranks.py",
   "from": "python",
   "to": "rust",
-  "total": 1326,
-  "full": 1264,
+  "total": 1321,
+  "full": 1259,
   "partial": 25,
   "unsupported": [
     {

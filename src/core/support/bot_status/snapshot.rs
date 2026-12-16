@@ -2126,7 +2126,7 @@ pub fn build_history(previous: &Value, snapshot: &Value, cmd_hours: &Value, mut 
     }
     let mut key = today.isoformat();
     let mut entry = { let __v = (days.get(&key).cloned()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { serde_json::to_value(&(__v.unwrap())).unwrap() } else { serde_json::Value::Object(vec![(("samples").to_string(), serde_json::to_value(&(0)).unwrap()), (("guilds").to_string(), serde_json::to_value(&(0)).unwrap()), (("users").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect()) } };
-    (entry).get("samples").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "samples"))).clone() += 1;
+    { let __v = 1; let __slot = &mut entry["samples"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
     entry["guilds"] = serde_json::to_value(&(_as_count(__get(&snapshot, "guild_count")))).unwrap();
     entry["users"] = serde_json::to_value(&(_as_count(__get(&snapshot, "member_count")))).unwrap();
     days.insert(key, entry);

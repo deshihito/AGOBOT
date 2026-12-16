@@ -1973,7 +1973,7 @@ impl UsageStatsStore {
         let mut day = _today_key(now.clone().unwrap());
         let mut daily = (self._data).get("daily").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "daily"))).clone();
         let mut entry = (daily).as_object_mut().unwrap().entry(day).or_insert(serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(0)).unwrap()), (("actions").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
-        (entry).get(kind.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", kind.as_str()))).clone() += 1;
+        { let __v = 1; let __slot = &mut entry[kind]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         let mut cutoff = ((now.clone().unwrap().astimezone(__data_JST()).date() ) - (__XlateTimedelta::from_parts(DAILY_KEEP_DAYS - 1, 0, 0, 0, 0, 0, 0))).isoformat();
         for old in { let __v = (daily); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|d| __xlate_value_compare("<", &d, &serde_json::to_value(&(cutoff)).unwrap())).map(|d| d).collect::<Vec<_>>() {
             __xlate_value_delete(&mut daily, &serde_json::to_value(&(old)).unwrap());
@@ -1981,7 +1981,7 @@ impl UsageStatsStore {
         let mut hour = now.clone().unwrap().astimezone(__data_JST()).strftime(&"%Y-%m-%dT%H");
         let mut hourly = (self._data).get("hourly").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hourly"))).clone();
         let mut hentry = (hourly).as_object_mut().unwrap().entry(hour).or_insert(serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(0)).unwrap()), (("actions").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).clone();
-        (hentry).get(kind.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", kind.as_str()))).clone() += 1;
+        { let __v = 1; let __slot = &mut hentry[kind]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         let mut hour_cutoff = ((now.clone().unwrap().astimezone(__data_JST()) ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, HOURLY_KEEP_HOURS - 1, 0))).strftime(&"%Y-%m-%dT%H");
         for old in { let __v = (hourly); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|h| __xlate_value_compare("<", &h, &serde_json::to_value(&(hour_cutoff)).unwrap())).map(|h| h).collect::<Vec<_>>() {
             __xlate_value_delete(&mut hourly, &serde_json::to_value(&(old)).unwrap());

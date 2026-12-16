@@ -1597,7 +1597,6 @@ pub use crate::core::support::emojis::SUCCESS;
 
 pub use crate::core::vc::music::music_activity::build_music_activity_snapshot;
 
-pub use crate::core::vc::music::common::YTDL_OPTIONS;
 pub use crate::core::vc::music::common::MAX_QUEUE_SIZE;
 pub use crate::core::vc::music::common::MAX_PLAYLIST_ITEMS;
 pub use crate::core::vc::music::common::soundcloud_url_kind;

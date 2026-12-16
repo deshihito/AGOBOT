@@ -864,6 +864,9 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1813,7 +1816,7 @@ pub fn rank_label(rank: i64) -> String {
 
 pub fn card_label(card: Option<Value>) -> String {
     let (mut rank, mut suit) = card;
-    format!("{}{}", suit, rank_label(rank))
+    format!("{}{}", __str_of(&suit), rank_label((rank).as_i64().unwrap()))
 }
 
 pub fn new_deck(rng: __XlateRandom) -> Vec<Value> {

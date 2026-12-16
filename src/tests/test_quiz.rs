@@ -6395,7 +6395,6 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 // import unittest (mapped)
 
-pub use crate::core::game::quiz::quiz_bank::QUESTIONS;
 // UNIMPLEMENTED: project import `core.game.quiz.quiz_bank` has unresolved symbol(s): BankQuizSource (tests/test_quiz.py:6:0)
 
 pub use crate::core::game::quiz::quiz_game::QuizSession;
@@ -6430,22 +6429,22 @@ impl BankTest {
         __errs
     }
     pub fn test_bank_has_at_least_30_questions_with_4_choices(&mut self) {
-        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List(((QUESTIONS)).iter().map(|__pyv_6| __XlatePyVal::List(((__pyv_6)).iter().map(|__pyv_7| { let __pyt_8 = (__pyv_7); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_8.0).to_string()), __XlatePyVal::Str((&__pyt_8.1).to_string())]) }).collect())).collect())]), __XlatePyVal::Int(((30)) as i128), "greater_equal", self.__base.long_message, None);
-        for q in (QUESTIONS).iter().cloned() {
-            __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__XlatePyVal::List(((q)).iter().map(|__pyv_15| { let __pyt_16 = (__pyv_15); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_16.0).to_string()), __XlatePyVal::Str((&__pyt_16.1).to_string())]) }).collect()), __XlatePyVal::Str(("choices").to_string()))]), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
-            __xlate_assert_in(__xlate_py_subscript(__XlatePyVal::List(((q)).iter().map(|__pyv_21| { let __pyt_22 = (__pyv_21); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_22.0).to_string()), __XlatePyVal::Str((&__pyt_22.1).to_string())]) }).collect()), __XlatePyVal::Str(("answer").to_string())), __XlatePyVal::List(((0..4).collect::<Vec<i64>>()).iter().map(|__pyv_24| __XlatePyVal::Int((*(__pyv_24)) as i128)).collect()), self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::game::quiz::quiz_bank::__data_QUESTIONS()).iter().map(|__pyv_2| __xlate_py_from_json((__pyv_2))).collect())]), __XlatePyVal::Int(((30)) as i128), "greater_equal", self.__base.long_message, None);
+        for q in crate::core::game::quiz::quiz_bank::__data_QUESTIONS() {
+            __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("choices").to_string()))]), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
+            __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("answer").to_string())), __XlatePyVal::List(((0..4).collect::<Vec<i64>>()).iter().map(|__pyv_4| __XlatePyVal::Int((*(__pyv_4)) as i128)).collect()), self.__base.long_message, None);
         }
     }
     pub fn test_source_shuffles_choices_but_keeps_answer(&mut self) {
         let mut source = BankQuizSource::new(());
         let mut picked = source.get_questions(10, __XlateRandom::new_seeded(7));
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((picked).iter().map(|__pyv_27| __xlate_py_from_json((__pyv_27))).collect())]), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
-        let mut bank_texts = (QUESTIONS).iter().cloned().map(|q| q.iter().find(|(__k, _)| *__k == "q").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "q")))).collect::<std::collections::HashSet<_>>();
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((picked).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect())]), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
+        let mut bank_texts = crate::core::game::quiz::quiz_bank::__data_QUESTIONS().iter().map(|q| ((*q)).get("q").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "q"))).clone()).collect::<std::collections::HashSet<_>>();
         for q in picked {
-            __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("q").to_string())), __XlatePyVal::Set((bank_texts).iter().map(|__pyv_30| { let __pyt_31 = (__pyv_30); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_31.0).to_string()), __XlatePyVal::Str((&__pyt_31.1).to_string())]) }).collect()), self.__base.long_message, None);
-            let mut original = (QUESTIONS).iter().cloned().filter(|o| __xlate_value_compare("==", &serde_json::to_value(&(o.iter().find(|(__k, _)| *__k == "q").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "q"))))).unwrap(), &(q).get("q").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "q"))).clone())).map(|o| o).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-            __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("choices").to_string())), __xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("answer").to_string()))), __xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List(((original)).iter().map(|__pyv_40| { let __pyt_41 = (__pyv_40); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_41.0).to_string()), __XlatePyVal::Str((&__pyt_41.1).to_string())]) }).collect()), __XlatePyVal::Str(("choices").to_string())), __xlate_py_subscript(__XlatePyVal::List(((original)).iter().map(|__pyv_46| { let __pyt_47 = (__pyv_46); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_47.0).to_string()), __XlatePyVal::Str((&__pyt_47.1).to_string())]) }).collect()), __XlatePyVal::Str(("answer").to_string()))), self.__base.long_message, None);
-            __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("choices").to_string()))), __xlate_py_sorted_of(__xlate_py_subscript(__XlatePyVal::List(((original)).iter().map(|__pyv_54| { let __pyt_55 = (__pyv_54); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_55.0).to_string()), __XlatePyVal::Str((&__pyt_55.1).to_string())]) }).collect()), __XlatePyVal::Str(("choices").to_string()))), self.__base.long_message, None);
+            __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("q").to_string())), __XlatePyVal::Set((bank_texts).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), self.__base.long_message, None);
+            let mut original = crate::core::game::quiz::quiz_bank::__data_QUESTIONS().iter().cloned().filter(|o| __xlate_value_compare("==", &(o).get("q").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "q"))).clone(), &(q).get("q").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "q"))).clone())).map(|o| o).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+            __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("choices").to_string())), __xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("answer").to_string()))), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(original)), __XlatePyVal::Str(("choices").to_string())), __xlate_py_subscript(__xlate_py_from_json(&(original)), __XlatePyVal::Str(("answer").to_string()))), self.__base.long_message, None);
+            __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_subscript(__xlate_py_from_json(&(q)), __XlatePyVal::Str(("choices").to_string()))), __xlate_py_sorted_of(__xlate_py_subscript(__xlate_py_from_json(&(original)), __XlatePyVal::Str(("choices").to_string()))), self.__base.long_message, None);
         }
     }
 }
@@ -6535,10 +6534,10 @@ impl SessionTest {
         s.submit(2, 1, 0.0);
         gained = s.close_question();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(gained)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((110)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((s.winners()).iter().map(|__pyv_57| __xlate_py_from_json((__pyv_57))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((s.winners()).iter().map(|__pyv_11| __xlate_py_from_json((__pyv_11))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
         let mut rows = s.standings();
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_61| __xlate_py_from_json((__pyv_61))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_65| __xlate_py_from_json((__pyv_65))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((260)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_15| __xlate_py_from_json((__pyv_15))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((rows).iter().map(|__pyv_19| __xlate_py_from_json((__pyv_19))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((260)) as i128), self.__base.long_message, None);
     }
     pub fn test_late_joiner_scores_from_next_answers(&mut self) {
         let mut s = self.make_session();
@@ -6550,7 +6549,7 @@ impl SessionTest {
         __xlate_assert_true(__XlatePyVal::Bool((s.submit(9, 1, 1.0))), self.__base.long_message, None);
         let mut gained = s.close_question();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(gained)), __XlatePyVal::Int(((9)) as i128)), __XlatePyVal::Int(((150)) as i128), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Int(((9)) as i128), __XlatePyVal::List((s.standings().iter().map(|r| ((*r)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).collect::<Vec<_>>()).iter().map(|__pyv_67| __xlate_py_from_json((__pyv_67))).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Int(((9)) as i128), __XlatePyVal::List((s.standings().iter().map(|r| ((*r)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).collect::<Vec<_>>()).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect()), self.__base.long_message, None);
     }
     pub fn test_unanswered_resets_streak(&mut self) {
         let mut s = self.make_session();

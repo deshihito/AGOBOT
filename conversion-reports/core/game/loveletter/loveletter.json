@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 486,
-  "full": 452,
+  "full": 453,
   "partial": 24,
   "unsupported": [
     {
@@ -59,12 +59,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `index` has no rule"
-    },
-    {
-      "src": "core/game/loveletter/loveletter.py:239:31",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `max` (no rule; not defined in this module)"
     }
   ],
   "partial_notes": [

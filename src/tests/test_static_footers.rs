@@ -4956,14 +4956,14 @@ impl GameFooterTest {
         __errs
     }
     pub fn test_detail_embed_has_no_footer(&mut self) {
-        let mut embed = crate::core::game::hub::cog::detail_embed(GAME_ORDER[(0) as usize].to_string());
+        let mut embed = crate::core::game::hub::cog::detail_embed(GAME_ORDER[((0) as i64) as usize].to_string());
         { let __v = __xlate_py_from_json(&((embed.footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null))); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         let mut field_names = embed.fields.iter().map(|f| ((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>();
         __xlate_assert_in(__XlatePyVal::Str(("人数の目安").to_string()), __XlatePyVal::List((field_names).iter().map(|__pyv_17| __xlate_py_from_json((__pyv_17))).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("所要時間").to_string()), __XlatePyVal::List((field_names).iter().map(|__pyv_19| __xlate_py_from_json((__pyv_19))).collect()), self.__base.long_message, None);
     }
     pub fn test_ranking_embed_has_no_footer(&mut self) {
-        let mut embed = __xlate_block_on(crate::core::game::hub::cog::ranking_embed({ None }, GAME_ORDER[(0) as usize].to_string(), ()));
+        let mut embed = __xlate_block_on(crate::core::game::hub::cog::ranking_embed({ None }, GAME_ORDER[((0) as i64) as usize].to_string(), ()));
         { let __v = __xlate_py_from_json(&((embed.footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null))); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_true(__xlate_py_method(match &(embed.title) { Some(__pyv_22) => __XlatePyVal::Str((__pyv_22).to_string()), None => __XlatePyVal::Null }, "endswith", vec![__XlatePyVal::Str(("のサーバーランキング").to_string())]), self.__base.long_message, None);
     }

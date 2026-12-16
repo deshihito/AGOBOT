@@ -1860,7 +1860,7 @@ impl InteractionCooldown {
         if last.is_none() {
             return 0.0;
         }
-        (0.0).max(self.window - (now.unwrap() - last.unwrap()))
+        f64::max(((0.0) as f64), ((self.window - (now.unwrap() - last.unwrap())) as f64))
     }
 }
 

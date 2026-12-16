@@ -2,8 +2,8 @@
   "source": "core/support/server_assist/features/shiritori_resident.py",
   "from": "python",
   "to": "rust",
-  "total": 658,
-  "full": 617,
+  "total": 655,
+  "full": 614,
   "partial": 32,
   "unsupported": [
     {

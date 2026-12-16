@@ -2207,7 +2207,7 @@ pub async fn setup(bot: __XlateBot) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut UPDATE_MINUTES = (5.0).max(((UPDATE_MINUTES) as f64));
+        let mut UPDATE_MINUTES = f64::max(((5.0) as f64), ((((UPDATE_MINUTES) as f64)) as f64));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

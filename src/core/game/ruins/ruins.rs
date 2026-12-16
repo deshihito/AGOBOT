@@ -1944,8 +1944,8 @@ impl RuinsGame {
         }
         self.deck = Some(serde_json::to_value(&(build_deck(self.round_index, self.rng))).unwrap());
         for hazard in self.removed_hazards.iter().cloned() {
-            for (i, card) in self.deck.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-                if card == ("hazard".to_string(), hazard) {
+            for (i, card) in { let __v = ((self.deck).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+                if __xlate_value_compare("==", &card, &serde_json::to_value(&(("hazard".to_string(), hazard))).unwrap()) {
                     // UNIMPLEMENTED: deletion from a value whose type is not statically known is unsupported (core/game/ruins/ruins.py:70:20)
                     break;
                 }

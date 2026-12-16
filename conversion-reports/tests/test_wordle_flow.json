@@ -2,8 +2,8 @@
   "source": "tests/test_wordle_flow.py",
   "from": "python",
   "to": "rust",
-  "total": 887,
-  "full": 833,
+  "total": 883,
+  "full": 829,
   "partial": 16,
   "unsupported": [
     {
@@ -34,7 +34,7 @@
       "src": "tests/test_wordle_flow.py:69:4",
       "node": "Function",
       "rule": "py-stdlib-unittest",
-      "reason": "method `guess` has unannotated parameter `user`"
+      "reason": "method `guess` has unannotated parameter `g`"
     },
     {
       "src": "tests/test_wordle_flow.py:77:8",
@@ -154,7 +154,7 @@
       "src": "tests/test_wordle_flow.py:191:4",
       "node": "Function",
       "rule": "py-stdlib-unittest",
-      "reason": "method `guess` has unannotated parameter `user`"
+      "reason": "method `guess` has unannotated parameter `g`"
     },
     {
       "src": "tests/test_wordle_flow.py:200:8",

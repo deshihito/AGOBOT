@@ -1147,7 +1147,7 @@ pub fn render_omikuji_gif(fortune: crate::core::general::omikuji::fortunes::Fort
     let mut layer = _accent_layer(fortune, theme);
     let mut frames = (0..GAMING_FRAMES).collect::<Vec<i64>>().iter().map(|i| todo!("UNIMPLEMENTED: PIL Image.quantize is unsupported (no proven rule)")).collect::<Vec<_>>();
     let mut buf = __XlateBytesIO::new(Vec::new());
-    frames[(0) as usize].save(buf, "GIF");
+    frames[((0) as i64) as usize].save(buf, "GIF");
     buf.getvalue()
 }
 

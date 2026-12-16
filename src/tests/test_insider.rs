@@ -5328,24 +5328,24 @@ impl InsiderGameTest {
     }
     pub fn test_roles_distinct(&mut self) {
         let mut g = make_game(1);
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(match &(g.master) { Some(__pyv_11) => __xlate_py_from_json((__pyv_11)), None => __XlatePyVal::Null }, match &(g.insider) { Some(__pyv_13) => __xlate_py_from_json((__pyv_13)), None => __XlatePyVal::Null }, self.__base.long_message, None);
+        __xlate_assert_in(match &(g.master) { Some(__pyv_15) => __xlate_py_from_json((__pyv_15)), None => __XlatePyVal::Null }, __XlatePyVal::List((g.players).iter().map(|__pyv_17| __XlatePyVal::Int((*(__pyv_17)) as i128)).collect()), self.__base.long_message, None);
+        __xlate_assert_in(match &(g.insider) { Some(__pyv_19) => __xlate_py_from_json((__pyv_19)), None => __XlatePyVal::Null }, __XlatePyVal::List((g.players).iter().map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128)).collect()), self.__base.long_message, None);
     }
     pub fn test_citizens_win(&mut self) {
         let mut g = make_game(1);
-        let mut citizen = g.players.iter().cloned().filter(|p| !(g.master, g.insider).contains(&p)).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_true(__XlatePyVal::Bool((g.guess_topic(citizen, "ねこ".to_string()))), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((g.phase).to_string()), __XlatePyVal::Str(("vote").to_string()), self.__base.long_message, None);
         for p in g.players {
-            __xlate_assert_true(__XlatePyVal::Bool((g.vote(p, g.insider))), self.__base.long_message, None);
+            __xlate_assert_true(__XlatePyVal::Bool((g.vote(p, ((g.insider).unwrap()).as_i64().unwrap()))), self.__base.long_message, None);
         }
         __xlate_assert_eq(__XlatePyVal::Str((g.settle()).to_string()), __XlatePyVal::Str(("citizens").to_string()), self.__base.long_message, None);
     }
     pub fn test_wrong_vote_insider_wins(&mut self) {
         let mut g = make_game(1);
-        let mut citizen = g.players.iter().cloned().filter(|p| !(g.master, g.insider).contains(&p)).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut other = g.players.iter().cloned().filter(|p| !(g.master, g.insider, citizen).contains(&p)).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut other = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider, citizen); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         g.guess_topic(citizen, "ねこ".to_string());
         for p in g.players {
             g.vote(p, other);
@@ -5354,9 +5354,9 @@ impl InsiderGameTest {
     }
     pub fn test_master_cannot_be_voted(&mut self) {
         let mut g = make_game(1);
-        let mut citizen = g.players.iter().cloned().filter(|p| !(g.master, g.insider).contains(&p)).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         g.guess_topic(citizen, "ねこ".to_string());
-        __xlate_assert_false(__XlatePyVal::Bool((g.vote(citizen, g.master))), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((g.vote(citizen, ((g.master).unwrap()).as_i64().unwrap()))), self.__base.long_message, None);
     }
     pub fn test_question_limit_ends_game(&mut self) {
         let mut g = InsiderGame::new(vec![10, 20, 30, 40], Some("ねこ".to_string()), Some(__XlateRandom::new_seeded(2)), 3);
@@ -5365,11 +5365,11 @@ impl InsiderGameTest {
         __xlate_assert_eq(__XlatePyVal::Str((g.phase).to_string()), __XlatePyVal::Str(("question").to_string()), self.__base.long_message, None);
         g.answer_question();
         __xlate_assert_eq(__XlatePyVal::Str((g.phase).to_string()), __XlatePyVal::Str(("done").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(match &(g.result) { Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("insider").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(g.result) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("insider").to_string()), self.__base.long_message, None);
     }
     pub fn test_wrong_guess_stays_in_question_phase(&mut self) {
         let mut g = make_game(1);
-        let mut citizen = g.players.iter().cloned().filter(|p| !(g.master, g.insider).contains(&p)).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut citizen = g.players.iter().cloned().filter(|p| !{ let __in_lhs = p; let __in_t = (g.master, g.insider); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }).map(|p| p).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_false(__XlatePyVal::Bool((g.guess_topic(citizen, "いぬ".to_string()))), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((g.phase).to_string()), __XlatePyVal::Str(("question").to_string()), self.__base.long_message, None);
     }

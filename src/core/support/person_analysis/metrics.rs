@@ -1519,10 +1519,10 @@ pub fn pagerank(edges: HashMap<i64, HashMap<i64, i64>>, damping: f64, tol: f64, 
     let mut rank = nodes.iter().map(|u| ((*u), __truediv(1.0, (n as f64)))).collect::<std::collections::HashMap<_, _>>();
     let mut base = __truediv(1.0 - damping, (n as f64));
     for _ in 0..max_iter {
-        let mut dangling = nodes.iter().filter(|u| out_weight[((**u)) as usize] == 0).map(|u| (rank).get(&(*u)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u)))).clone()).sum::<i64>();
+        let mut dangling = nodes.iter().filter(|u| out_weight[(((**u)) as i64) as usize] == 0).map(|u| (rank).get(&(*u)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*u)))).clone()).sum::<i64>();
         let mut new = nodes.iter().map(|v| ((*v), base + __truediv(damping * dangling, (n as f64)))).collect::<std::collections::HashMap<_, _>>();
         for u in nodes {
-            let mut weight = out_weight[(u) as usize];
+            let mut weight = out_weight[((u) as i64) as usize];
             if weight == 0 {
                 continue;
             }

@@ -8035,7 +8035,7 @@ impl WelcomeListenerTest {
     }
     pub async fn test_panel_button_fallback_names_the_command(&mut self) {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_onboarding_welcome.py:219:8)
-        let mut message = interaction.response.send_message.await_args.args[(0) as usize];
+        let mut message = interaction.response.send_message.await_args.args[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_money_button_opens_general_panel_with_money_genre(&mut self) {

@@ -2012,7 +2012,7 @@ pub fn streak_bonus_rate(streak_days: i64) -> f64 {
     if streak_days <= 1 {
         return 0.0;
     }
-    (((streak_days - 1 as f64)) * STREAK_BONUS_PER_DAY).min(STREAK_BONUS_CAP)
+    f64::min(((((streak_days - 1 as f64)) * STREAK_BONUS_PER_DAY) as f64), ((STREAK_BONUS_CAP) as f64))
 }
 
 pub fn _empty_state() -> Value {

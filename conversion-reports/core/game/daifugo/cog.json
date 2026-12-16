@@ -2,8 +2,8 @@
   "source": "core/game/daifugo/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 674,
-  "full": 609,
+  "total": 671,
+  "full": 606,
   "partial": 32,
   "unsupported": [
     {

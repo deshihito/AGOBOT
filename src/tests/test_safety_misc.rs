@@ -7666,9 +7666,9 @@ impl GiveawayManageViewTest {
         __errs
     }
     pub async fn test_host_admin_and_others(&mut self) {
-        use crate::core::game::giveaway::cog::ManageView;
         use crate::core::game::giveaway::cog::RUNNING;
-        let mut view = ManageView::new(__XlateObject::new(), 123, RUNNING.to_string(), Some(10));
+        // UNIMPLEMENTED: project import `core.game.giveaway.cog` has unresolved symbol(s): ManageView (tests/test_safety_misc.py:353:8)
+        let mut view = ManageView::new(__XlateObject::new(), 123, RUNNING, 10);
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): user_id, manage_guild (tests/test_safety_misc.py:357:8)
         __xlate_assert_true(__XlatePyVal::Bool(((view.interaction_check(interaction(10))).await)), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool(((view.interaction_check(interaction(99))).await)), self.__base.long_message, None);

@@ -5163,6 +5163,8 @@ impl FakeResponse {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeQuery {
+    pub db: Option<Value>,
+    pub table: Option<Value>,
     pub filters: Value,
     pub orders: Vec<Value>,
     pub limit_n: Option<i64>,
@@ -5170,11 +5172,11 @@ pub struct FakeQuery {
     pub payload: Option<Value>,
 }
 impl FakeQuery {
-    pub fn __xlate_placeholder() -> Self { Self { filters: serde_json::Value::Null, orders: Vec::new(), limit_n: None, op: String::new(), payload: None } }
+    pub fn __xlate_placeholder() -> Self { Self { db: None, table: None, filters: serde_json::Value::Null, orders: Vec::new(), limit_n: None, op: String::new(), payload: None } }
     pub fn new(db: Value, table: Value) -> Self {
-        let mut __this = Self { filters: serde_json::Value::Null, orders: Vec::new(), limit_n: None, op: String::new(), payload: None };
-        __this.db = db.clone();
-        __this.table = table.clone();
+        let mut __this = Self { db: None, table: None, filters: serde_json::Value::Null, orders: Vec::new(), limit_n: None, op: String::new(), payload: None };
+        __this.db = Some(db);
+        __this.table = Some(table);
         __this.filters = serde_json::Value::Object(vec![].into_iter().collect());
         __this.orders = Vec::<serde_json::Value>::new();
         __this.limit_n = None;
@@ -5210,14 +5212,17 @@ impl FakeQuery {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRpcCall {
+    pub db: Option<Value>,
+    pub name: Option<Value>,
+    pub params: Option<Value>,
 }
 impl FakeRpcCall {
-    pub fn __xlate_placeholder() -> Self { Self {  } }
+    pub fn __xlate_placeholder() -> Self { Self { db: None, name: None, params: None } }
     pub fn new(db: Value, name: Value, params: Value) -> Self {
-        let mut __this = Self {  };
-        __this.db = db.clone();
-        __this.name = name.clone();
-        __this.params = params.clone();
+        let mut __this = Self { db: None, name: None, params: None };
+        __this.db = Some(db);
+        __this.name = Some(name);
+        __this.params = Some(params);
         __this
     }
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_slowest.py:61:4)
@@ -5561,12 +5566,12 @@ impl EntryBoardTest {
         db.tables["bump_rta_events"] = serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&("1")).unwrap()), (("user_id").to_string(), serde_json::to_value(&("111")).unwrap()), (("event_type").to_string(), serde_json::to_value(&("bump")).unwrap()), (("elapsed_ms").to_string(), serde_json::to_value(&(50000)).unwrap()), (("completed_at").to_string(), serde_json::to_value(&(__data_T0().isoformat())).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&("2")).unwrap()), (("user_id").to_string(), serde_json::to_value(&("111")).unwrap()), (("event_type").to_string(), serde_json::to_value(&("bump")).unwrap()), (("elapsed_ms").to_string(), serde_json::to_value(&(80000)).unwrap()), (("completed_at").to_string(), serde_json::to_value(&(__data_T0().isoformat())).unwrap())].into_iter().collect())])).unwrap();
         let mut cog = make_cog(db);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_bump_rta_slowest.py:420:8)
-        let mut rows = render.call_args.kwargs["sections"][(0) as usize][(1) as usize];
+        let mut rows = render.call_args.kwargs["sections"][((0) as i64) as usize][((1) as i64) as usize];
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_bump_rta_slowest.py:428:8)
-        rows = render.call_args.kwargs["sections"][(0) as usize][(1) as usize];
+        rows = render.call_args.kwargs["sections"][((0) as i64) as usize][((1) as i64) as usize];
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_me_lists_entries_per_service(&mut self) {

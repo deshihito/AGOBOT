@@ -1026,6 +1026,49 @@ fn __xlate_slice_value(__v: &serde_json::Value, __lo: Option<i64>, __hi: Option<
         _ => __xlate_raise("TypeError", "value is not subscriptable with a slice".to_string()),
     }
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -2773,7 +2816,7 @@ pub fn _http_json(url: String, method: String, token: Option<String>, data: Opti
                                 let mut __try_ret_13: Option<(i64, Value)> = None;
                                 let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
                                 let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                                    return Some((exc.code, serde_json::from_str::<serde_json::Value>(&(raw || !("{}").is_empty())).unwrap()));
+                                    return Some((exc.code, serde_json::from_str::<serde_json::Value>(&__XlateOrStr::__xlate_or_str((raw).clone(), || ("{}").to_string())).unwrap()));
                                     None
                                 }));
                                 match __try_res_12 {
@@ -3263,7 +3306,7 @@ impl WebApp {
         let mut units = self._job_units(&(serde_json::to_value(&(job)).unwrap()), &(project.clone().unwrap())).iter().filter(|u| __truthy(&(((**u)).get("full").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "full"))).clone()))).map(|u| ((*u)).clone()).collect::<Vec<_>>();
         let mut want = (__get(&payload, "repo")).clone();
         if __truthy(&(want)) {
-            units = units.iter().filter(|u| (__xlate_value_compare("==", &((**u)).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone().get("name").cloned().unwrap_or(serde_json::Value::Null), &want) || { let __v = (((**u)).get("full").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "full"))).clone()).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.split("/")[(-1) as usize] == want)).map(|u| ((*u)).clone()).collect::<Vec<_>>();
+            units = units.iter().filter(|u| (__xlate_value_compare("==", &((**u)).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone().get("name").cloned().unwrap_or(serde_json::Value::Null), &want) || { let __v = (((**u)).get("full").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "full"))).clone()).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.split("/")[((-1) as i64) as usize] == want)).map(|u| ((*u)).clone()).collect::<Vec<_>>();
             if !(!(units).is_empty()) {
                 return (400, serde_json::Value::Object(vec![(("error").to_string(), serde_json::to_value(&(format!("repository not in this project: {}", __str_of(&want)))).unwrap())].into_iter().collect()));
             }

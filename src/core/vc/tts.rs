@@ -3070,7 +3070,7 @@ impl TTSCog {
                     { let _ = &self; TTSCog::_remove(r) };
                 }
             }
-            __xlate_raise("Exception", format!("{}", errors[(0) as usize]));
+            __xlate_raise("Exception", format!("{}", errors[((0) as i64) as usize]));
         }
         results.into_iter().collect::<Vec<_>>()
     }

@@ -2,8 +2,8 @@
   "source": "tests/test_person_analysis.py",
   "from": "python",
   "to": "rust",
-  "total": 986,
-  "full": 890,
+  "total": 993,
+  "full": 898,
   "partial": 67,
   "unsupported": [
     {
@@ -119,12 +119,6 @@
       "node": "Call",
       "rule": null,
       "reason": "keyword arguments are not supported"
-    },
-    {
-      "src": "tests/test_person_analysis.py:183:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     },
     {
       "src": "tests/test_person_analysis.py:244:15",

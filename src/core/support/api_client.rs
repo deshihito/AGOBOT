@@ -968,6 +968,49 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1530,13 +1573,16 @@ pub fn __global__client() -> &'static std::sync::Mutex<Option<APIClient>> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-pub const _client_ready: bool = false;
+pub fn __global__client_ready() -> &'static std::sync::Mutex<bool> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<bool>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(false))
+}
 
 pub fn create_client_from_env(mut env: Option<HashMap<String, String>>) -> Option<APIClient> {
     env = if env.is_none() { os.environ } else { env.clone().unwrap() };
-    let mut base_url = (env.get("BOT_API_BASE_URL") || !("").is_empty()).strip();
-    let mut api_key = (env.get("BOT_API_KEY") || !("").is_empty()).strip();
-    if (!(base_url) || !(api_key)) {
+    let mut base_url = __XlateOrStr::__xlate_or_str((env.get("BOT_API_BASE_URL")).clone(), || ("").to_string()).trim().to_string();
+    let mut api_key = __XlateOrStr::__xlate_or_str((env.get("BOT_API_KEY")).clone(), || ("").to_string()).trim().to_string();
+    if (!(!(base_url).is_empty()) || !(!(api_key).is_empty())) {
         return { None };
     }
     let mut timeout = ((env.get("BOT_API_TIMEOUT", "10")) as f64);
@@ -1545,9 +1591,9 @@ pub fn create_client_from_env(mut env: Option<HashMap<String, String>>) -> Optio
 
 pub fn get_client() -> Option<APIClient> {
     let __lock_0 = { let __l = (__data__lock()).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
-    if !(_client_ready) {
+    if !(__global__client_ready().lock().unwrap().clone()) {
         *__global__client().lock().unwrap() = create_client_from_env({ None });
-        let mut _client_ready = true;
+        *__global__client_ready().lock().unwrap() = true;
     }
     return __global__client().lock().unwrap().clone();
     drop(__lock_0);

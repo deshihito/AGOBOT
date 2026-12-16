@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 885,
-  "full": 831,
-  "partial": 23,
+  "full": 827,
+  "partial": 27,
   "unsupported": [
     {
       "src": "core/game/wordwolf/cog.py:10:0",

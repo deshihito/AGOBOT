@@ -981,6 +981,49 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -4297,8 +4340,8 @@ impl FakeMessage {
     }
     pub fn text(&mut self) -> String {
         let mut parts = vec![{ let __v = (self.content).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }];
-        for e in self.embeds.into_iter() {
-            parts += vec![(e.title || !("").is_empty()), (e.description || !("").is_empty())] + e.fields.into_iter().map(|f| format!("{} {}", f.name, f.value)).collect::<Vec<_>>();
+        for e in { let __v = ((self.embeds).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            parts += (vec![{ let __v = (e.get("title").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }, { let __v = (e.get("description").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }]).iter().cloned().chain(({ let __v = (e.get("fields").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|f| format!("{} {}", __str_of(&f.get("name").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&f.get("value").cloned().unwrap_or(serde_json::Value::Null)))).collect::<Vec<_>>()).iter().cloned()).collect::<Vec<_>>();
         }
         parts.extend(_view_texts(self.view));
         (parts.iter().cloned().filter(|p| __truthy(&(p))).map(|p| p)).collect::<Vec<_>>().join(" ")
@@ -4325,7 +4368,7 @@ pub fn _view_texts(view: Option<Value>) -> Vec<String> {
     if view.is_none() {
         return Vec::<String>::new();
     }
-    let mut texts = vec![];
+    let mut texts: Vec<String> = Vec::new();
     {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<Vec<String>> = None;
@@ -4333,7 +4376,7 @@ pub fn _view_texts(view: Option<Value>) -> Vec<String> {
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
             for item in view.clone().unwrap().walk_children() {
                 if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                    texts.push((item.content || !("").is_empty()));
+                    texts.push(__XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()));
                 }
             }
             None
@@ -4377,13 +4420,16 @@ pub fn _view_texts(view: Option<Value>) -> Vec<String> {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeRole {
+    pub id: Option<Value>,
+    pub name: Option<Value>,
+    pub mention: String,
 }
 impl FakeRole {
-    pub fn __xlate_placeholder() -> Self { Self {  } }
+    pub fn __xlate_placeholder() -> Self { Self { id: None, name: None, mention: String::new() } }
     pub fn new(role_id: Value, name: Value) -> Self {
-        let mut __this = Self {  };
-        __this.id = role_id.clone();
-        __this.name = name.clone();
+        let mut __this = Self { id: None, name: None, mention: String::new() };
+        __this.id = Some(role_id);
+        __this.name = Some(name);
         __this.mention = format!("<@&{}>", __str_of(&role_id));
         __this
     }
@@ -4439,10 +4485,10 @@ impl FakeMember {
         __this.id = Some(user_id);
         let __chain_4 = { let __v = (name).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(format!("P{}", __str_of(&user_id)))).unwrap() } };
         let __chain_5 = __chain_4.clone();
-        __this.name = __chain_5.clone();
+        __this.name = __str_of(&(__chain_5.clone()));
         let __chain_6 = __chain_4.clone();
-        __this.display_name = __chain_6.clone();
-        __this.global_name = __chain_4.clone();
+        __this.display_name = __str_of(&(__chain_6.clone()));
+        __this.global_name = __str_of(&(__chain_4.clone()));
         __this.mention = format!("<@{}>", __str_of(&user_id));
         __this.bot = false;
         __this.guild = Some(guild);
@@ -4459,7 +4505,7 @@ impl FakeMember {
         // UNIMPLEMENTED: augmented assignment to dynamically typed field `roles` is unsupported (tests/game_fakes.py:141:8)
     }
     pub async fn remove_roles(&mut self, roles: Vec<Value>, kwargs: HashMap<String, Value>) {
-        self.roles = Some(serde_json::to_value(&(self.roles.into_iter().filter(|r| !roles.contains(&(r))).map(|r| r).collect::<Vec<_>>())).unwrap());
+        self.roles = Some(serde_json::to_value(&(({ let __v = ((self.roles).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| __xlate_value_compare("not-in", &r, &serde_json::to_value(&(roles)).unwrap())).map(|r| r).collect::<Vec<_>>()))).unwrap());
     }
     pub fn __eq__<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `__eq__` has unannotated parameter `other`")

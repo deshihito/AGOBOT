@@ -461,7 +461,7 @@ impl SystemInfoCog {
         if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported").id) {
             return;
         }
-        let mut python_version = sys.version.split()[(0) as usize];
+        let mut python_version = sys.version.split()[((0) as i64) as usize];
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (discord_version) escape into enclosing scope (core/support/stat/cog.py:20:8)
         let mut base_message = format!("Python Version: {}\ndiscord.py Version: {}\n\n", python_version, discord_version);
         let mut distributions = { let mut __v = importlib.metadata.distributions().into_iter().map(|d| format!("{}=={}", d.metadata["Name"], d.version)).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };

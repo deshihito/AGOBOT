@@ -6831,12 +6831,14 @@ pub struct BabanukiFlowTest {
     pub __base: __XlateTestCase,
     pub guild: crate::tests::game_fakes::FakeGuild,
     pub channel: crate::tests::game_fakes::FakeChannel,
+    pub m1: crate::tests::game_fakes::FakeMember,
+    pub m2: crate::tests::game_fakes::FakeMember,
     pub cog: crate::core::game::babanuki::cog::Babanuki,
 }
 impl BabanukiFlowTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), cog: crate::core::game::babanuki::cog::Babanuki::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), m1: FakeMember::__xlate_placeholder(), m2: FakeMember::__xlate_placeholder(), cog: crate::core::game::babanuki::cog::Babanuki::__xlate_placeholder() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), cog: crate::core::game::babanuki::cog::Babanuki::__xlate_placeholder() };
+        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), m1: FakeMember::__xlate_placeholder(), m2: FakeMember::__xlate_placeholder(), cog: crate::core::game::babanuki::cog::Babanuki::__xlate_placeholder() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6894,9 +6896,7 @@ impl BabanukiFlowTest {
         self.m2 = FakeMember::new(serde_json::to_value(&(2)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         self.cog = crate::core::game::babanuki::cog::Babanuki::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
-    }
+    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_babanuki_flow.py:75:4)
     pub fn assert_no_emoji(&mut self) {
         let mut bad = self.channel.texts().iter().filter(|t| (__data_EMOJI().search(&(**t))).as_ref().is_some_and(|__x| true)).map(|t| ((*t)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::List((bad).iter().map(|__pyv_45| __XlatePyVal::Str((__pyv_45).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);

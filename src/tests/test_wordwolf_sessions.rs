@@ -2710,7 +2710,7 @@ impl WordWolfSessionsTest {
         let mut inter = FakeInteraction::new(__xlate_index(&(members), 0 as i64), channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         (real_sleep(0.02)).await;
-        let mut view = inter.response.sent[(0) as usize].view;
+        let mut view = inter.response.sent[((0) as i64) as usize].view;
         for member in members {
             (press(view, "join", FakeInteraction::new(member, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         }

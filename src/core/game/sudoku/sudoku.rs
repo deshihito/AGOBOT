@@ -1177,7 +1177,7 @@ pub fn _full_solution(rng: __XlateRandom) -> Vec<Vec<i64>> {
     let mut grid = (0..SIZE).collect::<Vec<i64>>().iter().map(|_| { let __seq = (vec![0]); let __n = ((SIZE)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }).collect::<Vec<_>>();
     fn fill() -> bool {
         let mut found = _find_empty_mrv(grid);
-        if (found.is_none() || found[(0) as usize].is_none()) {
+        if (found.is_none() || found[((0) as i64) as usize].is_none()) {
             return true;
         }
         let __unpack_0 = found;

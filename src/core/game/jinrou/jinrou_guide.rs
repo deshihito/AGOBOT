@@ -1315,8 +1315,8 @@ pub fn __global_ROLE_IDS() -> &'static std::sync::Mutex<HashMap<String, String>>
     DATA.get_or_init(|| std::sync::Mutex::new(HashMap::new()))
 }
 
-pub fn register_roles(help_roles: Vec<Value>) {
-    for row in help_roles {
+pub fn register_roles(help_roles: &Value) {
+    for row in { let __v = (help_roles); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         { let __k = __str_of(&((row).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())); let __v = { let __t = ((__str_of(&((row).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), __str_of(&((row).get(((2)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())))); (__str_of(&(__t.0)), __str_of(&(__t.1))) }; __global__roles().lock().unwrap().insert(__k, __v); }
         if __truthy(&({ let __v = (__len(&row) > 4).clone(); if __v { (row).get(((4)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
             { let __k = __str_of(&((row).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())); let __v = __str_of(&((row).get(((4)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())); __global_ROLE_IDS().lock().unwrap().insert(__k, __v); }

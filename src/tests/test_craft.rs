@@ -7140,7 +7140,7 @@ impl CommissionBoostTest {
         let mut base = crate::core::general::workshop::craft::outcome_weights(&(serde_json::to_value(&(recipe)).unwrap()), 1.0);
         let mut boosted = crate::core::general::workshop::craft::outcome_weights(&(serde_json::to_value(&(recipe)).unwrap()), 2.0);
         for (row, base_w, boosted_w) in zip(((recipe).as_ref().expect("NoneType is not subscriptable")).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone(), base, boosted) {
-            if row[(3) as usize] {
+            if row[((3) as i64) as usize] {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             } else {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7151,7 +7151,7 @@ impl CommissionBoostTest {
         let mut recipe = crate::core::general::workshop::craft::find_recipe("scrap".to_string(), "scrap".to_string());
         let mut rare_share = |boost: f64| -> f64 {
             let mut weights = crate::core::general::workshop::craft::outcome_weights(&(serde_json::to_value(&(recipe)).unwrap()), boost);
-            let mut rare = { let __v = (((recipe).as_ref().expect("NoneType is not subscriptable")).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip(weights.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().filter(|(row, w)| row[(3) as usize]).map(|(row, w)| w).sum::<i64>();
+            let mut rare = { let __v = (((recipe).as_ref().expect("NoneType is not subscriptable")).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip(weights.iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>().iter().filter(|(row, w)| row[((3) as i64) as usize]).map(|(row, w)| w).sum::<i64>();
             __truediv(rare, weights.iter().cloned().sum::<i64>())
         };
         __xlate_assert_cmp(__XlatePyVal::Float((rare_share(2.0))), __XlatePyVal::Float((rare_share(1.0))), "greater", self.__base.long_message, None);

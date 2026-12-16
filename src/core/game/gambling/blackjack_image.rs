@@ -2195,7 +2195,7 @@ pub fn render_blackjack_png(player_hand: Vec<i64>, dealer_hand: Vec<i64>, dealer
     let mut bet_text = format!("BET {} AGO", __xlate_pyformat_i64(((bet) as i64), ","));
     let mut bet_font = _font(28);
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut bw = bbox[(2) as usize] - bbox[(0) as usize] + 36;
+    let mut bw = bbox[((2) as i64) as usize] - bbox[((0) as i64) as usize] + 36;
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut label_font = _font(26);
@@ -2238,8 +2238,8 @@ pub fn render_blackjack_png(player_hand: Vec<i64>, dealer_hand: Vec<i64>, dealer
     let mut name_font = _font(26);
     let mut name = format!("{}", { let __v = (player_name).clone(); if !(__v).is_empty() { __v } else { "あなた".to_string() } });
     bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    if bbox[(2) as usize] - bbox[(0) as usize] > 380 {
-        while __truthy(&({ let __v = (name).clone(); if !(__v).is_empty() { serde_json::to_value(&(bbox[(2) as usize] - bbox[(0) as usize] > 380)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if bbox[((2) as i64) as usize] - bbox[((0) as i64) as usize] > 380 {
+        while __truthy(&({ let __v = (name).clone(); if !(__v).is_empty() { serde_json::to_value(&(bbox[((2) as i64) as usize] - bbox[((0) as i64) as usize] > 380)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
             name = __xlate_slice_str(&name, None, Some(-1 as i64), None);
             bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         }

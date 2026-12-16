@@ -2,9 +2,9 @@
   "source": "scripts/translate_l10n_catalog.py",
   "from": "python",
   "to": "rust",
-  "total": 108,
-  "full": 90,
-  "partial": 13,
+  "total": 119,
+  "full": 99,
+  "partial": 15,
   "unsupported": [
     {
       "src": "scripts/translate_l10n_catalog.py:3:0",
@@ -49,6 +49,18 @@
       "node": "AnnAssign",
       "rule": "module-data-static",
       "reason": "module-level data `OUTPUT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "scripts/translate_l10n_catalog.py:16:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `schema` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "scripts/translate_l10n_catalog.py:78:0",
+      "node": "AnnAssign",
+      "rule": "py-global",
+      "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
     },
     {
       "src": "scripts/translate_l10n_catalog.py:86:0",

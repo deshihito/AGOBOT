@@ -4036,7 +4036,7 @@ impl UnoGame {
         for _ in 0..count {
             if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
                 let mut top_card: Value = serde_json::Value::Null;
-                if ((self.discard_pile).len() as i64) > 1 {
+                if __len((self.discard_pile).as_ref().expect("object of type 'NoneType' has no len()")) > 1 {
                     top_card = self.discard_pile.pop();
                     self.deck = Some(((self.discard_pile).as_ref().expect("NoneType has no attribute 'copy'")).clone());
                     self.discard_pile = Some(serde_json::to_value(&(vec![top_card])).unwrap());

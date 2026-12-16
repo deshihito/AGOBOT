@@ -6675,7 +6675,7 @@ impl ApiAllowlistTest {
             if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && node.targets.into_iter().any(|t| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && t.id == "TABLES"))) {
                 let mut container = node.value;
                 if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && container.args) {
-                    container = container.args[(0) as usize];
+                    container = container.args[((0) as i64) as usize];
                 }
                 tables = container.elts.into_iter().filter(|el| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).map(|el| el.value).collect::<std::collections::HashSet<_>>();
             }
@@ -6685,7 +6685,7 @@ impl ApiAllowlistTest {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct _MonthlyClient {
     pub error: crate::tests::fake_kv_supabase::APIError,
 }

@@ -11051,7 +11051,7 @@ impl MiqBundledOnlyRenderTest {
         self._orig_symbols = crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS;
         let mut root = std::path::PathBuf::from(ROOT);
         // UNIMPLEMENTED: function `_bundled` has unannotated parameter(s): paths (tests/test_miq_formats.py:924:8)
-        _miq_mod._MIQ_FONT_DEFS = self._orig_defs.into_iter().filter_map(|__comp_item| { let (key, label, paths) = __comp_item.clone(); Some((key, label, _bundled(paths))) }).collect::<Vec<_>>();
+        _miq_mod._MIQ_FONT_DEFS = { let __v = ((self._orig_defs).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let (key, label, paths) = __comp_item.clone(); Some((key, label, _bundled(paths))) }).collect::<Vec<_>>();
         _miq_mod._MIQ_SYMBOL_PATHS = ();
         { let __v = (); *crate::core::general::miq::miq::__global__MIQ_FONTS_CACHE().lock().unwrap() = __v; }
         self.__base.cleanups.push(__XlateCleanup::Named("_restore".to_string()));

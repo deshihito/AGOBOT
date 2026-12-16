@@ -8511,7 +8511,7 @@ impl CommandCatalogTest {
             });
             if let Err((__kind, __msg)) = __ut_res_13 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_14, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
-        __xlate_assert_false(__XlatePyVal::List((registered.iter().filter(|k| { let __in_lhs = (**k).split(" ")[(0) as usize]; let __in_t = ("!rec".to_string(), "!echo".to_string(), "!stt".to_string(), "!karaoke".to_string(), "!vc".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs || __in_t.4 == __in_lhs }).map(|k| ((*k)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_20| __xlate_py_from_json((__pyv_20))).collect()), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::List((registered.iter().filter(|k| { let __in_lhs = (**k).split(" ")[((0) as i64) as usize]; let __in_t = ("!rec".to_string(), "!echo".to_string(), "!stt".to_string(), "!karaoke".to_string(), "!vc".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs || __in_t.2 == __in_lhs || __in_t.3 == __in_lhs || __in_t.4 == __in_lhs }).map(|k| ((*k)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_20| __xlate_py_from_json((__pyv_20))).collect()), self.__base.long_message, None);
         for key in { let __t = (("/support".to_string(), "/vc".to_string(), "!ffversion".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let __ut_label_22 = vec![format!("kept={}", __xlate_py_repr(&__XlatePyVal::Str((key).to_string())))].join(", ");
             let __ut_res_21 = __xlate_catch(|| {

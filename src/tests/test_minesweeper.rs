@@ -5735,7 +5735,7 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 
 pub use crate::core::game::minesweeper::minesweeper::COLS;
 pub use crate::core::game::minesweeper::minesweeper::ROWS;
-pub use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
+// UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard (tests/test_minesweeper.py:7:0)
 
 pub struct BoardTest {
     pub __base: __XlateTestCase,
@@ -5774,7 +5774,7 @@ impl BoardTest {
     }
     pub fn test_first_open_is_always_safe_and_places_mines(&mut self) {
         for seed in 0..30 {
-            let mut board = MinesweeperBoard::new("hard".to_string(), __XlateRandom::new_seeded(seed));
+            let mut board = MinesweeperBoard::new("hard", __XlateRandom::new_seeded(seed));
             board.open(Some(serde_json::to_value(&((0, 0))).unwrap()));
             { let __v = { let _ = (board.exploded); __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Set((board.mines).iter().map(|__pyv_2| __xlate_py_from_json((__pyv_2))).collect())]), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
@@ -5867,7 +5867,7 @@ impl BigBoardTest {
         }
     }
     pub fn test_clear_on_wide(&mut self) {
-        let mut board = MinesweeperBoard::new("wide".to_string(), __XlateRandom::new_seeded(3));
+        let mut board = MinesweeperBoard::new("wide", __XlateRandom::new_seeded(3));
         board.open(Some(serde_json::to_value(&((0, 0))).unwrap()));
         for r in 0..board.rows {
             for c in 0..board.cols {

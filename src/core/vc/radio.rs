@@ -2038,7 +2038,7 @@ impl RadioCog {
     pub async fn _restart_job(&self, guild_id: i64) {
         let mut state = self._state(guild_id);
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (core/vc/radio.py:193:8)
-        state.backoff = (RESTART_BACKOFF_MAX).min(state.backoff * 2.0);
+        state.backoff = f64::min(((RESTART_BACKOFF_MAX) as f64), ((state.backoff * 2.0) as f64));
         if !(state.desired) {
             return;
         }

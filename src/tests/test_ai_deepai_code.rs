@@ -6578,7 +6578,10 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 pub const RAW_MACHINE_ID: &str = "ABCD-1234 Machine";
 
-pub const MODELS_PAYLOAD: &[(&str, &[&[(&str, &str)]])] = &[("data", &[&[("id", "glm-5.3-flash"), ("name", "GLM 5.3 Flash"), ("input", &["text", "image"]), ("theosPerRequest", "0"), ("premier", false)], &[("id", "claude-opus-5-5"), ("name", "Claude Opus 5.5"), ("input", &["text"]), ("theosPerRequest", "15"), ("premier", true)], &[("id", "gpt-6-astra"), ("name", "GPT-6 Astra"), ("input", &["text", "image"]), ("theosPerRequest", "50"), ("api", "openai-responses")], &[("id", "bare-model"), ("input", &["text"]), ("theosPerRequest", "3")]])];
+pub fn __data_MODELS_PAYLOAD() -> &'static Value {
+    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("data").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("glm-5.3-flash")).unwrap()), (("name").to_string(), serde_json::to_value(&("GLM 5.3 Flash")).unwrap()), (("input").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("text").to_string()), serde_json::Value::String(("image").to_string())]))).unwrap()), (("theosPerRequest").to_string(), serde_json::to_value(&("0")).unwrap()), (("premier").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("claude-opus-5-5")).unwrap()), (("name").to_string(), serde_json::to_value(&("Claude Opus 5.5")).unwrap()), (("input").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("text").to_string())]))).unwrap()), (("theosPerRequest").to_string(), serde_json::to_value(&("15")).unwrap()), (("premier").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("gpt-6-astra")).unwrap()), (("name").to_string(), serde_json::to_value(&("GPT-6 Astra")).unwrap()), (("input").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("text").to_string()), serde_json::Value::String(("image").to_string())]))).unwrap()), (("theosPerRequest").to_string(), serde_json::to_value(&("50")).unwrap()), (("api").to_string(), serde_json::to_value(&("openai-responses")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("bare-model")).unwrap()), (("input").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("text").to_string())]))).unwrap()), (("theosPerRequest").to_string(), serde_json::to_value(&("3")).unwrap())].into_iter().collect())]))).unwrap())].into_iter().collect()))
+}
 
 // UNIMPLEMENTED: return type of `load_cog` cannot be determined uniquely from its return statements (tests/test_ai_deepai_code.py:36:0)
 
@@ -6732,7 +6735,7 @@ impl DeepAICodeUnitTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((crate::core::general::ai::ai_deepai_code::ensure_system_message(Vec::<serde_json::Value>::new())).iter().map(|__pyv_26| __xlate_py_from_json((__pyv_26))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("role").to_string())), __XlatePyVal::Str(("system").to_string()), self.__base.long_message, None);
     }
     pub fn test_parse_models_keeps_only_free_and_excludes_responses(&mut self) {
-        let mut models = crate::core::general::ai::ai_deepai_code::_parse_models(&(serde_json::to_value(&(MODELS_PAYLOAD)).unwrap()));
+        let mut models = crate::core::general::ai::ai_deepai_code::_parse_models(&(__data_MODELS_PAYLOAD()));
         let mut ids = models.iter().map(|model| ((*model)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::List((ids).iter().map(|__pyv_28| __xlate_py_from_json((__pyv_28))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("glm-5.3-flash").to_string())]), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("claude-opus-5-5").to_string()), __XlatePyVal::List((ids).iter().map(|__pyv_30| __xlate_py_from_json((__pyv_30))).collect()), self.__base.long_message, None);
@@ -6887,13 +6890,13 @@ impl DeepAICodeAsyncTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_ai_deepai_code.py:214:8)
     }
     pub async fn test_fetch_models_and_choices_shape(&mut self) {
-        let mut request = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((200)) as i128), __XlatePyVal::Dict(MODELS_PAYLOAD.iter().map(|__pyv_60| (__XlatePyVal::Str((&__pyv_60.0).to_string()), __XlatePyVal::List(((&__pyv_60.1)).iter().map(|__pyv_61| __XlatePyVal::List(((__pyv_61)).iter().map(|__pyv_62| { let __pyt_63 = (__pyv_62); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_63.0).to_string()), __XlatePyVal::Str((&__pyt_63.1).to_string())]) }).collect())).collect()))).collect()), __XlatePyVal::Dict(vec![])])); __mock };
+        let mut request = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((200)) as i128), __xlate_py_from_json(&(__data_MODELS_PAYLOAD())), __XlatePyVal::Dict(vec![])])); __mock };
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_ai_deepai_code.py:224:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::ai::ai_deepai_code::supports_images("deepaicode::glm-5.3-flash".to_string()))), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((crate::core::general::ai::ai_deepai_code::supports_images("deepaicode::claude-opus-5-5".to_string()))), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::ai_deepai_code::supports_reasoning_efforts("deepaicode::glm-5.3-flash".to_string())).iter().map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::ai::ai_deepai_code::supports_reasoning_efforts("deepaicode::glm-5.3-flash".to_string())).iter().map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((crate::core::general::ai::ai_deepai_code::model_name(Some("deepaicode::glm-5.3-flash".to_string()))).to_string()), __XlatePyVal::Str(("GLM 5.3 Flash").to_string()), self.__base.long_message, None);
     }
     pub async fn test_chat_shapes_messages_and_returns_text(&mut self) {

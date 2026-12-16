@@ -1022,6 +1022,49 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -2775,8 +2818,8 @@ impl ToolExecutor {
         }
         let mut env = std::env::vars().collect::<Vec<(String, String)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if (!__data_SCRUB_ENV_KEYS().contains(&k) && !(k.ends_with(&"_API_KEY")) && !(k.ends_with(&"_TOKEN"))) { Some((k, v)) } else { None } }).collect::<std::collections::HashMap<_, _>>();
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope (code-harness/harness/tools.py:227:8)
-        let mut out = ((proc.stdout || !("").is_empty())) + (if proc.stderr { format!("{}{}", "\n[stderr]\n", proc.stderr) } else { "".to_string() });
-        let mut tail = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join("\n");
+        let mut out = format!("{}{}", __XlateOrStr::__xlate_or_str((proc.stdout).clone(), || ("").to_string()), if proc.stderr { format!("{}{}", "\n[stderr]\n", proc.stderr) } else { "".to_string() });
+        let mut tail = __xlate_slice_vec(&__xlate_splitlines(&out), Some(-100 as i64), None, None).join("\n");
         format!("exit_code={}\n{}", proc.returncode, _truncate(tail, 8000))
     }
     pub fn web_search(&mut self, query: String, mut max_results: i64) -> String {
@@ -2808,7 +2851,7 @@ impl ToolExecutor {
         let mut host = parsed.hostname;
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (infos) escape into enclosing scope (code-harness/harness/tools.py:272:8)
         for info in infos {
-            let mut ip = ipaddress.ip_address(info[(4) as usize][(0) as usize]);
+            let mut ip = ipaddress.ip_address(info[((4) as i64) as usize][((0) as i64) as usize]);
             if ipaddress.ip_network("198.18.0.0/15").contains(&ip) {
                 continue;
             }

@@ -8668,16 +8668,16 @@ impl DefinitionTest {
     }
     pub fn test_slot_tables_match_original(&mut self) {
         __xlate_assert_eq(__XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_BET)) as i128), __XlatePyVal::Int(((1000)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List(((crate::core::game::gambling::gambling::SLOT_BASE_MULTIPLIERS)).iter().map(|__pyv_2| { let __pyt_3 = (__pyv_2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_3.0)) as i128), __XlatePyVal::Float(*(&__pyt_3.1))]) }).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Float((1.1))), (__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((6)) as i128)), (__XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((25)) as i128)), (__XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((120)) as i128)), (__XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((500)) as i128)), (__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2000)) as i128))]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&(crate::core::game::gambling::gambling::__data_SLOT_BASE_MULTIPLIERS())), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Float((1.1))), (__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((6)) as i128)), (__XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((25)) as i128)), (__XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((120)) as i128)), (__XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((500)) as i128)), (__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((2000)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_MIN_SPINS)) as i128), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_MAX_SPINS)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((1000)) as i128)]), self.__base.long_message, None);
         let mut weights = crate::core::game::gambling::gambling::_reel_weights(false, false, 0.5);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((weights).iter().map(|__pyv_6| __XlatePyVal::Int((*(__pyv_6)) as i128)).collect())]), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((weights).iter().map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128)).collect()), __XlatePyVal::Int(((6)) as i128)), __XlatePyVal::Int(((16)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((weights).iter().map(|__pyv_12| __XlatePyVal::Int((*(__pyv_12)) as i128)).collect()), __XlatePyVal::Int(((7)) as i128)), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((weights).iter().map(|__pyv_15| __XlatePyVal::Int((*(__pyv_15)) as i128)).collect())]), __XlatePyVal::Int(((85)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((weights).iter().map(|__pyv_2| __XlatePyVal::Int((*(__pyv_2)) as i128)).collect())]), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((weights).iter().map(|__pyv_5| __XlatePyVal::Int((*(__pyv_5)) as i128)).collect()), __XlatePyVal::Int(((6)) as i128)), __XlatePyVal::Int(((16)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((weights).iter().map(|__pyv_8| __XlatePyVal::Int((*(__pyv_8)) as i128)).collect()), __XlatePyVal::Int(((7)) as i128)), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((weights).iter().map(|__pyv_11| __XlatePyVal::Int((*(__pyv_11)) as i128)).collect())]), __XlatePyVal::Int(((85)) as i128), self.__base.long_message, None);
         let mut kakuhen_weights = crate::core::game::gambling::gambling::_reel_weights(true, false, 0.5);
-        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((kakuhen_weights).iter().map(|__pyv_18| __XlatePyVal::Int((*(__pyv_18)) as i128)).collect()), __XlatePyVal::Int(((6)) as i128)), __XlatePyVal::Int(((14)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((kakuhen_weights).iter().map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128)).collect())]), __XlatePyVal::Int(((83)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((kakuhen_weights).iter().map(|__pyv_14| __XlatePyVal::Int((*(__pyv_14)) as i128)).collect()), __XlatePyVal::Int(((6)) as i128)), __XlatePyVal::Int(((14)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("sum", vec![__XlatePyVal::List((kakuhen_weights).iter().map(|__pyv_17| __XlatePyVal::Int((*(__pyv_17)) as i128)).collect())]), __XlatePyVal::Int(((83)) as i128), self.__base.long_message, None);
     }
     pub fn test_calc_total_matches_original(&mut self) {
         __xlate_assert_eq(__XlatePyVal::Int(((crate::core::game::gambling::gambling::calc_total(vec![10, 9]))) as i128), __XlatePyVal::Int(((19)) as i128), self.__base.long_message, None);
@@ -8727,31 +8727,31 @@ impl SlotStoreTest {
         __errs
     }
     pub fn test_start_validation_and_conflict(&mut self) {
-        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_22.name();
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
         let mut store = _store(tmp, { None }, { None });
-        let __ut_res_23 = __xlate_catch(|| {
+        let __ut_res_19 = __xlate_catch(|| {
             store.start_slot("1".to_string(), crate::core::game::gambling::gambling::SLOT_MIN_SPINS - 1);
         });
-        let _ = __xlate_check_raises(__ut_res_23, "ItemError", "ItemError", None, self.__base.long_message, None);
-        let __ut_res_24 = __xlate_catch(|| {
+        let _ = __xlate_check_raises(__ut_res_19, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let __ut_res_20 = __xlate_catch(|| {
             store.start_slot("1".to_string(), crate::core::game::gambling::gambling::SLOT_MAX_SPINS + 1);
         });
-        let _ = __xlate_check_raises(__ut_res_24, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_20, "ItemError", "ItemError", None, self.__base.long_message, None);
         store.start_slot("1".to_string(), 10);
-        let __ut_res_25 = __xlate_catch(|| {
+        let __ut_res_21 = __xlate_catch(|| {
             store.start_slot("1".to_string(), 10);
         });
-        let _ = __xlate_check_raises(__ut_res_25, "ItemError", "ItemError", None, self.__base.long_message, None);
-        let __ut_res_26 = __xlate_catch(|| {
+        let _ = __xlate_check_raises(__ut_res_21, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let __ut_res_22 = __xlate_catch(|| {
             store.spin_slot("2".to_string(), false, 0.5);
         });
-        let _ = __xlate_check_raises(__ut_res_26, "ItemError", "ItemError", None, self.__base.long_message, None);
-        __td_22.exit();
+        let _ = __xlate_check_raises(__ut_res_22, "ItemError", "ItemError", None, self.__base.long_message, None);
+        __td_18.exit();
     }
     pub fn test_pair_pays_base_multiplier(&mut self) {
-        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_27.name();
+        let __td_23 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_23.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![1, 1, 2, 3, 4, 5, 9]], (), ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
@@ -8761,22 +8761,22 @@ impl SlotStoreTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("remaining").to_string())), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("finished").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("lose_streak").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __td_27.exit();
+        __td_23.exit();
     }
     pub fn test_miss_increments_lose_streak(&mut self) {
-        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_28.name();
+        let __td_24 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_24.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![0, 1, 2, 3, 4, 5, 9]], (), ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("reward").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("lose_streak").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __td_28.exit();
+        __td_24.exit();
     }
     pub fn test_pity_after_three_loses(&mut self) {
-        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_29.name();
+        let __td_25 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_25.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![0, 1, 2, 3, 4, 5, 9]], (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("lose_streak".to_string(), serde_json::to_value(&(3)).unwrap())]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(10, 10)).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
@@ -8784,11 +8784,11 @@ impl SlotStoreTest {
         __xlate_assert_in(__XlatePyVal::Str(("pity").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("events").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("reward").to_string())), __xlate_py_binop("*", __XlatePyVal::Int(((1000)) as i128), __XlatePyVal::Int(((50)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("lose_streak").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __td_29.exit();
+        __td_25.exit();
     }
     pub fn test_seven_bonus_enters_kakuhen(&mut self) {
-        let __td_30 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_30.name();
+        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_26.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![7, 7, 7, 1, 2, 3, 4]], (), ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
@@ -8797,11 +8797,11 @@ impl SlotStoreTest {
         __xlate_assert_in(__XlatePyVal::Str(("kakuhen_start").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("events").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("reward").to_string())), __xlate_py_binop("*", __xlate_py_builtin("int", vec![__xlate_py_binop("*", __XlatePyVal::Int(((1000)) as i128), __XlatePyVal::Int(((6)) as i128))]), __XlatePyVal::Int(((5)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("kakuhen").to_string())), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_KAKUHEN_SPINS)) as i128), self.__base.long_message, None);
-        __td_30.exit();
+        __td_26.exit();
     }
     pub fn test_kakuhen_multiplier_and_end(&mut self) {
-        let __td_31 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_31.name();
+        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_27.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![3, 3, 1, 2, 4, 5, 9], vec![0, 1, 2, 3, 4, 5, 9]], (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("kakuhen".to_string(), serde_json::to_value(&(2)).unwrap())]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(10, 10)).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
@@ -8813,11 +8813,11 @@ impl SlotStoreTest {
         __xlate_assert_in(__XlatePyVal::Str(("kakuhen_end").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(second)), __XlatePyVal::Str(("events").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("kakuhen").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("six_counter").to_string())), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        __td_31.exit();
+        __td_27.exit();
     }
     pub fn test_kakuhen_decrease_on_six_match(&mut self) {
-        let __td_32 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_32.name();
+        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_28.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 1, 2, 3, 4]], (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("kakuhen".to_string(), serde_json::to_value(&(5)).unwrap())]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(10, 10)).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
@@ -8826,11 +8826,11 @@ impl SlotStoreTest {
         __xlate_assert_not_in(__XlatePyVal::Str(("kakuhen_multiplier").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("events").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("reward").to_string())), __xlate_py_builtin("int", vec![__xlate_py_binop("*", __XlatePyVal::Int(((1000)) as i128), __XlatePyVal::Int(((6)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("kakuhen").to_string())), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
-        __td_32.exit();
+        __td_28.exit();
     }
     pub fn test_kakuhen_extend_on_two_sevens(&mut self) {
-        let __td_33 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_33.name();
+        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_29.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![7, 7, 1, 2, 3, 4, 5]], (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("kakuhen".to_string(), serde_json::to_value(&(3)).unwrap())]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(10, 10)).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
@@ -8838,33 +8838,33 @@ impl SlotStoreTest {
         __xlate_assert_in(__XlatePyVal::Str(("kakuhen_extend").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("events").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("reward").to_string())), __xlate_py_binop("*", __xlate_py_binop("*", __xlate_py_builtin("int", vec![__xlate_py_binop("*", __XlatePyVal::Int(((1000)) as i128), __XlatePyVal::Float((1.1)))]), __XlatePyVal::Int(((5)) as i128)), __XlatePyVal::Int(((3)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("kakuhen").to_string())), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
-        __td_33.exit();
+        __td_29.exit();
     }
     pub fn test_super_jackpot(&mut self) {
-        let __td_34 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_34.name();
+        let __td_30 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_30.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![7, 7, 7, 7, 7, 7, 7]], (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("kakuhen".to_string(), serde_json::to_value(&(2)).unwrap())]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(10, 10)).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(__XlatePyVal::Str(("super_jackpot").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("events").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("reward").to_string())), __xlate_py_binop("*", __XlatePyVal::Int(((1000)) as i128), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_SUPER_JACKPOT_MULTIPLIER)) as i128)), self.__base.long_message, None);
-        __td_34.exit();
+        __td_30.exit();
     }
     pub fn test_six_penalty(&mut self) {
-        let __td_35 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_35.name();
+        let __td_31 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_31.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 1, 2, 3, 4, 5]], (), ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(__XlatePyVal::Str(("six_penalty").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("events").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("reward").to_string())), __xlate_py_binop("*", __xlate_py_unary("-", __XlatePyVal::Int(((1000)) as i128)), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_SIX_PENALTY_MULTIPLIER)) as i128)), self.__base.long_message, None);
-        __td_35.exit();
+        __td_31.exit();
     }
     pub fn test_six_confiscate(&mut self) {
-        let __td_36 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_36.name();
+        let __td_32 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_32.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_slot("1".to_string(), 10);
@@ -8872,11 +8872,11 @@ impl SlotStoreTest {
         __xlate_assert_in(__XlatePyVal::Str(("six_confiscate").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("events").to_string())), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("confiscate").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("reward").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __td_36.exit();
+        __td_32.exit();
     }
     pub fn test_force_six_from_counter(&mut self) {
-        let __td_37 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_37.name();
+        let __td_33 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_33.name();
         let mut rng = _ScriptedRandom::new(vec![0.99, 0.4], vec![vec![1, 2]], (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("six_counter".to_string(), serde_json::to_value(&(100)).unwrap())]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(10, 10)).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
@@ -8884,18 +8884,18 @@ impl SlotStoreTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("reels").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("confiscate").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("six_counter").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __td_37.exit();
+        __td_33.exit();
     }
     pub fn test_session_finishes_after_last_spin(&mut self) {
-        let __td_38 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_38.name();
+        let __td_34 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_34.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![0, 1, 2, 3, 4, 5, 9]], (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(1, 10)).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("finished").to_string())), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_40) => __xlate_py_from_json((__pyv_40)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __td_38.exit();
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_36) => __xlate_py_from_json((__pyv_36)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __td_34.exit();
     }
 }
 
@@ -8937,27 +8937,27 @@ impl DoubleStoreTest {
         __errs
     }
     pub fn test_start_validation_and_conflict(&mut self) {
-        let __td_41 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_41.name();
+        let __td_37 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_37.name();
         let mut store = _store(tmp, { None }, { None });
-        let __ut_res_42 = __xlate_catch(|| {
+        let __ut_res_38 = __xlate_catch(|| {
             store.start_double("1".to_string(), 0);
         });
-        let _ = __xlate_check_raises(__ut_res_42, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_38, "ItemError", "ItemError", None, self.__base.long_message, None);
         store.start_double("1".to_string(), 100);
-        let __ut_res_43 = __xlate_catch(|| {
+        let __ut_res_39 = __xlate_catch(|| {
             store.start_double("1".to_string(), 100);
         });
-        let _ = __xlate_check_raises(__ut_res_43, "ItemError", "ItemError", None, self.__base.long_message, None);
-        let __ut_res_44 = __xlate_catch(|| {
+        let _ = __xlate_check_raises(__ut_res_39, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let __ut_res_40 = __xlate_catch(|| {
             store.double_go("2".to_string());
         });
-        let _ = __xlate_check_raises(__ut_res_44, "ItemError", "ItemError", None, self.__base.long_message, None);
-        __td_41.exit();
+        let _ = __xlate_check_raises(__ut_res_40, "ItemError", "ItemError", None, self.__base.long_message, None);
+        __td_37.exit();
     }
     pub fn test_go_win_grows_multiplier(&mut self) {
-        let __td_45 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_45.name();
+        let __td_41 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_41.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_double("1".to_string(), 1000);
@@ -8966,54 +8966,54 @@ impl DoubleStoreTest {
         __xlate_assert_almost_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("multiplier").to_string())), __XlatePyVal::Float((1.6)), None, None, false, self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("current_value").to_string())), __XlatePyVal::Int(((1600)) as i128), self.__base.long_message, None);
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("finished").to_string())), self.__base.long_message, None);
-        __td_45.exit();
+        __td_41.exit();
     }
     pub fn test_go_lose_ends_session_and_counts_streak(&mut self) {
-        let __td_46 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_46.name();
+        let __td_42 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_42.name();
         let mut rng = _ScriptedRandom::new(vec![0.99], (), (), ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_double("1".to_string(), 1000);
         let mut result = store.double_go("1".to_string());
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("win").to_string())), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("finished").to_string())), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_48) => __xlate_py_from_json((__pyv_48)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_44) => __xlate_py_from_json((__pyv_44)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("lose_streak").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __td_46.exit();
+        __td_42.exit();
     }
     pub fn test_internal_rate_fever(&mut self) {
-        let __td_49 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_49.name();
+        let __td_45 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_45.name();
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("internal_mode".to_string(), serde_json::Value::String(("FEVER").to_string()))]))).clone()), (("2").to_string(), (_user_state(HashMap::from([("internal_mode".to_string(), serde_json::Value::String(("HELL").to_string()))]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, { None }, Some(state));
         __xlate_assert_eq(__XlatePyVal::Float((store.internal_rate("1".to_string()))), __XlatePyVal::Float((crate::core::game::gambling::gambling::DOUBLE_RATE_FEVER)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Float((store.internal_rate("2".to_string()))), __XlatePyVal::Float((crate::core::game::gambling::gambling::DOUBLE_RATE_NORMAL)), self.__base.long_message, None);
-        __td_49.exit();
+        __td_45.exit();
     }
     pub fn test_fever_win_rate_applies(&mut self) {
-        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_50.name();
+        let __td_46 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_46.name();
         let mut rng = _ScriptedRandom::new(vec![0.7], (), (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("internal_mode".to_string(), serde_json::Value::String(("FEVER").to_string()))]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
         store.start_double("1".to_string(), 100);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(store.double_go("1".to_string()))), __XlatePyVal::Str(("win").to_string())), self.__base.long_message, None);
-        __td_50.exit();
+        __td_46.exit();
     }
     pub fn test_charge_turns_fever_on_win(&mut self) {
-        let __td_51 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_51.name();
+        let __td_47 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_47.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("internal_mode".to_string(), serde_json::Value::String(("CHARGE").to_string()))]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
         store.start_double("1".to_string(), 100);
         store.double_go("1".to_string());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("internal_mode").to_string())), __XlatePyVal::Str(("FEVER").to_string()), self.__base.long_message, None);
-        __td_51.exit();
+        __td_47.exit();
     }
     pub fn test_fever_exits_after_three_wins(&mut self) {
-        let __td_52 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_52.name();
+        let __td_48 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_48.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("internal_mode".to_string(), serde_json::Value::String(("FEVER").to_string())), ("win_streak".to_string(), serde_json::to_value(&(2)).unwrap())]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
@@ -9022,11 +9022,11 @@ impl DoubleStoreTest {
         let mut state_after = store.user_state("1".to_string());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(state_after)), __XlatePyVal::Str(("internal_mode").to_string())), __XlatePyVal::Str(("NORMAL").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(state_after)), __XlatePyVal::Str(("win_streak").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __td_52.exit();
+        __td_48.exit();
     }
     pub fn test_lose_streak_modes(&mut self) {
-        let __td_53 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_53.name();
+        let __td_49 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_49.name();
         let mut rng = _ScriptedRandom::new(vec![0.99, 0.99], (), (), ());
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("lose_streak".to_string(), serde_json::to_value(&(2)).unwrap())]))).clone()), (("2").to_string(), (_user_state(HashMap::from([("lose_streak".to_string(), serde_json::to_value(&(5)).unwrap())]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, Some(rng), Some(state));
@@ -9036,11 +9036,11 @@ impl DoubleStoreTest {
         store.start_double("2".to_string(), 100);
         store.double_go("2".to_string());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("2".to_string()))), __XlatePyVal::Str(("internal_mode").to_string())), __XlatePyVal::Str(("CHARGE").to_string()), self.__base.long_message, None);
-        __td_53.exit();
+        __td_49.exit();
     }
     pub fn test_lose_streak_is_shared_with_slot(&mut self) {
-        let __td_54 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_54.name();
+        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_50.name();
         let mut rng = _ScriptedRandom::new(vec![0.99, 0.99, 0.99], vec![vec![0, 1, 2, 3, 4, 5, 9]], (), ());
         let mut store = _store(tmp, Some(rng), { None });
         for _ in 0..3 {
@@ -9051,30 +9051,30 @@ impl DoubleStoreTest {
         store.start_slot("1".to_string(), 10);
         let mut result = store.spin_slot("1".to_string(), false, 0.5);
         __xlate_assert_in(__XlatePyVal::Str(("pity").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("events").to_string())), self.__base.long_message, None);
-        __td_54.exit();
+        __td_50.exit();
     }
     pub fn test_cashout_payout_and_hell_drop(&mut self) {
-        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_55.name();
+        let __td_51 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_51.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_double("1".to_string(), 1000);
         store.double_go("1".to_string());
         let mut result = store.double_cashout("1".to_string());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("payout").to_string())), __XlatePyVal::Int(((1600)) as i128), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_57) => __xlate_py_from_json((__pyv_57)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_53) => __xlate_py_from_json((__pyv_53)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("internal_mode").to_string())), __XlatePyVal::Str(("HELL").to_string()), self.__base.long_message, None);
-        __td_55.exit();
+        __td_51.exit();
     }
     pub fn test_cashout_small_payout_keeps_mode(&mut self) {
-        let __td_58 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_58.name();
+        let __td_54 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_54.name();
         let mut store = _store(tmp, { None }, { None });
         store.start_double("1".to_string(), 100);
         let mut result = store.double_cashout("1".to_string());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("payout").to_string())), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(store.user_state("1".to_string()))), __XlatePyVal::Str(("internal_mode").to_string())), __XlatePyVal::Str(("NORMAL").to_string()), self.__base.long_message, None);
-        __td_58.exit();
+        __td_54.exit();
     }
 }
 
@@ -9110,50 +9110,50 @@ impl BlackjackStoreTest {
         __errs
     }
     pub fn test_start_validation_and_deal(&mut self) {
-        let __td_59 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_59.name();
+        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_55.name();
         let mut rng = _ScriptedRandom::new((), (), vec![5, 6, 10, 9], ());
         let mut store = _store(tmp, Some(rng), { None });
-        let __ut_res_60 = __xlate_catch(|| {
+        let __ut_res_56 = __xlate_catch(|| {
             store.start_blackjack("1".to_string(), crate::core::game::gambling::gambling::BLACKJACK_MIN_BET - 1);
         });
-        let _ = __xlate_check_raises(__ut_res_60, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_56, "ItemError", "ItemError", None, self.__base.long_message, None);
         let mut session = store.start_blackjack("1".to_string(), 100);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(session)), __XlatePyVal::Str(("player").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((6)) as i128)]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(session)), __XlatePyVal::Str(("dealer").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((9)) as i128)]), self.__base.long_message, None);
-        let __ut_res_61 = __xlate_catch(|| {
+        let __ut_res_57 = __xlate_catch(|| {
             store.start_blackjack("1".to_string(), 100);
         });
-        let _ = __xlate_check_raises(__ut_res_61, "ItemError", "ItemError", None, self.__base.long_message, None);
-        __td_59.exit();
+        let _ = __xlate_check_raises(__ut_res_57, "ItemError", "ItemError", None, self.__base.long_message, None);
+        __td_55.exit();
     }
     pub fn test_hit_without_bust(&mut self) {
-        let __td_62 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_62.name();
+        let __td_58 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_58.name();
         let mut rng = _ScriptedRandom::new((), (), vec![5, 6, 10, 9, 3], ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_blackjack("1".to_string(), 100);
         let mut result = store.blackjack_hit("1".to_string());
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("bust").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("total").to_string())), __XlatePyVal::Int(((14)) as i128), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_64) => __xlate_py_from_json((__pyv_64)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
-        __td_62.exit();
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_60) => __xlate_py_from_json((__pyv_60)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        __td_58.exit();
     }
     pub fn test_hit_bust_ends_session(&mut self) {
-        let __td_65 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_65.name();
+        let __td_61 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_61.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 9, 5], ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_blackjack("1".to_string(), 100);
         let mut result = store.blackjack_hit("1".to_string());
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("bust").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("payout").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_67) => __xlate_py_from_json((__pyv_67)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __td_65.exit();
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_63) => __xlate_py_from_json((__pyv_63)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __td_61.exit();
     }
     pub fn test_stand_dealer_draws_and_busts(&mut self) {
-        let __td_68 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_68.name();
+        let __td_64 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_64.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 10], ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_blackjack("1".to_string(), 100);
@@ -9161,12 +9161,12 @@ impl BlackjackStoreTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("dealer").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((10)) as i128)]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("outcome").to_string())), __XlatePyVal::Str(("win").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("payout").to_string())), __XlatePyVal::Int(((200)) as i128), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_70) => __xlate_py_from_json((__pyv_70)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __td_68.exit();
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_66) => __xlate_py_from_json((__pyv_66)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __td_64.exit();
     }
     pub fn test_stand_lose_and_push(&mut self) {
-        let __td_71 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_71.name();
+        let __td_67 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_67.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 8, 10, 9, 10, 9, 10, 9], ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_blackjack("1".to_string(), 100);
@@ -9177,7 +9177,7 @@ impl BlackjackStoreTest {
         let mut push = store.blackjack_stand("2".to_string());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(push)), __XlatePyVal::Str(("outcome").to_string())), __XlatePyVal::Str(("push").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(push)), __XlatePyVal::Str(("payout").to_string())), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
-        __td_71.exit();
+        __td_67.exit();
     }
 }
 
@@ -9210,37 +9210,37 @@ impl DiceStoreTest {
         __errs
     }
     pub fn test_hit_and_miss(&mut self) {
-        let __td_72 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_72.name();
+        let __td_68 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_68.name();
         let mut rng = _ScriptedRandom::new((), (), (), vec![7, 3]);
         let mut store = _store(tmp, Some(rng), { None });
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(store.play_dice(100, 7))), __XlatePyVal::Str(("hit").to_string())), self.__base.long_message, None);
         let mut result = store.play_dice(100, 7);
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("hit").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("rolled").to_string())), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
-        __td_72.exit();
+        __td_68.exit();
     }
     pub fn test_validation(&mut self) {
-        let __td_73 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_73.name();
+        let __td_69 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_69.name();
         let mut store = _store(tmp, { None }, { None });
-        let __ut_res_74 = __xlate_catch(|| {
+        let __ut_res_70 = __xlate_catch(|| {
             store.play_dice(crate::core::game::gambling::gambling::DICE_MIN_MAX - 1, 1);
         });
-        let _ = __xlate_check_raises(__ut_res_74, "ItemError", "ItemError", None, self.__base.long_message, None);
-        let __ut_res_75 = __xlate_catch(|| {
+        let _ = __xlate_check_raises(__ut_res_70, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let __ut_res_71 = __xlate_catch(|| {
             store.play_dice(crate::core::game::gambling::gambling::DICE_MAX_MAX + 1, 1);
         });
-        let _ = __xlate_check_raises(__ut_res_75, "ItemError", "ItemError", None, self.__base.long_message, None);
-        let __ut_res_76 = __xlate_catch(|| {
+        let _ = __xlate_check_raises(__ut_res_71, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let __ut_res_72 = __xlate_catch(|| {
             store.play_dice(100, 0);
         });
-        let _ = __xlate_check_raises(__ut_res_76, "ItemError", "ItemError", None, self.__base.long_message, None);
-        let __ut_res_77 = __xlate_catch(|| {
+        let _ = __xlate_check_raises(__ut_res_72, "ItemError", "ItemError", None, self.__base.long_message, None);
+        let __ut_res_73 = __xlate_catch(|| {
             store.play_dice(100, 101);
         });
-        let _ = __xlate_check_raises(__ut_res_77, "ItemError", "ItemError", None, self.__base.long_message, None);
-        __td_73.exit();
+        let _ = __xlate_check_raises(__ut_res_73, "ItemError", "ItemError", None, self.__base.long_message, None);
+        __td_69.exit();
     }
 }
 
@@ -9273,8 +9273,8 @@ impl PersistenceTest {
         __errs
     }
     pub fn test_roundtrip_keeps_state_and_session(&mut self) {
-        let __td_78 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_78.name();
+        let __td_74 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_74.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let mut store = _store(tmp, Some(rng), { None });
         store.start_double("1".to_string(), 1000);
@@ -9282,14 +9282,14 @@ impl PersistenceTest {
         store.flush();
         let mut reloaded = crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), { None }, 20, 60.0);
         let mut session = reloaded.session("1".to_string());
-        { let __v = match &(session) { Some(__pyv_80) => __xlate_py_from_json((__pyv_80)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
-        __xlate_assert_almost_eq(__xlate_py_subscript(match &(session) { Some(__pyv_83) => __xlate_py_from_json((__pyv_83)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("multiplier").to_string())), __XlatePyVal::Float((1.6)), None, None, false, self.__base.long_message, None);
+        { let __v = match &(session) { Some(__pyv_76) => __xlate_py_from_json((__pyv_76)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        __xlate_assert_almost_eq(__xlate_py_subscript(match &(session) { Some(__pyv_79) => __xlate_py_from_json((__pyv_79)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("multiplier").to_string())), __XlatePyVal::Float((1.6)), None, None, false, self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(reloaded.user_state("1".to_string()))), __XlatePyVal::Str(("win_streak").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __td_78.exit();
+        __td_74.exit();
     }
     pub fn test_orphaned_refunds_cover_all_kinds(&mut self) {
-        let __td_84 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_84.name();
+        let __td_80 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_80.name();
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(3, 10)).clone()), (("2").to_string(), (serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("double")).unwrap()), (("bet").to_string(), serde_json::to_value(&(500)).unwrap()), (("multiplier").to_string(), serde_json::to_value(&(1.9)).unwrap()), (("streak").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone()), (("3").to_string(), (serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("blackjack")).unwrap()), (("bet").to_string(), serde_json::to_value(&(200)).unwrap()), (("player").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap()]))).unwrap()), (("dealer").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap()]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, { None }, Some(state));
         let mut refunds = store.orphaned_refunds();
@@ -9297,9 +9297,9 @@ impl PersistenceTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((by_user).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())), __XlatePyVal::Str(("amount").to_string())), __xlate_py_binop("*", __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_BET)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((by_user).get("2").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "2"))).clone())), __XlatePyVal::Str(("amount").to_string())), __XlatePyVal::Int(((500)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((by_user).get("3").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3"))).clone())), __XlatePyVal::Str(("amount").to_string())), __XlatePyVal::Int(((200)) as i128), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_92) => __xlate_py_from_json((__pyv_92)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __xlate_assert_eq(__XlatePyVal::List((store.orphaned_refunds()).iter().map(|__pyv_94| __xlate_py_from_json((__pyv_94))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __td_84.exit();
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_88) => __xlate_py_from_json((__pyv_88)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __xlate_assert_eq(__XlatePyVal::List((store.orphaned_refunds()).iter().map(|__pyv_90| __xlate_py_from_json((__pyv_90))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __td_80.exit();
     }
 }
 
@@ -9377,19 +9377,19 @@ impl CogFlowTest {
         (cog, store)
     }
     pub fn test_slot_start_insufficient_keeps_balance(&mut self) {
-        let __td_95 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_95.name();
+        let __td_91 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_91.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 5000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut message = __xlate_block_on(cog.execute_slot_start(1, 10));
         __xlate_assert_in(__XlatePyVal::Str(("不足").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((5000)) as i128), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_97) => __xlate_py_from_json((__pyv_97)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __td_95.exit();
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_93) => __xlate_py_from_json((__pyv_93)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __td_91.exit();
     }
     pub fn test_slot_start_and_spin_payout(&mut self) {
-        let __td_98 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_98.name();
+        let __td_94 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_94.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![1, 1, 2, 3, 4, 5, 9]], (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9399,11 +9399,11 @@ impl CogFlowTest {
         message = __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_in(__XlatePyVal::Str(("2揃い").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((100000)) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_BET)) as i128))), __XlatePyVal::Int(((1100)) as i128)), self.__base.long_message, None);
-        __td_98.exit();
+        __td_94.exit();
     }
     pub fn test_slot_spin_confiscates_all(&mut self) {
-        let __td_99 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_99.name();
+        let __td_95 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_95.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9411,11 +9411,11 @@ impl CogFlowTest {
         let mut message = __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_in(__XlatePyVal::Str(("全額没収").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __td_99.exit();
+        __td_95.exit();
     }
     pub fn test_slot_spin_penalty_never_takes_balance_negative(&mut self) {
-        let __td_100 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_100.name();
+        let __td_96 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_96.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 1, 2, 3, 4, 5]], (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9423,11 +9423,11 @@ impl CogFlowTest {
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_block_on(cog.execute_slot_spin(1));
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __td_100.exit();
+        __td_96.exit();
     }
     pub fn test_double_flow_win_and_cashout(&mut self) {
-        let __td_101 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_101.name();
+        let __td_97 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_97.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9438,14 +9438,14 @@ impl CogFlowTest {
         message = __xlate_block_on(cog.execute_double_cashout(1));
         __xlate_assert_in(__XlatePyVal::Str(("確定").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("+", __XlatePyVal::Int(((9000)) as i128), __XlatePyVal::Int(((1600)) as i128)), self.__base.long_message, None);
-        __td_101.exit();
+        __td_97.exit();
     }
     pub fn test_double_multiplier_display_matches_cashout(&mut self) {
         __xlate_assert_eq(__XlatePyVal::Str((_fmt_multiplier(1.6)).to_string()), __XlatePyVal::Str(("1.60").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((_fmt_multiplier(4.096)).to_string()), __XlatePyVal::Str(("4.096").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((_fmt_multiplier(10.48576)).to_string()), __XlatePyVal::Str(("10.48576").to_string()), self.__base.long_message, None);
-        let __td_102 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_102.name();
+        let __td_98 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_98.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new(vec![0.5, 0.5, 0.5], (), (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9464,11 +9464,11 @@ impl CogFlowTest {
         __xlate_assert_in(__XlatePyVal::Str(("40,960 AGO 獲得").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("4.096").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((100000)) as i128), __XlatePyVal::Int(((10000)) as i128)), __XlatePyVal::Int(((40960)) as i128)), self.__base.long_message, None);
-        __td_102.exit();
+        __td_98.exit();
     }
     pub fn test_double_flow_lose_loses_bet(&mut self) {
-        let __td_103 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_103.name();
+        let __td_99 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_99.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![0.99], (), (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9476,12 +9476,12 @@ impl CogFlowTest {
         let mut message = __xlate_block_on(cog.execute_double_go(1));
         __xlate_assert_in(__XlatePyVal::Str(("失敗").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((9000)) as i128), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_105) => __xlate_py_from_json((__pyv_105)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __td_103.exit();
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_101) => __xlate_py_from_json((__pyv_101)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __td_99.exit();
     }
     pub fn test_blackjack_flow_stand_win(&mut self) {
-        let __td_106 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_106.name();
+        let __td_102 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_102.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 10], ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9490,22 +9490,22 @@ impl CogFlowTest {
         let mut message = __xlate_block_on(cog.execute_blackjack_stand(1));
         __xlate_assert_in(__XlatePyVal::Str(("勝ち").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("+", __XlatePyVal::Int(((9000)) as i128), __XlatePyVal::Int(((2000)) as i128)), self.__base.long_message, None);
-        __td_106.exit();
+        __td_102.exit();
     }
     pub fn test_blackjack_start_insufficient_keeps_balance(&mut self) {
-        let __td_107 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_107.name();
+        let __td_103 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_103.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut message = __xlate_block_on(cog.execute_blackjack_start(1, 1000));
         __xlate_assert_in(__XlatePyVal::Str(("不足").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_109) => __xlate_py_from_json((__pyv_109)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __td_107.exit();
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_105) => __xlate_py_from_json((__pyv_105)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __td_103.exit();
     }
     pub fn test_dice_flow_hit_and_miss(&mut self) {
-        let __td_110 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_110.name();
+        let __td_106 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_106.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), (), vec![7, 3]);
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9515,21 +9515,21 @@ impl CogFlowTest {
         message = __xlate_block_on(cog.execute_dice(1, 100, 7, 100));
         __xlate_assert_in(__XlatePyVal::Str(("はずれ").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("-", __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((10000)) as i128), __XlatePyVal::Int(((100)) as i128)), __xlate_py_binop("*", __XlatePyVal::Int(((100)) as i128), __XlatePyVal::Int(((100)) as i128))), __XlatePyVal::Int(((100)) as i128)), self.__base.long_message, None);
-        __td_110.exit();
+        __td_106.exit();
     }
     pub fn test_dice_below_min_keeps_balance(&mut self) {
-        let __td_111 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_111.name();
+        let __td_107 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_107.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut message = __xlate_block_on(cog.execute_dice(1, 100, 7, 5));
         __xlate_assert_in(__XlatePyVal::Str(("以上").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((10000)) as i128), self.__base.long_message, None);
-        __td_111.exit();
+        __td_107.exit();
     }
     pub fn test_refund_orphaned_sessions(&mut self) {
-        let __td_112 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_112.name();
+        let __td_108 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_108.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 0), ("2".to_string(), 100)]));
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(3, 10)).clone()), (("2").to_string(), (serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("blackjack")).unwrap()), (("bet").to_string(), serde_json::to_value(&(200)).unwrap()), (("player").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap()]))).unwrap()), (("dealer").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap()]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, { None }, Some(state));
@@ -9538,10 +9538,10 @@ impl CogFlowTest {
         __xlate_block_on(cog._refund_orphaned());
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_BET)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("2").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "2"))).clone())) as i128), __XlatePyVal::Int(((300)) as i128), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_114) => __xlate_py_from_json((__pyv_114)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_110) => __xlate_py_from_json((__pyv_110)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_block_on(cog._refund_orphaned());
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_BET)) as i128)), self.__base.long_message, None);
-        __td_112.exit();
+        __td_108.exit();
     }
 }
 
@@ -9674,8 +9674,8 @@ impl ViewEditTest {
         (cog, store)
     }
     pub fn test_slot_spin_edits_panel_instead_of_new_message(&mut self) {
-        let __td_115 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_115.name();
+        let __td_111 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_111.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![1, 1, 2, 3, 4, 5, 9]], (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9684,19 +9684,19 @@ impl ViewEditTest {
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, ("🎰 回す").to_string()).callback(interaction));
-        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_117| __xlate_py_from_json((__pyv_117))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_120| __xlate_py_from_json((__pyv_120))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_113| __xlate_py_from_json((__pyv_113))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_116| __xlate_py_from_json((__pyv_116))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("2揃い").to_string()), __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("9 / 10").to_string()), __XlatePyVal::Str((_field(embed, "セッション".to_string())).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(match &(view.session_pnl) { Some(__pyv_122) => __XlatePyVal::Int((*(__pyv_122)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1100)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match &(view.session_pnl) { Some(__pyv_118) => __XlatePyVal::Int((*(__pyv_118)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1100)) as i128), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str((format!("{}", __xlate_pyformat_value(&serde_json::to_value(&(view.session_pnl)).unwrap(), "+,"))).to_string()), __XlatePyVal::Str((_field(embed, "セッション収支".to_string())).to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-        __td_115.exit();
+        __td_111.exit();
     }
     pub fn test_slot_bulk_spins_edit_once(&mut self) {
-        let __td_123 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_123.name();
+        let __td_119 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_119.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), { let __seq = (vec![vec![1, 1, 2, 3, 4, 5, 9]]); let __n = ((10)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }, (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9705,22 +9705,22 @@ impl ViewEditTest {
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, ("🎰 まとめて10回").to_string()).callback(interaction));
-        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_125| __xlate_py_from_json((__pyv_125))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_128| __xlate_py_from_json((__pyv_128))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_121| __xlate_py_from_json((__pyv_121))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_124| __xlate_py_from_json((__pyv_124))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         let mut result = _field(embed, "結果".to_string());
         __xlate_assert_in(__XlatePyVal::Str(("10 回まとめて").to_string()), __XlatePyVal::Str((result).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("セッション終了").to_string()), __XlatePyVal::Str((result).to_string()), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_130) => __xlate_py_from_json((__pyv_130)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_126) => __xlate_py_from_json((__pyv_126)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((100000)) as i128), __xlate_py_binop("*", __XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_BET)) as i128))), __xlate_py_binop("*", __XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((1100)) as i128))), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-        __td_123.exit();
+        __td_119.exit();
     }
     pub fn test_slot_confiscate_is_highlighted_in_same_embed(&mut self) {
-        let __td_131 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_131.name();
+        let __td_127 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_127.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9729,16 +9729,16 @@ impl ViewEditTest {
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, ("🎰 回す").to_string()).callback(interaction));
-        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_133| __xlate_py_from_json((__pyv_133))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_129| __xlate_py_from_json((__pyv_129))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("全額没収").to_string()), __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(embed.get("color").cloned().unwrap_or(serde_json::Value::Null).get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((15158332)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __td_131.exit();
+        __td_127.exit();
     }
     pub fn test_slot_embed_shows_internal_state(&mut self) {
-        let __td_134 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_134.name();
+        let __td_130 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_130.name();
         let mut state = serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_user_state(HashMap::from([("kakuhen".to_string(), serde_json::to_value(&(3)).unwrap()), ("six_counter".to_string(), serde_json::to_value(&(5)).unwrap()), ("lose_streak".to_string(), serde_json::to_value(&(2)).unwrap())]))).clone())].into_iter().collect())).clone()), (("sessions").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (_slot_session(7, 10)).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut store = _store(tmp, { None }, Some(state));
         let mut bot = _FakeBot::new(&(serde_json::to_value(&(serde_json::Value::Object(vec![(("WalletCog").to_string(), serde_json::to_value(&(_FakeWallet::new(HashMap::from([("1".to_string(), 0)])))).unwrap())].into_iter().collect()))).unwrap()));
@@ -9749,11 +9749,11 @@ impl ViewEditTest {
         __xlate_assert_in(__XlatePyVal::Str(("6カウンタ: 5").to_string()), __XlatePyVal::Str((internal).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("連敗 2").to_string()), __XlatePyVal::Str((internal).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("12,345").to_string()), __XlatePyVal::Str((_field(embed, "残高".to_string())).to_string()), self.__base.long_message, None);
-        __td_134.exit();
+        __td_130.exit();
     }
     pub fn test_double_go_and_cashout_edit_in_place(&mut self) {
-        let __td_135 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_135.name();
+        let __td_131 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_131.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9762,8 +9762,8 @@ impl ViewEditTest {
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, "GO".to_string()).callback(interaction));
-        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_137| __xlate_py_from_json((__pyv_137))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_140| __xlate_py_from_json((__pyv_140))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_133| __xlate_py_from_json((__pyv_133))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_136| __xlate_py_from_json((__pyv_136))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("成功").to_string()), __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("1.60").to_string()), __XlatePyVal::Str((_field(embed, "状態".to_string())).to_string()), self.__base.long_message, None);
@@ -9773,18 +9773,18 @@ impl ViewEditTest {
         __xlate_assert_in(__XlatePyVal::Str(("連勝 1").to_string()), __XlatePyVal::Str((internal).to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         __xlate_block_on(_button(view, "CASHOUT".to_string()).callback(interaction));
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_143| __xlate_py_from_json((__pyv_143))).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_145| __xlate_py_from_json((__pyv_145))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_147) => __xlate_py_from_json((__pyv_147)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_139| __xlate_py_from_json((__pyv_139))).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_141| __xlate_py_from_json((__pyv_141))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_143) => __xlate_py_from_json((__pyv_143)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((10000)) as i128), __XlatePyVal::Int(((1000)) as i128)), __XlatePyVal::Int(((1600)) as i128)), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-        __td_135.exit();
+        __td_131.exit();
     }
     pub fn test_double_modal_start_refreshes_panel_message(&mut self) {
-        let __td_148 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_148.name();
+        let __td_144 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_144.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut view = DoubleView(cog, 1);
@@ -9794,16 +9794,16 @@ impl ViewEditTest {
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_gambling.py:922:12)
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
-        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_150| __xlate_py_from_json((__pyv_150))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel_message.edits).iter().map(|__pyv_153| __xlate_py_from_json((__pyv_153))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_146| __xlate_py_from_json((__pyv_146))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel_message.edits).iter().map(|__pyv_149| __xlate_py_from_json((__pyv_149))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut embed = (__xlate_index(&(panel_message.edits), 0 as i64)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("ダブルアップ開始").to_string()), __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_155) => __xlate_py_from_json((__pyv_155)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
-        __td_148.exit();
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_151) => __xlate_py_from_json((__pyv_151)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        __td_144.exit();
     }
     pub fn test_blackjack_hit_edits_and_bust_disables_buttons(&mut self) {
-        let __td_156 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_156.name();
+        let __td_152 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_152.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 5], ());
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9813,19 +9813,19 @@ impl ViewEditTest {
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, "ヒット".to_string()).callback(interaction));
-        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_158| __xlate_py_from_json((__pyv_158))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_161| __xlate_py_from_json((__pyv_161))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_154| __xlate_py_from_json((__pyv_154))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.edited_original).iter().map(|__pyv_157| __xlate_py_from_json((__pyv_157))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut embed = (__xlate_index(&(interaction.edited_original), 0 as i64)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("バースト").to_string()), __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()), self.__base.long_message, None);
-        { let __v = match &(store.session("1".to_string())) { Some(__pyv_163) => __xlate_py_from_json((__pyv_163)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(store.session("1".to_string())) { Some(__pyv_159) => __xlate_py_from_json((__pyv_159)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-        __td_156.exit();
+        __td_152.exit();
     }
     pub fn test_dice_modal_result_goes_to_panel(&mut self) {
-        let __td_164 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_164.name();
+        let __td_160 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_160.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), (), vec![7]);
         let (mut cog, mut store) = self._cog(tmp, wallet, Some(rng));
@@ -9838,16 +9838,16 @@ impl ViewEditTest {
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_gambling.py:962:12)
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
-        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_166| __xlate_py_from_json((__pyv_166))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel_message.edits).iter().map(|__pyv_169| __xlate_py_from_json((__pyv_169))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_162| __xlate_py_from_json((__pyv_162))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel_message.edits).iter().map(|__pyv_165| __xlate_py_from_json((__pyv_165))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut embed = (__xlate_index(&(panel_message.edits), 0 as i64)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("当たり").to_string()), __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((10000)) as i128), __XlatePyVal::Int(((100)) as i128)), __xlate_py_binop("*", __XlatePyVal::Int(((100)) as i128), __XlatePyVal::Int(((100)) as i128))), self.__base.long_message, None);
-        __td_164.exit();
+        __td_160.exit();
     }
     pub fn test_slot_modal_start_refreshes_panel_and_seeds_pnl(&mut self) {
-        let __td_170 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_170.name();
+        let __td_166 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_166.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut view = SlotView(cog, 1);
@@ -9857,18 +9857,18 @@ impl ViewEditTest {
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_gambling.py:979:12)
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
-        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_172| __xlate_py_from_json((__pyv_172))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel_message.edits).iter().map(|__pyv_175| __xlate_py_from_json((__pyv_175))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_168| __xlate_py_from_json((__pyv_168))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel_message.edits).iter().map(|__pyv_171| __xlate_py_from_json((__pyv_171))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut embed = (__xlate_index(&(panel_message.edits), 0 as i64)).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "embed"))).clone();
         __xlate_assert_in(__XlatePyVal::Str(("スロット開始").to_string()), __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(match &(view.session_pnl) { Some(__pyv_177) => __XlatePyVal::Int((*(__pyv_177)) as i128), None => __XlatePyVal::Null }, __xlate_py_binop("*", __xlate_py_unary("-", __XlatePyVal::Int(((10)) as i128)), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_BET)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(match &(view.session_pnl) { Some(__pyv_173) => __XlatePyVal::Int((*(__pyv_173)) as i128), None => __XlatePyVal::Null }, __xlate_py_binop("*", __xlate_py_unary("-", __XlatePyVal::Int(((10)) as i128)), __XlatePyVal::Int(((crate::core::game::gambling::gambling::SLOT_BET)) as i128)), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __td_170.exit();
+        __td_166.exit();
     }
     pub fn test_timeout_disables_all_buttons(&mut self) {
-        let __td_178 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_178.name();
+        let __td_174 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_174.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, { None });
         let mut view = SlotView(cog, 1);
@@ -9878,8 +9878,8 @@ impl ViewEditTest {
         for child in view.children {
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel_message.edits).iter().map(|__pyv_181| __xlate_py_from_json((__pyv_181))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __td_178.exit();
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel_message.edits).iter().map(|__pyv_177| __xlate_py_from_json((__pyv_177))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __td_174.exit();
     }
 }
 
@@ -9915,8 +9915,8 @@ impl RegistryTest {
         use crate::core::general::common::GENERAL_ACTIONS;
         let mut values = (GENERAL_ACTIONS.iter().find(|(__k, _)| *__k == "play").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "play")))).iter().cloned().filter_map(|__comp_item| { let (_label, value) = __comp_item.clone(); Some(value.to_string()) }).collect::<std::collections::HashSet<_>>();
         for value in { let __t = (("slot".to_string(), "double".to_string(), "blackjack".to_string(), "dice".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-            __xlate_assert_in(__XlatePyVal::Str((value).to_string()), __XlatePyVal::Set((values).iter().map(|__pyv_183| __XlatePyVal::Str((__pyv_183).to_string())).collect()), self.__base.long_message, None);
-            __xlate_assert_in(__XlatePyVal::Str((format!("general:{}", value)).to_string()), __XlatePyVal::Set((crate::core::general::action_registry::__data_AI_BLOCKED_IDS()).iter().map(|__pyv_185| __XlatePyVal::Str((__pyv_185).to_string())).collect()), self.__base.long_message, None);
+            __xlate_assert_in(__XlatePyVal::Str((value).to_string()), __XlatePyVal::Set((values).iter().map(|__pyv_179| __XlatePyVal::Str((__pyv_179).to_string())).collect()), self.__base.long_message, None);
+            __xlate_assert_in(__XlatePyVal::Str((format!("general:{}", value)).to_string()), __XlatePyVal::Set((crate::core::general::action_registry::__data_AI_BLOCKED_IDS()).iter().map(|__pyv_181| __XlatePyVal::Str((__pyv_181).to_string())).collect()), self.__base.long_message, None);
         }
     }
     pub fn test_gambling_specs_are_blocked_risk(&mut self) {
@@ -9924,7 +9924,7 @@ impl RegistryTest {
         for value in { let __t = (("slot".to_string(), "double".to_string(), "blackjack".to_string(), "dice".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
             let mut spec = registry.by_id(format!("general:{}", value));
             __xlate_assert_eq(__XlatePyVal::Str((spec.risk).to_string()), __XlatePyVal::Str(("blocked").to_string()), self.__base.long_message, None);
-            __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_187| __XlatePyVal::Str((__pyv_187).to_string())).collect()), self.__base.long_message, None);
+            __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_183| __XlatePyVal::Str((__pyv_183).to_string())).collect()), self.__base.long_message, None);
         }
     }
 }

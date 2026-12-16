@@ -1432,8 +1432,8 @@ pub fn _translate_view(view: &Value, locale: String) {
                 }
             }
         }
-        for option in { let __v = (item.get("options").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { Some(__v) } else { { let _ = (()); None } } }.into_iter() {
-            visit(option);
+        for option in { let __v = (({ let __v = (item.get("options").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { Some(__v) } else { { let _ = (()); None } } }).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            visit(&(option));
         }
         let mut accessory = item.get("accessory").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         if __xlate_value_compare("is-not", &accessory, &{ let _ = (()); serde_json::Value::Null }) {

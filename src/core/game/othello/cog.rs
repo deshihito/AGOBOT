@@ -2339,6 +2339,9 @@ pub async fn record_result(g: OthelloGame) -> String {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct OthelloGame {
+    pub channel_id: Option<Value>,
+    pub guild_id: Option<Value>,
+    pub host_id: Option<Value>,
     pub players: Value,
     pub board: Option<Value>,
     pub turn: Option<Value>,
@@ -2349,12 +2352,12 @@ pub struct OthelloGame {
     pub difficulty: i64,
 }
 impl OthelloGame {
-    pub fn __xlate_placeholder() -> Self { Self { players: serde_json::Value::Null, board: None, turn: None, pass_count: 0i64, acted: false, phase: String::new(), mode: String::new(), difficulty: 0i64 } }
+    pub fn __xlate_placeholder() -> Self { Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, board: None, turn: None, pass_count: 0i64, acted: false, phase: String::new(), mode: String::new(), difficulty: 0i64 } }
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value, mode: String, difficulty: i64) -> Self {
-        let mut __this = Self { players: serde_json::Value::Null, board: None, turn: None, pass_count: 0i64, acted: false, phase: String::new(), mode: String::new(), difficulty: 0i64 };
-        __this.channel_id = channel_id.clone();
-        __this.guild_id = guild_id.clone();
-        __this.host_id = host_id.clone();
+        let mut __this = Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, board: None, turn: None, pass_count: 0i64, acted: false, phase: String::new(), mode: String::new(), difficulty: 0i64 };
+        __this.channel_id = Some(channel_id);
+        __this.guild_id = Some(guild_id);
+        __this.host_id = Some(host_id);
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.board = Some(serde_json::to_value(&(new_board())).unwrap());
         __this.turn = Some(serde_json::to_value(&(BLACK)).unwrap());
@@ -2369,7 +2372,7 @@ impl OthelloGame {
         (self.players).get(if __xlate_value_compare("==", &(self.turn).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(BLACK)).unwrap()) { BLACK } else { WHITE }).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", if __xlate_value_compare("==", &(self.turn).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(BLACK)).unwrap()) { BLACK } else { WHITE }))).clone()
     }
     pub fn score(&mut self) -> (i64, i64) {
-        ({ let mut __sum: i64 = 0; for row in self.board.into_iter() { for cell in row.into_iter() { __sum += if cell == BLACK { 1i64 } else { 0i64 }; }} __sum }, { let mut __sum: i64 = 0; for row in self.board.into_iter() { for cell in row.into_iter() { __sum += if cell == WHITE { 1i64 } else { 0i64 }; }} __sum })
+        ({ let mut __sum: i64 = 0; for row in { let __v = ((self.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { for cell in { let __v = (row); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { __sum += if __xlate_value_compare("==", &cell, &serde_json::to_value(&(BLACK)).unwrap()) { 1i64 } else { 0i64 }; }} __sum }, { let mut __sum: i64 = 0; for row in { let __v = ((self.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { for cell in { let __v = (row); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { __sum += if __xlate_value_compare("==", &cell, &serde_json::to_value(&(WHITE)).unwrap()) { 1i64 } else { 0i64 }; }} __sum })
     }
 }
 
@@ -2384,9 +2387,11 @@ pub fn board_panel(title: String, body: String, filename: String) -> crate::core
 #[derive(Clone)]
 pub struct Othello {
     pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub games: Value,
 }
 impl Othello {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("Othello".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }) } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("Othello".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), games: serde_json::Value::Null } }
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
@@ -2406,8 +2411,8 @@ impl Othello {
         }
         let mut black = (__get(&g.players, BLACK)).clone();
         let mut white = (__get(&g.players, WHITE)).clone();
-        let mut state = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("difficulty").to_string(), serde_json::to_value(&(g.difficulty)).unwrap()), (("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![(("black").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &black, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(black) } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("white").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &white, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(white) } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect())).clone()), (("board").to_string(), serde_json::to_value(&(g.board.into_iter().map(|row| row.join("")).collect::<Vec<_>>())).unwrap()), (("turn").to_string(), serde_json::to_value(&(g.turn)).unwrap()), (("pass_count").to_string(), serde_json::to_value(&(g.pass_count)).unwrap())].into_iter().collect());
-        crate::core::game::hub::game_restore::save_session("othello".to_string(), g.channel_id, g.guild_id, &(state));
+        let mut state = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("difficulty").to_string(), serde_json::to_value(&(g.difficulty)).unwrap()), (("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![(("black").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &black, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(black) } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("white").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &white, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(white) } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect())).clone()), (("board").to_string(), serde_json::to_value(&({ let __v = ((g.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| row.join("")).collect::<Vec<_>>())).unwrap()), (("turn").to_string(), serde_json::to_value(&(g.turn)).unwrap()), (("pass_count").to_string(), serde_json::to_value(&(g.pass_count)).unwrap())].into_iter().collect());
+        crate::core::game::hub::game_restore::save_session("othello".to_string(), ((g.channel_id).unwrap()).as_i64().unwrap(), (g.guild_id).map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/othello/cog.py:409:4)
     pub async fn restore_after_restart(&self) {

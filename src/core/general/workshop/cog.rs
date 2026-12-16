@@ -4252,7 +4252,7 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
             state.push_str("（受け取ると寿命が尽きます）");
         }
         let mut lifespan = { let __v = (__xlate_val_to_i64(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone())).clone(); if (__v != 0) { __v } else { 1 } };
-        machine_rows.push(PanelRow::new(__str_of(&((tier).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("残り寿命 {} サイクル", __str_of(&__get_or(&machine, "cycles_left", serde_json::to_value(&(0)).unwrap()))), state, Some((0.0).max((1.0).min(__truediv((__xlate_val_to_i64(&__get_or(&machine, "cycles_left", serde_json::to_value(&(0)).unwrap())) as f64), (lifespan as f64)))))));
+        machine_rows.push(PanelRow::new(__str_of(&((tier).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("残り寿命 {} サイクル", __str_of(&__get_or(&machine, "cycles_left", serde_json::to_value(&(0)).unwrap()))), state, Some(f64::max(((0.0) as f64), ((f64::min(((1.0) as f64), ((__truediv((__xlate_val_to_i64(&__get_or(&machine, "cycles_left", serde_json::to_value(&(0)).unwrap())) as f64), (lifespan as f64))) as f64))) as f64)))));
     }
     let mut sections: Vec<Value> = vec![serde_json::Value::Array(vec![serde_json::Value::String(("所有加工機").to_string()), serde_json::to_value(&(machine_rows)).unwrap()])];
     let mut streak = (store).as_mut().expect("NoneType has no attribute").streak_status(uid, Some(now));

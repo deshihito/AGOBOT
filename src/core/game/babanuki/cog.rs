@@ -3975,6 +3975,9 @@ pub fn card_spec_of(card: String) -> (String, String) {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct BabanukiGame {
+    pub channel_id: Option<Value>,
+    pub guild_id: Option<Value>,
+    pub host_id: Option<Value>,
     pub players: Value,
     pub hands: Value,
     pub finished: Vec<Value>,
@@ -3985,12 +3988,12 @@ pub struct BabanukiGame {
     pub last_notice: Option<Value>,
 }
 impl BabanukiGame {
-    pub fn __xlate_placeholder() -> Self { Self { players: serde_json::Value::Null, hands: serde_json::Value::Null, finished: Vec::new(), loser: None, phase: String::new(), turn_index: 0i64, drawn: None, last_notice: None } }
+    pub fn __xlate_placeholder() -> Self { Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, hands: serde_json::Value::Null, finished: Vec::new(), loser: None, phase: String::new(), turn_index: 0i64, drawn: None, last_notice: None } }
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value) -> Self {
-        let mut __this = Self { players: serde_json::Value::Null, hands: serde_json::Value::Null, finished: Vec::new(), loser: None, phase: String::new(), turn_index: 0i64, drawn: None, last_notice: None };
-        __this.channel_id = channel_id.clone();
-        __this.guild_id = guild_id.clone();
-        __this.host_id = host_id.clone();
+        let mut __this = Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, hands: serde_json::Value::Null, finished: Vec::new(), loser: None, phase: String::new(), turn_index: 0i64, drawn: None, last_notice: None };
+        __this.channel_id = Some(channel_id);
+        __this.guild_id = Some(guild_id);
+        __this.host_id = Some(host_id);
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.hands = serde_json::Value::Object(vec![].into_iter().collect());
         __this.finished = Vec::<serde_json::Value>::new();
@@ -4041,13 +4044,15 @@ impl BabanukiGame {
 
 pub struct JoinView {
     pub __base: LobbyView,
+    pub cog: Babanuki,
+    pub game: BabanukiGame,
 }
 impl JoinView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: LobbyView::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: LobbyView::__xlate_placeholder(), cog: Babanuki::__xlate_placeholder(), game: BabanukiGame::__xlate_placeholder() } }
     pub fn new(cog: Babanuki, game: BabanukiGame) -> Self {
         let mut __this = Self::__xlate_placeholder();
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/babanuki/cog.py:173:8)
-        // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/babanuki/cog.py:173:8)
+        __this.cog = cog.clone();
+        __this.game = game.clone();
         let mut host = (__get(&game.players, game.host_id)).clone();
         __this.__base = LobbyView::new(("ババ抜き 参加者募集").to_string(), host, MIN_PLAYERS, MAX_PLAYERS, format!("{} さんが募集中です。\n{}\nだれも来なければ Bot が相手をします。", __str_of(&if __truthy(&(host)) { host.get("mention").cloned().unwrap_or(serde_json::Value::Null) } else { serde_json::Value::String(("").to_string()) }), recruit_join_prompt(RECRUIT_SECONDS)), Some(((RECRUIT_SECONDS + 30) as f64)), (), { None });
         __this
@@ -4106,7 +4111,7 @@ impl Babanuki {
             return;
         }
         let mut state = serde_json::Value::Object(vec![(("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), serde_json::to_value(&(g.players.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, m) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(uid)).unwrap(), (if __xlate_value_compare("is-not", &m, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(m) } else { { let _ = (()); serde_json::Value::Null } }).unwrap()])) }).collect::<Vec<_>>())).unwrap()), (("hands").to_string(), serde_json::to_value(&(g.hands.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, cards) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(uid)).unwrap(), serde_json::to_value(&({ let __v = (cards); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap()])) }).collect::<Vec<_>>())).unwrap()), (("finished").to_string(), serde_json::to_value(&(g.finished.iter().cloned().collect::<Vec<_>>())).unwrap()), (("loser").to_string(), serde_json::to_value(&(g.loser)).unwrap()), (("turn_index").to_string(), serde_json::to_value(&(g.turn_index)).unwrap())].into_iter().collect());
-        crate::core::game::hub::game_restore::save_session("babanuki".to_string(), g.channel_id, g.guild_id, &(state));
+        crate::core::game::hub::game_restore::save_session("babanuki".to_string(), ((g.channel_id).unwrap()).as_i64().unwrap(), (g.guild_id).map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/babanuki/cog.py:412:4)
     pub async fn restore_after_restart(&self) {

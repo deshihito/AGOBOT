@@ -129,48 +129,6 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
-
-#[allow(dead_code)]
-#[derive(Clone)]
-struct __XlateObject(std::rc::Rc<()>);
-impl __XlateObject {
-    fn new() -> Self {
-        Self(std::rc::Rc::new(()))
-    }
-}
-impl PartialEq for __XlateObject {
-    fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
-    }
-}
-impl Eq for __XlateObject {}
-impl std::hash::Hash for __XlateObject {
-    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
-        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
-    }
-}
-impl std::fmt::Debug for __XlateObject {
-    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            __f,
-            "<object object at {:#x}>",
-            std::rc::Rc::as_ptr(&self.0) as usize
-        )
-    }
-}
-impl serde::Serialize for __XlateObject {
-    fn serialize<S: serde::Serializer>(
-        &self,
-        serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        // A bare object() has no JSON representation; absorbed
-        // into a Value slot it becomes an empty object (identity
-        // is lost, as with any object -> JSON absorption).
-        use serde::ser::SerializeMap;
-        serializer.serialize_map(Some(0))?.end()
-    }
-}
-
 #[derive(Clone, Debug)]
 struct __XlateLogger { name: String }
 fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
@@ -5437,14 +5395,16 @@ impl RateLimiterTest {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeChannel {
+    pub id: Option<Value>,
+    pub guild: Option<Value>,
     pub hook: __XlateNamespace,
 }
 impl FakeChannel {
-    pub fn __xlate_placeholder() -> Self { Self { hook: __XlateNamespace::new(Vec::new()) } }
+    pub fn __xlate_placeholder() -> Self { Self { id: None, guild: None, hook: __XlateNamespace::new(Vec::new()) } }
     pub fn new(cid: Value, guild: Value) -> Self {
-        let mut __this = Self { hook: __XlateNamespace::new(Vec::new()) };
-        __this.id = cid.clone();
-        __this.guild = guild.clone();
+        let mut __this = Self { id: None, guild: None, hook: __XlateNamespace::new(Vec::new()) };
+        __this.id = Some(cid);
+        __this.guild = Some(guild);
         __this.hook = __XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("GlobalChat-Webhook")).unwrap()), ("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         __this
     }
@@ -5456,18 +5416,22 @@ impl FakeChannel {
     }
 }
 
-pub fn guild(gid: i64) -> __XlateNamespace {
-    __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(gid)).unwrap()), ("name".to_string(), serde_json::to_value(&(format!("g{}", gid))).unwrap()), ("me".to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap())])
-}
+// UNIMPLEMENTED: function `guild` has unannotated parameter(s): gid (tests/test_globalchat_moderation.py:83:0)
 
 pub struct CogTest {
     pub __base: __XlateTestCase,
+    pub g1: Option<Value>,
+    pub g2: Option<Value>,
+    pub g3: Option<Value>,
+    pub c1: FakeChannel,
+    pub c2: FakeChannel,
+    pub c3: FakeChannel,
     pub cog: crate::core::support::globalchat::cog::GlobalChatCog,
 }
 impl CogTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), cog: crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), g1: None, g2: None, g3: None, c1: FakeChannel::__xlate_placeholder(), c2: FakeChannel::__xlate_placeholder(), c3: FakeChannel::__xlate_placeholder(), cog: crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), cog: crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder() };
+        let mut __this = Self { __base: __XlateTestCase::new(), g1: None, g2: None, g3: None, c1: FakeChannel::__xlate_placeholder(), c2: FakeChannel::__xlate_placeholder(), c3: FakeChannel::__xlate_placeholder(), cog: crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -5529,13 +5493,13 @@ impl CogTest {
         { let __cleanup_recv = (tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         crate::core::support::guild_settings::set_store(Some(crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, Some(std::path::PathBuf::from(&tmp.name()).join(&"kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)))));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
-        self.g1 = guild(1);
-        self.g2 = guild(2);
-        self.g3 = guild(3);
+        self.g1 = Some(serde_json::to_value(&(guild(1))).unwrap());
+        self.g2 = Some(serde_json::to_value(&(guild(2))).unwrap());
+        self.g3 = Some(serde_json::to_value(&(guild(3))).unwrap());
         self.c1 = FakeChannel::new(serde_json::to_value(&(11)).unwrap(), serde_json::to_value(&(self.g1)).unwrap());
         self.c2 = FakeChannel::new(serde_json::to_value(&(22)).unwrap(), serde_json::to_value(&(self.g2)).unwrap());
         self.c3 = FakeChannel::new(serde_json::to_value(&(33)).unwrap(), serde_json::to_value(&(self.g3)).unwrap());
-        let mut chans = (self.c1, self.c2, self.c3).into_iter().map(|c| (c.id, c)).collect::<std::collections::HashMap<_, _>>();
+        let mut chans = { let __t = ((self.c1, self.c2, self.c3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|c| (c.id, c)).collect::<std::collections::HashMap<_, _>>();
         let mut bot = __XlateNamespace::new(vec![("get_channel".to_string(), serde_json::to_value(&(chans.get)).unwrap())]);
         self.cog = crate::core::support::globalchat::cog::GlobalChatCog::__xlate_placeholder();
         self.cog.bot = bot.clone();
@@ -5547,26 +5511,28 @@ impl CogTest {
         let mut author = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(user_id)).unwrap()), ("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("u")).unwrap()), ("display_avatar".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("url".to_string(), serde_json::to_value(&("x")).unwrap())]))).unwrap()), ("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         __XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&(content)).unwrap()), ("author".to_string(), serde_json::to_value(&(author)).unwrap()), ("webhook_id".to_string(), serde_json::to_value(&(())).unwrap()), ("channel".to_string(), serde_json::to_value(&(self.c1)).unwrap()), ("guild".to_string(), serde_json::to_value(&(self.g1)).unwrap()), ("add_reaction".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("reply".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())])
     }
-    // UNIMPLEMENTED: return type of `sent` cannot be determined uniquely from its return statements (tests/test_globalchat_moderation.py:110:4)
+    pub fn sent(&mut self) -> Vec<Value> {
+        { let __t = ((self.c1, self.c2, self.c3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|c| c.hook.get_attr("send").get("await_count").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()
+    }
     pub async fn test_relay_normal(&mut self) {
         (self.cog.on_message(self.msg("こんにちは".to_string(), 7))).await;
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_33| __xlate_py_from_json((__pyv_33))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
     }
     pub async fn test_default_ng_word_blocked_and_notified(&mut self) {
         let mut m = self.msg(("ﾌｧｯｸ fUcK").to_string(), 7);
         (self.cog.on_message(m)).await;
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_35| __xlate_py_from_json((__pyv_35))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128)]), self.__base.long_message, None);
         m.get_attr("author").get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
     }
     pub async fn test_source_guild_word_blocks_everywhere(&mut self) {
         (crate::core::support::globalchat::globalchat_moderation::save(1, vec!["スパム".to_string()], Vec::<i64>::new(), Vec::<i64>::new())).await;
         (self.cog.on_message(self.msg("すぱむです".to_string(), 7))).await;
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_37| __xlate_py_from_json((__pyv_37))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128)]), self.__base.long_message, None);
     }
     pub async fn test_target_guild_word_skips_only_that_guild(&mut self) {
         (crate::core::support::globalchat::globalchat_moderation::save(2, vec!["ネタバレ".to_string()], Vec::<i64>::new(), Vec::<i64>::new())).await;
         (self.cog.on_message(self.msg("ねたばれ注意".to_string(), 7))).await;
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_39| __xlate_py_from_json((__pyv_39))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
     }
     pub async fn test_dm_fail_falls_back_to_reply(&mut self) {
         let mut m = self.msg("死ね".to_string(), 7);
@@ -5579,16 +5545,16 @@ impl CogTest {
         (crate::core::support::globalchat::globalchat_moderation::save(2, Vec::<String>::new(), vec![7], Vec::<i64>::new())).await;
         (crate::core::support::globalchat::globalchat_moderation::save(3, Vec::<String>::new(), Vec::<i64>::new(), vec![1])).await;
         (self.cog.on_message(self.msg("hi".to_string(), 7))).await;
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_41| __xlate_py_from_json((__pyv_41))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128)]), self.__base.long_message, None);
         (self.cog.on_message(self.msg("hi".to_string(), 8))).await;
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_43| __xlate_py_from_json((__pyv_43))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((0)) as i128)]), self.__base.long_message, None);
     }
     pub async fn test_rate_limit_notifies_once(&mut self) {
         let mut msgs = (0..8).collect::<Vec<i64>>().iter().map(|i| self.msg(format!("m{}", (*i)), 7)).collect::<Vec<_>>();
         for m in msgs {
             (self.cog.on_message(m)).await;
         }
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_45| __xlate_py_from_json((__pyv_45))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((5)) as i128)]), self.__base.long_message, None);
         let mut notified = msgs.iter().map(|m| m.get_attr("author").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_count").cloned().unwrap_or(serde_json::Value::Null)).sum::<i64>();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }

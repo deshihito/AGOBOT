@@ -5519,21 +5519,21 @@ impl DailyRecordTest {
         self.tmp.cleanup();
     }
     pub fn test_best_result_is_kept(&mut self) {
-        self.store.record_wordle_daily(1, 100, "2026-11-06".to_string(), 6, false, false);
-        let mut entry = self.store.record_wordle_daily(1, 100, "2026-11-06".to_string(), 4, true, false);
+        self.store.record_wordle_daily(1, Some(serde_json::to_value(&(100)).unwrap()), "2026-11-06".to_string(), 6, false, false);
+        let mut entry = self.store.record_wordle_daily(1, Some(serde_json::to_value(&(100)).unwrap()), "2026-11-06".to_string(), 4, true, false);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("won").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("attempts").to_string())), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
-        entry = self.store.record_wordle_daily(1, 100, "2026-11-06".to_string(), 6, false, false);
+        entry = self.store.record_wordle_daily(1, Some(serde_json::to_value(&(100)).unwrap()), "2026-11-06".to_string(), 6, false, false);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("won").to_string())), self.__base.long_message, None);
-        entry = self.store.record_wordle_daily(1, 100, "2026-11-06".to_string(), 3, true, false);
+        entry = self.store.record_wordle_daily(1, Some(serde_json::to_value(&(100)).unwrap()), "2026-11-06".to_string(), 3, true, false);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("attempts").to_string())), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
     }
     pub fn test_daily_for_filters_guild_and_sorts(&mut self) {
-        self.store.record_wordle_daily(1, 100, "2026-11-06".to_string(), 5, true, false);
-        self.store.record_wordle_daily(2, 100, "2026-11-06".to_string(), 3, true, false);
-        self.store.record_wordle_daily(3, 100, "2026-11-06".to_string(), 6, false, false);
-        self.store.record_wordle_daily(4, 200, "2026-11-06".to_string(), 2, true, false);
-        let mut rows = self.store.wordle_daily_for("2026-11-06".to_string(), 100);
+        self.store.record_wordle_daily(1, Some(serde_json::to_value(&(100)).unwrap()), "2026-11-06".to_string(), 5, true, false);
+        self.store.record_wordle_daily(2, Some(serde_json::to_value(&(100)).unwrap()), "2026-11-06".to_string(), 3, true, false);
+        self.store.record_wordle_daily(3, Some(serde_json::to_value(&(100)).unwrap()), "2026-11-06".to_string(), 6, false, false);
+        self.store.record_wordle_daily(4, Some(serde_json::to_value(&(200)).unwrap()), "2026-11-06".to_string(), 2, true, false);
+        let mut rows = self.store.wordle_daily_for("2026-11-06".to_string(), Some(serde_json::to_value(&(100)).unwrap()));
         __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).collect::<Vec<_>>()).iter().map(|__pyv_6| __xlate_py_from_json((__pyv_6))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
     }
 }

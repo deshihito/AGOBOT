@@ -1942,7 +1942,7 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
     let mut now = __xlate_monotonic();
     let mut names = if (room_name).as_ref().is_some_and(|__x| !__x.is_empty()) { vec![room_name.clone().unwrap()] } else { (__data_GLOBAL_ROOMS()).keys().cloned().collect::<Vec<_>>().into_iter().collect::<Vec<_>>() };
     for name in names {
-        for vc in __data_GLOBAL_ROOMS().get(&name).cloned().map(|__v| Some(__v)).unwrap_or({ let _ = (()); None }).into_iter().collect::<Vec<_>>() {
+        for vc in (__data_GLOBAL_ROOMS().get(&name).cloned().map(|__v| Some(__v)).unwrap_or({ let _ = (()); None })).as_ref().expect("NoneType is not iterable").iter().cloned().collect::<Vec<_>>() {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (connected) escape into enclosing scope (core/vc/globalvc/rooms.py:258:12)
             if connected {
                 vc._gvc_down_since = ();

@@ -34,7 +34,7 @@
       "src": "core/vc/globalvc/entry.py:27:0",
       "node": "Import",
       "rule": "project-import",
-      "reason": "project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback"
+      "reason": "project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, GlobalAudioSource, _log_play_end, _ensure_playing"
     },
     {
       "src": "core/vc/globalvc/entry.py:33:0",

@@ -2,8 +2,8 @@
   "source": "core/game/chess/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 450,
-  "full": 387,
+  "total": 447,
+  "full": 384,
   "partial": 27,
   "unsupported": [
     {

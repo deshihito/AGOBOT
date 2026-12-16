@@ -6521,7 +6521,7 @@ impl MusicPanelNativeV2Test {
         let mut url = "https://i.ytimg.com/vi/example/default.jpg";
         let mut layout = build_music_panel_layout(fake_cog(), 1, "panel text", url);
         let mut children = container_of(layout).children;
-        let mut section = children[(0) as usize];
+        let mut section = children[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6748,7 +6748,7 @@ impl MusicPanelHeadingEmojiTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_music_panel_v2.py:206:8)
         let mut layout = __xlate_py_subscript((((edit).await_args()).args_pyval()).clone(), __XlatePyVal::Int(((1)) as i128));
         let mut container = container_of(layout);
-        let mut header = container.children[(0) as usize];
+        let mut header = container.children[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");

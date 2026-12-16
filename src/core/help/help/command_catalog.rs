@@ -1005,6 +1005,49 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1841,6 +1884,120 @@ impl std::fmt::Display for __XlateDatetime {
         write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}' | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') { 1 } else { 0 };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right { __s.rfind(__sep) } else { __s.find(__sep) };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 fn __xlate_repr_str(__s: &str) -> String {
     let __quote = if __s.contains('\'') && !__s.contains('"') { '"' } else { '\'' };
     let mut __out = String::new();
@@ -2624,9 +2781,9 @@ pub fn _slash_entry(command: Command) -> Value {
 
 pub fn _prefix_summary(command: Command) -> String {
     for text in (command.brief, command.short_doc, command.description) {
-        text = (text || !("").is_empty()).strip();
-        if text {
-            return text.splitlines()[(0) as usize];
+        text = __XlateOrStr::__xlate_or_str((text).clone(), || ("").to_string()).trim().to_string();
+        if !(text).is_empty() {
+            return __xlate_index(&(__xlate_splitlines(&text)), 0 as i64);
         }
     }
     "".to_string()
@@ -2646,7 +2803,7 @@ pub fn _prefix_entry(command: Command) -> Value {
     }
     let mut options: Vec<Value> = Vec::new();
     for (name, parameter) in command.clean_params.iter() {
-        options.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("type").to_string(), serde_json::to_value(&(_annotation_type(parameter.annotation))).unwrap()), (("required").to_string(), serde_json::to_value(&(parameter.required)).unwrap()), (("description").to_string(), serde_json::to_value(&((parameter.description || !("").is_empty()).strip())).unwrap())].into_iter().collect()));
+        options.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("type").to_string(), serde_json::to_value(&(_annotation_type(parameter.annotation))).unwrap()), (("required").to_string(), serde_json::to_value(&(parameter.required)).unwrap()), (("description").to_string(), serde_json::to_value(&(__XlateOrStr::__xlate_or_str((parameter.description).clone(), || ("").to_string()).trim().to_string())).unwrap())].into_iter().collect()));
     }
     let mut signature = command.signature;
     let mut usage = format!("{}{}", format!("{}{}", PREFIX, command.qualified_name), if signature { format!(" {}", signature) } else { "".to_string() });
@@ -2712,8 +2869,8 @@ pub fn build_catalog(bot: __XlateBot, mut meta: Option<Value>, mut categories: O
         category.setdefault("guide", ());
         // UNIMPLEMENTED: assignment target is unsupported (core/help/help/command_catalog.py:314:8)
     }
-    let mut ordered = entries.iter().map(|e| serde_json::Value::Object({ let __t = (COMMAND_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone(), __t.9.clone(), __t.10.clone()].into_iter() }.map(|field| (field, serde_json::to_value(&((*e)[field])).unwrap())).collect::<serde_json::Map<_, _>>())).collect::<Vec<_>>();
-    serde_json::Value::Object(vec![(("generated_at").to_string(), serde_json::to_value(&({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(__XlateTimezone::utc())) } }.isoformat_sep_timespec("T", "seconds"))).unwrap()), (("categories").to_string(), serde_json::to_value(&(categories.into_iter().map(|c| serde_json::Value::Object({ let __t = (CATEGORY_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.map(|field| (field, serde_json::to_value(&(c.get(field))).unwrap())).collect::<serde_json::Map<_, _>>())).collect::<Vec<_>>())).unwrap()), (("commands").to_string(), serde_json::to_value(&(ordered)).unwrap())].into_iter().collect())
+    let mut ordered = entries.iter().map(|e| serde_json::Value::Object({ let __t = (COMMAND_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone(), __t.9.clone(), __t.10.clone()].into_iter() }.map(|field| (field.to_string(), serde_json::to_value(&((*e)[field])).unwrap())).collect::<serde_json::Map<_, _>>())).collect::<Vec<_>>();
+    serde_json::Value::Object(vec![(("generated_at").to_string(), serde_json::to_value(&({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(__XlateTimezone::utc())) } }.isoformat_sep_timespec("T", "seconds"))).unwrap()), (("categories").to_string(), serde_json::to_value(&(categories.into_iter().map(|c| serde_json::Value::Object({ let __t = (CATEGORY_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.map(|field| (field.to_string(), serde_json::to_value(&(c.get(field))).unwrap())).collect::<serde_json::Map<_, _>>())).collect::<Vec<_>>())).unwrap()), (("commands").to_string(), serde_json::to_value(&(ordered)).unwrap())].into_iter().collect())
 }
 
 pub const CATEGORY_FIELDS: (&str, &str, &str, &str) = ("id", "label", "description", "guide");

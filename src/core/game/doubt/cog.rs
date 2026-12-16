@@ -4,6 +4,14 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
@@ -1343,7 +1351,7 @@ impl DoubtEngine {
     pub fn new(player_ids: Value) -> Self {
         let mut __this = Self { players: None, hands: None, field: Vec::new(), current_turn_idx: 0i64, last_claimed_num: None, last_player_id: None, is_accepting_doubt: false, last_panel_msg: None, next_required_num: 0i64, pass_count: 0i64 };
         __this.players = Some(serde_json::to_value(&(({ let __v = (player_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
-        __this.hands = Some(serde_json::to_value(&(__this.players.into_iter().map(|p_id| (p_id, vec![])).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        __this.hands = Some(serde_json::to_value(&(({ let __v = ((__this.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p_id| (p_id, vec![])).collect::<std::collections::HashMap<_, _>>()))).unwrap());
         __this.field = Vec::<serde_json::Value>::new();
         __this.current_turn_idx = 0;
         __this.last_claimed_num = None;
@@ -1360,18 +1368,18 @@ impl DoubtEngine {
         let mut deck = { let mut __out: Vec<_> = Vec::new(); for s in suits.iter() { for r in (1..14).collect::<Vec<i64>>().iter() { __out.push(format!("[{}-{}]", (*s), (*r))); }} __out };
         deck.extend(vec!["[JK-1]".to_string(), "[JK-2]".to_string()]);
         __xlate_rand_shuffle(&mut deck);
-        let mut per_player = __floordiv(((deck).len() as i64), ((self.players).len() as i64));
-        for (i, p_id) in self.players.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
+        let mut per_player = __floordiv(((deck).len() as i64), __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")));
+        for (i, p_id) in { let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             let mut start = i * per_player;
-            let mut end = if i != ((self.players).len() as i64) - 1 { (i + 1) * per_player } else { ((deck).len() as i64) };
-            self.hands.as_mut().unwrap()[p_id] = serde_json::to_value(&(sort_hand(__xlate_slice_vec(&deck, Some(start as i64), Some(end as i64), None)))).unwrap();
+            let mut end = if i != __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")) - 1 { (i + 1) * per_player } else { ((deck).len() as i64) };
+            { let __vk_4 = p_id; let __vv_5 = serde_json::to_value(&(sort_hand(__xlate_slice_vec(&deck, Some(start as i64), Some(end as i64), None)))).unwrap(); match &__vk_4 { serde_json::Value::String(__ks) => self.hands.as_mut().unwrap()[__ks.as_str()] = __vv_5, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { self.hands.as_mut().unwrap()[__ki as usize] = __vv_5; } else { self.hands.as_mut().unwrap()[__kn.to_string().as_str()] = __vv_5; }, __other => { self.hands.as_mut().unwrap()[__other.to_string().as_str()] = __vv_5; } } }
         }
     }
     pub fn current_player_id(&mut self) -> Value {
         ((self.players).as_ref().expect("NoneType is not subscriptable")).get(((self.current_turn_idx)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()
     }
     pub fn next_turn(&mut self) {
-        self.current_turn_idx = __pymod(self.current_turn_idx + 1, ((self.players).len() as i64));
+        self.current_turn_idx = __pymod(self.current_turn_idx + 1, __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")));
     }
 }
 

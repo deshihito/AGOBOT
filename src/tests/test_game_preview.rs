@@ -8479,7 +8479,7 @@ impl CogPanelAsyncTest {
         let mut cog = WireCut::new(FakeBot::new(vec![channel]));
         let mut inter = FakeInteraction::new(host, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_game_preview.py:174:8)
-        let mut view = inter.response.sent[(0) as usize].view;
+        let mut view = inter.response.sent[((0) as i64) as usize].view;
         __xlate_assert_in(match &(preview_notice_line("wirecut".to_string())) { Some(__pyv_38) => __XlatePyVal::Str((__pyv_38).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((panel_text(view)).to_string()), self.__base.long_message, None);
     }
     pub async fn test_ito_round_panel(&mut self) {
@@ -8616,7 +8616,7 @@ impl StartNoticeTest {
         (real_sleep(0.5)).await;
         __xlate_assert_eq(__XlatePyVal::Int(((stub.started)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((((inter.followup.calls).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        let (mut content, mut kwargs) = inter.followup.calls[(0) as usize];
+        let (mut content, mut kwargs) = inter.followup.calls[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

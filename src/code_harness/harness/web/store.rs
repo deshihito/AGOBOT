@@ -527,11 +527,11 @@ impl Store {
         __this.conn = Some(serde_json::to_value(&(sqlite3.connect(__this.db_path.to_string_lossy().into_owned()))).unwrap());
         __this.conn.row_factory = sqlite3.Row;
         __this.conn.executescript(SCHEMA);
-        let mut proj_cols = __this.conn.execute("PRAGMA table_info(projects)").into_iter().map(|r| r[(1) as usize]).collect::<std::collections::HashSet<_>>();
+        let mut proj_cols = __this.conn.execute("PRAGMA table_info(projects)").into_iter().map(|r| r[((1) as i64) as usize]).collect::<std::collections::HashSet<_>>();
         if !proj_cols.contains(&"github_repos") {
             __this.conn.execute("ALTER TABLE projects ADD COLUMN github_repos TEXT");
         }
-        let mut job_cols = __this.conn.execute("PRAGMA table_info(jobs)").into_iter().map(|r| r[(1) as usize]).collect::<std::collections::HashSet<_>>();
+        let mut job_cols = __this.conn.execute("PRAGMA table_info(jobs)").into_iter().map(|r| r[((1) as i64) as usize]).collect::<std::collections::HashSet<_>>();
         if !job_cols.contains(&"pr_urls") {
             __this.conn.execute("ALTER TABLE jobs ADD COLUMN pr_urls TEXT");
         }

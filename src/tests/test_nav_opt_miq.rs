@@ -4816,8 +4816,8 @@ impl MiqPurificationTest {
     }
     pub fn test_settings_embed_explains_creation(&mut self) {
         // import types (SimpleNamespace mapped)
-        use crate::core::general::miq::miq_ui::MiqSettingsView;
-        let mut view = MiqSettingsView::new(__XlateNamespace::new(vec![]), 123);
+        // UNIMPLEMENTED: project import `core.general.miq.miq_ui` has unresolved symbol(s): MiqSettingsView (tests/test_nav_opt_miq.py:31:8)
+        let mut view = MiqSettingsView(__XlateNamespace::new(vec![]), 123);
         let mut embed = view.embed();
         __xlate_assert_in(__XlatePyVal::Str(("引用画像にする").to_string()), match &(embed.description) { Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("@BOT miq").to_string()), match &(embed.description) { Some(__pyv_29) => __XlatePyVal::Str((__pyv_29).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);

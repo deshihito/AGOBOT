@@ -2612,12 +2612,12 @@ impl RestoreMixin {
             if stream_url.is_some() {
                 let mut elapsed = (((state.get("elapsed_offset", 0) || (0 != 0))) as f64);
                 if (!(state.get("is_paused")) && state.get("start_time")) {
-                    elapsed += (0.0).max(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - ((state["start_time"]) as f64)) * (((state.get("speed", 1.0) || (1.0 != 0.0))) as f64);
+                    elapsed += f64::max(((0.0) as f64), ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - ((state["start_time"]) as f64)) as f64)) * (((state.get("speed", 1.0) || (1.0 != 0.0))) as f64);
                 }
                 if duration {
-                    elapsed = (elapsed).min(((duration) as f64));
+                    elapsed = f64::min(((elapsed) as f64), ((((duration) as f64)) as f64));
                 }
-                current = serde_json::Value::Object(vec![(("filename").to_string(), serde_json::to_value(&(filename)).unwrap()), (("duration").to_string(), serde_json::to_value(&(duration)).unwrap()), (("b62_id").to_string(), serde_json::to_value(&(b62_id)).unwrap()), (("is_yt").to_string(), serde_json::to_value(&(is_yt)).unwrap()), (("page_url").to_string(), serde_json::to_value(&(state.get("current_yt_page_url"))).unwrap()), (("stream_url").to_string(), serde_json::to_value(&(if is_yt { () } else { stream_url })).unwrap()), (("elapsed").to_string(), serde_json::to_value(&((0.0).max(elapsed))).unwrap())].into_iter().collect());
+                current = serde_json::Value::Object(vec![(("filename").to_string(), serde_json::to_value(&(filename)).unwrap()), (("duration").to_string(), serde_json::to_value(&(duration)).unwrap()), (("b62_id").to_string(), serde_json::to_value(&(b62_id)).unwrap()), (("is_yt").to_string(), serde_json::to_value(&(is_yt)).unwrap()), (("page_url").to_string(), serde_json::to_value(&(state.get("current_yt_page_url"))).unwrap()), (("stream_url").to_string(), serde_json::to_value(&(if is_yt { () } else { stream_url })).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(f64::max(((0.0) as f64), ((elapsed) as f64)))).unwrap())].into_iter().collect());
             }
         }
         if (current.is_none() && !(!(queue_items).is_empty()) && !(state.get("autoplay_enabled"))) {

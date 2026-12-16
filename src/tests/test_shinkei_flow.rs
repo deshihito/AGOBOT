@@ -6823,12 +6823,14 @@ pub struct ShinkeiFlowTest {
     pub __base: __XlateTestCase,
     pub guild: crate::tests::game_fakes::FakeGuild,
     pub channel: crate::tests::game_fakes::FakeChannel,
+    pub m1: crate::tests::game_fakes::FakeMember,
+    pub m2: crate::tests::game_fakes::FakeMember,
     pub cog: crate::core::game::shinkei::cog::Shinkei,
 }
 impl ShinkeiFlowTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), cog: crate::core::game::shinkei::cog::Shinkei::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), m1: FakeMember::__xlate_placeholder(), m2: FakeMember::__xlate_placeholder(), cog: crate::core::game::shinkei::cog::Shinkei::__xlate_placeholder() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), cog: crate::core::game::shinkei::cog::Shinkei::__xlate_placeholder() };
+        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), m1: FakeMember::__xlate_placeholder(), m2: FakeMember::__xlate_placeholder(), cog: crate::core::game::shinkei::cog::Shinkei::__xlate_placeholder() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6892,11 +6894,9 @@ impl ShinkeiFlowTest {
         self.m2 = FakeMember::new(serde_json::to_value(&(2)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         self.cog = crate::core::game::shinkei::cog::Shinkei::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
-    }
+    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_shinkei_flow.py:77:4)
     pub async fn flip<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `flip` has unannotated parameter `user`")
+        todo!("UNIMPLEMENTED: method `flip` has unannotated parameter `g`")
     }
     pub async fn wait_current<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `wait_current` has unannotated parameter `g`")

@@ -3212,7 +3212,7 @@ pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, Stri
     let mut norm = normalize(text);
     if __xlate_value_compare("is", &(state).get("last_word").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last_word"))).clone(), &{ let _ = (()); serde_json::Value::Null }) {
         if norm.ends_with(&"ん") {
-            (state).get("breaks").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "breaks"))).clone() += 1;
+            { let __v = 1; let __slot = &mut state["breaks"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
             return ("break".to_string(), "「ん」で終わる言葉では始められません".to_string(), 0);
         }
         state["last_word"] = serde_json::to_value(&(text)).unwrap();
@@ -3226,7 +3226,7 @@ pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, Stri
     if result.as_str() == "ok" {
         state["last_word"] = serde_json::to_value(&(text)).unwrap();
         (state).get("used").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "used"))).clone().push(norm.clone());
-        (state).get("chain").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain"))).clone() += 1;
+        { let __v = 1; let __slot = &mut state["chain"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         state["best"] = serde_json::to_value(&(std::cmp::max((state).get("best").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best"))).clone(), (state).get("chain").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain"))).clone()))).unwrap();
         _count_player(&(state), user_id);
         return ("accept".to_string(), "".to_string(), ((state).get("chain").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain"))).clone()).as_i64().unwrap());
@@ -3236,7 +3236,7 @@ pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, Stri
     state["last_word"] = serde_json::to_value(&(())).unwrap();
     state["used"] = serde_json::Value::Array(vec![]);
     state["chain"] = serde_json::to_value(&(0)).unwrap();
-    (state).get("breaks").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "breaks"))).clone() += 1;
+    { let __v = 1; let __slot = &mut state["breaks"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
     ("break".to_string(), reason, (achieved).as_i64().unwrap())
 }
 
@@ -3468,8 +3468,8 @@ impl ShiritoriResidentSettingsView {
     pub fn get_timeout(&self) -> Option<f64> { self.__base.get_timeout() }
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
-    pub fn __classvar_feature_key() -> &str {
-        static DATA: std::sync::OnceLock<&str> = std::sync::OnceLock::new();
+    pub fn __classvar_feature_key() -> &'static str {
+        static DATA: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
         DATA.get_or_init(|| KEY).clone()
     }
     // UNIMPLEMENTED: function `reopen` has unannotated parameter(s): interaction (core/support/server_assist/features/shiritori_resident.py:257:4)

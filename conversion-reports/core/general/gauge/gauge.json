@@ -2,8 +2,8 @@
   "source": "core/general/gauge/gauge.py",
   "from": "python",
   "to": "rust",
-  "total": 466,
-  "full": 461,
+  "total": 464,
+  "full": 459,
   "partial": 5,
   "unsupported": [],
   "partial_notes": [

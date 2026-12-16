@@ -1933,6 +1933,8 @@ pub fn normalize(text: String) -> String {
 pub struct InsiderGame {
     pub players: Vec<i64>,
     pub topic: Option<Value>,
+    pub master: Option<Value>,
+    pub insider: Option<Value>,
     pub question_limit: i64,
     pub answers_used: i64,
     pub phase: String,
@@ -1941,9 +1943,9 @@ pub struct InsiderGame {
     pub result: Option<String>,
 }
 impl InsiderGame {
-    pub fn __xlate_placeholder() -> Self { Self { players: Vec::new(), topic: None, question_limit: 0i64, answers_used: 0i64, phase: String::new(), guesser: None, votes: std::collections::HashMap::new(), result: None } }
+    pub fn __xlate_placeholder() -> Self { Self { players: Vec::new(), topic: None, master: None, insider: None, question_limit: 0i64, answers_used: 0i64, phase: String::new(), guesser: None, votes: std::collections::HashMap::new(), result: None } }
     pub fn new(players: Vec<i64>, topic: Option<String>, rng: Option<__XlateRandom>, question_limit: i64) -> Self {
-        let mut __this = Self { players: Vec::new(), topic: None, question_limit: 0i64, answers_used: 0i64, phase: String::new(), guesser: None, votes: std::collections::HashMap::new(), result: None };
+        let mut __this = Self { players: Vec::new(), topic: None, master: None, insider: None, question_limit: 0i64, answers_used: 0i64, phase: String::new(), guesser: None, votes: std::collections::HashMap::new(), result: None };
         if ((players).len() as i64) < 4 {
             __xlate_raise("ValueError", format!("{}", "4人以上必要です"));
         }
@@ -1962,7 +1964,7 @@ impl InsiderGame {
         __this
     }
     pub fn citizens(&mut self) -> Vec<i64> {
-        self.players.iter().filter(|p| (**p) != self.insider).map(|p| (*p)).collect::<Vec<_>>()
+        self.players.iter().filter(|p| __xlate_value_compare("!=", &serde_json::to_value(&((**p))).unwrap(), &(self.insider).unwrap_or(serde_json::Value::Null))).map(|p| (*p)).collect::<Vec<_>>()
     }
     pub fn answer_question(&mut self) -> bool {
         if self.phase.as_str() != "question" {
@@ -1976,7 +1978,7 @@ impl InsiderGame {
         true
     }
     pub fn guess_topic(&mut self, user_id: i64, text: String) -> bool {
-        if (self.phase.as_str() != "question" || user_id == self.master || !self.players.contains(&(user_id))) {
+        if (self.phase.as_str() != "question" || __xlate_value_compare("==", &serde_json::to_value(&(user_id)).unwrap(), &(self.master).unwrap_or(serde_json::Value::Null)) || !self.players.contains(&(user_id))) {
             return false;
         }
         if normalize(text) == normalize(__str_of(&((self.topic).unwrap()))) {
@@ -1990,7 +1992,7 @@ impl InsiderGame {
         if (self.phase.as_str() != "vote" || !self.players.contains(&(user_id)) || !self.players.contains(&(suspect))) {
             return false;
         }
-        if suspect == self.master {
+        if __xlate_value_compare("==", &serde_json::to_value(&(suspect)).unwrap(), &(self.master).unwrap_or(serde_json::Value::Null)) {
             return false;
         }
         self.votes.insert(user_id, suspect);

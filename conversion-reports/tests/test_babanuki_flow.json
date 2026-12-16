@@ -2,8 +2,8 @@
   "source": "tests/test_babanuki_flow.py",
   "from": "python",
   "to": "rust",
-  "total": 439,
-  "full": 411,
+  "total": 437,
+  "full": 409,
   "partial": 18,
   "unsupported": [
     {
@@ -33,8 +33,8 @@
     {
       "src": "tests/test_babanuki_flow.py:75:4",
       "node": "Function",
-      "rule": "py-stdlib-unittest",
-      "reason": "method `start` has unannotated parameter `joiners`"
+      "rule": "py-fn-def",
+      "reason": "return type of `start` cannot be determined uniquely from its return statements"
     },
     {
       "src": "tests/test_babanuki_flow.py:91:8",

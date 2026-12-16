@@ -6944,7 +6944,7 @@ impl PanelV2StateTest {
     pub async fn test_voice_genre_dropdown_keeps_v2_wrapper(&mut self) {
         let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children[(1) as usize].children[(0) as usize];
+        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children[((1) as i64) as usize].children[((0) as i64) as usize];
         select._values = vec!["connection".to_string()];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
         (select.callback(interaction)).await;
@@ -6958,7 +6958,7 @@ impl PanelV2StateTest {
     pub async fn test_voice_genre_dropdown_wraps_legacy_owner_fallback(&mut self) {
         let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children[(1) as usize].children[(0) as usize];
+        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children[((1) as i64) as usize].children[((0) as i64) as usize];
         select._view = panel;
         select._values = vec!["connection".to_string()];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
@@ -6970,8 +6970,8 @@ impl PanelV2StateTest {
     pub async fn test_voice_action_dropdown_keeps_shortcut_builder_open(&mut self) {
         let mut panel = VoicePanelView::new((), "connection", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children[(2) as usize].children[(0) as usize];
-        select._values = vec![select.options[(0) as usize].value];
+        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children[((2) as i64) as usize].children[((0) as i64) as usize];
+        select._values = vec![select.options[((0) as i64) as usize].value];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
         (select.callback(interaction)).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6980,8 +6980,8 @@ impl PanelV2StateTest {
     pub async fn test_support_action_dropdown_keeps_shortcut_builder_open(&mut self) {
         let mut panel = SupportPanelView::new((), "moderation", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children[(2) as usize].children[(0) as usize];
-        select._values = vec![select.options[(0) as usize].value];
+        let mut select = __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children[((2) as i64) as usize].children[((0) as i64) as usize];
+        select._values = vec![select.options[((0) as i64) as usize].value];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("is_done".to_string(), serde_json::Value::Null)]))).unwrap())]);
         (select.callback(interaction)).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7062,7 +7062,7 @@ impl PanelV2MediaAndTruncationTest {
         let mut container = __xlate_index(&(wrapped.clone().get_children()), 0 as i64);
         let mut galleries = container.children.into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((galleries).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        let mut urls = galleries[(0) as usize].items.into_iter().map(|item| item.media.url).collect::<Vec<_>>();
+        let mut urls = galleries[((0) as i64) as usize].items.into_iter().map(|item| item.media.url).collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_embed_layout_keeps_image_and_text(&mut self) {

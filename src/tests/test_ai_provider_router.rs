@@ -5934,7 +5934,7 @@ impl AiProviderRouterTest {
         (self.runner.setup()).await;
         let mut site = web.TCPSite(self.runner, "127.0.0.1", 0);
         (site.start()).await;
-        let mut port = site._server.sockets[(0) as usize].getsockname()[(1) as usize];
+        let mut port = site._server.sockets[((0) as i64) as usize].getsockname()[((1) as i64) as usize];
         self.base_url = format!("http://127.0.0.1:{}", port);
         self.env = __XlateMockPatcher::for_env(vec![("AI_PROVIDER_ORDER".to_string(), "first,second".to_string()), ("AI_ROUTED_MODEL".to_string(), "same-model".to_string()), ("AI_FIRST_BASE_URL".to_string(), format!("http://127.0.0.1:{}/first/v1", port)), ("AI_FIRST_API_KEY".to_string(), "key-1".to_string()), ("AI_SECOND_BASE_URL".to_string(), format!("http://127.0.0.1:{}/second/v1", port)), ("AI_SECOND_API_KEY".to_string(), "key-2".to_string())], false);
         (self.env).start();

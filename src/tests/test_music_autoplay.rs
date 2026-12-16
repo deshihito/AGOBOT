@@ -7895,15 +7895,15 @@ impl AutoplayPanelRowTest {
     pub fn test_layout_has_autoplay_toggle_row_at_end(&mut self) {
         let mut layout = build_music_panel_layout(self._fake_cog(false), 1, "panel text", ());
         let mut container = __xlate_index(&(layout.clone().get_children()), 0 as i64);
-        let mut last_row = container.children[(-1) as usize];
+        let mut last_row = container.children[((-1) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        let mut button = last_row.children[(0) as usize];
+        let mut button = last_row.children[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_layout_toggle_label_reflects_state(&mut self) {
         let mut layout = build_music_panel_layout(self._fake_cog(true), 1, "panel text", ());
-        let mut button = __xlate_index(&(layout.clone().get_children()), 0 as i64).children[(-1) as usize].children[(0) as usize];
+        let mut button = __xlate_index(&(layout.clone().get_children()), 0 as i64).children[((-1) as i64) as usize].children[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }

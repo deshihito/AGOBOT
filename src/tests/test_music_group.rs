@@ -2697,20 +2697,26 @@ impl FakeResponse {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeInteraction {
+    pub guild: Option<Value>,
+    pub guild_id: Option<Value>,
+    pub user: Option<Value>,
+    pub channel: Option<Value>,
+    pub channel_id: Option<Value>,
+    pub id: i64,
     pub sent: Vec<Value>,
     pub modals: Vec<Value>,
     pub response: FakeResponse,
     pub followup: __XlateNamespace,
 }
 impl FakeInteraction {
-    pub fn __xlate_placeholder() -> Self { Self { sent: Vec::new(), modals: Vec::new(), response: FakeResponse::__xlate_placeholder(), followup: __XlateNamespace::new(Vec::new()) } }
+    pub fn __xlate_placeholder() -> Self { Self { guild: None, guild_id: None, user: None, channel: None, channel_id: None, id: 0i64, sent: Vec::new(), modals: Vec::new(), response: FakeResponse::__xlate_placeholder(), followup: __XlateNamespace::new(Vec::new()) } }
     pub fn new(world: Value, user: Value) -> Self {
-        let mut __this = Self { sent: Vec::new(), modals: Vec::new(), response: FakeResponse::__xlate_placeholder(), followup: __XlateNamespace::new(Vec::new()) };
-        __this.guild = world.get("guild").cloned().unwrap_or(serde_json::Value::Null);
-        __this.guild_id = world.get("guild").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null);
-        __this.user = user.clone();
-        __this.channel = world.get("text").cloned().unwrap_or(serde_json::Value::Null);
-        __this.channel_id = world.get("text").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null);
+        let mut __this = Self { guild: None, guild_id: None, user: None, channel: None, channel_id: None, id: 0i64, sent: Vec::new(), modals: Vec::new(), response: FakeResponse::__xlate_placeholder(), followup: __XlateNamespace::new(Vec::new()) };
+        __this.guild = Some(world.get("guild").cloned().unwrap_or(serde_json::Value::Null));
+        __this.guild_id = Some(world.get("guild").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null));
+        __this.user = Some(user);
+        __this.channel = Some(world.get("text").cloned().unwrap_or(serde_json::Value::Null));
+        __this.channel_id = Some(world.get("text").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null));
         __this.id = 4242;
         __this.sent = Vec::<serde_json::Value>::new();
         __this.modals = Vec::<serde_json::Value>::new();
@@ -2731,22 +2737,28 @@ impl FakeInteraction {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeCtx {
+    pub guild: Option<Value>,
+    pub author: Option<Value>,
+    pub channel: Option<Value>,
+    pub prefix: String,
     pub message: __XlateNamespace,
     pub sent: Vec<Value>,
 }
 impl FakeCtx {
-    pub fn __xlate_placeholder() -> Self { Self { message: __XlateNamespace::new(Vec::new()), sent: Vec::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { guild: None, author: None, channel: None, prefix: String::new(), message: __XlateNamespace::new(Vec::new()), sent: Vec::new() } }
     pub fn new(world: Value, user: Value, attachments: Value) -> Self {
-        let mut __this = Self { message: __XlateNamespace::new(Vec::new()), sent: Vec::new() };
-        __this.guild = world.get("guild").cloned().unwrap_or(serde_json::Value::Null);
-        __this.author = user.clone();
-        __this.channel = world.get("text").cloned().unwrap_or(serde_json::Value::Null);
-        __this.prefix = "!";
+        let mut __this = Self { guild: None, author: None, channel: None, prefix: String::new(), message: __XlateNamespace::new(Vec::new()), sent: Vec::new() };
+        __this.guild = Some(world.get("guild").cloned().unwrap_or(serde_json::Value::Null));
+        __this.author = Some(user);
+        __this.channel = Some(world.get("text").cloned().unwrap_or(serde_json::Value::Null));
+        __this.prefix = "!".to_string();
         __this.message = __XlateNamespace::new(vec![("attachments".to_string(), serde_json::to_value(&({ let __v = (attachments); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap())]);
         __this.sent = Vec::<serde_json::Value>::new();
         __this
     }
-    // UNIMPLEMENTED: return type of `voice_client` cannot be determined uniquely from its return statements (tests/test_music_group.py:127:4)
+    pub fn voice_client(&mut self) -> Value {
+        (self.guild).as_ref().and_then(|__v| __v.get("voice_client")).cloned().unwrap_or(serde_json::Value::Null).clone()
+    }
     pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }

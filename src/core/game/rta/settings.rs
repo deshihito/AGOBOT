@@ -1502,7 +1502,7 @@ impl SettingsMixin {
             return true;
         }
         if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && ((entry).len() as i64) == 2) {
-            return entry[(0) as usize];
+            return entry[((0) as i64) as usize];
         }
         entry
     }
@@ -1538,7 +1538,7 @@ impl SettingsMixin {
         // UNIMPLEMENTED: function `fmt` has unannotated parameter(s): by_type, event_type (core/game/rta/settings.py:179:8)
         let mut label = if slowest { "最遅記録" } else { "自己ベスト" };
         let mut lines = vec![format!("{} の**{}**", __str_of(&user_name), label)];
-        let mut shown = crate::core::game::rta::common::__data_RTA_SERVICE_TYPES().iter().filter(|t| (__xlate_value_compare("in", &(**t), &serde_json::to_value(&(local_by_type)).unwrap()) || __xlate_value_compare("in", &(**t), &serde_json::to_value(&(global_by_type)).unwrap()))).map(|t| ((*t)).clone()).collect::<Vec<_>>();
+        let mut shown = crate::core::game::rta::common::__data_RTA_SERVICE_TYPES().iter().filter(|t| (local_by_type.contains_key(&(**t)) || global_by_type.contains_key(&(**t)))).map(|t| ((*t)).clone()).collect::<Vec<_>>();
         if !(!(shown).is_empty()) {
             lines.push("まだ記録がありません。".to_string());
         }

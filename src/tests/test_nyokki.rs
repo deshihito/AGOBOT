@@ -964,6 +964,49 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+trait __XlateOrStr {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
+}
+impl __XlateOrStr for String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &String {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.clone() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { self.to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for &&str {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        if !self.is_empty() { (*self).to_string() } else { __fallback() }
+    }
+}
+impl __XlateOrStr for Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<String> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
+    }
+}
+impl __XlateOrStr for &Option<&str> {
+    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
+        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
+    }
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -7060,7 +7103,7 @@ impl CogMatchFlowTest {
         __xlate_assert_true(__XlatePyVal::Bool((session.finished)), self.__base.long_message, None);
         let mut texts = channel.texts();
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("最終結果"))).collect::<Vec<_>>()).iter().map(|__pyv_154| __XlatePyVal::Bool(*(__pyv_154))).collect())]), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((channel.sent.iter().cloned().map(|m| (m.content || !("").is_empty()).contains(&"ニョッキ！"))).collect::<Vec<_>>()).iter().map(|__pyv_157| __XlatePyVal::Bool(*(__pyv_157))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((channel.sent.iter().cloned().map(|m| __XlateOrStr::__xlate_or_str((m.content).clone(), || ("").to_string()).contains("ニョッキ！"))).collect::<Vec<_>>()).iter().map(|__pyv_157| __XlatePyVal::Bool(*(__pyv_157))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_lobby_to_match_end_to_end(&mut self) {
         let mut guild = FakeGuild::new(1);
@@ -7073,9 +7116,9 @@ impl CogMatchFlowTest {
         cog._sleep = clock.sleep;
         let mut inter = FakeInteraction::new(host, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (cog.start_recruit(inter)).await;
-        let mut panel = inter.response.sent[(0) as usize].view;
+        let mut panel = inter.response.sent[((0) as i64) as usize].view;
         let mut buttons = panel.walk_children().into_iter().filter(|b| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|b| (b.label, b)).collect::<std::collections::HashMap<_, _>>();
-        let mut lobby_msg = inter.response.sent[(0) as usize];
+        let mut lobby_msg = inter.response.sent[((0) as i64) as usize];
         // UNIMPLEMENTED: function `press` has unannotated parameter(s): label, user (tests/test_nyokki.py:406:8)
         (press("参加する", guest)).await;
         (press("CPUを追加（ホスト）", host)).await;

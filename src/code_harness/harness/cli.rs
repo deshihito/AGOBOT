@@ -4292,7 +4292,7 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
         let mut sdir = std::path::PathBuf::from(args.clone().get_string("dir")).canonicalize().unwrap_or_else(|_| std::path::PathBuf::from(args.clone().get_string("dir")).to_path_buf()).join(".ago-harness").join("sessions");
         let mut files = if sdir.exists() { { let __v = __xlate_glob(&sdir, &"*.json", false).clone(); let __rev = false; let __kf = |__xlate_elem: PathBuf| { let p = __xlate_elem; p.stat().st_mtime }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() } } else { vec![] };
         if files {
-            session_id = files[(-1) as usize].stem;
+            session_id = files[((-1) as i64) as usize].stem;
         }
     }
     if ({ let __v = (args.clone().get_bool("resume")).clone(); if __v { (session_id).map(|__x| serde_json::to_value(&(__x)).unwrap()) } else { Some(serde_json::to_value(&(__v)).unwrap()) } }).as_ref().is_some_and(|__x| __truthy(__x)) {

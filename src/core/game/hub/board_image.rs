@@ -2535,7 +2535,7 @@ pub fn render_tiles(rows: Vec<Vec<(String, (i64, i64, i64))>>, tile: i64, title:
             todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
             if !(label).is_empty() {
                 let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-                let (mut tw, mut th) = (bbox[(2) as usize] - bbox[(0) as usize], bbox[(3) as usize] - bbox[(1) as usize]);
+                let (mut tw, mut th) = (bbox[((2) as i64) as usize] - bbox[((0) as i64) as usize], bbox[((3) as i64) as usize] - bbox[((1) as i64) as usize]);
                 todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             }
             x += tile + GAP;
@@ -2611,7 +2611,7 @@ pub const TILE2048_COLORS: &[(i64, (i64, i64, i64))] = &[(0, (205, 193, 180)), (
 pub const TILE2048_SUPER: (i64, i64, i64) = (62, 58, 50);
 
 pub fn render_2048(board: Option<Value>, tile: i64, gap: i64, pad: i64) -> Vec<u8> {
-    let mut n = ((board).len() as i64);
+    let mut n = __len((board).as_ref().expect("object of type 'NoneType' has no len()"));
     let mut size = pad * 2 + n * tile + (n - 1) * gap;
     let mut img = __XlateImage::new("RGB", (size), (size), __XlatePilColor::Tuple(vec![(187), (173), (160)]));
     let mut draw = __XlateImageDraw { img: (img).clone() };

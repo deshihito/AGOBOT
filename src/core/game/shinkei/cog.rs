@@ -3975,6 +3975,9 @@ pub fn row_of(index: i64) -> i64 {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct ShinkeiGame {
+    pub channel_id: Option<Value>,
+    pub guild_id: Option<Value>,
+    pub host_id: Option<Value>,
     pub players: Value,
     pub cards: Option<Value>,
     pub matched: Value,
@@ -3987,12 +3990,12 @@ pub struct ShinkeiGame {
     pub last_notice: Option<Value>,
 }
 impl ShinkeiGame {
-    pub fn __xlate_placeholder() -> Self { Self { players: serde_json::Value::Null, cards: None, matched: serde_json::Value::Null, face_up: Vec::new(), scores: serde_json::Value::Null, turn_index: 0i64, phase: String::new(), turn_done: false, message: None, last_notice: None } }
+    pub fn __xlate_placeholder() -> Self { Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, cards: None, matched: serde_json::Value::Null, face_up: Vec::new(), scores: serde_json::Value::Null, turn_index: 0i64, phase: String::new(), turn_done: false, message: None, last_notice: None } }
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value, cards: Value) -> Self {
-        let mut __this = Self { players: serde_json::Value::Null, cards: None, matched: serde_json::Value::Null, face_up: Vec::new(), scores: serde_json::Value::Null, turn_index: 0i64, phase: String::new(), turn_done: false, message: None, last_notice: None };
-        __this.channel_id = channel_id.clone();
-        __this.guild_id = guild_id.clone();
-        __this.host_id = host_id.clone();
+        let mut __this = Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, cards: None, matched: serde_json::Value::Null, face_up: Vec::new(), scores: serde_json::Value::Null, turn_index: 0i64, phase: String::new(), turn_done: false, message: None, last_notice: None };
+        __this.channel_id = Some(channel_id);
+        __this.guild_id = Some(guild_id);
+        __this.host_id = Some(host_id);
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.cards = Some(({ let __v = (cards).clone(); if __truthy(&(__v)) { __v } else { { let _ = (todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")); serde_json::Value::Null } } }));
         __this.matched = serde_json::Value::Object(vec![].into_iter().collect());
@@ -4012,10 +4015,10 @@ impl ShinkeiGame {
         if __truthy(&(self.players)) { Some(__xlate_index(&(self.order()), __pymod(self.turn_index, ((self.order()).len() as i64)) as i64)) } else { { let _ = (()); None } }
     }
     pub fn finished(&mut self) -> bool {
-        __len(&self.matched) == ((self.cards).len() as i64)
+        __len(&self.matched) == __len((self.cards).as_ref().expect("object of type 'NoneType' has no len()"))
     }
     pub fn hidden(&mut self) -> Vec<Value> {
-        { let __src: Vec<i64> = ((0..((self.cards).len() as i64)).collect::<Vec<i64>>().iter().filter(|i| (__xlate_value_compare("not-in", &serde_json::to_value(&((**i))).unwrap(), &self.matched) && !self.face_up.contains(&(serde_json::to_value(&((**i))).unwrap())))).map(|i| (*i)).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }
+        { let __src: Vec<i64> = ((0..__len((self.cards).as_ref().expect("object of type 'NoneType' has no len()"))).collect::<Vec<i64>>().iter().filter(|i| (__xlate_value_compare("not-in", &serde_json::to_value(&((**i))).unwrap(), &self.matched) && !self.face_up.contains(&(serde_json::to_value(&((**i))).unwrap())))).map(|i| (*i)).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }
     }
     pub fn flip<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> String {
         todo!("UNIMPLEMENTED: method `flip` has unannotated parameter `uid`")
@@ -4041,23 +4044,25 @@ impl ShinkeiGame {
 #[derive(Clone)]
 pub struct BoardView {
     pub __base: GamePanelView,
+    pub cog: Shinkei,
+    pub game: ShinkeiGame,
     pub card_buttons: Vec<String>,
 }
 impl BoardView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), card_buttons: Vec::new() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), cog: Shinkei::__xlate_placeholder(), game: ShinkeiGame::__xlate_placeholder(), card_buttons: Vec::new() } }
     pub fn new(cog: Shinkei, game: ShinkeiGame, body: String) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.__base = GamePanelView::new("神経衰弱".to_string(), body, { None }, { None });
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/shinkei/cog.py:140:8)
-        // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/shinkei/cog.py:140:8)
+        __this.cog = cog.clone();
+        __this.game = game.clone();
         __this.card_buttons = vec![];
         let mut index = 0;
         for size in { let __t = (ROW_SIZES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
             let mut row = vec![];
             for _ in 0..size {
                 let mut button = CardButton::new(cog, game, index);
-                __this.card_buttons.push(button.clone());
-                row.push(button.clone());
+                __this.card_buttons.push(button);
+                row.push(button);
                 index += 1;
             }
             __this.__base.add_row(row.clone());
@@ -4079,13 +4084,15 @@ impl BoardView {
 
 pub struct JoinView {
     pub __base: LobbyView,
+    pub cog: Shinkei,
+    pub game: ShinkeiGame,
 }
 impl JoinView {
-    pub fn __xlate_placeholder() -> Self { Self { __base: LobbyView::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: LobbyView::__xlate_placeholder(), cog: Shinkei::__xlate_placeholder(), game: ShinkeiGame::__xlate_placeholder() } }
     pub fn new(cog: Shinkei, game: ShinkeiGame) -> Self {
         let mut __this = Self::__xlate_placeholder();
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/shinkei/cog.py:157:8)
-        // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/game/shinkei/cog.py:157:8)
+        __this.cog = cog.clone();
+        __this.game = game.clone();
         let mut host = (__get(&game.players, game.host_id)).clone();
         __this.__base = LobbyView::new(("神経衰弱 参加者募集").to_string(), host, MIN_PLAYERS, MAX_PLAYERS, format!("{} さんが募集中です。\n{}（ひとりでも遊べます）。", __str_of(&if __truthy(&(host)) { host.get("mention").cloned().unwrap_or(serde_json::Value::Null) } else { serde_json::Value::String(("").to_string()) }), recruit_join_prompt(RECRUIT_SECONDS)), Some(((RECRUIT_SECONDS + 30) as f64)), (), { None });
         __this
@@ -4150,8 +4157,8 @@ impl Shinkei {
         if g.phase.as_str() != "playing" {
             return;
         }
-        let mut state = serde_json::Value::Object(vec![(("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), serde_json::to_value(&(g.players.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, m) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(uid)).unwrap(), (if __xlate_value_compare("is-not", &m, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(m) } else { { let _ = (()); serde_json::Value::Null } }).unwrap()])) }).collect::<Vec<_>>())).unwrap()), (("cards").to_string(), serde_json::to_value(&(g.cards.into_iter().collect::<Vec<_>>())).unwrap()), (("matched").to_string(), serde_json::to_value(&(g.matched.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (idx, uid) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(idx)).unwrap(), uid])) }).collect::<Vec<_>>())).unwrap()), (("scores").to_string(), serde_json::to_value(&(g.scores.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, n) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(uid)).unwrap(), n])) }).collect::<Vec<_>>())).unwrap()), (("turn_index").to_string(), serde_json::to_value(&(g.turn_index)).unwrap()), (("message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.message).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone())].into_iter().collect());
-        crate::core::game::hub::game_restore::save_session("shinkei".to_string(), g.channel_id, g.guild_id, &(state));
+        let mut state = serde_json::Value::Object(vec![(("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), serde_json::to_value(&(g.players.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, m) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(uid)).unwrap(), (if __xlate_value_compare("is-not", &m, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(m) } else { { let _ = (()); serde_json::Value::Null } }).unwrap()])) }).collect::<Vec<_>>())).unwrap()), (("cards").to_string(), serde_json::to_value(&({ let __v = ((g.cards).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap()), (("matched").to_string(), serde_json::to_value(&(g.matched.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (idx, uid) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(idx)).unwrap(), uid])) }).collect::<Vec<_>>())).unwrap()), (("scores").to_string(), serde_json::to_value(&(g.scores.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, n) = __comp_item.clone(); Some(serde_json::Value::Array(vec![serde_json::to_value(&(uid)).unwrap(), n])) }).collect::<Vec<_>>())).unwrap()), (("turn_index").to_string(), serde_json::to_value(&(g.turn_index)).unwrap()), (("message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.message).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone())].into_iter().collect());
+        crate::core::game::hub::game_restore::save_session("shinkei".to_string(), ((g.channel_id).unwrap()).as_i64().unwrap(), (g.guild_id).map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/shinkei/cog.py:366:4)
     pub async fn restore_after_restart(&self) {

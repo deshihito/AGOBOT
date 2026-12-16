@@ -2313,6 +2313,9 @@ pub async fn record_result(g: Connect4Game) -> String {
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct Connect4Game {
+    pub channel_id: Option<Value>,
+    pub guild_id: Option<Value>,
+    pub host_id: Option<Value>,
     pub players: Value,
     pub board: Vec<Vec<String>>,
     pub turn: String,
@@ -2323,12 +2326,12 @@ pub struct Connect4Game {
     pub last_move: Option<Value>,
 }
 impl Connect4Game {
-    pub fn __xlate_placeholder() -> Self { Self { players: serde_json::Value::Null, board: Vec::new(), turn: String::new(), acted_col: None, phase: String::new(), mode: String::new(), difficulty: 0i64, last_move: None } }
+    pub fn __xlate_placeholder() -> Self { Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, board: Vec::new(), turn: String::new(), acted_col: None, phase: String::new(), mode: String::new(), difficulty: 0i64, last_move: None } }
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value, mode: String, difficulty: i64) -> Self {
-        let mut __this = Self { players: serde_json::Value::Null, board: Vec::new(), turn: String::new(), acted_col: None, phase: String::new(), mode: String::new(), difficulty: 0i64, last_move: None };
-        __this.channel_id = channel_id.clone();
-        __this.guild_id = guild_id.clone();
-        __this.host_id = host_id.clone();
+        let mut __this = Self { channel_id: None, guild_id: None, host_id: None, players: serde_json::Value::Null, board: Vec::new(), turn: String::new(), acted_col: None, phase: String::new(), mode: String::new(), difficulty: 0i64, last_move: None };
+        __this.channel_id = Some(channel_id);
+        __this.guild_id = Some(guild_id);
+        __this.host_id = Some(host_id);
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.board = new_board();
         __this.turn = RED.to_string();
@@ -2353,9 +2356,11 @@ pub fn board_panel(title: String, body: String) -> crate::core::game::hub::game_
 #[derive(Clone)]
 pub struct Connect4 {
     pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub games: Value,
 }
 impl Connect4 {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("Connect4".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }) } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateCog::new({ let mut __m = serde_json::Map::new(); __m.insert("qualified_name".to_string(), serde_json::Value::String("Connect4".to_string())); __m.insert("description".to_string(), serde_json::Value::String("".to_string())); __m.insert("commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![])); __m.insert("listeners".to_string(), serde_json::Value::Array(vec![])); serde_json::Value::Object(__m) }), bot: __XlateBot::placeholder(), games: serde_json::Value::Null } }
     pub fn new(bot: __XlateBot) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
@@ -2376,8 +2381,8 @@ impl Connect4 {
         }
         let mut red = (__get(&g.players, RED)).clone();
         let mut yellow = (__get(&g.players, YELLOW)).clone();
-        let mut state = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("difficulty").to_string(), serde_json::to_value(&(g.difficulty)).unwrap()), (("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![(("red").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &red, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(red) } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("yellow").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &yellow, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(yellow) } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect())).clone()), (("board").to_string(), serde_json::to_value(&(g.board.iter().map(|row| ((*row).iter().cloned().map(|cell| if cell.as_str() == RED { "R" } else { if cell.as_str() == YELLOW { "Y" } else { "." } })).collect::<Vec<_>>().join("")).collect::<Vec<_>>())).unwrap()), (("turn").to_string(), serde_json::to_value(&(if g.turn.as_str() == RED { serde_json::Value::String(("red").to_string()) } else { serde_json::Value::String(("yellow").to_string()) })).unwrap()), (("last_move").to_string(), serde_json::to_value(&(if (g.last_move).as_ref().is_some_and(|__x| __truthy(__x)) { g.last_move.into_iter().collect::<Vec<_>>() } else { () })).unwrap())].into_iter().collect());
-        crate::core::game::hub::game_restore::save_session(GAME_ID.to_string(), g.channel_id, g.guild_id, &(state));
+        let mut state = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("difficulty").to_string(), serde_json::to_value(&(g.difficulty)).unwrap()), (("host_id").to_string(), serde_json::to_value(&(g.host_id)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![(("red").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &red, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(red) } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("yellow").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &yellow, &{ let _ = (()); serde_json::Value::Null }) { crate::core::game::hub::game_restore::member_ref(yellow) } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect())).clone()), (("board").to_string(), serde_json::to_value(&(g.board.iter().map(|row| ((*row).iter().cloned().map(|cell| if cell.as_str() == RED { "R" } else { if cell.as_str() == YELLOW { "Y" } else { "." } })).collect::<Vec<_>>().join("")).collect::<Vec<_>>())).unwrap()), (("turn").to_string(), serde_json::to_value(&(if g.turn.as_str() == RED { serde_json::Value::String(("red").to_string()) } else { serde_json::Value::String(("yellow").to_string()) })).unwrap()), (("last_move").to_string(), serde_json::to_value(&(if (g.last_move).as_ref().is_some_and(|__x| __truthy(__x)) { serde_json::to_value(&({ let __v = ((g.last_move).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect());
+        crate::core::game::hub::game_restore::save_session(GAME_ID.to_string(), ((g.channel_id).unwrap()).as_i64().unwrap(), (g.guild_id).map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/connect4/cog.py:282:4)
     pub async fn restore_after_restart(&self) {

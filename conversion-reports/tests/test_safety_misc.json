@@ -3,7 +3,7 @@
   "from": "python",
   "to": "rust",
   "total": 1343,
-  "full": 1127,
+  "full": 1126,
   "partial": 142,
   "unsupported": [
     {
@@ -149,6 +149,12 @@
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"
+    },
+    {
+      "src": "tests/test_safety_misc.py:353:8",
+      "node": "Import",
+      "rule": "project-import",
+      "reason": "project import `core.game.giveaway.cog` has unresolved symbol(s): ManageView"
     },
     {
       "src": "tests/test_safety_misc.py:357:8",

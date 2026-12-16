@@ -3919,15 +3919,17 @@ impl NGGame {
 #[derive(Clone)]
 pub struct PlayPanel {
     pub __base: GamePanelView,
+    pub cog: NGWord,
+    pub game: NGGame,
     pub peek: __XlateButton,
 }
 impl PlayPanel {
-    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), peek: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: GamePanelView::__xlate_placeholder(), cog: NGWord::__xlate_placeholder(), game: NGGame::__xlate_placeholder(), peek: __XlateButton::new(2i64, None, false, None, None, None, None, None, None) } }
     pub fn new(cog: NGWord, game: NGGame, body: String) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.__base = GamePanelView::new(("NGワード スタート！").to_string(), body, Some((__xlate_value_binop("+", &(game.seconds).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(30)).unwrap())).as_f64().unwrap()), { None });
-        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/support/ngword/cog.py:96:8)
-        // UNIMPLEMENTED: assignment to discord UI .game attribute is unsupported (core/support/ngword/cog.py:96:8)
+        __this.cog = cog.clone();
+        __this.game = game.clone();
         __this.peek = { let __ui_1 = Some("みんなのNGワードを見る".to_string()); let __ui_2 = 1i64; __XlateButton::new(__ui_2, __ui_1, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/ngword/cog.py:98:8)
         __this.__base.add_row(vec![(__this.peek).into_item()]);

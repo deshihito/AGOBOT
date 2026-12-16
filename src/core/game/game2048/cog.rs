@@ -9,6 +9,8 @@
 //! （GamePanelView + MediaGallery）にした。方向ボタンは操作系なので従来
 //! どおりボタンで維持し、ロジック・記録は不変。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -900,7 +902,7 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 pub const GAME_ID: &str = "game2048";
 
 pub fn board_png(game: crate::core::game::game2048::game2048::Game2048) -> Vec<u8> {
-    let mut key = ("2048".to_string(), game.board.into_iter().map(|row| row.into_iter().collect::<Vec<_>>()).collect::<Vec<_>>());
+    let mut key = ("2048".to_string(), { let __v = ((game.board).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| { let __v = (row); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()).collect::<Vec<_>>());
     render_cached(key, || render_2048(game.board, 96, 10, 10))
 }
 

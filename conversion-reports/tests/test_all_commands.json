@@ -2,9 +2,9 @@
   "source": "tests/test_all_commands.py",
   "from": "python",
   "to": "rust",
-  "total": 1236,
-  "full": 1020,
-  "partial": 107,
+  "total": 1252,
+  "full": 1037,
+  "partial": 117,
   "unsupported": [
     {
       "src": "tests/test_all_commands.py:19:0",
@@ -127,40 +127,16 @@
       "reason": "class variable `maybe_single` has no determinable type"
     },
     {
-      "src": "tests/test_all_commands.py:161:4",
-      "node": "Function",
-      "rule": "py-class-data",
-      "reason": "method `_match` has unannotated parameter `row`"
-    },
-    {
-      "src": "tests/test_all_commands.py:165:15",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `setdefault` has no rule"
-    },
-    {
-      "src": "tests/test_all_commands.py:167:39",
+      "src": "tests/test_all_commands.py:162:19",
       "node": "Call",
-      "rule": "py-isinstance",
-      "reason": "isinstance target/class is not statically known"
+      "rule": null,
+      "reason": "unknown function `test` (no rule; not defined in this module)"
     },
     {
       "src": "tests/test_all_commands.py:169:19",
       "node": "MethodCall",
       "rule": null,
       "reason": "method `split` has no rule"
-    },
-    {
-      "src": "tests/test_all_commands.py:174:75",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `get` has no rule"
-    },
-    {
-      "src": "tests/test_all_commands.py:174:87",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `get` has no rule"
     },
     {
       "src": "tests/test_all_commands.py:176:20",
@@ -175,52 +151,10 @@
       "reason": "unknown function `dict` (no rule; not defined in this module)"
     },
     {
-      "src": "tests/test_all_commands.py:179:26",
-      "node": "DictLit",
-      "rule": "py-dict-unpack",
-      "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-    },
-    {
-      "src": "tests/test_all_commands.py:186:16",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `update` has no rule"
-    },
-    {
-      "src": "tests/test_all_commands.py:187:33",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `dict` (no rule; not defined in this module)"
-    },
-    {
       "src": "tests/test_all_commands.py:190:16",
       "node": "MethodCall",
       "rule": null,
       "reason": "method `remove` has no rule"
-    },
-    {
-      "src": "tests/test_all_commands.py:191:33",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `dict` (no rule; not defined in this module)"
-    },
-    {
-      "src": "tests/test_all_commands.py:194:22",
-      "node": "Call",
-      "rule": "py-builtin-sorted",
-      "reason": "sorted() key function cannot be proven callable over the element type"
-    },
-    {
-      "src": "tests/test_all_commands.py:196:22",
-      "node": "Slice",
-      "rule": "py-slice",
-      "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-    },
-    {
-      "src": "tests/test_all_commands.py:197:16",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `dict` (no rule; not defined in this module)"
     },
     {
       "src": "tests/test_all_commands.py:210:4",
@@ -741,6 +675,18 @@
       "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
     },
     {
+      "src": "tests/test_all_commands.py:53:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `SLASH_ARGUMENTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "tests/test_all_commands.py:62:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `PREFIX_ARGUMENTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
       "src": "tests/test_all_commands.py:73:0",
       "node": "AnnAssign",
       "rule": "module-data-static",
@@ -801,10 +747,28 @@
       "reason": "return type of `single` inferred as `FakeQuery`"
     },
     {
+      "src": "tests/test_all_commands.py:161:4",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `_match` inferred from same-module call sites/defaults: row: Value"
+    },
+    {
+      "src": "tests/test_all_commands.py:161:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `_match` inferred as `bool`"
+    },
+    {
       "src": "tests/test_all_commands.py:164:4",
       "node": "Function",
       "rule": "return-type-inference",
       "reason": "return type of `execute` inferred as `FakeResponse`"
+    },
+    {
+      "src": "tests/test_all_commands.py:165:15",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
     },
     {
       "src": "tests/test_all_commands.py:170:12",
@@ -835,6 +799,12 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "tests/test_all_commands.py:186:16",
+      "node": "Call",
+      "rule": "py-dict-method",
+      "reason": "dict mutation on a Value receiver is not aliased"
     },
     {
       "src": "tests/test_all_commands.py:187:32",

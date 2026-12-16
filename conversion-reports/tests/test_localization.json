@@ -2,10 +2,16 @@
   "source": "tests/test_localization.py",
   "from": "python",
   "to": "rust",
-  "total": 225,
-  "full": 203,
+  "total": 218,
+  "full": 195,
   "partial": 9,
   "unsupported": [
+    {
+      "src": "tests/test_localization.py:20:12",
+      "node": "Call",
+      "rule": "py-stdlib-unittest",
+      "reason": "argument type cannot be proven for assertion comparison"
+    },
     {
       "src": "tests/test_localization.py:25:8",
       "node": "Call",

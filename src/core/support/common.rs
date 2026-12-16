@@ -3655,7 +3655,10 @@ pub const ROLE_PANEL_MAX_ROLES: i64 = 25;
 
 pub const BINJOU_DEFAULTS: &[(&str, bool)] = &[("thinking", true), ("thumbsup", true)];
 
-pub const AUTH_DEFAULT_QUESTIONS: &[&[(&str, &str)]] = &[&[("label", "あだ名はなんですか？(20文字以内)"), ("placeholder", "20文字以内で入力"), ("max_length", 20), ("style", "short"), ("required", true)]];
+pub fn __data_AUTH_DEFAULT_QUESTIONS() -> &'static Vec<Value> {
+    static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| vec![serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&("あだ名はなんですか？(20文字以内)")).unwrap()), (("placeholder").to_string(), serde_json::to_value(&("20文字以内で入力")).unwrap()), (("max_length").to_string(), serde_json::to_value(&(20)).unwrap()), (("style").to_string(), serde_json::to_value(&("short")).unwrap()), (("required").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())])
+}
 
 // UNIMPLEMENTED: function `_support_int` has unannotated parameter(s): value (core/support/common.py:293:0)
 
@@ -3702,7 +3705,7 @@ pub fn get_auth_settings(store: crate::core::support::guild_settings::GuildSetti
     let mut raw_questions = (__get(&raw, "questions")).clone();
     let mut questions: Vec<Value> = Vec::new();
     if __xlate_value_compare("is", &raw_questions, &{ let _ = (()); serde_json::Value::Null }) {
-        questions = normalize_auth_questions(&(serde_json::to_value(&(AUTH_DEFAULT_QUESTIONS)).unwrap()));
+        questions = normalize_auth_questions(&(serde_json::to_value(&(__data_AUTH_DEFAULT_QUESTIONS())).unwrap()));
     } else {
         questions = normalize_auth_questions(&(raw_questions));
     }

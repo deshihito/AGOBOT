@@ -2,9 +2,9 @@
   "source": "core/game/gambling/gambling.py",
   "from": "python",
   "to": "rust",
-  "total": 591,
+  "total": 592,
   "full": 570,
-  "partial": 20,
+  "partial": 21,
   "unsupported": [
     {
       "src": "core/game/gambling/gambling.py:294:0",
@@ -67,6 +67,12 @@
       "node": "AnnAssign",
       "rule": "module-data-static",
       "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/game/gambling/gambling.py:70:0",
+      "node": "AnnAssign",
+      "rule": "module-data-static",
+      "reason": "module-level data `SLOT_BASE_MULTIPLIERS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     },
     {
       "src": "core/game/gambling/gambling.py:184:4",

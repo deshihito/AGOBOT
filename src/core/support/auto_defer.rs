@@ -117,7 +117,10 @@ pub const __all__: &[&str] = &["AUTO_DEFER_DELAY_SECONDS", "auto_defer_exempt", 
 
 pub const AUTO_DEFER_DELAY_SECONDS: f64 = 1.25;
 
-pub const _installed: bool = false;
+pub fn __global__installed() -> &'static std::sync::Mutex<bool> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<bool>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(false))
+}
 
 // UNIMPLEMENTED: function `auto_defer_exempt` has unannotated parameter(s): func (core/support/auto_defer.py:62:0)
 
@@ -134,12 +137,12 @@ pub const _installed: bool = false;
 // UNIMPLEMENTED: function `_modal_scheduled_task_with_auto_defer` has unannotated parameter(s): self, interaction, components, namespace (core/support/auto_defer.py:138:0)
 
 pub fn install_auto_defer() -> bool {
-    if _installed {
+    if __global__installed().lock().unwrap().clone() {
         return false;
     }
     BaseView._scheduled_task = _scheduled_task_with_auto_defer;
     Modal._scheduled_task = _modal_scheduled_task_with_auto_defer;
-    let mut _installed = true;
+    *__global__installed().lock().unwrap() = true;
     __data_logger().info("auto_defer: ウォッチドッグを有効化しました (delay=%.2fs)", AUTO_DEFER_DELAY_SECONDS);
     true
 }

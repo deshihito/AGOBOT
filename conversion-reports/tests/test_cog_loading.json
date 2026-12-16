@@ -2,8 +2,8 @@
   "source": "tests/test_cog_loading.py",
   "from": "python",
   "to": "rust",
-  "total": 183,
-  "full": 143,
+  "total": 181,
+  "full": 142,
   "partial": 23,
   "unsupported": [
     {
@@ -35,12 +35,6 @@
       "node": "MethodCall",
       "rule": "py-discord-cog",
       "reason": "discord transport method .load_extension() is unsupported"
-    },
-    {
-      "src": "tests/test_cog_loading.py:57:43",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `type` (no rule; not defined in this module)"
     },
     {
       "src": "tests/test_cog_loading.py:57:20",

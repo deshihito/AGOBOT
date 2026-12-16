@@ -1723,7 +1723,7 @@ pub fn next_poll_delay(handled: i64, previous: f64) -> f64 {
     if handled > 0 {
         return POLL_BUSY_SECONDS;
     }
-    (POLL_SECONDS).min((POLL_BUSY_SECONDS).max(previous * 2.0))
+    f64::min(((POLL_SECONDS) as f64), ((f64::max(((POLL_BUSY_SECONDS) as f64), ((previous * 2.0) as f64))) as f64))
 }
 
 // UNIMPLEMENTED: class AdaptiveEconomyLoop: field `_before` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:876:0)

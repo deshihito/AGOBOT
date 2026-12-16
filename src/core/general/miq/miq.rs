@@ -3014,11 +3014,11 @@ pub fn _miq_display_text(text: Option<String>) -> String {
     if !((text).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return "".to_string();
     }
-    let mut out = vec![];
+    let mut out: Vec<String> = Vec::new();
     for ch in text.clone().unwrap().chars().map(|__c| __c.to_string()) {
         let mut o = __xlate_ord(&ch);
         if (o < 32 || o == 127) {
-            out.push(" ".to_string());
+            out.push((" ").to_string());
         } else {
             out.push(ch.clone());
         }
@@ -3076,16 +3076,16 @@ pub fn _miq_clean_text(mut text: Option<String>) -> String {
         }
     }
     let mut out: Vec<String> = Vec::<String>::new();
-    for ch in text.into_iter() {
+    for ch in (text).as_ref().expect("NoneType is not iterable").chars().map(|__c| __c.to_string()) {
         let mut o = __xlate_ord(&ch);
-        if ch == "\n" {
-            out.push(ch);
-        } else if (ch == "\t" || o < 32) {
+        if ch.as_str() == "\n" {
+            out.push(ch.clone());
+        } else if (ch.as_str() == "\t" || o < 32) {
             out.push((" ").to_string());
         } else if { let __in_lhs = o; let __in_t = (8203, 65279); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
             continue;
         } else {
-            out.push(ch);
+            out.push(ch.clone());
         }
     }
     let mut cleaned = __XlatePattern::new(&"\\n{3,}").sub(&"\n\n", &out.join("")).trim().to_string();
@@ -3178,7 +3178,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
         let mut md = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
         for x in 0..H {
             let mut t = __truediv((x as f64), (H - 1 as f64));
-            let mut a = if t <= 0.32 { 255 } else { ((255.0 * __pypow_f64((0.0).max(1.0 - __truediv(t - 0.32, 0.68)), 1.15)) as i64) };
+            let mut a = if t <= 0.32 { 255 } else { ((255.0 * __pypow_f64(f64::max(((0.0) as f64), ((1.0 - __truediv(t - 0.32, 0.68)) as f64)), 1.15)) as i64) };
             let mut px = if flip { H - 1 - x } else { x };
             (md).line(&vec![((px), (0)), ((px), (H))], __XlatePilColor::Int(a));
         }
