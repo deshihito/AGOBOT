@@ -1863,7 +1863,7 @@ impl CodenamesGame {
         if (!(!(word).is_empty()) || !(!(word.trim().to_string()).is_empty())) {
             __xlate_raise("ValueError", format!("{}", "ヒントの単語を入力してください"));
         }
-        if { let __v = ((self.words).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|w| __xlate_value_compare("==", &serde_json::to_value(&(word.trim().to_string())).unwrap(), &w)) {
+        if { let __v = &((self.words).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|w| __xlate_value_compare("==", &serde_json::to_value(&(word.trim().to_string())).unwrap(), &w)) {
             __xlate_raise("ValueError", format!("{}", "盤面にある単語そのものはヒントにできません"));
         }
         if (count < 0 || count > 9) {

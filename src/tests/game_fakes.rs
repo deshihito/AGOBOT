@@ -1189,7 +1189,7 @@ fn __xlate_combinations<T: Clone>(__pop: &[T], __r: i64) -> Vec<Vec<T>> {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1330,7 +1330,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1375,7 +1375,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -1445,7 +1445,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -1511,7 +1511,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -4329,7 +4329,7 @@ impl FakeMessage {
         __this.id = Some(serde_json::to_value(&(__data__ids().next_val())).unwrap());
         __this.channel = Some(channel);
         __this.content = Some(content);
-        __this.embeds = Some(serde_json::to_value(&(({ let __v = ({ let __v = (embeds).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()).iter().cloned().chain((if __truthy(&(embed)) { vec![embed] } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } }).iter().cloned()).collect::<Vec<_>>())).unwrap());
+        __this.embeds = Some(serde_json::to_value(&(({ let __v = &({ let __v = (embeds).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()).iter().cloned().chain((if __truthy(&(embed)) { vec![embed] } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } }).iter().cloned()).collect::<Vec<_>>())).unwrap());
         __this.view = Some(view);
         __this.deleted = false;
         __this.edits = Vec::<HashMap<String, Value>>::new();
@@ -4340,8 +4340,8 @@ impl FakeMessage {
     }
     pub fn text(&mut self) -> String {
         let mut parts = vec![{ let __v = (self.content).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }];
-        for e in { let __v = ((self.embeds).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-            parts += (vec![{ let __v = (e.get("title").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }, { let __v = (e.get("description").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }]).iter().cloned().chain(({ let __v = (e.get("fields").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|f| format!("{} {}", __str_of(&f.get("name").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&f.get("value").cloned().unwrap_or(serde_json::Value::Null)))).collect::<Vec<_>>()).iter().cloned()).collect::<Vec<_>>();
+        for e in { let __v = &((self.embeds).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            parts += (vec![{ let __v = (e.get("title").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }, { let __v = (e.get("description").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }]).iter().cloned().chain(({ let __v = &(e.get("fields").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|f| format!("{} {}", __str_of(&f.get("name").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&f.get("value").cloned().unwrap_or(serde_json::Value::Null)))).collect::<Vec<_>>()).iter().cloned()).collect::<Vec<_>>();
         }
         parts.extend(_view_texts(self.view));
         (parts.iter().cloned().filter(|p| __truthy(&(p))).map(|p| p)).collect::<Vec<_>>().join(" ")
@@ -4468,7 +4468,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeMember {
     pub id: Option<Value>,
     pub mention: String,
@@ -4505,7 +4505,7 @@ impl FakeMember {
         // UNIMPLEMENTED: augmented assignment to dynamically typed field `roles` is unsupported (tests/game_fakes.py:141:8)
     }
     pub async fn remove_roles(&mut self, roles: Vec<Value>, kwargs: HashMap<String, Value>) {
-        self.roles = Some(serde_json::to_value(&(({ let __v = ((self.roles).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| __xlate_value_compare("not-in", &r, &serde_json::to_value(&(roles)).unwrap())).map(|r| r).collect::<Vec<_>>()))).unwrap());
+        self.roles = Some(serde_json::to_value(&(({ let __v = &((self.roles).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| __xlate_value_compare("not-in", &r, &serde_json::to_value(&(roles)).unwrap())).map(|r| r).collect::<Vec<_>>()))).unwrap());
     }
     pub fn __eq__<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `__eq__` has unannotated parameter `other`")
@@ -4658,7 +4658,7 @@ impl FakeChatMessage {
         __this.channel = Some(channel);
         __this.guild = Some(channel.get("guild").cloned().unwrap_or(serde_json::Value::Null));
         __this.content = content;
-        __this.mentions = Some(serde_json::to_value(&(({ let __v = (mentions); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
+        __this.mentions = Some(serde_json::to_value(&(({ let __v = &(mentions); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this.deleted = false;
         __this
     }

@@ -5415,7 +5415,7 @@ impl FakeAuthor {
         __this.mention = format!("<@{}>", user_id);
         __this.display_name = "テスト".to_string();
         __this.name = "test".to_string();
-        __this.roles = Some(serde_json::to_value(&(({ let __v = (roles); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
+        __this.roles = Some(serde_json::to_value(&(({ let __v = &(roles); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this.guild_permissions = __XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(admin)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(false)).unwrap())]);
         __this.add_roles = __XlateMock::new("AsyncMock");
         __this
@@ -5555,7 +5555,7 @@ impl CustomReplyExtTest {
         let mut message = FakeMessage::new(serde_json::to_value(&("参加")).unwrap(), serde_json::to_value(&(author)).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
         (crate::core::support::server_assist::features::customreplies::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (author.add_roles).assert_awaited_once();
-        __xlate_assert_in(__XlatePyVal::Int(((555)) as i128), __XlatePyVal::List(({ let __v = ((author.roles).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|role| role.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()).iter().map(|__pyv_1| __xlate_py_from_json((__pyv_1))).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Int(((555)) as i128), __XlatePyVal::List(({ let __v = &((author.roles).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|role| role.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()).iter().map(|__pyv_1| __xlate_py_from_json((__pyv_1))).collect()), self.__base.long_message, None);
         (message.reply).assert_awaited_once();
     }
     pub async fn test_role_not_granted_twice(&mut self) {

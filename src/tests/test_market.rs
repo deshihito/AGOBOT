@@ -114,6 +114,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+    }
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker { raw() }
@@ -1597,6 +1609,26 @@ impl std::ops::Sub<&__XlateDatetime> for &__XlateDatetime {
 impl std::fmt::Display for __XlateDatetime {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.isoformat().replace('T', " "))
+    }
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
     }
 }
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
@@ -6371,7 +6403,7 @@ impl TradeTest {
             }
         }
         let mut state = store.snapshot();
-        let mut total_tokens = (state).get("pool_token").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool_token"))).clone() + (state).get("balances").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balances"))).clone().as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().sum::<i64>();
+        let mut total_tokens = (state).get("pool_token").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool_token"))).clone() + (state).get("balances").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balances"))).clone().as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|__x| __xlate_val_to_i64(&__x)).sum::<i64>();
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_binop("+", __xlate_py_binop("+", __xlate_py_subscript(__xlate_py_from_json(&(state)), __XlatePyVal::Str(("pool_aga").to_string())), __xlate_py_subscript(__xlate_py_from_json(&(state)), __XlatePyVal::Str(("burned_aga").to_string()))), __XlatePyVal::Int(((user_aga)) as i128)), __xlate_py_binop("+", __XlatePyVal::Int(((crate::core::general::market::market::POOL_SEED_AGA)) as i128), __XlatePyVal::Int(((100000)) as i128)), self.__base.long_message, None);
         __td_15.exit();

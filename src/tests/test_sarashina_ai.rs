@@ -5901,7 +5901,7 @@ impl FakeHttp {
     pub fn __xlate_placeholder() -> Self { Self { responses: None, requests: Vec::new() } }
     pub fn new(responses: Value) -> Self {
         let mut __this = Self { responses: None, requests: Vec::new() };
-        __this.responses = Some(serde_json::to_value(&(({ let __v = (responses); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
+        __this.responses = Some(serde_json::to_value(&(({ let __v = &(responses); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this.requests = Vec::<serde_json::Value>::new();
         __this
     }
@@ -5921,7 +5921,7 @@ impl FakeHttp {
 
 pub fn form_fields(form: &Value) -> Value {
     let mut out = serde_json::Value::Object(vec![].into_iter().collect());
-    for __row_0 in { let __v = (form.get("_fields").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for __row_0 in { let __v = &(form.get("_fields").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let (headers, _meta, value) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(2).cloned().unwrap_or(serde_json::Value::Null));
         let mut name = (headers).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone();
         if __xlate_value_compare("in", &serde_json::to_value(&("filename")).unwrap(), &headers) {

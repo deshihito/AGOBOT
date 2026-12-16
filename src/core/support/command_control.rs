@@ -1662,7 +1662,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
     }
     let mut actions: Vec<String> = Vec::<String>::new();
     let mut seen: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
-    for item in { let __v = ({ let __v = (__get(&raw, "actions")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for item in { let __v = &({ let __v = (__get(&raw, "actions")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if ((item.is_string()) && !(item.as_str().unwrap().to_string()).is_empty() && !__data_SELF_ACTION_IDS().contains(&item.as_str().unwrap().to_string()) && !seen.contains(&item.as_str().unwrap().to_string())) {
             { seen.insert(item.as_str().unwrap().to_string()); };
             actions.push(item.as_str().unwrap().to_string().clone());

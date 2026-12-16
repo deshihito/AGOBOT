@@ -2739,7 +2739,7 @@ impl KVStore {
         while (__truthy(&(self._pending)) && self.remote_enabled()) {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             delay = f64::min(((delay * 2.0) as f64), ((self.max_retry_delay) as f64));
-            for key in { let __v = (self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
+            for key in { let __v = &(self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
                 if !(self.remote_enabled()) {
                     return;
                 }
@@ -2756,7 +2756,7 @@ impl KVStore {
         if !(self.remote_enabled()) {
             return false;
         }
-        let mut tasks = { let __v = (self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().map(|key| self._spawn(Some(self._write_key(__str_of(&((*key))))))).collect::<Vec<_>>();
+        let mut tasks = { let __v = &(self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().map(|key| self._spawn(Some(self._write_key(__str_of(&((*key))))))).collect::<Vec<_>>();
         let (mut done, mut pending) = (todo!("UNIMPLEMENTED: `asyncio.wait()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         if pending {
             return false;

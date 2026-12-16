@@ -1029,6 +1029,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+    }
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker { raw() }
@@ -1924,6 +1936,26 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+    }
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -6971,7 +7003,7 @@ impl DaifugoFlowTest {
         __xlate_assert_eq(__XlatePyVal::List((self.channel.texts().iter().filter(|t| (__data_EMOJI().search(&(**t))).as_ref().is_some_and(|__x| true)).map(|t| ((*t)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_54| __XlatePyVal::Str((__pyv_54).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_three_humans_play_by_menu(&mut self) {
-        let mut before = __get_or(&crate::core::game::hub::party_ranking::shared().memory, (66, "daifugo".to_string()), serde_json::Value::Object(vec![].into_iter().collect())).as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().sum::<i64>();
+        let mut before = __get_or(&crate::core::game::hub::party_ranking::shared().memory, (66, "daifugo".to_string()), serde_json::Value::Object(vec![].into_iter().collect())).as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|__x| __xlate_val_to_i64(&__x)).sum::<i64>();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_daifugo_flow.py:130:8)
         let mut texts = self.channel.texts();
         __xlate_assert_in(__XlatePyVal::Str(("大富豪 終了").to_string()), __xlate_py_subscript(__XlatePyVal::List((texts).iter().map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);

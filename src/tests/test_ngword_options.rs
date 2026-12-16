@@ -8301,11 +8301,11 @@ impl HubOptionsTest {
         let mut message = FakeMessage::new(serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }, view);
         let mut time_select = view.clone().get_children().iter().cloned().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut mode_select = view.clone().get_children().iter().cloned().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        (press(view, "recruit", FakeInteraction::new(host, serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+        (press(view, "recruit", FakeInteraction::new(serde_json::to_value(&(host)).unwrap(), serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         __xlate_assert_eq(__xlate_py_from_json(&(seen)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("minutes").to_string()), __XlatePyVal::Int(((3)) as i128)), (__XlatePyVal::Str(("mode").to_string()), __XlatePyVal::Str(("word").to_string()))]), self.__base.long_message, None);
-        (choose(time_select, "10", FakeInteraction::new(host, serde_json::to_value(&(channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
-        (choose(mode_select, "char", FakeInteraction::new(host, serde_json::to_value(&(channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
-        (press(view, "recruit", FakeInteraction::new(host, serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+        (choose(time_select, "10", FakeInteraction::new(serde_json::to_value(&(host)).unwrap(), serde_json::to_value(&(channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
+        (choose(mode_select, "char", FakeInteraction::new(serde_json::to_value(&(host)).unwrap(), serde_json::to_value(&(channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null }))).await;
+        (press(view, "recruit", FakeInteraction::new(serde_json::to_value(&(host)).unwrap(), serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         __xlate_assert_eq(__xlate_py_from_json(&(seen)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("minutes").to_string()), __XlatePyVal::Int(((10)) as i128)), (__XlatePyVal::Str(("mode").to_string()), __XlatePyVal::Str(("char").to_string()))]), self.__base.long_message, None);
     }
     pub fn test_other_games_have_no_ng_selects(&mut self) {

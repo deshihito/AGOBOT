@@ -3518,7 +3518,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
         }
     }
     let mut fields: Vec<Value> = Vec::new();
-    for item in { let __v = (if ({ let __v = &(__get(&raw, "fields")); (__v.is_array()) }) { (__get(&raw, "fields")).clone() } else { serde_json::Value::Array(vec![]) }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for item in { let __v = &(if ({ let __v = &(__get(&raw, "fields")); (__v.is_array()) }) { (__get(&raw, "fields")).clone() } else { serde_json::Value::Array(vec![]) }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if !((item.is_object())) {
             continue;
         }
@@ -3596,7 +3596,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
     if __truthy(&(__get(&spec, "thumbnail_url"))) {
         embed.set_thumbnail(__str_of(&(spec).get("thumbnail_url").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "thumbnail_url"))).clone()));
     }
-    for field in { let __v = ({ let __v = (__get(&spec, "fields")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for field in { let __v = &({ let __v = (__get(&spec, "fields")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         embed.add_field(__str_of(&(field).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), __str_of(&(field).get("value").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "value"))).clone()), __truthy(&(__get(&field, "inline"))));
     }
     if ((embed).len() as i64) > 6000 {

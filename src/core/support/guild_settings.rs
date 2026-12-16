@@ -1561,7 +1561,7 @@ pub const MAX_CUSTOM_FEEDS: i64 = 3;
 pub fn news_settings(guild_id: i64) -> Value {
     let mut raw = get_store().get(guild_id, NEWS_SECTION.to_string());
     let mut result = serde_json::to_value(&(__data_NEWS_DEFAULTS())).unwrap_or(serde_json::Value::Null);
-    result["feeds"] = serde_json::to_value(&({ let __v = ((__data_NEWS_DEFAULTS()).get("feeds").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "feeds"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap();
+    result["feeds"] = serde_json::to_value(&({ let __v = &((__data_NEWS_DEFAULTS()).get("feeds").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "feeds"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap();
     result["seen"] = serde_json::Value::Array(vec![]);
     result["custom_feeds"] = serde_json::Value::Array(vec![]);
     result["custom_seen"] = serde_json::Value::Array(vec![]);

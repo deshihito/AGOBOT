@@ -4191,7 +4191,7 @@ impl ShiritoriGame {
         __this
     }
     pub fn alive(&mut self) -> Vec<Value> {
-        { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|uid| __xlate_value_compare("not-in", &uid, &serde_json::to_value(&(self.out)).unwrap())).map(|uid| uid).collect::<Vec<_>>()
+        { let __v = &(self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|uid| __xlate_value_compare("not-in", &uid, &serde_json::to_value(&(self.out)).unwrap())).map(|uid| uid).collect::<Vec<_>>()
     }
     pub fn next_player(&mut self) -> Option<Value> {
         let mut alive = self.alive();

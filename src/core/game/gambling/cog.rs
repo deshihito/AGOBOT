@@ -1743,7 +1743,7 @@ impl __XlateSelectOption {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1884,7 +1884,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1929,7 +1929,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -1999,7 +1999,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -2065,7 +2065,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -3318,7 +3318,7 @@ pub fn _duel_embed(cog: GamblingCog, user_id: i64, result: Option<String>, balan
             let mut hand = __get_or(&(own.clone().unwrap()).get("hands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hands"))).clone(), (uid).as_str().unwrap_or(""), serde_json::Value::Array(vec![]));
             let mut total = __get_or(&(own.clone().unwrap()).get("totals").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "totals"))).clone(), (uid).as_str().unwrap_or(""), serde_json::to_value(&(0)).unwrap());
             let mut stood = if __xlate_value_compare("in", &uid, &(own.clone().unwrap()).get("stood").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "stood"))).clone()) { "（スタンド）" } else { "" };
-            lines.push(format!("<@{}>: {} = **{}**{}", __str_of(&uid), { let __kf = |__xlate_elem: Value| __str_of(&__xlate_elem); { let __v = (hand); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|__x| __kf(__x)).collect::<Vec<_>>() }.join(" "), __str_of(&total), stood));
+            lines.push(format!("<@{}>: {} = **{}**{}", __str_of(&uid), { let __kf = |__xlate_elem: Value| __str_of(&__xlate_elem); { let __v = &(hand); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|__x| __kf(__x)).collect::<Vec<_>>() }.join(" "), __str_of(&total), stood));
         }
         lines.push("21に近い方が勝ちです。バーストすると負けです。".to_string());
     }

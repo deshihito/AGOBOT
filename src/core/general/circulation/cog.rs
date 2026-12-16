@@ -2889,7 +2889,7 @@ pub fn lottery_panel_content(cog: CirculationCog, user_id: i64) -> (crate::core:
     if last.is_some() {
         let mut rows: Vec<PanelRow> = Vec::new();
         if __truthy(&((last.clone().unwrap()).get("winners").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winners"))).clone())) {
-            for w in { let __v = ((last.clone().unwrap()).get("winners").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winners"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            for w in { let __v = &((last.clone().unwrap()).get("winners").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winners"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 rows.push(PanelRow::new(cached_display_name(cog.bot, (w).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone(), ()), format!("{} AGO", __xlate_pyformat_value(&(w).get("prize").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "prize"))).clone(), ",")), format!("{} 枚", __str_of(&(w).get("tickets").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tickets"))).clone())), { None }));
             }
         } else {
@@ -2921,13 +2921,13 @@ pub fn _lottery_embed(cog: CirculationCog, user_id: i64, image: bool) -> __Xlate
     for __row_0 in sections {
         let (section_title, rows) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
         if __xlate_value_compare("is", &section_title, &{ let _ = (()); serde_json::Value::Null }) {
-            for row in { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            for row in { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 embed.add_field(__str_of(&row.get("label").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&row.get("value").cloned().unwrap_or(serde_json::Value::Null)), true);
             }
             continue;
         }
         let mut lines = vec![];
-        for row in { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for row in { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             if __truthy(&(row.get("value").cloned().unwrap_or(serde_json::Value::Null))) {
                 lines.push(format!("・{} — **{}**（{}）", __str_of(&row.get("label").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&row.get("value").cloned().unwrap_or(serde_json::Value::Null)), row.get("sub").cloned().unwrap_or(serde_json::Value::Null).replace(" ", "")));
             } else if row.get("label").cloned().unwrap_or(serde_json::Value::Null).startswith("国庫") {

@@ -1024,6 +1024,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+    }
+}
 struct __XlateMt19937 { mt: [u32; 624], index: usize }
 impl __XlateMt19937 {
     fn from_seed_words(key: &[u32]) -> Self {
@@ -1835,6 +1847,26 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
     };
     __xlate_pad_spec(__body, &__sp, false)
 }
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -1890,7 +1922,7 @@ impl LoveLetterGame {
     pub fn __xlate_placeholder() -> Self { Self { players: None, rng: __XlateRandom::new_seeded(0), tokens: None, round_no: 0i64, game_winner: None, last_round_winners: Vec::new(), burn: serde_json::Value::Null, removed: Vec::new(), deck: Vec::new(), hands: None, discards: None, alive: None, protected: std::collections::HashSet::new(), turn_index: None, round_over: false, round_winners: Vec::new(), drawn: serde_json::Value::Null } }
     pub fn new(player_ids: Value, rng: __XlateRandom) -> Self {
         let mut __this = Self { players: None, rng: __XlateRandom::new_seeded(0), tokens: None, round_no: 0i64, game_winner: None, last_round_winners: Vec::new(), burn: serde_json::Value::Null, removed: Vec::new(), deck: Vec::new(), hands: None, discards: None, alive: None, protected: std::collections::HashSet::new(), turn_index: None, round_over: false, round_winners: Vec::new(), drawn: serde_json::Value::Null };
-        let mut ids = { let __v = (player_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+        let mut ids = { let __v = &(player_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         if !({ let __cmp_0 = ((ids).len() as i64); (2 <= __cmp_0) && (__cmp_0 <= 4) }) {
             __xlate_raise("ValueError", format!("{}", "2〜4人です"));
         }
@@ -1912,9 +1944,9 @@ impl LoveLetterGame {
             self.removed = (0..3).collect::<Vec<i64>>().iter().map(|_| deck.pop().unwrap()).collect::<Vec<_>>();
         }
         self.deck = deck;
-        self.hands = Some(serde_json::to_value(&(({ let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| (pid, self.deck.pop().unwrap())).collect::<std::collections::HashMap<_, _>>()))).unwrap());
-        self.discards = Some(serde_json::to_value(&(({ let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| (pid, vec![])).collect::<std::collections::HashMap<_, _>>()))).unwrap());
-        self.alive = Some(serde_json::to_value(&(({ let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
+        self.hands = Some(serde_json::to_value(&(({ let __v = &((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| (pid, self.deck.pop().unwrap())).collect::<std::collections::HashMap<_, _>>()))).unwrap());
+        self.discards = Some(serde_json::to_value(&(({ let __v = &((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| (pid, vec![])).collect::<std::collections::HashMap<_, _>>()))).unwrap());
+        self.alive = Some(serde_json::to_value(&(({ let __v = &((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         self.protected = std::collections::HashSet::new();
         let mut starter: Value = serde_json::Value::Null;
         if (first || !(!(self.last_round_winners).is_empty())) {
@@ -1958,7 +1990,7 @@ impl LoveLetterGame {
             return Vec::<serde_json::Value>::new();
         }
         let mut me = self.current();
-        let mut targets = { let __v = ((self.alive).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| (__xlate_value_compare("!=", &pid, &(me).unwrap_or(serde_json::Value::Null)) && !self.protected.contains(&pid))).map(|pid| pid).collect::<Vec<_>>();
+        let mut targets = { let __v = &((self.alive).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| (__xlate_value_compare("!=", &pid, &(me).unwrap_or(serde_json::Value::Null)) && !self.protected.contains(&pid))).map(|pid| pid).collect::<Vec<_>>();
         if __data_SELF_TARGET_OK().contains(&rank) {
             targets.push((me.clone()).unwrap());
         }
@@ -1976,10 +2008,10 @@ impl LoveLetterGame {
             return;
         }
         if !(!(self.deck).is_empty()) {
-            let mut best = { let __v = ((self.alive).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| ((self.hands).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone()).reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
-            let mut cands = { let __v = ((self.alive).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| __xlate_value_compare("==", &((self.hands).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone(), &best)).map(|pid| pid).collect::<Vec<_>>();
+            let mut best = { let __v = &((self.alive).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| ((self.hands).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone()).reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
+            let mut cands = { let __v = &((self.alive).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| __xlate_value_compare("==", &((self.hands).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone(), &best)).map(|pid| pid).collect::<Vec<_>>();
             if ((cands).len() as i64) > 1 {
-                let mut sums = cands.iter().map(|pid| (((*pid)).clone(), { let __v = (((self.discards).as_ref().expect("NoneType is not subscriptable")).get(((*pid)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (*pid)))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.sum::<i64>())).collect::<std::collections::HashMap<_, _>>();
+                let mut sums = cands.iter().map(|pid| (((*pid)).clone(), { let __v = &(((self.discards).as_ref().expect("NoneType is not subscriptable")).get(((*pid)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (*pid)))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|__x| __xlate_val_to_i64(&__x)).sum::<i64>())).collect::<std::collections::HashMap<_, _>>();
                 let mut top = max(sums.values());
                 cands = cands.iter().filter(|pid| sums[(**pid)] == top).map(|pid| ((*pid)).clone()).collect::<Vec<_>>();
             }
@@ -2005,12 +2037,12 @@ impl LoveLetterGame {
         }
         event["round_winners"] = serde_json::to_value(&(winners.iter().cloned().collect::<Vec<_>>())).unwrap();
         let mut target = TARGET_TOKENS.iter().find(|(__k, _)| *__k == __len((self.players).as_ref().expect("object of type 'NoneType' has no len()"))).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))));
-        let mut reached = { let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| __xlate_value_compare(">=", &((self.tokens).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone(), &serde_json::to_value(&(target)).unwrap())).map(|pid| pid).collect::<Vec<_>>();
+        let mut reached = { let __v = &((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| __xlate_value_compare(">=", &((self.tokens).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone(), &serde_json::to_value(&(target)).unwrap())).map(|pid| pid).collect::<Vec<_>>();
         if !(reached).is_empty() {
             self.game_winner = Some(({ let __kf = |__xlate_elem: Value| { let pid = __xlate_elem; ((self.tokens).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone() }; reached.iter().cloned().map(|__x| (__kf(__x.clone()), __x)).reduce(|__a, __b| if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).map(|__p| __p.1).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) }));
         } else if self.round_no >= MAX_ROUNDS {
             let mut best = (self.tokens).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
-            let mut cands = { let __v = ((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| __xlate_value_compare("==", &((self.tokens).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone(), &best)).map(|pid| pid).collect::<Vec<_>>();
+            let mut cands = { let __v = &((self.players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|pid| __xlate_value_compare("==", &((self.tokens).as_ref().expect("NoneType is not subscriptable")).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone(), &best)).map(|pid| pid).collect::<Vec<_>>();
             self.game_winner = Some(if ((cands).len() as i64) == 1 { __xlate_index(&(cands), 0 as i64) } else { __xlate_index(&(self.last_round_winners), 0 as i64) });
         }
     }

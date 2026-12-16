@@ -2056,7 +2056,7 @@ impl __XlateSelectOption {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -2197,7 +2197,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -2242,7 +2242,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -2312,7 +2312,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -2378,7 +2378,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -6147,7 +6147,7 @@ pub fn classify_message(enabled: bool, target_channel_id: &Value, channel_id: &V
 }
 
 pub fn prune_reply_times(reply_times: &Value, now: f64, window: f64) -> Vec<f64> {
-    { let __src: Vec<Value> = ({ let __v = ({ let __v = (reply_times).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|t| now - __xlate_val_to_f64(&t) < window).map(|t| t).collect::<Vec<_>>()); __src.into_iter().map(|__x| (__x).as_f64().unwrap()).collect::<Vec<f64>>() }
+    { let __src: Vec<Value> = ({ let __v = &({ let __v = (reply_times).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|t| now - __xlate_val_to_f64(&t) < window).map(|t| t).collect::<Vec<_>>()); __src.into_iter().map(|__x| (__x).as_f64().unwrap()).collect::<Vec<f64>>() }
 }
 
 pub fn gate_state(last_reply_at: &Value, reply_times: &Value, now: f64, cooldown: f64, limit: i64, window: f64) -> (String, f64) {
@@ -6301,7 +6301,7 @@ pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
 }
 
 pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
-    let mut rows = { let __v = ({ let __v = (turns).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+    let mut rows = { let __v = &({ let __v = (turns).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     let mut dup_names = _dup_speaker_names(rows);
     let mut lines: Vec<String> = Vec::<String>::new();
     for turn in rows {
@@ -6328,7 +6328,7 @@ pub fn build_context_text(memory_text: &Value, turns: &Value, recent_limit: i64,
     if !(memory).is_empty() {
         sections.push(format!("【Lunaの記憶】\n{}", memory));
     }
-    let mut recent = if recent_limit > 0 { __xlate_slice_vec(&{ let __v = ({ let __v = (turns).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), Some(-recent_limit as i64), None, None) } else { { let __v = ({ let __v = (turns).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() };
+    let mut recent = if recent_limit > 0 { __xlate_slice_vec(&{ let __v = &({ let __v = (turns).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), Some(-recent_limit as i64), None, None) } else { { let __v = &({ let __v = (turns).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() };
     let mut lines = format_turn_lines(&(serde_json::to_value(&(recent)).unwrap()), luna_name);
     if !(lines).is_empty() {
         sections.push(format!("【直近の会話（古い順）】\n{}", lines));
@@ -6353,7 +6353,7 @@ pub fn integration_due(unintegrated_count: i64, idle_seconds: Option<f64>, thres
 }
 
 pub fn prune_keep_from_id(recent_ids_desc: &Value) -> Option<i64> {
-    let mut ids = { let __v = ({ let __v = (recent_ids_desc).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|value| (((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64()) || (!__str_of(&value).is_empty() && __str_of(&value).chars().all(|__c| __c.is_numeric())))).map(|value| __xlate_val_to_i64(&value)).collect::<Vec<_>>();
+    let mut ids = { let __v = &({ let __v = (recent_ids_desc).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|value| (((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64()) || (!__str_of(&value).is_empty() && __str_of(&value).chars().all(|__c| __c.is_numeric())))).map(|value| __xlate_val_to_i64(&value)).collect::<Vec<_>>();
     if !(!(ids).is_empty()) {
         return { None };
     }
@@ -6602,7 +6602,7 @@ pub fn _query_terms(query: String) -> HashSet<String> {
 pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) -> (i64, bool) {
     let mut title = __str_of(&{ let __v = (__get(&chunk, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
     let mut haystack = format!("{}\n{}", title, __str_of(&{ let __v = (__get(&chunk, "text")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })).to_lowercase();
-    let mut boosted = { let __v = (({ let __v = (__get(&chunk, "keys")).clone(); if __truthy(&(__v)) { Some((__v).clone()) } else { { let _ = (()); None } } }).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|key| (((__str_of(&key).to_lowercase()).chars().count() as i64) >= 2 && query_lower.contains(&__str_of(&key).to_lowercase())));
+    let mut boosted = { let __v = &(({ let __v = (__get(&chunk, "keys")).clone(); if __truthy(&(__v)) { Some((__v).clone()) } else { { let _ = (()); None } } }).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|key| (((__str_of(&key).to_lowercase()).chars().count() as i64) >= 2 && query_lower.contains(&__str_of(&key).to_lowercase())));
     let mut score = if boosted { RAG_KEY_BOOST } else { 0 };
     let mut title_lower = title.to_lowercase();
     for term in terms.iter().cloned() {
@@ -6678,7 +6678,7 @@ pub fn search_query_for(text: &Value) -> Option<String> {
 
 pub fn _search_blocks(results: &Value, budget: i64) -> String {
     let mut blocks: Vec<String> = Vec::<String>::new();
-    for (index, result) in __xlate_slice_vec(&{ let __v = ({ let __v = (results).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(SEARCH_MAX_RESULTS as i64), None).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
+    for (index, result) in __xlate_slice_vec(&{ let __v = &({ let __v = (results).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(SEARCH_MAX_RESULTS as i64), None).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
         if !((result.is_object())) {
             continue;
         }
@@ -7006,7 +7006,7 @@ pub async fn _integrate_memory(runtime: _Runtime, client: &Value) {
     if !(saved_ok) {
         return;
     }
-    let mut up_to = { let __v = (turns); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|turn| __xlate_val_to_i64(&{ let __v = (__get(&turn, "id")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })).reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
+    let mut up_to = { let __v = &(turns); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|turn| __xlate_val_to_i64(&{ let __v = (__get(&turn, "id")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })).reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
     (_db_call("統合済み化と剪定".to_string(), || _mark_integrated_and_prune_sync(client, channel_id, up_to))).await;
 }
 

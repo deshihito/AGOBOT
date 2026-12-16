@@ -5452,7 +5452,7 @@ impl _FakeGuild {
     pub fn new(guild_id: i64, channels: Value) -> Self {
         let mut __this = Self { id: 0i64, voice_channels: None, stage_channels: Vec::new() };
         __this.id = guild_id;
-        __this.voice_channels = Some(serde_json::to_value(&(({ let __v = (channels); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
+        __this.voice_channels = Some(serde_json::to_value(&(({ let __v = &(channels); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this.stage_channels = Vec::<serde_json::Value>::new();
         __this
     }

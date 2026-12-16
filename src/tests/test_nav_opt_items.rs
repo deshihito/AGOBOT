@@ -6120,7 +6120,7 @@ impl ItemPickOptionsTest {
         use crate::core::general::items::cog::_item_pick_options;
         // project import `core.general.items` resolved via crate::
         let mut cog = _cog_with_inventory();
-        let (mut first, mut second) = { let __seq = &(__xlate_slice_vec(&{ let __v = (crate::core::general::items::items::__data_ITEM_DEFS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(2 as i64), None)); (__seq[0].clone(), __seq[1].clone()) };
+        let (mut first, mut second) = { let __seq = &(__xlate_slice_vec(&{ let __v = &(crate::core::general::items::items::__data_ITEM_DEFS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(2 as i64), None)); (__seq[0].clone(), __seq[1].clone()) };
         (cog.store).as_ref().expect("NoneType has no attribute").add("1".to_string(), __str_of(&(first)), 2, { None }, { None });
         (cog.store).as_ref().expect("NoneType has no attribute").add("1".to_string(), __str_of(&(second)), 3, { None }, { None });
         let mut options = _item_pick_options(cog, 1, "sell".to_string());
@@ -6131,7 +6131,7 @@ impl ItemPickOptionsTest {
         use crate::core::general::items::cog::_item_pick_options;
         // project import `core.general.items` resolved via crate::
         let mut cog = _cog_with_inventory();
-        let mut item_id = { let __v = (crate::core::general::items::items::__data_ITEM_DEFS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut item_id = { let __v = &(crate::core::general::items::items::__data_ITEM_DEFS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         (cog.store).as_ref().expect("NoneType has no attribute").add("1".to_string(), __str_of(&(item_id)), 1, { None }, { None });
         let mut options = _item_pick_options(cog, 1, "use".to_string());
         __xlate_assert_eq(__XlatePyVal::List((options.iter().map(|o| ((*o).value).clone()).collect::<Vec<_>>()).iter().map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string())).collect()), __XlatePyVal::List(vec![__xlate_py_from_json(&(item_id))]), self.__base.long_message, None);

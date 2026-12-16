@@ -7908,7 +7908,7 @@ impl RoleIdTest {
         // import json (mapped)
         // UNIMPLEMENTED: import `urllib.parse` has no Rust mapping (tests/test_jinrou_guide.py:58:8)
         let mut text = std::fs::read_to_string(&__data_ROOT().join("web").join("lib").join("games").join("jinrou-roles.ts")).unwrap();
-        let mut site_ids = { let __v = (serde_json::from_str::<serde_json::Value>(&re.search("JINROU_ROLES: JinrouRole\\[\\] = (\\[.*\\]);", text, re.S).as_ref().unwrap().group(1)).unwrap()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|r| (r).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<std::collections::HashSet<_>>();
+        let mut site_ids = { let __v = &(serde_json::from_str::<serde_json::Value>(&re.search("JINROU_ROLES: JinrouRole\\[\\] = (\\[.*\\]);", text, re.S).as_ref().unwrap().group(1)).unwrap()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|r| (r).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).collect::<std::collections::HashSet<_>>();
         for (name, ..) in (crate::core::game::jinrou::common::HELP_ROLES).iter().cloned() {
             todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         }
@@ -8225,7 +8225,7 @@ impl YandereTeamTest {
         __errs
     }
     pub fn assert_victory_embed(&mut self, game: crate::core::game::jinrou::game::JinrouGame, text: String) {
-        for call in { let __v = ((game.game_channel).as_ref().and_then(|__v| __v.get("send")).cloned().unwrap_or(serde_json::Value::Null).get("await_args_list").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for call in { let __v = &((game.game_channel).as_ref().and_then(|__v| __v.get("send")).cloned().unwrap_or(serde_json::Value::Null).get("await_args_list").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             let mut view = (__get(&call.get("kwargs").cloned().unwrap_or(serde_json::Value::Null), "view")).clone();
             if __xlate_value_compare("is-not", &view, &{ let _ = (()); serde_json::Value::Null }) {
                 let mut panel = view_text(&(view));

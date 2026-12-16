@@ -1083,7 +1083,7 @@ fn __xlate_fmt_f64(__v: f64) -> String {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1224,7 +1224,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1269,7 +1269,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -1339,7 +1339,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -1405,7 +1405,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -2723,7 +2723,7 @@ pub fn _flag_names(permissions: Option<__XlatePermissions>) -> Vec<String> {
 pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
     let mut out: Vec<String> = Vec::<String>::new();
     for items in lists {
-        for item in { let __v = ({ let __v = (items).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for item in { let __v = &({ let __v = (items).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             if __xlate_value_compare("not-in", &item, &serde_json::to_value(&(out)).unwrap()) {
                 out.push(__str_of(&(item.clone())));
             }
@@ -2831,7 +2831,7 @@ pub fn _apply_meta(entry: &Value, meta: &Value) -> Value {
         }
     }
     let mut option_notes = { let __v = (__get(&meta, "options")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
-    for option in { let __v = ((entry).get("options").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "options"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for option in { let __v = &((entry).get("options").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "options"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if (!(__truthy(&((option).get("description").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "description"))).clone()))) && __truthy(&(__get(&option_notes, ((option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).as_str().unwrap_or(""))))) {
             option["description"] = serde_json::to_value(&((option_notes).get(((option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()))).clone())).unwrap();
         }
@@ -2880,7 +2880,7 @@ pub const COMMAND_FIELDS: (&str, &str, &str, &str, &str, &str, &str, &str, &str,
 pub const OPTION_FIELDS: (&str, &str, &str, &str) = ("name", "type", "required", "description");
 
 pub fn visible_commands(catalog: &Value, category: Option<String>) -> Vec<Value> {
-    { let __v = ((catalog).get("commands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| (!(__truthy(&((c).get("hidden").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hidden"))).clone()))) && ((category.is_none() || __xlate_value_compare("==", &(c).get("category").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category"))).clone(), &serde_json::to_value(&(category.clone().unwrap())).unwrap()))))).map(|c| c).collect::<Vec<_>>()
+    { let __v = &((catalog).get("commands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| (!(__truthy(&((c).get("hidden").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hidden"))).clone()))) && ((category.is_none() || __xlate_value_compare("==", &(c).get("category").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category"))).clone(), &serde_json::to_value(&(category.clone().unwrap())).unwrap()))))).map(|c| c).collect::<Vec<_>>()
 }
 
 pub fn find_command(catalog: &Value, mut query: String, include_hidden: bool) -> Option<Value> {
@@ -2889,7 +2889,7 @@ pub fn find_command(catalog: &Value, mut query: String, include_hidden: bool) ->
         return { None };
     }
     let mut pool = if include_hidden { (catalog).get("commands").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands"))).clone() } else { serde_json::to_value(&(visible_commands(catalog, { None }))).unwrap() };
-    for command in { let __v = (pool); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for command in { let __v = &(pool); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if command_key(__str_of(&((command).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone())), __str_of(&((command).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()))) == query {
             return Some(command);
         }
@@ -2903,7 +2903,7 @@ pub fn find_command(catalog: &Value, mut query: String, include_hidden: bool) ->
     } else {
         kinds = serde_json::to_value(&(KINDS)).unwrap();
     }
-    let mut matches = { let __v = (pool); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| (__xlate_value_compare("==", &(c).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone(), &serde_json::to_value(&(bare)).unwrap()) && __xlate_value_compare("in", &(c).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone(), &kinds))).map(|c| c).collect::<Vec<_>>();
+    let mut matches = { let __v = &(pool); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| (__xlate_value_compare("==", &(c).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone(), &serde_json::to_value(&(bare)).unwrap()) && __xlate_value_compare("in", &(c).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone(), &kinds))).map(|c| c).collect::<Vec<_>>();
     matches.sort_by_cached_key(|c| KINDS.index(((*c)).get("kind").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind"))).clone()));
     if !(matches).is_empty() { Some(__xlate_index(&(matches), 0 as i64)) } else { { let _ = (()); None } }
 }
@@ -2911,7 +2911,7 @@ pub fn find_command(catalog: &Value, mut query: String, include_hidden: bool) ->
 pub fn validate_catalog(catalog: &Value) -> Vec<String> {
     let mut problems = vec![];
     // UNIMPLEMENTED: function `expect` has unannotated parameter(s): condition, message (core/help/help/command_catalog.py:361:4)
-    expect({ let __v = (catalog); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == std::collections::HashSet::from(["generated_at".to_string(), "categories".to_string(), "commands".to_string()]), format!("最上位のキーが違います: {}", { let mut __v = catalog.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }));
+    expect({ let __v = &(catalog); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == std::collections::HashSet::from(["generated_at".to_string(), "categories".to_string(), "commands".to_string()]), format!("最上位のキーが違います: {}", { let mut __v = catalog.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }));
     {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<Vec<String>> = None;
@@ -2955,8 +2955,8 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
         }
     }
     let mut ids = vec![];
-    for category in { let __v = (__get_or(&catalog, "categories", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-        expect({ let __v = (category); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == { let __t = (CATEGORY_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.collect::<std::collections::HashSet<_>>(), format!("カテゴリのキーが違います: {}", __str_of(&category)));
+    for category in { let __v = &(__get_or(&catalog, "categories", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        expect({ let __v = &(category); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == { let __t = (CATEGORY_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.collect::<std::collections::HashSet<_>>(), format!("カテゴリのキーが違います: {}", __str_of(&category)));
         expect({ let __v = (({ let __v = &(__get(&category, "id")); (__v.is_string()) })).clone(); if __v { (__get(&category, "id")).clone() } else { serde_json::to_value(&(__v)).unwrap() } }, format!("カテゴリ id が空です: {}", __str_of(&category)));
         expect({ let __v = (({ let __v = &(__get(&category, "label")); (__v.is_string()) })).clone(); if __v { (__get(&category, "label")).clone() } else { serde_json::to_value(&(__v)).unwrap() } }, format!("label が空です: {}", __str_of(&__get(&category, "id"))));
         expect(({ let __v = &(__get(&category, "description")); (__v.is_string()) }), format!("description が文字ではありません: {}", __str_of(&__get(&category, "id"))));
@@ -2965,9 +2965,9 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
     }
     expect(((ids).len() as i64) == ((ids.iter().cloned().collect::<std::collections::HashSet<_>>()).len() as i64), format!("カテゴリ id が重複しています: {}", ids));
     let mut seen = std::collections::HashSet::new();
-    for command in { let __v = (__get_or(&catalog, "commands", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for command in { let __v = &(__get_or(&catalog, "commands", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let mut label = format!("{}:{}", __str_of(&__get(&command, "kind")), __str_of(&__get(&command, "name")));
-        expect({ let __v = (command); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == { let __t = (COMMAND_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone(), __t.9.clone(), __t.10.clone()].into_iter() }.collect::<std::collections::HashSet<_>>(), format!("{}: キーが違います: {}", label, { let mut __v = command.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }));
+        expect({ let __v = &(command); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == { let __t = (COMMAND_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone(), __t.7.clone(), __t.8.clone(), __t.9.clone(), __t.10.clone()].into_iter() }.collect::<std::collections::HashSet<_>>(), format!("{}: キーが違います: {}", label, { let mut __v = command.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }));
         expect(__xlate_value_compare("in", &(__get(&command, "kind")).clone(), &serde_json::to_value(&(KINDS)).unwrap()), format!("{}: kind が不正です", label));
         expect({ let __v = (({ let __v = &(__get(&command, "name")); (__v.is_string()) })).clone(); if __v { (__get(&command, "name")).clone() } else { serde_json::to_value(&(__v)).unwrap() } }, format!("{}: name が空です", label));
         expect(ids.contains(&(__get(&command, "category"))), format!("{}: category {} がありません", label, __xlate_value_repr(__get(&command, "category"))));
@@ -2978,11 +2978,11 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
             expect(({ let __v = &(__get(&command, &field)); (__v.is_boolean()) }), format!("{}: {} が真偽値ではありません", label, field));
         }
         for field in { let __t = (("permissions".to_string(), "aliases".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            expect((({ let __v = &(__get(&command, &field)); (__v.is_array()) }) && { let __v = (__get_or(&command, &field, serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.all(|x| (x.is_string()))), format!("{}: {} が文字のリストではありません", label, field));
+            expect((({ let __v = &(__get(&command, &field)); (__v.is_array()) }) && { let __v = &(__get_or(&command, &field, serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.all(|x| (x.is_string()))), format!("{}: {} が文字のリストではありません", label, field));
         }
         expect((__xlate_value_compare("is", &(__get(&command, "guide")).clone(), &{ let _ = (()); serde_json::Value::Null }) || ({ let __v = &(__get(&command, "guide")); (__v.is_string()) })), format!("{}: guide の型", label));
-        for option in { let __v = (if ({ let __v = &(__get(&command, "options")); (__v.is_array()) }) { __get_or(&command, "options", serde_json::Value::Array(vec![])) } else { serde_json::to_value(&(vec![()])).unwrap() }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-            let mut ok = ((option.is_object()) && { let __v = (option); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == { let __t = (OPTION_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.collect::<std::collections::HashSet<_>>() && ({ let __v = &((option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()); (__v.is_string()) }) && ({ let __v = &((option).get("type").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "type"))).clone()); (__v.is_string()) }) && ({ let __v = &((option).get("required").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "required"))).clone()); (__v.is_boolean()) }) && ({ let __v = &((option).get("description").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "description"))).clone()); (__v.is_string()) }));
+        for option in { let __v = &(if ({ let __v = &(__get(&command, "options")); (__v.is_array()) }) { __get_or(&command, "options", serde_json::Value::Array(vec![])) } else { serde_json::to_value(&(vec![()])).unwrap() }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            let mut ok = ((option.is_object()) && { let __v = &(option); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == { let __t = (OPTION_FIELDS); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.collect::<std::collections::HashSet<_>>() && ({ let __v = &((option).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()); (__v.is_string()) }) && ({ let __v = &((option).get("type").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "type"))).clone()); (__v.is_string()) }) && ({ let __v = &((option).get("required").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "required"))).clone()); (__v.is_boolean()) }) && ({ let __v = &((option).get("description").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "description"))).clone()); (__v.is_string()) }));
             expect(ok, format!("{}: options の形式が違います: {}", label, __str_of(&option)));
         }
         expect(!seen.contains(&(__get(&command, "kind"), __get(&command, "name"))), format!("{}: 重複しています", label));

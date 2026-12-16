@@ -3438,7 +3438,7 @@ pub fn _create_project_impl(app: WebApp, user: &Value, body: &Value) -> Value {
         }
         let mut repos_in = { let __v = (__get(&body, "github_full_names")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(vec![__get_str(&body, "github_full_name", "")])).unwrap() } };
         let mut repos: Vec<String> = Vec::<String>::new();
-        for item in { let __v = (repos_in); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for item in { let __v = &(repos_in); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             let mut full = __str_of(&{ let __v = (item).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } });
             if !((__XlatePattern::new(&"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+").fullmatch(&full)).as_ref().is_some_and(|__x| true)) {
                 __xlate_raise("ValueError", format!("{}", format!("invalid repository name: {}", full)));

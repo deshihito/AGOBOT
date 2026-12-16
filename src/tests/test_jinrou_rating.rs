@@ -4872,7 +4872,7 @@ impl FakeQuery {
     }
     pub fn execute(&mut self) -> __XlateNamespace {
         let mut rows = (self.db).as_ref().and_then(|__v| __v.get("rows")).cloned().unwrap_or(serde_json::Value::Null);
-        let mut r#match = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self.filters.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().all(|(k, v)| __get(&r, k) == v)).map(|r| r).collect::<Vec<_>>();
+        let mut r#match = { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self.filters.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().all(|(k, v)| __get(&r, k) == v)).map(|r| r).collect::<Vec<_>>();
         if self.op.as_str() == "insert" {
             let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
             { let __v = (row).clone(); if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
@@ -4900,7 +4900,7 @@ impl FakeDB {
     pub fn __xlate_placeholder() -> Self { Self { rows: None } }
     pub fn new(rows: Value) -> Self {
         let mut __this = Self { rows: None };
-        __this.rows = Some(serde_json::to_value(&(({ let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()))).unwrap());
+        __this.rows = Some(serde_json::to_value(&(({ let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()))).unwrap());
         __this
     }
     pub fn table<__T0>(&mut self, __arg0: __T0) {

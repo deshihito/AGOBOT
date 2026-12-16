@@ -1080,7 +1080,7 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 macro_rules! __xlate_flag_type {
     ($name:ident, $kind:literal, $(($flag:literal, $bit:expr)),+ $(,)?) => {
-        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+        #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
         struct $name { value: i64 }
         impl $name {
             fn new(value: i64) -> Self { Self { value } }
@@ -1221,7 +1221,7 @@ __xlate_flag_type!(__XlateMessageFlags, "flag",
     ("ephemeral", 64), ("loading", 128), ("failed_to_mention_some_roles_in_thread", 256),
     ("suppress_notifications", 4096), ("silent", 4096), ("voice", 8192),
     ("forwarded", 16384), ("components_v2", 32768));
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlatePermissionOverwrite { allow: i64, deny: i64 }
 impl __XlatePermissionOverwrite {
     fn new() -> Self { Self { allow: 0, deny: 0 } }
@@ -1266,7 +1266,7 @@ impl std::fmt::Display for __XlatePermissionOverwrite {
         write!(__f, "<PermissionOverwrite allow={} deny={}>", self.allow, self.deny)
     }
 }
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Serialize)]
 struct __XlateDiscordObject { id: i64 }
 impl __XlateDiscordObject {
     fn new(id: i64) -> Self { Self { id } }
@@ -1336,7 +1336,7 @@ impl std::fmt::Display for __XlateAllowedMentions {
         write!(__f, "AllowedMentions(everyone={}, replied_user={})", self.get_everyone(), self.get_replied_user())
     }
 }
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 struct __XlateDiscordFile {
     data: Vec<u8>,
     filename: String,
@@ -1402,7 +1402,7 @@ impl std::fmt::Display for __XlateDiscordFile {
         write!(__f, "<File filename={:?}>", self.get_filename())
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
 struct __XlateClientTimeout {
     total: Option<f64>,
     connect: Option<f64>,
@@ -7778,11 +7778,11 @@ impl FakeQuery {
             let mut payloads = if (self.payload).as_ref().map_or(false, |__v| (__v.is_array())) { self.payload } else { Some(serde_json::to_value(&(vec![self.payload])).unwrap()) };
             let mut out = vec![];
             let mut keys = if (self.on_conflict).as_ref().is_some_and(|__x| __truthy(__x)) { { let __v = (self.on_conflict).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }.split(",") } else { () };
-            for payload in { let __v = ((payloads).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            for payload in { let __v = &((payloads).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 let mut existing = ();
                 if self.action.as_str() == "upsert" {
                     let mut match_keys = (keys || !(__xlate_slice_vec(&{ let __t = (("id".to_string(), "user_id".to_string(), "guild_id".to_string(), "name".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.filter(|k| __xlate_value_compare("in", &serde_json::to_value(&(k)).unwrap(), &payload)).map(|k| k).collect::<Vec<_>>(), None, Some(1 as i64), None)).is_empty());
-                    existing = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| (match_keys && match_keys.into_iter().all(|k| __xlate_value_compare("==", &(__get(&r, k)).clone(), &(__get(&payload, k)).clone())))).map(|r| r).next();
+                    existing = { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| (match_keys && match_keys.into_iter().all(|k| __xlate_value_compare("==", &(__get(&r, k)).clone(), &(__get(&payload, k)).clone())))).map(|r| r).next();
                 }
                 if { let _ = (existing); false } {
                     existing.update(payload);
@@ -7795,7 +7795,7 @@ impl FakeQuery {
             }
             return FakeResponse::new(serde_json::to_value(&(out)).unwrap(), serde_json::Value::Null);
         }
-        let mut matched = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self._match(&(r))).map(|r| r).collect::<Vec<_>>();
+        let mut matched = { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self._match(&(r))).map(|r| r).collect::<Vec<_>>();
         if self.action.as_str() == "update" {
             for row in matched {
                 { let __src = serde_json::to_value(&(self.payload)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (row).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
@@ -8320,8 +8320,8 @@ impl AllCommandsTest {
         let mut known_slash = __data_SLASH_ARGUMENTS().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if __xlate_value_compare("is-not", &v, &{ let _ = (()); serde_json::Value::Null }) { Some(k) } else { None } }).collect::<std::collections::HashSet<_>>();
         __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_slash().lock().unwrap().clone()) { Some(__pyv_39) => __xlate_py_from_json((__pyv_39)), None => __XlatePyVal::Null }), __XlatePyVal::Set((known_slash).iter().map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string())).collect()))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "SLASH_ARGUMENTS に追加してください")));
         __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_46) => __xlate_py_from_json((__pyv_46)), None => __XlatePyVal::Null }), __xlate_py_set_of(__xlate_py_from_json(&(__data_PREFIX_ARGUMENTS()))))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "PREFIX_ARGUMENTS に追加してください")));
-        let mut loaded_or_optional = ({ let __v = ((AllCommandsTest::__classvar_slash().lock().unwrap().clone()).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>()).union(&(__data_SLASH_ARGUMENTS().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if __xlate_value_compare("is", &v, &{ let _ = (()); serde_json::Value::Null }) { Some(k) } else { None } }).collect::<std::collections::HashSet<_>>())).cloned().collect::<std::collections::HashSet<_>>();
-        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::Set(({ let __v = (__data_SLASH_ARGUMENTS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() - loaded_or_optional).iter().map(|__pyv_49| __xlate_py_from_json((__pyv_49))).collect())), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないスラッシュコマンドが残っています")));
+        let mut loaded_or_optional = ({ let __v = &((AllCommandsTest::__classvar_slash().lock().unwrap().clone()).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>()).union(&(__data_SLASH_ARGUMENTS().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if __xlate_value_compare("is", &v, &{ let _ = (()); serde_json::Value::Null }) { Some(k) } else { None } }).collect::<std::collections::HashSet<_>>())).cloned().collect::<std::collections::HashSet<_>>();
+        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::Set(({ let __v = &(__data_SLASH_ARGUMENTS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() - loaded_or_optional).iter().map(|__pyv_49| __xlate_py_from_json((__pyv_49))).collect())), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないスラッシュコマンドが残っています")));
         __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(__xlate_py_from_json(&(__data_PREFIX_ARGUMENTS()))), __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_54) => __xlate_py_from_json((__pyv_54)), None => __XlatePyVal::Null }))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないプレフィックスコマンドが残っています")));
     }
     pub fn test_commands_do_not_raise(&mut self) {

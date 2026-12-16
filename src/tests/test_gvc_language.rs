@@ -4753,7 +4753,7 @@ impl FakeBot {
     pub fn __xlate_placeholder() -> Self { Self { _admin_ids: None } }
     pub fn new(admin_ids: Value) -> Self {
         let mut __this = Self { _admin_ids: None };
-        __this._admin_ids = Some(serde_json::to_value(&(({ let __v = (admin_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>()))).unwrap());
+        __this._admin_ids = Some(serde_json::to_value(&(({ let __v = &(admin_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>()))).unwrap());
         __this
     }
     pub async fn is_owner<__T0>(&mut self, __arg0: __T0) {

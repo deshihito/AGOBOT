@@ -1057,7 +1057,7 @@ impl Muted {
         let mut local_only_values = serde_json::Value::Object(vec![].into_iter().collect());
         let mut remote = (self.store.load_all()).await;
         let mut remote_guilds = std::collections::HashSet::new();
-        for key in { let __v = (remote); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for key in { let __v = &(remote); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_6: Option<()> = None;

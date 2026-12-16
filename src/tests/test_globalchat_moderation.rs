@@ -109,6 +109,18 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+    }
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker { raw() }
@@ -667,6 +679,26 @@ impl __XlateTempFile {
     }
 }
 
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+    }
+}
 #[derive(Clone, Debug, PartialEq)]
 struct __XlateNamespace {
     attrs: Vec<(String, serde_json::Value)>,
@@ -5555,7 +5587,7 @@ impl CogTest {
             (self.cog.on_message(m)).await;
         }
         __xlate_assert_eq(__XlatePyVal::List((self.sent()).iter().map(|__pyv_45| __xlate_py_from_json((__pyv_45))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((5)) as i128)]), self.__base.long_message, None);
-        let mut notified = msgs.iter().map(|m| m.get_attr("author").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_count").cloned().unwrap_or(serde_json::Value::Null)).sum::<i64>();
+        let mut notified = msgs.iter().map(|m| __xlate_val_to_i64(&(m.get_attr("author").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_count").cloned().unwrap_or(serde_json::Value::Null)))).sum::<i64>();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }

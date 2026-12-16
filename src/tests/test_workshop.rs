@@ -1003,6 +1003,18 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("could not convert string to float: '{}'", s)),
+    }
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker { raw() }
@@ -2738,6 +2750,26 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
         None => __v.to_string(),
     };
     __xlate_pad_spec(__body, &__sp, false)
+}
+fn __xlate_val_to_i64(__v: &serde_json::Value) -> i64 {
+    match __v {
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() { __i }
+            else if let Some(__f) = __n.as_f64() { __f as i64 }
+            else { __xlate_raise("ValueError", "cannot convert JSON number to int".to_string()) }
+        }
+        serde_json::Value::Bool(__b) => if *__b { 1 } else { 0 },
+        serde_json::Value::String(__s) => __xlate_parse_int(__s),
+        _ => __xlate_raise("TypeError", "int() argument must be a string, a bytes-like object or a real number".to_string()),
+    }
+}
+fn __xlate_val_to_f64(__v: &serde_json::Value) -> f64 {
+    match __v {
+        serde_json::Value::Number(__n) => __n.as_f64().unwrap_or_else(|| __xlate_raise("ValueError", "cannot convert JSON number to float".to_string())),
+        serde_json::Value::Bool(__b) => if *__b { 1.0 } else { 0.0 },
+        serde_json::Value::String(__s) => __xlate_parse_float(__s),
+        _ => __xlate_raise("TypeError", "float() argument must be a string or a real number".to_string()),
+    }
 }
 
 #[allow(dead_code)]
@@ -7329,7 +7361,7 @@ impl TierDefinitionTest {
             __xlate_assert_cmp(__xlate_py_subscript(__xlate_py_from_json((tier)), __XlatePyVal::Str(("cycle_hours").to_string())), __XlatePyVal::Int(((0)) as i128), "greater", self.__base.long_message, Some(format!("{}", tier_id)));
             __xlate_assert_eq(__xlate_py_binop("%", __xlate_py_subscript(__xlate_py_from_json((tier)), __XlatePyVal::Str(("storage_hours").to_string())), __xlate_py_subscript(__xlate_py_from_json((tier)), __XlatePyVal::Str(("cycle_hours").to_string()))), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, Some(format!("{}", tier_id)));
             __xlate_assert_cmp(__xlate_py_binop("//", __xlate_py_subscript(__xlate_py_from_json((tier)), __XlatePyVal::Str(("storage_hours").to_string())), __xlate_py_subscript(__xlate_py_from_json((tier)), __XlatePyVal::Str(("cycle_hours").to_string()))), __XlatePyVal::Int(((1)) as i128), "greater_equal", self.__base.long_message, Some(format!("{}", tier_id)));
-            for __row_0 in { let __v = ((tier).get("production").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            for __row_0 in { let __v = &((tier).get("production").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 let (item_id, weight) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
                 __xlate_assert_in(__xlate_py_from_json(&(item_id)), __xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())), self.__base.long_message, Some(format!("{}", tier_id)));
                 __xlate_assert_cmp(__xlate_py_from_json(&(weight)), __XlatePyVal::Int(((0)) as i128), "greater", self.__base.long_message, Some(format!("{}", tier_id)));
@@ -7354,7 +7386,7 @@ impl TierDefinitionTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::general::workshop::workshop::__data_MACHINE_TIERS())), __XlatePyVal::Str(("large").to_string())), __XlatePyVal::Str(("commission_slots").to_string())), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub fn test_lifetime_value_exceeds_price(&mut self) {
-        for tier_id in { let __v = (crate::core::general::workshop::workshop::__data_MACHINE_TIERS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for tier_id in { let __v = &(crate::core::general::workshop::workshop::__data_MACHINE_TIERS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             let mut total = crate::core::general::workshop::workshop::lifetime_expected_value(__str_of(&(tier_id)));
             let mut price = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS()).get((tier_id).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", tier_id))).clone()).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone();
             __xlate_assert_cmp(__XlatePyVal::Float((total)), __xlate_py_from_json(&(price)), "greater", self.__base.long_message, Some(__str_of(&tier_id)));
@@ -7739,7 +7771,7 @@ impl DurabilityTest {
         if !({ let _ = (result); false }) { __xlate_raise("AssertionError", String::new()); }
         __xlate_assert_cmp(__xlate_py_builtin("sum", vec![__xlate_py_method(__xlate_py_subscript({ let _ = (result); __XlatePyVal::Null }, __XlatePyVal::Str(("items").to_string())), "values", vec![])]), __xlate_py_subscript({ let _ = (result); __XlatePyVal::Null }, __XlatePyVal::Str(("cycles").to_string())), "greater", self.__base.long_message, None);
         let mut lifespan = ((crate::core::general::workshop::workshop::__data_MACHINE_TIERS()).get("small").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small"))).clone()).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone();
-        let mut remaining = store.machines("1".to_string()).iter().map(|m| (m).get("cycles_left").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycles_left"))).clone()).sum::<i64>();
+        let mut remaining = store.machines("1".to_string()).iter().map(|m| __xlate_val_to_i64(&((m).get("cycles_left").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycles_left"))).clone()))).sum::<i64>();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __td_47.exit();
     }
