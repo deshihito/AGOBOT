@@ -2,8 +2,8 @@
   "source": "core/help/help/command_catalog.py",
   "from": "python",
   "to": "rust",
-  "total": 1181,
-  "full": 1091,
+  "total": 1174,
+  "full": 1084,
   "partial": 49,
   "unsupported": [
     {

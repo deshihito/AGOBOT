@@ -2305,10 +2305,10 @@ pub async fn chat(model_id: String, mut prompt: String, reasoning_effort: Option
     let mut stdout_text = stdout.decode("utf-8").strip();
     let mut error_text = format!("{}\n{}", stderr_text, stdout_text).to_lowercase();
     if process.returncode != 0 {
-        if { let __t = (("login".to_string(), ("log in").to_string(), ("sign in").to_string(), "unauthoriz".to_string(), "authenticat".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.any(|token| error_text.contains(&(*token))) {
+        if { let __t = (("login".to_string(), ("log in").to_string(), ("sign in").to_string(), "unauthoriz".to_string(), "authenticat".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.any(|token| error_text.contains(&token)) {
             __xlate_raise("OmniRushLoginRequired|OmniRushError|RuntimeError|Exception", format!("{}", format!("OmniRush CLIのログインが必要です。CLI出力: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
         }
-        if { let __t = ((("unknown model").to_string(), ("invalid model").to_string(), ("model not found").to_string(), ("model unavailable").to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.any(|token| error_text.contains(&(*token))) {
+        if { let __t = ((("unknown model").to_string(), ("invalid model").to_string(), ("model not found").to_string(), ("model unavailable").to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.any(|token| error_text.contains(&token)) {
             __xlate_raise("OmniRushError|RuntimeError|Exception", format!("{}", format!("選択したOmniRushモデルを利用できません。モデル一覧を開き直してください。詳細: {}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))));
         }
         let mut detail = (stderr_text || stdout_text || !("stderr/stdout が空です").is_empty());

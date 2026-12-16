@@ -2,8 +2,8 @@
   "source": "tests/test_gvc_room_themes.py",
   "from": "python",
   "to": "rust",
-  "total": 1045,
-  "full": 965,
+  "total": 1044,
+  "full": 964,
   "partial": 71,
   "unsupported": [
     {

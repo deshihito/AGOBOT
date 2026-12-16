@@ -2,8 +2,8 @@
   "source": "core/support/person_analysis/metrics.py",
   "from": "python",
   "to": "rust",
-  "total": 613,
-  "full": 569,
+  "total": 612,
+  "full": 568,
   "partial": 41,
   "unsupported": [
     {

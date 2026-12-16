@@ -892,7 +892,7 @@ pub fn source_kind(source_input: Option<String>, b62_id: Option<String>, is_yt: 
     if (is_yt || text.contains("youtube.com") || text.contains("youtu.be") || text.starts_with(&"ytsearch")) {
         return "youtube".to_string();
     }
-    if (text.starts_with(&"http://") || text.starts_with(&"https://")) {
+    if { let __s: &str = AsRef::<str>::as_ref(&(text)); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) } {
         return "other".to_string();
     }
     (if is_yt { "youtube".to_string() } else { "other".to_string() }).to_string()
@@ -939,7 +939,7 @@ pub fn _as_candidate(track: &Value, user_id: Option<i64>) -> Value {
 
 pub fn select_autoplay_candidate(mut histories: Option<HashMap<i64, Vec<Value>>>, related: Option<Vec<Value>>, global_pool: Option<Vec<Value>>, exclude_keys: &Value, mut rng: Option<__XlateRandom>, last_user_id: Option<i64>) -> Option<(Value, String)> {
     rng = Some({ let __v = (rng).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateRandom::new_unseeded() } });
-    let mut exclude = { let __v = (exclude_keys).clone(); if __truthy(&(__v)) { Some((__v).clone()) } else { { let _ = (()); None } } }.into_iter().copied().collect::<std::collections::HashSet<_>>();
+    let mut exclude = { let __v = (exclude_keys).clone(); if __truthy(&(__v)) { Some((__v).clone()) } else { { let _ = (()); None } } }.into_iter().collect::<std::collections::HashSet<_>>();
     histories = { let __v = (histories).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
     let mut user_ids = { let mut __v = histories.items().into_iter().filter_map(|__comp_item| { let (uid, tracks) = __comp_item.clone(); if tracks { Some(uid) } else { None } }).clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
     if user_ids {

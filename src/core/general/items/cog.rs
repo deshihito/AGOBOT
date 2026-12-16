@@ -4226,7 +4226,7 @@ pub fn _effect_rows(store: crate::core::general::items::items::ItemStore, user_i
         return Vec::<PanelRow>::new();
     }
     let mut now = __XlateDatetime::now(Some(crate::config::__data_JST()));
-    let mut effect_labels = crate::core::general::items::items::__data_ITEM_DEFS().as_object().unwrap().values().filter(|definition| __truthy(&(__get(&definition, "effect")))).map(|definition| (__get(&definition, "effect"), (definition).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())).collect::<std::collections::HashMap<_, _>>();
+    let mut effect_labels = crate::core::general::items::items::__data_ITEM_DEFS().as_object().unwrap().values().filter(|definition| __truthy(&(__get(&(**definition), "effect")))).map(|definition| (__get(&(*definition), "effect"), ((*definition)).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())).collect::<std::collections::HashMap<_, _>>();
     let mut rows: Vec<PanelRow> = Vec::new();
     for (effect_id, expires) in effects.iter() {
         let mut remaining = (0.0).max(((expires ) - (now)).total_seconds());

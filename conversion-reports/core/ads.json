@@ -2,8 +2,8 @@
   "source": "core/ads.py",
   "from": "python",
   "to": "rust",
-  "total": 304,
-  "full": 264,
+  "total": 302,
+  "full": 263,
   "partial": 28,
   "unsupported": [
     {
@@ -47,12 +47,6 @@
       "node": "Call",
       "rule": "py-isinstance",
       "reason": "isinstance target/class is not statically known"
-    },
-    {
-      "src": "core/ads.py:160:16",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `keys` has no rule"
     },
     {
       "src": "core/ads.py:160:16",

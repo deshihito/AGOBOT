@@ -2303,7 +2303,7 @@ pub fn __data_JST() -> __XlateTimezone {
 
 pub fn __data_UNLIMITED_USER_IDS() -> &'static HashSet<i64> {
     static DATA: std::sync::OnceLock<HashSet<i64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::collections::HashSet::from([1320705325686587408]).iter().copied().collect::<std::collections::HashSet<_>>())
+    DATA.get_or_init(|| std::collections::HashSet::from([1320705325686587408]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn is_unlimited_user(user_id: i64) -> bool {

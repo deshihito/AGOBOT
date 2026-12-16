@@ -6415,7 +6415,7 @@ impl EconomyGenreSplitTest {
         let mut panel = GeneralPanel::new((), "money", false, (), (), ());
         let mut select = _action_select(panel);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut ids = (_buttons(panel)).keys().cloned().collect::<Vec<_>>().into_iter().copied().collect::<std::collections::HashSet<_>>();
+        let mut ids = (_buttons(panel)).keys().cloned().collect::<Vec<_>>().into_iter().collect::<std::collections::HashSet<_>>();
         __xlate_assert_not_in(__XlatePyVal::Str(("panel:general:action_prev").to_string()), __XlatePyVal::Set((ids).iter().map(|__pyv_49| match (__pyv_49) { Some(__pyv_50) => __XlatePyVal::Str((__pyv_50).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("panel:general:action_next").to_string()), __XlatePyVal::Set((ids).iter().map(|__pyv_53| match (__pyv_53) { Some(__pyv_54) => __XlatePyVal::Str((__pyv_54).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("panel:general:action_indicator").to_string()), __XlatePyVal::Set((ids).iter().map(|__pyv_57| match (__pyv_57) { Some(__pyv_58) => __XlatePyVal::Str((__pyv_58).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);

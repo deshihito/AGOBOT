@@ -2041,7 +2041,7 @@ pub const _SUITS: (&str, &str, &str, &str) = ("spade", "heart", "diamond", "club
 
 pub fn __data__RED_SUITS() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| { let __t = (("heart".to_string(), "diamond".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() }.cloned().collect::<std::collections::HashSet<_>>())
+    DATA.get_or_init(|| { let __t = (("heart".to_string(), "diamond".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() }.collect::<std::collections::HashSet<_>>())
 }
 
 pub const _OUTCOME_TEXT: &[(&str, &str)] = &[("win", "勝ち"), ("lose", "負け"), ("push", "引き分け"), ("bust", "バースト")];

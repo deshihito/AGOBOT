@@ -2260,7 +2260,7 @@ pub fn _fast_html_display_name(filename: String) -> String {
 }
 
 pub fn fast_html_cdn_url_ok(url: &Value) -> bool {
-    ((url.is_string()) && url.as_str().unwrap().to_string().starts_with(&FAST_HTML_CDN_PREFIXES))
+    ((url.is_string()) && { let __s: &str = AsRef::<str>::as_ref(&(url.as_str().unwrap().to_string())); let __t = &(FAST_HTML_CDN_PREFIXES); __s.starts_with(AsRef::<str>::as_ref(&__t.0)) || __s.starts_with(AsRef::<str>::as_ref(&__t.1)) })
 }
 
 pub fn _b64url_encode(raw: Vec<u8>) -> String {

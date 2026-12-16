@@ -2825,7 +2825,7 @@ pub fn build_atempo_filters(speed: f64) -> Vec<String> {
 }
 
 pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
-    if (!(!(filter_text).is_empty()) || { let __t = (("\n".to_string(), "\r".to_string(), ";".to_string(), "|".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.any(|char| filter_text.contains(&(*char)))) {
+    if (!(!(filter_text).is_empty()) || { let __t = (("\n".to_string(), "\r".to_string(), ";".to_string(), "|".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.any(|char| filter_text.contains(&char))) {
         return false;
     }
     for part in filter_text.split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>() {

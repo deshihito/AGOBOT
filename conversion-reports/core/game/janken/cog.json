@@ -2,9 +2,9 @@
   "source": "core/game/janken/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 666,
-  "full": 589,
-  "partial": 50,
+  "total": 665,
+  "full": 587,
+  "partial": 51,
   "unsupported": [
     {
       "src": "core/game/janken/cog.py:28:0",

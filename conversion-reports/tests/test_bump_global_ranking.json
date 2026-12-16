@@ -2,8 +2,8 @@
   "source": "tests/test_bump_global_ranking.py",
   "from": "python",
   "to": "rust",
-  "total": 307,
-  "full": 270,
+  "total": 310,
+  "full": 273,
   "partial": 28,
   "unsupported": [
     {

@@ -4847,7 +4847,7 @@ impl IconUnificationTest {
         for rel in CONVERTED_FILES.iter().copied() {
             let mut text = open(std::path::PathBuf::from(&ROOT).join(&rel).to_string_lossy().into_owned()).read();
             for (lineno, line) in text.splitlines().into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
-                if (line.contains(&"⚠") && !({ let __t = (ALLOWED_MARKERS); vec![__t.0.clone()].into_iter() }.any(|m| line.contains(&(*m))))) {
+                if (line.contains(&"⚠") && !({ let __t = (ALLOWED_MARKERS); vec![__t.0.clone()].into_iter() }.any(|m| line.contains(&m)))) {
                     offenders.push(format!("{}:{}", rel, lineno));
                 }
             }

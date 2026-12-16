@@ -2,8 +2,8 @@
   "source": "tests/test_command_control.py",
   "from": "python",
   "to": "rust",
-  "total": 908,
-  "full": 840,
+  "total": 910,
+  "full": 843,
   "partial": 32,
   "unsupported": [
     {
@@ -215,12 +215,6 @@
       "node": "Import",
       "rule": "project-import",
       "reason": "project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel"
-    },
-    {
-      "src": "tests/test_command_control.py:322:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

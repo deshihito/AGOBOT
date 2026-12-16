@@ -1757,7 +1757,7 @@ pub const ACTION_PAGE_SIZE: i64 = 25;
 
 pub fn __data_MONEY_PANEL_ENTRIES() -> &'static Vec<(String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (("マネーパネル".to_string(), "money_panel".to_string()), ("市場（交換）".to_string(), "money_panel_market".to_string()), ("アイテム".to_string(), "money_panel_items".to_string()), ("合成・工房（生産）".to_string(), "money_panel_craft".to_string()), ("あそぶ".to_string(), "money_panel_play".to_string()), ("その他".to_string(), "money_panel_more".to_string())))
+    DATA.get_or_init(|| vec![("マネーパネル".to_string(), "money_panel".to_string()), ("市場（交換）".to_string(), "money_panel_market".to_string()), ("アイテム".to_string(), "money_panel_items".to_string()), ("合成・工房（生産）".to_string(), "money_panel_craft".to_string()), ("あそぶ".to_string(), "money_panel_play".to_string()), ("その他".to_string(), "money_panel_more".to_string())])
 }
 
 pub const _MERGED_ECONOMY_GENRES: (&str, &str) = ("trade_craft", "play");

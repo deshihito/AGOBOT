@@ -3940,7 +3940,7 @@ pub const ENDED: &str = "ended";
 pub const CANCELLED: &str = "cancelled";
 
 pub fn draw(entrants: Vec<i64>, count: i64, exclude: Vec<i64>, rng: Option<__XlateRandom>) -> Vec<i64> {
-    let mut pool = (entrants.iter().cloned().map(|__k| (__k.clone(), (serde_json::Value::Null).clone())).collect::<std::collections::HashMap<i64, Value>>()).keys().cloned().collect::<Vec<_>>().into_iter().filter(|u| !exclude.iter().copied().collect::<std::collections::HashSet<_>>().contains(&u)).map(|u| u).collect::<Vec<_>>();
+    let mut pool = (entrants.iter().cloned().map(|__k| (__k.clone(), (serde_json::Value::Null).clone())).collect::<std::collections::HashMap<i64, Value>>()).keys().cloned().collect::<Vec<_>>().into_iter().filter(|u| !exclude.iter().cloned().collect::<std::collections::HashSet<_>>().contains(&u)).map(|u| u).collect::<Vec<_>>();
     ({ let __v = (rng).clone(); if let Some(__xlate_recv) = __v { __xlate_recv.sample(&pool, std::cmp::min(count, ((pool).len() as i64))) } else { __xlate_rand_sample(&pool, std::cmp::min(count, ((pool).len() as i64))) } })
 }
 

@@ -4011,7 +4011,7 @@ pub const HAND_LABELS: &[(&str, &str)] = &[("rock", "✊ グー"), ("scissors", 
 pub const BEATS: &[(&str, &str)] = &[("rock", "scissors"), ("scissors", "paper"), ("paper", "rock")];
 
 pub fn judge(choices: &Value) -> Vec<Value> {
-    let mut kinds = choices.as_object().unwrap().values().copied().collect::<std::collections::HashSet<_>>();
+    let mut kinds = choices.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<std::collections::HashSet<_>>();
     if ((kinds).len() as i64) != 2 {
         return Vec::<serde_json::Value>::new();
     }
@@ -4401,7 +4401,7 @@ impl Janken {
             return;
         }
         let mut entries = self.escrow_ledger.entries();
-        let mut live = { let __v = (self.games); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.cloned().collect::<std::collections::HashSet<_>>();
+        let mut live = { let __v = (self.games); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
         self._refunded = true;
         for (channel_id, entry) in entries.iter() {
             if live.contains(&channel_id) {

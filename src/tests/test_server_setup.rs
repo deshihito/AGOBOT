@@ -9435,22 +9435,22 @@ impl AuthTest {
     }
     pub async fn test_settings_panel_and_disabled_form(&mut self) {
         let mut cog = self.cogs_auth();
-        let mut interaction = fake_interaction(self.guild, 42, ());
+        let mut interaction = fake_interaction(self.guild, 42, Vec::new());
         (cog.start_verification(interaction, "settings".to_string())).await;
         __xlate_assert_in(__XlatePyVal::Str(("サーバー管理者にお問い合わせ").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         (crate::core::support::guild_settings::get_store().update(self.guild.id, "auth".to_string(), false, (serde_json::Value::Object(vec![(("role_id").to_string(), serde_json::to_value(&(501)).unwrap()), (("intro_channel_id").to_string(), serde_json::to_value(&(602)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
-        interaction = fake_interaction(self.guild, 42, ());
+        interaction = fake_interaction(self.guild, 42, Vec::new());
         (cog.start_verification(interaction, "settings".to_string())).await;
         let mut modal = (interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__xlate_py_from_json(&(modal.get("role_id").cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&(modal.get("intro_channel_id").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((501)) as i128), __XlatePyVal::Int(((602)) as i128)]), self.__base.long_message, None);
         (crate::core::support::guild_settings::get_store().update(self.guild.id, "auth".to_string(), false, (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
-        interaction = fake_interaction(self.guild, 42, ());
+        interaction = fake_interaction(self.guild, 42, Vec::new());
         (cog.start_verification(interaction, "501".to_string())).await;
         interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
         __xlate_assert_in(__XlatePyVal::Str(("停止").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_old_panel_uses_old_intro_channel_by_default(&mut self) {
-        let mut interaction = fake_interaction(self.guild, 42, ());
+        let mut interaction = fake_interaction(self.guild, 42, Vec::new());
         (self.cogs_auth().start_verification(interaction, "501".to_string())).await;
         let mut modal = (interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__xlate_py_from_json(&(modal.get("role_id").cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&(modal.get("intro_channel_id").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((501)) as i128), __XlatePyVal::Int(((crate::core::support::auth::cog::INTRO_CHANNEL_ID)) as i128)]), self.__base.long_message, None);
@@ -9458,7 +9458,7 @@ impl AuthTest {
     pub async fn test_success_posts_with_mentions_disabled_via_own_webhook(&mut self) {
         let (mut foreign, mut own) = (FakeWebhook::new(serde_json::to_value(&(555)).unwrap(), "他のBot".to_string(), "t".to_string()), FakeWebhook::new(serde_json::to_value(&(1)).unwrap(), crate::core::support::auth::cog::WEBHOOK_NAME, "t".to_string()));
         self.guild.intro.hooks = { let __src: Vec<FakeWebhook> = (vec![foreign, own]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
-        let mut interaction = fake_interaction(self.guild, 42, ());
+        let mut interaction = fake_interaction(self.guild, 42, Vec::new());
         (self.modal(501, 602).on_submit(interaction)).await;
         interaction.get_attr("user").get("add_roles").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
         (foreign.send).assert_not_awaited();
@@ -9470,7 +9470,7 @@ impl AuthTest {
     }
     pub async fn test_creates_own_webhook_when_only_foreign_exist(&mut self) {
         self.guild.intro.hooks = { let __src: Vec<FakeWebhook> = (vec![FakeWebhook::new(serde_json::to_value(&(555)).unwrap(), "hook".to_string(), "t".to_string())]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
-        (self.modal(501, 602).on_submit(fake_interaction(self.guild, 42, ()))).await;
+        (self.modal(501, 602).on_submit(fake_interaction(self.guild, 42, Vec::new()))).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.guild.intro.created).iter().map(|__pyv_31| __xlate_py_from_json((__pyv_31))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(__xlate_index(&(self.guild.intro.created), 0 as i64).get("name").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str((crate::core::support::auth::cog::WEBHOOK_NAME).to_string()), self.__base.long_message, None);
         __xlate_index(&(self.guild.intro.created), 0 as i64).get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
@@ -9479,7 +9479,7 @@ impl AuthTest {
         let mut own = FakeWebhook::new(serde_json::to_value(&(1)).unwrap(), "hook".to_string(), "t".to_string());
         self.guild.intro.hooks = { let __src: Vec<FakeWebhook> = (vec![own]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         self.guild.top.position = 2;
-        let mut interaction = fake_interaction(self.guild, 42, ());
+        let mut interaction = fake_interaction(self.guild, 42, Vec::new());
         interaction.get_attr("user").get("add_roles").cloned().unwrap_or(serde_json::Value::Null).side_effect = discord.Forbidden(__XlateNamespace::new(vec![("status".to_string(), serde_json::to_value(&(403)).unwrap()), ("reason".to_string(), serde_json::to_value(&("x")).unwrap())]), "x");
         (self.modal(501, 602).on_submit(interaction)).await;
         (own.send).assert_not_awaited();

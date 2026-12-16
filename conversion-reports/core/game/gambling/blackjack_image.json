@@ -2,8 +2,8 @@
   "source": "core/game/gambling/blackjack_image.py",
   "from": "python",
   "to": "rust",
-  "total": 742,
-  "full": 683,
+  "total": 739,
+  "full": 680,
   "partial": 14,
   "unsupported": [
     {

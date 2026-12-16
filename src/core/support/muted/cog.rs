@@ -1053,7 +1053,7 @@ impl Muted {
         }
     }
     pub async fn load_remote(&self) {
-        let mut local_guilds = ((self.mute_tasks).keys().cloned().collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (gid, _) = __comp_item.clone(); Some(gid) }).collect::<std::collections::HashSet<_>>()).union(&((self.admin_roles).keys().cloned().collect::<Vec<_>>().into_iter().copied().collect::<std::collections::HashSet<_>>())).cloned().collect::<std::collections::HashSet<_>>();
+        let mut local_guilds = ((self.mute_tasks).keys().cloned().collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (gid, _) = __comp_item.clone(); Some(gid) }).collect::<std::collections::HashSet<_>>()).union(&((self.admin_roles).keys().cloned().collect::<Vec<_>>().into_iter().collect::<std::collections::HashSet<_>>())).cloned().collect::<std::collections::HashSet<_>>();
         let mut local_only_values = serde_json::Value::Object(vec![].into_iter().collect());
         let mut remote = (self.store.load_all()).await;
         let mut remote_guilds = std::collections::HashSet::new();

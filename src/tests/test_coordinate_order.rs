@@ -5515,8 +5515,8 @@ impl GomokuOrderTest {
         __xlate_assert_eq(__XlatePyVal::Int(((((selects).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__XlatePyVal::Bool((selects[(0) as usize].options.into_iter().all(|o| (*o).label.startswith("X=")))), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((selects[(1) as usize].options.into_iter().all(|o| (*o).label.startswith("Y=")))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((selects[(0) as usize].options.into_iter().all(|o| o.label.startswith("X=")))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((selects[(1) as usize].options.into_iter().all(|o| o.label.startswith("Y=")))), self.__base.long_message, None);
     }
 }
 
@@ -5554,7 +5554,7 @@ impl Connect4NotationTest {
         let mut selects = view.walk_children().into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((selects).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__XlatePyVal::Bool((selects[(0) as usize].options.into_iter().all(|o| (*o).label.startswith("X=")))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((selects[(0) as usize].options.into_iter().all(|o| o.label.startswith("X=")))), self.__base.long_message, None);
     }
 }
 

@@ -9924,7 +9924,7 @@ impl RegistryTest {
         for value in { let __t = (("slot".to_string(), "double".to_string(), "blackjack".to_string(), "dice".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
             let mut spec = registry.by_id(format!("general:{}", value));
             __xlate_assert_eq(__XlatePyVal::Str((spec.risk).to_string()), __XlatePyVal::Str(("blocked").to_string()), self.__base.long_message, None);
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_187| __XlatePyVal::Str((__pyv_187).to_string())).collect()), self.__base.long_message, None);
         }
     }
 }

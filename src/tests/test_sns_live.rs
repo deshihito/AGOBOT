@@ -6525,18 +6525,18 @@ impl KindFilterTest {
     }
     pub fn test_defaults_allow_both(&mut self) {
         let mut settings = serde_json::Value::Object(vec![].into_iter().collect());
-        __xlate_assert_true(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, true, { None }, { None }, { None }, ()), &(settings)))), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("2".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, ()), &(settings)))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, true, { None }, { None }, { None }, Vec::new()), &(settings)))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("2".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, Vec::new()), &(settings)))), self.__base.long_message, None);
     }
     pub fn test_live_only(&mut self) {
         let mut settings = serde_json::Value::Object(vec![(("live_enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("uploads_enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect());
-        __xlate_assert_true(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, true, { None }, { None }, { None }, ()), &(settings)))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("2".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, ()), &(settings)))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, true, { None }, { None }, { None }, Vec::new()), &(settings)))), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("2".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, Vec::new()), &(settings)))), self.__base.long_message, None);
     }
     pub fn test_uploads_only(&mut self) {
         let mut settings = serde_json::Value::Object(vec![(("live_enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("uploads_enabled").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect());
-        __xlate_assert_false(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, true, { None }, { None }, { None }, ()), &(settings)))), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("2".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, ()), &(settings)))), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, true, { None }, { None }, { None }, Vec::new()), &(settings)))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((sns_youtube_kind_allowed(SnsItem::new("2".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, Vec::new()), &(settings)))), self.__base.long_message, None);
     }
 }
 
@@ -6638,7 +6638,7 @@ impl LiveMessageTest {
     }
     pub fn test_live_message_header_and_role(&mut self) {
         let mut sub = serde_json::Value::Object(vec![(("platform").to_string(), serde_json::to_value(&("youtube")).unwrap()), (("name").to_string(), serde_json::to_value(&("テストチャンネル")).unwrap())].into_iter().collect());
-        let mut item = SnsItem::new("x".to_string(), "配信".to_string(), "https://example.com".to_string(), "".to_string(), { None }, { None }, true, { None }, { None }, { None }, ());
+        let mut item = SnsItem::new("x".to_string(), "配信".to_string(), "https://example.com".to_string(), "".to_string(), { None }, { None }, true, { None }, { None }, { None }, Vec::new());
         let mut view = SnsNotifyMessage::new(sub, item, Some(777));
         let mut texts = self._texts(view);
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("ライブ配信を開始しました"))).collect::<Vec<_>>()).iter().map(|__pyv_4| __XlatePyVal::Bool(*(__pyv_4))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
@@ -6646,7 +6646,7 @@ impl LiveMessageTest {
     }
     pub fn test_upload_message_header(&mut self) {
         let mut sub = serde_json::Value::Object(vec![(("platform").to_string(), serde_json::to_value(&("youtube")).unwrap()), (("name").to_string(), serde_json::to_value(&("テストチャンネル")).unwrap())].into_iter().collect());
-        let mut item = SnsItem::new("x".to_string(), "動画".to_string(), "https://example.com".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, ());
+        let mut item = SnsItem::new("x".to_string(), "動画".to_string(), "https://example.com".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, Vec::new());
         let mut view = SnsNotifyMessage::new(sub, item, { None });
         let mut texts = self._texts(view);
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("新着動画"))).collect::<Vec<_>>()).iter().map(|__pyv_10| __XlatePyVal::Bool(*(__pyv_10))).collect())]), self.__base.long_message, Some(format!("{}", texts)));

@@ -2,8 +2,8 @@
   "source": "tests/test_shortcut_params.py",
   "from": "python",
   "to": "rust",
-  "total": 931,
-  "full": 846,
+  "total": 975,
+  "full": 895,
   "partial": 64,
   "unsupported": [
     {
@@ -37,12 +37,6 @@
       "reason": "keyword arguments are not supported"
     },
     {
-      "src": "tests/test_shortcut_params.py:179:12",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
       "src": "tests/test_shortcut_params.py:183:8",
       "node": "Import",
       "rule": "project-import",
@@ -56,30 +50,6 @@
     },
     {
       "src": "tests/test_shortcut_params.py:189:16",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_shortcut_params.py:194:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_shortcut_params.py:196:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_shortcut_params.py:197:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_shortcut_params.py:199:8",
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"

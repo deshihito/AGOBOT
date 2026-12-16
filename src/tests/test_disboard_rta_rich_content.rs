@@ -4394,36 +4394,36 @@ impl RichContentDetectionTest {
         __errs
     }
     pub fn test_takasumi_via_components_v2(&mut self) {
-        let mut message = make_message(TAKASUMI_BOT_ID, (), vec![container(vec![serde_json::to_value(&(text_display("サーバーをUPしました！\n表示順位が更新されました".to_string()))).unwrap()])], "".to_string());
+        let mut message = make_message(TAKASUMI_BOT_ID, Vec::new(), vec![container(vec![serde_json::to_value(&(text_display("サーバーをUPしました！\n表示順位が更新されました".to_string()))).unwrap()])], "".to_string());
         let mut event = detect_event(message);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_dicoall_phrases_in_fields(&mut self) {
-        let mut message = make_message(DICOALL_BOT_ID, vec![make_embed({ None }, (("結果".to_string(), ("🎉 サーバーがリストの最上段に更新されました！").to_string()), ("状態".to_string(), "サーバーリストのトップに正常に表示されています。".to_string())))], (), "".to_string());
+        let mut message = make_message(DICOALL_BOT_ID, vec![make_embed({ None }, (("結果".to_string(), ("🎉 サーバーがリストの最上段に更新されました！").to_string()), ("状態".to_string(), "サーバーリストのトップに正常に表示されています。".to_string())))], Vec::new(), "".to_string());
         let mut event = detect_event(message);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_sabacha_voted_in_component_text(&mut self) {
-        let mut message = make_message(SABACHA_BOT_ID, (), vec![text_display(("投票ありがとうございました voted").to_string())], "".to_string());
+        let mut message = make_message(SABACHA_BOT_ID, Vec::new(), vec![text_display(("投票ありがとうございました voted").to_string())], "".to_string());
         let mut event = detect_event(message);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_sharkbot_embed_description_still_detected(&mut self) {
-        let mut message = make_message(SHARKBOT_BOT_ID, vec![make_embed(Some(("サーバーをUpしました！ 2時間後に再度Upできます").to_string()), ())], (), "".to_string());
+        let mut message = make_message(SHARKBOT_BOT_ID, vec![make_embed(Some(("サーバーをUpしました！ 2時間後に再度Upできます").to_string()), ())], Vec::new(), "".to_string());
         let mut event = detect_event(message);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_wrong_bot_with_same_phrases_ignored(&mut self) {
-        let mut message = make_message(999, (), vec![text_display(("サーバーをUPしました！ 表示順位が更新されました").to_string())], "".to_string());
+        let mut message = make_message(999, Vec::new(), vec![text_display(("サーバーをUPしました！ 表示順位が更新されました").to_string())], "".to_string());
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }
     pub fn test_partial_phrase_ignored(&mut self) {
-        let mut message = make_message(TAKASUMI_BOT_ID, (), vec![text_display("UPしました".to_string())], "".to_string());
+        let mut message = make_message(TAKASUMI_BOT_ID, Vec::new(), vec![text_display("UPしました".to_string())], "".to_string());
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }
 }

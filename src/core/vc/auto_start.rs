@@ -1373,7 +1373,7 @@ pub const VC_AUTO_START_SECTION: &str = "vc_auto_start";
 
 pub fn __data_AUTO_START_FEATURES() -> &'static Vec<(String, String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (("tts".to_string(), "読み上げ".to_string(), "tts".to_string()), ("transcribe".to_string(), "文字起こし".to_string(), "transcribe".to_string()), ("music_panel".to_string(), "ミュージックパネル".to_string(), "music".to_string()), ("global".to_string(), "グローバルVC".to_string(), "global".to_string())))
+    DATA.get_or_init(|| vec![("tts".to_string(), "読み上げ".to_string(), "tts".to_string()), ("transcribe".to_string(), "文字起こし".to_string(), "transcribe".to_string()), ("music_panel".to_string(), "ミュージックパネル".to_string(), "music".to_string()), ("global".to_string(), "グローバルVC".to_string(), "global".to_string())])
 }
 
 pub fn __data_FEATURE_LABELS() -> &'static HashMap<String, String> {

@@ -8223,9 +8223,9 @@ impl RegistryTest {
         let mut spec = registry.by_id("general:money_panel".to_string());
         __xlate_assert_eq(__XlatePyVal::Str((spec.genre).to_string()), __XlatePyVal::Str(("money").to_string()), self.__base.long_message, None);
         __xlate_assert_ne(__XlatePyVal::Str((spec.risk).to_string()), __XlatePyVal::Str(("blocked").to_string()), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("panel").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("shortcut").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string())).collect()), self.__base.long_message, None);
     }
 }
 

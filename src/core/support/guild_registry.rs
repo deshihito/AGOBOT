@@ -1990,7 +1990,7 @@ impl GuildRegistry {
                 return __v;
             }
         }
-        rows.as_object().unwrap().values().filter(|value| (value.is_object())).map(|value| value).collect::<Vec<_>>()
+        rows.as_object().unwrap().values().filter(|value| ({ let __v = &((**value)); (__v.is_object()) })).map(|value| ((*value)).clone()).collect::<Vec<_>>()
     }
     pub async fn remove(&mut self, guild_id: i64) {
         {

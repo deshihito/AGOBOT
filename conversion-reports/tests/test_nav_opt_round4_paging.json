@@ -2,8 +2,8 @@
   "source": "tests/test_nav_opt_round4_paging.py",
   "from": "python",
   "to": "rust",
-  "total": 408,
-  "full": 383,
+  "total": 406,
+  "full": 381,
   "partial": 17,
   "unsupported": [
     {

@@ -8095,9 +8095,9 @@ impl RegistryTest {
     }
     pub fn test_registry_spec(&mut self) {
         let mut spec = crate::core::general::action_registry::default_registry().by_id("support:globalchat".to_string());
-        { let __v = { let __pyo_6 = &((spec)); __XlatePyVal::Object(format!("{:?}", __pyo_6), "ActionSpec".to_string(), vec![("id".to_string(), __XlatePyVal::Str((&__pyo_6.id).to_string())), ("root".to_string(), __XlatePyVal::Str((&__pyo_6.root).to_string())), ("value".to_string(), __XlatePyVal::Str((&__pyo_6.value).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_6.label).to_string())), ("genre".to_string(), __XlatePyVal::Str((&__pyo_6.genre).to_string())), ("genre_label".to_string(), __XlatePyVal::Str((&__pyo_6.genre_label).to_string())), ("description".to_string(), __XlatePyVal::Str((&__pyo_6.description).to_string())), ("permission".to_string(), match (&__pyo_6.permission) { Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()), None => __XlatePyVal::Null }), ("risk".to_string(), __XlatePyVal::Str((&__pyo_6.risk).to_string())), ("executor".to_string(), __XlatePyVal::Str((&__pyo_6.executor).to_string()))], vec!["ActionSpec".to_string()]) }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = { let __pyo_11 = &((spec)); __XlatePyVal::Object(format!("{:?}", __pyo_11), "ActionSpec".to_string(), vec![("id".to_string(), __XlatePyVal::Str((&__pyo_11.id).to_string())), ("root".to_string(), __XlatePyVal::Str((&__pyo_11.root).to_string())), ("value".to_string(), __XlatePyVal::Str((&__pyo_11.value).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_11.label).to_string())), ("genre".to_string(), __XlatePyVal::Str((&__pyo_11.genre).to_string())), ("genre_label".to_string(), __XlatePyVal::Str((&__pyo_11.genre_label).to_string())), ("description".to_string(), __XlatePyVal::Str((&__pyo_11.description).to_string())), ("params".to_string(), __XlatePyVal::List((&__pyo_11.params).iter().map(|__pyv_12| { let __pyo_13 = (__pyv_12); __XlatePyVal::Object(format!("{:?}", __pyo_13), "ParamSpec".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_13.name).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_13.label).to_string())), ("type".to_string(), __XlatePyVal::Str((&__pyo_13.r#type).to_string())), ("required".to_string(), __XlatePyVal::Bool(*(&__pyo_13.required))), ("default".to_string(), __xlate_py_from_json((&__pyo_13.default))), ("min_value".to_string(), match (&__pyo_13.min_value) { Some(__pyv_14) => __XlatePyVal::Float(*(__pyv_14)), None => __XlatePyVal::Null }), ("max_value".to_string(), match (&__pyo_13.max_value) { Some(__pyv_15) => __XlatePyVal::Float(*(__pyv_15)), None => __XlatePyVal::Null }), ("help".to_string(), __XlatePyVal::Str((&__pyo_13.help).to_string()))], vec!["ParamSpec".to_string()]) }).collect())), ("permission".to_string(), match (&__pyo_11.permission) { Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()), None => __XlatePyVal::Null }), ("risk".to_string(), __XlatePyVal::Str((&__pyo_11.risk).to_string())), ("surfaces".to_string(), __XlatePyVal::Set((&__pyo_11.surfaces).iter().map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string())).collect())), ("executor".to_string(), __XlatePyVal::Str((&__pyo_11.executor).to_string()))], vec!["ActionSpec".to_string()]) }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_eq(__XlatePyVal::Str((spec.genre).to_string()), __XlatePyVal::Str(("notices").to_string()), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_permission_is_manage_guild(&mut self) {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -8145,7 +8145,7 @@ impl ConnectionTest {
     pub fn test_guild_channel_ids_filters_by_guild(&mut self) {
         let mut gc = _gc_cog(std::collections::HashSet::from([55, 77]));
         let mut guild = _guild((55,));
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::globalchat::globalchat_panel::guild_globalchat_channel_ids(guild, gc)).iter().map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128)).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((55)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::support::globalchat::globalchat_panel::guild_globalchat_channel_ids(guild, gc)).iter().map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128)).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((55)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_globalchat_cog_shape_check(&mut self) {
         let mut bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
@@ -8268,8 +8268,8 @@ impl ViewTest {
         let (mut view, mut _gc) = self._view(());
         let mut embed = view.embed();
         let mut values = embed.fields.iter().map(|f| ((*f).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((values.iter().cloned().map(|v| __xlate_value_compare("in", &serde_json::to_value(&("つないでいません")).unwrap(), &v))).collect::<Vec<_>>()).iter().map(|__pyv_12| __XlatePyVal::Bool(*(__pyv_12))).collect())]), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((values.iter().cloned().map(|v| __xlate_value_compare("in", &serde_json::to_value(&("NG ワード")).unwrap(), &v))).collect::<Vec<_>>()).iter().map(|__pyv_15| __XlatePyVal::Bool(*(__pyv_15))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((values.iter().cloned().map(|v| __xlate_value_compare("in", &serde_json::to_value(&("つないでいません")).unwrap(), &v))).collect::<Vec<_>>()).iter().map(|__pyv_24| __XlatePyVal::Bool(*(__pyv_24))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((values.iter().cloned().map(|v| __xlate_value_compare("in", &serde_json::to_value(&("NG ワード")).unwrap(), &v))).collect::<Vec<_>>()).iter().map(|__pyv_27| __XlatePyVal::Bool(*(__pyv_27))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_toggle_connects_and_saves(&mut self) {
         let (mut view, mut gc) = self._view(());
@@ -8277,7 +8277,7 @@ impl ViewTest {
         (view.on_toggle(interaction)).await;
         __xlate_assert_in(__XlatePyVal::Int(((55)) as i128), __xlate_py_from_json(&(gc.get_attr("active_channels"))), self.__base.long_message, None);
         gc.get_attr("save_channels").assert_called_once();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((view.embed().fields.iter().cloned().map(|f| __xlate_value_compare("in", &serde_json::to_value(&("つないでいます")).unwrap(), &f.get("value").cloned().unwrap_or(serde_json::Value::Null)))).collect::<Vec<_>>()).iter().map(|__pyv_18| __XlatePyVal::Bool(*(__pyv_18))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((view.embed().fields.iter().cloned().map(|f| __xlate_value_compare("in", &serde_json::to_value(&("つないでいます")).unwrap(), &f.get("value").cloned().unwrap_or(serde_json::Value::Null)))).collect::<Vec<_>>()).iter().map(|__pyv_30| __XlatePyVal::Bool(*(__pyv_30))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_toggle_requires_manage_permission(&mut self) {
         let (mut view, mut gc) = self._view(());
@@ -8356,9 +8356,9 @@ impl ModalSaveTest {
         (modal.on_submit(interaction)).await;
         // project import `core.support.globalchat` resolved via crate::
         let mut saved = crate::core::support::globalchat::globalchat_moderation::settings(10);
-        __xlate_assert_eq(__XlatePyVal::List(((saved).get("ng_words").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ng_words"))).clone()).iter().map(|__pyv_19| __xlate_py_from_json((__pyv_19))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("あらし").to_string()), __XlatePyVal::Str(("spam").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List(((saved).get("blocked_users").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_users"))).clone()).iter().map(|__pyv_20| __xlate_py_from_json((__pyv_20))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((123)) as i128)]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List(((saved).get("blocked_guilds").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_guilds"))).clone()).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((456)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(((saved).get("ng_words").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "ng_words"))).clone()).iter().map(|__pyv_31| __xlate_py_from_json((__pyv_31))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("あらし").to_string()), __XlatePyVal::Str(("spam").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(((saved).get("blocked_users").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_users"))).clone()).iter().map(|__pyv_32| __xlate_py_from_json((__pyv_32))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((123)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(((saved).get("blocked_guilds").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_guilds"))).clone()).iter().map(|__pyv_33| __xlate_py_from_json((__pyv_33))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((456)) as i128)]), self.__base.long_message, None);
     }
     pub fn setUp(&mut self) {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);

@@ -4115,7 +4115,7 @@ pub fn to_hiragana(text: String) -> String {
 
 pub fn is_kana_word(text: String) -> bool {
     let mut t = to_hiragana({ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string());
-    (((t).chars().count() as i64) >= 2 && t.chars().map(|__c| __c.to_string()).all(|c| ({ let __cmp_1 = (*c); ("ぁ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ゖ") } || (*c).as_str() == "ー")))
+    (((t).chars().count() as i64) >= 2 && t.chars().map(|__c| __c.to_string()).all(|c| ({ let __cmp_1 = c; ("ぁ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ゖ") } || c.as_str() == "ー")))
 }
 
 pub fn normalize(text: String) -> String {

@@ -2,9 +2,9 @@
   "source": "core/general/action_registry.py",
   "from": "python",
   "to": "rust",
-  "total": 1440,
-  "full": 1333,
-  "partial": 88,
+  "total": 1578,
+  "full": 1473,
+  "partial": 91,
   "unsupported": [
     {
       "src": "core/general/action_registry.py:184:4",
@@ -14,18 +14,6 @@
     },
     {
       "src": "core/general/action_registry.py:222:4",
-      "node": "AnnAssign",
-      "rule": "py-dataclass-field",
-      "reason": "dataclass field with non-literal default or unsupported annotation"
-    },
-    {
-      "src": "core/general/action_registry.py:223:4",
-      "node": "AnnAssign",
-      "rule": "py-dataclass-field",
-      "reason": "dataclass field with non-literal default or unsupported annotation"
-    },
-    {
-      "src": "core/general/action_registry.py:226:4",
       "node": "AnnAssign",
       "rule": "py-dataclass-field",
       "reason": "dataclass field with non-literal default or unsupported annotation"
@@ -59,24 +47,6 @@
       "node": "Try",
       "rule": "py-try-var-escape",
       "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
-    },
-    {
-      "src": "core/general/action_registry.py:311:16",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `get` has no rule"
-    },
-    {
-      "src": "core/general/action_registry.py:318:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `_validate_param_value` has unannotated parameter(s): param"
-    },
-    {
-      "src": "core/general/action_registry.py:349:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `_check_param_range` has unannotated parameter(s): param"
     },
     {
       "src": "core/general/action_registry.py:371:11",
@@ -363,6 +333,18 @@
       "reason": "for-loop over iterable lowered to Rust for-in"
     },
     {
+      "src": "core/general/action_registry.py:329:21",
+      "node": "SetLit",
+      "rule": "py-set",
+      "reason": "set literal lowered to HashSet (iteration order unspecified)"
+    },
+    {
+      "src": "core/general/action_registry.py:335:17",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
       "src": "core/general/action_registry.py:366:19",
       "node": "Call",
       "rule": "py-builtin-set",
@@ -493,6 +475,12 @@
       "node": "AnnAssign",
       "rule": "module-data-static",
       "reason": "module-level data `VC_ACTION_PARAMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+    },
+    {
+      "src": "core/general/action_registry.py:504:53",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "core/general/action_registry.py:573:4",

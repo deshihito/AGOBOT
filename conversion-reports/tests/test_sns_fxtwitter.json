@@ -2,8 +2,8 @@
   "source": "tests/test_sns_fxtwitter.py",
   "from": "python",
   "to": "rust",
-  "total": 1254,
-  "full": 1214,
+  "total": 1251,
+  "full": 1211,
   "partial": 36,
   "unsupported": [
     {

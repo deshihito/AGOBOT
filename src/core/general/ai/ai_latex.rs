@@ -1483,7 +1483,7 @@ pub fn _script(kind: String, mut body: String) -> String {
         body = __xlate_slice_str(&body, Some(1 as i64), Some(-1 as i64), None);
     }
     let mut table = if kind.as_str() == "^" { _SUP } else { _SUB };
-    if __truthy(&({ let __v = (body).clone(); if !(__v).is_empty() { serde_json::to_value(&(body.chars().map(|__c| __c.to_string()).all(|ch| table.contains_key(&(*ch))))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if __truthy(&({ let __v = (body).clone(); if !(__v).is_empty() { serde_json::to_value(&(body.chars().map(|__c| __c.to_string()).all(|ch| table.contains_key(&ch)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
         return (body.chars().map(|__c| __c.to_string()).map(|ch| (table).get(&ch).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ch))).clone())).collect::<Vec<_>>().join("");
     }
     if ((body).chars().count() as i64) == 1 { format!("{}{}", kind, body) } else { format!("{}({})", kind, body) }

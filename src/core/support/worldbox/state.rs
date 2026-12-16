@@ -1393,7 +1393,7 @@ pub fn build_state_lines(user_id: String, balance: Option<i64>, profile: Option<
         let mut entry = (__get(&mastery, &format!("{}", __get_str(&profile.clone().unwrap(), "role", "free")))).clone();
         if (entry.is_object()) {
             let mut xp = __get_or(&entry, "xp", serde_json::to_value(&(0)).unwrap());
-            rank = 1 + { let __t = ((30, 80, 160, 300)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.filter(|t| (((xp.is_boolean() || xp.is_i64() || xp.is_u64()) || xp.is_f64()) && __xlate_value_compare(">=", &xp, &serde_json::to_value(&((**t))).unwrap()))).count() as i64;
+            rank = 1 + { let __t = ((30, 80, 160, 300)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.filter(|t| (((xp.is_boolean() || xp.is_i64() || xp.is_u64()) || xp.is_f64()) && __xlate_value_compare(">=", &xp, &serde_json::to_value(&((*t))).unwrap()))).count() as i64;
         }
     }
     lines.push(format!("HP {} / 空腹 {} / 役職 {}（熟練ランク {}）", __str_of(&hp), __str_of(&hunger), role, rank));

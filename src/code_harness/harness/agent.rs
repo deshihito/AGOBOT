@@ -1932,7 +1932,7 @@ pub fn _is_context_error(exc: Exception) -> bool {
 
 pub fn _compacted(messages: Vec<Value>, keep_recent: i64, cap: i64) -> Vec<Value> {
     let mut tool_positions = messages.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (i, m) = __comp_item.clone(); if __xlate_value_compare("==", &(__get(&m, "role")).clone(), &serde_json::to_value(&("tool")).unwrap()) { Some(i) } else { None } }).collect::<Vec<_>>();
-    let mut old = if ((tool_positions).len() as i64) > keep_recent { { let __src: HashSet<i64> = (__xlate_slice_vec(&tool_positions, None, Some(-keep_recent as i64), None).iter().copied().collect::<std::collections::HashSet<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<HashSet<Value>>() } } else { std::collections::HashSet::new() };
+    let mut old = if ((tool_positions).len() as i64) > keep_recent { { let __src: HashSet<i64> = (__xlate_slice_vec(&tool_positions, None, Some(-keep_recent as i64), None).iter().cloned().collect::<std::collections::HashSet<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<HashSet<Value>>() } } else { std::collections::HashSet::new() };
     let mut out: Vec<Value> = Vec::new();
     for (i, m) in messages.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         let mut content = (__get(&m, "content")).clone();

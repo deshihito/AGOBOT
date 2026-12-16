@@ -6035,7 +6035,7 @@ pub fn _action_candidates(mut registry: Option<crate::core::general::action_regi
     registry = Some({ let __v = (registry).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { crate::core::general::action_registry::default_registry() } });
     let mut candidates = serde_json::Value::Object(vec![].into_iter().collect());
     for spec in registry.clone().unwrap().all() {
-        if (!spec.surfaces.contains(&"aitools") || spec.risk.as_str() == "blocked") {
+        if (!spec.surfaces.contains("aitools") || spec.risk.as_str() == "blocked") {
             continue;
         }
         if crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&spec.id) {
@@ -6163,23 +6163,23 @@ impl ConfirmTierTest {
         for action_id in ConfirmTierTest::__classvar_CONFIRM_IDS().iter().cloned() {
             let mut spec = ConfirmTierTest::__classvar_registry().lock().unwrap().clone().by_id(action_id);
             __xlate_assert_eq(__XlatePyVal::Str((spec.risk).to_string()), __XlatePyVal::Str(("confirm").to_string()), self.__base.long_message, Some(format!("{}", action_id)));
-            todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_125| __XlatePyVal::Str((__pyv_125).to_string())).collect()), self.__base.long_message, Some(format!("{}", action_id)));
         }
     }
     pub fn test_blocked_specs_stay_blocked(&mut self) {
         for action_id in ConfirmTierTest::__classvar_BLOCKED_IDS().iter().cloned() {
             let mut spec = ConfirmTierTest::__classvar_registry().lock().unwrap().clone().by_id(action_id);
             __xlate_assert_eq(__XlatePyVal::Str((spec.risk).to_string()), __XlatePyVal::Str(("blocked").to_string()), self.__base.long_message, Some(format!("{}", action_id)));
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_127| __XlatePyVal::Str((__pyv_127).to_string())).collect()), self.__base.long_message, Some(format!("{}", action_id)));
         }
     }
     pub fn test_candidates_include_confirm_and_exclude_blocked(&mut self) {
         for action_id in ConfirmTierTest::__classvar_CONFIRM_IDS().iter().cloned() {
-            __xlate_assert_in(__XlatePyVal::Str((action_id).to_string()), match &(ConfirmTierTest::__classvar_candidates().lock().unwrap().clone()) { Some(__pyv_125) => __xlate_py_from_json((__pyv_125)), None => __XlatePyVal::Null }, self.__base.long_message, None);
-            __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(ConfirmTierTest::__classvar_candidates().lock().unwrap().clone()) { Some(__pyv_129) => __xlate_py_from_json((__pyv_129)), None => __XlatePyVal::Null }, __XlatePyVal::Str((action_id).to_string())), __XlatePyVal::Str(("risk").to_string())), __XlatePyVal::Str(("confirm").to_string()), self.__base.long_message, None);
+            __xlate_assert_in(__XlatePyVal::Str((action_id).to_string()), match &(ConfirmTierTest::__classvar_candidates().lock().unwrap().clone()) { Some(__pyv_129) => __xlate_py_from_json((__pyv_129)), None => __XlatePyVal::Null }, self.__base.long_message, None);
+            __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(ConfirmTierTest::__classvar_candidates().lock().unwrap().clone()) { Some(__pyv_133) => __xlate_py_from_json((__pyv_133)), None => __XlatePyVal::Null }, __XlatePyVal::Str((action_id).to_string())), __XlatePyVal::Str(("risk").to_string())), __XlatePyVal::Str(("confirm").to_string()), self.__base.long_message, None);
         }
         for action_id in ConfirmTierTest::__classvar_BLOCKED_IDS().iter().cloned() {
-            __xlate_assert_not_in(__XlatePyVal::Str((action_id).to_string()), match &(ConfirmTierTest::__classvar_candidates().lock().unwrap().clone()) { Some(__pyv_131) => __xlate_py_from_json((__pyv_131)), None => __XlatePyVal::Null }, self.__base.long_message, None);
+            __xlate_assert_not_in(__XlatePyVal::Str((action_id).to_string()), match &(ConfirmTierTest::__classvar_candidates().lock().unwrap().clone()) { Some(__pyv_135) => __xlate_py_from_json((__pyv_135)), None => __XlatePyVal::Null }, self.__base.long_message, None);
         }
     }
     pub fn __classvar_CONFIRM_IDS() -> HashSet<String> {
@@ -6227,63 +6227,63 @@ impl SpecValidationTest {
         __errs
     }
     pub fn test_duplicate_registration_is_an_error(&mut self) {
-        let mut registry = ActionRegistry::new(());
+        let mut registry = ActionRegistry::new(Vec::new());
         let mut spec = crate::core::general::action_registry::make_action("general".to_string(), "status".to_string(), "状態".to_string(), "economy".to_string(), "経済".to_string(), HashMap::new());
         registry.register(spec);
-        let __ut_res_132 = __xlate_catch(|| {
-            registry.register(spec);
-        });
-        let _ = __xlate_check_raises(__ut_res_132, "ValueError", "ValueError", None, self.__base.long_message, None);
-    }
-    pub fn test_action_id_must_match_root_and_value(&mut self) {
-        let __ut_res_133 = __xlate_catch(|| {
-            ActionSpec::new("general:wrong".to_string(), "general".to_string(), "status".to_string(), "状態".to_string(), "economy".to_string(), "経済".to_string(), "".to_string(), { None }, "safe".to_string(), "".to_string());
-        });
-        let _ = __xlate_check_raises(__ut_res_133, "ValueError", "ValueError", None, self.__base.long_message, None);
-    }
-    pub fn test_unknown_risk_and_surface_are_errors(&mut self) {
-        let mut base = serde_json::Value::Object(vec![("id".to_string(), serde_json::to_value(&("general:status")).unwrap()), ("root".to_string(), serde_json::to_value(&("general")).unwrap()), ("value".to_string(), serde_json::to_value(&("status")).unwrap()), ("label".to_string(), serde_json::to_value(&("状態")).unwrap()), ("genre".to_string(), serde_json::to_value(&("economy")).unwrap()), ("genre_label".to_string(), serde_json::to_value(&("経済")).unwrap())].into_iter().collect());
-        let __ut_res_134 = __xlate_catch(|| {
-            todo!("UNIMPLEMENTED: keyword arguments are not supported");
-        });
-        let _ = __xlate_check_raises(__ut_res_134, "ValueError", "ValueError", None, self.__base.long_message, None);
-        let __ut_res_135 = __xlate_catch(|| {
-            todo!("UNIMPLEMENTED: keyword arguments are not supported");
-        });
-        let _ = __xlate_check_raises(__ut_res_135, "ValueError", "ValueError", None, self.__base.long_message, None);
-    }
-    pub fn test_param_choice_default_must_be_a_choice(&mut self) {
         let __ut_res_136 = __xlate_catch(|| {
-            ParamSpec::new();
+            registry.register(spec);
         });
         let _ = __xlate_check_raises(__ut_res_136, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
-    pub fn test_param_duplicate_choices_are_an_error(&mut self) {
+    pub fn test_action_id_must_match_root_and_value(&mut self) {
         let __ut_res_137 = __xlate_catch(|| {
-            ParamSpec::new();
+            ActionSpec::new();
         });
         let _ = __xlate_check_raises(__ut_res_137, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
-    pub fn test_param_range_contradiction_is_an_error(&mut self) {
+    pub fn test_unknown_risk_and_surface_are_errors(&mut self) {
+        let mut base = serde_json::Value::Object(vec![("id".to_string(), serde_json::to_value(&("general:status")).unwrap()), ("root".to_string(), serde_json::to_value(&("general")).unwrap()), ("value".to_string(), serde_json::to_value(&("status")).unwrap()), ("label".to_string(), serde_json::to_value(&("状態")).unwrap()), ("genre".to_string(), serde_json::to_value(&("economy")).unwrap()), ("genre_label".to_string(), serde_json::to_value(&("経済")).unwrap())].into_iter().collect());
         let __ut_res_138 = __xlate_catch(|| {
-            ParamSpec::new("delay".to_string(), "遅延".to_string(), "number".to_string(), false, { let _ = (()); serde_json::Value::Null }, Some(((10) as f64)), Some(((1) as f64)), "".to_string());
+            todo!("UNIMPLEMENTED: keyword arguments are not supported");
         });
         let _ = __xlate_check_raises(__ut_res_138, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_139 = __xlate_catch(|| {
-            ParamSpec::new("delay".to_string(), "遅延".to_string(), "int".to_string(), false, serde_json::to_value(&(99)).unwrap(), Some(((1) as f64)), Some(((10) as f64)), "".to_string());
+            todo!("UNIMPLEMENTED: keyword arguments are not supported");
         });
         let _ = __xlate_check_raises(__ut_res_139, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
-    pub fn test_param_unknown_type_is_an_error(&mut self) {
+    pub fn test_param_choice_default_must_be_a_choice(&mut self) {
         let __ut_res_140 = __xlate_catch(|| {
-            ParamSpec::new("x".to_string(), "x".to_string(), "unknown".to_string(), false, { let _ = (()); serde_json::Value::Null }, { None }, { None }, "".to_string());
+            ParamSpec::new();
         });
         let _ = __xlate_check_raises(__ut_res_140, "ValueError", "ValueError", None, self.__base.long_message, None);
+    }
+    pub fn test_param_duplicate_choices_are_an_error(&mut self) {
+        let __ut_res_141 = __xlate_catch(|| {
+            ParamSpec::new();
+        });
+        let _ = __xlate_check_raises(__ut_res_141, "ValueError", "ValueError", None, self.__base.long_message, None);
+    }
+    pub fn test_param_range_contradiction_is_an_error(&mut self) {
+        let __ut_res_142 = __xlate_catch(|| {
+            ParamSpec::new("delay".to_string(), "遅延".to_string(), "number".to_string(), false, { let _ = (()); serde_json::Value::Null }, Some(((10) as f64)), Some(((1) as f64)), "".to_string());
+        });
+        let _ = __xlate_check_raises(__ut_res_142, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let __ut_res_143 = __xlate_catch(|| {
+            ParamSpec::new("delay".to_string(), "遅延".to_string(), "int".to_string(), false, serde_json::to_value(&(99)).unwrap(), Some(((1) as f64)), Some(((10) as f64)), "".to_string());
+        });
+        let _ = __xlate_check_raises(__ut_res_143, "ValueError", "ValueError", None, self.__base.long_message, None);
+    }
+    pub fn test_param_unknown_type_is_an_error(&mut self) {
+        let __ut_res_144 = __xlate_catch(|| {
+            ParamSpec::new("x".to_string(), "x".to_string(), "unknown".to_string(), false, { let _ = (()); serde_json::Value::Null }, { None }, { None }, "".to_string());
+        });
+        let _ = __xlate_check_raises(__ut_res_144, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_valid_param_and_action_pass(&mut self) {
         let mut param = ParamSpec::new("delay".to_string(), "遅延".to_string(), "number".to_string(), false, serde_json::to_value(&(1.0)).unwrap(), Some(0.1), Some(30.0), "".to_string());
         let mut spec = crate::core::general::action_registry::make_action("vc".to_string(), "echo_delay".to_string(), "やまびこ遅延".to_string(), "vc".to_string(), "/vc".to_string(), HashMap::from([("params".to_string(), (serde_json::to_value(&(param)).unwrap(),))]));
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        { let __a = &(spec.params); let __b = &(vec![param.clone()]); if __a != __b { __xlate_assert_fail(self.__base.long_message, "values are not equal".to_string(), None); } };
     }
 }
 

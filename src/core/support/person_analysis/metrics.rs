@@ -1494,7 +1494,7 @@ pub const DAMPING: f64 = 0.85;
 pub const BETWEENNESS_MAX_NODES: i64 = 2000;
 
 pub fn nodes_of(edges: HashMap<i64, HashMap<i64, i64>>) -> HashSet<i64> {
-    let mut nodes: HashSet<i64> = (edges).keys().cloned().collect::<Vec<_>>().into_iter().copied().collect::<std::collections::HashSet<_>>();
+    let mut nodes: HashSet<i64> = (edges).keys().cloned().collect::<Vec<_>>().into_iter().collect::<std::collections::HashSet<_>>();
     for outs in edges.values().cloned().collect::<Vec<_>>() {
         nodes.extend(outs.iter().cloned());
     }

@@ -1592,7 +1592,7 @@ pub fn news_settings(guild_id: i64) -> Value {
             }
             let mut name = (__get(&entry, "name")).clone();
             let mut url = (__get(&entry, "url")).clone();
-            if ((name.is_string()) && !(name.as_str().unwrap().to_string().trim().to_string()).is_empty() && (url.is_string()) && (url.as_str().unwrap().to_string().starts_with(&"https://") || url.as_str().unwrap().to_string().starts_with(&"http://"))) {
+            if ((name.is_string()) && !(name.as_str().unwrap().to_string().trim().to_string()).is_empty() && (url.is_string()) && { let __s: &str = AsRef::<str>::as_ref(&(url.as_str().unwrap().to_string())); __s.starts_with(AsRef::<str>::as_ref(&("https://"))) || __s.starts_with(AsRef::<str>::as_ref(&("http://"))) }) {
                 cleaned_feeds.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(__xlate_slice_str(&name.as_str().unwrap().to_string().trim().to_string(), None, Some(50 as i64), None))).unwrap()), (("url").to_string(), serde_json::to_value(&(__xlate_slice_str(&url.as_str().unwrap().to_string().trim().to_string(), None, Some(500 as i64), None))).unwrap())].into_iter().collect()));
             }
             if ((cleaned_feeds).len() as i64) >= MAX_CUSTOM_FEEDS {

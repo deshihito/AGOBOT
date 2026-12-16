@@ -1656,7 +1656,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         }
     }
     let mut names = (resolve_display_names(bot, user_ids, ())).await;
-    build_snapshot(exp_rows, coin_rows, names, { None }, (), (), Some(rta_boards), server_boards, server_guild_info)
+    build_snapshot(exp_rows, coin_rows, names, { None }, Vec::new(), Vec::new(), Some(rta_boards), server_boards, server_guild_info)
 }
 
 // UNIMPLEMENTED: return type of `_collect_server_boards` cannot be determined uniquely from its return statements (core/support/public_ranking/snapshot.py:353:0)

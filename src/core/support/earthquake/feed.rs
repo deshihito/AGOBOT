@@ -1672,7 +1672,7 @@ pub fn __data_SCALE_LABELS() -> &'static HashMap<i64, String> {
 
 pub fn __data_SCALE_CHOICES() -> &'static Vec<i64> {
     static DATA: std::sync::OnceLock<Vec<i64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (10, 20, 30, 40, 45, 50, 55, 60, 70))
+    DATA.get_or_init(|| vec![10, 20, 30, 40, 45, 50, 55, 60, 70])
 }
 
 pub fn __data_SCALE_COLORS() -> &'static HashMap<i64, (i64, i64, i64)> {
@@ -1682,7 +1682,7 @@ pub fn __data_SCALE_COLORS() -> &'static HashMap<i64, (i64, i64, i64)> {
 
 pub fn __data_SCALE_DARK_TEXT() -> &'static HashSet<i64> {
     static DATA: std::sync::OnceLock<HashSet<i64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| std::collections::HashSet::from([10, 40, 45, 50]).iter().copied().collect::<std::collections::HashSet<_>>())
+    DATA.get_or_init(|| std::collections::HashSet::from([10, 40, 45, 50]).iter().cloned().collect::<std::collections::HashSet<_>>())
 }
 
 pub fn __data_TSUNAMI_TEXTS() -> &'static HashMap<String, String> {

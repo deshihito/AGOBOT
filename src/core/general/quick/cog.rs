@@ -2223,7 +2223,7 @@ pub fn autocomplete_choices(query: String, registry: Option<crate::core::general
 // UNIMPLEMENTED: function `dispatch_action` has unannotated parameter(s): bot, interaction (core/general/quick/cog.py:94:0)
 
 pub fn missing_required_params(spec: crate::core::general::action_registry::ActionSpec) -> Vec<crate::core::general::action_registry::ParamSpec> {
-    spec.params.into_iter().filter(|param| param.required).map(|param| param).collect::<Vec<_>>()
+    spec.params.iter().filter(|param| (**param).required).map(|param| ((*param)).clone()).collect::<Vec<_>>()
 }
 
 pub fn _convert_param_input(param: crate::core::general::action_registry::ParamSpec, raw: String) -> Value {

@@ -2,8 +2,8 @@
   "source": "tests/test_safety_jinrou.py",
   "from": "python",
   "to": "rust",
-  "total": 821,
-  "full": 751,
+  "total": 820,
+  "full": 750,
   "partial": 47,
   "unsupported": [
     {

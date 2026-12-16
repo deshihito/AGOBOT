@@ -6436,7 +6436,7 @@ impl ImportBotKVTest {
         // UNIMPLEMENTED: unittest.mock.patch.dict `with` is unsupported except for os.environ (the patched mapping cannot be proven) (tests/test_import_bot_kv_json.py:81:8)
         let mut sql = connection.statements.iter().filter_map(|__comp_item| { let (statement, _params) = __comp_item.clone(); Some(statement.lstrip().upper()) }).collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_false(__XlatePyVal::Bool((sql.into_iter().any(|statement| (*statement).startswith(("INSERT".to_string(), "UPDATE".to_string(), "DELETE".to_string()))))), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((sql.into_iter().any(|statement| statement.startswith(("INSERT".to_string(), "UPDATE".to_string(), "DELETE".to_string()))))), self.__base.long_message, None);
     }
     pub fn test_apply_inserts_local_entries_then_applies_pending_state(&mut self) {
         let mut connection = _Connection::new();

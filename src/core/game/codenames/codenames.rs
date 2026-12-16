@@ -1863,7 +1863,7 @@ impl CodenamesGame {
         if (!(!(word).is_empty()) || !(!(word.trim().to_string()).is_empty())) {
             __xlate_raise("ValueError", format!("{}", "ヒントの単語を入力してください"));
         }
-        if self.words.into_iter().any(|w| word.trim().to_string() == (*w)) {
+        if self.words.into_iter().any(|w| word.trim().to_string() == w) {
             __xlate_raise("ValueError", format!("{}", "盤面にある単語そのものはヒントにできません"));
         }
         if (count < 0 || count > 9) {

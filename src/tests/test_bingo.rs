@@ -7054,7 +7054,7 @@ impl SessionTest {
             let (mut number, mut _w, mut _r) = session.draw_next();
             seen.push(number);
         }
-        __xlate_assert_eq(__XlatePyVal::Int(((((seen).len() as i64))) as i128), __XlatePyVal::Int(((((seen.iter().copied().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((((seen).len() as i64))) as i128), __XlatePyVal::Int(((((seen.iter().cloned().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((seen.iter().cloned().map(|n| { let __cmp_10 = n; (1 <= __cmp_10) && (__cmp_10 <= 75) })).collect::<Vec<_>>()).iter().map(|__pyv_11| __XlatePyVal::Bool(*(__pyv_11))).collect())]), self.__base.long_message, None);
     }
 }

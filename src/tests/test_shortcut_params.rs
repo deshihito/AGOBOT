@@ -6227,14 +6227,14 @@ impl VcParamSpecConsistencyTest {
     }
     pub fn test_param_names_match_expected_actions(&mut self) {
         for spec in VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().by_root("vc".to_string()) {
-            let mut names = spec.params.into_iter().map(|param| param.name).collect::<std::collections::HashSet<_>>();
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            let mut names = spec.params.iter().map(|param| ((*param).name).clone()).collect::<std::collections::HashSet<_>>();
+            __xlate_assert_eq(__XlatePyVal::Set((names).iter().map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string())).collect()), __xlate_py_method(__xlate_py_from_json(&(VcParamSpecConsistencyTest::__classvar_EXPECTED())), "get", vec![__XlatePyVal::Str((spec.value).to_string()), __XlatePyVal::Set(vec![])]), self.__base.long_message, Some(format!("{}", format!("vc:{}", spec.value))));
         }
     }
     pub fn test_param_names_exist_in_dispatch_signature(&mut self) {
         // UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): VoiceHub (tests/test_shortcut_params.py:183:8)
         let mut signature = inspect.signature(crate::core::vc::hub::VoiceHub::dispatch_voice_action);
-        let mut dispatch_params = signature.parameters.into_iter().copied().collect::<std::collections::HashSet<_>>();
+        let mut dispatch_params = signature.parameters.into_iter().collect::<std::collections::HashSet<_>>();
         for spec in VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().by_root("vc".to_string()) {
             for param in spec.params {
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -6242,12 +6242,12 @@ impl VcParamSpecConsistencyTest {
         }
     }
     pub fn test_ranges_match_dispatch_ranges(&mut self) {
-        let mut delay = VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().get("vc:echo_start".to_string(), { None }).params[(0) as usize];
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut changer = VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().get("vc:changer_start".to_string(), { None }).params.into_iter().map(|p| (p.name, p)).collect::<std::collections::HashMap<_, _>>();
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        let mut delay = __xlate_index(&((VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().get("vc:echo_start".to_string(), { None })).as_ref().expect("NoneType has no attribute").params.clone()), 0 as i64);
+        __xlate_assert_eq(__XlatePyVal::Tuple(vec![match &(delay.min_value) { Some(__pyv_19) => __XlatePyVal::Float(*(__pyv_19)), None => __XlatePyVal::Null }, match &(delay.max_value) { Some(__pyv_21) => __XlatePyVal::Float(*(__pyv_21)), None => __XlatePyVal::Null }]), __XlatePyVal::Tuple(vec![__XlatePyVal::Float((0.1)), __XlatePyVal::Float((30.0))]), self.__base.long_message, None);
+        let mut changer = (VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().get("vc:changer_start".to_string(), { None })).as_ref().expect("NoneType has no attribute").params.clone().iter().map(|p| (((*p).name).clone(), (*p))).collect::<std::collections::HashMap<_, _>>();
+        __xlate_assert_eq(__XlatePyVal::Tuple(vec![match &((changer).get("pitch").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "pitch"))).clone().min_value) { Some(__pyv_25) => __XlatePyVal::Float(*(__pyv_25)), None => __XlatePyVal::Null }, match &((changer).get("pitch").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "pitch"))).clone().max_value) { Some(__pyv_27) => __XlatePyVal::Float(*(__pyv_27)), None => __XlatePyVal::Null }]), __XlatePyVal::Tuple(vec![__xlate_py_unary("-", __XlatePyVal::Float((24.0))), __XlatePyVal::Float((24.0))]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Tuple(vec![match &((changer).get("buffer_ms").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "buffer_ms"))).clone().min_value) { Some(__pyv_31) => __XlatePyVal::Float(*(__pyv_31)), None => __XlatePyVal::Null }, match &((changer).get("buffer_ms").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "buffer_ms"))).clone().max_value) { Some(__pyv_33) => __XlatePyVal::Float(*(__pyv_33)), None => __XlatePyVal::Null }]), __XlatePyVal::Tuple(vec![__XlatePyVal::Float((20.0)), __XlatePyVal::Float((2000.0))]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Tuple(vec![match &((changer).get("max_ms").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max_ms"))).clone().min_value) { Some(__pyv_37) => __XlatePyVal::Float(*(__pyv_37)), None => __XlatePyVal::Null }, match &((changer).get("max_ms").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max_ms"))).clone().max_value) { Some(__pyv_39) => __XlatePyVal::Float(*(__pyv_39)), None => __XlatePyVal::Null }]), __XlatePyVal::Tuple(vec![__XlatePyVal::Float((20.0)), __XlatePyVal::Float((4000.0))]), self.__base.long_message, None);
     }
     pub fn __classvar_EXPECTED() -> Value {
         static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();

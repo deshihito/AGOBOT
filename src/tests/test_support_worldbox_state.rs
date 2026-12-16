@@ -472,8 +472,8 @@ pub fn test_role_names_includes_teleporter() {
 pub fn test_build_state_lines_fallbacks() {
     let mut st = _load_state_module();
     let mut no_prof = st.build_state_lines();
-    if !(no_prof.into_iter().any(|line| (*line).contains(&"取得できませんでした"))) { __xlate_raise("AssertionError", String::new()); }
-    if !(no_prof.into_iter().any(|line| (*line).contains(&"未プレイ"))) { __xlate_raise("AssertionError", String::new()); }
+    if !(no_prof.into_iter().any(|line| line.contains(&"取得できませんでした"))) { __xlate_raise("AssertionError", String::new()); }
+    if !(no_prof.into_iter().any(|line| line.contains(&"未プレイ"))) { __xlate_raise("AssertionError", String::new()); }
     let mut with_save = st.build_state_lines();
     let mut joined = with_save.join("\n");
     if !(joined.contains("最終位置: lobby (28.5, 32.5)")) { __xlate_raise("AssertionError", String::new()); }

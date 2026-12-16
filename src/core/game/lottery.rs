@@ -2360,7 +2360,7 @@ pub const DRAW_HOUR: i64 = 21;
 
 pub fn __data_PRIZE_SHARES() -> &'static HashMap<i64, Vec<f64>> {
     static DATA: std::sync::OnceLock<HashMap<i64, Vec<f64>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([(1, (1.0,)), (2, (0.65, 0.35)), (3, (0.5, 0.3, 0.2))]))
+    DATA.get_or_init(|| HashMap::from([(1, vec![1.0]), (2, vec![0.65, 0.35]), (3, vec![0.5, 0.3, 0.2])]))
 }
 
 pub const HISTORY_LIMIT: i64 = 30;

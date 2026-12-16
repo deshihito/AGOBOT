@@ -7644,11 +7644,11 @@ impl EntryTest {
     }
     pub async fn test_cost_charged_and_refunded(&mut self) {
         (self.start(900, HashMap::from([("cost".to_string(), serde_json::to_value(&(10)).unwrap())]))).await;
-        (self.cog.toggle_entry(900, member(1, (), false))).await;
+        (self.cog.toggle_entry(900, member(1, Vec::new(), false))).await;
         __xlate_assert_eq(__xlate_py_subscript(match &(self.wallet.balances) { Some(__pyv_6) => __xlate_py_from_json((__pyv_6)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((90)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_subscript(match &(self.wallet.balances) { Some(__pyv_9) => __xlate_py_from_json((__pyv_9)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
-        (self.cog.toggle_entry(900, member(1, (), false))).await;
+        (self.cog.toggle_entry(900, member(1, Vec::new(), false))).await;
         __xlate_assert_eq(__xlate_py_subscript(match &(self.wallet.balances) { Some(__pyv_12) => __xlate_py_from_json((__pyv_12)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
     }
     pub async fn test_wallet_error_does_not_enter(&mut self) {
@@ -7659,8 +7659,8 @@ impl EntryTest {
     }
     pub async fn test_cancel_refunds_everyone(&mut self) {
         (self.start(900, HashMap::from([("cost".to_string(), serde_json::to_value(&(10)).unwrap())]))).await;
-        (self.cog.toggle_entry(900, member(1, (), false))).await;
-        (self.cog.toggle_entry(900, member(3, (), false))).await;
+        (self.cog.toggle_entry(900, member(1, Vec::new(), false))).await;
+        (self.cog.toggle_entry(900, member(3, Vec::new(), false))).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__xlate_py_subscript(match &(self.wallet.balances) { Some(__pyv_19) => __xlate_py_from_json((__pyv_19)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128)), __xlate_py_subscript(match &(self.wallet.balances) { Some(__pyv_22) => __xlate_py_from_json((__pyv_22)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((3)) as i128))]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((100)) as i128), __XlatePyVal::Int(((100)) as i128)]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&((self.cog).as_ref().and_then(|__v| __v.get("data")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("900").to_string())), __XlatePyVal::Str(("status").to_string())), __XlatePyVal::Str((crate::core::game::giveaway::cog::CANCELLED).to_string()), self.__base.long_message, None);
@@ -7755,7 +7755,7 @@ impl DrawTest {
         let mut winner = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         self.bot.set_attr("get_user", serde_json::Value::Null);
         (self.start(900, HashMap::from([("winner_dm_message".to_string(), serde_json::Value::String(("おめでとう").to_string())), ("winner_dm_link".to_string(), serde_json::Value::String(("https://example.com").to_string()))]))).await;
-        (self.cog.toggle_entry(900, member(1, (), false))).await;
+        (self.cog.toggle_entry(900, member(1, Vec::new(), false))).await;
         (self.cog.finish(900)).await;
         let mut message = (winner.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
         __xlate_assert_in(__XlatePyVal::Str(("おめでとう").to_string()), __xlate_py_from_json(&(message)), self.__base.long_message, None);
@@ -7764,7 +7764,7 @@ impl DrawTest {
     pub async fn test_end_early_and_reroll(&mut self) {
         (self.start(900, HashMap::from([("winners".to_string(), serde_json::to_value(&(2)).unwrap())]))).await;
         for uid in { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            (self.cog.toggle_entry(900, member(uid, (), false))).await;
+            (self.cog.toggle_entry(900, member(uid, Vec::new(), false))).await;
         }
         __xlate_rand_seed_u128(1u128);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -7783,8 +7783,8 @@ impl DrawTest {
         __xlate_assert_in(__XlatePyVal::Str(("当選者はいません").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(self.channel.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub fn test_draw_helper(&mut self) {
-        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List((crate::core::game::giveaway::cog::draw(vec![1, 2, 2, 3], 5, (), { None })).iter().map(|__pyv_29| __XlatePyVal::Int((*(__pyv_29)) as i128)).collect())), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::game::giveaway::cog::draw(vec![1, 2], 1, (1,), { None })).iter().map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128)).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List((crate::core::game::giveaway::cog::draw(vec![1, 2, 2, 3], 5, Vec::new(), { None })).iter().map(|__pyv_29| __XlatePyVal::Int((*(__pyv_29)) as i128)).collect())), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::game::giveaway::cog::draw(vec![1, 2], 1, vec![1], { None })).iter().map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128)).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
     }
     pub async fn test_timer_finishes(&mut self) {
         (self.start(900, HashMap::from([("minutes".to_string(), serde_json::to_value(&(1)).unwrap())]))).await;
@@ -7876,7 +7876,7 @@ impl PersistenceTest {
     }
     pub async fn test_resume_after_restart(&mut self) {
         (self.start(900, HashMap::from([("minutes".to_string(), serde_json::to_value(&(10)).unwrap())]))).await;
-        (self.cog.toggle_entry(900, member(1, (), false))).await;
+        (self.cog.toggle_entry(900, member(1, Vec::new(), false))).await;
         self.cog.cog_unload();
         let mut cog2 = self.new_cog();
         (cog2.resume(false)).await;
@@ -7886,7 +7886,7 @@ impl PersistenceTest {
     }
     pub async fn test_overdue_giveaway_finishes_on_resume(&mut self) {
         (self.start(900, HashMap::from([("minutes".to_string(), serde_json::to_value(&(1)).unwrap())]))).await;
-        (self.cog.toggle_entry(900, member(1, (), false))).await;
+        (self.cog.toggle_entry(900, member(1, Vec::new(), false))).await;
         self.cog.cog_unload();
         __xlate_index(&(self.now), 0 as i64) += ((3600) as f64);
         let mut cog2 = self.new_cog();
@@ -7993,14 +7993,14 @@ impl UiTest {
     }
     pub async fn test_buttons_route(&mut self) {
         (self.start(900, HashMap::new())).await;
-        let mut it = __XlateNamespace::new(vec![("type".to_string(), serde_json::to_value(&(gw.discord.InteractionType.component)).unwrap()), ("data".to_string(), serde_json::Value::Object(vec![(("custom_id").to_string(), serde_json::to_value(&("giveaway:join:900")).unwrap())].into_iter().collect())), ("user".to_string(), serde_json::to_value(&(member(1, (), false))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut it = __XlateNamespace::new(vec![("type".to_string(), serde_json::to_value(&(gw.discord.InteractionType.component)).unwrap()), ("data".to_string(), serde_json::Value::Object(vec![(("custom_id").to_string(), serde_json::to_value(&("giveaway:join:900")).unwrap())].into_iter().collect())), ("user".to_string(), serde_json::to_value(&(member(1, Vec::new(), false))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (self.cog.on_interaction(it)).await;
         __xlate_assert_in(__XlatePyVal::Str(("参加しました").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(it.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         it.set_attr("data", serde_json::Value::Object(vec![(("custom_id").to_string(), serde_json::to_value(&("giveaway:manage:900")).unwrap())].into_iter().collect()));
-        it.set_attr("user", serde_json::to_value(&(member(2, (), false))).unwrap());
+        it.set_attr("user", serde_json::to_value(&(member(2, Vec::new(), false))).unwrap());
         (self.cog.on_interaction(it)).await;
         __xlate_assert_in(__XlatePyVal::Str(("主催者").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(it.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        it.set_attr("user", serde_json::to_value(&(member(10, (), false))).unwrap());
+        it.set_attr("user", serde_json::to_value(&(member(10, Vec::new(), false))).unwrap());
         (self.cog.on_interaction(it)).await;
         __xlate_assert_is_instance(__xlate_py_subscript(__xlate_py_from_json(&(it.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("view").to_string())), &["ManageView"], false, self.__base.long_message, None);
     }

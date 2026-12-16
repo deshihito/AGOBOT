@@ -1341,7 +1341,7 @@ pub const SECTION: &str = "commentgacha";
 
 pub fn __data_COOLDOWN_PRESETS() -> &'static Vec<i64> {
     static DATA: std::sync::OnceLock<Vec<i64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| (0, 1, 5, 10, 30, 60, 300))
+    DATA.get_or_init(|| vec![0, 1, 5, 10, 30, 60, 300])
 }
 
 pub const COOLDOWN_LABELS: &[(i64, &str)] = &[(0, "なし"), (1, "1秒"), (5, "5秒"), (10, "10秒"), (30, "30秒"), (60, "60秒"), (300, "5分")];

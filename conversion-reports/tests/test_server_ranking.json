@@ -2,8 +2,8 @@
   "source": "tests/test_server_ranking.py",
   "from": "python",
   "to": "rust",
-  "total": 1016,
-  "full": 971,
+  "total": 1018,
+  "full": 974,
   "partial": 34,
   "unsupported": [
     {
@@ -65,12 +65,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `isoformat` has no rule"
-    },
-    {
-      "src": "tests/test_server_ranking.py:299:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

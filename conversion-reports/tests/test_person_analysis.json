@@ -2,8 +2,8 @@
   "source": "tests/test_person_analysis.py",
   "from": "python",
   "to": "rust",
-  "total": 984,
-  "full": 887,
+  "total": 986,
+  "full": 890,
   "partial": 67,
   "unsupported": [
     {
@@ -158,12 +158,6 @@
     },
     {
       "src": "tests/test_person_analysis.py:268:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_person_analysis.py:275:8",
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"

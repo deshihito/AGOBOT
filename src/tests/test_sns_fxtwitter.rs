@@ -7749,22 +7749,22 @@ impl ParseFxMetricsMediaTest {
     }
     pub fn test_quoted_media_not_included(&mut self) {
         let mut item = (self.items).get("3004").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3004"))).clone();
-        __xlate_assert_eq(__XlatePyVal::List((item.media).iter().map(|__pyv_34| { let __pyo_35 = (__pyv_34); __XlatePyVal::Object(format!("{:?}", __pyo_35), "SnsMedia".to_string(), vec![("kind".to_string(), __XlatePyVal::Str((&__pyo_35.kind).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_35.url).to_string())), ("thumbnail".to_string(), match (&__pyo_35.thumbnail) { Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()), None => __XlatePyVal::Null })], vec!["SnsMedia".to_string()]) }).collect()), __XlatePyVal::Tuple(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(match &(item.views) { Some(__pyv_38) => __XlatePyVal::Int((*(__pyv_38)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((42)) as i128), self.__base.long_message, None);
+        { let __a = &(item.media); let __b = &(Vec::<SnsMedia>::new()); if __a != __b { __xlate_assert_fail(self.__base.long_message, "values are not equal".to_string(), None); } };
+        __xlate_assert_eq(match &(item.views) { Some(__pyv_32) => __XlatePyVal::Int((*(__pyv_32)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((42)) as i128), self.__base.long_message, None);
     }
     pub fn test_missing_metrics_and_media(&mut self) {
         let mut item = (self.items).get("3005").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3005"))).clone();
-        { let __v = match &(item.views) { Some(__pyv_40) => __XlatePyVal::Int((*(__pyv_40)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        { let __v = match &(item.likes) { Some(__pyv_42) => __XlatePyVal::Int((*(__pyv_42)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        { let __v = match &(item.reposts) { Some(__pyv_44) => __XlatePyVal::Int((*(__pyv_44)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __xlate_assert_eq(__XlatePyVal::List((item.media).iter().map(|__pyv_48| { let __pyo_49 = (__pyv_48); __XlatePyVal::Object(format!("{:?}", __pyo_49), "SnsMedia".to_string(), vec![("kind".to_string(), __XlatePyVal::Str((&__pyo_49.kind).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_49.url).to_string())), ("thumbnail".to_string(), match (&__pyo_49.thumbnail) { Some(__pyv_50) => __XlatePyVal::Str((__pyv_50).to_string()), None => __XlatePyVal::Null })], vec!["SnsMedia".to_string()]) }).collect()), __XlatePyVal::Tuple(vec![]), self.__base.long_message, None);
+        { let __v = match &(item.views) { Some(__pyv_34) => __XlatePyVal::Int((*(__pyv_34)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(item.likes) { Some(__pyv_36) => __XlatePyVal::Int((*(__pyv_36)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(item.reposts) { Some(__pyv_38) => __XlatePyVal::Int((*(__pyv_38)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __a = &(item.media); let __b = &(Vec::<SnsMedia>::new()); if __a != __b { __xlate_assert_fail(self.__base.long_message, "values are not equal".to_string(), None); } };
     }
     pub fn test_invalid_metric_and_media_types_ignored(&mut self) {
         let mut item = (self.items).get("3006").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3006"))).clone();
-        { let __v = match &(item.views) { Some(__pyv_52) => __XlatePyVal::Int((*(__pyv_52)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        { let __v = match &(item.likes) { Some(__pyv_54) => __XlatePyVal::Int((*(__pyv_54)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        { let __v = match &(item.reposts) { Some(__pyv_56) => __XlatePyVal::Int((*(__pyv_56)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __xlate_assert_eq(__XlatePyVal::List((item.media).iter().map(|__pyv_60| { let __pyo_61 = (__pyv_60); __XlatePyVal::Object(format!("{:?}", __pyo_61), "SnsMedia".to_string(), vec![("kind".to_string(), __XlatePyVal::Str((&__pyo_61.kind).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_61.url).to_string())), ("thumbnail".to_string(), match (&__pyo_61.thumbnail) { Some(__pyv_62) => __XlatePyVal::Str((__pyv_62).to_string()), None => __XlatePyVal::Null })], vec!["SnsMedia".to_string()]) }).collect()), __XlatePyVal::Tuple(vec![]), self.__base.long_message, None);
+        { let __v = match &(item.views) { Some(__pyv_40) => __XlatePyVal::Int((*(__pyv_40)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(item.likes) { Some(__pyv_42) => __XlatePyVal::Int((*(__pyv_42)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(item.reposts) { Some(__pyv_44) => __XlatePyVal::Int((*(__pyv_44)) as i128), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __a = &(item.media); let __b = &(Vec::<SnsMedia>::new()); if __a != __b { __xlate_assert_fail(self.__base.long_message, "values are not equal".to_string(), None); } };
     }
 }
 
@@ -7800,23 +7800,23 @@ impl SnsMetricsTextTest {
         __errs
     }
     pub fn test_full_metrics_line(&mut self) {
-        let mut item = SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, Some(131668), Some(333), Some(32), ());
-        __xlate_assert_eq(match &(sns_metrics_text(item)) { Some(__pyv_64) => __XlatePyVal::Str((__pyv_64).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("-# 👁 131,668 · ❤️ 333 · 🔁 32").to_string()), self.__base.long_message, None);
+        let mut item = SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, Some(131668), Some(333), Some(32), Vec::new());
+        __xlate_assert_eq(match &(sns_metrics_text(item)) { Some(__pyv_46) => __XlatePyVal::Str((__pyv_46).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("-# 👁 131,668 · ❤️ 333 · 🔁 32").to_string()), self.__base.long_message, None);
     }
     pub fn test_partial_metrics_show_zeroes_of_known_values(&mut self) {
-        let mut item = SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, Some(5), Some(0), Some(0), ());
-        __xlate_assert_eq(match &(sns_metrics_text(item)) { Some(__pyv_66) => __XlatePyVal::Str((__pyv_66).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("-# 👁 5 · ❤️ 0 · 🔁 0").to_string()), self.__base.long_message, None);
+        let mut item = SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, Some(5), Some(0), Some(0), Vec::new());
+        __xlate_assert_eq(match &(sns_metrics_text(item)) { Some(__pyv_48) => __XlatePyVal::Str((__pyv_48).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("-# 👁 5 · ❤️ 0 · 🔁 0").to_string()), self.__base.long_message, None);
     }
     pub fn test_missing_metric_is_omitted(&mut self) {
-        let mut item = SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, Some(12), { None }, { None }, ());
-        __xlate_assert_eq(match &(sns_metrics_text(item)) { Some(__pyv_68) => __XlatePyVal::Str((__pyv_68).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("-# 👁 12").to_string()), self.__base.long_message, None);
+        let mut item = SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, Some(12), { None }, { None }, Vec::new());
+        __xlate_assert_eq(match &(sns_metrics_text(item)) { Some(__pyv_50) => __XlatePyVal::Str((__pyv_50).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("-# 👁 12").to_string()), self.__base.long_message, None);
     }
     pub fn test_no_metrics_no_line(&mut self) {
-        { let __v = match &(sns_metrics_text(SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, ()))) { Some(__pyv_70) => __XlatePyVal::Str((__pyv_70).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(sns_metrics_text(SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, Vec::new()))) { Some(__pyv_52) => __XlatePyVal::Str((__pyv_52).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_all_zero_metrics_no_line(&mut self) {
-        let mut item = SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, Some(0), Some(0), Some(0), ());
-        { let __v = match &(sns_metrics_text(item)) { Some(__pyv_72) => __XlatePyVal::Str((__pyv_72).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        let mut item = SnsItem::new("1".to_string(), "t".to_string(), "u".to_string(), "".to_string(), { None }, { None }, false, Some(0), Some(0), Some(0), Vec::new());
+        { let __v = match &(sns_metrics_text(item)) { Some(__pyv_54) => __XlatePyVal::Str((__pyv_54).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
 }
 
@@ -7871,25 +7871,25 @@ impl XNotifyMessageTest {
         urls
     }
     pub fn test_message_with_photos_and_metrics(&mut self) {
-        let mut item = SnsItem::new("3001".to_string(), ("with photos").to_string(), "https://x.com/jack/status/3001".to_string(), "".to_string(), { None }, { None }, false, Some(131668), Some(333), Some(32), (SnsMedia::new("photo".to_string(), FX_PHOTO1.iter().find(|(__k, _)| *__k == "url").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))).to_string(), { None }), SnsMedia::new("photo".to_string(), FX_PHOTO2.iter().find(|(__k, _)| *__k == "url").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))).to_string(), { None })));
+        let mut item = SnsItem::new("3001".to_string(), ("with photos").to_string(), "https://x.com/jack/status/3001".to_string(), "".to_string(), { None }, { None }, false, Some(131668), Some(333), Some(32), vec![SnsMedia::new("photo".to_string(), FX_PHOTO1.iter().find(|(__k, _)| *__k == "url").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))).to_string(), { None }), SnsMedia::new("photo".to_string(), FX_PHOTO2.iter().find(|(__k, _)| *__k == "url").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))).to_string(), { None })]);
         let mut view = SnsNotifyMessage::new(XNotifyMessageTest::__classvar_SUB(), item, { None });
-        __xlate_assert_eq(__XlatePyVal::List((self._gallery_urls(view)).iter().map(|__pyv_74| __XlatePyVal::Str((__pyv_74).to_string())).collect()), __XlatePyVal::List(vec![__xlate_py_subscript(__XlatePyVal::Dict(FX_PHOTO1.iter().map(|__pyv_75| (__XlatePyVal::Str((&__pyv_75.0).to_string()), __XlatePyVal::Str((&__pyv_75.1).to_string()))).collect()), __XlatePyVal::Str(("url").to_string())), __xlate_py_subscript(__XlatePyVal::Dict(FX_PHOTO2.iter().map(|__pyv_76| (__XlatePyVal::Str((&__pyv_76.0).to_string()), __XlatePyVal::Str((&__pyv_76.1).to_string()))).collect()), __XlatePyVal::Str(("url").to_string()))]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((self._gallery_urls(view)).iter().map(|__pyv_56| __XlatePyVal::Str((__pyv_56).to_string())).collect()), __XlatePyVal::List(vec![__xlate_py_subscript(__XlatePyVal::Dict(FX_PHOTO1.iter().map(|__pyv_57| (__XlatePyVal::Str((&__pyv_57.0).to_string()), __XlatePyVal::Str((&__pyv_57.1).to_string()))).collect()), __XlatePyVal::Str(("url").to_string())), __xlate_py_subscript(__XlatePyVal::Dict(FX_PHOTO2.iter().map(|__pyv_58| (__XlatePyVal::Str((&__pyv_58.0).to_string()), __XlatePyVal::Str((&__pyv_58.1).to_string()))).collect()), __XlatePyVal::Str(("url").to_string()))]), self.__base.long_message, None);
         let mut texts = self._texts(view);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| (t.contains(&"👁 131,668") && t.contains(&"❤️ 333") && t.contains(&"🔁 32")))).collect::<Vec<_>>()).iter().map(|__pyv_79| __XlatePyVal::Bool(*(__pyv_79))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"with photos"))).collect::<Vec<_>>()).iter().map(|__pyv_82| __XlatePyVal::Bool(*(__pyv_82))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| (t.contains(&"👁 131,668") && t.contains(&"❤️ 333") && t.contains(&"🔁 32")))).collect::<Vec<_>>()).iter().map(|__pyv_61| __XlatePyVal::Bool(*(__pyv_61))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"with photos"))).collect::<Vec<_>>()).iter().map(|__pyv_64| __XlatePyVal::Bool(*(__pyv_64))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
     }
     pub fn test_message_with_video_uses_playable_url(&mut self) {
-        let mut item = SnsItem::new("3002".to_string(), ("with video").to_string(), "https://x.com/jack/status/3002".to_string(), "".to_string(), { None }, { None }, false, Some(5), Some(0), Some(0), (SnsMedia::new("video".to_string(), FX_VIDEO.iter().find(|(__k, _)| *__k == "url").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))).to_string(), Some(FX_VIDEO.iter().find(|(__k, _)| *__k == "thumbnail_url").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "thumbnail_url"))).to_string())),));
+        let mut item = SnsItem::new("3002".to_string(), ("with video").to_string(), "https://x.com/jack/status/3002".to_string(), "".to_string(), { None }, { None }, false, Some(5), Some(0), Some(0), vec![SnsMedia::new("video".to_string(), FX_VIDEO.iter().find(|(__k, _)| *__k == "url").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))).to_string(), Some(FX_VIDEO.iter().find(|(__k, _)| *__k == "thumbnail_url").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "thumbnail_url"))).to_string()))]);
         let mut view = SnsNotifyMessage::new(XNotifyMessageTest::__classvar_SUB(), item, { None });
-        __xlate_assert_eq(__XlatePyVal::List((self._gallery_urls(view)).iter().map(|__pyv_84| __XlatePyVal::Str((__pyv_84).to_string())).collect()), __XlatePyVal::List(vec![__xlate_py_subscript(__XlatePyVal::Dict(FX_VIDEO.iter().map(|__pyv_85| (__XlatePyVal::Str((&__pyv_85.0).to_string()), __XlatePyVal::Str((&__pyv_85.1).to_string()))).collect()), __XlatePyVal::Str(("url").to_string()))]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((self._gallery_urls(view)).iter().map(|__pyv_66| __XlatePyVal::Str((__pyv_66).to_string())).collect()), __XlatePyVal::List(vec![__xlate_py_subscript(__XlatePyVal::Dict(FX_VIDEO.iter().map(|__pyv_67| (__XlatePyVal::Str((&__pyv_67.0).to_string()), __XlatePyVal::Str((&__pyv_67.1).to_string()))).collect()), __XlatePyVal::Str(("url").to_string()))]), self.__base.long_message, None);
     }
     pub fn test_plain_message_unchanged(&mut self) {
-        let mut item = SnsItem::new("1".to_string(), ("plain post").to_string(), "https://x.com/jack/status/1".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, ());
+        let mut item = SnsItem::new("1".to_string(), ("plain post").to_string(), "https://x.com/jack/status/1".to_string(), "".to_string(), { None }, { None }, false, { None }, { None }, { None }, Vec::new());
         let mut view = SnsNotifyMessage::new(XNotifyMessageTest::__classvar_SUB(), item, { None });
-        __xlate_assert_eq(__XlatePyVal::List((self._gallery_urls(view)).iter().map(|__pyv_87| __XlatePyVal::Str((__pyv_87).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((self._gallery_urls(view)).iter().map(|__pyv_69| __XlatePyVal::Str((__pyv_69).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         let mut texts = self._texts(view);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"plain post"))).collect::<Vec<_>>()).iter().map(|__pyv_90| __XlatePyVal::Bool(*(__pyv_90))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
-        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"👁"))).collect::<Vec<_>>()).iter().map(|__pyv_93| __XlatePyVal::Bool(*(__pyv_93))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"plain post"))).collect::<Vec<_>>()).iter().map(|__pyv_72| __XlatePyVal::Bool(*(__pyv_72))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
+        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"👁"))).collect::<Vec<_>>()).iter().map(|__pyv_75| __XlatePyVal::Bool(*(__pyv_75))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
     }
     pub fn __classvar_SUB() -> Value {
         static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
@@ -7933,20 +7933,20 @@ impl ParseFxProfileTest {
     }
     pub fn test_protected_raises(&mut self) {
         let mut payload = serde_json::Value::Object(vec![(("code").to_string(), serde_json::to_value(&(200)).unwrap()), (("user").to_string(), (serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("1")).unwrap()), (("name").to_string(), serde_json::to_value(&("x")).unwrap()), (("protected").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone())].into_iter().collect());
-        let __ut_res_94 = __xlate_catch(|| {
+        let __ut_res_76 = __xlate_catch(|| {
             parse_fx_profile(&(payload), "jack".to_string());
         });
-        let _ = __xlate_check_raises(__ut_res_94, "SnsError", "SnsError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_76, "SnsError", "SnsError", None, self.__base.long_message, None);
     }
     pub fn test_not_found_raises(&mut self) {
-        let __ut_res_95 = __xlate_catch(|| {
+        let __ut_res_77 = __xlate_catch(|| {
             parse_fx_profile(&(serde_json::Value::Object(vec![(("code").to_string(), serde_json::to_value(&(404)).unwrap()), (("message").to_string(), serde_json::to_value(&("User not found")).unwrap())].into_iter().collect())), "jack".to_string());
         });
-        let _ = __xlate_check_raises(__ut_res_95, "SnsError", "SnsError", None, self.__base.long_message, None);
-        let __ut_res_96 = __xlate_catch(|| {
+        let _ = __xlate_check_raises(__ut_res_77, "SnsError", "SnsError", None, self.__base.long_message, None);
+        let __ut_res_78 = __xlate_catch(|| {
             parse_fx_profile(&(serde_json::Value::Object(vec![(("code").to_string(), serde_json::to_value(&(200)).unwrap()), (("user").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())), "jack".to_string());
         });
-        let _ = __xlate_check_raises(__ut_res_96, "SnsError", "SnsError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_78, "SnsError", "SnsError", None, self.__base.long_message, None);
     }
 }
 
@@ -8049,35 +8049,35 @@ impl FxFetcherTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(found)), __XlatePyVal::Str(("key").to_string())), __XlatePyVal::Str(("jack").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(found)), __XlatePyVal::Str(("uid").to_string())), __XlatePyVal::Str(("12").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(found)), __XlatePyVal::Str(("name").to_string())), __XlatePyVal::Str(("jack dorsey").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List(({ let __v = ((found).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|i| i.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()).iter().map(|__pyv_98| __xlate_py_from_json((__pyv_98))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("1001").to_string()), __XlatePyVal::Str(("1004").to_string()), __XlatePyVal::Str(("1005").to_string()), __XlatePyVal::Str(("1006").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(({ let __v = ((found).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|i| i.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()).iter().map(|__pyv_80| __xlate_py_from_json((__pyv_80))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("1001").to_string()), __XlatePyVal::Str(("1004").to_string()), __XlatePyVal::Str(("1005").to_string()), __XlatePyVal::Str(("1006").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_lookup_unknown_user_raises(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()));
-        let __ut_res_99 = __xlate_catch_future(async {
+        let __ut_res_81 = __xlate_catch_future(async {
             (fetcher.lookup("x".to_string(), "@nope_nope".to_string())).await;
         }).await;
-        let _ = __xlate_check_raises(__ut_res_99, "SnsError", "SnsError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_81, "SnsError", "SnsError", None, self.__base.long_message, None);
     }
     pub async fn test_poll_uses_statuses(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::to_value(&(vec![(serde_json::Value::String(("/statuses").to_string()), serde_json::to_value(&(200)).unwrap(), STATUSES_PAYLOAD)])).unwrap()));
         let (mut items, mut uid) = (fetcher.poll(&(serde_json::Value::Object(vec![(("platform").to_string(), serde_json::to_value(&("x")).unwrap()), (("key").to_string(), serde_json::to_value(&("jack")).unwrap())].into_iter().collect())))).await;
-        { let __v = match &(uid) { Some(__pyv_101) => __XlatePyVal::Str((__pyv_101).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).id).clone()).collect::<Vec<_>>()).iter().map(|__pyv_103| __XlatePyVal::Str((__pyv_103).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("1001").to_string()), __XlatePyVal::Str(("1004").to_string()), __XlatePyVal::Str(("1005").to_string()), __XlatePyVal::Str(("1006").to_string())]), self.__base.long_message, None);
+        { let __v = match &(uid) { Some(__pyv_83) => __XlatePyVal::Str((__pyv_83).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).id).clone()).collect::<Vec<_>>()).iter().map(|__pyv_85| __XlatePyVal::Str((__pyv_85).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("1001").to_string()), __XlatePyVal::Str(("1004").to_string()), __XlatePyVal::Str(("1005").to_string()), __XlatePyVal::Str(("1006").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_rate_limit_raises(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::to_value(&(vec![(serde_json::Value::String(("/statuses").to_string()), serde_json::to_value(&(429)).unwrap(), serde_json::Value::Object(vec![(("code").to_string(), serde_json::to_value(&(429)).unwrap()), (("message").to_string(), serde_json::to_value(&("Rate limited")).unwrap())].into_iter().collect()))])).unwrap()));
-        let __ut_res_104 = __xlate_catch_future(async {
+        let __ut_res_86 = __xlate_catch_future(async {
             (fetcher.x_fx_posts("jack".to_string())).await;
         }).await;
-        let ctx = __xlate_check_raises(__ut_res_104, "SnsError", "SnsError", None, self.__base.long_message, None);
+        let ctx = __xlate_check_raises(__ut_res_86, "SnsError", "SnsError", None, self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("レート制限").to_string()), __XlatePyVal::Str((format!("{}", ctx.exception)).to_string()), self.__base.long_message, None);
     }
     pub async fn test_code_field_checked_even_on_http_200(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::to_value(&(vec![(serde_json::Value::String(("/2/profile/").to_string()), serde_json::to_value(&(200)).unwrap(), serde_json::Value::Object(vec![(("code").to_string(), serde_json::to_value(&(404)).unwrap()), (("message").to_string(), serde_json::to_value(&("User not found")).unwrap())].into_iter().collect()))])).unwrap()));
-        let __ut_res_105 = __xlate_catch_future(async {
+        let __ut_res_87 = __xlate_catch_future(async {
             (fetcher.x_fx_lookup_user("jack".to_string())).await;
         }).await;
-        let _ = __xlate_check_raises(__ut_res_105, "SnsError", "SnsError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_87, "SnsError", "SnsError", None, self.__base.long_message, None);
     }
 }
 
@@ -8112,23 +8112,23 @@ impl FxBaseTest {
         let mut old = { let __k = "FXTWITTER_API_BASE".to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_107: Option<()> = None;
-            let mut __try_pend_108: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_106 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_89: Option<()> = None;
+            let mut __try_pend_90: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_88 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 __xlate_assert_eq(__XlatePyVal::Str((_sns_fx_base()).to_string()), __XlatePyVal::Str(("https://api.fxtwitter.com").to_string()), self.__base.long_message, None);
                 std::env::set_var(&"FXTWITTER_API_BASE", &"http://localhost:8787/");
                 __xlate_assert_eq(__XlatePyVal::Str((_sns_fx_base()).to_string()), __XlatePyVal::Str(("http://localhost:8787").to_string()), self.__base.long_message, None);
                 None
             }));
-            match __try_res_106 {
+            match __try_res_88 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_107 = __r;
+                        __try_ret_89 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_108 = Some(__payload);
+                    __try_pend_90 = Some(__payload);
                 }
             }
             if old.is_none() {
@@ -8136,10 +8136,10 @@ impl FxBaseTest {
             } else {
                 std::env::set_var(&"FXTWITTER_API_BASE", &old);
             }
-            if let Some(__p) = __try_pend_108 {
+            if let Some(__p) = __try_pend_90 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_107 {
+            if let Some(__v) = __try_ret_89 {
                 return;
             }
         }

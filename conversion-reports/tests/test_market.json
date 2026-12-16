@@ -2,8 +2,8 @@
   "source": "tests/test_market.py",
   "from": "python",
   "to": "rust",
-  "total": 759,
-  "full": 711,
+  "total": 763,
+  "full": 716,
   "partial": 38,
   "unsupported": [
     {
@@ -56,12 +56,6 @@
     },
     {
       "src": "tests/test_market.py:154:12",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_market.py:222:12",
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"
