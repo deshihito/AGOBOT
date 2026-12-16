@@ -3087,7 +3087,7 @@ pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
 }
 
 pub fn _resolve_roles(guild: &Value, role_ids: Vec<i64>) -> Vec<Value> {
-    let mut assignable = _assignable_roles(guild, { None }).iter().map(|role| (((*role).get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(), ((*role)).clone())).collect::<std::collections::HashMap<_, _>>();
+    let mut assignable = _assignable_roles(guild, { None }).iter().map(|role| ((*role).get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), ((*role)).clone())).collect::<std::collections::HashMap<_, _>>();
     role_ids.iter().filter(|role_id| assignable.contains_key(&(**role_id))).map(|role_id| (assignable).get(&(*role_id)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*role_id)))).clone()).collect::<Vec<_>>()
 }
 

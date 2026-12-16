@@ -5961,7 +5961,6 @@ impl DoubtFlowTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "ctx" => __xlate_catch(|| { self.ctx(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "new_game" => __xlate_catch(|| { self.new_game(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "play" => __xlate_catch(|| { __xlate_block_on(async { (self.play(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_join_after_start_is_rejected" => __xlate_catch(|| { __xlate_block_on(async { (self.test_join_after_start_is_rejected()).await; }); }),
                         "test_too_few_players_closes_recruitment" => __xlate_catch(|| { __xlate_block_on(async { (self.test_too_few_players_closes_recruitment()).await; }); }),
                         "test_second_doubt_in_running_channel_is_refused" => __xlate_catch(|| { __xlate_block_on(async { (self.test_second_doubt_in_running_channel_is_refused()).await; }); }),
@@ -5992,7 +5991,6 @@ impl DoubtFlowTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "ctx" => __xlate_catch(|| { self.ctx(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "new_game" => __xlate_catch(|| { self.new_game(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "play" => __xlate_catch_future(async { (self.play(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_join_after_start_is_rejected" => __xlate_catch_future(async { (self.test_join_after_start_is_rejected()).await; }).await,
                         "test_too_few_players_closes_recruitment" => __xlate_catch_future(async { (self.test_too_few_players_closes_recruitment()).await; }).await,
                         "test_second_doubt_in_running_channel_is_refused" => __xlate_catch_future(async { (self.test_second_doubt_in_running_channel_is_refused()).await; }).await,
@@ -6029,7 +6027,9 @@ impl DoubtFlowTest {
         self.cog.games[self.channel.id] = serde_json::to_value(&(game)).unwrap();
         game
     }
-    // UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_doubt_flow.py:29:4)
+    pub async fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_doubt_flow.py:29:4)")
+    }
     pub async fn test_join_after_start_is_rejected(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_doubt_flow.py:39:8)
     }

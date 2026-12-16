@@ -1037,20 +1037,18 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
 struct __XlateCount {
-    cur: std::rc::Rc<std::cell::Cell<i64>>,
+    cur: std::sync::Arc<std::sync::atomic::AtomicI64>,
     step: i64,
 }
 impl __XlateCount {
     fn new(__start: i64, __step: i64) -> Self {
         Self {
-            cur: std::rc::Rc::new(std::cell::Cell::new(__start)),
+            cur: std::sync::Arc::new(std::sync::atomic::AtomicI64::new(__start)),
             step: __step,
         }
     }
     fn next_val(&self) -> i64 {
-        let __v = self.cur.get();
-        self.cur.set(__v + self.step);
-        __v
+        self.cur.fetch_add(self.step, std::sync::atomic::Ordering::SeqCst)
     }
 }
 #[allow(dead_code)]

@@ -2487,7 +2487,7 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
     if ((state).get("pool_token").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool_token"))).clone() + held - TOTAL_TOKEN_SUPPLY).abs() > 0.01 {
         state["pool_token"] = serde_json::to_value(&(f64::max(((0.0) as f64), ((TOTAL_TOKEN_SUPPLY - held) as f64)))).unwrap();
     }
-    state["rate"] = serde_json::to_value(&(f64::min(((RATE_MAX) as f64), ((f64::max(((RATE_MIN) as f64), (((state).get("rate").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate"))).clone()) as f64))) as f64)))).unwrap();
+    state["rate"] = serde_json::to_value(&(f64::min(((RATE_MAX) as f64), ((f64::max(((RATE_MIN) as f64), __xlate_value_as_float(&((state).get("rate").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate"))).clone())).unwrap_or(0.0))) as f64)))).unwrap();
     state
 }
 

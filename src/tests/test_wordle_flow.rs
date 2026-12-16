@@ -5471,7 +5471,6 @@ impl WordleFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_shared_win_records_ranking" => __xlate_catch(|| { __xlate_block_on(async { (self.test_shared_win_records_ranking()).await; }); }),
                         "test_solo_only_host_and_six_misses" => __xlate_catch(|| { __xlate_block_on(async { (self.test_solo_only_host_and_six_misses()).await; }); }),
                         "test_give_up_and_duplicate" => __xlate_catch(|| { __xlate_block_on(async { (self.test_give_up_and_duplicate()).await; }); }),
@@ -5495,7 +5494,6 @@ impl WordleFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_shared_win_records_ranking" => __xlate_catch_future(async { (self.test_shared_win_records_ranking()).await; }).await,
                         "test_solo_only_host_and_six_misses" => __xlate_catch_future(async { (self.test_solo_only_host_and_six_misses()).await; }).await,
                         "test_give_up_and_duplicate" => __xlate_catch_future(async { (self.test_give_up_and_duplicate()).await; }).await,
@@ -5519,7 +5517,9 @@ impl WordleFlowTest {
         self.m2 = FakeMember::new(serde_json::to_value(&(2)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         self.cog = crate::core::game::wordle::cog::Wordle::new(__XlateNamespace::new(vec![]));
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_wordle_flow.py:60:4)
+    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_wordle_flow.py:60:4)")
+    }
     pub async fn guess<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `g`")
     }
@@ -5633,7 +5633,6 @@ impl WordleRealMessageTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "start_real" => __xlate_catch(|| { __xlate_block_on(async { (self.start_real()).await; }); }),
                         "test_board_is_edited_in_place" => __xlate_catch(|| { __xlate_block_on(async { (self.test_board_is_edited_in_place()).await; }); }),
                         "test_win_on_sixth_guess_ends_game" => __xlate_catch(|| { __xlate_block_on(async { (self.test_win_on_sixth_guess_ends_game()).await; }); }),
                         "test_guess_after_over_is_rejected" => __xlate_catch(|| { __xlate_block_on(async { (self.test_guess_after_over_is_rejected()).await; }); }),
@@ -5656,7 +5655,6 @@ impl WordleRealMessageTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "start_real" => __xlate_catch_future(async { (self.start_real()).await; }).await,
                         "test_board_is_edited_in_place" => __xlate_catch_future(async { (self.test_board_is_edited_in_place()).await; }).await,
                         "test_win_on_sixth_guess_ends_game" => __xlate_catch_future(async { (self.test_win_on_sixth_guess_ends_game()).await; }).await,
                         "test_guess_after_over_is_rejected" => __xlate_catch_future(async { (self.test_guess_after_over_is_rejected()).await; }).await,
@@ -5679,7 +5677,9 @@ impl WordleRealMessageTest {
         self.m2 = FakeMember::new(serde_json::to_value(&(2)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         self.cog = crate::core::game::wordle::cog::Wordle::new(__XlateNamespace::new(vec![]));
     }
-    // UNIMPLEMENTED: return type of `start_real` cannot be determined uniquely from its return statements (tests/test_wordle_flow.py:180:4)
+    pub async fn start_real(&mut self) {
+        todo!("UNIMPLEMENTED: return type of `start_real` cannot be determined uniquely from its return statements (tests/test_wordle_flow.py:180:4)")
+    }
     pub async fn guess<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
         todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `g`")
     }

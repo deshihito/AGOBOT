@@ -2400,7 +2400,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
         if !(!(chars).is_empty()) {
             continue;
         }
-        chars.sort_by_cached_key(|c| ((*c)).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone());
+        chars.sort_by_cached_key(|c| { let __v = &(((*c)).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()); if let Some(__f) = __v.as_f64() { let __k = if __f == 0.0 { 0.0f64 } else { __f }; let __b = __k.to_bits(); let __ob = if (__b >> 63) != 0 { !__b } else { __b ^ (1u64 << 63) }; (0u8, __ob, __v.as_i64().unwrap_or(0), String::new()) } else if let Some(__b) = __v.as_bool() { let __k = if __b { 1.0f64 } else { 0.0f64 }; let __ob = __k.to_bits() ^ (1u64 << 63); (0u8, __ob, if __b { 1i64 } else { 0i64 }, String::new()) } else if let Some(__s) = __v.as_str() { (1u8, 0u64, 0i64, __s.to_string()) } else { (2u8, 0u64, 0i64, String::new()) } });
         let mut lines = chars.iter().map(|c| format!("{} ×{}", crate::core::game::gacha::gacha::character_line(&((*c))), (owned).get((((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ((*c)).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()))).clone())).collect::<Vec<_>>();
         embed.add_field(rarity.to_string(), lines.join("\n"), false);
     }

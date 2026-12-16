@@ -2631,7 +2631,6 @@ impl JinrouRankingTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "asyncTearDown" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncTearDown()).await; }); }),
-                        "top" => __xlate_catch(|| { __xlate_block_on(async { (self.top()).await; }); }),
                         "test_village_win_whole_team" => __xlate_catch(|| { __xlate_block_on(async { (self.test_village_win_whole_team()).await; }); }),
                         "test_wolf_win_whole_team" => __xlate_catch(|| { __xlate_block_on(async { (self.test_wolf_win_whole_team()).await; }); }),
                         "test_hage_win" => __xlate_catch(|| { __xlate_block_on(async { (self.test_hage_win()).await; }); }),
@@ -2654,7 +2653,6 @@ impl JinrouRankingTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "asyncTearDown" => __xlate_catch_future(async { (self.asyncTearDown()).await; }).await,
-                        "top" => __xlate_catch_future(async { (self.top()).await; }).await,
                         "test_village_win_whole_team" => __xlate_catch_future(async { (self.test_village_win_whole_team()).await; }).await,
                         "test_wolf_win_whole_team" => __xlate_catch_future(async { (self.test_wolf_win_whole_team()).await; }).await,
                         "test_hage_win" => __xlate_catch_future(async { (self.test_hage_win()).await; }).await,
@@ -2680,7 +2678,9 @@ impl JinrouRankingTest {
     pub async fn asyncTearDown(&mut self) {
         { let __v = self.saved; *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
     }
-    // UNIMPLEMENTED: return type of `top` cannot be determined uniquely from its return statements (tests/test_ranking_jinrou.py:27:4)
+    pub async fn top(&mut self) {
+        todo!("UNIMPLEMENTED: return type of `top` cannot be determined uniquely from its return statements (tests/test_ranking_jinrou.py:27:4)")
+    }
     pub async fn test_village_win_whole_team(&mut self) {
         (self.cog._record_team_win(self.game)).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

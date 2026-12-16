@@ -153,21 +153,31 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 #[allow(dead_code)]
 #[derive(Clone)]
-struct __XlateObject(std::rc::Rc<()>);
+struct __XlateObject(std::sync::Arc<()>);
 impl __XlateObject {
     fn new() -> Self {
-        Self(std::rc::Rc::new(()))
+        Self(std::sync::Arc::new(()))
     }
 }
 impl PartialEq for __XlateObject {
     fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<__XlateObject> for &__XlateObject {
+    fn eq(&self, __other: &__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<&__XlateObject> for __XlateObject {
+    fn eq(&self, __other: &&__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
     }
 }
 impl Eq for __XlateObject {}
 impl std::hash::Hash for __XlateObject {
     fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
-        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+        (std::sync::Arc::as_ptr(&self.0) as usize).hash(__state);
     }
 }
 impl std::fmt::Debug for __XlateObject {
@@ -175,7 +185,7 @@ impl std::fmt::Debug for __XlateObject {
         write!(
             __f,
             "<object object at {:#x}>",
-            std::rc::Rc::as_ptr(&self.0) as usize
+            std::sync::Arc::as_ptr(&self.0) as usize
         )
     }
 }
@@ -5402,7 +5412,9 @@ impl RedirectTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: function `_resolver` has unannotated parameter(s): host (tests/test_web_search.py:105:4)
+    pub fn _resolver<__T0, __T1>(__arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: function `_resolver` has unannotated parameter(s): host (tests/test_web_search.py:105:4)")
+    }
     pub async fn test_redirect_to_private_is_rejected_before_second_request(&mut self) {
         let mut session = FakeSession::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new())).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_web_search.py:120:8)

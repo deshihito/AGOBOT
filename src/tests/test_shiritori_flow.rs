@@ -6598,7 +6598,6 @@ impl ShiritoriFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_not_enough_players_cleans_state" => __xlate_catch(|| { __xlate_block_on(async { (self.test_not_enough_players_cleans_state()).await; }); }),
                         "test_duplicate_recruit_refused" => __xlate_catch(|| { __xlate_block_on(async { (self.test_duplicate_recruit_refused()).await; }); }),
                         "wait_turn" => __xlate_catch(|| { __xlate_block_on(async { (self.wait_turn(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
@@ -6622,7 +6621,6 @@ impl ShiritoriFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_not_enough_players_cleans_state" => __xlate_catch_future(async { (self.test_not_enough_players_cleans_state()).await; }).await,
                         "test_duplicate_recruit_refused" => __xlate_catch_future(async { (self.test_duplicate_recruit_refused()).await; }).await,
                         "wait_turn" => __xlate_catch_future(async { (self.wait_turn(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
@@ -6645,7 +6643,9 @@ impl ShiritoriFlowTest {
         self.members = { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|i| FakeMember::new(serde_json::to_value(&(i)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null })).collect::<Vec<_>>();
         self.cog = crate::core::game::shiritori::cog::OdaiShiritori::new(__XlateNamespace::new(vec![]));
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_shiritori_flow.py:81:4)
+    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_shiritori_flow.py:81:4)")
+    }
     pub async fn test_not_enough_players_cleans_state(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_shiritori_flow.py:91:8)
         __xlate_assert_in(__XlatePyVal::Str(("人数不足").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);

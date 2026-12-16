@@ -1046,21 +1046,31 @@ fn __xlate_parse_float(s: &str) -> f64 {
 
 #[allow(dead_code)]
 #[derive(Clone)]
-struct __XlateObject(std::rc::Rc<()>);
+struct __XlateObject(std::sync::Arc<()>);
 impl __XlateObject {
     fn new() -> Self {
-        Self(std::rc::Rc::new(()))
+        Self(std::sync::Arc::new(()))
     }
 }
 impl PartialEq for __XlateObject {
     fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<__XlateObject> for &__XlateObject {
+    fn eq(&self, __other: &__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<&__XlateObject> for __XlateObject {
+    fn eq(&self, __other: &&__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
     }
 }
 impl Eq for __XlateObject {}
 impl std::hash::Hash for __XlateObject {
     fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
-        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+        (std::sync::Arc::as_ptr(&self.0) as usize).hash(__state);
     }
 }
 impl std::fmt::Debug for __XlateObject {
@@ -1068,7 +1078,7 @@ impl std::fmt::Debug for __XlateObject {
         write!(
             __f,
             "<object object at {:#x}>",
-            std::rc::Rc::as_ptr(&self.0) as usize
+            std::sync::Arc::as_ptr(&self.0) as usize
         )
     }
 }
@@ -2514,7 +2524,7 @@ pub fn compute_asset_ranking(balances: &Value, token_balances: &Value, rate: f64
         let mut token_value = ((tokens * ((rate) as f64)) as i64);
         rows.push(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(__str_of(&uid))).unwrap()), (("balance").to_string(), serde_json::to_value(&(balance)).unwrap()), (("token_value").to_string(), serde_json::to_value(&(token_value)).unwrap()), (("total").to_string(), serde_json::to_value(&(balance + token_value)).unwrap())].into_iter().collect()));
     }
-    rows.sort_by_cached_key(|row| (__xlate_value_unary("-", &((*row)).get("total").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total"))).clone()), ((*row)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()));
+    rows.sort_by_cached_key(|row| ({ let __v = &(__xlate_value_unary("-", &((*row)).get("total").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total"))).clone())); if let Some(__f) = __v.as_f64() { let __k = if __f == 0.0 { 0.0f64 } else { __f }; let __b = __k.to_bits(); let __ob = if (__b >> 63) != 0 { !__b } else { __b ^ (1u64 << 63) }; (0u8, __ob, __v.as_i64().unwrap_or(0), String::new()) } else if let Some(__b) = __v.as_bool() { let __k = if __b { 1.0f64 } else { 0.0f64 }; let __ob = __k.to_bits() ^ (1u64 << 63); (0u8, __ob, if __b { 1i64 } else { 0i64 }, String::new()) } else if let Some(__s) = __v.as_str() { (1u8, 0u64, 0i64, __s.to_string()) } else { (2u8, 0u64, 0i64, String::new()) } }, { let __v = &(((*row)).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()); if let Some(__f) = __v.as_f64() { let __k = if __f == 0.0 { 0.0f64 } else { __f }; let __b = __k.to_bits(); let __ob = if (__b >> 63) != 0 { !__b } else { __b ^ (1u64 << 63) }; (0u8, __ob, __v.as_i64().unwrap_or(0), String::new()) } else if let Some(__b) = __v.as_bool() { let __k = if __b { 1.0f64 } else { 0.0f64 }; let __ob = __k.to_bits() ^ (1u64 << 63); (0u8, __ob, if __b { 1i64 } else { 0i64 }, String::new()) } else if let Some(__s) = __v.as_str() { (1u8, 0u64, 0i64, __s.to_string()) } else { (2u8, 0u64, 0i64, String::new()) } }));
     __xlate_slice_vec(&rows, None, Some(std::cmp::max(0, ((limit) as i64)) as i64), None)
 }
 

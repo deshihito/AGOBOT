@@ -1652,7 +1652,7 @@ pub fn top_partners(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64, limit:
 
 pub fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
     let mut indexed = { let __v = (hist).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { { let __src: Vec<i64> = (__v.unwrap()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } }.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (hour, count) = __comp_item.clone(); if __xlate_value_compare(">", &count, &serde_json::to_value(&(0)).unwrap()) { Some((count, hour)) } else { None } }).collect::<Vec<_>>();
-    indexed.sort_by_cached_key(|item| (__xlate_value_unary("-", &((*item)).0), ((*item)).1));
+    indexed.sort_by_cached_key(|item| ({ let __v = &(__xlate_value_unary("-", &((*item)).0)); if let Some(__f) = __v.as_f64() { let __k = if __f == 0.0 { 0.0f64 } else { __f }; let __b = __k.to_bits(); let __ob = if (__b >> 63) != 0 { !__b } else { __b ^ (1u64 << 63) }; (0u8, __ob, __v.as_i64().unwrap_or(0), String::new()) } else if let Some(__b) = __v.as_bool() { let __k = if __b { 1.0f64 } else { 0.0f64 }; let __ob = __k.to_bits() ^ (1u64 << 63); (0u8, __ob, if __b { 1i64 } else { 0i64 }, String::new()) } else if let Some(__s) = __v.as_str() { (1u8, 0u64, 0i64, __s.to_string()) } else { (2u8, 0u64, 0i64, String::new()) } }, ((*item)).1));
     __xlate_slice_vec(&indexed, None, Some(limit as i64), None).iter().filter_map(|__comp_item| { let (_count, hour) = __comp_item.clone(); Some(hour) }).collect::<Vec<_>>()
 }
 

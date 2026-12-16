@@ -6949,7 +6949,6 @@ impl DaifugoFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "assert_no_emoji" => __xlate_catch(|| { self.assert_no_emoji(); }),
                         "test_three_humans_play_by_menu" => __xlate_catch(|| { __xlate_block_on(async { (self.test_three_humans_play_by_menu()).await; }); }),
                         "test_solo_with_bots_and_timeout_pass" => __xlate_catch(|| { __xlate_block_on(async { (self.test_solo_with_bots_and_timeout_pass()).await; }); }),
@@ -6974,7 +6973,6 @@ impl DaifugoFlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "assert_no_emoji" => __xlate_catch(|| { self.assert_no_emoji(); }),
                         "test_three_humans_play_by_menu" => __xlate_catch_future(async { (self.test_three_humans_play_by_menu()).await; }).await,
                         "test_solo_with_bots_and_timeout_pass" => __xlate_catch_future(async { (self.test_solo_with_bots_and_timeout_pass()).await; }).await,
@@ -6998,7 +6996,9 @@ impl DaifugoFlowTest {
         self.members = { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|i| (i, FakeMember::new(serde_json::to_value(&(i)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null }))).collect::<std::collections::HashMap<_, _>>();
         self.cog = crate::core::game::daifugo::cog::Daifugo::new(__XlateNamespace::new(vec![]));
     }
-    // UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_daifugo_flow.py:116:4)
+    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_daifugo_flow.py:116:4)")
+    }
     pub fn assert_no_emoji(&mut self) {
         __xlate_assert_eq(__XlatePyVal::List((self.channel.texts().iter().filter(|t| (__data_EMOJI().search(&(**t))).as_ref().is_some_and(|__x| true)).map(|t| ((*t)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_54| __XlatePyVal::Str((__pyv_54).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }

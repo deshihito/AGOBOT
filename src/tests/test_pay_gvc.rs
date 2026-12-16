@@ -6393,7 +6393,6 @@ impl PayTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "set_balance" => __xlate_catch(|| { self.set_balance(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "balance" => __xlate_catch(|| { self.balance(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_successful_pay_moves_coins_and_records_history" => __xlate_catch(|| { self.test_successful_pay_moves_coins_and_records_history(); }),
                         "test_pay_replies_are_coin_embeds" => __xlate_catch(|| { self.test_pay_replies_are_coin_embeds(); }),
                         "test_wallet_reply_is_coin_embed" => __xlate_catch(|| { self.test_wallet_reply_is_coin_embed(); }),
@@ -6433,7 +6432,9 @@ impl PayTest {
     pub fn set_balance(&mut self, user_id: String, balance: i64) {
         self.db.table("users".to_string()).insert(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("balance").to_string(), serde_json::to_value(&(balance)).unwrap()), (("debt").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())).execute();
     }
-    // UNIMPLEMENTED: return type of `balance` cannot be determined uniquely from its return statements (tests/test_pay_gvc.py:102:4)
+    pub fn balance<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `balance` cannot be determined uniquely from its return statements (tests/test_pay_gvc.py:102:4)")
+    }
     pub async fn pay<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `pay` has unannotated parameter `receiver`")
     }

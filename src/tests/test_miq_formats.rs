@@ -2178,21 +2178,31 @@ impl __XlateImageDraw {
 
 #[allow(dead_code)]
 #[derive(Clone)]
-struct __XlateObject(std::rc::Rc<()>);
+struct __XlateObject(std::sync::Arc<()>);
 impl __XlateObject {
     fn new() -> Self {
-        Self(std::rc::Rc::new(()))
+        Self(std::sync::Arc::new(()))
     }
 }
 impl PartialEq for __XlateObject {
     fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<__XlateObject> for &__XlateObject {
+    fn eq(&self, __other: &__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<&__XlateObject> for __XlateObject {
+    fn eq(&self, __other: &&__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
     }
 }
 impl Eq for __XlateObject {}
 impl std::hash::Hash for __XlateObject {
     fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
-        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+        (std::sync::Arc::as_ptr(&self.0) as usize).hash(__state);
     }
 }
 impl std::fmt::Debug for __XlateObject {
@@ -2200,7 +2210,7 @@ impl std::fmt::Debug for __XlateObject {
         write!(
             __f,
             "<object object at {:#x}>",
-            std::rc::Rc::as_ptr(&self.0) as usize
+            std::sync::Arc::as_ptr(&self.0) as usize
         )
     }
 }
@@ -9937,7 +9947,6 @@ impl MiqRendererTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_check_png" => __xlate_catch(|| { self._check_png(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_manga_renderer" => __xlate_catch(|| { self.test_manga_renderer(); }),
                         "test_manga_renderer_without_avatar" => __xlate_catch(|| { self.test_manga_renderer_without_avatar(); }),
                         "test_music_renderer" => __xlate_catch(|| { self.test_music_renderer(); }),
@@ -9962,7 +9971,9 @@ impl MiqRendererTest {
         self.avatar = _avatar_bytes((200, 80, 120));
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    // UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:61:4)
+    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:61:4)")
+    }
     pub fn test_manga_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_manga_png(Some(self.avatar), "これはテストのセリフです".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
         self._check_png(data);
@@ -10182,7 +10193,6 @@ impl MiqNewRendererTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_check_png" => __xlate_catch(|| { self._check_png(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_news_renderer" => __xlate_catch(|| { self.test_news_renderer(); }),
                         "test_news_renderer_without_avatar" => __xlate_catch(|| { self.test_news_renderer_without_avatar(); }),
                         "test_xpost_renderer" => __xlate_catch(|| { self.test_xpost_renderer(); }),
@@ -10204,7 +10214,9 @@ impl MiqNewRendererTest {
         self.avatar = _avatar_bytes((200, 80, 120));
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    // UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:245:4)
+    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:245:4)")
+    }
     pub fn test_news_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_news_png(Some(self.avatar), "大きなニュースが入りました".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))));
         let mut img = self._check_png(data);
@@ -10251,7 +10263,6 @@ impl MiqExtraRendererTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_check_png" => __xlate_catch(|| { self._check_png(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_blueprint_renderer" => __xlate_catch(|| { self.test_blueprint_renderer(); }),
                         "test_blueprint_renderer_without_avatar" => __xlate_catch(|| { self.test_blueprint_renderer_without_avatar(); }),
                         "test_pixel_renderer" => __xlate_catch(|| { self.test_pixel_renderer(); }),
@@ -10284,7 +10295,9 @@ impl MiqExtraRendererTest {
         self.avatar = _avatar_bytes((200, 80, 120));
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    // UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:292:4)
+    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:292:4)")
+    }
     pub fn test_blueprint_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_blueprint_png(Some(self.avatar), "設計図風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).map(|__x| __str_of(&(__x))), Some("2026.11.05".to_string()));
         let mut img = self._check_png(data);
@@ -10366,7 +10379,6 @@ impl MiqMoreFormatsTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_check_png" => __xlate_catch(|| { self._check_png(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_pair_entry" => __xlate_catch(|| { self._pair_entry(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_pair_renderer_two_entries" => __xlate_catch(|| { self.test_pair_renderer_two_entries(); }),
                         "test_pair_renderer_single_entry" => __xlate_catch(|| { self.test_pair_renderer_single_entry(); }),
@@ -10406,7 +10418,9 @@ impl MiqMoreFormatsTest {
         self.avatar = _avatar_bytes((200, 80, 120));
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    // UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:396:4)
+    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:396:4)")
+    }
     pub fn _pair_entry(&mut self, name: String, username: String, text: String, author_key: i64, minute: i64) -> Value {
         let mut entry = _entry(name, text, author_key, minute, ());
         entry["username"] = serde_json::to_value(&(username)).unwrap();
@@ -10665,7 +10679,6 @@ impl MiqLineMediaTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_check_png" => __xlate_catch(|| { self._check_png(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_image_only_entry_renders" => __xlate_catch(|| { self.test_image_only_entry_renders(); }),
                         "test_custom_emoji_segment_renders_inline" => __xlate_catch(|| { self.test_custom_emoji_segment_renders_inline(); }),
                         "test_sticker_entry_renders_without_bubble" => __xlate_catch(|| { self.test_sticker_entry_renders_without_bubble(); }),
@@ -10689,7 +10702,9 @@ impl MiqLineMediaTest {
     pub fn setUp(&mut self) {
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    // UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:681:4)
+    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:681:4)")
+    }
     pub fn test_image_only_entry_renders(&mut self) {
         let mut color = (255, 0, 128);
         let mut entry = _entry("写真家".to_string(), "".to_string(), 1, 39, ());
@@ -11142,7 +11157,6 @@ impl MiqRegenerateDispatchTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "tearDown" => __xlate_catch(|| { self.tearDown(); }),
                         "_target" => __xlate_catch(|| { self._target(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "_regen" => __xlate_catch(|| { self._regen(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_single_format_dispatches_to_build_file" => __xlate_catch(|| { self.test_single_format_dispatches_to_build_file(); }),
                         "test_line_dispatches_to_chain_builder" => __xlate_catch(|| { self.test_line_dispatches_to_chain_builder(); }),
                         "test_pair_dispatches_to_chain_builder" => __xlate_catch(|| { self.test_pair_dispatches_to_chain_builder(); }),
@@ -11180,7 +11194,9 @@ impl MiqRegenerateDispatchTest {
     pub fn _target(&mut self, author_id: i64, text: String) -> _FakeMessage {
         _FakeMessage::new(serde_json::to_value(&(author_id)).unwrap(), text, serde_json::Value::Null)
     }
-    // UNIMPLEMENTED: return type of `_regen` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:1033:4)
+    pub fn _regen<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: return type of `_regen` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:1033:4)")
+    }
     pub fn test_single_format_dispatches_to_build_file(&mut self) {
         let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "manga".to_string());
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");

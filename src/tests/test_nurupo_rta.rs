@@ -7094,7 +7094,6 @@ impl OnMessageTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "records" => __xlate_catch(|| { self.records(); }),
                         "test_record_and_announce" => __xlate_catch(|| { __xlate_block_on(async { (self.test_record_and_announce()).await; }); }),
                         "test_self_ga_does_not_record" => __xlate_catch(|| { __xlate_block_on(async { (self.test_self_ga_does_not_record()).await; }); }),
                         "test_expired_nurupo_does_not_record" => __xlate_catch(|| { __xlate_block_on(async { (self.test_expired_nurupo_does_not_record()).await; }); }),
@@ -7123,7 +7122,6 @@ impl OnMessageTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "records" => __xlate_catch(|| { self.records(); }),
                         "test_record_and_announce" => __xlate_catch_future(async { (self.test_record_and_announce()).await; }).await,
                         "test_self_ga_does_not_record" => __xlate_catch_future(async { (self.test_self_ga_does_not_record()).await; }).await,
                         "test_expired_nurupo_does_not_record" => __xlate_catch_future(async { (self.test_expired_nurupo_does_not_record()).await; }).await,
@@ -7156,7 +7154,9 @@ impl OnMessageTest {
     pub async fn say<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
         todo!("UNIMPLEMENTED: method `say` has unannotated parameter `user_id`")
     }
-    // UNIMPLEMENTED: return type of `records` cannot be determined uniquely from its return statements (tests/test_nurupo_rta.py:232:4)
+    pub fn records(&mut self) {
+        todo!("UNIMPLEMENTED: return type of `records` cannot be determined uniquely from its return statements (tests/test_nurupo_rta.py:232:4)")
+    }
     pub async fn test_record_and_announce(&mut self) {
         (self.say(2, "ぬるぽ", 0, HashMap::new())).await;
         (self.say(3, "ｶﾞｯ", 1.5, HashMap::new())).await;

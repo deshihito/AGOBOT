@@ -7736,7 +7736,7 @@ impl ExileSummaryTest {
     }
     pub async fn run_exile(&mut self, roles: HashMap<i64, String>, target_id: i64) -> (__XlateNamespace, FakeChannel) {
         let mut players = vec![member(1, "P1".to_string()), member(2, "P2".to_string()), member(3, "P3".to_string())];
-        let mut channel = FakeChannel::new(serde_json::to_value(&(players.iter().map(|p| (((*p).get_attr("id")).clone(), (*p))).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        let mut channel = FakeChannel::new(serde_json::to_value(&(players.iter().map(|p| (((*p).get_attr("id")).clone(), ((*p)).clone())).collect::<std::collections::HashMap<_, _>>())).unwrap());
         let mut game = make_game(channel, players, roles);
         let mut mixin = crate::core::game::jinrou::results::ResultsMixin::__xlate_placeholder();
         mixin._notify_reibai = __XlateMock::new("AsyncMock");
@@ -7756,7 +7756,7 @@ impl ExileSummaryTest {
     }
     pub async fn test_slave_substitution_and_partner_are_aggregated(&mut self) {
         let mut players = vec![member(1, "貴族さん".to_string()), member(2, "奴隷さん".to_string()), member(3, "相方さん".to_string())];
-        let mut channel = FakeChannel::new(serde_json::to_value(&(players.iter().map(|p| (((*p).get_attr("id")).clone(), (*p))).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        let mut channel = FakeChannel::new(serde_json::to_value(&(players.iter().map(|p| (((*p).get_attr("id")).clone(), ((*p)).clone())).collect::<std::collections::HashMap<_, _>>())).unwrap());
         let mut game = make_game(channel, players, HashMap::from([(1, "貴族".to_string()), (2, "奴隷".to_string()), (3, "一般通過あごむに".to_string())]));
         game.set_attr("kizoku_slave", serde_json::to_value(&(HashMap::from([(1, 2)]))).unwrap());
         game.set_attr("riacchu_pairs", serde_json::to_value(&(vec![(2, 3)])).unwrap());
@@ -7820,7 +7820,7 @@ impl VictorySummaryTest {
     }
     pub async fn test_village_victory_is_panel(&mut self) {
         let mut players = vec![member(1, "P1".to_string()), member(2, "P2".to_string())];
-        let mut channel = FakeChannel::new(serde_json::to_value(&(players.iter().map(|p| (((*p).get_attr("id")).clone(), (*p))).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        let mut channel = FakeChannel::new(serde_json::to_value(&(players.iter().map(|p| (((*p).get_attr("id")).clone(), ((*p)).clone())).collect::<std::collections::HashMap<_, _>>())).unwrap());
         let mut game = make_game(channel, players, HashMap::from([(1, "一般通過あごむに".to_string()), (2, "占い師".to_string())]));
         game.set_attr("day_count", serde_json::to_value(&(2)).unwrap());
         let mut mixin = crate::core::game::jinrou::gameloop::GameLoopMixin::__xlate_placeholder();

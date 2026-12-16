@@ -2545,6 +2545,10 @@ impl AssistRegistryTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::action_registry::ActionRegistry::__xlate_placeholder()))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -2565,10 +2569,6 @@ impl AssistRegistryTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::action_registry::ActionRegistry::__xlate_placeholder()))
     }
     pub fn setUpClass() {
         // project import `core.general` resolved via crate::

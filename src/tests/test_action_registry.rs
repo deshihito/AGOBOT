@@ -5887,6 +5887,10 @@ impl RegistryConsistencyTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(ActionRegistry::__xlate_placeholder()))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -5908,10 +5912,6 @@ impl RegistryConsistencyTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(ActionRegistry::__xlate_placeholder()))
     }
     pub fn setUpClass() {
         *RegistryConsistencyTest::__classvar_registry().lock().unwrap() = crate::core::general::action_registry::default_registry();
@@ -5962,6 +5962,10 @@ impl ShortcutRootsGenerationTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_roots() -> &'static std::sync::Mutex<Option<Value>> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(None))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -5983,10 +5987,6 @@ impl ShortcutRootsGenerationTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_roots() -> &'static std::sync::Mutex<Option<Value>> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(None))
     }
     pub fn setUpClass() {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): SHORTCUT_ROOTS (tests/test_action_registry.py:99:8)
@@ -6055,6 +6055,10 @@ impl AICandidatesTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_candidates() -> &'static std::sync::Mutex<Option<Value>> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(None))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -6075,10 +6079,6 @@ impl AICandidatesTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_candidates() -> &'static std::sync::Mutex<Option<Value>> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(None))
     }
     pub fn setUpClass() {
         *AICandidatesTest::__classvar_candidates().lock().unwrap() = Some(_action_candidates({ None }));
@@ -6121,6 +6121,14 @@ impl ConfirmTierTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(ActionRegistry::__xlate_placeholder()))
+    }
+    pub fn __classvar_candidates() -> &'static std::sync::Mutex<Option<Value>> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(None))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -6141,14 +6149,6 @@ impl ConfirmTierTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(ActionRegistry::__xlate_placeholder()))
-    }
-    pub fn __classvar_candidates() -> &'static std::sync::Mutex<Option<Value>> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<Option<Value>>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(None))
     }
     pub fn setUpClass() {
         *ConfirmTierTest::__classvar_registry().lock().unwrap() = crate::core::general::action_registry::default_registry();

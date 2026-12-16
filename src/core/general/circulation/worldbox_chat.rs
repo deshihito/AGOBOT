@@ -1769,7 +1769,7 @@ pub fn select_pending(records: &Value, now_seconds: f64, limit: i64) -> Vec<(Str
         }
         chosen.push({ let __t = ((key.to_string(), entry.clone().unwrap())); (__t.0, Some(__t.1)) });
     }
-    chosen.sort_by_cached_key(|kv| if (((*kv)).1).as_ref().is_some_and(|__x| __truthy(__x)) { ((((*kv)).1).as_ref().expect("NoneType is not subscriptable")).get("at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "at"))).clone() } else { serde_json::to_value(&(0.0)).unwrap() });
+    chosen.sort_by_cached_key(|kv| { let __v = &(if (((*kv)).1).as_ref().is_some_and(|__x| __truthy(__x)) { ((((*kv)).1).as_ref().expect("NoneType is not subscriptable")).get("at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "at"))).clone() } else { serde_json::to_value(&(0.0)).unwrap() }); if let Some(__f) = __v.as_f64() { let __k = if __f == 0.0 { 0.0f64 } else { __f }; let __b = __k.to_bits(); let __ob = if (__b >> 63) != 0 { !__b } else { __b ^ (1u64 << 63) }; (0u8, __ob, __v.as_i64().unwrap_or(0), String::new()) } else if let Some(__b) = __v.as_bool() { let __k = if __b { 1.0f64 } else { 0.0f64 }; let __ob = __k.to_bits() ^ (1u64 << 63); (0u8, __ob, if __b { 1i64 } else { 0i64 }, String::new()) } else if let Some(__s) = __v.as_str() { (1u8, 0u64, 0i64, __s.to_string()) } else { (2u8, 0u64, 0i64, String::new()) } });
     __xlate_slice_vec(&chosen, None, Some(limit as i64), None).iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); Some((k, v)) }).collect::<Vec<_>>()
 }
 

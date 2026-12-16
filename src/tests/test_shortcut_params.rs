@@ -6122,6 +6122,10 @@ impl ValidateParamsTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::action_registry::ActionRegistry::__xlate_placeholder()))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -6142,10 +6146,6 @@ impl ValidateParamsTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::action_registry::ActionRegistry::__xlate_placeholder()))
     }
     pub fn setUpClass() {
         *ValidateParamsTest::__classvar_registry().lock().unwrap() = crate::core::general::action_registry::default_registry();
@@ -6198,6 +6198,10 @@ impl VcParamSpecConsistencyTest {
         let mut __this = Self { __base: __XlateTestCase::new() };
         __this
     }
+    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
+        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::action_registry::ActionRegistry::__xlate_placeholder()))
+    }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
         let mut __errs: Vec<(String, String)> = Vec::new();
         while let Some(__cleanup) = self.__base.cleanups.pop() {
@@ -6217,10 +6221,6 @@ impl VcParamSpecConsistencyTest {
             }
         }
         __errs
-    }
-    pub fn __classvar_registry() -> &'static std::sync::Mutex<ActionRegistry> {
-        static DATA: std::sync::OnceLock<std::sync::Mutex<ActionRegistry>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::sync::Mutex::new(crate::core::general::action_registry::ActionRegistry::__xlate_placeholder()))
     }
     pub fn setUpClass() {
         *VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap() = crate::core::general::action_registry::default_registry();
@@ -6244,7 +6244,7 @@ impl VcParamSpecConsistencyTest {
     pub fn test_ranges_match_dispatch_ranges(&mut self) {
         let mut delay = __xlate_index(&((VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().get("vc:echo_start".to_string(), { None })).as_ref().expect("NoneType has no attribute").params.clone()), 0 as i64);
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![match &(delay.min_value) { Some(__pyv_19) => __XlatePyVal::Float(*(__pyv_19)), None => __XlatePyVal::Null }, match &(delay.max_value) { Some(__pyv_21) => __XlatePyVal::Float(*(__pyv_21)), None => __XlatePyVal::Null }]), __XlatePyVal::Tuple(vec![__XlatePyVal::Float((0.1)), __XlatePyVal::Float((30.0))]), self.__base.long_message, None);
-        let mut changer = (VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().get("vc:changer_start".to_string(), { None })).as_ref().expect("NoneType has no attribute").params.clone().iter().map(|p| (((*p).name).clone(), (*p))).collect::<std::collections::HashMap<_, _>>();
+        let mut changer = (VcParamSpecConsistencyTest::__classvar_registry().lock().unwrap().clone().get("vc:changer_start".to_string(), { None })).as_ref().expect("NoneType has no attribute").params.clone().iter().map(|p| (((*p).name).clone(), ((*p)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![match &((changer).get("pitch").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "pitch"))).clone().min_value) { Some(__pyv_25) => __XlatePyVal::Float(*(__pyv_25)), None => __XlatePyVal::Null }, match &((changer).get("pitch").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "pitch"))).clone().max_value) { Some(__pyv_27) => __XlatePyVal::Float(*(__pyv_27)), None => __XlatePyVal::Null }]), __XlatePyVal::Tuple(vec![__xlate_py_unary("-", __XlatePyVal::Float((24.0))), __XlatePyVal::Float((24.0))]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![match &((changer).get("buffer_ms").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "buffer_ms"))).clone().min_value) { Some(__pyv_31) => __XlatePyVal::Float(*(__pyv_31)), None => __XlatePyVal::Null }, match &((changer).get("buffer_ms").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "buffer_ms"))).clone().max_value) { Some(__pyv_33) => __XlatePyVal::Float(*(__pyv_33)), None => __XlatePyVal::Null }]), __XlatePyVal::Tuple(vec![__XlatePyVal::Float((20.0)), __XlatePyVal::Float((2000.0))]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![match &((changer).get("max_ms").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max_ms"))).clone().min_value) { Some(__pyv_37) => __XlatePyVal::Float(*(__pyv_37)), None => __XlatePyVal::Null }, match &((changer).get("max_ms").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max_ms"))).clone().max_value) { Some(__pyv_39) => __XlatePyVal::Float(*(__pyv_39)), None => __XlatePyVal::Null }]), __XlatePyVal::Tuple(vec![__XlatePyVal::Float((20.0)), __XlatePyVal::Float((4000.0))]), self.__base.long_message, None);

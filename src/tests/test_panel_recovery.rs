@@ -145,21 +145,31 @@ fn __xlate_time_sleep(secs: f64) {
 
 #[allow(dead_code)]
 #[derive(Clone)]
-struct __XlateObject(std::rc::Rc<()>);
+struct __XlateObject(std::sync::Arc<()>);
 impl __XlateObject {
     fn new() -> Self {
-        Self(std::rc::Rc::new(()))
+        Self(std::sync::Arc::new(()))
     }
 }
 impl PartialEq for __XlateObject {
     fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<__XlateObject> for &__XlateObject {
+    fn eq(&self, __other: &__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<&__XlateObject> for __XlateObject {
+    fn eq(&self, __other: &&__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
     }
 }
 impl Eq for __XlateObject {}
 impl std::hash::Hash for __XlateObject {
     fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
-        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+        (std::sync::Arc::as_ptr(&self.0) as usize).hash(__state);
     }
 }
 impl std::fmt::Debug for __XlateObject {
@@ -167,7 +177,7 @@ impl std::fmt::Debug for __XlateObject {
         write!(
             __f,
             "<object object at {:#x}>",
-            std::rc::Rc::as_ptr(&self.0) as usize
+            std::sync::Arc::as_ptr(&self.0) as usize
         )
     }
 }
@@ -6913,7 +6923,6 @@ impl FallbackTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "dispatch" => __xlate_catch(|| { __xlate_block_on(async { (self.dispatch(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
-                        "reopened_panel" => __xlate_catch(|| { self.reopened_panel(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_dead_panels_reopen" => __xlate_catch(|| { __xlate_block_on(async { (self.test_dead_panels_reopen()).await; }); }),
                         "test_responded_interaction_is_left_alone" => __xlate_catch(|| { __xlate_block_on(async { (self.test_responded_interaction_is_left_alone()).await; }); }),
                         "test_other_custom_ids_are_ignored" => __xlate_catch(|| { __xlate_block_on(async { (self.test_other_custom_ids_are_ignored()).await; }); }),
@@ -6939,7 +6948,6 @@ impl FallbackTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "dispatch" => __xlate_catch_future(async { (self.dispatch(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "reopened_panel" => __xlate_catch(|| { self.reopened_panel(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_dead_panels_reopen" => __xlate_catch_future(async { (self.test_dead_panels_reopen()).await; }).await,
                         "test_responded_interaction_is_left_alone" => __xlate_catch_future(async { (self.test_responded_interaction_is_left_alone()).await; }).await,
                         "test_other_custom_ids_are_ignored" => __xlate_catch_future(async { (self.test_other_custom_ids_are_ignored()).await; }).await,
@@ -6965,7 +6973,9 @@ impl FallbackTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_recovery.py:208:8)
         interaction.get_attr("response").get("calls").cloned().unwrap_or(serde_json::Value::Null).clone()
     }
-    // UNIMPLEMENTED: return type of `reopened_panel` cannot be determined uniquely from its return statements (tests/test_panel_recovery.py:212:4)
+    pub fn reopened_panel<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `reopened_panel` cannot be determined uniquely from its return statements (tests/test_panel_recovery.py:212:4)")
+    }
     pub async fn test_dead_panels_reopen(&mut self) {
         let mut cases = vec![("panel:general:genre".to_string(), "core.general.panel".to_string(), "GeneralPanel".to_string()), ("panel:general:action".to_string(), "core.general.panel".to_string(), "GeneralPanel".to_string()), ("panel:vc:genre".to_string(), "cogs.vc".to_string(), "VoicePanelView".to_string()), ("panel:vc:commit".to_string(), "cogs.vc".to_string(), "VoicePanelView".to_string()), ("panel:support:action".to_string(), "core.support.panel".to_string(), "SupportPanelView".to_string()), ("panel:game:back".to_string(), "cogs.game".to_string(), "GameHubView".to_string()), ("panel:help:next".to_string(), "cogs.help".to_string(), "HelpView".to_string())];
         for (custom_id, module_name, class_name) in cases {

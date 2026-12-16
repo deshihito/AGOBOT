@@ -6962,7 +6962,6 @@ impl DistanceSelectTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_make_src" => __xlate_catch(|| { self._make_src(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_distance_changes_output_level" => __xlate_catch(|| { self.test_distance_changes_output_level(); }),
                         "test_panel_has_distance_select_and_no_agc" => __xlate_catch(|| { self.test_panel_has_distance_select_and_no_agc(); }),
                         _ => Ok(()),
@@ -6976,7 +6975,9 @@ impl DistanceSelectTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_make_src` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:55:4)
+    pub fn _make_src<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_make_src` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:55:4)")
+    }
     pub fn test_distance_changes_output_level(&mut self) {
         // UNIMPLEMENTED: import `numpy` has no Rust mapping (tests/test_spatial_measured.py:84:8)
         // UNIMPLEMENTED: function `rms` has unannotated parameter(s): distance (tests/test_spatial_measured.py:86:8)
@@ -7113,7 +7114,6 @@ impl SpatialPanelFixesTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_make_view" => __xlate_catch(|| { self._make_view(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_select_defaults_follow_state" => __xlate_catch(|| { self.test_select_defaults_follow_state(); }),
                         "test_toggle_spatial_defers_before_reload" => __xlate_catch(|| { __xlate_block_on(async { (self.test_toggle_spatial_defers_before_reload()).await; }); }),
                         _ => Ok(()),
@@ -7133,7 +7133,6 @@ impl SpatialPanelFixesTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_make_view" => __xlate_catch(|| { self._make_view(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_select_defaults_follow_state" => __xlate_catch(|| { self.test_select_defaults_follow_state(); }),
                         "test_toggle_spatial_defers_before_reload" => __xlate_catch_future(async { (self.test_toggle_spatial_defers_before_reload()).await; }).await,
                         _ => Ok(()),
@@ -7147,7 +7146,9 @@ impl SpatialPanelFixesTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_make_view` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:209:4)
+    pub fn _make_view<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_make_view` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:209:4)")
+    }
     pub fn test_select_defaults_follow_state(&mut self) {
         let mut state = serde_json::Value::Object(vec![(("spatial_room_size").to_string(), serde_json::to_value(&(0.75)).unwrap()), (("spatial_distance").to_string(), serde_json::to_value(&(8.0)).unwrap()), (("spatial_speaker").to_string(), serde_json::to_value(&("pa")).unwrap())].into_iter().collect());
         let (mut view, mut _spatial) = self._make_view(&(state));
@@ -7193,7 +7194,6 @@ impl LiveModeTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_make_src" => __xlate_catch(|| { self._make_src(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_live_band_angles" => __xlate_catch(|| { self.test_live_band_angles(); }),
                         "test_wfs_tap_tables" => __xlate_catch(|| { self.test_wfs_tap_tables(); }),
                         "test_live_mode_renders" => __xlate_catch(|| { self.test_live_mode_renders(); }),
@@ -7208,7 +7208,9 @@ impl LiveModeTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_make_src` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:268:4)
+    pub fn _make_src<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_make_src` cannot be determined uniquely from its return statements (tests/test_spatial_measured.py:268:4)")
+    }
     pub fn test_live_band_angles(&mut self) {
         // import math (mapped)
         let (mut src, mut _spatial) = self._make_src(&(serde_json::Value::Object(vec![(("eq").to_string(), serde_json::to_value(&("spatial")).unwrap()), (("volume").to_string(), serde_json::to_value(&(1.0)).unwrap()), (("spatial_rot_mode").to_string(), serde_json::to_value(&("live")).unwrap())].into_iter().collect())));

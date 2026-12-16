@@ -8399,7 +8399,7 @@ impl ServerAssistPanelTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_support_actions_labels_match_features(&mut self) {
-        let mut features = discover_features(false).iter().map(|feature| (((*feature).key).clone(), (*feature))).collect::<std::collections::HashMap<_, _>>();
+        let mut features = discover_features(false).iter().map(|feature| (((*feature).key).clone(), ((*feature)).clone())).collect::<std::collections::HashMap<_, _>>();
         let mut names = crate::core::support::common::__data_SUPPORT_ACTIONS().iter().map(|choice| (((*choice).value).clone(), ((*choice).name).clone())).collect::<std::collections::HashMap<_, _>>();
         let mut assist_values = (names).keys().cloned().collect::<Vec<_>>().into_iter().filter(|value| value.startswith("assist_")).map(|value| value).collect::<Vec<_>>();
         use crate::core::support::entry::ASSIST_PRESET_ACTIONS;

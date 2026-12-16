@@ -7720,7 +7720,7 @@ impl GameHubPagerTest {
     }
     pub fn pager_buttons(&mut self, view: crate::core::game::hub::cog::GameHubView) -> HashMap<Option<String>, __XlateUiItem> {
         use crate::core::game::hub::cog::GamePageButton;
-        let mut by_id = view.clone().get_children().iter().filter(|c| { let _ = (((**c)).get_custom_id()); false }).map(|c| ((*c).clone().get_custom_id(), (*c))).collect::<std::collections::HashMap<_, _>>();
+        let mut by_id = view.clone().get_children().iter().filter(|c| { let _ = (((**c)).get_custom_id()); false }).map(|c| (((*c).clone().get_custom_id()).clone(), ((*c)).clone())).collect::<std::collections::HashMap<_, _>>();
         by_id
     }
     pub fn test_pager_buttons_state_at_edges(&mut self) {

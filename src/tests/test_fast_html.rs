@@ -8276,7 +8276,6 @@ impl FlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "_run" => __xlate_catch(|| { __xlate_block_on(async { (self._run(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
-                        "_bot_returning" => __xlate_catch(|| { self._bot_returning(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_success_posts_result_with_view" => __xlate_catch(|| { __xlate_block_on(async { (self.test_success_posts_result_with_view()).await; }); }),
                         "test_non_cdn_url_rejected_with_generic_error" => __xlate_catch(|| { __xlate_block_on(async { (self.test_non_cdn_url_rejected_with_generic_error()).await; }); }),
                         "test_no_active_limit_allows_many_issues" => __xlate_catch(|| { __xlate_block_on(async { (self.test_no_active_limit_allows_many_issues()).await; }); }),
@@ -8302,7 +8301,6 @@ impl FlowTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "_run" => __xlate_catch_future(async { (self._run(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "_bot_returning" => __xlate_catch(|| { self._bot_returning(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_success_posts_result_with_view" => __xlate_catch_future(async { (self.test_success_posts_result_with_view()).await; }).await,
                         "test_non_cdn_url_rejected_with_generic_error" => __xlate_catch_future(async { (self.test_non_cdn_url_rejected_with_generic_error()).await; }).await,
                         "test_no_active_limit_allows_many_issues" => __xlate_catch_future(async { (self.test_no_active_limit_allows_many_issues()).await; }).await,
@@ -8326,7 +8324,9 @@ impl FlowTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((harness.spawned).iter().map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (__xlate_index(&(harness.spawned), 0 as i64)).await;
     }
-    // UNIMPLEMENTED: return type of `_bot_returning` cannot be determined uniquely from its return statements (tests/test_fast_html.py:218:4)
+    pub fn _bot_returning<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: return type of `_bot_returning` cannot be determined uniquely from its return statements (tests/test_fast_html.py:218:4)")
+    }
     pub async fn test_success_posts_result_with_view(&mut self) {
         let mut att = _Att::new("page.html".to_string(), 100, serde_json::to_value(&(__data_CDN_URL())).unwrap());
         let mut message = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(att)).unwrap()]))).unwrap());

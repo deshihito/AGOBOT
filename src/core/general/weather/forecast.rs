@@ -2555,7 +2555,7 @@ pub fn parse_forecast(payload: &Value, office_code: String, fetched_at: __XlateD
     if (((payload.as_array().unwrap().clone()).len() as i64) > 1 && ({ let __v = &(__xlate_index(&(payload.as_array().unwrap().clone()), 1 as i64)); (__v.is_object()) })) {
         weekly = _parse_weekly(&(__xlate_index(&(payload.as_array().unwrap().clone()), 1 as i64)), area_code);
     }
-    let mut weekly_by_date = weekly.iter().map(|day| (((*day).date).clone(), (*day))).collect::<std::collections::HashMap<_, _>>();
+    let mut weekly_by_date = weekly.iter().map(|day| (((*day).date).clone(), ((*day)).clone())).collect::<std::collections::HashMap<_, _>>();
     let mut days: Vec<DayForecast> = Vec::<DayForecast>::new();
     let mut codes = { let __v = (__get(&head, "weatherCodes")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };
     let mut texts = { let __v = (__get(&head, "weathers")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };

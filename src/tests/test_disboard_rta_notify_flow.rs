@@ -1069,21 +1069,31 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 #[allow(dead_code)]
 #[derive(Clone)]
-struct __XlateObject(std::rc::Rc<()>);
+struct __XlateObject(std::sync::Arc<()>);
 impl __XlateObject {
     fn new() -> Self {
-        Self(std::rc::Rc::new(()))
+        Self(std::sync::Arc::new(()))
     }
 }
 impl PartialEq for __XlateObject {
     fn eq(&self, __other: &Self) -> bool {
-        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<__XlateObject> for &__XlateObject {
+    fn eq(&self, __other: &__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl PartialEq<&__XlateObject> for __XlateObject {
+    fn eq(&self, __other: &&__XlateObject) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &__other.0)
     }
 }
 impl Eq for __XlateObject {}
 impl std::hash::Hash for __XlateObject {
     fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
-        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+        (std::sync::Arc::as_ptr(&self.0) as usize).hash(__state);
     }
 }
 impl std::fmt::Debug for __XlateObject {
@@ -1091,7 +1101,7 @@ impl std::fmt::Debug for __XlateObject {
         write!(
             __f,
             "<object object at {:#x}>",
-            std::rc::Rc::as_ptr(&self.0) as usize
+            std::sync::Arc::as_ptr(&self.0) as usize
         )
     }
 }
@@ -8213,7 +8223,6 @@ impl NotifyFlowTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_make_cog" => __xlate_catch(|| { self._make_cog(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_run_cycle" => __xlate_catch(|| { __xlate_block_on(async { (self._run_cycle(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_bump_full_cycle" => __xlate_catch(|| { __xlate_block_on(async { (self.test_bump_full_cycle()).await; }); }),
                         "test_up_full_cycle" => __xlate_catch(|| { __xlate_block_on(async { (self.test_up_full_cycle()).await; }); }),
@@ -8239,7 +8248,6 @@ impl NotifyFlowTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_make_cog" => __xlate_catch(|| { self._make_cog(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_run_cycle" => __xlate_catch_future(async { (self._run_cycle(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_bump_full_cycle" => __xlate_catch_future(async { (self.test_bump_full_cycle()).await; }).await,
                         "test_up_full_cycle" => __xlate_catch_future(async { (self.test_up_full_cycle()).await; }).await,
@@ -8259,7 +8267,9 @@ impl NotifyFlowTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_make_cog` cannot be determined uniquely from its return statements (tests/test_disboard_rta_notify_flow.py:256:4)
+    pub fn _make_cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: return type of `_make_cog` cannot be determined uniquely from its return statements (tests/test_disboard_rta_notify_flow.py:256:4)")
+    }
     pub async fn _run_cycle(&mut self, kind: String) {
         let mut db = FakeDB::new();
         let mut channel = FakeChannel::new(serde_json::to_value(&(CHANNEL_ID)).unwrap());
