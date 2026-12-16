@@ -6183,7 +6183,7 @@ impl BlackjackPrepareTest {
     }
     pub async fn test_prepare_files_renders_board_off_loop_and_caches(&mut self) {
         // UNIMPLEMENTED: project import `core.game.gambling.cog` has unresolved symbol(s): BlackjackView (tests/test_tothread_renders.py:106:8)
-        let mut session = serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("blackjack")).unwrap()), (("player").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("A♠").to_string()), serde_json::Value::String(("K♥").to_string())])).unwrap()), (("dealer").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("Q♦").to_string()), serde_json::Value::String(("5♣").to_string())])).unwrap()), (("bet").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect());
+        let mut session = serde_json::Value::Object(vec![(("kind").to_string(), serde_json::to_value(&("blackjack")).unwrap()), (("player").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("A♠").to_string()), serde_json::Value::String(("K♥").to_string())]))).unwrap()), (("dealer").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("Q♦").to_string()), serde_json::Value::String(("5♣").to_string())]))).unwrap()), (("bet").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect());
         let mut store = __XlateNamespace::new(vec![("session".to_string(), serde_json::Value::Null)]);
         let mut cog = __XlateNamespace::new(vec![("store".to_string(), serde_json::to_value(&(store)).unwrap()), ("bot".to_string(), serde_json::to_value(&(())).unwrap()), ("blackjack_final_state".to_string(), serde_json::Value::Null)]);
         let mut view = BlackjackView(cog, 1);

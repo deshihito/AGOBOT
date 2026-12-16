@@ -4738,7 +4738,7 @@ impl HelpActionIntegrationTest {
     }
     pub fn test_category_page_includes_panel_actions(&mut self) {
         use crate::core::help::help::cog::category_pages;
-        let mut catalog = serde_json::Value::Object(vec![(("categories").to_string(), serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("economy")).unwrap()), (("label").to_string(), serde_json::to_value(&("コイン")).unwrap()), (("description").to_string(), serde_json::to_value(&("説明")).unwrap()), (("guide").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())])).unwrap()), (("commands").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect());
+        let mut catalog = serde_json::Value::Object(vec![(("categories").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("economy")).unwrap()), (("label").to_string(), serde_json::to_value(&("コイン")).unwrap()), (("description").to_string(), serde_json::to_value(&("説明")).unwrap()), (("guide").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())]))).unwrap()), (("commands").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect());
         let mut pages = category_pages(&(catalog), "economy".to_string());
         let mut text = (pages.iter().cloned().map(|page| { let __v = (page.description).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } })).collect::<Vec<_>>().join("\n");
         __xlate_assert_in(__XlatePyVal::Str(("パネル機能").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
@@ -4746,7 +4746,7 @@ impl HelpActionIntegrationTest {
     }
     pub fn test_overview_mentions_quick(&mut self) {
         use crate::core::help::help::cog::overview_embed;
-        let mut embed = overview_embed(&(serde_json::Value::Object(vec![(("categories").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())));
+        let mut embed = overview_embed(&(serde_json::Value::Object(vec![(("categories").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())));
         __xlate_assert_in(__XlatePyVal::Str(("/quick").to_string()), match &(embed.description) { Some(__pyv_4) => __XlatePyVal::Str((__pyv_4).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }
 }

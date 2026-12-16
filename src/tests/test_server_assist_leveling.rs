@@ -7047,10 +7047,10 @@ impl FakeGuild {
         let mut __this = Self { id: 0i64, name: String::new(), me: __XlateNamespace::new(Vec::new()), role: FakeRole::__xlate_placeholder(), high_role: FakeRole::__xlate_placeholder(), too_high: FakeRole::__xlate_placeholder(), roles: None };
         __this.id = 1;
         __this.name = "テストサーバー".to_string();
-        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, ((false) as i64)))).unwrap())]);
-        __this.role = FakeRole::new(50, "Lv5", 10, ((false) as i64));
-        __this.high_role = FakeRole::new(60, "Lv10", 20, ((false) as i64));
-        __this.too_high = FakeRole::new(70, "上すぎ", 1000, ((false) as i64));
+        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, false))).unwrap())]);
+        __this.role = FakeRole::new(50, "Lv5", 10, false);
+        __this.high_role = FakeRole::new(60, "Lv10", 20, false);
+        __this.too_high = FakeRole::new(70, "上すぎ", 1000, false);
         __this.roles = Some(serde_json::to_value(&(vec![__this.role, __this.high_role, __this.too_high])).unwrap());
         __this
     }
@@ -7133,7 +7133,7 @@ impl LevelingRewardsTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
     }
@@ -7211,7 +7211,7 @@ impl LevelingRewardsTest {
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
         let mut view = crate::core::support::server_assist::features::leveling::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);
         let mut button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "レベル報酬").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "user", 999, ((false) as i64)))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "user", 999, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::leveling::settings(1))), __XlatePyVal::Str(("enabled").to_string())), self.__base.long_message, None);
@@ -7222,7 +7222,7 @@ impl LevelingRewardsTest {
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
         let mut view = crate::core::support::server_assist::features::leveling::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);
         let mut button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "レベル報酬").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "user", 5, ((false) as i64)))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "user", 5, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::leveling::settings(1))), __XlatePyVal::Str(("enabled").to_string())), self.__base.long_message, None);

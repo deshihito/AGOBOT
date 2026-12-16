@@ -1967,7 +1967,7 @@ pub fn lobby_not_enough_text(min_players: i64) -> String {
 }
 
 pub fn text_panel(title: String, body: String) -> GamePanelView {
-    GamePanelView::new(title, body, (), { None })
+    GamePanelView::new(title, body, { None }, { None })
 }
 
 // UNIMPLEMENTED: function `safe_delete` has unannotated parameter(s): message (core/game/hub/game_v2.py:212:0)

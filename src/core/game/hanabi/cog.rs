@@ -3450,8 +3450,8 @@ impl Hanabi {
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/hanabi/cog.py:160:4)
     // UNIMPLEMENTED: function `_watchdog` has unannotated parameter(s): channel (core/game/hanabi/cog.py:184:4)
     pub fn _panel(&self, channel_id: i64, game: crate::core::game::hanabi::hanabi::HanabiGame) -> crate::core::game::hub::game_v2::GamePanelView {
-        let mut panel = GamePanelView::new(("🎆 花火大会").to_string(), board_text(game), serde_json::to_value(&(600)).unwrap(), preview_notice_line(GAME_ID.to_string()));
-        panel.add_extra(__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new("attachment://board.png".to_string(), None, false)], None));
+        let mut panel = GamePanelView::new(("🎆 花火大会").to_string(), board_text(game), Some(((600) as f64)), preview_notice_line(GAME_ID.to_string()));
+        panel.add_extra((__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new("attachment://board.png".to_string(), None, false)], None)).into_item());
         // UNIMPLEMENTED: function `on_view` has unannotated parameter(s): inter (core/game/hanabi/cog.py:209:8)
         // UNIMPLEMENTED: function `on_play` has unannotated parameter(s): inter (core/game/hanabi/cog.py:225:8)
         // UNIMPLEMENTED: function `on_discard` has unannotated parameter(s): inter (core/game/hanabi/cog.py:230:8)
@@ -3464,7 +3464,7 @@ impl Hanabi {
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/hanabi/cog.py:247:8)
         let mut hint_btn = { let __ui_15 = Some("ヒントを出す".to_string()); let __ui_16 = 1i64; __XlateButton::new(__ui_16, __ui_15, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/hanabi/cog.py:249:8)
-        panel.add_row(vec![view_btn, play_btn, discard_btn, hint_btn]);
+        panel.add_row(vec![(view_btn).into_item(), (play_btn).into_item(), (discard_btn).into_item(), (hint_btn).into_item()]);
         panel
     }
     // UNIMPLEMENTED: function `_send_board` has unannotated parameter(s): channel (core/game/hanabi/cog.py:253:4)

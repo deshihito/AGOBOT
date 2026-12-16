@@ -8033,7 +8033,7 @@ impl ViewStructureTest {
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         let mut interaction = _FakeInteraction::new(1);
-        interaction.data = serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("market").to_string())])).unwrap())].into_iter().collect());
+        interaction.data = serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("market").to_string())]))).unwrap())].into_iter().collect());
         async fn _run() {
             let mut select = view.children.into_iter().filter(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|child| child).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
             (select.callback(interaction)).await;

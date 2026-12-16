@@ -5369,7 +5369,7 @@ impl TakeIdleTurnTest {
     }
     pub async fn test_disabled_server_returns_none(&mut self) {
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::guild_settings::autoplay_enabled(Some(5)))), self.__base.long_message, None);
-        (crate::core::support::guild_settings::get_store().update(5, crate::core::support::guild_settings::AUTOPLAY_SECTION, false, (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (crate::core::support::guild_settings::get_store().update(5, crate::core::support::guild_settings::AUTOPLAY_SECTION, false, HashMap::from([("enabled".to_string(), serde_json::to_value(&(false)).unwrap())]))).await;
         __xlate_assert_false(__XlatePyVal::Bool((crate::core::support::guild_settings::autoplay_enabled(Some(5)))), self.__base.long_message, None);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_autoplay.py:100:8)
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
@@ -5465,7 +5465,7 @@ impl UnoAutoplayTest {
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.sent.iter().cloned().map(|m| m.text().contains(&"代わりに山札から1枚引いてパスしました"))).collect::<Vec<_>>()).iter().map(|__pyv_19| __XlatePyVal::Bool(*(__pyv_19))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_off_keeps_original_message(&mut self) {
-        (crate::core::support::guild_settings::get_store().update(self.guild.id, crate::core::support::guild_settings::AUTOPLAY_SECTION, false, (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (crate::core::support::guild_settings::get_store().update(self.guild.id, crate::core::support::guild_settings::AUTOPLAY_SECTION, false, HashMap::from([("enabled".to_string(), serde_json::to_value(&(false)).unwrap())]))).await;
         (self.cog.send_game_panel(self.channel, self.game, "".to_string())).await;
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_autoplay.py:144:8)
         ask.assert_not_called();

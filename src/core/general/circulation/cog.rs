@@ -2884,7 +2884,7 @@ pub fn lottery_panel_content(cog: CirculationCog, user_id: i64) -> (crate::core:
     let mut current = (store).as_mut().expect("NoneType has no attribute").current_round({ None });
     let mut closes_at = __XlateDatetime::fromisoformat(&(current).get("closes_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "closes_at"))).clone());
     let mut hero = PanelHero::new(format!("第{}回 賞金プール", __str_of(&(current).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())), format!("{} AGO", __xlate_pyformat_i64(__xlate_val_to_i64(&(current).get("pool").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool"))).clone()), ",")), format!("締切 {}", closes_at.strftime(&"%m/%d %H:%M")), { None }, "".to_string());
-    let mut sections: Vec<Value> = vec![({ let _ = (()); serde_json::Value::Null }, vec![serde_json::to_value(&(PanelRow::new("あなたのチケット".to_string(), format!("{} / {} 枚", (store).as_mut().expect("NoneType has no attribute").tickets_of(format!("{}", user_id), { None }), crate::core::game::lottery::MAX_TICKETS_PER_USER), "".to_string(), { None }))).unwrap()])];
+    let mut sections: Vec<Value> = vec![serde_json::Value::Array(vec![{ let _ = (()); serde_json::Value::Null }, serde_json::Value::Array(vec![serde_json::to_value(&(PanelRow::new("あなたのチケット".to_string(), format!("{} / {} 枚", (store).as_mut().expect("NoneType has no attribute").tickets_of(format!("{}", user_id), { None }), crate::core::game::lottery::MAX_TICKETS_PER_USER), "".to_string(), { None }))).unwrap()])])];
     let mut last = (store).as_mut().expect("NoneType has no attribute").last_result();
     if last.is_some() {
         let mut rows: Vec<PanelRow> = Vec::new();

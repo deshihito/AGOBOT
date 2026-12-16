@@ -2720,8 +2720,8 @@ impl WireCut {
     // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/wirecut/cog.py:158:4)
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/wirecut/cog.py:196:4)
     pub fn _panel(&self, game: crate::core::game::wirecut::wirecut::WireCutGame) -> crate::core::game::hub::game_v2::GamePanelView {
-        let mut panel = GamePanelView::new(("💣 爆弾処理班").to_string(), format!("{}{}", status_text(game), "\n\n「自分のタイル」で自分のタイルを確認できます。"), serde_json::to_value(&(600)).unwrap(), preview_notice_line(GAME_ID.to_string()));
-        panel.add_extra(__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new("attachment://board.png".to_string(), None, false)], None));
+        let mut panel = GamePanelView::new(("💣 爆弾処理班").to_string(), format!("{}{}", status_text(game), "\n\n「自分のタイル」で自分のタイルを確認できます。"), Some(((600) as f64)), preview_notice_line(GAME_ID.to_string()));
+        panel.add_extra((__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new("attachment://board.png".to_string(), None, false)], None)).into_item());
         // UNIMPLEMENTED: function `on_mine` has unannotated parameter(s): inter (core/game/wirecut/cog.py:232:8)
         // UNIMPLEMENTED: function `on_declare` has unannotated parameter(s): inter (core/game/wirecut/cog.py:247:8)
         // UNIMPLEMENTED: function `on_info` has unannotated parameter(s): inter (core/game/wirecut/cog.py:252:8)
@@ -2731,7 +2731,7 @@ impl WireCut {
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/wirecut/cog.py:262:8)
         let mut info_btn = { let __ui_9 = Some("情報トークン".to_string()); let __ui_10 = 1i64; __XlateButton::new(__ui_10, __ui_9, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/wirecut/cog.py:264:8)
-        panel.add_row(vec![mine_btn, declare_btn, info_btn]);
+        panel.add_row(vec![(mine_btn).into_item(), (declare_btn).into_item(), (info_btn).into_item()]);
         panel
     }
     // UNIMPLEMENTED: function `_send_panel` has unannotated parameter(s): channel (core/game/wirecut/cog.py:268:4)

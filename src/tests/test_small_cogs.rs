@@ -5779,7 +5779,7 @@ impl AllStatsEmbedTests {
         __errs
     }
     pub async fn _run_all_stats(&mut self, cog_names: Vec<String>) -> String {
-        let mut bot = __XlateNamespace::new(vec![("cogs".to_string(), serde_json::to_value(&(cog_names.iter().map(|name| (((*name)).clone(), __XlateObject::new())).collect::<std::collections::HashMap<_, _>>())).unwrap()), ("guilds".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("latency".to_string(), serde_json::to_value(&(0.0)).unwrap())]);
+        let mut bot = __XlateNamespace::new(vec![("cogs".to_string(), serde_json::to_value(&(cog_names.iter().map(|name| (((*name)).clone(), __XlateObject::new())).collect::<std::collections::HashMap<_, _>>())).unwrap()), ("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("latency".to_string(), serde_json::to_value(&(0.0)).unwrap())]);
         let mut cog = SystemStatsCog(bot);
         let mut sent = vec![];
         let mut ctx = __XlateNamespace::new(vec![("typing".to_string(), serde_json::Value::Null), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("display_avatar".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("url".to_string(), serde_json::to_value(&("https://example.com/a.png")).unwrap())]))).unwrap())]))).unwrap()), ("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);

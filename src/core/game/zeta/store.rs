@@ -1436,7 +1436,7 @@ impl CustomSituationStore {
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                __data_logger().exception(&format!("ZetaModoki: {} の読み込みに失敗しました。壊れたファイルを退避します", self.path));
+                                __data_logger().exception(&format!("ZetaModoki: {} の読み込みに失敗しました。壊れたファイルを退避します", (self.path).display()));
                                 {
                                     __xlate_install_exc_hook();
                                     let mut __try_ret_6: Option<Value> = None;
@@ -1534,7 +1534,7 @@ impl CustomSituationStore {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                __data_logger().exception(&format!("ZetaModoki: {} への保存に失敗しました", self.path));
+                                __data_logger().exception(&format!("ZetaModoki: {} への保存に失敗しました", (self.path).display()));
                                 return Some(false);
                                 None
                             }));

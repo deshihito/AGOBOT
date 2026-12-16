@@ -5527,7 +5527,7 @@ impl CogTest {
     pub async fn asyncSetUp(&mut self) {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
-        crate::core::support::guild_settings::set_store(Some(crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(std::path::PathBuf::from(&tmp.name()).join(&"kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))))));
+        crate::core::support::guild_settings::set_store(Some(crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, Some(std::path::PathBuf::from(&tmp.name()).join(&"kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)))));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         self.g1 = guild(1);
         self.g2 = guild(2);

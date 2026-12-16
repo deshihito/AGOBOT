@@ -6118,7 +6118,7 @@ impl TranscribeTests {
     }
     pub async fn test_form_and_text_extraction(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&("  こんにちは  ")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()])).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&("  こんにちは  ")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:168:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((http.requests).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -6132,19 +6132,19 @@ impl TranscribeTests {
     }
     pub async fn test_empty_text_returns_empty(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&("")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()])).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&("")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:183:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_missing_text_raises_marker_error(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("result").to_string(), serde_json::to_value(&("???")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()])).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("result").to_string(), serde_json::to_value(&("???")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:191:8)
         __xlate_assert_in(__XlatePyVal::Str(("文字起こし結果がありません").to_string()), __XlatePyVal::Str((format!("{}", ctx.exception)).to_string()), self.__base.long_message, None);
     }
     pub async fn test_429_falls_back_to_second_key(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string())), ("SARASHINA_API_KEY_2".to_string(), serde_json::Value::String(("key-b").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(429, (), serde_json::Value::Object(vec![(("Retry-After").to_string(), serde_json::to_value(&("120")).unwrap())].into_iter().collect()), Vec::<u8>::new()))).unwrap(), serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&("認識できました")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()])).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(429, (), serde_json::Value::Object(vec![(("Retry-After").to_string(), serde_json::to_value(&("120")).unwrap())].into_iter().collect()), Vec::<u8>::new()))).unwrap(), serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&("認識できました")).unwrap())].into_iter().collect()), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:202:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::List((http.auths()).iter().map(|__pyv_23| __xlate_py_from_json((__pyv_23))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-a").to_string()), __XlatePyVal::Str(("Bearer key-b").to_string())]), self.__base.long_message, None);
@@ -6153,20 +6153,20 @@ impl TranscribeTests {
     }
     pub async fn test_non_429_does_not_fall_back(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string())), ("SARASHINA_API_KEY_2".to_string(), serde_json::Value::String(("key-b").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(403, (), (), Vec::<u8>::new()))).unwrap()])).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(403, (), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:212:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((http.requests).iter().map(|__pyv_34| __xlate_py_from_json((__pyv_34))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_all_keys_429_raises_last_429(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string())), ("SARASHINA_API_KEY_5".to_string(), serde_json::Value::String(("key-e").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(429, (), (), Vec::<u8>::new()))).unwrap(), serde_json::to_value(&(FakeResponse::new(429, (), (), Vec::<u8>::new()))).unwrap()])).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(429, (), (), Vec::<u8>::new()))).unwrap(), serde_json::to_value(&(FakeResponse::new(429, (), (), Vec::<u8>::new()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:221:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::List((http.auths()).iter().map(|__pyv_36| __xlate_py_from_json((__pyv_36))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-a").to_string()), __XlatePyVal::Str(("Bearer key-e").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_no_key_raises_runtime_error(&mut self) {
-        let mut http = FakeHttp::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:229:8)
         __xlate_assert_eq(__XlatePyVal::List((http.requests).iter().map(|__pyv_38| __xlate_py_from_json((__pyv_38))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
@@ -6260,7 +6260,7 @@ impl SynthesizeTests {
     }
     pub async fn test_payload_and_bytes(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(200, (), (), vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8]))).unwrap()])).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, (), (), vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8]))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:239:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut req = __xlate_index(&(http.requests), 0 as i64);
@@ -6270,25 +6270,25 @@ impl SynthesizeTests {
     }
     pub async fn test_speed_is_passed_through(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(200, (), (), vec![119u8, 97u8, 118u8]))).unwrap()])).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, (), (), vec![119u8, 97u8, 118u8]))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:256:8)
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((http.requests).iter().map(|__pyv_43| __xlate_py_from_json((__pyv_43))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("json").to_string())), __XlatePyVal::Str(("speed").to_string())), __XlatePyVal::Float((1.5)), self.__base.long_message, None);
     }
     pub async fn test_invalid_voice_rejected_before_request(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:263:8)
         __xlate_assert_eq(__XlatePyVal::List((http.requests).iter().map(|__pyv_45| __xlate_py_from_json((__pyv_45))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_too_long_text_rejected_before_request(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:271:8)
         __xlate_assert_eq(__XlatePyVal::List((http.requests).iter().map(|__pyv_47| __xlate_py_from_json((__pyv_47))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_429_falls_back_to_second_key(&mut self) {
         self.set_env(HashMap::from([("SARASHINA_API_KEY".to_string(), serde_json::Value::String(("key-a").to_string())), ("SARASHINA_API_KEY_10".to_string(), serde_json::Value::String(("key-j").to_string()))]));
-        let mut http = FakeHttp::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(429, (), (), Vec::<u8>::new()))).unwrap(), serde_json::to_value(&(FakeResponse::new(200, (), (), vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8]))).unwrap()])).unwrap());
+        let mut http = FakeHttp::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(429, (), (), Vec::<u8>::new()))).unwrap(), serde_json::to_value(&(FakeResponse::new(200, (), (), vec![119u8, 97u8, 118u8, 45u8, 98u8, 121u8, 116u8, 101u8, 115u8]))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_sarashina_ai.py:279:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::List((http.auths()).iter().map(|__pyv_49| __xlate_py_from_json((__pyv_49))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-a").to_string()), __XlatePyVal::Str(("Bearer key-j").to_string())]), self.__base.long_message, None);

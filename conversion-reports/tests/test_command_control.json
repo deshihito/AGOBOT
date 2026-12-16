@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 910,
-  "full": 843,
-  "partial": 32,
+  "full": 842,
+  "partial": 33,
   "unsupported": [
     {
       "src": "tests/test_command_control.py:23:0",
@@ -289,6 +289,12 @@
       "node": "Call",
       "rule": "py-import-types",
       "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "tests/test_command_control.py:114:8",

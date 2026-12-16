@@ -2571,15 +2571,15 @@ impl APIRetryTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_reraises_after_retry_budget(&mut self) {
-        let mut error = APIError::new(("pool busy").to_string(), serde_json::Value::String(("API_UNAVAILABLE").to_string()), 503);
+        let mut error = APIError::new(("pool busy").to_string(), "API_UNAVAILABLE".to_string(), Some(503));
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_api_retry.py:26:8)
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_does_not_retry_ambiguous_transport_or_other_errors(&mut self) {
-        let mut error = APIError::new(("connection timed out").to_string(), serde_json::Value::String(("API_CONNECTION_ERROR").to_string()), ());
+        let mut error = APIError::new(("connection timed out").to_string(), "API_CONNECTION_ERROR".to_string(), { None });
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_api_retry.py:33:8)
         sleep.assert_not_called();
-        __xlate_assert_true(__XlatePyVal::Bool((is_transient_error(APIError::new(("pool busy").to_string(), serde_json::Value::String(("API_UNAVAILABLE").to_string()), ())))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((is_transient_error(APIError::new(("pool busy").to_string(), "API_UNAVAILABLE".to_string(), { None })))), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((is_transient_error(error))), self.__base.long_message, None);
     }
 }

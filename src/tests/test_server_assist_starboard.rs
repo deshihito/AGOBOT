@@ -7078,7 +7078,7 @@ impl FakeGuild {
         __this.id = 1;
         __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]);
         __this.source = FakeChannel::new(10, "一般", ());
-        __this.board = FakeChannel::new(20, "starboard", FakeMessage::new(900, (), "こんにちは", 0, ()));
+        __this.board = FakeChannel::new(20, "starboard", FakeMessage::new(900, (), "こんにちは".to_string(), 0, ()));
         __this.channels = serde_json::to_value(&(serde_json::Value::Object(vec![((10).to_string(), serde_json::to_value(&(__this.source)).unwrap()), ((20).to_string(), serde_json::to_value(&(__this.board)).unwrap())].into_iter().collect()))).unwrap();
         __this.text_channels = Some(serde_json::to_value(&(vec![__this.source, __this.board])).unwrap());
         __this
@@ -7185,11 +7185,11 @@ impl StarboardSettingsTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::starboard::reset_cache();
-        { let __v = KVStore::new("server_assist_starboard".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"starboard.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 })); *crate::core::support::server_assist::features::starboard::__global__entries().lock().unwrap() = __v; }
+        { let __v = KVStore::new("server_assist_starboard".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"starboard.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false); *crate::core::support::server_assist::features::starboard::__global__entries().lock().unwrap() = __v; }
     }
     pub fn test_feature_is_discovered(&mut self) {
         let mut keys = discover_features(true).iter().map(|feature| ((*feature).key).clone()).collect::<Vec<_>>();
@@ -7212,7 +7212,7 @@ impl StarboardSettingsTest {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::starboard::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(20)).unwrap()), ("threshold".to_string(), serde_json::to_value(&(3)).unwrap())]))).await;
         let (mut cog, mut guild) = self.make_cog();
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(10)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(50)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("⭐")).unwrap())]);
-        { let _ = (FakeMessage::new(50, (), "こんにちは", 2, guild.source)); }
+        { let _ = (FakeMessage::new(50, (), "こんにちは".to_string(), 2, guild.source)); }
         (crate::core::support::server_assist::features::starboard::on_raw_reaction_add(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(payload)).unwrap()))).await;
         (guild.board.send).assert_not_awaited();
     }
@@ -7220,7 +7220,7 @@ impl StarboardSettingsTest {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::starboard::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(20)).unwrap()), ("threshold".to_string(), serde_json::to_value(&(3)).unwrap())]))).await;
         let (mut cog, mut guild) = self.make_cog();
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(10)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(50)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("⭐")).unwrap())]);
-        { let _ = (FakeMessage::new(50, (), "こんにちは", 3, guild.source)); }
+        { let _ = (FakeMessage::new(50, (), "こんにちは".to_string(), 3, guild.source)); }
         (crate::core::support::server_assist::features::starboard::on_raw_reaction_add(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(payload)).unwrap()))).await;
         (guild.board.send).assert_awaited_once();
         let mut entry = ((crate::core::support::server_assist::features::starboard::_entries_cache()).await).get("1:50").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "1:50"))).clone();
@@ -7235,7 +7235,7 @@ impl StarboardSettingsTest {
         { let _ = &(board); }
         (crate::core::support::server_assist::features::starboard::_put_entry(1, 50, &(serde_json::Value::Object(vec![(("board_id").to_string(), serde_json::to_value(&(900)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(20)).unwrap()), (("count").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect())))).await;
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(10)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(50)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("⭐")).unwrap())]);
-        { let _ = (FakeMessage::new(50, (), "こんにちは", 4, guild.source)); }
+        { let _ = (FakeMessage::new(50, (), "こんにちは".to_string(), 4, guild.source)); }
         (crate::core::support::server_assist::features::starboard::on_raw_reaction_add(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(payload)).unwrap()))).await;
         (board.edit).assert_awaited_once();
     }
@@ -7243,8 +7243,8 @@ impl StarboardSettingsTest {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::starboard::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(20)).unwrap()), ("threshold".to_string(), serde_json::to_value(&(3)).unwrap())]))).await;
         let (mut cog, mut guild) = self.make_cog();
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(10)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(50)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("⭐")).unwrap())]);
-        { let _ = (FakeMessage::new(50, (), "こんにちは", 3, guild.source)); }
-        let mut board = FakeMessage::new(900, (), "こんにちは", 0, guild.board);
+        { let _ = (FakeMessage::new(50, (), "こんにちは".to_string(), 3, guild.source)); }
+        let mut board = FakeMessage::new(900, (), "こんにちは".to_string(), 0, guild.board);
         { let _ = &(board); }
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         (guild.board.send).assert_awaited_once();
@@ -7253,11 +7253,11 @@ impl StarboardSettingsTest {
     pub async fn test_removing_below_threshold_deletes_board(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::starboard::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(20)).unwrap()), ("threshold".to_string(), serde_json::to_value(&(3)).unwrap())]))).await;
         let (mut cog, mut guild) = self.make_cog();
-        let mut board = FakeMessage::new(900, (), "こんにちは", 0, guild.board);
+        let mut board = FakeMessage::new(900, (), "こんにちは".to_string(), 0, guild.board);
         { let _ = &(board); }
         (crate::core::support::server_assist::features::starboard::_put_entry(1, 50, &(serde_json::Value::Object(vec![(("board_id").to_string(), serde_json::to_value(&(900)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(20)).unwrap()), (("count").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect())))).await;
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(10)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(50)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("⭐")).unwrap())]);
-        { let _ = (FakeMessage::new(50, (), "こんにちは", 2, guild.source)); }
+        { let _ = (FakeMessage::new(50, (), "こんにちは".to_string(), 2, guild.source)); }
         (crate::core::support::server_assist::features::starboard::on_raw_reaction_remove(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(payload)).unwrap()))).await;
         (board.delete).assert_awaited_once();
         __xlate_assert_not_in(__XlatePyVal::Str(("1:50").to_string()), __xlate_py_from_json(&((crate::core::support::server_assist::features::starboard::_entries_cache()).await)), self.__base.long_message, None);
@@ -7266,7 +7266,7 @@ impl StarboardSettingsTest {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::starboard::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(20)).unwrap()), ("threshold".to_string(), serde_json::to_value(&(1)).unwrap())]))).await;
         let (mut cog, mut guild) = self.make_cog();
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(10)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(50)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("emoji".to_string(), serde_json::to_value(&("⭐")).unwrap())]);
-        { let _ = (FakeMessage::new(50, (), "こんにちは", 1, guild.source)); }
+        { let _ = (FakeMessage::new(50, (), "こんにちは".to_string(), 1, guild.source)); }
         (crate::core::support::server_assist::features::starboard::on_raw_reaction_add(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(payload)).unwrap()))).await;
         (guild.board.send).assert_not_awaited();
     }
@@ -7280,7 +7280,7 @@ impl StarboardSettingsTest {
     }
     pub async fn test_message_delete_removes_board_post(&mut self) {
         let (mut cog, mut guild) = self.make_cog();
-        let mut board = FakeMessage::new(900, (), "こんにちは", 0, guild.board);
+        let mut board = FakeMessage::new(900, (), "こんにちは".to_string(), 0, guild.board);
         { let _ = &(board); }
         (crate::core::support::server_assist::features::starboard::_put_entry(1, 50, &(serde_json::Value::Object(vec![(("board_id").to_string(), serde_json::to_value(&(900)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(20)).unwrap()), (("count").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect())))).await;
         let mut payload = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("message_id".to_string(), serde_json::to_value(&(50)).unwrap())]);

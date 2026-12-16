@@ -1013,6 +1013,22 @@ fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>,
     let __chars: Vec<char> = __s.as_ref().chars().collect();
     __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
 }
+fn __xlate_bytes_repr(__b: &[u8]) -> String {
+    let mut __out = String::from("b'");
+    for &__c in __b {
+        match __c {
+            b'\t' => __out.push_str("\\t"),
+            b'\n' => __out.push_str("\\n"),
+            b'\r' => __out.push_str("\\r"),
+            b'\\' => __out.push_str("\\\\"),
+            b'\'' => __out.push_str("\\'"),
+            0x20..=0x7e => __out.push(__c as char),
+            _ => __out.push_str(&format!("\\x{:02x}", __c)),
+        }
+    }
+    __out.push('\'');
+    __out
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -3956,11 +3972,11 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
     let mut rewards = { let __v = ({ let __v = (__get(&rewards_cfg, "rewards")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| (r.is_object())).map(|r| r).collect::<Vec<_>>();
     let mut orbs = 0;
     let mut names: Vec<String> = Vec::<String>::new();
-    let mut reward_type = "";
+    let mut reward_type = ("").to_string();
     for r in rewards {
         let mut qty = (__get(&r, "orb_quantity")).clone();
         if (__xlate_value_compare("==", &(__get(&r, "type")).clone(), &serde_json::to_value(&(4)).unwrap()) || ((((qty.is_boolean() || qty.is_i64() || qty.is_u64())) && !(({ let _ = &{ let __v = &(qty); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && { let __v = &(qty); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0))) {
-            reward_type = "orbs";
+            reward_type = "orbs".to_string();
             if (((qty.is_boolean() || qty.is_i64() || qty.is_u64())) && !(({ let _ = &{ let __v = &(qty); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false }))) {
                 orbs = std::cmp::max(orbs, { let __v = &(qty); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } });
             }
@@ -3974,7 +3990,7 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
     }
     let mut parts = (if (orbs != 0) { vec![format!("{} Orbs", __xlate_pyformat_i64(orbs, ","))] } else { vec![] }).iter().cloned().chain((names.iter().filter(|n| !(({ let __v = (orbs).clone(); if (__v != 0) { (((**n).to_lowercase().contains("orb")) as i64) } else { __v } } != 0))).map(|n| ((*n)).clone()).collect::<Vec<_>>()).iter().cloned()).collect::<Vec<_>>();
     let mut cta = if ({ let __v = &(__get(&cfg, "cta_config")); (__v.is_object()) }) { (__get(&cfg, "cta_config")).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) };
-    Some(QuestItem::new(__xlate_slice_str(&__str_of(&raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&msgs, "quest_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(__get(&cta, "link"))).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, __xlate_slice_str(&parts.join(", "), None, Some(100 as i64), None), reward_type.to_string(), __xlate_slice_str(&__str_of(&{ let __v = (__get(&msgs, "game_title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), if __truthy(&(__get(&cfg, "expires_at"))) { Some(__str_of(&(cfg).get("expires_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "expires_at"))).clone())) } else { { let _ = (()); None } }, { None }))
+    Some(QuestItem::new(__xlate_slice_str(&__str_of(&raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&msgs, "quest_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(__get(&cta, "link"))).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, __xlate_slice_str(&parts.join(", "), None, Some(100 as i64), None), reward_type, __xlate_slice_str(&__str_of(&{ let __v = (__get(&msgs, "game_title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), if __truthy(&(__get(&cfg, "expires_at"))) { Some(__str_of(&(cfg).get("expires_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "expires_at"))).clone())) } else { { let _ = (()); None } }, { None }))
 }
 
 pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
@@ -4002,7 +4018,7 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
                         if __xlate_exc_matches(&__exc, "ValueError") {
                             let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<QuestItem>> {
                                 let exc: String = __exc.msg.clone();
-                                crate::core::support::common::__data_logger().warning(&format!("QuestフィードのJSON解析に失敗: {} (size={}, head={}, tail={})", exc, ((data).len() as i64), __xlate_slice_vec(&data, None, Some(80 as i64), None), __xlate_slice_vec(&data, Some(-80 as i64), None, None)));
+                                crate::core::support::common::__data_logger().warning(&format!("QuestフィードのJSON解析に失敗: {} (size={}, head={}, tail={})", exc, ((data).len() as i64), __xlate_bytes_repr(&(__xlate_slice_vec(&data, None, Some(80 as i64), None))), __xlate_bytes_repr(&(__xlate_slice_vec(&data, Some(-80 as i64), None, None)))));
                                 __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("フィードのJSONを解析できませんでした（{}バイト受信: {}）。", __xlate_pyformat_i64(((data).len() as i64), ","), exc)));
                                 None
                             }));
@@ -4302,9 +4318,9 @@ impl QuestNotifyMessage {
         __this.__base = { let __ui_23 = None; __XlateView::new_layout(__ui_23) };
         let mut children: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
         if (role_id).as_ref().is_some_and(|__x| (*__x != 0)) {
-            children.push(__XlateTextDisplay::new(format!("<@&{}>", role_id.unwrap()), None));
+            children.push((__XlateTextDisplay::new(format!("<@&{}>", role_id.unwrap()), None)).into_item());
         }
-        children.push(__XlateTextDisplay::new("### 🎯 新しい Discord Quest".to_string(), None));
+        children.push((__XlateTextDisplay::new("### 🎯 新しい Discord Quest".to_string(), None)).into_item());
         let mut title = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("(タイトルなし)").is_empty());
         let mut lines = vec![format!("**{}**", title)];
         if !(item.game).is_empty() {
@@ -4317,13 +4333,13 @@ impl QuestNotifyMessage {
         if (stamp).as_ref().is_some_and(|__x| (*__x != 0)) {
             lines.push(format!("期限: <t:{}:f>（<t:{}:R>）", stamp.unwrap(), stamp.unwrap()));
         }
-        children.push(__XlateTextDisplay::new(lines.join("\n"), None));
+        children.push((__XlateTextDisplay::new(lines.join("\n"), None)).into_item());
         if (item.image).as_ref().is_some_and(|__x| !__x.is_empty()) {
-            children.push(__XlateMediaGallery::new(vec![todo!("UNIMPLEMENTED: discord.ui.MediaGalleryItem argument types are not provable")], None));
+            children.push((__XlateMediaGallery::new(vec![todo!("UNIMPLEMENTED: discord.ui.MediaGalleryItem argument types are not provable")], None)).into_item());
         }
         if !(item.url).is_empty() {
-            children.push(__XlateSeparator::new(true, 1i64, None));
-            children.push(__XlateActionRow::new(vec![{ let __ui_24 = Some("詳細を開く".to_string()); let __ui_25 = 5i64; let __ui_26 = Some(item.url.clone()); __XlateButton::new(__ui_25, __ui_24, false, None, __ui_26, None, None, None, None) }.into_item()], None));
+            children.push((__XlateSeparator::new(true, 1i64, None)).into_item());
+            children.push((__XlateActionRow::new(vec![{ let __ui_24 = Some("詳細を開く".to_string()); let __ui_25 = 5i64; let __ui_26 = Some(item.url.clone()); __XlateButton::new(__ui_25, __ui_24, false, None, __ui_26, None, None, None, None) }.into_item()], None)).into_item());
         }
         __this.clone().add_item(__XlateContainer::new(children.clone(), Some(5793266), false, None).into_item());
         __this

@@ -287,7 +287,7 @@ impl PostedEvents {
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                __data_logger().warning(&format!("地震情報の既読状態を読めませんでした: {}", self._path));
+                                __data_logger().warning(&format!("地震情報の既読状態を読めませんでした: {}", (self._path).display()));
                                 return Some(serde_json::Value::Object(vec![].into_iter().collect()));
                                 None
                             }));
@@ -345,7 +345,7 @@ impl PostedEvents {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().warning(&format!("地震情報の既読状態を保存できませんでした: {}", self._path));
+                                __data_logger().warning(&format!("地震情報の既読状態を保存できませんでした: {}", (self._path).display()));
                                 None
                             }));
                             match __h_res_10 {

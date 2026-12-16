@@ -6023,7 +6023,7 @@ impl SupportRoleBulkTest {
         let mut role = FakeRole::new(10);
         let mut members = vec![FakeMember::new(1, (), false), FakeMember::new(2, vec![role], false), FakeMember::new(3, (), false)];
         let mut guild = role_guild(members);
-        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, true, "humans")).await;
+        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, true, "humans".to_string())).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -6034,7 +6034,7 @@ impl SupportRoleBulkTest {
         let mut role = FakeRole::new(10);
         let mut members = vec![FakeMember::new(1, vec![role], false), FakeMember::new(2, (), false), FakeMember::new(3, vec![role], false)];
         let mut guild = role_guild(members);
-        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, false, "humans")).await;
+        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, false, "humans".to_string())).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
@@ -6046,7 +6046,7 @@ impl SupportRoleBulkTest {
         let mut human = FakeMember::new(1, (), false);
         let mut bot = FakeMember::new(2, (), true);
         let mut guild = role_guild(vec![human, bot]);
-        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, true, "humans")).await;
+        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, true, "humans".to_string())).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         (human.add_roles).assert_awaited_once();
         (bot.add_roles).assert_not_awaited();
@@ -6056,7 +6056,7 @@ impl SupportRoleBulkTest {
         let mut role = FakeRole::new(10);
         let mut bot = FakeMember::new(2, (), true);
         let mut guild = role_guild(vec![bot]);
-        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, true, "all")).await;
+        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, true, "all".to_string())).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         (bot.add_roles).assert_awaited_once();
     }
@@ -6066,7 +6066,7 @@ impl SupportRoleBulkTest {
         let mut human = FakeMember::new(1, (), false);
         let mut bot = FakeMember::new(2, (), true);
         let mut guild = role_guild(vec![human, bot]);
-        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, true, "bots")).await;
+        let (mut affected, mut skipped, mut failed) = (cog.bulk_role_update(guild, role, true, "bots".to_string())).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         (human.add_roles).assert_not_awaited();
         (bot.add_roles).assert_awaited_once();
@@ -6161,7 +6161,7 @@ impl SupportThinkingReactionTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn make_cog(&mut self, enabled: Option<bool>) -> (crate::cogs::support::SupportCog, __XlateNamespace, __XlateNamespace, __XlateNamespace) {
-        let mut message = __XlateNamespace::new(vec![("reactions".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("add_reaction".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
+        let mut message = __XlateNamespace::new(vec![("reactions".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("add_reaction".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut channel = __XlateNamespace::new(vec![("fetch_message".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_20 = &((message)); __XlatePyVal::Object(format!("{:?}", __pyo_20), "SimpleNamespace".to_string(), __pyo_20.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }); __mock })).unwrap())]);
         let mut bot = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]))).unwrap()), ("get_channel".to_string(), serde_json::Value::Null)]);
         let mut cog = SupportCog(bot);
@@ -6287,7 +6287,7 @@ impl SupportAutoReactTest {
     pub fn test_auto_react_is_a_server_support_action(&mut self) {
         __xlate_assert_in(__XlatePyVal::Str(("auto_react").to_string()), __XlatePyVal::List((crate::core::support::common::__data_SUPPORT_ACTIONS().iter().map(|choice| ((*choice).value).clone()).collect::<Vec<_>>()).iter().map(|__pyv_26| __xlate_py_from_json((__pyv_26))).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("auto_react").to_string()), __XlatePyVal::List(({ let __v = ((SUPPORT_ACTIONS_BY_GENRE).get("notices").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notices"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let (_, value) = __comp_item.clone(); Some(value) }).collect::<Vec<_>>()).iter().map(|__pyv_28| __xlate_py_from_json((__pyv_28))).collect()), self.__base.long_message, None);
-        let mut view = AutoReactSettingsView::new(serde_json::Value::Object(vec![(("channels").to_string(), (serde_json::Value::Object(vec![(("8").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("🎉").to_string())])).unwrap())].into_iter().collect())).clone())].into_iter().collect()));
+        let mut view = AutoReactSettingsView::new(serde_json::Value::Object(vec![(("channels").to_string(), (serde_json::Value::Object(vec![(("8").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("🎉").to_string())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect()));
         __xlate_assert_in(__xlate_py_method(__XlatePyVal::Str(("< #8>").to_string()), "replace", vec![__XlatePyVal::Str((" ").to_string()), __XlatePyVal::Str(("").to_string())]), match &(view.embed().description) { Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }
 }

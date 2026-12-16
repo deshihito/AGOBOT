@@ -7090,7 +7090,7 @@ impl PackTest {
 pub fn _session(pack_id: String) -> crate::core::game::trpg::session::TrpgSession {
     let mut pack = get_pack(pack_id);
     let mut characters = serde_json::Value::Object(vec![((111).to_string(), (crate::core::game::trpg::system::create_character("探偵A".to_string(), "探偵".to_string(), "".to_string(), &(pack), Vec::new(), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()))).clone()), ((222).to_string(), (crate::core::game::trpg::system::create_character("記者B".to_string(), "記者".to_string(), "".to_string(), &(pack), Vec::new(), { None }, Some({ let __t = (crate::core::game::trpg::system::ABILITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|name| (name.to_string(), 50)).collect::<std::collections::HashMap<_, _>>()))).clone())].into_iter().collect());
-    TrpgSession::new(serde_json::to_value(&(999)).unwrap(), 555, Some(111), (pack).as_i64().unwrap(), (pack).get("scenario").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario"))).clone(), characters)
+    TrpgSession::new(999, Some(555), 111, pack, (pack).get("scenario").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario"))).clone(), characters)
 }
 
 pub struct SessionTest {

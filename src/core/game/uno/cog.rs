@@ -4138,7 +4138,7 @@ impl CardSelect {
             (self.cog.finish_game(((self.game.channel_id).unwrap()).as_i64().unwrap(), (current_player_id).as_i64().unwrap())).await;
             return;
         }
-        let mut next_msg = "";
+        let mut next_msg = ("").to_string();
         if card.contains("Skip") {
             let mut skipped_player = __xlate_index(&(self.game.players), self.game.next_turn_idx(1) as i64);
             next_msg = format!("\n[!] <@{}> さんのターンがスキップされました！", __str_of(&skipped_player));
@@ -4186,7 +4186,7 @@ impl UnoDeclareView {
         __this.player_id = player_id;
         __this.declare_uno = { let __ui_5 = Some("UNO!".to_string()); let __ui_6 = 4i64; __XlateButton::new(__ui_6, __ui_5, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/uno/cog.py:501:8)
-        __this.__base.add_row(vec![__this.declare_uno]);
+        __this.__base.add_row(vec![(__this.declare_uno).into_item()]);
         __this
     }
     pub fn add_item(&self, __item: crate::core::game::hub::game_v2::__XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }

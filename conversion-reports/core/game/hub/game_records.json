@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 1683,
-  "full": 1563,
-  "partial": 100,
+  "full": 1559,
+  "partial": 104,
   "unsupported": [
     {
       "src": "core/game/hub/game_records.py:199:4",
@@ -249,6 +249,12 @@
       "reason": "for-loop over iterable lowered to Rust for-in"
     },
     {
+      "src": "core/game/hub/game_records.py:113:32",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
       "src": "core/game/hub/game_records.py:123:15",
       "node": "DictLit",
       "rule": "py-dict",
@@ -265,6 +271,12 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/hub/game_records.py:127:32",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "core/game/hub/game_records.py:140:4",
@@ -295,6 +307,12 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/hub/game_records.py:162:32",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "core/game/hub/game_records.py:173:15",
@@ -337,6 +355,12 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/hub/game_records.py:187:32",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "core/game/hub/game_records.py:251:8",

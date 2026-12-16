@@ -4906,9 +4906,9 @@ impl FakeGuild {
     pub fn new() -> Self {
         let mut __this = Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), role: FakeRole::__xlate_placeholder(), high_role: FakeRole::__xlate_placeholder(), member: FakeMember::__xlate_placeholder(), channel: FakeChannel::__xlate_placeholder(), channels: serde_json::Value::Null };
         __this.id = 1;
-        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, ((false) as i64)))).unwrap())]);
-        __this.role = FakeRole::new(10, "role".to_string(), 10, ((false) as i64));
-        __this.high_role = FakeRole::new(20, "role".to_string(), 1000, ((false) as i64));
+        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, false))).unwrap())]);
+        __this.role = FakeRole::new(10, "role".to_string(), 10, false);
+        __this.high_role = FakeRole::new(20, "role".to_string(), 1000, false);
         __this.member = FakeMember::new(1, false);
         __this.channel = FakeChannel::new(10, "roles".to_string());
         __this.channels = serde_json::to_value(&(serde_json::Value::Object(vec![((__this.channel.id).to_string(), serde_json::to_value(&(__this.channel)).unwrap())].into_iter().collect()))).unwrap();
@@ -4997,7 +4997,7 @@ impl ReactionRoleSettingsTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
     }
@@ -5073,8 +5073,8 @@ impl ReactionRoleSettingsTest {
     }
     pub fn test_actor_role_hierarchy_check(&mut self) {
         let mut guild = FakeGuild::new();
-        let mut low_user = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "role".to_string(), 5, ((false) as i64)))).unwrap())]);
-        let mut admin_user = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "role".to_string(), 5, ((false) as i64)))).unwrap())]);
+        let mut low_user = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "role".to_string(), 5, false))).unwrap())]);
+        let mut admin_user = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "role".to_string(), 5, false))).unwrap())]);
         __xlate_assert_false(__XlatePyVal::Bool((can_assign_roles(&(serde_json::to_value(&(__XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(low_user)).unwrap())]))).unwrap()), &(serde_json::to_value(&(guild)).unwrap()), vec![10]))), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((can_assign_roles(&(serde_json::to_value(&(__XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(admin_user)).unwrap())]))).unwrap()), &(serde_json::to_value(&(guild)).unwrap()), vec![10]))), self.__base.long_message, None);
     }

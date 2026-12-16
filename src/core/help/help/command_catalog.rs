@@ -2617,7 +2617,7 @@ pub fn _slash_entry(command: Command) -> Value {
         node = getattr(node, "parent", ());
     }
     let mut options = command.parameters.into_iter().map(|p| _slash_option(p)).collect::<Vec<_>>();
-    serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(command.qualified_name)).unwrap()), (("kind").to_string(), serde_json::to_value(&("slash")).unwrap()), (("summary").to_string(), serde_json::to_value(&(_clean_description(command.description))).unwrap()), (("usage").to_string(), serde_json::to_value(&(_slash_usage(command.qualified_name, options))).unwrap()), (("options").to_string(), serde_json::to_value(&(options)).unwrap()), (("permissions").to_string(), serde_json::to_value(&(permissions)).unwrap()), (("guild_only").to_string(), serde_json::to_value(&(guild_only)).unwrap()), (("aliases").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("hidden").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())
+    serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(command.qualified_name)).unwrap()), (("kind").to_string(), serde_json::to_value(&("slash")).unwrap()), (("summary").to_string(), serde_json::to_value(&(_clean_description(command.description))).unwrap()), (("usage").to_string(), serde_json::to_value(&(_slash_usage(command.qualified_name, options))).unwrap()), (("options").to_string(), serde_json::to_value(&(options)).unwrap()), (("permissions").to_string(), serde_json::to_value(&(permissions)).unwrap()), (("guild_only").to_string(), serde_json::to_value(&(guild_only)).unwrap()), (("aliases").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("hidden").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())
 }
 
 // UNIMPLEMENTED: function `_annotation_type` has unannotated parameter(s): annotation (core/help/help/command_catalog.py:195:0)
@@ -2740,9 +2740,9 @@ pub fn find_command(catalog: &Value, mut query: String, include_hidden: bool) ->
     let mut bare = { let __chars = "/!"; query.trim_start_matches(|__c: char| __chars.contains(__c)).to_string() }.trim().to_string();
     let mut kinds: Value = serde_json::Value::Null;
     if query.starts_with(&"/") {
-        kinds = (serde_json::Value::String(("slash").to_string()),);
+        kinds = serde_json::Value::Array(vec![serde_json::Value::String(("slash").to_string())]);
     } else if query.starts_with(&"!") {
-        kinds = (serde_json::Value::String(("prefix").to_string()),);
+        kinds = serde_json::Value::Array(vec![serde_json::Value::String(("prefix").to_string())]);
     } else {
         kinds = serde_json::to_value(&(KINDS)).unwrap();
     }

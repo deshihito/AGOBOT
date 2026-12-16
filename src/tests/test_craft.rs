@@ -7033,7 +7033,7 @@ impl ExecuteCraftTest {
         let __td_68 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_68.name();
         let mut store = _store(tmp, ());
-        store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 2, { None }, { None });
         let mut result = crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "scrap".to_string(), Some(__XlateRandom::new_seeded(7)), { None }, 1.0);
         let mut recipe = crate::core::general::workshop::craft::find_recipe("scrap".to_string(), "scrap".to_string());
         __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("item").to_string())), __XlatePyVal::Set(({ let __v = (((recipe).as_ref().expect("NoneType is not subscriptable")).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|row| (row).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_70| __xlate_py_from_json((__pyv_70))).collect()), self.__base.long_message, None);
@@ -7048,7 +7048,7 @@ impl ExecuteCraftTest {
         let __td_71 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_71.name();
         let mut store = _store(tmp, ());
-        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 1, { None }, { None });
         let __ut_res_72 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "scrap".to_string(), Some(__XlateRandom::new_seeded(7)), { None }, 1.0);
         });
@@ -7060,7 +7060,7 @@ impl ExecuteCraftTest {
         let __td_73 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_73.name();
         let mut store = _store(tmp, ());
-        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 1, { None }, { None });
         let __ut_res_74 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "metal_piece".to_string(), Some(__XlateRandom::new_seeded(7)), { None }, 1.0);
         });
@@ -7072,8 +7072,8 @@ impl ExecuteCraftTest {
         let __td_79 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_79.name();
         let mut store = _store(tmp, ());
-        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
-        store.add("1".to_string(), "fee_pass".to_string(), 1, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 1, { None }, { None });
+        store.add("1".to_string(), "fee_pass".to_string(), 1, { None }, { None });
         let __ut_res_80 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "fee_pass".to_string(), Some(__XlateRandom::new_seeded(7)), { None }, 1.0);
         });
@@ -7085,7 +7085,7 @@ impl ExecuteCraftTest {
         let __td_85 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_85.name();
         let mut store = _store(tmp, ());
-        store.add("1".to_string(), "gold_scrap".to_string(), 2, (), { None });
+        store.add("1".to_string(), "gold_scrap".to_string(), 2, { None }, { None });
         let mut result = crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "gold_scrap".to_string(), "gold_scrap".to_string(), Some(__XlateRandom::new_seeded(3)), { None }, 1.0);
         __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("item").to_string())), __XlatePyVal::Set(vec![__XlatePyVal::Str(("mystery_crystal").to_string()), __XlatePyVal::Str(("gold_scrap").to_string()), __XlatePyVal::Str(("scrap").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "gold_scrap".to_string(), { None }))) as i128), __xlate_py_binop("+", __xlate_py_binop("-", __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((2)) as i128)), if __xlate_py_truthy(&(__XlatePyVal::Bool({ let __pyc_86 = __xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("item").to_string())); let __pyc_87 = __XlatePyVal::Str(("gold_scrap").to_string()); __xlate_py_compare("==", &__pyc_86, &__pyc_87) }))) { __XlatePyVal::Int(((1)) as i128) } else { __XlatePyVal::Int(((0)) as i128) }), self.__base.long_message, None);

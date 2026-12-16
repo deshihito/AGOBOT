@@ -4421,11 +4421,11 @@ impl PersonAnalysisView {
     }
     pub fn embed(&self) -> __XlateEmbed {
         if !(self.enabled) {
-            let mut description = "このサーバーでは交流データの収集が **OFF** です。\nサーバー管理者が収集を ON にすると、その時点から返信・メンションの関係と発言時間帯の記録が始まります（過去の発言は記録されません。本文は保存しません）。";
+            let mut description = ("このサーバーでは交流データの収集が **OFF** です。\nサーバー管理者が収集を ON にすると、その時点から返信・メンションの関係と発言時間帯の記録が始まります（過去の発言は記録されません。本文は保存しません）。").to_string();
             if !(self.is_admin) {
-                description += "\n収集の ON / OFF はサーバー管理者が変更できます。";
+                description.push_str("\n収集の ON / OFF はサーバー管理者が変更できます。");
             }
-            let mut embed = __XlateEmbed::new(Some("人物分析".to_string()), Some(description.to_string()), None, Some(16777215), None);
+            let mut embed = __XlateEmbed::new(Some("人物分析".to_string()), Some(description), None, Some(16777215), None);
             return embed;
         }
         let mut lines: Vec<String> = Vec::new();

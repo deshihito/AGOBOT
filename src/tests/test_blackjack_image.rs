@@ -5289,7 +5289,7 @@ impl DeltaFormatTest {
 }
 
 pub fn _render(overrides: HashMap<String, Value>) -> Vec<u8> {
-    let mut kwargs = serde_json::Value::Object(vec![("player_hand".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(10)).unwrap()])).unwrap()), ("dealer_hand".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap()])).unwrap()), ("dealer_hidden".to_string(), serde_json::to_value(&(true)).unwrap()), ("bet".to_string(), serde_json::to_value(&(700)).unwrap()), ("player_name".to_string(), serde_json::to_value(&("テスト")).unwrap()), ("user_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("avatar_bytes".to_string(), serde_json::to_value(&(())).unwrap()), ("outcome".to_string(), serde_json::to_value(&(())).unwrap()), ("delta".to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect());
+    let mut kwargs = serde_json::Value::Object(vec![("player_hand".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(10)).unwrap()]))).unwrap()), ("dealer_hand".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap()]))).unwrap()), ("dealer_hidden".to_string(), serde_json::to_value(&(true)).unwrap()), ("bet".to_string(), serde_json::to_value(&(700)).unwrap()), ("player_name".to_string(), serde_json::to_value(&("テスト")).unwrap()), ("user_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("avatar_bytes".to_string(), serde_json::to_value(&(())).unwrap()), ("outcome".to_string(), serde_json::to_value(&(())).unwrap()), ("delta".to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect());
     { let __src = serde_json::to_value(&(overrides)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (kwargs).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
     todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
@@ -5332,15 +5332,15 @@ impl RenderTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_hidden_hole_card_never_leaks(&mut self) {
-        let mut base = _render(HashMap::from([("dealer_hand".to_string(), vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap()])]));
-        let mut other_hole = _render(HashMap::from([("dealer_hand".to_string(), vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(3)).unwrap()])]));
-        let mut extra_cards = _render(HashMap::from([("dealer_hand".to_string(), vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(10)).unwrap()])]));
+        let mut base = _render(HashMap::from([("dealer_hand".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap()]))]));
+        let mut other_hole = _render(HashMap::from([("dealer_hand".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(3)).unwrap()]))]));
+        let mut extra_cards = _render(HashMap::from([("dealer_hand".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(10)).unwrap()]))]));
         __xlate_assert_eq(__XlatePyVal::Bytes((base).clone()), __XlatePyVal::Bytes((other_hole).clone()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Bytes((base).clone()), __XlatePyVal::Bytes((extra_cards).clone()), self.__base.long_message, None);
     }
     pub fn test_revealed_hole_card_changes_image(&mut self) {
-        let mut hidden = _render(HashMap::from([("dealer_hand".to_string(), vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap()]), ("dealer_hidden".to_string(), serde_json::to_value(&(true)).unwrap())]));
-        let mut open_ = _render(HashMap::from([("dealer_hand".to_string(), vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap()]), ("dealer_hidden".to_string(), serde_json::to_value(&(false)).unwrap())]));
+        let mut hidden = _render(HashMap::from([("dealer_hand".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap()])), ("dealer_hidden".to_string(), serde_json::to_value(&(true)).unwrap())]));
+        let mut open_ = _render(HashMap::from([("dealer_hand".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap()])), ("dealer_hidden".to_string(), serde_json::to_value(&(false)).unwrap())]));
         __xlate_assert_ne(__XlatePyVal::Bytes((hidden).clone()), __XlatePyVal::Bytes((open_).clone()), self.__base.long_message, None);
     }
     pub fn test_outcomes_render(&mut self) {
@@ -5350,7 +5350,7 @@ impl RenderTest {
         }
     }
     pub fn test_many_cards_fit(&mut self) {
-        let mut png = _render(HashMap::from([("player_hand".to_string(), vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(4)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(3)).unwrap()]), ("dealer_hand".to_string(), vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(7)).unwrap()]), ("dealer_hidden".to_string(), serde_json::to_value(&(false)).unwrap())]));
+        let mut png = _render(HashMap::from([("player_hand".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(4)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(3)).unwrap()])), ("dealer_hand".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(7)).unwrap()])), ("dealer_hidden".to_string(), serde_json::to_value(&(false)).unwrap())]));
         __xlate_assert_true(__xlate_py_method(__XlatePyVal::Bytes((png).clone()), "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8, 13u8, 10u8, 26u8, 10u8]).clone())]), self.__base.long_message, None);
     }
 }
@@ -5449,7 +5449,7 @@ impl BlackjackViewBoardTest {
         __xlate_assert_true(__xlate_py_subscript(match &(state) { Some(__pyv_22) => __xlate_py_from_json((__pyv_22)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("dealer_hidden").to_string())), self.__base.long_message, None);
     }
     pub fn test_final_board_after_stand(&mut self) {
-        let mut r#final = serde_json::Value::Object(vec![(("player").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(10)).unwrap()])).unwrap()), (("dealer").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap(), serde_json::to_value(&(6)).unwrap()])).unwrap()), (("bet").to_string(), serde_json::to_value(&(700)).unwrap()), (("outcome").to_string(), serde_json::to_value(&("lose")).unwrap()), (("delta").to_string(), serde_json::to_value(&(-700)).unwrap())].into_iter().collect());
+        let mut r#final = serde_json::Value::Object(vec![(("player").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(10)).unwrap()]))).unwrap()), (("dealer").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(9)).unwrap(), serde_json::to_value(&(6)).unwrap()]))).unwrap()), (("bet").to_string(), serde_json::to_value(&(700)).unwrap()), (("outcome").to_string(), serde_json::to_value(&("lose")).unwrap()), (("delta").to_string(), serde_json::to_value(&(-700)).unwrap())].into_iter().collect());
         let mut view = self._view(_FakeCog::new(serde_json::Value::Null, r#final));
         let mut state = view._board_state();
         __xlate_assert_eq(__xlate_py_subscript(match &(state) { Some(__pyv_25) => __xlate_py_from_json((__pyv_25)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("dealer").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((9)) as i128), __XlatePyVal::Int(((6)) as i128)]), self.__base.long_message, None);
@@ -5457,7 +5457,7 @@ impl BlackjackViewBoardTest {
         { let __v = match &(view.panel_files()) { Some(__pyv_33) => __XlatePyVal::List((__pyv_33).iter().map(|__pyv_34| { let __pyo_35 = (__pyv_34); __XlatePyVal::Object(format!("{:?}", __pyo_35), "File".to_string(), vec![("filename".to_string(), __XlatePyVal::Str((__pyo_35.get_filename()).to_string())), ("uri".to_string(), __XlatePyVal::Str((__pyo_35.get_uri()).to_string())), ("spoiler".to_string(), __XlatePyVal::Bool((__pyo_35.get_spoiler()))), ("description".to_string(), match &(__pyo_35.get_description()) { Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()), None => __XlatePyVal::Null })], vec!["File".to_string()]) }).collect()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
     }
     pub fn test_final_board_after_bust_keeps_dealer_hidden(&mut self) {
-        let mut r#final = serde_json::Value::Object(vec![(("player").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap(), serde_json::to_value(&(5)).unwrap()])).unwrap()), (("dealer").to_string(), serde_json::to_value(&(())).unwrap()), (("dealer_first").to_string(), serde_json::to_value(&(8)).unwrap()), (("bet").to_string(), serde_json::to_value(&(700)).unwrap()), (("outcome").to_string(), serde_json::to_value(&("bust")).unwrap()), (("delta").to_string(), serde_json::to_value(&(-700)).unwrap())].into_iter().collect());
+        let mut r#final = serde_json::Value::Object(vec![(("player").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap(), serde_json::to_value(&(5)).unwrap()]))).unwrap()), (("dealer").to_string(), serde_json::to_value(&(())).unwrap()), (("dealer_first").to_string(), serde_json::to_value(&(8)).unwrap()), (("bet").to_string(), serde_json::to_value(&(700)).unwrap()), (("outcome").to_string(), serde_json::to_value(&("bust")).unwrap()), (("delta").to_string(), serde_json::to_value(&(-700)).unwrap())].into_iter().collect());
         let mut view = self._view(_FakeCog::new(serde_json::Value::Null, r#final));
         let mut state = view._board_state();
         __xlate_assert_eq(__xlate_py_subscript(match &(state) { Some(__pyv_39) => __xlate_py_from_json((__pyv_39)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("dealer").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((8)) as i128)]), self.__base.long_message, None);

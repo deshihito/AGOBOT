@@ -8594,7 +8594,7 @@ pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
 pub fn fake_message(content: String, name: String, bot: bool, webhook_id: Option<i64>, channel_id: i64, guild_id: i64) -> __XlateNamespace {
     let mut author = __XlateNamespace::new(vec![("display_name".to_string(), serde_json::to_value(&(name)).unwrap()), ("bot".to_string(), serde_json::to_value(&(bot)).unwrap()), ("webhook_id".to_string(), serde_json::to_value(&(webhook_id)).unwrap()), ("id".to_string(), serde_json::to_value(&(100)).unwrap())]);
-    __XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&(content)).unwrap()), ("clean_content".to_string(), serde_json::to_value(&(content)).unwrap()), ("embeds".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("author".to_string(), serde_json::to_value(&(author)).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(channel_id)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(guild_id)).unwrap())]))).unwrap()), ("created_at".to_string(), serde_json::to_value(&(__XlateDatetime::new(2026, 11, 8, 12, 0, 0, 0, Some(__XlateTimezone::utc())))).unwrap())])
+    __XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&(content)).unwrap()), ("clean_content".to_string(), serde_json::to_value(&(content)).unwrap()), ("embeds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("author".to_string(), serde_json::to_value(&(author)).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(channel_id)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(guild_id)).unwrap())]))).unwrap()), ("created_at".to_string(), serde_json::to_value(&(__XlateDatetime::new(2026, 11, 8, 12, 0, 0, 0, Some(__XlateTimezone::utc())))).unwrap())])
 }
 
 pub struct NormalizeSettingsTest {
@@ -8636,7 +8636,7 @@ impl NormalizeSettingsTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::luna_ai::normalize_settings(&(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&("555")).unwrap())].into_iter().collect()))))), __XlatePyVal::Str(("channel_id").to_string())), __XlatePyVal::Int(((555)) as i128), self.__base.long_message, None);
         { let __v = __xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::luna_ai::normalize_settings(&(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&("abc")).unwrap())].into_iter().collect()))))), __XlatePyVal::Str(("channel_id").to_string())); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         { let __v = __xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::luna_ai::normalize_settings(&(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect()))))), __XlatePyVal::Str(("channel_id").to_string())); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::luna_ai::normalize_settings(&(serde_json::Value::Object(vec![(("channel_ids").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(777)).unwrap(), serde_json::to_value(&(888)).unwrap()])).unwrap())].into_iter().collect()))))), __XlatePyVal::Str(("channel_id").to_string())), __XlatePyVal::Int(((777)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::luna_ai::normalize_settings(&(serde_json::Value::Object(vec![(("channel_ids").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(777)).unwrap(), serde_json::to_value(&(888)).unwrap()]))).unwrap())].into_iter().collect()))))), __XlatePyVal::Str(("channel_id").to_string())), __XlatePyVal::Int(((777)) as i128), self.__base.long_message, None);
     }
     pub fn test_custom_kept_only_when_valid(&mut self) {
         let mut custom = serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("ミオ")).unwrap()), (("persona").to_string(), serde_json::to_value(&("世話焼き")).unwrap()), (("icon_url").to_string(), serde_json::to_value(&("https://example.com/i.png")).unwrap())].into_iter().collect());
@@ -9083,7 +9083,7 @@ impl MemoryPureTest {
     pub fn test_message_to_turn_reply_prefix(&mut self) {
         let mut message = fake_message("それいいね".to_string(), "あおい".to_string(), false, { None }, 10, 1);
         let mut target_author = __XlateNamespace::new(vec![("display_name".to_string(), serde_json::to_value(&("タロウ")).unwrap())]);
-        message.set_attr("reference", serde_json::to_value(&(__XlateNamespace::new(vec![("resolved".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(target_author)).unwrap()), ("clean_content".to_string(), serde_json::to_value(&("昨日の件だけど")).unwrap()), ("embeds".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]))).unwrap())]))).unwrap());
+        message.set_attr("reference", serde_json::to_value(&(__XlateNamespace::new(vec![("resolved".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(target_author)).unwrap()), ("clean_content".to_string(), serde_json::to_value(&("昨日の件だけど")).unwrap()), ("embeds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]))).unwrap())]))).unwrap());
         let mut turn = crate::core::support::server_assist::features::luna_ai::message_to_turn(&(serde_json::to_value(&(message)).unwrap()));
         __xlate_assert_eq(__xlate_py_subscript(match &(turn) { Some(__pyv_114) => __xlate_py_from_json((__pyv_114)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("content").to_string())), __XlatePyVal::Str(("（タロウ「昨日の件だけど」への返信）それいいね").to_string()), self.__base.long_message, None);
     }
@@ -9204,7 +9204,7 @@ impl LunaSettingsStoreTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         { let __cleanup_arg_0 = { let _ = (()); &serde_json::Value::Null }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::server_assist::features::luna_ai::shutdown(__cleanup_arg_0); }))); };
@@ -9386,7 +9386,7 @@ impl IconTest {
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![match &(data) { Some(__pyv_166) => __XlatePyVal::Bytes((__pyv_166).clone()), None => __XlatePyVal::Null }]), __XlatePyVal::Int(((10000)) as i128), "greater", self.__base.long_message, None);
     }
     pub async fn test_create_webhook_sets_avatar_bytes(&mut self) {
-        let mut channel = FakeTextChannel::new(serde_json::to_value(&(())).unwrap());
+        let mut channel = FakeTextChannel::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:449:8)
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.created).iter().map(|__pyv_169| __xlate_py_from_json((__pyv_169))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((channel.created).iter().map(|__pyv_173| __xlate_py_from_json((__pyv_173))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("name").to_string())), __XlatePyVal::Str((crate::core::support::server_assist::features::luna_ai::WEBHOOK_NAME).to_string()), self.__base.long_message, None);
@@ -9394,7 +9394,7 @@ impl IconTest {
     }
     pub async fn test_existing_webhook_without_avatar_gets_edited(&mut self) {
         let mut webhook = FakeWebhook::new(serde_json::to_value(&(crate::core::support::server_assist::features::luna_ai::WEBHOOK_NAME)).unwrap(), serde_json::Value::Null);
-        let mut channel = FakeTextChannel::new(serde_json::to_value(&(vec![serde_json::to_value(&(webhook)).unwrap()])).unwrap());
+        let mut channel = FakeTextChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(webhook)).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:458:8)
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         (webhook.edit).assert_awaited_once_with(vec![], vec![("avatar".to_string(), match &(crate::core::support::server_assist::features::luna_ai::icon_bytes()) { Some(__pyv_182) => __XlatePyVal::Bytes((__pyv_182).clone()), None => __XlatePyVal::Null })]);
@@ -9402,7 +9402,7 @@ impl IconTest {
     }
     pub async fn test_webhook_is_cached_per_channel(&mut self) {
         let mut webhook = FakeWebhook::new(serde_json::to_value(&(crate::core::support::server_assist::features::luna_ai::WEBHOOK_NAME)).unwrap(), serde_json::to_value(&(__XlateObject::new())).unwrap());
-        let mut channel = FakeTextChannel::new(serde_json::to_value(&(vec![serde_json::to_value(&(webhook)).unwrap()])).unwrap());
+        let mut channel = FakeTextChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(webhook)).unwrap()]))).unwrap());
         channel.id = 424242;
         { let mut __g = crate::core::support::server_assist::features::luna_ai::__global__webhook_cache().lock().unwrap(); __g.clear() };
         let mut calls = 0;
@@ -9417,7 +9417,7 @@ impl IconTest {
     }
     pub async fn test_existing_webhook_with_avatar_is_left_alone(&mut self) {
         let mut webhook = FakeWebhook::new(serde_json::to_value(&(crate::core::support::server_assist::features::luna_ai::WEBHOOK_NAME)).unwrap(), serde_json::to_value(&(__XlateObject::new())).unwrap());
-        let mut channel = FakeTextChannel::new(serde_json::to_value(&(vec![serde_json::to_value(&(webhook)).unwrap()])).unwrap());
+        let mut channel = FakeTextChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(webhook)).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:489:8)
         (webhook.edit).assert_not_called();
     }
@@ -9611,15 +9611,15 @@ impl FakePostgrestQuery {
             for row in { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 if keys.iter().all(|k| __xlate_value_compare("==", &(__get(&row, &(*k))).clone(), &(match &(self.payload) { Some(__xlate_dict) => __get(&__xlate_dict, &(*k)), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone())) {
                     { let __src = serde_json::to_value(&(self.payload)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (row).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-                    return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(vec![row])).unwrap())]);
+                    return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![row]))).unwrap())]);
                 }
             }
             rows.push(dict(self.payload));
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(vec![(self.payload).unwrap()])).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self.payload).unwrap()]))).unwrap())]);
         }
         if self.op.as_str() == "delete" {
             self.store.as_mut().unwrap()[self.table] = serde_json::to_value(&({ let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| !(self.filters.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().all(|(k, v)| __get(&r, k) == v))).map(|r| r).collect::<Vec<_>>())).unwrap();
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
         }
         __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(matched)).unwrap())])
     }
@@ -9764,7 +9764,7 @@ impl SpeakerAttributionTest {
             pub fn __xlate_placeholder() -> Self { Self {  } }
             // UNIMPLEMENTED: function `insert` has unannotated parameter(s): payload (tests/test_luna_ai.py:717:12)
             pub fn execute(&self) -> __XlateNamespace {
-                __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())])
+                __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())])
             }
         }
         #[derive(Clone, Debug, serde::Serialize)]
@@ -10282,7 +10282,7 @@ impl LoadingPlaceholderTest {
     pub async fn test_placeholder_shown_and_removed_on_success(&mut self) {
         let mut channel = FakeLoadingChannel::new(777);
         let mut runtime = self._runtime(channel);
-        let mut batch = vec![__XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&("こんにちは")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())])];
+        let mut batch = vec![__XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&("こんにちは")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())])];
         // UNIMPLEMENTED: function `fake_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:944:8)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:947:8)
         send_reply.assert_awaited_once();
@@ -10292,7 +10292,7 @@ impl LoadingPlaceholderTest {
     pub async fn test_placeholder_removed_on_generation_failure(&mut self) {
         let mut channel = FakeLoadingChannel::new(777);
         let mut runtime = self._runtime(channel);
-        let mut batch = vec![__XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&("こんにちは")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())])];
+        let mut batch = vec![__XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&("こんにちは")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())])];
         // UNIMPLEMENTED: function `failing_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:960:8)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:963:8)
         send_reply.assert_not_awaited();
@@ -10862,20 +10862,20 @@ impl SarashinaTest {
     }
     pub async fn test_stream_failover_to_next_key_on_429(&mut self) {
         let mut lines = vec!["data: {\"choices\": [{\"delta\": {\"content\": \"返事\"}}]}".as_bytes().to_vec(), vec![100u8, 97u8, 116u8, 97u8, 58u8, 32u8, 91u8, 68u8, 79u8, 78u8, 69u8, 93u8]];
-        FakeSarashinaSession.responses = { let __src: Vec<FakeSarashinaResponse> = (vec![FakeSarashinaResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Object(vec![(("Retry-After").to_string(), serde_json::to_value(&("5")).unwrap())].into_iter().collect())), FakeSarashinaResponse::new(serde_json::to_value(&(200)).unwrap(), serde_json::to_value(&(lines)).unwrap(), serde_json::Value::Null)]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
+        FakeSarashinaSession.responses = { let __src: Vec<FakeSarashinaResponse> = (vec![FakeSarashinaResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Object(vec![(("Retry-After").to_string(), serde_json::to_value(&("5")).unwrap())].into_iter().collect())), FakeSarashinaResponse::new(serde_json::to_value(&(200)).unwrap(), serde_json::to_value(&(lines)).unwrap(), serde_json::Value::Null)]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1279:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut auths = FakeSarashinaSession::__classvar_captured().iter().map(|call| (((*call)).get("headers").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "headers"))).clone()).get("Authorization").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "Authorization"))).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::List((auths).iter().map(|__pyv_284| __xlate_py_from_json((__pyv_284))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("Bearer key-1").to_string()), __XlatePyVal::Str(("Bearer key-2").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_stream_all_keys_429_raises_429(&mut self) {
-        FakeSarashinaSession.responses = { let __src: Vec<FakeSarashinaResponse> = (vec![FakeSarashinaResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Null), FakeSarashinaResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Null)]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
+        FakeSarashinaSession.responses = { let __src: Vec<FakeSarashinaResponse> = (vec![FakeSarashinaResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null), FakeSarashinaResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null)]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1291:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((FakeSarashinaSession::__classvar_captured()).iter().map(|__pyv_288| __xlate_py_from_json((__pyv_288))).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub async fn test_stream_no_failover_on_non_429_error(&mut self) {
-        FakeSarashinaSession.responses = { let __src: Vec<FakeSarashinaResponse> = (vec![FakeSarashinaResponse::new(serde_json::to_value(&(500)).unwrap(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Null)]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
+        FakeSarashinaSession.responses = { let __src: Vec<FakeSarashinaResponse> = (vec![FakeSarashinaResponse::new(serde_json::to_value(&(500)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null)]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1302:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((FakeSarashinaSession::__classvar_captured()).iter().map(|__pyv_292| __xlate_py_from_json((__pyv_292))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -10901,7 +10901,7 @@ impl SarashinaTest {
     pub async fn test_reply_429_fails_soft_and_removes_placeholder(&mut self) {
         let mut channel = FakeLoadingChannel::new(777);
         let mut runtime = crate::core::support::server_assist::features::luna_ai::_Runtime::new();
-        let mut batch = vec![__XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&("こんにちは")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())])];
+        let mut batch = vec![__XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&("こんにちは")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())])];
         // UNIMPLEMENTED: function `failing_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:1342:8)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1345:8)
         send_reply.assert_not_awaited();
@@ -11137,7 +11137,7 @@ impl DeepaiTest {
     pub async fn test_reply_deepai_error_fails_soft_and_removes_placeholder(&mut self) {
         let mut channel = FakeLoadingChannel::new(777);
         let mut runtime = crate::core::support::server_assist::features::luna_ai::_Runtime::new();
-        let mut batch = vec![__XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&("こんにちは")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())])];
+        let mut batch = vec![__XlateNamespace::new(vec![("content".to_string(), serde_json::to_value(&("こんにちは")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())])];
         // UNIMPLEMENTED: function `failing_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:1531:8)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_luna_ai.py:1534:8)
         send_reply.assert_not_awaited();

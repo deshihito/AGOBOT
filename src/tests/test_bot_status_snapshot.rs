@@ -5631,7 +5631,7 @@ impl CollectSnapshotTest {
         __errs
     }
     pub fn test_collects_counts_and_latency_without_ids(&mut self) {
-        let mut bot = FakeBot::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeGuild::new(serde_json::to_value(&(111111111111111111)).unwrap(), serde_json::to_value(&("ひみつのサーバーA")).unwrap(), serde_json::to_value(&(100)).unwrap()))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::to_value(&(222222222222222222)).unwrap(), serde_json::to_value(&("ひみつのサーバーB")).unwrap(), serde_json::to_value(&(250)).unwrap()))).unwrap()])).unwrap(), serde_json::to_value(&(0.0424)).unwrap());
+        let mut bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeGuild::new(serde_json::to_value(&(111111111111111111)).unwrap(), serde_json::to_value(&("ひみつのサーバーA")).unwrap(), serde_json::to_value(&(100)).unwrap()))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::to_value(&(222222222222222222)).unwrap(), serde_json::to_value(&("ひみつのサーバーB")).unwrap(), serde_json::to_value(&(250)).unwrap()))).unwrap()]))).unwrap(), serde_json::to_value(&(0.0424)).unwrap());
         let mut snapshot = collect_snapshot(&(serde_json::to_value(&(bot)).unwrap()), Some(__data_STARTED()), Some(__data_NOW()));
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("guild_count").to_string())), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("member_count").to_string())), __XlatePyVal::Int(((350)) as i128), self.__base.long_message, None);
@@ -5641,7 +5641,7 @@ impl CollectSnapshotTest {
         __xlate_assert_not_in(__XlatePyVal::Str(("ひみつのサーバー").to_string()), __XlatePyVal::Str((dumped).to_string()), self.__base.long_message, None);
     }
     pub fn test_nan_latency_becomes_none(&mut self) {
-        let mut bot = FakeBot::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(), serde_json::to_value(&(__xlate_parse_float("nan"))).unwrap());
+        let mut bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(__xlate_parse_float("nan"))).unwrap());
         let mut snapshot = collect_snapshot(&(serde_json::to_value(&(bot)).unwrap()), Some(__data_STARTED()), Some(__data_NOW()));
         { let __v = __xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("latency_ms").to_string())); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("guild_count").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -5657,7 +5657,7 @@ impl CollectSnapshotTest {
                 DATA.get_or_init(|| ()).clone()
             }
         }
-        let mut bot = FakeBot::new(serde_json::to_value(&(vec![NoCountGuild()])).unwrap(), serde_json::to_value(&(0.1)).unwrap());
+        let mut bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(vec![NoCountGuild()]))).unwrap(), serde_json::to_value(&(0.1)).unwrap());
         let mut snapshot = collect_snapshot(&(serde_json::to_value(&(bot)).unwrap()), Some(__data_STARTED()), Some(__data_NOW()));
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("guild_count").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("member_count").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);

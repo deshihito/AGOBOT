@@ -7916,7 +7916,7 @@ impl GuideTextTest {
         let mut fields = crate::core::game::jinrou::jinrou_guide::guide_fields("新しい役職".to_string()).into_iter().collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_eq(__XlatePyVal::Str(((fields).get("陣営").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "陣営"))).clone()).to_string()), __XlatePyVal::Str(("不明").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str(((fields).get("今夜やること").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "今夜やること"))).clone()).to_string()), __XlatePyVal::Str((crate::core::game::jinrou::jinrou_guide::PASSIVE_TODO).to_string()), self.__base.long_message, None);
-        crate::core::game::jinrou::jinrou_guide::register_roles(vec![(serde_json::Value::String(("新しい役職").to_string()), serde_json::Value::String(("人狼陣営").to_string()), serde_json::Value::String(("テスト").to_string()), serde_json::Value::String(("X.PNG").to_string()), serde_json::Value::String(("new-role").to_string()))]);
+        crate::core::game::jinrou::jinrou_guide::register_roles(vec![serde_json::Value::Array(vec![serde_json::Value::String(("新しい役職").to_string()), serde_json::Value::String(("人狼陣営").to_string()), serde_json::Value::String(("テスト").to_string()), serde_json::Value::String(("X.PNG").to_string()), serde_json::Value::String(("new-role").to_string())])]);
         {
             __xlate_install_exc_hook();
             let mut __try_ret_18: Option<()> = None;

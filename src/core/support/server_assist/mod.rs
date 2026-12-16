@@ -1468,7 +1468,7 @@ pub fn register_persistent_views(cog: &Value, failure_log: String, view_factorie
 
 pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
     let mut me = guild.get("me").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    let mut channels = { let __v = ({ let __v = (guild.get("text_channels").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+    let mut channels = { let __v = ({ let __v = (guild.get("text_channels").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     let mut usable: Vec<Value> = Vec::<serde_json::Value>::new();
     for channel in channels {
         if is_hidden_channel(channel) {

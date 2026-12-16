@@ -4986,7 +4986,7 @@ impl GuildCommandTest {
         __errs
     }
     pub fn run_cmd(&mut self, author_id: i64) -> Value {
-        let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(g(1, "テスト".to_string(), 5))).unwrap()])).unwrap())]);
+        let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(g(1, "テスト".to_string(), 5))).unwrap()]))).unwrap())]);
         let mut cog = crate::core::support::terminal::cog::TerminalCog::__xlate_placeholder();
         cog.bot = bot.clone();
         let mut ctx = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(author_id)).unwrap())]))).unwrap()), ("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);

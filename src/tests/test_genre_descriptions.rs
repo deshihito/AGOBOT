@@ -5917,7 +5917,7 @@ impl PanelEmbedTest {
         self.assert_title_only(ShortcutRootPanel::new(()), "ショートカット登録".to_string());
     }
     pub fn test_help_overview_keeps_only_useful_lines(&mut self) {
-        let mut embed = overview_embed(&(serde_json::Value::Object(vec![(("categories").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())));
+        let mut embed = overview_embed(&(serde_json::Value::Object(vec![(("categories").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())));
         __xlate_assert_in(__XlatePyVal::Str(("`/help command:`").to_string()), match &(embed.description) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("隠し機能").to_string()), match &(embed.description) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("下のメニューからカテゴリを選ぶと").to_string()), match &(embed.description) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);

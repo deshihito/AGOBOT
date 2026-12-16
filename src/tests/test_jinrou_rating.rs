@@ -4851,7 +4851,7 @@ impl FakeQuery {
         if self.op.as_str() == "insert" {
             let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
             rows.push(row.clone());
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(vec![row])).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![row]))).unwrap())]);
         }
         if self.op.as_str() == "update" {
             for r in r#match {
@@ -4958,7 +4958,7 @@ impl RatingTest {
         todo!("UNIMPLEMENTED: method `by_id` has unannotated parameter `db`")
     }
     pub async fn test_village_win_saves_everyone(&mut self) {
-        let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
+        let mut db = FakeDB::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         self.r#use(db);
         let mut game = game_with(HashMap::from([(1, "人狼".to_string()), (2, "占い師".to_string()), (3, "騎士".to_string()), (4, "一般通過あごむに".to_string()), (5, "狂人".to_string())]));
         (self.cog()._process_elo_ratings(game)).await;
@@ -4988,7 +4988,7 @@ impl RatingTest {
         }
     }
     pub async fn test_second_game_updates_existing_rows(&mut self) {
-        let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
+        let mut db = FakeDB::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         self.r#use(db);
         let mut roles = HashMap::from([(1, ("人狼").to_string()), (2, ("占い師").to_string()), (3, ("騎士").to_string())]);
         (self.cog()._process_elo_ratings(game_with(roles))).await;
@@ -5009,7 +5009,7 @@ impl RatingTest {
         (self.cog()._process_elo_ratings(game_with(HashMap::from([(1, "人狼".to_string()), (2, "占い師".to_string())])))).await;
     }
     pub async fn test_ranking_shows_saved_ratings(&mut self) {
-        let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
+        let mut db = FakeDB::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         self.r#use(db);
         (self.cog()._process_elo_ratings(game_with(HashMap::from([(1, "人狼".to_string()), (2, "占い師".to_string()), (3, "騎士".to_string())])))).await;
         let mut top = (crate::core::game::jinrou::entry::get_top_ratings(10)).await;

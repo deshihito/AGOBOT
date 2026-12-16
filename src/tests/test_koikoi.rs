@@ -6602,7 +6602,7 @@ impl MatchFlowTest {
     }
     pub fn test_cpu_vs_cpu_match_completes(&mut self) {
         for seed in 0..5 {
-            let mut r#match = KoikoiMatch::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()], __XlateRandom::new_seeded(seed));
+            let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]), __XlateRandom::new_seeded(seed));
             let mut steps = 0;
             while (r#match.phase.as_str() != "match_end" && steps < 5000) {
                 steps += 1;
@@ -6625,7 +6625,7 @@ impl MatchFlowTest {
         }
     }
     pub fn test_play_validation(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()], __XlateRandom::new_seeded(0));
+        let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]), __XlateRandom::new_seeded(0));
         let mut not_in_hand = (CARDS).keys().cloned().collect::<Vec<_>>().into_iter().filter(|i| __xlate_value_compare("not-in", &serde_json::to_value(&(i)).unwrap(), &(r#match.hands).get(((r#match.current)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())).map(|i| i).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let __ut_res_109 = __xlate_catch(|| {
             r#match.play_hand(r#match.current, not_in_hand);
@@ -6638,7 +6638,7 @@ impl MatchFlowTest {
         let _ = __xlate_check_raises(__ut_res_110, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_capture_same_month(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()], __XlateRandom::new_seeded(0));
+        let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]), __XlateRandom::new_seeded(0));
         let mut pid = r#match.current;
         let mut hand_card = ((r#match.hands).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
         let mut month = ((CARDS).get(&hand_card).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", hand_card))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone();

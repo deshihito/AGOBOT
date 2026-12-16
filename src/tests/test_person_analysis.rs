@@ -7817,9 +7817,9 @@ impl StoreRecordTest {
         self.tmp.cleanup();
     }
     pub fn test_edges_and_histogram_accumulate(&mut self) {
-        self.store.record(1, 10, vec![20, 30], 19, ());
-        self.store.record(1, 10, vec![20], 19, ());
-        self.store.record(1, 20, vec![10], 20, ());
+        self.store.record(1, 10, vec![20, 30], 19, { None });
+        self.store.record(1, 10, vec![20], 19, { None });
+        self.store.record(1, 20, vec![10], 20, { None });
         let mut snapshot = self.store.guild_snapshot(1);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("edges").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((10)) as i128), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((20)) as i128), __XlatePyVal::Int(((2)) as i128)), (__XlatePyVal::Int(((30)) as i128), __XlatePyVal::Int(((1)) as i128))])), (__XlatePyVal::Int(((20)) as i128), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((1)) as i128))]))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("hours").to_string())), __XlatePyVal::Int(((10)) as i128)), __XlatePyVal::Int(((19)) as i128)), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
@@ -7827,13 +7827,13 @@ impl StoreRecordTest {
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("started_at").to_string())), self.__base.long_message, None);
     }
     pub fn test_message_without_targets_still_counts_histogram(&mut self) {
-        self.store.record(1, 10, Vec::<i64>::new(), 3, ());
+        self.store.record(1, 10, Vec::<i64>::new(), 3, { None });
         let mut snapshot = self.store.guild_snapshot(1);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("edges").to_string())), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("hours").to_string())), __XlatePyVal::Int(((10)) as i128)), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn test_flush_and_reload_roundtrip(&mut self) {
-        self.store.record(1, 10, vec![20], 19, ());
+        self.store.record(1, 10, vec![20], 19, { None });
         self.store.flush();
         let mut reloaded = crate::core::support::person_analysis::store::PersonGraphStore::new(std::path::PathBuf::from(self.tmp.name()).join("person_analysis.json"), 100, 300.0);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(reloaded.guild_snapshot(1))), __XlatePyVal::Str(("edges").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((10)) as i128), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((20)) as i128), __XlatePyVal::Int(((1)) as i128))]))]), self.__base.long_message, None);
@@ -8249,7 +8249,7 @@ impl ViewTest {
     }
     pub fn _make_view(&mut self, enabled: bool, is_admin: bool) -> crate::core::support::person_analysis::cog::PersonAnalysisView {
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(())).unwrap()), ("store".to_string(), serde_json::to_value(&(crate::core::support::person_analysis::store::PersonGraphStore::new(std::path::PathBuf::from(__xlate_mkdtemp_args(None, None, None)).join("person_analysis.json"), 100, 300.0))).unwrap())]);
-        PersonAnalysisView::new(cog, 1, serde_json::to_value(&(42)).unwrap(), 42, ((enabled) as i64), is_admin)
+        PersonAnalysisView::new(cog, 1, 42, 42, enabled, is_admin)
     }
     pub async fn test_off_view_has_toggle_for_admin_only(&mut self) {
         let mut admin_view = self._make_view(false, true);
@@ -8265,7 +8265,7 @@ impl ViewTest {
     }
     pub async fn test_on_view_renders_card_without_data(&mut self) {
         let mut view = self._make_view(true, false);
-        view.cog.store.record(1, 42, vec![77], 19, ());
+        view.cog.store.record(1, 42, vec![77], 19, { None });
         (view.prepare()).await;
         { let __v = match &(view.panel_file()) { Some(__pyv_121) => { let __pyo_122 = (__pyv_121); __XlatePyVal::Object(format!("{:?}", __pyo_122), "File".to_string(), vec![("filename".to_string(), __XlatePyVal::Str((__pyo_122.get_filename()).to_string())), ("uri".to_string(), __XlatePyVal::Str((__pyo_122.get_uri()).to_string())), ("spoiler".to_string(), __XlatePyVal::Bool((__pyo_122.get_spoiler()))), ("description".to_string(), match &(__pyo_122.get_description()) { Some(__pyv_123) => __XlatePyVal::Str((__pyv_123).to_string()), None => __XlatePyVal::Null })], vec!["File".to_string()]) }, None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         let mut ids = view.clone().get_children().iter().map(|item| ((*item)).get_custom_id()).collect::<std::collections::HashSet<_>>();

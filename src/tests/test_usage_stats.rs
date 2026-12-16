@@ -5940,10 +5940,10 @@ impl UsageStatsStoreTest {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut store = make_store(tmp, HashMap::new());
-        store.record_command("!logs".to_string(), ());
-        store.record_command("!logs".to_string(), ());
-        store.record_command("/vc".to_string(), ());
-        store.record_action("general:miq".to_string(), ());
+        store.record_command("!logs".to_string(), { None });
+        store.record_command("!logs".to_string(), { None });
+        store.record_command("/vc".to_string(), { None });
+        store.record_action("general:miq".to_string(), { None });
         let mut data = store.snapshot();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(data)), __XlatePyVal::Str(("commands").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("!logs").to_string()), __XlatePyVal::Int(((2)) as i128)), (__XlatePyVal::Str(("/vc").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(data)), __XlatePyVal::Str(("actions").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("general:miq").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
@@ -5959,7 +5959,7 @@ impl UsageStatsStoreTest {
         let mut store = make_store(tmp, HashMap::new());
         let mut base = __XlateDatetime::new(2026, 11, 1, 12, 0, 0, 0, Some(crate::core::support::usage_stats::usage_stats::__data_JST()));
         for offset in 0..10 {
-            store.record_command("!logs".to_string(), ((base ) + (__XlateTimedelta::from_parts(offset, 0, 0, 0, 0, 0, 0))));
+            store.record_command("!logs".to_string(), Some(((base ) + (__XlateTimedelta::from_parts(offset, 0, 0, 0, 0, 0, 0)))));
         }
         let mut daily = (store.snapshot()).get("daily").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "daily"))).clone();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(daily))]), __XlatePyVal::Int(((crate::core::support::usage_stats::usage_stats::DAILY_KEEP_DAYS)) as i128), self.__base.long_message, None);
@@ -5974,13 +5974,13 @@ impl UsageStatsStoreTest {
         let tmp = __td_2.name();
         let mut store = make_store(tmp, HashMap::new());
         let mut base = __XlateDatetime::new(2026, 11, 1, 12, 30, 0, 0, Some(crate::core::support::usage_stats::usage_stats::__data_JST()));
-        store.record_command("!logs".to_string(), base);
-        store.record_command("!logs".to_string(), ((base ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 10, 0, 0))));
-        store.record_action("general:miq".to_string(), ((base ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))));
+        store.record_command("!logs".to_string(), Some(base));
+        store.record_command("!logs".to_string(), Some(((base ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 10, 0, 0)))));
+        store.record_action("general:miq".to_string(), Some(((base ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0)))));
         let mut hourly = (store.snapshot()).get("hourly").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hourly"))).clone();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(hourly)), __XlatePyVal::Str(("2026-11-01T12").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("commands").to_string()), __XlatePyVal::Int(((2)) as i128)), (__XlatePyVal::Str(("actions").to_string()), __XlatePyVal::Int(((0)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(hourly)), __XlatePyVal::Str(("2026-11-01T13").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("commands").to_string()), __XlatePyVal::Int(((0)) as i128)), (__XlatePyVal::Str(("actions").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        store.record_command("!logs".to_string(), ((base ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 60, 0))));
+        store.record_command("!logs".to_string(), Some(((base ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 60, 0)))));
         hourly = (store.snapshot()).get("hourly").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hourly"))).clone();
         __xlate_assert_not_in(__XlatePyVal::Str(("2026-11-01T12").to_string()), __xlate_py_from_json(&(hourly)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("2026-11-04T00").to_string()), __xlate_py_from_json(&(hourly)), self.__base.long_message, None);
@@ -5991,11 +5991,11 @@ impl UsageStatsStoreTest {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
         let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
-        let mut store = crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path, 3, 3600);
-        store.record_command("!logs".to_string(), ());
-        store.record_command("!logs".to_string(), ());
+        let mut store = crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path, 3, 3600.0);
+        store.record_command("!logs".to_string(), { None });
+        store.record_command("!logs".to_string(), { None });
         __xlate_assert_false(__XlatePyVal::Bool((path.exists())), self.__base.long_message, Some(format!("{}", "閾値未満ではファイルに書かない")));
-        store.record_command("!logs".to_string(), ());
+        store.record_command("!logs".to_string(), { None });
         __xlate_assert_true(__XlatePyVal::Bool((path.exists())), self.__base.long_message, Some(format!("{}", "閾値到達でフラッシュする")));
         let mut on_disk = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&path).unwrap()).unwrap();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(on_disk)), __XlatePyVal::Str(("commands").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("!logs").to_string()), __XlatePyVal::Int(((3)) as i128))]), self.__base.long_message, None);
@@ -6010,11 +6010,11 @@ impl UsageStatsStoreTest {
         let tmp = __td_4.name();
         let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
         let mut store = crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path, 1000, 300.0);
-        store.record_action("vc:music_panel".to_string(), ());
+        store.record_action("vc:music_panel".to_string(), { None });
         store.flush();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&path).unwrap()).unwrap())), __XlatePyVal::Str(("actions").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("vc:music_panel").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
         let mut later = __XlateDatetime::new(2026, 12, 24, 0, 0, 0, 0, Some(crate::core::support::usage_stats::usage_stats::__data_JST()));
-        store.reset(later);
+        store.reset(Some(later));
         let mut data = store.snapshot();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(data)), __XlatePyVal::Str(("commands").to_string())), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(data)), __XlatePyVal::Str(("actions").to_string())), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);

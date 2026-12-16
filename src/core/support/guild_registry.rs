@@ -1871,7 +1871,7 @@ impl GuildRegistry {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().exception(&format!("サーバー一覧への登録に失敗しました: guild={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&("?")).unwrap())));
+                                __data_logger().exception(&format!("サーバー一覧への登録に失敗しました: guild={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&("?")).unwrap())))));
                                 None
                             }));
                             match __h_res_5 {
@@ -1922,7 +1922,7 @@ impl GuildRegistry {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().exception(&format!("導入履歴への記録に失敗しました: guild={} event={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&("?")).unwrap()), event));
+                                __data_logger().exception(&format!("導入履歴への記録に失敗しました: guild={} event={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&("?")).unwrap()))), event));
                                 None
                             }));
                             match __h_res_9 {

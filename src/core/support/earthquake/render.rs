@@ -2056,7 +2056,7 @@ impl EarthquakePostView {
         __this.__base = { let __ui_0 = None; __XlateView::new_layout(__ui_0) };
         let mut color = crate::core::support::earthquake::feed::scale_color(event.max_scale);
         let mut children: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
-        children.push(__XlateTextDisplay::new(post_lines(event).join("\n"), None));
+        children.push((__XlateTextDisplay::new(post_lines(event).join("\n"), None)).into_item());
         let mut gallery_items = vec![];
         if badge_png.is_some() {
             gallery_items.push(__XlateMediaGalleryItem::new(format!("attachment://{}", crate::core::support::earthquake::badge::BADGE_FILENAME), None, false));
@@ -2065,15 +2065,15 @@ impl EarthquakePostView {
             gallery_items.push(__XlateMediaGalleryItem::new(format!("attachment://{}", crate::core::support::earthquake::map_render::MAP_FILENAME), None, false));
         }
         if !(gallery_items).is_empty() {
-            children.push(todo!("UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable"));
+            children.push((todo!("UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable")).into_item());
         }
         let mut areas = areas_text(event);
         if !(areas).is_empty() {
-            children.push(__XlateTextDisplay::new(areas.clone(), None));
+            children.push((__XlateTextDisplay::new(areas.clone(), None)).into_item());
         }
-        children.push(__XlateSeparator::new(true, 1i64, None));
-        children.push(__XlateTextDisplay::new("-# 出典: 気象庁の発表（P2P地震情報を経由して取得）".to_string(), None));
-        children.push(__XlateActionRow::new(vec![{ let __ui_1 = Some("気象庁の地震情報ページ".to_string()); let __ui_2 = 5i64; let __ui_3 = Some(crate::core::support::earthquake::feed::JMA_QUAKE_URL.clone()); __XlateButton::new(__ui_2, __ui_1, false, None, __ui_3, None, None, None, None) }.into_item()], None));
+        children.push((__XlateSeparator::new(true, 1i64, None)).into_item());
+        children.push((__XlateTextDisplay::new("-# 出典: 気象庁の発表（P2P地震情報を経由して取得）".to_string(), None)).into_item());
+        children.push((__XlateActionRow::new(vec![{ let __ui_1 = Some("気象庁の地震情報ページ".to_string()); let __ui_2 = 5i64; let __ui_3 = Some(crate::core::support::earthquake::feed::JMA_QUAKE_URL.clone()); __XlateButton::new(__ui_2, __ui_1, false, None, __ui_3, None, None, None, None) }.into_item()], None)).into_item());
         __this.clone().add_item(__XlateContainer::new(children.clone(), Some((color).0 << 16 | (color).1 << 8 | (color).2), false, None).into_item());
         __this
     }

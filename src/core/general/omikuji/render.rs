@@ -1036,14 +1036,14 @@ pub fn kanji_number(number: i64) -> String {
         return "百".to_string();
     }
     let (mut tens, mut ones) = __xlate_divmod_i64(number, 10);
-    let mut out = "";
+    let mut out = ("").to_string();
     if (tens != 0) {
-        out += format!("{}{}", if tens > 1 { __xlate_str_index(&_KANJI_DIGITS, tens - 1 as i64) } else { "".to_string() }, "十");
+        out.push_str(&format!("{}{}", if tens > 1 { __xlate_str_index(&_KANJI_DIGITS, tens - 1 as i64) } else { "".to_string() }, "十"));
     }
     if (ones != 0) {
-        out += __xlate_str_index(&_KANJI_DIGITS, ones - 1 as i64);
+        out.push_str(&__xlate_str_index(&_KANJI_DIGITS, ones - 1 as i64));
     }
-    out.to_string()
+    out
 }
 
 // UNIMPLEMENTED: function `_draw_vertical` has unannotated parameter(s): font (core/general/omikuji/render.py:124:0)

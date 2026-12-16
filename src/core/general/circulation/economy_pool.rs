@@ -307,7 +307,7 @@ pub fn shared_store() -> EconomyPoolStore {
     if __global__shared_store().lock().unwrap().clone().is_none() {
         let __lock_0 = { let __l = (__data__shared_lock()).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
         if __global__shared_store().lock().unwrap().clone().is_none() {
-            *__global__shared_store().lock().unwrap() = Some(EconomyPoolStore::new((), 20, 60.0, ()));
+            *__global__shared_store().lock().unwrap() = Some(EconomyPoolStore::new((), 20, 60.0, { None }));
         }
         drop(__lock_0);
     }

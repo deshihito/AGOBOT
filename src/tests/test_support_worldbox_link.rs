@@ -7740,7 +7740,7 @@ impl RecordFormatTest {
         let mut raw = serde_json::to_string(&serde_json::Value::Object(vec![(("nations").to_string(), (serde_json::Value::Object(vec![((GID).to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("国")).unwrap())].into_iter().collect())).clone()), (("abc").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())).clone()), (("members").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())).unwrap();
         __xlate_assert_eq(__XlatePyVal::Set((crate::core::support::worldbox::link::parse_nation_guild_ids(&(serde_json::to_value(&(raw)).unwrap()))).iter().map(|__pyv_64| __XlatePyVal::Str((__pyv_64).to_string())).collect()), __XlatePyVal::Set(vec![__XlatePyVal::Str((GID).to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Set((crate::core::support::worldbox::link::parse_nation_guild_ids({ let _ = (()); &serde_json::Value::Null })).iter().map(|__pyv_66| __XlatePyVal::Str((__pyv_66).to_string())).collect()), __XlatePyVal::Set(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Set((crate::core::support::worldbox::link::parse_nation_guild_ids(&(serde_json::Value::Object(vec![(("nations").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())))).iter().map(|__pyv_68| __XlatePyVal::Str((__pyv_68).to_string())).collect()), __XlatePyVal::Set(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Set((crate::core::support::worldbox::link::parse_nation_guild_ids(&(serde_json::Value::Object(vec![(("nations").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())))).iter().map(|__pyv_68| __XlatePyVal::Str((__pyv_68).to_string())).collect()), __XlatePyVal::Set(vec![]), self.__base.long_message, None);
     }
     pub fn test_global_reuse_channel_id(&mut self) {
         __xlate_assert_eq(match &(crate::core::support::worldbox::link::global_reuse_channel_id(vec![10, 55, 77], Some(std::collections::HashSet::from([55])))) { Some(__pyv_70) => __XlatePyVal::Int((*(__pyv_70)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((55)) as i128), self.__base.long_message, None);
@@ -7785,7 +7785,7 @@ impl StatusFieldsTest {
         __errs
     }
     pub fn fields(&mut self, overrides: HashMap<String, Value>) -> HashMap<String, String> {
-        let mut base = serde_json::Value::Object(vec![("mode".to_string(), serde_json::to_value(&("none")).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(())).unwrap()), ("channel_name".to_string(), serde_json::to_value(&(())).unwrap()), ("global_channel_name".to_string(), serde_json::to_value(&(())).unwrap()), ("has_nation".to_string(), serde_json::to_value(&(true)).unwrap()), ("missing_bot_permissions".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect());
+        let mut base = serde_json::Value::Object(vec![("mode".to_string(), serde_json::to_value(&("none")).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(())).unwrap()), ("channel_name".to_string(), serde_json::to_value(&(())).unwrap()), ("global_channel_name".to_string(), serde_json::to_value(&(())).unwrap()), ("has_nation".to_string(), serde_json::to_value(&(true)).unwrap()), ("missing_bot_permissions".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(overrides)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (base).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
         todo!("UNIMPLEMENTED: keyword arguments are not supported").into_iter().collect::<std::collections::HashMap<_, _>>()
     }
@@ -7813,7 +7813,7 @@ impl StatusFieldsTest {
         __xlate_assert_not_in(__XlatePyVal::Str(("WORLD BOX の国").to_string()), __XlatePyVal::Dict((self.fields(HashMap::from([("has_nation".to_string(), serde_json::to_value(&(true)).unwrap())]))).iter().map(|(__pyk_85, __pyv_86)| (__XlatePyVal::Str((__pyk_85).to_string()), __XlatePyVal::Str((__pyv_86).to_string()))).collect()), self.__base.long_message, None);
     }
     pub fn test_missing_permissions_field(&mut self) {
-        let mut fields = self.fields(HashMap::from([("mode".to_string(), serde_json::Value::String(("channel").to_string())), ("channel_id".to_string(), serde_json::Value::String((CID).to_string())), ("channel_name".to_string(), serde_json::Value::String(("x").to_string())), ("missing_bot_permissions".to_string(), vec![serde_json::Value::String(("メッセージを送信").to_string())])]));
+        let mut fields = self.fields(HashMap::from([("mode".to_string(), serde_json::Value::String(("channel").to_string())), ("channel_id".to_string(), serde_json::Value::String((CID).to_string())), ("channel_name".to_string(), serde_json::Value::String(("x").to_string())), ("missing_bot_permissions".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("メッセージを送信").to_string())]))]));
         __xlate_assert_in(__XlatePyVal::Str(("メッセージを送信").to_string()), __XlatePyVal::Str(((fields).get("Bot の権限").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "Bot の権限"))).clone()).to_string()), self.__base.long_message, None);
     }
 }
@@ -7927,7 +7927,7 @@ impl ViewTest {
     }
     pub async fn test_load_state_reads_game_written_record(&mut self) {
         let mut record = serde_json::to_string(&serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("channel")).unwrap()), (("channelId").to_string(), serde_json::to_value(&(CID)).unwrap()), (("updatedAt").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).unwrap();
-        let (mut view, mut _store, mut _guild_obj) = self._view(serde_json::Value::Object(vec![((GID).to_string(), serde_json::to_value(&(record)).unwrap())].into_iter().collect()), &(serde_json::Value::Object(vec![(("nations").to_string(), serde_json::to_value(&(serde_json::to_string(&serde_json::Value::Object(vec![(("nations").to_string(), (serde_json::Value::Object(vec![((GID).to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).unwrap())).unwrap())].into_iter().collect())), { let _ = (()); &serde_json::Value::Null });
+        let (mut view, mut _store, mut _guild_obj) = self._view(&(serde_json::Value::Object(vec![((GID).to_string(), serde_json::to_value(&(record)).unwrap())].into_iter().collect())), &(serde_json::Value::Object(vec![(("nations").to_string(), serde_json::to_value(&(serde_json::to_string(&serde_json::Value::Object(vec![(("nations").to_string(), (serde_json::Value::Object(vec![((GID).to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).unwrap())).unwrap())].into_iter().collect())), ());
         (view.load_state()).await;
         __xlate_assert_eq(__XlatePyVal::Str((view.mode).to_string()), __XlatePyVal::Str(("channel").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(match &(view.channel_id) { Some(__pyv_88) => __XlatePyVal::Str((__pyv_88).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((CID).to_string()), self.__base.long_message, None);
@@ -7935,7 +7935,7 @@ impl ViewTest {
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((values.iter().cloned().map(|v| __xlate_value_compare("in", &serde_json::to_value(&("専用チャンネル連携中")).unwrap(), &v))).collect::<Vec<_>>()).iter().map(|__pyv_91| __XlatePyVal::Bool(*(__pyv_91))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_channel_select_saves_channel_record(&mut self) {
-        let (mut view, mut store, mut guild) = self._view((), { let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null });
+        let (mut view, mut store, mut guild) = self._view({ let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null }, ());
         (view.load_state()).await;
         let mut select = view.clone().get_children().iter().cloned().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_support_worldbox_link.py:225:8)
@@ -7945,13 +7945,13 @@ impl ViewTest {
         __xlate_assert_eq({ let __pyt_97 = (crate::core::general::circulation::worldbox_discord::parse_union_link(&(((store.records).as_ref().expect("NoneType is not subscriptable")).get(GID).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", GID))).clone()))).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_97.0).to_string()), match (&__pyt_97.1) { Some(__pyv_98) => __XlatePyVal::Str((__pyv_98).to_string()), None => __XlatePyVal::Null }]) }, __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("channel").to_string()), __XlatePyVal::Str((CID).to_string())]), self.__base.long_message, None);
     }
     pub async fn test_use_global_saves_global_record(&mut self) {
-        let (mut view, mut store, mut _guild_obj) = self._view((), { let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&((serde_json::to_value(&(444444444444444444)).unwrap(),))).unwrap()));
+        let (mut view, mut store, mut _guild_obj) = self._view({ let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null }, (444444444444444444,));
         (view.load_state()).await;
         (view.on_use_global(_interaction(true))).await;
         __xlate_assert_eq({ let __pyt_101 = (crate::core::support::worldbox::link::parse_union_link(&(((store.records).as_ref().expect("NoneType is not subscriptable")).get(GID).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", GID))).clone()))).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_101.0).to_string()), match (&__pyt_101.1) { Some(__pyv_102) => __XlatePyVal::Str((__pyv_102).to_string()), None => __XlatePyVal::Null }]) }, __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("global").to_string()), __XlatePyVal::Null]), self.__base.long_message, None);
     }
     pub async fn test_use_global_unavailable_without_globalchat_channel(&mut self) {
-        let (mut view, mut store, mut _guild_obj) = self._view((), { let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null });
+        let (mut view, mut store, mut _guild_obj) = self._view({ let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null }, ());
         (view.load_state()).await;
         let mut button = view.clone().get_children().iter().cloned().filter(|item| getattr(item, "label", "") == "グローバルチャットを流用").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         __xlate_assert_true(__XlatePyVal::Bool((button.clone().get_disabled())), self.__base.long_message, None);
@@ -7962,13 +7962,13 @@ impl ViewTest {
     }
     pub async fn test_unlink_saves_none_record(&mut self) {
         let mut record = serde_json::to_string(&serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("channel")).unwrap()), (("channelId").to_string(), serde_json::to_value(&(CID)).unwrap()), (("updatedAt").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).unwrap();
-        let (mut view, mut store, mut _guild_obj) = self._view(serde_json::Value::Object(vec![((GID).to_string(), serde_json::to_value(&(record)).unwrap())].into_iter().collect()), { let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null });
+        let (mut view, mut store, mut _guild_obj) = self._view(&(serde_json::Value::Object(vec![((GID).to_string(), serde_json::to_value(&(record)).unwrap())].into_iter().collect())), { let _ = (()); &serde_json::Value::Null }, ());
         (view.load_state()).await;
         (view.on_unlink(_interaction(true))).await;
         __xlate_assert_eq({ let __pyt_107 = (crate::core::support::worldbox::link::parse_union_link(&(((store.records).as_ref().expect("NoneType is not subscriptable")).get(GID).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", GID))).clone()))).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_107.0).to_string()), match (&__pyt_107.1) { Some(__pyv_108) => __XlatePyVal::Str((__pyv_108).to_string()), None => __XlatePyVal::Null }]) }, __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("none").to_string()), __XlatePyVal::Null]), self.__base.long_message, None);
     }
     pub async fn test_save_requires_manage_permission(&mut self) {
-        let (mut view, mut store, mut _guild_obj) = self._view((), { let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null });
+        let (mut view, mut store, mut _guild_obj) = self._view({ let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null }, ());
         (view.load_state()).await;
         let mut interaction = _interaction(false);
         (view.save_link(interaction, "none".to_string(), { None }, "notice".to_string())).await;

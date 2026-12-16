@@ -5536,7 +5536,7 @@ impl CustomReplyExtTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::customreplies::reset_cache();
@@ -5546,14 +5546,14 @@ impl CustomReplyExtTest {
     }
     pub async fn test_variables_are_expanded(&mut self) {
         (self._setup(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("a")).unwrap()), (("trigger").to_string(), serde_json::to_value(&("挨拶")).unwrap()), (("response").to_string(), serde_json::to_value(&("{user} ようこそ{name}さん、{server}は{count}人、IDは{id}")).unwrap())].into_iter().collect())], HashMap::new())).await;
-        let mut message = FakeMessage::new(serde_json::to_value(&("挨拶")).unwrap(), serde_json::to_value(&(FakeAuthor::new(serde_json::to_value(&(())).unwrap(), false, 2))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
+        let mut message = FakeMessage::new(serde_json::to_value(&("挨拶")).unwrap(), serde_json::to_value(&(FakeAuthor::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), false, 2))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
         (crate::core::support::server_assist::features::customreplies::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         let mut sent = __xlate_py_subscript((((message.reply).await_args()).args_pyval()).clone(), __XlatePyVal::Int(((0)) as i128));
         __xlate_assert_eq(((sent)).clone(), __XlatePyVal::Str(("<@2> ようこそテストさん、テスト鯖は123人、IDは2").to_string()), self.__base.long_message, None);
     }
     pub async fn test_role_is_granted_on_trigger(&mut self) {
         (self._setup(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("a")).unwrap()), (("trigger").to_string(), serde_json::to_value(&("参加")).unwrap()), (("response").to_string(), serde_json::to_value(&("ok")).unwrap()), (("role_id").to_string(), serde_json::to_value(&(555)).unwrap())].into_iter().collect())], HashMap::new())).await;
-        let mut author = FakeAuthor::new(serde_json::to_value(&(())).unwrap(), false, 2);
+        let mut author = FakeAuthor::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), false, 2);
         let mut message = FakeMessage::new(serde_json::to_value(&("参加")).unwrap(), serde_json::to_value(&(author)).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
         (crate::core::support::server_assist::features::customreplies::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (author.add_roles).assert_awaited_once();
@@ -5562,23 +5562,23 @@ impl CustomReplyExtTest {
     }
     pub async fn test_role_not_granted_twice(&mut self) {
         (self._setup(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("a")).unwrap()), (("trigger").to_string(), serde_json::to_value(&("参加")).unwrap()), (("response").to_string(), serde_json::to_value(&("ok")).unwrap()), (("role_id").to_string(), serde_json::to_value(&(555)).unwrap())].into_iter().collect())], HashMap::new())).await;
-        let mut author = FakeAuthor::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeRole::new(serde_json::to_value(&(555)).unwrap(), 1))).unwrap()])).unwrap(), false, 2);
+        let mut author = FakeAuthor::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeRole::new(serde_json::to_value(&(555)).unwrap(), 1))).unwrap()]))).unwrap(), false, 2);
         let mut message = FakeMessage::new(serde_json::to_value(&("参加")).unwrap(), serde_json::to_value(&(author)).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
         (crate::core::support::server_assist::features::customreplies::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (author.add_roles).assert_not_awaited();
     }
     pub async fn test_min_role_blocks_members_without_role(&mut self) {
         (self._setup(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("a")).unwrap()), (("trigger").to_string(), serde_json::to_value(&("ping")).unwrap()), (("response").to_string(), serde_json::to_value(&("pong")).unwrap())].into_iter().collect())], HashMap::from([("min_role_id".to_string(), serde_json::to_value(&(777)).unwrap())]))).await;
-        let mut message = FakeMessage::new(serde_json::to_value(&("ping")).unwrap(), serde_json::to_value(&(FakeAuthor::new(serde_json::to_value(&(())).unwrap(), false, 2))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
+        let mut message = FakeMessage::new(serde_json::to_value(&("ping")).unwrap(), serde_json::to_value(&(FakeAuthor::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), false, 2))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
         (crate::core::support::server_assist::features::customreplies::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (message.reply).assert_not_awaited();
     }
     pub async fn test_min_role_allows_member_with_role_and_admin(&mut self) {
         (self._setup(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("a")).unwrap()), (("trigger").to_string(), serde_json::to_value(&("ping")).unwrap()), (("response").to_string(), serde_json::to_value(&("pong")).unwrap())].into_iter().collect())], HashMap::from([("min_role_id".to_string(), serde_json::to_value(&(777)).unwrap())]))).await;
-        let mut with_role = FakeMessage::new(serde_json::to_value(&("ping")).unwrap(), serde_json::to_value(&(FakeAuthor::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeRole::new(serde_json::to_value(&(777)).unwrap(), 1))).unwrap()])).unwrap(), false, 2))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
+        let mut with_role = FakeMessage::new(serde_json::to_value(&("ping")).unwrap(), serde_json::to_value(&(FakeAuthor::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeRole::new(serde_json::to_value(&(777)).unwrap(), 1))).unwrap()]))).unwrap(), false, 2))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
         (crate::core::support::server_assist::features::customreplies::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(with_role)).unwrap()))).await;
         (with_role.reply).assert_awaited_once();
-        let mut admin = FakeMessage::new(serde_json::to_value(&("ping")).unwrap(), serde_json::to_value(&(FakeAuthor::new(serde_json::to_value(&(())).unwrap(), true, 3))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
+        let mut admin = FakeMessage::new(serde_json::to_value(&("ping")).unwrap(), serde_json::to_value(&(FakeAuthor::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), true, 3))).unwrap(), serde_json::to_value(&(FakeGuild::new(serde_json::Value::Null))).unwrap());
         (crate::core::support::server_assist::features::customreplies::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(admin)).unwrap()))).await;
         (admin.reply).assert_awaited_once();
     }

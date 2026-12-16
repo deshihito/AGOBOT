@@ -4239,14 +4239,14 @@ pub fn _has_min_role(author: &Value, min_role_id: i64) -> bool {
     if __truthy(&({ let __v = (permissions.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())).clone(); if __truthy(&(__v)) { __v } else { permissions.get("manage_guild").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
         return true;
     }
-    { let __v = ({ let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|role| __xlate_value_compare("==", &role.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &serde_json::to_value(&(min_role_id)).unwrap()))
+    { let __v = ({ let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|role| __xlate_value_compare("==", &role.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &serde_json::to_value(&(min_role_id)).unwrap()))
 }
 
 pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
     if !(((role_id.is_boolean() || role_id.is_i64() || role_id.is_u64()))) {
         return;
     }
-    if { let __v = ({ let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|role| __xlate_value_compare("==", &role.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &serde_json::to_value(&(role_id)).unwrap())) {
+    if { let __v = ({ let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|role| __xlate_value_compare("==", &role.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &serde_json::to_value(&(role_id)).unwrap())) {
         return;
     }
     let mut get_role = guild.get("get_role").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
@@ -4325,7 +4325,7 @@ pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException|AttributeError") {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("カスタム返信のロール付与に失敗しました: guild={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                            __data_logger().debug(&format!("カスタム返信のロール付与に失敗しました: guild={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                             None
                         }));
                         match __h_res_7 {
@@ -4377,7 +4377,7 @@ pub async fn _add_reaction(message: &Value, reaction: &Value) {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException|AttributeError") {
                         let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("カスタム返信のリアクション付与に失敗しました: guild={}", message.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                            __data_logger().debug(&format!("カスタム返信のリアクション付与に失敗しました: guild={}", __str_of(&(message.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                             None
                         }));
                         match __h_res_11 {
@@ -4472,7 +4472,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                                             let __exc = __exc.clone();
                                             if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                                                 let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                                    __data_logger().debug(&format!("カスタム返信を送信できませんでした: guild={}", guild.get("id").cloned().unwrap_or(serde_json::Value::Null)));
+                                                    __data_logger().debug(&format!("カスタム返信を送信できませんでした: guild={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::Value::Null)))));
                                                     None
                                                 }));
                                                 match __h_res_19 {
@@ -4934,7 +4934,7 @@ impl CustomReplySettingsView {
         __this.clone().add_item(CustomReplyAddButton::new().into_item());
         __this.clone().add_item(CustomReplyEditButton::new().into_item());
         __this.clone().add_item(CustomReplyDeleteButton::new().into_item());
-        __this.clone().add_item(AssistToggleButton::new("enabled".to_string(), "カスタム返信".to_string(), { let _ = (()); serde_json::Value::Null }, 2, (), serde_json::to_value(&(true)).unwrap(), ()).into_item());
+        __this.clone().add_item(AssistToggleButton::new("enabled".to_string(), "カスタム返信".to_string(), { None }, 2, { let _ = (()); serde_json::Value::Null }, true, { let _ = (()); serde_json::Value::Null }).into_item());
         __this.clone().add_item(CustomReplyMatchButton::new().into_item());
         __this.clone().add_item(CustomReplyReactionButton::new().into_item());
         __this

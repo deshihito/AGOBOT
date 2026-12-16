@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 429,
-  "full": 398,
-  "partial": 28,
+  "full": 397,
+  "partial": 29,
   "unsupported": [
     {
       "src": "core/support/command_control.py:150:14",
@@ -127,6 +127,12 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/command_control.py:100:35",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "core/support/command_control.py:104:0",

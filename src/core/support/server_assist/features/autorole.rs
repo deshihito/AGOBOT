@@ -875,6 +875,9 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3027,7 +3030,7 @@ pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
     let mut me = guild.get("me").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut top = me.get("top_role").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut roles: Vec<Value> = Vec::<serde_json::Value>::new();
-    for role in { let __v = ({ let __v = (guild.get("roles").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for role in { let __v = ({ let __v = (guild.get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if __truthy(&({ let __v = (_is_default(&(role))).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { role.get("managed").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
             continue;
         }
@@ -3113,7 +3116,7 @@ pub async fn apply_roles(guild: &Value, member: &Value, role_ids: Vec<i64>, reas
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden") {
                         let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                            __data_logger().warning(&format!("自動ロールを付与できません（権限不足）: guild={} member={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                            __data_logger().warning(&format!("自動ロールを付与できません（権限不足）: guild={} member={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), __str_of(&(member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                             return Some(0);
                             None
                         }));
@@ -3123,7 +3126,7 @@ pub async fn apply_roles(guild: &Value, member: &Value, role_ids: Vec<i64>, reas
                         }
                     } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
                         let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                            __data_logger().exception(&format!("自動ロールの付与に失敗しました: guild={} member={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                            __data_logger().exception(&format!("自動ロールの付与に失敗しました: guild={} member={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), __str_of(&(member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                             return Some(0);
                             None
                         }));

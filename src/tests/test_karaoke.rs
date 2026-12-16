@@ -6084,7 +6084,7 @@ impl CleanTextTests {
 pub fn _view_text(view: &Value) -> String {
     let mut out = vec![];
     // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_karaoke.py:55:4)
-    for top in { let __v = (view.get("children").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for top in { let __v = (view.get("children").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         walk(top);
     }
     out.join("\n")
@@ -6271,26 +6271,26 @@ impl ScoreTests {
         (__xlate_index(&(r.sent), 0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("description").cloned().unwrap_or(serde_json::Value::Null).clone()
     }
     pub async fn test_perfect_score(&mut self) {
-        let mut text = (self._score("あいうえお".to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("あい").to_string()), serde_json::Value::String(("うえお").to_string())])).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
+        let mut text = (self._score("あいうえお".to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("あい").to_string()), serde_json::Value::String(("うえお").to_string())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
         __xlate_assert_in(__XlatePyVal::Str(("歌手").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("100.0 点").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("PERFECT").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
     }
     pub async fn test_partial_score_uses_cleaned_text(&mut self) {
-        let mut text = (self._score(("あい うえお!").to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("あいうえお").to_string())])).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
+        let mut text = (self._score(("あい うえお!").to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("あいうえお").to_string())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
         __xlate_assert_in(__XlatePyVal::Str(("100.0 点").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
     }
     pub async fn test_low_score_comment(&mut self) {
-        let mut text = (self._score("あいうえおかきくけこ".to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("さしすせそ").to_string())])).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
+        let mut text = (self._score("あいうえおかきくけこ".to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("さしすせそ").to_string())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
         __xlate_assert_in(__XlatePyVal::Str(("KEEP TRYING").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
     }
     pub async fn test_no_singing_yet(&mut self) {
-        let mut text = (self._score("あいうえお".to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
+        let mut text = (self._score("あいうえお".to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
         __xlate_assert_in(__XlatePyVal::Str(("まだ歌声が検知されていません！").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("歌手").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
     }
     pub async fn test_users_without_history_are_skipped(&mut self) {
-        let mut text = (self._score("あいうえお".to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("無言")).unwrap()), (("history").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())).clone()), ((12).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("あいうえお").to_string())])).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
+        let mut text = (self._score("あいうえお".to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("無言")).unwrap()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())).clone()), ((12).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("あいうえお").to_string())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;
         __xlate_assert_in(__XlatePyVal::Str(("歌手").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("100.0 点").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("無言").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);

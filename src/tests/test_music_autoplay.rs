@@ -7755,7 +7755,7 @@ impl AutoplayRefillTest {
         self.tmp.cleanup();
     }
     pub fn _seed_history(&mut self, user_id: i64, key: String) {
-        crate::core::vc::music::history::get_store().record_play(user_id, format!("src:https://youtube.com/watch?v={}", key), format!("https://youtube.com/watch?v={}", key), Some(key), { None }, Some("youtube".to_string()), true, (), { None });
+        crate::core::vc::music::history::get_store().record_play(user_id, format!("src:https://youtube.com/watch?v={}", key), Some(format!("https://youtube.com/watch?v={}", key)), Some(key), { None }, "youtube".to_string(), true, { None }, { None });
     }
     pub async fn test_refill_from_member_history(&mut self) {
         self._seed_history(10, "song1".to_string());

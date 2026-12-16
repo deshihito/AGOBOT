@@ -6801,7 +6801,7 @@ impl GamePanelViewOnErrorTest {
     }
     pub fn make_view(&mut self) -> crate::core::game::hub::game_v2::GamePanelView {
         use crate::core::game::hub::game_v2::GamePanelView;
-        GamePanelView::new("t".to_string(), "body".to_string(), serde_json::to_value(&(600)).unwrap(), { None })
+        GamePanelView::new("t".to_string(), "body".to_string(), Some(((600) as f64)), { None })
     }
     pub async fn test_interaction_responded_is_never_shown(&mut self) {
         let mut view = self.make_view();

@@ -6418,7 +6418,7 @@ impl KVStoreLoopBlockingTest {
         // UNIMPLEMENTED: function `spy` has unannotated parameter(s): self, data (tests/test_db_health_regressions.py:37:8)
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = KVStore::new("ns".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }));
+        let mut store = KVStore::new("ns".to_string(), { let _ = (()); serde_json::Value::Null }, Some(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false);
         KVStore._write_file = spy;
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_db_health_regressions.py:44:12)
         __td_0.exit();
@@ -6477,7 +6477,7 @@ impl KVStoreFailureLoggingTest {
         __errs
     }
     pub fn make_store(&mut self, tmp: String, client: crate::tests::fake_kv_supabase::FakeKVSupabase) -> crate::core::support::storage::KVStore {
-        KVStore::new("guild_settings".to_string(), serde_json::to_value(&(client)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))
+        KVStore::new("guild_settings".to_string(), serde_json::to_value(&(client)).unwrap(), Some(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)
     }
     pub async fn test_failure_warns_and_recovery_is_logged(&mut self) {
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);
@@ -6561,7 +6561,7 @@ impl GuildSettingsRecoveryTest {
         let __td_19 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_19.name();
         let mut client = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(APIError::new(serde_json::Value::String(("down").to_string()), serde_json::Value::String(("API_CONNECTION_ERROR").to_string())))).unwrap());
-        let mut kv = KVStore::new("guild_settings".to_string(), serde_json::to_value(&(client)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }));
+        let mut kv = KVStore::new("guild_settings".to_string(), serde_json::to_value(&(client)).unwrap(), Some(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false);
         let mut store = GuildSettings::new(Some(kv));
         (store.ensure_loaded()).await;
         __xlate_assert_eq(__xlate_py_from_json(&(store.get(42, "welcome".to_string()))), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
@@ -6624,8 +6624,8 @@ impl WelcomeDispatchRefreshTest {
         // project import `core.support.server_assist.features` resolved via crate::
         let __td_20 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_20.name();
-        let mut client = FakeKVSupabase::new(vec![serde_json::Value::Object(vec![(("namespace").to_string(), serde_json::to_value(&("guild_settings")).unwrap()), (("key").to_string(), serde_json::to_value(&("4242")).unwrap()), (("value").to_string(), (serde_json::Value::Object(vec![(("assist_welcome").to_string(), (serde_json::Value::Object(vec![(("welcome_enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("welcome_channel_id").to_string(), serde_json::to_value(&(777)).unwrap()), (("welcome_message").to_string(), serde_json::to_value(&("hi {user}")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())], { let _ = (()); serde_json::Value::Null });
-        let mut kv = KVStore::new("guild_settings".to_string(), serde_json::to_value(&(client)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }));
+        let mut client = FakeKVSupabase::new(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("namespace").to_string(), serde_json::to_value(&("guild_settings")).unwrap()), (("key").to_string(), serde_json::to_value(&("4242")).unwrap()), (("value").to_string(), (serde_json::Value::Object(vec![(("assist_welcome").to_string(), (serde_json::Value::Object(vec![(("welcome_enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("welcome_channel_id").to_string(), serde_json::to_value(&(777)).unwrap()), (("welcome_message").to_string(), serde_json::to_value(&("hi {user}")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())]), { let _ = (()); serde_json::Value::Null });
+        let mut kv = KVStore::new("guild_settings".to_string(), serde_json::to_value(&(client)).unwrap(), Some(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false);
         let mut store = GuildSettings::new(Some(kv));
         __xlate_assert_eq(__xlate_py_from_json(&(store.get(4242, "assist_welcome".to_string()))), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
         crate::core::support::guild_settings::set_store(Some(store));
@@ -6826,7 +6826,7 @@ impl SokunukeConcurrentJoinTest {
         use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
         let __td_24 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_24.name();
-        let mut kv = KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }));
+        let mut kv = KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, Some(std::path::PathBuf::from(tmp).join("bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false);
         let mut store = GuildSettings::new(Some(kv));
         crate::core::support::guild_settings::set_store(Some(store));
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_db_health_regressions.py:240:12)

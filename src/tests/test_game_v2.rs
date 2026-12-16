@@ -6615,13 +6615,13 @@ impl GamePanelV2Test {
         __errs
     }
     pub fn test_panel_is_native_layout_view_with_container(&mut self) {
-        let mut panel = GamePanelView::new("タイトル".to_string(), "本文".to_string(), serde_json::to_value(&(600)).unwrap(), { None });
+        let mut panel = GamePanelView::new("タイトル".to_string(), "本文".to_string(), Some(((600) as f64)), { None });
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((panel.clone().get_children().iter().cloned().map(|item| ({ let __t = &(item); (__t.is_ui_kind("Container")) }))).collect::<Vec<_>>()).iter().map(|__pyv_3| __XlatePyVal::Bool(*(__pyv_3))).collect())]), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((hasattr(panel, "embed"))), self.__base.long_message, None);
     }
     pub fn test_button_limits(&mut self) {
-        let mut panel = GamePanelView::new("t".to_string(), "b".to_string(), serde_json::to_value(&(600)).unwrap(), { None });
+        let mut panel = GamePanelView::new("t".to_string(), "b".to_string(), Some(((600) as f64)), { None });
         let mut buttons = (0..5).collect::<Vec<i64>>().iter().map(|i| { let __ui_4 = Some(format!("{}", __xlate_pyformat_i64((*i), "02d"))); __XlateButton::new(2i64, __ui_4, false, None, None, None, None, None, None) }).collect::<Vec<_>>();
         panel.add_row(buttons.clone());
         __xlate_assert_eq(__XlatePyVal::Int(((count_buttons(panel))) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);

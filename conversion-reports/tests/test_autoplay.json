@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 355,
-  "full": 305,
-  "partial": 13,
+  "full": 303,
+  "partial": 15,
   "unsupported": [
     {
       "src": "tests/test_autoplay.py:12:0",
@@ -255,6 +255,12 @@
       "reason": "return type of `choose` inferred as `AutoplayResult`"
     },
     {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
       "src": "tests/test_autoplay.py:113:23",
       "node": "ListComp",
       "rule": "py-listcomp",
@@ -262,6 +268,12 @@
     },
     {
       "src": "tests/test_autoplay.py:117:21",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
       "node": "DictLit",
       "rule": "py-dict",
       "reason": "dict literal lowered to HashMap"

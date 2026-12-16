@@ -4228,11 +4228,11 @@ impl TrpgCog {
         format!("テーマ: **{}**\nAIがGMを務めるTRPGです。参加にはテーマごとのキャラクターが必要です（「キャラ作成・シート」から作成できます）。\n参加者（{}/{}名）: {}", __str_of(&(pack).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), __len(&(lobby).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone()), MAX_PLAYERS, players)
     }
     pub fn _lobby_panel(&self, lobby: &Value) -> crate::core::game::hub::game_v2::GamePanelView {
-        GamePanelView::new(format!("🎲 {} 参加者募集", GAME_NAME), self._lobby_body(lobby), { let _ = (()); serde_json::Value::Null }, preview_notice_line(GAME_ID.to_string()))
+        GamePanelView::new(format!("🎲 {} 参加者募集", GAME_NAME), self._lobby_body(lobby), { None }, preview_notice_line(GAME_ID.to_string()))
     }
     // UNIMPLEMENTED: function `_start_session` has unannotated parameter(s): interaction, channel (core/game/trpg/cog.py:392:4)
     pub fn _gm_panel(&self, session: crate::core::game::trpg::session::TrpgSession) -> crate::core::game::hub::game_v2::GamePanelView {
-        let mut panel = GamePanelView::new(format!("🎲 {}", GAME_NAME), session.party_status_text(), { let _ = (()); serde_json::Value::Null }, preview_notice_line(GAME_ID.to_string()));
+        let mut panel = GamePanelView::new(format!("🎲 {}", GAME_NAME), session.party_status_text(), { None }, preview_notice_line(GAME_ID.to_string()));
         let mut resolve_btn = { let __ui_48 = Some("GM進行".to_string()); let __ui_49 = 1i64; __XlateButton::new(__ui_49, __ui_48, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:436:8)
         let mut dice_btn = { let __ui_50 = Some("判定を振る".to_string()); let __ui_51 = 3i64; __XlateButton::new(__ui_51, __ui_50, false, None, None, None, None, None, None) };
@@ -4241,7 +4241,7 @@ impl TrpgCog {
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:440:8)
         let mut end_btn = { let __ui_54 = Some("終了する（ホスト）".to_string()); let __ui_55 = 4i64; __XlateButton::new(__ui_55, __ui_54, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/trpg/cog.py:442:8)
-        panel.add_row(vec![resolve_btn, dice_btn, status_btn, end_btn]);
+        panel.add_row(vec![(resolve_btn).into_item(), (dice_btn).into_item(), (status_btn).into_item(), (end_btn).into_item()]);
         // UNIMPLEMENTED: assignment to discord UI .trpg_session_key attribute is unsupported (core/game/trpg/cog.py:444:8)
         panel
     }

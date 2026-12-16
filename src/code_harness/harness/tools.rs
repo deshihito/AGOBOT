@@ -2539,7 +2539,7 @@ impl ToolExecutor {
             return format!("ERROR: not a directory: {}", path);
         }
         let mut entries: Vec<String> = Vec::<String>::new();
-        let mut git_out = "";
+        let mut git_out = ("").to_string();
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<String> = None;
@@ -2563,7 +2563,7 @@ impl ToolExecutor {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "FileNotFoundError|subprocess.TimeoutExpired") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                                git_out = "";
+                                git_out = "".to_string();
                                 None
                             }));
                             match __h_res_3 {
@@ -2785,7 +2785,7 @@ impl ToolExecutor {
         }
         max_results = std::cmp::max(1, std::cmp::min(((max_results) as i64), 10));
         let mut attempts = vec![(format!("{}{}", "https://www.bing.com/search?q=", urllib.parse.quote(query)), _parse_bing), (format!("{}{}", "https://html.duckduckgo.com/html/?q=", urllib.parse.quote(query)), _parse_ddg)];
-        let mut last_error = "";
+        let mut last_error = ("").to_string();
         for (url, parser) in attempts {
             let mut req = urllib.request.Request(url);
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (page) escape into enclosing scope (code-harness/harness/tools.py:252:12)

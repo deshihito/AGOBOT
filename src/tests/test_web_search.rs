@@ -5404,13 +5404,13 @@ impl RedirectTest {
     }
     // UNIMPLEMENTED: function `_resolver` has unannotated parameter(s): host (tests/test_web_search.py:105:4)
     pub async fn test_redirect_to_private_is_rejected_before_second_request(&mut self) {
-        let mut session = FakeSession::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new())).unwrap()])).unwrap());
+        let mut session = FakeSession::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new())).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_web_search.py:120:8)
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((session.requested).iter().map(|__pyv_2| __xlate_py_from_json((__pyv_2))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((session.requested).iter().map(|__pyv_6| __xlate_py_from_json((__pyv_6))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("https://example.com/").to_string()), self.__base.long_message, None);
     }
     pub async fn test_public_relative_redirect_is_followed(&mut self) {
-        let mut session = FakeSession::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new())).unwrap(), serde_json::to_value(&(FakeResponse::new())).unwrap()])).unwrap());
+        let mut session = FakeSession::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new())).unwrap(), serde_json::to_value(&(FakeResponse::new())).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_web_search.py:140:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -5419,18 +5419,18 @@ impl RedirectTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((session.requested).iter().map(|__pyv_17| __xlate_py_from_json((__pyv_17))).collect()), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("https://example.com/next").to_string()), self.__base.long_message, None);
     }
     pub async fn test_oversized_body_is_rejected(&mut self) {
-        let mut session = FakeSession::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(200, (serde_json::Value::Object(vec![(("Content-Type").to_string(), serde_json::to_value(&("text/html")).unwrap())].into_iter().collect())).as_i64().unwrap(), "https://example.com/", { let __seq = (vec![120u8]); let __n = ((crate::core::general::web_search::MAX_BODY_BYTES + 1)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }, (), crate::core::general::web_search::MAX_BODY_BYTES + 1))).unwrap()])).unwrap());
+        let mut session = FakeSession::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("Content-Type").to_string(), serde_json::to_value(&("text/html")).unwrap())].into_iter().collect()), "https://example.com/".to_string(), { let __seq = (vec![120u8]); let __n = ((crate::core::general::web_search::MAX_BODY_BYTES + 1)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }, (), crate::core::general::web_search::MAX_BODY_BYTES + 1))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_web_search.py:158:8)
     }
     pub async fn test_partial_chunks_are_read_to_eof(&mut self) {
-        let mut session = FakeSession::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(200, (serde_json::Value::Object(vec![(("Content-Type").to_string(), serde_json::to_value(&("text/html")).unwrap())].into_iter().collect())).as_i64().unwrap(), "https://example.com/", Vec::<u8>::new(), vec![vec![60u8, 104u8, 116u8, 109u8, 108u8, 62u8], vec![60u8, 98u8, 111u8, 100u8, 121u8, 62u8, 111u8, 107u8], vec![60u8, 47u8, 98u8, 111u8, 100u8, 121u8, 62u8, 60u8, 47u8, 104u8, 116u8, 109u8, 108u8, 62u8]], ()))).unwrap()])).unwrap());
+        let mut session = FakeSession::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("Content-Type").to_string(), serde_json::to_value(&("text/html")).unwrap())].into_iter().collect()), "https://example.com/".to_string(), Vec::<u8>::new(), vec![vec![60u8, 104u8, 116u8, 109u8, 108u8, 62u8], vec![60u8, 98u8, 111u8, 100u8, 121u8, 62u8, 111u8, 107u8], vec![60u8, 47u8, 98u8, 111u8, 100u8, 121u8, 62u8, 60u8, 47u8, 104u8, 116u8, 109u8, 108u8, 62u8]], ()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_web_search.py:171:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_streaming_body_limit_is_enforced(&mut self) {
         let mut half = __floordiv(crate::core::general::web_search::MAX_BODY_BYTES, 2) + 1;
-        let mut session = FakeSession::new(serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new(200, (serde_json::Value::Object(vec![(("Content-Type").to_string(), serde_json::to_value(&("text/html")).unwrap())].into_iter().collect())).as_i64().unwrap(), "https://example.com/", Vec::<u8>::new(), vec![{ let __seq = (vec![120u8]); let __n = ((half)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }, { let __seq = (vec![120u8]); let __n = ((half)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }], ()))).unwrap()])).unwrap());
+        let mut session = FakeSession::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeResponse::new(200, serde_json::Value::Object(vec![(("Content-Type").to_string(), serde_json::to_value(&("text/html")).unwrap())].into_iter().collect()), "https://example.com/".to_string(), Vec::<u8>::new(), vec![{ let __seq = (vec![120u8]); let __n = ((half)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }, { let __seq = (vec![120u8]); let __n = ((half)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }], ()))).unwrap()]))).unwrap());
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_web_search.py:187:8)
     }
 }

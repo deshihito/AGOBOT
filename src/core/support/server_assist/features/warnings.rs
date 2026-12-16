@@ -3551,7 +3551,7 @@ pub async fn apply_escalation(guild: &Value, user_id: i64, total: i64, current: 
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                         let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
-                            __data_logger().warning(&format!("警告エスカレーションを適用できませんでした: guild={} user={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), user_id));
+                            __data_logger().warning(&format!("警告エスカレーションを適用できませんでした: guild={} user={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), user_id));
                             return Some({ None });
                             None
                         }));

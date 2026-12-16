@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 386,
-  "full": 367,
-  "partial": 16,
+  "full": 366,
+  "partial": 17,
   "unsupported": [
     {
       "src": "core/support/globalchat/globalchat_moderation.py:107:39",
@@ -109,6 +109,12 @@
       "node": "ListComp",
       "rule": "py-listcomp",
       "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "core/support/globalchat/globalchat_moderation.py:96:0",

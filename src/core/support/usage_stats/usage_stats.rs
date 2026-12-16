@@ -1852,7 +1852,7 @@ pub fn _clean_hourly(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
     let mut hourly: HashMap<String, HashMap<String, i64>> = HashMap::new();
     for (hour, bucket) in raw.as_object().unwrap().iter() {
         if (bucket.is_object()) {
-            hourly.insert(format!("{}", hour), serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(__xlate_val_to_i64(&{ let __v = (__get(&bucket, "commands")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))).unwrap()), (("actions").to_string(), serde_json::to_value(&(__xlate_val_to_i64(&{ let __v = (__get(&bucket, "actions")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))).unwrap())].into_iter().collect()));
+            hourly.insert(format!("{}", hour), HashMap::from([("commands".to_string(), __xlate_val_to_i64(&{ let __v = (__get(&bucket, "commands")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })), ("actions".to_string(), __xlate_val_to_i64(&{ let __v = (__get(&bucket, "actions")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))]));
         }
     }
     hourly
@@ -1865,7 +1865,7 @@ pub fn _clean_daily(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
     let mut daily: HashMap<String, HashMap<String, i64>> = HashMap::new();
     for (day, bucket) in raw.as_object().unwrap().iter() {
         if (bucket.is_object()) {
-            daily.insert(format!("{}", day), serde_json::Value::Object(vec![(("commands").to_string(), serde_json::to_value(&(__xlate_val_to_i64(&{ let __v = (__get(&bucket, "commands")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))).unwrap()), (("actions").to_string(), serde_json::to_value(&(__xlate_val_to_i64(&{ let __v = (__get(&bucket, "actions")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))).unwrap())].into_iter().collect()));
+            daily.insert(format!("{}", day), HashMap::from([("commands".to_string(), __xlate_val_to_i64(&{ let __v = (__get(&bucket, "commands")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })), ("actions".to_string(), __xlate_val_to_i64(&{ let __v = (__get(&bucket, "actions")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }))]));
         }
     }
     daily
@@ -2028,7 +2028,7 @@ pub fn format_top_lines(counts: HashMap<String, i64>, limit: i64, label_for: &Va
     }
     let mut lines: Vec<String> = Vec::new();
     for (rank, (key, count)) in top_items(counts, limit).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
-        let mut label = "";
+        let mut label = ("").to_string();
         if __xlate_value_compare("is-not", &(label_for).clone(), &{ let _ = (()); serde_json::Value::Null }) {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (found) escape into enclosing scope (core/support/usage_stats/usage_stats.py:240:12)
             if found {
@@ -2058,7 +2058,7 @@ pub fn record_command_safely(name: String) {
         let mut __try_ret_9: Option<()> = None;
         let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-            get_store().record_command(name, ());
+            get_store().record_command(name, { None });
             None
         }));
         match __try_res_8 {
@@ -2103,7 +2103,7 @@ pub fn record_action_safely(action_id: String) {
         let mut __try_ret_13: Option<()> = None;
         let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-            get_store().record_action(action_id, ());
+            get_store().record_action(action_id, { None });
             None
         }));
         match __try_res_12 {
@@ -2193,7 +2193,7 @@ pub fn reset_safely() {
         let mut __try_ret_21: Option<()> = None;
         let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-            get_store().reset(());
+            get_store().reset({ None });
             None
         }));
         match __try_res_20 {

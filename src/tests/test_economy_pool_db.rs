@@ -6783,18 +6783,18 @@ impl _TableQuery {
             return _Response::new(serde_json::to_value(&(if __xlate_value_compare("is-not", &row, &{ let _ = (()); serde_json::Value::Null }) { serde_json::to_value(&(vec![serde_json::to_value(&(row)).unwrap_or(serde_json::Value::Null)])).unwrap() } else { serde_json::Value::Array(vec![]) })).unwrap());
         }
         if __xlate_value_compare("is", &row, &{ let _ = (()); serde_json::Value::Null }) {
-            return _Response::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+            return _Response::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         }
         for (column, value) in self._filters {
             if column.as_str() == "id" {
                 continue;
             }
             if __xlate_value_compare("!=", &(__get(&row, &column)).clone(), &value) {
-                return _Response::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+                return _Response::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
             }
         }
         { let __src = serde_json::to_value(&(self._values)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (row).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
-        _Response::new(serde_json::to_value(&(vec![serde_json::to_value(&(row)).unwrap_or(serde_json::Value::Null)])).unwrap())
+        _Response::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(row)).unwrap_or(serde_json::Value::Null)]))).unwrap())
     }
 }
 

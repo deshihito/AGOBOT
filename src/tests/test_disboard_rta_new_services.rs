@@ -4663,7 +4663,7 @@ impl DicoallDetectionTest {
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }
     pub fn test_next_time_rejects_out_of_window(&mut self) {
-        let mut embeds = vec![__XlateNamespace::new(vec![("fields".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("📅 次回の更新可能時間")).unwrap()), ("value".to_string(), serde_json::to_value(&("<t:1000000000:R>")).unwrap())]))).unwrap()])).unwrap())])];
+        let mut embeds = vec![__XlateNamespace::new(vec![("fields".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("📅 次回の更新可能時間")).unwrap()), ("value".to_string(), serde_json::to_value(&("<t:1000000000:R>")).unwrap())]))).unwrap()]))).unwrap())])];
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }
     pub fn test_partial_phrase_ignored(&mut self) {

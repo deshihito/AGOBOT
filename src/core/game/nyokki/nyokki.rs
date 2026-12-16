@@ -2230,7 +2230,7 @@ impl NyokkiSession {
             self.finished = true;
             self.draw = true;
             self.champions = Vec::<serde_json::Value>::new();
-            events.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("match_end")).unwrap()), (("champions").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("draw").to_string(), serde_json::to_value(&(true)).unwrap()), (("reason").to_string(), serde_json::to_value(&("all_out")).unwrap())].into_iter().collect()));
+            events.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("match_end")).unwrap()), (("champions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("draw").to_string(), serde_json::to_value(&(true)).unwrap()), (("reason").to_string(), serde_json::to_value(&("all_out")).unwrap())].into_iter().collect()));
         } else if self.round_no >= MAX_ROUNDS {
             self.finished = true;
             let mut fewest = alive.into_iter().map(|uid| ((self.outs).as_ref().expect("NoneType is not subscriptable")).get(((uid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Less) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "min() iterable argument is empty".to_string()));

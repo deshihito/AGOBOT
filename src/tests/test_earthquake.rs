@@ -8870,7 +8870,7 @@ impl CogPollTest {
         // UNIMPLEMENTED: assignment to mock attribute .send with a value whose type cannot be proven is unsupported (tests/test_earthquake.py:342:8)
         // UNIMPLEMENTED: assignment to mock attribute .permissions_for with a value whose type cannot be proven is unsupported (tests/test_earthquake.py:343:8)
         let mut guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap()), ("me".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![]))).unwrap()), ("get_channel".to_string(), serde_json::Value::Null)]);
-        let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap())]);
+        let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap())]);
         self.cog = EarthquakeCog::new(bot);
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };

@@ -6515,7 +6515,7 @@ impl TransientLogDeleteAfterTest {
     }
     pub async fn test_responder_passes_delete_after_to_ctx(&mut self) {
         let mut source = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
-        (Responder::new(serde_json::to_value(&(source)).unwrap()).send(&(serde_json::Value::String(("ログ").to_string())), (), (), (), false, false, false, 15)).await;
+        (Responder::new(serde_json::to_value(&(source)).unwrap()).send(&(serde_json::Value::String(("ログ").to_string())), (), (), { None }, false, false, false, Some(((15) as f64)))).await;
         source.get_attr("send").assert_awaited_once_with();
     }
     pub async fn test_responder_passes_delete_after_to_followup(&mut self) {
@@ -6529,7 +6529,7 @@ impl TransientLogDeleteAfterTest {
     }
     pub async fn test_responder_omits_delete_after_by_default(&mut self) {
         let mut source = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
-        (Responder::new(serde_json::to_value(&(source)).unwrap()).send(&(serde_json::Value::String(("通常").to_string())), (), (), (), false, false, false, ())).await;
+        (Responder::new(serde_json::to_value(&(source)).unwrap()).send(&(serde_json::Value::String(("通常").to_string())), (), (), { None }, false, false, false, { None })).await;
         source.get_attr("send").assert_awaited_once_with();
     }
 }

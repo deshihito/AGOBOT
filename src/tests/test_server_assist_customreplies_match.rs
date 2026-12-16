@@ -5596,27 +5596,27 @@ impl OnMessageAutomationTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::customreplies::reset_cache();
     }
     pub async fn test_contains_rule_reacts_and_replies(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::customreplies::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("replies".to_string(), vec![reply("おはよう".to_string(), "contains".to_string(), Some("👋".to_string()), Some("a".to_string()))])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::customreplies::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("replies".to_string(), serde_json::Value::Array(vec![reply("おはよう".to_string(), "contains".to_string(), Some("👋".to_string()), Some("a".to_string()))]))]))).await;
         let mut message = FakeMessage::new(serde_json::to_value(&("おはようございます")).unwrap(), serde_json::to_value(&(FakeAuthor::new(2))).unwrap(), serde_json::to_value(&(FakeGuild::new())).unwrap());
         (crate::core::support::server_assist::features::customreplies::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (message.add_reaction).assert_awaited_once_with(vec![__XlatePyVal::Str(("👋").to_string())], vec![]);
         (message.reply).assert_awaited_once();
     }
     pub async fn test_rule_without_reaction_does_not_react(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::customreplies::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("replies".to_string(), vec![reply("おはよう".to_string(), "exact".to_string(), { None }, Some("a".to_string()))])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::customreplies::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("replies".to_string(), serde_json::Value::Array(vec![reply("おはよう".to_string(), "exact".to_string(), { None }, Some("a".to_string()))]))]))).await;
         let mut message = FakeMessage::new(serde_json::to_value(&("おはよう")).unwrap(), serde_json::to_value(&(FakeAuthor::new(2))).unwrap(), serde_json::to_value(&(FakeGuild::new())).unwrap());
         (crate::core::support::server_assist::features::customreplies::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (message.add_reaction).assert_not_awaited();
         (message.reply).assert_awaited_once();
     }
     pub async fn test_bad_reaction_does_not_block_reply(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::customreplies::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("replies".to_string(), vec![reply("おはよう".to_string(), "exact".to_string(), Some("not-an-emoji".to_string()), Some("a".to_string()))])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::customreplies::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("replies".to_string(), serde_json::Value::Array(vec![reply("おはよう".to_string(), "exact".to_string(), Some("not-an-emoji".to_string()), Some("a".to_string()))]))]))).await;
         let mut message = FakeMessage::new(serde_json::to_value(&("おはよう")).unwrap(), serde_json::to_value(&(FakeAuthor::new(2))).unwrap(), serde_json::to_value(&(FakeGuild::new())).unwrap());
         message.add_reaction = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("Exception", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); __mock };
         // import discord (subset mapped)
@@ -5625,7 +5625,7 @@ impl OnMessageAutomationTest {
         (message.reply).assert_awaited_once();
     }
     pub async fn test_exact_and_contains_same_trigger_coexist(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::customreplies::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("replies".to_string(), vec![reply("おはよう".to_string(), "exact".to_string(), { None }, Some("e".to_string())), reply("おはよう".to_string(), "contains".to_string(), { None }, Some("c".to_string()))])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::customreplies::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("replies".to_string(), serde_json::Value::Array(vec![reply("おはよう".to_string(), "exact".to_string(), { None }, Some("e".to_string())), reply("おはよう".to_string(), "contains".to_string(), { None }, Some("c".to_string()))]))]))).await;
         let mut saved = (crate::core::support::server_assist::features::customreplies::settings(1)).get("replies").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "replies"))).clone();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(saved))]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }

@@ -6720,7 +6720,7 @@ impl CanOperateTests {
         __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(user)).unwrap())])
     }
     pub fn _settings(&mut self, overrides: HashMap<String, Value>) -> Value {
-        let mut base = serde_json::Value::Object(vec![(("operator_role_ids").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()])).unwrap()), (("operator_user_ids").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(99)).unwrap()])).unwrap()), (("user_manage").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect());
+        let mut base = serde_json::Value::Object(vec![(("operator_role_ids").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap()]))).unwrap()), (("operator_user_ids").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(99)).unwrap()]))).unwrap()), (("user_manage").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect());
         { let __src = serde_json::to_value(&(overrides)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (base).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
         base
     }

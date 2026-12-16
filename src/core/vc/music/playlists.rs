@@ -2556,7 +2556,7 @@ impl PlaylistsMixin {
     pub async fn _playlist_library_impl(&self, r: crate::core::support::legacy::Responder) {
         let mut embed = __XlateEmbed::new(Some(format!("{} ライブラリ", BOOK)), Some("プレイリストを保存・一覧表示・再生できます。対象範囲を選択してください。".to_string()), None, Some(10181046), None);
         let mut view = PlaylistLibraryView(self, embed);
-        (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_panel_v2(view), (), true, false, false, ())).await;
+        (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_panel_v2(view), { None }, true, false, false, { None })).await;
     }
     pub fn _serialize_personal_playlist(&self, guild_id: i64) -> Vec<String> {
         let mut state = self.get_state(guild_id);

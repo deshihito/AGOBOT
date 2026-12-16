@@ -7068,7 +7068,7 @@ impl FakeGuild {
         let mut __this = Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), channel: None, text_channels: None };
         __this.id = 1;
         __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]);
-        __this.channel = Some(serde_json::to_value(&(({ let __v = (channel).clone(); if __truthy(&(__v)) { __v } else { FakeChannel::new(100, serde_json::to_value(&(())).unwrap()) } }))).unwrap());
+        __this.channel = Some(serde_json::to_value(&(({ let __v = (channel).clone(); if __truthy(&(__v)) { __v } else { FakeChannel::new(100, serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()) } }))).unwrap());
         __this.text_channels = Some(serde_json::to_value(&(vec![__this.channel])).unwrap());
         __this
     }
@@ -7147,7 +7147,7 @@ impl WebhookBuilderTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         { let mut __g = crate::core::support::server_assist::features::webhookbuilder::__global__webhook_cache().lock().unwrap(); __g.clear() };
@@ -7175,20 +7175,20 @@ impl WebhookBuilderTest {
     }
     pub async fn test_get_or_create_reuses_bot_webhook(&mut self) {
         let mut existing = FakeWebhook::new(serde_json::to_value(&(crate::core::support::server_assist::features::webhookbuilder::WEBHOOK_NAME)).unwrap(), 999);
-        let mut channel = FakeChannel::new(100, serde_json::to_value(&(vec![serde_json::to_value(&(existing)).unwrap()])).unwrap());
+        let mut channel = FakeChannel::new(100, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(existing)).unwrap()]))).unwrap());
         let mut webhook = (crate::core::support::server_assist::features::webhookbuilder::get_or_create_webhook(&(serde_json::to_value(&(channel)).unwrap()), Some(999))).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::List((channel.created).iter().map(|__pyv_22| __xlate_py_from_json((__pyv_22))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_get_or_create_creates_when_missing(&mut self) {
         let mut other = FakeWebhook::new(serde_json::to_value(&("AGOBOT-Translate")).unwrap(), 999);
-        let mut channel = FakeChannel::new(100, serde_json::to_value(&(vec![serde_json::to_value(&(other)).unwrap()])).unwrap());
+        let mut channel = FakeChannel::new(100, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(other)).unwrap()]))).unwrap());
         let mut webhook = (crate::core::support::server_assist::features::webhookbuilder::get_or_create_webhook(&(serde_json::to_value(&(channel)).unwrap()), Some(999))).await;
         __xlate_assert_eq(__xlate_py_from_json(&(webhook.get("name").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str((crate::core::support::server_assist::features::webhookbuilder::WEBHOOK_NAME).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.created).iter().map(|__pyv_25| __xlate_py_from_json((__pyv_25))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_post_via_webhook_sends_with_overrides(&mut self) {
-        let mut channel = FakeChannel::new(100, serde_json::to_value(&(())).unwrap());
+        let mut channel = FakeChannel::new(100, serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         (crate::core::support::server_assist::features::webhookbuilder::post_via_webhook(&(serde_json::to_value(&(channel)).unwrap()), Some(999), "hello".to_string(), Some("告知".to_string()), { None })).await;
         let mut webhook = __xlate_index(&(channel.created), 0 as i64);
         webhook.get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();

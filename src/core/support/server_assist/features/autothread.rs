@@ -1592,7 +1592,7 @@ pub async fn _create_thread(message: &Value, name: String, archive_minutes: i64,
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().exception(&format!("自動スレッドを作成できませんでした: guild={} channel={}", guild_id, channel_id));
+                            __data_logger().exception(&format!("自動スレッドを作成できませんでした: guild={} channel={}", __str_of(&(guild_id)), __str_of(&(channel_id))));
                             None
                         }));
                         match __h_res_3 {
@@ -1693,7 +1693,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         return;
     }
     if ((__global__tasks().lock().unwrap().clone()).len() as i64) >= MAX_PENDING_TASKS {
-        __data_logger().debug(&format!("自動スレッドの待ちタスクが上限に達しました: guild={} channel={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), (current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()));
+        __data_logger().debug(&format!("自動スレッドの待ちタスクが上限に達しました: guild={} channel={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), __str_of(&((current).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()))));
         return;
     }
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");

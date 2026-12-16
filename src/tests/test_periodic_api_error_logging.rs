@@ -2618,12 +2618,12 @@ pub use crate::core::support::public_ranking::cog::PublicRankingCog;
 
 pub fn __data_CONN_ERROR() -> &'static APIError {
     static DATA: std::sync::OnceLock<APIError> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| APIError::new(("自前DB APIに接続できません").to_string(), serde_json::Value::String(("API_CONNECTION_ERROR").to_string()), ()))
+    DATA.get_or_init(|| APIError::new(("自前DB APIに接続できません").to_string(), "API_CONNECTION_ERROR".to_string(), { None }))
 }
 
 pub fn __data_OTHER_API_ERROR() -> &'static APIError {
     static DATA: std::sync::OnceLock<APIError> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| APIError::new(("DB API request failed").to_string(), serde_json::Value::String(("TABLE_NOT_FOUND").to_string()), 404))
+    DATA.get_or_init(|| APIError::new(("DB API request failed").to_string(), "TABLE_NOT_FOUND".to_string(), Some(404)))
 }
 
 // UNIMPLEMENTED: function `_single_record` has unannotated parameter(s): cm (tests/test_periodic_api_error_logging.py:24:0)
@@ -2663,7 +2663,7 @@ impl IsConnectionErrorTests {
     }
     pub fn test_other_api_error_codes(&mut self) {
         __xlate_assert_false(__XlatePyVal::Bool((is_connection_error(__data_OTHER_API_ERROR()))), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((is_connection_error(APIError::new("x".to_string(), serde_json::Value::String(("API_ERROR").to_string()), ())))), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((is_connection_error(APIError::new("x".to_string(), "API_ERROR".to_string(), { None })))), self.__base.long_message, None);
     }
     pub fn test_non_api_error(&mut self) {
         __xlate_assert_false(__XlatePyVal::Bool((is_connection_error(RuntimeError("boom")))), self.__base.long_message, None);
@@ -2952,7 +2952,7 @@ impl PublicRankingLoggingTests {
         __errs
     }
     pub fn _make_cog(&mut self) -> crate::core::support::public_ranking::cog::PublicRankingCog {
-        let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
+        let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         PublicRankingCog::new(bot)
     }
     pub async fn _run_loop(&mut self, error: BaseException) {

@@ -8344,17 +8344,17 @@ impl PanelNoticeTest {
         __errs
     }
     pub fn test_panel_without_notice_is_legacy_format(&mut self) {
-        let mut view = GamePanelView::new("題".to_string(), "本文".to_string(), serde_json::to_value(&(600)).unwrap(), { None });
+        let mut view = GamePanelView::new("題".to_string(), "本文".to_string(), Some(((600) as f64)), { None });
         __xlate_assert_eq(__XlatePyVal::Str((panel_text(view)).to_string()), __XlatePyVal::Str(("## 題\n本文").to_string()), self.__base.long_message, None);
     }
     pub fn test_panel_with_notice(&mut self) {
         let mut line = preview_notice_line("wirecut".to_string());
-        let mut view = GamePanelView::new("題".to_string(), "本文".to_string(), serde_json::to_value(&(600)).unwrap(), line);
+        let mut view = GamePanelView::new("題".to_string(), "本文".to_string(), Some(((600) as f64)), line);
         __xlate_assert_eq(__XlatePyVal::Str((panel_text(view)).to_string()), __XlatePyVal::Str((format!("## 題\n{}\n本文", line)).to_string()), self.__base.long_message, None);
     }
     pub fn test_notice_survives_set_content(&mut self) {
         let mut line = preview_notice_line("ito".to_string());
-        let mut view = GamePanelView::new("題".to_string(), "本文".to_string(), serde_json::to_value(&(600)).unwrap(), line);
+        let mut view = GamePanelView::new("題".to_string(), "本文".to_string(), Some(((600) as f64)), line);
         view.set_content({ None }, Some("差し替え".to_string()));
         let mut text = panel_text(view);
         __xlate_assert_in(match &(line) { Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);

@@ -3508,7 +3508,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
     if message.is_none() {
         return 0;
     }
-    let mut existing = { let __v = ({ let __v = (message.clone().unwrap().get("reactions").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|reaction| __str_of(&reaction.get("emoji").cloned().unwrap_or(serde_json::to_value(&("")).unwrap()))).collect::<std::collections::HashSet<_>>();
+    let mut existing = { let __v = ({ let __v = (message.clone().unwrap().get("reactions").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|reaction| __str_of(&reaction.get("emoji").cloned().unwrap_or(serde_json::to_value(&("")).unwrap()))).collect::<std::collections::HashSet<_>>();
     let mut added = 0;
     for emoji in { let __v = (__get_or(&current, "mappings", serde_json::Value::Object(vec![].into_iter().collect()))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if existing.contains(&emoji) {
@@ -3535,7 +3535,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException|AttributeError") {
                             let __h_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                                __data_logger().debug(&format!("リアクションを追加できませんでした: {}", emoji));
+                                __data_logger().debug(&format!("リアクションを追加できませんでした: {}", __str_of(&(emoji))));
                                 None
                             }));
                             match __h_res_20 {
@@ -3712,7 +3712,7 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                         let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("リアクションロールを変更できませんでした: guild={} user={}", guild.id, payload.get("user_id").cloned().unwrap_or(serde_json::Value::Null)));
+                            __data_logger().debug(&format!("リアクションロールを変更できませんでした: guild={} user={}", guild.id, __str_of(&(payload.get("user_id").cloned().unwrap_or(serde_json::Value::Null)))));
                             None
                         }));
                         match __h_res_32 {

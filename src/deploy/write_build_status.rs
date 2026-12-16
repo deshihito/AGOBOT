@@ -4986,7 +4986,7 @@ pub fn _git(repo: String, args: Vec<String>) -> String {
 
 pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
     let mut fmt = "%s%x1f%b%x1e";
-    let mut log = "";
+    let mut log = ("").to_string();
     if !(base).is_empty() {
         {
             __xlate_install_exc_hook();
@@ -5008,7 +5008,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
-                                log = "";
+                                log = "".to_string();
                                 None
                             }));
                             match __h_res_4 {

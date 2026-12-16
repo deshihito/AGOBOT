@@ -1549,7 +1549,7 @@ pub async fn _send(guild: &Value, current: &Value, embed: __XlateEmbed) {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("サーバーログを送信できませんでした: guild={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                            __data_logger().debug(&format!("サーバーログを送信できませんでした: guild={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                             None
                         }));
                         match __h_res_3 {
@@ -1622,7 +1622,7 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
     embed.add_field("チャンネル".to_string(), format!("<#{}>", __str_of(&message.get("channel").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap()))), false);
     let mut content = { let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }.strip();
     embed.add_field("内容".to_string(), format!("{}", (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("*本文なし*").is_empty())), false);
-    let mut attachments = { let __v = ({ let __v = (message.get("attachments").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+    let mut attachments = { let __v = ({ let __v = (message.get("attachments").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     if !(attachments).is_empty() {
         embed.add_field("添付".to_string(), format!("{}件", ((attachments).len() as i64)), false);
     }

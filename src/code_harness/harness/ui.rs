@@ -561,7 +561,7 @@ pub fn __data__RUNS_LOCK() -> &'static std::sync::Arc<__XlateLock> {
 
 pub fn _start_run(cfg: crate::code_harness::harness::config::HarnessConfig, project: &PathBuf, task: String, profile_name: String, mode: String) -> String {
     let mut run_id = __xlate_slice_str(&(__xlate_uuid4()).replace('-', ""), None, Some(10 as i64), None);
-    let mut state = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(run_id)).unwrap()), (("status").to_string(), serde_json::to_value(&("running")).unwrap()), (("log").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("result").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect());
+    let mut state = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(run_id)).unwrap()), (("status").to_string(), serde_json::to_value(&("running")).unwrap()), (("log").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("result").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect());
     let __lock_0 = { let __l = (__data__RUNS_LOCK()).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
     { let __k = run_id; let __v = state; if let Some(__m) = __global__RUNS().lock().unwrap().as_object_mut() { __m.insert(__k.to_string(), __v); } else { __xlate_raise("TypeError", "object does not support item assignment".to_string()); } }
     drop(__lock_0);

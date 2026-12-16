@@ -282,7 +282,7 @@ pub fn _read_exp_file() -> Value {
                         }
                     } else if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                            crate::core::general::common::__data_logger().exception(&format!("EXP: {} の読み込みに失敗しました。壊れたファイルを退避して続行します", EXP_FILE));
+                            crate::core::general::common::__data_logger().exception(&format!("EXP: {} の読み込みに失敗しました。壊れたファイルを退避して続行します", (EXP_FILE).display()));
                             {
                                 __xlate_install_exc_hook();
                                 let mut __try_ret_6: Option<Value> = None;

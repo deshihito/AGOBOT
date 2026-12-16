@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 512,
-  "full": 487,
-  "partial": 20,
+  "full": 482,
+  "partial": 25,
   "unsupported": [
     {
       "src": "tests/test_guild_settings_lost_update.py:39:4",
@@ -97,6 +97,36 @@
       "node": "Function",
       "rule": "return-type-inference",
       "reason": "return type of `make_store` inferred as `(GuildSettings, FakeKV)`"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "tests/test_guild_settings_lost_update.py:115:19",

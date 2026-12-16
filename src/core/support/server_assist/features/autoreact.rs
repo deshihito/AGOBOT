@@ -3343,7 +3343,7 @@ pub async fn _add_reactions(message: &Value, emojis: Vec<String>) {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().exception(&format!("自動リアクションを付けられませんでした: message={} emoji={}", message.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), emoji));
+                                __data_logger().exception(&format!("自動リアクションを付けられませんでした: message={} emoji={}", __str_of(&(message.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), emoji));
                                 None
                             }));
                             match __h_res_3 {
@@ -3444,7 +3444,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         return;
     }
     if ((__global__tasks().lock().unwrap().clone()).len() as i64) >= MAX_TASKS {
-        __data_logger().debug(&format!("自動リアクションの待ちタスクが上限に達しました: guild={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+        __data_logger().debug(&format!("自動リアクションの待ちタスクが上限に達しました: guild={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
         return;
     }
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");

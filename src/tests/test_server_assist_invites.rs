@@ -7532,7 +7532,7 @@ impl InviteSettingsTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::invites::reset_cache();
@@ -7546,14 +7546,14 @@ impl InviteSettingsTest {
     }
     pub async fn test_prime_caches_invites(&mut self) {
         let mut guild = FakeGuild::new();
-        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::invites::prime(&(serde_json::to_value(&(cog)).unwrap()))).await;
         __xlate_assert_eq(__XlatePyVal::Int((((crate::core::support::server_assist::features::invites::__global__invites().lock().unwrap().clone()).get("1:abc").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:abc"))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
     }
     pub async fn test_join_logs_used_invite(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::invites::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap())]))).await;
         let mut guild = FakeGuild::new();
-        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::invites::prime(&(serde_json::to_value(&(cog)).unwrap()))).await;
         guild.invite.uses = 1;
         (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
@@ -7564,7 +7564,7 @@ impl InviteSettingsTest {
     }
     pub async fn test_disabled_does_nothing(&mut self) {
         let mut guild = FakeGuild::new();
-        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap())]))).unwrap())]);
+        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
         (guild.channel.send).assert_not_awaited();
     }
@@ -7572,7 +7572,7 @@ impl InviteSettingsTest {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::invites::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap())]))).await;
         let mut guild = FakeGuild::new();
         guild.invite.uses = 5;
-        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap())]))).unwrap())]);
+        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
         let mut embed = __xlate_py_subscript((((guild.channel.send).await_args()).kwargs_pyval()).clone(), __XlatePyVal::Str(("embed").to_string()));
         __xlate_assert_in(__XlatePyVal::Str(("不明").to_string()), ((__xlate_py_attr((__xlate_py_subscript((__xlate_py_attr((embed).clone(), "fields")).clone(), __XlatePyVal::Int(((1)) as i128))).clone(), "value"))).clone(), self.__base.long_message, None);
@@ -7584,7 +7584,7 @@ impl InviteSettingsTest {
         guild.invite.uses = 100;
         let mut forbidden = discord.Forbidden(__XlateNamespace::new(vec![("status".to_string(), serde_json::to_value(&(403)).unwrap()), ("reason".to_string(), serde_json::to_value(&("Forbidden")).unwrap())]), "no permission");
         // UNIMPLEMENTED: assignment to mock attribute .side_effect with a value whose type cannot be proven is unsupported (tests/test_server_assist_invites.py:135:8)
-        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap())]))).unwrap())]);
+        let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
         __xlate_assert_not_in(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Set((crate::core::support::server_assist::features::invites::__global__primed().lock().unwrap().clone()).iter().map(|__pyv_15| __XlatePyVal::Int((*(__pyv_15)) as i128)).collect()), self.__base.long_message, None);
         guild.invite.uses = 101;

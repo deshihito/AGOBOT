@@ -6474,16 +6474,16 @@ impl DeckTest {
         __xlate_assert_eq(__XlatePyVal::Dict((counts).iter().map(|(__k, __v)| (__XlatePyVal::Str(__k.clone()), __XlatePyVal::Int(*__v as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((5)) as i128)), (__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((2)) as i128)), (__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((2)) as i128)), (__XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((2)) as i128)), (__XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((2)) as i128)), (__XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((1)) as i128)), (__XlatePyVal::Int(((7)) as i128), __XlatePyVal::Int(((1)) as i128)), (__XlatePyVal::Int(((8)) as i128), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
     }
     pub fn test_two_player_public_removed_3(&mut self) {
-        let mut game = LoveLetterGame::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()], __XlateRandom::new_seeded(0));
+        let mut game = LoveLetterGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]), __XlateRandom::new_seeded(0));
         __xlate_assert_eq(__xlate_py_builtin("len", vec![match &(game.removed) { Some(__pyv_5) => __xlate_py_from_json((__pyv_5)), None => __XlatePyVal::Null }]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
     }
     pub fn test_player_count_validation(&mut self) {
         let __ut_res_6 = __xlate_catch(|| {
-            LoveLetterGame::new(vec![serde_json::to_value(&(1)).unwrap()], ());
+            LoveLetterGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap()]), ());
         });
         let _ = __xlate_check_raises(__ut_res_6, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_7 = __xlate_catch(|| {
-            LoveLetterGame::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(4)).unwrap(), serde_json::to_value(&(5)).unwrap()], ());
+            LoveLetterGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(4)).unwrap(), serde_json::to_value(&(5)).unwrap()]), ());
         });
         let _ = __xlate_check_raises(__ut_res_7, "ValueError", "ValueError", None, self.__base.long_message, None);
     }

@@ -5,6 +5,8 @@
 //! - guard の分離（制限通知を送って止める・既定では何もしない）
 //! Discord には接続しない。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -4904,14 +4906,14 @@ impl SettingsTest {
     }
     pub async fn test_save_and_load_roundtrip(&mut self) {
         let mut store = make_store();
-        (store.update(42, COMMAND_CONTROL_SECTION, false, (serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("deny")).unwrap()), (("actions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("general:pay").to_string())])).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("vc:join").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(3)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(600)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(42, COMMAND_CONTROL_SECTION, false, HashMap::from([("mode".to_string(), serde_json::Value::String(("deny").to_string())), ("actions".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("general:pay").to_string())])), ("rates".to_string(), serde_json::Value::Object(vec![(("vc:join").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(3)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(600)).unwrap())].into_iter().collect())).clone())].into_iter().collect()))]))).await;
         let mut loaded = get_settings(store, 42);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(loaded)), __XlatePyVal::Str(("mode").to_string())), __XlatePyVal::Str(("deny").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(loaded)), __XlatePyVal::Str(("actions").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Str(("general:pay").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(loaded)), __XlatePyVal::Str(("rates").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("vc:join").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("count").to_string()), __XlatePyVal::Int(((3)) as i128)), (__XlatePyVal::Str(("window_seconds").to_string()), __XlatePyVal::Int(((600)) as i128))]))]), self.__base.long_message, None);
     }
     pub fn test_normalize_drops_self_and_broken_values(&mut self) {
-        let mut cleaned = normalize_settings(&(serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("weird")).unwrap()), (("actions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("support:bot_fixer").to_string()), serde_json::Value::String(("general:pay").to_string()), serde_json::Value::String(("general:pay").to_string()), serde_json::to_value(&(12)).unwrap()])).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("support:bot_fixer").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(1)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone()), (("general:pay").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(0)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone()), (("vc:join").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(2)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(120)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        let mut cleaned = normalize_settings(&(serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("weird")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("support:bot_fixer").to_string()), serde_json::Value::String(("general:pay").to_string()), serde_json::Value::String(("general:pay").to_string()), serde_json::to_value(&(12)).unwrap()]))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("support:bot_fixer").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(1)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone()), (("general:pay").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(0)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone()), (("vc:join").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(2)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(120)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(cleaned)), __XlatePyVal::Str(("mode").to_string())), __XlatePyVal::Str(("off").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(cleaned)), __XlatePyVal::Str(("actions").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Str(("general:pay").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(cleaned)), __XlatePyVal::Str(("rates").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("vc:join").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("count").to_string()), __XlatePyVal::Int(((2)) as i128)), (__XlatePyVal::Str(("window_seconds").to_string()), __XlatePyVal::Int(((120)) as i128))]))]), self.__base.long_message, None);
@@ -4949,22 +4951,22 @@ impl ModeTest {
         __errs
     }
     pub fn test_deny_blocks_only_listed(&mut self) {
-        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("deny")).unwrap()), (("actions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("general:pay").to_string())])).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
+        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("deny")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("general:pay").to_string())]))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
         __xlate_assert_true(__XlatePyVal::Bool((mode_blocks(&(s), "general:pay".to_string()))), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((mode_blocks(&(s), "general:status".to_string()))), self.__base.long_message, None);
     }
     pub fn test_allow_blocks_unlisted(&mut self) {
-        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("allow")).unwrap()), (("actions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("general:status").to_string())])).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
+        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("allow")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("general:status").to_string())]))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
         __xlate_assert_false(__XlatePyVal::Bool((mode_blocks(&(s), "general:status".to_string()))), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((mode_blocks(&(s), "general:pay".to_string()))), self.__base.long_message, None);
     }
     pub fn test_off_blocks_nothing(&mut self) {
-        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("general:pay").to_string())])).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
+        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("general:pay").to_string())]))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
         __xlate_assert_false(__XlatePyVal::Bool((mode_blocks(&(s), "general:pay".to_string()))), self.__base.long_message, None);
     }
     pub fn test_self_action_never_blocked(&mut self) {
         for mode in { let __t = (("deny".to_string(), "allow".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(mode)).unwrap()), (("actions").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
+            let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&(mode)).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
             __xlate_assert_false(__XlatePyVal::Bool((mode_blocks(&(s), "support:bot_fixer".to_string()))), self.__base.long_message, None);
         }
     }
@@ -5002,7 +5004,7 @@ impl CheckTest {
         __errs
     }
     pub fn test_manager_bypasses_everything(&mut self) {
-        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("allow")).unwrap()), (("actions").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("general:pay").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(1)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
+        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("allow")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("general:pay").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(1)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut counter = RateCounter::new(|| 100.0);
         let mut verdict = check(&(s), "general:pay".to_string(), 1, 2, true, Some(counter), { None });
         __xlate_assert_true(__XlatePyVal::Bool((verdict.allowed)), self.__base.long_message, None);
@@ -5015,7 +5017,7 @@ impl CheckTest {
         __xlate_assert_false(__XlatePyVal::Bool((is_manager(&(serde_json::to_value(&(fake_user(7, false, false))).unwrap())))), self.__base.long_message, None);
     }
     pub fn test_rate_window(&mut self) {
-        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("general:status").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(2)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
+        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("general:status").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(2)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut counter = RateCounter::new(|| 0.0);
         let mut kw = serde_json::Value::Object(vec![("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user_id".to_string(), serde_json::to_value(&(2)).unwrap()), ("manager".to_string(), serde_json::to_value(&(false)).unwrap()), ("counter".to_string(), serde_json::to_value(&(counter)).unwrap())].into_iter().collect());
         __xlate_assert_true(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: keyword arguments are not supported").allowed)), self.__base.long_message, None);
@@ -5027,18 +5029,18 @@ impl CheckTest {
         __xlate_assert_true(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: keyword arguments are not supported").allowed)), self.__base.long_message, None);
     }
     pub fn test_rate_is_per_user_and_action(&mut self) {
-        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("general:status").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(1)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
+        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("general:status").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(1)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut counter = RateCounter::new(|| 0.0);
         __xlate_assert_true(__XlatePyVal::Bool((check(&(s), "general:status".to_string(), 1, 2, false, Some(counter), Some(0.0)).allowed)), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((check(&(s), "general:status".to_string(), 1, 3, false, Some(counter), Some(1.0)).allowed)), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((check(&(s), "general:exp_status".to_string(), 1, 2, false, Some(counter), Some(1.0)).allowed)), self.__base.long_message, None);
     }
     pub fn test_mode_block_does_not_consume_rate(&mut self) {
-        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("deny")).unwrap()), (("actions").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("general:pay").to_string())])).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("general:pay").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(1)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
+        let mut s = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("deny")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("general:pay").to_string())]))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![(("general:pay").to_string(), (serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(1)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(60)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect());
         let mut counter = RateCounter::new(|| 0.0);
         let mut verdict = check(&(s), "general:pay".to_string(), 1, 2, false, Some(counter), Some(0.0));
         __xlate_assert_eq(match &(verdict.reason) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("restricted").to_string()), self.__base.long_message, None);
-        let mut s2 = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("rates").to_string(), ((s).get("rates").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rates"))).clone()).clone())].into_iter().collect());
+        let mut s2 = serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("rates").to_string(), ((s).get("rates").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rates"))).clone()).clone())].into_iter().collect());
         __xlate_assert_true(__XlatePyVal::Bool((check(&(s2), "general:pay".to_string(), 1, 2, false, Some(counter), Some(1.0)).allowed)), self.__base.long_message, None);
     }
 }
@@ -5305,7 +5307,7 @@ impl PanelTest {
     pub fn test_panel_builds_and_picker_excludes_self(&mut self) {
         use crate::core::support::bot_fixer::_actions_of_root;
         // UNIMPLEMENTED: project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel (tests/test_command_control.py:279:8)
-        let mut panel = BotFixerPanel::new((), serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect()), (), (), ());
+        let mut panel = BotFixerPanel::new((), serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("off")).unwrap()), (("actions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("rates").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect()), (), (), ());
         __xlate_assert_eq(__XlatePyVal::Str((panel.area).to_string()), __XlatePyVal::Str(("command").to_string()), self.__base.long_message, None);
         let mut values = _actions_of_root("support".to_string()).iter().map(|spec| ((*spec).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>();
         __xlate_assert_not_in(__XlatePyVal::Str(("support:bot_fixer").to_string()), __XlatePyVal::List((values).iter().map(|__pyv_24| __xlate_py_from_json((__pyv_24))).collect()), self.__base.long_message, None);

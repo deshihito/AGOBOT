@@ -1339,11 +1339,11 @@ impl _Query {
         if self.op.as_str() == "upsert" {
             let mut key = (self.payload["namespace"], self.payload["key"]);
             self.db.rows = rows.into_iter().filter(|r| (r["namespace"], r["key"]) != key).map(|r| r).collect::<Vec<_>>() + vec![dict(self.payload)];
-            return _Result::new(serde_json::to_value(&(vec![self.payload])).unwrap());
+            return _Result::new(serde_json::to_value(&(serde_json::Value::Array(vec![self.payload]))).unwrap());
         }
         if self.op.as_str() == "delete" {
             self.db.rows = rows.into_iter().filter(|r| !(self._match(r))).map(|r| r).collect::<Vec<_>>();
-            return _Result::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+            return _Result::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         }
         __xlate_raise("AssertionError", format!("{}", self.op));
     }
@@ -1368,7 +1368,7 @@ impl FakeKVSupabase {
         __this.calls = Vec::<serde_json::Value>::new();
         __this.gate = None;
         __this.gate_used = true;
-        __this.gate_ops = serde_json::to_value(&(())).unwrap();
+        __this.gate_ops = serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap();
         __this.gate_started = Some(serde_json::to_value(&(threading.Event())).unwrap());
         __this
     }

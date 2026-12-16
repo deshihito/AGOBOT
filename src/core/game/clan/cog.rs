@@ -3805,7 +3805,7 @@ impl ClanCog {
         if (!(!(name).is_empty()) || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH) {
             return format!("クラン名は1〜{}文字で入力してください。", crate::core::game::clan::clan::MAX_NAME_LENGTH);
         }
-        if (self.store).as_ref().expect("NoneType has no attribute").name_taken(name, ()) {
+        if (self.store).as_ref().expect("NoneType has no attribute").name_taken(name, { None }) {
             return "その名前のクランはすでにあります。".to_string();
         }
         let mut wallet = self._wallet();
@@ -4029,7 +4029,7 @@ impl ClanCog {
         if (!(!(name).is_empty()) || ((name).chars().count() as i64) > crate::core::game::clan::clan::MAX_NAME_LENGTH) {
             return format!("クラン名は1〜{}文字で入力してください。", crate::core::game::clan::clan::MAX_NAME_LENGTH);
         }
-        if (self.store).as_ref().expect("NoneType has no attribute").name_taken(name, (clan.clone().unwrap()).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()) {
+        if (self.store).as_ref().expect("NoneType has no attribute").name_taken(name, Some(__str_of(&((clan.clone().unwrap()).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())))) {
             return "その名前のクランはすでにあります。".to_string();
         }
         let mut wallet = self._wallet();

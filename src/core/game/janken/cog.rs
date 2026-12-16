@@ -4249,7 +4249,7 @@ impl HandPanel {
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/janken/cog.py:210:8)
         __this.paper = { let __ui_13 = Some("✋ パー".to_string()); let __ui_14 = 1i64; __XlateButton::new(__ui_14, __ui_13, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/janken/cog.py:212:8)
-        __this.__base.add_row(vec![__this.rock, __this.scissors, __this.paper]);
+        __this.__base.add_row(vec![(__this.rock).into_item(), (__this.scissors).into_item(), (__this.paper).into_item()]);
         __this
     }
     pub fn add_item(&self, __item: crate::core::game::hub::game_v2::__XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }
@@ -4316,7 +4316,7 @@ impl Janken {
                 for paid_uid in debited {
                     let mut refunded = (wallet.clone().unwrap()._change_balance(__str_of(&paid_uid), g.wager)).await;
                     if (refunded == crate::core::general::wallet::cog::__data_INSUFFICIENT() || refunded.is_none()) {
-                        __data_logger().critical(&format!("janken: 徴収の巻き戻し返金に失敗しました。台帳に残し再起動時に返金します user={} amount={}", paid_uid, g.wager));
+                        __data_logger().critical(&format!("janken: 徴収の巻き戻し返金に失敗しました。台帳に残し再起動時に返金します user={} amount={}", __str_of(&(paid_uid)), g.wager));
                         continue;
                     }
                     self.escrow_ledger.remove_user(g.channel_id, paid_uid);
@@ -4416,11 +4416,11 @@ impl Janken {
                     let __try_res_20 = __xlate_catch_future((async || -> Option<()> {
                         let mut result = (wallet.clone().unwrap()._change_balance(__str_of(&uid), (entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone())).await;
                         if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
-                            __data_logger().critical(&format!("janken: 未精算の預かり金の返金に失敗しました。手動対応が必要です user={} amount={}", uid, (entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()));
+                            __data_logger().critical(&format!("janken: 未精算の預かり金の返金に失敗しました。手動対応が必要です user={} amount={}", __str_of(&(uid)), __str_of(&((entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()))));
                             { __try_jump_19 = 2; return None; }
                         }
                         self.escrow_ledger.remove_user(channel_id, uid);
-                        __data_logger().info(&format!("janken: 未精算の預かり金を返金しました user={} amount={}", uid, (entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()));
+                        __data_logger().info(&format!("janken: 未精算の預かり金を返金しました user={} amount={}", __str_of(&(uid)), __str_of(&((entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()))));
                         None
                     })()).await;
                     match __try_res_20 {
@@ -4435,7 +4435,7 @@ impl Janken {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
                                     let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                        __data_logger().exception(&format!("janken: 未精算の預かり金の返金で例外 user={}", uid));
+                                        __data_logger().exception(&format!("janken: 未精算の預かり金の返金で例外 user={}", __str_of(&(uid))));
                                         None
                                     }));
                                     match __h_res_23 {

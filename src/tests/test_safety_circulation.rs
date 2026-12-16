@@ -6327,7 +6327,7 @@ impl StealConcurrentCogTest {
         let tmp = __td_8.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(1000)).unwrap()), (("2").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()), true, (), (), false);
         let (mut cog, mut _items) = _make_cog(tmp, wallet, (), (), _ScriptedRandom::new(vec![0.0]), ());
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("失敗").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((cog.steal_store).as_ref().expect("NoneType has no attribute").actor_status("1".to_string(), Some(__data_T0())))), __XlatePyVal::Str(("today_count").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Float(((cog.steal_store).as_ref().expect("NoneType has no attribute").target_cooldown_remaining("2".to_string(), Some(__data_T0())))), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -6366,7 +6366,7 @@ impl MiningRollbackDiffTest {
     pub fn test_rollback_preserves_concurrent_dig_consumption(&mut self) {
         let __td_9 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_9.name();
-        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(200)).unwrap()])).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((4)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
+        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(200)).unwrap()]))).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((4)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
         store.start_session("1".to_string(), Some(__data_T0()), false);
         let mut result_a = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         let mut result_b = store.dig("1".to_string(), 10000, Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 10, 0, 0, 0, 0, 0)))), false);
@@ -6378,7 +6378,7 @@ impl MiningRollbackDiffTest {
     pub fn test_rollback_reopens_finished_direct_session(&mut self) {
         let __td_10 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_10.name();
-        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap()])).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((4)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
+        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap()]))).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((4)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
         store.start_session("1".to_string(), Some(__data_T0()), true);
         let mut result = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("session_left").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -6430,7 +6430,7 @@ impl PrisonMinerTimingTest {
         let __td_11 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_11.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()), false, (), (), false);
-        let (mut cog, mut item_store) = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap()])).unwrap(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Null))).unwrap())]));
+        let (mut cog, mut item_store) = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null))).unwrap())]));
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("プールにコインがありません").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((item_store.count("1".to_string(), crate::core::general::items::items::PRISON_MINER_ITEM, { None }))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -6440,7 +6440,7 @@ impl PrisonMinerTimingTest {
         let __td_12 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_12.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()), false, (), (), false);
-        let (mut cog, mut item_store) = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(100)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()])).unwrap(), serde_json::Value::Null))).unwrap())]));
+        let (mut cog, mut item_store) = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(100)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null))).unwrap())]));
         (cog.mining_store).as_ref().expect("NoneType has no attribute").start_session("1".to_string(), Some(__data_T0()), false);
         (cog.mining_store).as_ref().expect("NoneType has no attribute").dig("1".to_string(), 10000, Some(__data_T0()), false);
         (cog.economy_store).as_ref().expect("NoneType has no attribute").add_loss(100000);
@@ -6453,7 +6453,7 @@ impl PrisonMinerTimingTest {
         let __td_13 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_13.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()), false, (), (), false);
-        let (mut cog, mut item_store) = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()])).unwrap(), serde_json::Value::Null))).unwrap())]));
+        let (mut cog, mut item_store) = self._imprisoned_cog(tmp, wallet, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null))).unwrap())]));
         (cog.economy_store).as_ref().expect("NoneType has no attribute").add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("採掘しました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
@@ -6494,7 +6494,7 @@ impl MiningIntervalDebtTest {
     pub fn test_burst_digging_extends_next_session_wait(&mut self) {
         let __td_14 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_14.name();
-        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(4)).unwrap()])).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((10)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
+        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(4)).unwrap()]))).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((10)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
         __xlate_assert_eq(__XlatePyVal::Int(((store.start_session("1".to_string(), Some(__data_T0()), false))) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         for _ in 0..5 {
             store.dig("1".to_string(), 10000, Some(__data_T0()), false);
@@ -6509,7 +6509,7 @@ impl MiningIntervalDebtTest {
     pub fn test_spaced_digging_keeps_original_cooldown(&mut self) {
         let __td_16 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_16.name();
-        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(2)).unwrap()])).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((6)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
+        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(2)).unwrap()]))).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((6)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null), 20, 60.0);
         store.start_session("1".to_string(), Some(__data_T0()), false);
         for index in 0..3 {
             store.dig("1".to_string(), 10000, Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 10 * index, 0, 0, 0, 0, 0)))), false);
@@ -6526,13 +6526,13 @@ impl MiningIntervalDebtTest {
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__XlatePyVal::Float((crate::core::game::mining::JACKPOT_POOL_MIN_RATE)), __XlatePyVal::Float((crate::core::game::mining::JACKPOT_POOL_MAX_RATE))]), __XlatePyVal::Tuple(vec![__XlatePyVal::Float((0.01)), __XlatePyVal::Float((0.1))]), self.__base.long_message, None);
         let __td_17 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_17.name();
-        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(300)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()])).unwrap(), serde_json::Value::Null), 20, 60.0);
+        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null), 20, 60.0);
         store.start_session("1".to_string(), Some(__data_T0()), false);
         let mut result = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("coins").to_string())), __XlatePyVal::Int(((300)) as i128), self.__base.long_message, None);
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("failed").to_string())), self.__base.long_message, None);
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("jackpot").to_string())), self.__base.long_message, None);
-        store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining2.json"), _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(100)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.05)).unwrap()])).unwrap(), serde_json::to_value(&(0.05)).unwrap()), 20, 60.0);
+        store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining2.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(100)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.05)).unwrap()]))).unwrap(), serde_json::to_value(&(0.05)).unwrap()), 20, 60.0);
         store.start_session("1".to_string(), Some(__data_T0()), false);
         result = store.dig("1".to_string(), 100000, Some(__data_T0()), false);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("jackpot").to_string())), self.__base.long_message, None);
@@ -6577,7 +6577,7 @@ impl FlushBeforeWalletTest {
         let mut observed = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `on_credit` has unannotated parameter(s): uid, delta (tests/test_safety_circulation.py:363:12)
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()), false, (), on_credit, false);
-        let (mut cog, mut _items) = _make_cog(tmp, wallet, _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()])).unwrap(), serde_json::Value::Null), (), (), ());
+        let (mut cog, mut _items) = _make_cog(tmp, wallet, _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null), (), (), ());
         (cog.economy_store).as_ref().expect("NoneType has no attribute").add_loss(10000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("採掘しました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
@@ -6695,10 +6695,10 @@ impl BatonConsumptionOrderTest {
         let tmp = __td_29.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(1000)).unwrap()), (("2").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()), false, (), (), false);
         let (mut cog, mut item_store) = _make_cog(tmp, wallet, (), (), (), ());
-        item_store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, (), { None });
+        item_store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, { None }, { None });
         // UNIMPLEMENTED: function `failing_fine` has unannotated parameter(s): actor, target (tests/test_safety_circulation.py:452:12)
         cog._transfer_fine = failing_fine;
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("失敗").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((item_store.count("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, { None }))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         { let __v = match &(crate::core::game::hub::prison::block_message("1".to_string(), Some(__data_T0()), cog.prison_store)) { Some(__pyv_31) => __XlatePyVal::Str((__pyv_31).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
@@ -6710,8 +6710,8 @@ impl BatonConsumptionOrderTest {
         let tmp = __td_32.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(1000)).unwrap()), (("2").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()), false, (), (), false);
         let (mut cog, mut item_store) = _make_cog(tmp, wallet, (), (), (), ());
-        item_store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, (), { None });
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        item_store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, { None }, { None });
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("撃退").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((item_store.count("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         { let __v = match &(crate::core::game::hub::prison::block_message("1".to_string(), Some(__data_T0()), cog.prison_store)) { Some(__pyv_34) => __XlatePyVal::Str((__pyv_34).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };

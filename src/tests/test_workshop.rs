@@ -7579,7 +7579,7 @@ impl CommissionTest {
         let mut item_store = _item_store(tmp);
         let mut store = _ws_store(tmp, ());
         store.add_machine("1".to_string(), tier, Some(__data_T0()));
-        item_store.add("1".to_string(), "scrap".to_string(), 4, (), { None });
+        item_store.add("1".to_string(), "scrap".to_string(), 4, { None }, { None });
         (item_store, store)
     }
     pub fn test_commission_requires_machine(&mut self) {
@@ -7587,7 +7587,7 @@ impl CommissionTest {
         let tmp = __td_9.name();
         let mut item_store = _item_store(tmp);
         let mut store = _ws_store(tmp, ());
-        item_store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
+        item_store.add("1".to_string(), "scrap".to_string(), 2, { None }, { None });
         let __ut_res_10 = __xlate_catch(|| {
             store.start_commission(item_store, "1".to_string(), "scrap".to_string(), "scrap".to_string(), Some(__data_T0()));
         });
@@ -7638,7 +7638,7 @@ impl CommissionTest {
         let __td_35 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_35.name();
         let (mut item_store, mut store) = self._setup(tmp, "small".to_string());
-        item_store.add("1".to_string(), "fee_pass".to_string(), 1, (), { None });
+        item_store.add("1".to_string(), "fee_pass".to_string(), 1, { None }, { None });
         let __ut_res_36 = __xlate_catch(|| {
             store.start_commission(item_store, "1".to_string(), "scrap".to_string(), "fee_pass".to_string(), Some(__data_T0()));
         });
@@ -7651,7 +7651,7 @@ impl CommissionTest {
 
 pub fn _raw_store(tmp: String, machines: Vec<Value>) -> crate::core::general::workshop::workshop::WorkshopStore {
     let mut path = std::path::PathBuf::from(tmp).join("workshop.json");
-    { let __s = &serde_json::to_string(&serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object(vec![(("machines").to_string(), serde_json::to_value(&(machines)).unwrap()), (("commissions").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("streak").to_string(), (serde_json::Value::Object(vec![(("days").to_string(), serde_json::to_value(&(0)).unwrap()), (("last").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).unwrap(); std::fs::write(&path, __s).unwrap(); __s.chars().count() as i64 };
+    { let __s = &serde_json::to_string(&serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object(vec![(("machines").to_string(), serde_json::to_value(&(machines)).unwrap()), (("commissions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("streak").to_string(), (serde_json::Value::Object(vec![(("days").to_string(), serde_json::to_value(&(0)).unwrap()), (("last").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).unwrap(); std::fs::write(&path, __s).unwrap(); __s.chars().count() as i64 };
     crate::core::general::workshop::workshop::WorkshopStore::new(path, Some(__XlateRandom::new_seeded(42)), 20, 60.0)
 }
 
@@ -7750,7 +7750,7 @@ impl DurabilityTest {
         let mut store = _raw_store(tmp, vec![serde_json::Value::Object(vec![(("tier").to_string(), serde_json::to_value(&("small")).unwrap()), (("anchor").to_string(), serde_json::to_value(&(__data_T0().isoformat())).unwrap()), (("cycles_left").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())]);
         store.claim_production("1".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 4, 0)))), 1.0);
         __xlate_assert_eq(__XlatePyVal::List((store.machines("1".to_string())).iter().map(|__pyv_50| __xlate_py_from_json((__pyv_50))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        item_store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
+        item_store.add("1".to_string(), "scrap".to_string(), 2, { None }, { None });
         let __ut_res_51 = __xlate_catch(|| {
             store.start_commission(item_store, "1".to_string(), "scrap".to_string(), "scrap".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 4, 0)))));
         });
@@ -7845,7 +7845,7 @@ impl PersistenceTest {
         let mut item_store = _item_store(tmp);
         let mut store = _ws_store(tmp, ());
         store.add_machine("9".to_string(), "large".to_string(), Some(__data_T0()));
-        item_store.add("9".to_string(), "scrap".to_string(), 2, (), { None });
+        item_store.add("9".to_string(), "scrap".to_string(), 2, { None }, { None });
         store.start_commission(item_store, "9".to_string(), "scrap".to_string(), "scrap".to_string(), Some(__data_T0()));
         store.claim_production("9".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 8, 0)))), 1.0);
         store.flush();

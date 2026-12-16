@@ -591,7 +591,7 @@ pub fn settings(guild_id: i64) -> HashMap<String, Vec<Value>> {
 }
 
 pub async fn save(guild_id: i64, ng_words: Vec<String>, blocked_users: Vec<i64>, blocked_guilds: Vec<i64>) -> Value {
-    (get_store().update(guild_id, SECTION.to_string(), false, (serde_json::Value::Object(vec![(("ng_words").to_string(), serde_json::to_value(&({ let __v = (ng_words).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } })).unwrap()), (("blocked_users").to_string(), serde_json::to_value(&({ let __v = (blocked_users).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } })).unwrap()), (("blocked_guilds").to_string(), serde_json::to_value(&({ let __v = (blocked_guilds).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } })).unwrap())].into_iter().collect())).as_bool().unwrap())).await
+    (get_store().update(guild_id, SECTION.to_string(), false, HashMap::from([("ng_words".to_string(), serde_json::to_value(&(({ let __v = (ng_words).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } }).unwrap())).unwrap()), ("blocked_users".to_string(), serde_json::to_value(&(({ let __v = (blocked_users).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } }).unwrap())).unwrap()), ("blocked_guilds".to_string(), serde_json::to_value(&(({ let __v = (blocked_guilds).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } }).unwrap())).unwrap())]))).await
 }
 
 pub fn is_blocked_by(target_guild_id: i64, user_id: i64, source_guild_id: i64) -> bool {

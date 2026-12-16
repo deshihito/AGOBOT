@@ -6041,7 +6041,7 @@ pub fn _action_candidates(mut registry: Option<crate::core::general::action_regi
         if crate::core::general::action_registry::__data_MESSAGE_SHORTCUT_BLOCKED_IDS().contains(&spec.id) {
             continue;
         }
-        candidates[spec.id.to_lowercase()] = serde_json::to_value(&(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&(spec.root)).unwrap()), (("value").to_string(), serde_json::to_value(&(spec.value)).unwrap()), (("label").to_string(), serde_json::to_value(&(spec.label)).unwrap()), (("genre").to_string(), serde_json::to_value(&(crate::core::general::action_registry::ROOT_LABELS.iter().find(|(__k, _)| *__k == spec.root).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root))))).unwrap()), (("risk").to_string(), serde_json::to_value(&(spec.risk)).unwrap()), (("params").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect()))).unwrap();
+        candidates[spec.id.to_lowercase()] = serde_json::to_value(&(serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&(spec.root)).unwrap()), (("value").to_string(), serde_json::to_value(&(spec.value)).unwrap()), (("label").to_string(), serde_json::to_value(&(spec.label)).unwrap()), (("genre").to_string(), serde_json::to_value(&(crate::core::general::action_registry::ROOT_LABELS.iter().find(|(__k, _)| *__k == spec.root).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root))))).unwrap()), (("risk").to_string(), serde_json::to_value(&(spec.risk)).unwrap()), (("params").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect()))).unwrap();
     }
     candidates
 }
@@ -6282,7 +6282,7 @@ impl SpecValidationTest {
     }
     pub fn test_valid_param_and_action_pass(&mut self) {
         let mut param = ParamSpec::new("delay".to_string(), "遅延".to_string(), "number".to_string(), false, serde_json::to_value(&(1.0)).unwrap(), Some(0.1), Some(30.0), "".to_string());
-        let mut spec = crate::core::general::action_registry::make_action("vc".to_string(), "echo_delay".to_string(), "やまびこ遅延".to_string(), "vc".to_string(), "/vc".to_string(), HashMap::from([("params".to_string(), (serde_json::to_value(&(param)).unwrap(),))]));
+        let mut spec = crate::core::general::action_registry::make_action("vc".to_string(), "echo_delay".to_string(), "やまびこ遅延".to_string(), "vc".to_string(), "/vc".to_string(), HashMap::from([("params".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(param)).unwrap()]))]));
         { let __a = &(spec.params); let __b = &(vec![param.clone()]); if __a != __b { __xlate_assert_fail(self.__base.long_message, "values are not equal".to_string(), None); } };
     }
 }

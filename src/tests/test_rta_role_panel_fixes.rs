@@ -4910,7 +4910,7 @@ impl SokuNukeRtaFixTest {
     }
     pub async fn test_leaderboard_disables_mentions(&mut self) {
         // project import `core.game.sokunuke_rta.cog` resolved via crate::
-        let mut store = FakeSettingsStore::new(serde_json::Value::Object(vec![(("records").to_string(), serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("2")).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(1.5)).unwrap())].into_iter().collect())])).unwrap())].into_iter().collect()));
+        let mut store = FakeSettingsStore::new(serde_json::Value::Object(vec![(("records").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("2")).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(1.5)).unwrap())].into_iter().collect())]))).unwrap())].into_iter().collect()));
         let mut old_store = crate::core::support::guild_settings::get_store;
         module.guild_settings.get_store = || store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup setattr on a non-mock target is unsupported");
@@ -4974,7 +4974,7 @@ impl RolePanelMentionFixTest {
         channel.set_attr("mention", serde_json::to_value(&("<#10>")).unwrap());
         let mut guild = FakeGuild::new(serde_json::Value::Null);
         guild.channel = channel.clone();
-        let mut parent = __XlateNamespace::new(vec![("settings".to_string(), serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("roles").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()])).unwrap())].into_iter().collect())), ("panel_channel_id".to_string(), serde_json::to_value(&(10)).unwrap()), ("can_manage".to_string(), serde_json::Value::Null)]);
+        let mut parent = __XlateNamespace::new(vec![("settings".to_string(), serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("roles").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap()]))).unwrap())].into_iter().collect())), ("panel_channel_id".to_string(), serde_json::to_value(&(10)).unwrap()), ("can_manage".to_string(), serde_json::Value::Null)]);
         let mut button = RolePanelSendButton(parent);
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (button.callback(interaction)).await;

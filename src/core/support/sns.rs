@@ -4304,7 +4304,7 @@ impl SnsFetcher {
             }
             page_url = format!("https://www.youtube.com/@{}", quote(handle));
         }
-        let (mut status, mut body) = (self._get(page_url, (), &(serde_json::Value::Object(vec![(("Accept-Language").to_string(), serde_json::to_value(&("ja,en;q=0.8")).unwrap()), (("Cookie").to_string(), serde_json::to_value(&("CONSENT=YES+1; SOCS=CAI")).unwrap())].into_iter().collect())))).await;
+        let (mut status, mut body) = (self._get(page_url, { let _ = (()); &serde_json::Value::Null }, &(serde_json::Value::Object(vec![(("Accept-Language").to_string(), serde_json::to_value(&("ja,en;q=0.8")).unwrap()), (("Cookie").to_string(), serde_json::to_value(&("CONSENT=YES+1; SOCS=CAI")).unwrap())].into_iter().collect())))).await;
         if status == 404 {
             __xlate_raise("SnsError|Exception|Exception", format!("{}", "チャンネルが見つかりませんでした。"));
         }
@@ -4321,7 +4321,7 @@ impl SnsFetcher {
         __xlate_raise("SnsError|Exception|Exception", format!("{}", "チャンネルIDを特定できませんでした。チャンネルID（UC…）を直接入力してください。"));
     }
     pub async fn youtube_feed(&self, channel_id: String) -> (String, Vec<SnsItem>) {
-        let (mut status, mut body) = (self._get("https://www.youtube.com/feeds/videos.xml".to_string(), serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(channel_id)).unwrap())].into_iter().collect()), { let _ = (()); &serde_json::Value::Null })).await;
+        let (mut status, mut body) = (self._get("https://www.youtube.com/feeds/videos.xml".to_string(), &(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(channel_id)).unwrap())].into_iter().collect())), { let _ = (()); &serde_json::Value::Null })).await;
         if status == 404 {
             __xlate_raise("SnsError|Exception|Exception", format!("{}", "チャンネルのフィードが見つかりませんでした。"));
         }
@@ -4331,7 +4331,7 @@ impl SnsFetcher {
         parse_youtube_feed(body)
     }
     pub async fn _fx_get_json(&self, path: String) -> Value {
-        let (mut status, mut body) = (self._get(format!("{}{}", _sns_fx_base(), path), (), { let _ = (()); &serde_json::Value::Null })).await;
+        let (mut status, mut body) = (self._get(format!("{}{}", _sns_fx_base(), path), { let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null })).await;
         let mut payload: Option<Value> = None;
         {
             __xlate_install_exc_hook();
@@ -4485,7 +4485,7 @@ impl SnsFetcher {
         items
     }
     pub async fn rss_items(&self, url: String) -> (String, Vec<SnsItem>) {
-        let (mut status, mut body) = (self._get(url, (), { let _ = (()); &serde_json::Value::Null })).await;
+        let (mut status, mut body) = (self._get(url, { let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null })).await;
         if status != 200 {
             __xlate_raise("SnsError|Exception|Exception", format!("{}", format!("フィードの取得に失敗しました（HTTP {}）。", status)));
         }
@@ -4544,7 +4544,7 @@ impl SnsNotifyMessage {
         let mut meta = SNS_PLATFORMS.iter().find(|(__k, _)| *__k == (sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone()).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone())));
         let mut children: Vec<__XlateUiItem> = Vec::<__XlateUiItem>::new();
         if (role_id).as_ref().is_some_and(|__x| (*__x != 0)) {
-            children.push(__XlateTextDisplay::new(format!("<@&{}>", role_id.unwrap()), None));
+            children.push((__XlateTextDisplay::new(format!("<@&{}>", role_id.unwrap()), None)).into_item());
         }
         if (item.live && __xlate_value_compare("==", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&("youtube")).unwrap())) {
             let mut header = format!("### 🔴 {} がライブ配信を開始しました", discord.utils.escape_markdown((sub).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()));
@@ -4555,26 +4555,26 @@ impl SnsNotifyMessage {
         if (stamp).as_ref().is_some_and(|__x| (*__x != 0)) {
             header += format!("\n-# <t:{}:R>", stamp.unwrap());
         }
-        children.push(todo!("UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable"));
+        children.push((todo!("UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable")).into_item());
         if __xlate_value_compare("in", &(sub).get("platform").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform"))).clone(), &serde_json::to_value(&(("youtube".to_string(), "github".to_string(), "rss".to_string()))).unwrap()) {
             let mut title = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") || !("(タイトルなし)").is_empty());
-            children.push(__XlateTextDisplay::new(format!("**{}**", title), None));
+            children.push((__XlateTextDisplay::new(format!("**{}**", title), None)).into_item());
             if (item.thumbnail).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                children.push(__XlateMediaGallery::new(vec![todo!("UNIMPLEMENTED: discord.ui.MediaGalleryItem argument types are not provable")], None));
+                children.push((__XlateMediaGallery::new(vec![todo!("UNIMPLEMENTED: discord.ui.MediaGalleryItem argument types are not provable")], None)).into_item());
             }
         } else {
-            children.push(__XlateTextDisplay::new(__xlate_slice_str(&{ let __v = (item.title).clone(); if !(__v).is_empty() { __v } else { "(本文なし)".to_string() } }, None, Some(1500 as i64), None), None));
+            children.push((__XlateTextDisplay::new(__xlate_slice_str(&{ let __v = (item.title).clone(); if !(__v).is_empty() { __v } else { "(本文なし)".to_string() } }, None, Some(1500 as i64), None), None)).into_item());
             if !(item.media).is_empty() {
-                children.push(todo!("UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable"));
+                children.push((todo!("UNIMPLEMENTED: discord.ui.MediaGallery argument types are not provable")).into_item());
             }
             let mut metrics = sns_metrics_text(item);
             if (metrics).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                children.push(__XlateTextDisplay::new(metrics.clone().unwrap().clone(), None));
+                children.push((__XlateTextDisplay::new(metrics.clone().unwrap().clone(), None)).into_item());
             }
         }
-        children.push(__XlateSeparator::new(true, 1i64, None));
+        children.push((__XlateSeparator::new(true, 1i64, None)).into_item());
         if !(item.url).is_empty() {
-            children.push(__XlateActionRow::new(vec![todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable")], None));
+            children.push((__XlateActionRow::new(vec![todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable")], None)).into_item());
         }
         __this.clone().add_item(todo!("UNIMPLEMENTED: discord.ui.Container argument types are not provable"));
         __this

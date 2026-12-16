@@ -5393,7 +5393,7 @@ impl LevelupCardPrefsTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
-        self.store = KVStore::new("levelup_card_prefs".to_string(), serde_json::to_value(&(FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }));
+        self.store = KVStore::new("levelup_card_prefs".to_string(), serde_json::to_value(&(FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false);
         crate::core::general::exp::levelup_card::set_store_for_tests(self.store);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }

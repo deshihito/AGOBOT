@@ -2646,7 +2646,7 @@ impl ResponderTest {
     pub async fn test_send_can_skip_automatic_localization(&mut self) {
         let mut source = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut responder = Responder::new(serde_json::to_value(&(source)).unwrap());
-        (responder.send(&(serde_json::Value::String(("ユーザー入力").to_string())), (), (), (), false, false, true, ())).await;
+        (responder.send(&(serde_json::Value::String(("ユーザー入力").to_string())), (), (), { None }, false, false, true, { None })).await;
         source.get_attr("send").assert_awaited_once_with();
     }
 }

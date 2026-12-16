@@ -3557,7 +3557,7 @@ pub fn settings(guild_id: i64) -> Value {
 }
 
 pub fn parse_extra_lines(text: String) -> Value {
-    let mut extra: Value = serde_json::Value::Object(vec![(("image_url").to_string(), serde_json::to_value(&("")).unwrap()), (("thumbnail_url").to_string(), serde_json::to_value(&("")).unwrap()), (("fields").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect());
+    let mut extra: Value = serde_json::Value::Object(vec![(("image_url").to_string(), serde_json::to_value(&("")).unwrap()), (("thumbnail_url").to_string(), serde_json::to_value(&("")).unwrap()), (("fields").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect());
     for line in __xlate_splitlines(&{ let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }) {
         line = line.trim().to_string();
         if !(!(line).is_empty()) {

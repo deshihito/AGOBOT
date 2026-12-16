@@ -4255,7 +4255,7 @@ pub fn _shop_rows() -> (Vec<crate::core::economy_image::PanelRow>, Vec<crate::co
 
 pub fn items_panel_png(store: crate::core::general::items::items::ItemStore, user_id: i64) -> Vec<u8> {
     let (mut plain, mut consumables) = _shop_rows();
-    let mut sections: Vec<Value> = vec![(serde_json::Value::String(("所持アイテム").to_string()), serde_json::to_value(&(_inventory_rows(store, user_id))).unwrap())];
+    let mut sections: Vec<Value> = vec![serde_json::Value::Array(vec![serde_json::Value::String(("所持アイテム").to_string()), serde_json::to_value(&(_inventory_rows(store, user_id))).unwrap()])];
     let mut effect_rows = _effect_rows(store, user_id);
     if !(effect_rows).is_empty() {
         sections.push(serde_json::to_value(&(("発動中の効果".to_string(), effect_rows))).unwrap());
@@ -4691,7 +4691,7 @@ impl ItemsCog {
                     let mut __try_ret_36: Option<String> = None;
                     let mut __try_pend_37: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_35 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                        held = (self.store).as_ref().expect("NoneType has no attribute").add(uid, item_id, count, (), { None });
+                        held = (self.store).as_ref().expect("NoneType has no attribute").add(uid, item_id, count, { None }, { None });
                         None
                     }));
                     match __try_res_35 {
@@ -4809,7 +4809,7 @@ impl ItemsCog {
                 (self.store).as_ref().expect("NoneType has no attribute").flush();
                 let mut credit = (wallet._change_balance(uid, total)).await;
                 if (credit.is_none() || credit == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
-                    (self.store).as_ref().expect("NoneType has no attribute").add(uid, item_id, count, (), { None });
+                    (self.store).as_ref().expect("NoneType has no attribute").add(uid, item_id, count, { None }, { None });
                     return Some(item_action_failed(&(serde_json::Value::String(("コインの更新に失敗したため、売却を取り消しました。").to_string()))));
                 }
                 (self._record_history(SHOP_ID.to_string(), uid, total, "item_sell".to_string())).await;

@@ -5530,7 +5530,7 @@ impl FlowTest {
 pub const _NOW: f64 = 1700100000.0;
 
 pub fn _record(overrides: HashMap<String, Value>) -> Value {
-    let mut record = serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("pending")).unwrap()), (("user_id").to_string(), serde_json::to_value(&(42)).unwrap()), (("guild_id").to_string(), serde_json::to_value(&(100)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(7)).unwrap()), (("purpose").to_string(), serde_json::to_value(&("emoji")).unwrap()), (("filename").to_string(), serde_json::to_value(&("emoji.png")).unwrap()), (("format").to_string(), serde_json::to_value(&("PNG")).unwrap()), (("width").to_string(), serde_json::to_value(&(128)).unwrap()), (("height").to_string(), serde_json::to_value(&(96)).unwrap()), (("out_bytes").to_string(), serde_json::to_value(&(1000)).unwrap()), (("in_bytes").to_string(), serde_json::to_value(&(5000)).unwrap()), (("in_width").to_string(), serde_json::to_value(&(800)).unwrap()), (("in_height").to_string(), serde_json::to_value(&(600)).unwrap()), (("notes").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("data_b64").to_string(), serde_json::to_value(&(__xlate_bytes_decode(&__xlate_b64encode(&vec![80u8, 78u8, 71u8, 68u8, 65u8, 84u8, 65u8], false)))).unwrap()), (("created_at").to_string(), serde_json::to_value(&(_NOW - 60.0)).unwrap())].into_iter().collect());
+    let mut record = serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("pending")).unwrap()), (("user_id").to_string(), serde_json::to_value(&(42)).unwrap()), (("guild_id").to_string(), serde_json::to_value(&(100)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(7)).unwrap()), (("purpose").to_string(), serde_json::to_value(&("emoji")).unwrap()), (("filename").to_string(), serde_json::to_value(&("emoji.png")).unwrap()), (("format").to_string(), serde_json::to_value(&("PNG")).unwrap()), (("width").to_string(), serde_json::to_value(&(128)).unwrap()), (("height").to_string(), serde_json::to_value(&(96)).unwrap()), (("out_bytes").to_string(), serde_json::to_value(&(1000)).unwrap()), (("in_bytes").to_string(), serde_json::to_value(&(5000)).unwrap()), (("in_width").to_string(), serde_json::to_value(&(800)).unwrap()), (("in_height").to_string(), serde_json::to_value(&(600)).unwrap()), (("notes").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("data_b64").to_string(), serde_json::to_value(&(__xlate_bytes_decode(&__xlate_b64encode(&vec![80u8, 78u8, 71u8, 68u8, 65u8, 84u8, 65u8], false)))).unwrap()), (("created_at").to_string(), serde_json::to_value(&(_NOW - 60.0)).unwrap())].into_iter().collect());
     { let __src = serde_json::to_value(&(overrides)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (record).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
     record
 }
@@ -5687,7 +5687,7 @@ impl PollerTest {
     }
     pub async fn test_posts_result_and_deletes_record(&mut self) {
         let mut kv = self._install_kv(&(serde_json::Value::Object(vec![(("job1").to_string(), (_record(HashMap::new())).clone())].into_iter().collect())));
-        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
+        (self.harness.__base._bgcut_post_pending_results(Some(_NOW))).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_66| { let __pyt_67 = (__pyv_66); __XlatePyVal::Tuple(vec![__XlatePyVal::List((&__pyt_67.0).iter().map(|__pyv_68| __xlate_py_from_json((__pyv_68))).collect()), __XlatePyVal::Dict((&__pyt_67.1).iter().map(|(__pyk_69, __pyv_70)| (__XlatePyVal::Str((__pyk_69).to_string()), __xlate_py_from_json((__pyv_70)))).collect())]) }).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let (mut _args, mut kwargs) = __xlate_index(&(self.channel.sent), 0 as i64);
         __xlate_assert_in(__XlatePyVal::Str(("<@42>").to_string()), __xlate_py_from_json(&((kwargs).get("content").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content"))).clone())), self.__base.long_message, None);
@@ -5701,7 +5701,7 @@ impl PollerTest {
     }
     pub async fn test_broken_base64_record_is_dropped_without_posting(&mut self) {
         let mut kv = self._install_kv(&(serde_json::Value::Object(vec![(("job1").to_string(), (_record(HashMap::from([("data_b64".to_string(), serde_json::Value::String(("!!!").to_string()))]))).clone())].into_iter().collect())));
-        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
+        (self.harness.__base._bgcut_post_pending_results(Some(_NOW))).await;
         __xlate_assert_eq(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_80| { let __pyt_81 = (__pyv_80); __XlatePyVal::Tuple(vec![__XlatePyVal::List((&__pyt_81.0).iter().map(|__pyv_82| __xlate_py_from_json((__pyv_82))).collect()), __XlatePyVal::Dict((&__pyt_81.1).iter().map(|(__pyk_83, __pyv_84)| (__XlatePyVal::Str((__pyk_83).to_string()), __xlate_py_from_json((__pyv_84)))).collect())]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((kv.deleted).iter().map(|__pyv_86| __xlate_py_from_json((__pyv_86))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("job1").to_string())]), self.__base.long_message, None);
     }
@@ -5711,7 +5711,7 @@ impl PollerTest {
         }
         self.channel.send = failing_send;
         let mut kv = self._install_kv(&(serde_json::Value::Object(vec![(("job1").to_string(), (_record(HashMap::new())).clone())].into_iter().collect())));
-        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
+        (self.harness.__base._bgcut_post_pending_results(Some(_NOW))).await;
         __xlate_assert_eq(__XlatePyVal::List((kv.deleted).iter().map(|__pyv_88| __xlate_py_from_json((__pyv_88))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("job1").to_string()), match &(kv.records) { Some(__pyv_90) => __xlate_py_from_json((__pyv_90)), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }

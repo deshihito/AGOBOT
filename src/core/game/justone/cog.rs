@@ -4005,11 +4005,11 @@ impl JustOne {
             lines.push("残ったヒントはありません…！".to_string());
         }
         lines.push(format!("<@{}> さん、「回答する」からお題を当ててください（{}秒）。", session.clone().unwrap().guesser(), GUESS_SECONDS));
-        let mut panel = GamePanelView::new(format!("第{}ラウンド ヒント公開", session.clone().unwrap().round_index + 1), lines.join("\n"), serde_json::to_value(&(600)).unwrap(), { None });
+        let mut panel = GamePanelView::new(format!("第{}ラウンド ヒント公開", session.clone().unwrap().round_index + 1), lines.join("\n"), Some(((600) as f64)), { None });
         // UNIMPLEMENTED: function `on_guess` has unannotated parameter(s): inter (core/game/justone/cog.py:212:8)
         let mut guess_btn = { let __ui_8 = Some("回答する".to_string()); let __ui_9 = 3i64; __XlateButton::new(__ui_9, __ui_8, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/justone/cog.py:218:8)
-        panel.add_row(vec![guess_btn]);
+        panel.add_row(vec![(guess_btn).into_item()]);
         let mut msg = (self.messages).get(((channel_id)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
         (msg.edit()).await;
     }

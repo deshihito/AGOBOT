@@ -7316,7 +7316,7 @@ pub fn __data_T0() -> __XlateDatetime {
 
 pub fn __data_NEW_EFFECT_ITEMS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![(("mining_drink").to_string(), serde_json::to_value(&((serde_json::to_value(&(crate::core::general::items::items::MINING_BOOST_EFFECT)).unwrap(), serde_json::to_value(&(1)).unwrap()))).unwrap()), (("craft_catalyst").to_string(), serde_json::to_value(&((serde_json::to_value(&(crate::core::general::items::items::CRAFT_CATALYST_EFFECT)).unwrap(), serde_json::to_value(&(2)).unwrap()))).unwrap()), (("steal_charm").to_string(), serde_json::to_value(&((serde_json::to_value(&(crate::core::general::items::items::STEAL_GUARD_EFFECT)).unwrap(), serde_json::to_value(&(24)).unwrap()))).unwrap()), (("confiscation_guard").to_string(), serde_json::to_value(&((serde_json::to_value(&(crate::core::general::items::items::CONFISCATION_GUARD_EFFECT)).unwrap(), serde_json::to_value(&(24)).unwrap()))).unwrap()), (("workshop_oil").to_string(), serde_json::to_value(&((serde_json::to_value(&(crate::core::general::items::items::WORKSHOP_HASTE_EFFECT)).unwrap(), serde_json::to_value(&(4)).unwrap()))).unwrap()), (("trade_vip").to_string(), serde_json::to_value(&((serde_json::to_value(&(crate::core::general::items::items::TRADE_VIP_EFFECT)).unwrap(), serde_json::to_value(&(24)).unwrap()))).unwrap())].into_iter().collect()))
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("mining_drink").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(crate::core::general::items::items::MINING_BOOST_EFFECT)).unwrap(), serde_json::to_value(&(1)).unwrap()]))).unwrap()), (("craft_catalyst").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(crate::core::general::items::items::CRAFT_CATALYST_EFFECT)).unwrap(), serde_json::to_value(&(2)).unwrap()]))).unwrap()), (("steal_charm").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(crate::core::general::items::items::STEAL_GUARD_EFFECT)).unwrap(), serde_json::to_value(&(24)).unwrap()]))).unwrap()), (("confiscation_guard").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(crate::core::general::items::items::CONFISCATION_GUARD_EFFECT)).unwrap(), serde_json::to_value(&(24)).unwrap()]))).unwrap()), (("workshop_oil").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(crate::core::general::items::items::WORKSHOP_HASTE_EFFECT)).unwrap(), serde_json::to_value(&(4)).unwrap()]))).unwrap()), (("trade_vip").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(crate::core::general::items::items::TRADE_VIP_EFFECT)).unwrap(), serde_json::to_value(&(24)).unwrap()]))).unwrap())].into_iter().collect()))
 }
 
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_items_expansion.py:48:0)
@@ -7386,7 +7386,7 @@ pub fn _economy_store(tmp: String) -> crate::core::general::circulation::economy
 }
 
 pub fn _activate(mut store: crate::core::general::items::items::ItemStore, user: String, item_id: String, when: Option<__XlateDatetime>) {
-    store.add(user, item_id, 1, (), { None });
+    store.add(user, item_id, 1, { None }, { None });
     store.use_item(user, item_id, when);
 }
 
@@ -7614,7 +7614,7 @@ impl MiningDrinkTest {
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut item_store = _item_store(tmp);
         _activate(item_store, "1".to_string(), "mining_drink".to_string(), { None });
-        let mut rng = _MiningRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(200)).unwrap()])).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((4)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null);
+        let mut rng = _MiningRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(100)).unwrap(), serde_json::to_value(&(200)).unwrap()]))).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((4)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null);
         let (mut cog, mut economy) = self._cog(tmp, wallet, item_store, rng);
         economy.add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
@@ -7629,7 +7629,7 @@ impl MiningDrinkTest {
         let tmp = __td_47.name();
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut item_store = _item_store(tmp);
-        let mut rng = _MiningRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(100)).unwrap()])).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((2)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null);
+        let mut rng = _MiningRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(100)).unwrap()]))).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((2)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null);
         let (mut cog, mut economy) = self._cog(tmp, wallet, item_store, rng);
         economy.add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
@@ -7682,7 +7682,7 @@ impl CraftCatalystTest {
         let __td_51 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_51.name();
         let mut store = _item_store(tmp);
-        store.add("1".to_string(), "scrap".to_string(), 4, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 4, { None }, { None });
         let mut plain = crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "scrap".to_string(), _ScriptedRandom::new(vec![0.2]), { None }, 1.0);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(plain)), __XlatePyVal::Str(("item").to_string())), __XlatePyVal::Str(("metal_piece").to_string()), self.__base.long_message, None);
         let mut boosted = crate::core::general::workshop::craft::execute_craft(store, "1".to_string(), "scrap".to_string(), "scrap".to_string(), _ScriptedRandom::new(vec![0.2]), { None }, crate::core::general::items::items::CRAFT_CATALYST_MULTIPLIER);
@@ -7705,12 +7705,12 @@ impl CraftCatalystTest {
         let __td_53 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_53.name();
         let mut item_store = _item_store(tmp);
-        item_store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
+        item_store.add("1".to_string(), "scrap".to_string(), 2, { None }, { None });
         let mut store = crate::core::general::workshop::workshop::WorkshopStore::new(std::path::PathBuf::from(tmp).join("workshop.json"), _ScriptedRandom::new(vec![0.3, 0.3]), 20, 60.0);
         store.add_machine("1".to_string(), "large".to_string(), Some(__data_T0()));
         store.add_machine("2".to_string(), "large".to_string(), Some(__data_T0()));
         store.start_commission(item_store, "1".to_string(), "scrap".to_string(), "scrap".to_string(), Some(__data_T0()));
-        item_store.add("2".to_string(), "scrap".to_string(), 2, (), { None });
+        item_store.add("2".to_string(), "scrap".to_string(), 2, { None }, { None });
         store.start_commission(item_store, "2".to_string(), "scrap".to_string(), "scrap".to_string(), Some(__data_T0()));
         let mut later = ((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 3, 0)));
         let mut plain = store.claim_commissions(item_store, "1".to_string(), Some(later), 1.0);
@@ -7763,7 +7763,7 @@ impl StealGuardTest {
         let mut item_store = _item_store(tmp);
         _activate(item_store, "2".to_string(), "steal_charm".to_string(), { None });
         let mut cog = self._cog(tmp, wallet, item_store);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("防犯チャーム").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_binop("-", __XlatePyVal::Int(((10000)) as i128), __XlatePyVal::Int(((100)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("2").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "2"))).clone())) as i128), __xlate_py_binop("+", __XlatePyVal::Int(((10000)) as i128), __XlatePyVal::Int(((100)) as i128)), self.__base.long_message, None);
@@ -7776,7 +7776,7 @@ impl StealGuardTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000), ("2".to_string(), 10000)]));
         let mut item_store = _item_store(tmp);
         let mut cog = self._cog(tmp, wallet, item_store);
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("盗みに成功").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_cmp(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((10000)) as i128), "greater", self.__base.long_message, None);
         __td_63.exit();
@@ -8066,7 +8066,7 @@ impl LotteryBurnRecycleTest {
         let mut wallet = _FakeWallet::new(HashMap::new());
         let mut bot = _FakeBot::new(&(serde_json::to_value(&(serde_json::Value::Object(vec![(("WalletCog").to_string(), serde_json::to_value(&(wallet)).unwrap())].into_iter().collect()))).unwrap()));
         let mut cog = CirculationCog::new(bot, crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), { None }, 20, 60.0), (), (), _item_store(tmp), |uid| 0, _economy_store(tmp), (), ());
-        let mut fake_result = serde_json::Value::Object(vec![(("round_id").to_string(), serde_json::to_value(&("2099-01-01")).unwrap()), (("winners").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("burned").to_string(), serde_json::to_value(&(1000)).unwrap()), (("pool").to_string(), serde_json::to_value(&(9000)).unwrap()), (("carryover").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect());
+        let mut fake_result = serde_json::Value::Object(vec![(("round_id").to_string(), serde_json::to_value(&("2099-01-01")).unwrap()), (("winners").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("burned").to_string(), serde_json::to_value(&(1000)).unwrap()), (("pool").to_string(), serde_json::to_value(&(9000)).unwrap()), (("carryover").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_items_expansion.py:638:12)
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::Int((((cog.economy_store).as_ref().expect("NoneType has no attribute").pool_balance())) as i128), __XlatePyVal::Int(((700)) as i128), self.__base.long_message, None);

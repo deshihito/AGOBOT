@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 846,
-  "full": 805,
-  "partial": 28,
+  "full": 802,
+  "partial": 31,
   "unsupported": [
     {
       "src": "tests/test_weather.py:76:8",
@@ -205,6 +205,24 @@
       "node": "With",
       "rule": "py-with",
       "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "tests/test_weather.py:228:8",

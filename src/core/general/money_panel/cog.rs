@@ -2771,7 +2771,7 @@ pub fn status_panel_content(status: &Value, user_id: Option<i64>, name: String) 
             }
             value = format!("{} 台", __str_of(&(status).get("machines").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "machines"))).clone()));
         } else {
-            let mut sub = "";
+            let mut sub = ("").to_string();
             value = "加工機なし".to_string();
         }
         if __truthy(&((status).get("streak_days").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "streak_days"))).clone())) {
@@ -2800,7 +2800,7 @@ pub fn status_panel_content(status: &Value, user_id: Option<i64>, name: String) 
     if __xlate_value_compare("is-not", &(__get(&status, "party_count")).clone(), &{ let _ = (()); serde_json::Value::Null }) {
         rows.push(PanelRow::new("編成".to_string(), format!("{} 体", __str_of(&(status).get("party_count").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "party_count"))).clone())), "".to_string(), { None }));
     }
-    let mut sections: Vec<Value> = vec![({ let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(rows)).unwrap())];
+    let mut sections: Vec<Value> = vec![serde_json::Value::Array(vec![{ let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(rows)).unwrap()])];
     if __truthy(&(__get(&status, "active_effect_details"))) {
         let mut effect_rows = { let __v = ((status).get("active_effect_details").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "active_effect_details"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|detail| PanelRow::new(__str_of(&((detail).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("あと{}", _fmt_minutes(((detail).get("remaining").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "remaining"))).clone()).as_f64().unwrap())), "".to_string(), { None })).collect::<Vec<_>>();
         sections.push(serde_json::to_value(&(("発動中の効果".to_string(), effect_rows))).unwrap());

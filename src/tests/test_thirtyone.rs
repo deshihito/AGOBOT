@@ -4727,18 +4727,18 @@ impl BasicTest {
     }
     pub fn test_player_count_validation(&mut self) {
         let __ut_res_0 = __xlate_catch(|| {
-            ThirtyOneGame::new(vec![serde_json::to_value(&(1)).unwrap()]);
+            ThirtyOneGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap()]));
         });
         let _ = __xlate_check_raises(__ut_res_0, "ValueError", "ValueError", None, self.__base.long_message, None);
         let __ut_res_1 = __xlate_catch(|| {
             ThirtyOneGame::new(serde_json::to_value(&((0..9).collect::<Vec<i64>>().iter().cloned().collect::<Vec<_>>())).unwrap());
         });
         let _ = __xlate_check_raises(__ut_res_1, "ValueError", "ValueError", None, self.__base.long_message, None);
-        ThirtyOneGame::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]);
+        ThirtyOneGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]));
         ThirtyOneGame::new(serde_json::to_value(&((0..8).collect::<Vec<i64>>().iter().cloned().collect::<Vec<_>>())).unwrap());
     }
     pub fn test_step_validation(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]);
+        let mut game = ThirtyOneGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]));
         let __ut_res_2 = __xlate_catch(|| {
             game.apply(0);
         });
@@ -4749,7 +4749,7 @@ impl BasicTest {
         let _ = __xlate_check_raises(__ut_res_3, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_counting_and_turn_rotation(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]);
+        let mut game = ThirtyOneGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]));
         let mut ev = game.apply(3);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("said").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.total)) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
@@ -4790,7 +4790,7 @@ impl EliminationTest {
         __errs
     }
     pub fn test_hitting_31_eliminates_and_resets(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]);
+        let mut game = ThirtyOneGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]));
         game.total = 29;
         game.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         let mut ev = game.apply(2);
@@ -4802,7 +4802,7 @@ impl EliminationTest {
         __xlate_assert_false(__XlatePyVal::Bool((game.finished)), self.__base.long_message, None);
     }
     pub fn test_two_players_hitter_loses(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]);
+        let mut game = ThirtyOneGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]));
         game.total = 30;
         let mut ev = game.apply(1);
         __xlate_assert_true(__XlatePyVal::Bool((game.finished)), self.__base.long_message, None);
@@ -4810,7 +4810,7 @@ impl EliminationTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("winner").to_string())), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub fn test_full_game_terminates(&mut self) {
-        let mut game = ThirtyOneGame::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(4)).unwrap()]);
+        let mut game = ThirtyOneGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(4)).unwrap()]));
         let mut steps = 0;
         while (!(game.finished) && steps < 500) {
             game.apply(3);
