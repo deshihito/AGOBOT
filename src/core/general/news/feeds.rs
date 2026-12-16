@@ -2409,7 +2409,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
     if (root.tag.endswith("}feed") || root.tag == "feed") {
         for entry in root.findall(format!("{}entry", ATOM_NS)) {
             let mut title = _child_text(entry, format!("{}title", ATOM_NS));
-            let mut link = "";
+            let mut link = ("").to_string();
             for link_elem in entry.findall(format!("{}link", ATOM_NS)) {
                 let mut rel = (link_elem.get("rel") || !("alternate").is_empty());
                 if (rel == "alternate" && link_elem.get("href")) {
@@ -2424,7 +2424,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
                 }
             }
             let mut published = { let __v = (_child_text(entry, format!("{}published", ATOM_NS))).clone(); if !(__v).is_empty() { __v } else { _child_text(entry, format!("{}updated", ATOM_NS)) } };
-            if !({ let __v = (title).clone(); if !(__v).is_empty() { link.to_string() } else { __v } }).is_empty() {
+            if !({ let __v = (title).clone(); if !(__v).is_empty() { link } else { __v } }).is_empty() {
                 items.push(NewsItem::new());
             }
             if ((items).len() as i64) >= limit {

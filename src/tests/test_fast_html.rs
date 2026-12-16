@@ -8067,8 +8067,8 @@ impl AttachmentTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_skips_non_html(&mut self) {
-        { let __v = match &(_fast_html_attachment(_Msg::new(serde_json::to_value(&(vec![serde_json::to_value(&(_Att::new("a.png".to_string(), 100, serde_json::to_value(&(__data_CDN_URL())).unwrap()))).unwrap()])).unwrap()))) { Some(__pyv_1) => __xlate_py_from_json((__pyv_1)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        { let __v = match &(_fast_html_attachment(_Msg::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()))) { Some(__pyv_3) => __xlate_py_from_json((__pyv_3)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(_fast_html_attachment(_Msg::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_Att::new("a.png".to_string(), 100, serde_json::to_value(&(__data_CDN_URL())).unwrap()))).unwrap()]))).unwrap()))) { Some(__pyv_1) => __xlate_py_from_json((__pyv_1)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(_fast_html_attachment(_Msg::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()))) { Some(__pyv_3) => __xlate_py_from_json((__pyv_3)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_size_limit_precheck(&mut self) {
         { let __v = match &(fast_html_attachment_error(Some(serde_json::to_value(&(_Att::new("page.html".to_string(), crate::core::general::fast_html::__data_FAST_HTML_MAX_BYTES(), serde_json::to_value(&(__data_CDN_URL())).unwrap()))).unwrap()))) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
@@ -8329,7 +8329,7 @@ impl FlowTest {
     // UNIMPLEMENTED: return type of `_bot_returning` cannot be determined uniquely from its return statements (tests/test_fast_html.py:218:4)
     pub async fn test_success_posts_result_with_view(&mut self) {
         let mut att = _Att::new("page.html".to_string(), 100, serde_json::to_value(&(__data_CDN_URL())).unwrap());
-        let mut message = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(att)).unwrap()])).unwrap());
+        let mut message = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(att)).unwrap()]))).unwrap());
         let mut harness = _Harness::new(self._bot_returning(message));
         let mut interaction = _FakeInteraction::new(42, 7);
         (self._run(harness, interaction)).await;
@@ -8349,7 +8349,7 @@ impl FlowTest {
     }
     pub async fn test_non_cdn_url_rejected_with_generic_error(&mut self) {
         let mut att = _Att::new("page.html".to_string(), 100, serde_json::to_value(&("https://example.com/attachments/1/2/page.html")).unwrap());
-        let mut message = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(att)).unwrap()])).unwrap());
+        let mut message = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(att)).unwrap()]))).unwrap());
         let mut harness = _Harness::new(self._bot_returning(message));
         let mut interaction = _FakeInteraction::new(42, 7);
         (self._run(harness, interaction)).await;
@@ -8357,9 +8357,9 @@ impl FlowTest {
         __xlate_assert_in(__XlatePyVal::Str(("発行できませんでした").to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((message.replies).iter().map(|__pyv_58| { let __pyt_59 = (__pyv_58); __XlatePyVal::Tuple(vec![__XlatePyVal::List((&__pyt_59.0).iter().map(|__pyv_60| __xlate_py_from_json((__pyv_60))).collect()), __XlatePyVal::Dict((&__pyt_59.1).iter().map(|(__pyk_61, __pyv_62)| (__XlatePyVal::Str((__pyk_61).to_string()), __xlate_py_from_json((__pyv_62)))).collect())]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_no_active_limit_allows_many_issues(&mut self) {
-        let mut harness = _Harness::new(self._bot_returning(_FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(_Att::new("page.html".to_string(), 100, serde_json::to_value(&(__data_CDN_URL())).unwrap()))).unwrap()])).unwrap())));
+        let mut harness = _Harness::new(self._bot_returning(_FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_Att::new("page.html".to_string(), 100, serde_json::to_value(&(__data_CDN_URL())).unwrap()))).unwrap()]))).unwrap())));
         for _ in 0..6 {
-            let mut message = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(_Att::new("page.html".to_string(), 100, serde_json::to_value(&(__data_CDN_URL())).unwrap()))).unwrap()])).unwrap());
+            let mut message = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_Att::new("page.html".to_string(), 100, serde_json::to_value(&(__data_CDN_URL())).unwrap()))).unwrap()]))).unwrap());
             harness.bot = self._bot_returning(message);
             { (harness._fast_html_last_issue).as_object_mut().unwrap().clear(); };
             harness.spawned.clear();
@@ -8370,7 +8370,7 @@ impl FlowTest {
     }
     pub async fn test_oversize_attachment_ends_with_message(&mut self) {
         let mut att = _Att::new("page.html".to_string(), crate::core::general::fast_html::__data_FAST_HTML_MAX_BYTES() + 1, serde_json::to_value(&(__data_CDN_URL())).unwrap());
-        let mut message = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(att)).unwrap()])).unwrap());
+        let mut message = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(att)).unwrap()]))).unwrap());
         let mut harness = _Harness::new(self._bot_returning(message));
         let mut interaction = _FakeInteraction::new(42, 7);
         (self._run(harness, interaction)).await;
@@ -8495,7 +8495,7 @@ impl ResultViewDeleteTest {
         FastHtmlResultView::new(__XlateMock::new("MagicMock"), token, 42, source_message)
     }
     pub async fn test_owner_invalidate_edits_result_and_deletes_source(&mut self) {
-        let mut source = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+        let mut source = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         let mut view = self._view(source);
         let mut interaction = _ButtonInteraction::new(serde_json::to_value(&(42)).unwrap());
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
@@ -8505,7 +8505,7 @@ impl ResultViewDeleteTest {
         (source.delete).assert_awaited_once();
     }
     pub async fn test_source_delete_failure_does_not_raise(&mut self) {
-        let mut source = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+        let mut source = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         source.delete = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("Exception", __xlate_py_str(&__XlatePyVal::Str(("Missing Permissions").to_string()))); __mock };
         let mut view = self._view(source);
         let mut interaction = _ButtonInteraction::new(serde_json::to_value(&(42)).unwrap());
@@ -8514,7 +8514,7 @@ impl ResultViewDeleteTest {
         (source.delete).assert_awaited_once();
     }
     pub async fn test_non_owner_cannot_invalidate(&mut self) {
-        let mut source = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap());
+        let mut source = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         let mut view = self._view(source);
         let mut interaction = _ButtonInteraction::new(serde_json::to_value(&(999)).unwrap());
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;

@@ -2252,7 +2252,7 @@ impl LiarDice {
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/liardice/cog.py:98:4)
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/liardice/cog.py:136:4)
     pub fn _panel(&self, game: crate::core::game::liardice::liardice::LiarDiceGame) -> crate::core::game::hub::game_v2::GamePanelView {
-        let mut panel = GamePanelView::new(("🎲 ライアーズダイス").to_string(), status_text(game), serde_json::to_value(&(600)).unwrap(), preview_notice_line(GAME_ID.to_string()));
+        let mut panel = GamePanelView::new(("🎲 ライアーズダイス").to_string(), status_text(game), Some(((600) as f64)), preview_notice_line(GAME_ID.to_string()));
         // UNIMPLEMENTED: function `on_mine` has unannotated parameter(s): inter (core/game/liardice/cog.py:168:8)
         // UNIMPLEMENTED: function `on_bid` has unannotated parameter(s): inter (core/game/liardice/cog.py:175:8)
         // UNIMPLEMENTED: function `on_challenge` has unannotated parameter(s): inter (core/game/liardice/cog.py:180:8)
@@ -2262,7 +2262,7 @@ impl LiarDice {
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/liardice/cog.py:190:8)
         let mut challenge_btn = { let __ui_11 = Some("嘘だ！".to_string()); let __ui_12 = 4i64; __XlateButton::new(__ui_12, __ui_11, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/liardice/cog.py:192:8)
-        panel.add_row(vec![mine_btn, bid_btn, challenge_btn]);
+        panel.add_row(vec![(mine_btn).into_item(), (bid_btn).into_item(), (challenge_btn).into_item()]);
         panel
     }
     // UNIMPLEMENTED: function `_refresh` has unannotated parameter(s): channel (core/game/liardice/cog.py:196:4)

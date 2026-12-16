@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 384,
-  "full": 334,
-  "partial": 15,
+  "full": 333,
+  "partial": 16,
   "unsupported": [
     {
       "src": "core/general/role_shop/cog.py:30:0",
@@ -277,6 +277,12 @@
       "node": "MethodCall",
       "rule": "py-stdlib-logging",
       "reason": "logging exc_info traceback is not reproduced"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "core/general/role_shop/cog.py:498:4",

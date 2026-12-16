@@ -7456,7 +7456,7 @@ impl ReminderTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
     }
@@ -7476,7 +7476,7 @@ impl ReminderTest {
         { let __v = match &(crate::core::support::server_assist::features::timed::parse_relative_time("-5分".to_string())) { Some(__pyv_54) => { let __pyo_55 = (__pyv_54); __XlatePyVal::Object(format!("{:?}", __pyo_55), "timedelta".to_string(), vec![("days".to_string(), __XlatePyVal::Int(__pyo_55.days() as i128)), ("seconds".to_string(), __XlatePyVal::Int(__pyo_55.seconds() as i128)), ("microseconds".to_string(), __XlatePyVal::Int(__pyo_55.microseconds() as i128))], vec!["timedelta".to_string()]) }, None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub async fn _add(&mut self, reminder_id: String, due_at: __XlateDatetime, message: String, user_id: i64) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::timed::KEY, HashMap::from([("reminders".to_string(), vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(reminder_id)).unwrap()), (("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(100)).unwrap()), (("message").to_string(), serde_json::to_value(&(message)).unwrap()), (("due_at").to_string(), serde_json::to_value(&(due_at.isoformat())).unwrap())].into_iter().collect())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::timed::KEY, HashMap::from([("reminders".to_string(), serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(reminder_id)).unwrap()), (("user_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(100)).unwrap()), (("message").to_string(), serde_json::to_value(&(message)).unwrap()), (("due_at").to_string(), serde_json::to_value(&(due_at.isoformat())).unwrap())].into_iter().collect())]))]))).await;
     }
     pub async fn test_due_reminder_is_sent_with_mention_and_removed(&mut self) {
         (self._add("a".to_string(), ((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))), "会議".to_string(), 42)).await;
@@ -7502,7 +7502,7 @@ impl ReminderTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::timed::settings(1))), __XlatePyVal::Str(("reminders").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_modal_registers_reminder(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::timed::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("schedules".to_string(), Vec::<serde_json::Value>::new())]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::timed::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("schedules".to_string(), serde_json::Value::Array(Vec::new()))]))).await;
         let mut guild = FakeGuild::new();
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
         let mut view = crate::core::support::server_assist::features::timed::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);

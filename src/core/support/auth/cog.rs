@@ -2577,7 +2577,7 @@ impl QuestionModal {
             (interaction.get_attr("response").send_message("指定されたロールが存在しません。")).await;
             return;
         }
-        if interaction.get_attr("user").get("roles").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()).get(&role).is_some() {
+        if interaction.get_attr("user").get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()).get(&role).is_some() {
             (interaction.get_attr("response").send_message("あなたはすでに認証済みです。")).await;
             return;
         }

@@ -1366,12 +1366,12 @@ pub fn build_action_guides() -> Value {
                 genre_key = spec.genre;
             }
             let (mut genre_label, mut genre_desc) = meta.get(&genre_key).cloned().unwrap_or((spec.genre_label, "".to_string()));
-            let mut genre = (genres).as_object_mut().unwrap().entry(genre_key).or_insert(serde_json::Value::Object(vec![(("key").to_string(), serde_json::to_value(&(genre_key)).unwrap()), (("label").to_string(), serde_json::to_value(&(genre_label)).unwrap()), (("description").to_string(), serde_json::to_value(&(genre_desc)).unwrap()), (("functions").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())).clone();
+            let mut genre = (genres).as_object_mut().unwrap().entry(genre_key).or_insert(serde_json::Value::Object(vec![(("key").to_string(), serde_json::to_value(&(genre_key)).unwrap()), (("label").to_string(), serde_json::to_value(&(genre_label)).unwrap()), (("description").to_string(), serde_json::to_value(&(genre_desc)).unwrap()), (("functions").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())).clone();
             let mut description = spec.description;
             if (!(!(description).is_empty()) || description == genre_desc) {
                 description = "".to_string();
             }
-            let mut note = "";
+            let mut note = ("").to_string();
             if (root == "game" && spec.value.starts_with(&"game:")) {
                 let mut guide = { let __v = (__get(&crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone(), &__xlate_slice_str(&spec.value, Some((("game:").chars().count() as i64) as i64), None, None))).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
                 description = __str_of(&({ let __v = (__get(&guide, "summary")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(description)).unwrap() } }));

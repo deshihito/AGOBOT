@@ -2047,7 +2047,7 @@ impl HoshiGame {
             for kind in stack {
                 { let __v = 1; let __slot = (self.owned).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone().get_mut(&kind).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
-            self.stacks.insert(uid, vec![]);
+            self.stacks.insert(uid, Vec::<String>::new());
         }
         for (owner, kind) in self.flipped {
             { let __v = 1; let __slot = (self.owned).get(&owner).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner))).clone().get_mut(&kind).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }

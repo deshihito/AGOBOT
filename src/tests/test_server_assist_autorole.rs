@@ -7042,11 +7042,11 @@ impl FakeGuild {
     pub fn new() -> Self {
         let mut __this = Self { id: 0i64, everyone: FakeRole::__xlate_placeholder(), normal: FakeRole::__xlate_placeholder(), managed: FakeRole::__xlate_placeholder(), high: FakeRole::__xlate_placeholder(), me: __XlateNamespace::new(Vec::new()), roles: None };
         __this.id = 1;
-        __this.everyone = FakeRole::new(1, "@everyone", 0, ((false) as i64), true);
-        __this.normal = FakeRole::new(10, "メンバー", 10, ((false) as i64), false);
-        __this.managed = FakeRole::new(11, "BOTロール", 11, ((true) as i64), false);
-        __this.high = FakeRole::new(12, "管理者", 1000, ((false) as i64), false);
-        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, ((false) as i64), false))).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]);
+        __this.everyone = FakeRole::new(1, "@everyone", 0, false, true);
+        __this.normal = FakeRole::new(10, "メンバー", 10, false, false);
+        __this.managed = FakeRole::new(11, "BOTロール", 11, true, false);
+        __this.high = FakeRole::new(12, "管理者", 1000, false, false);
+        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, false, false))).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]);
         __this.roles = Some(serde_json::to_value(&(vec![__this.everyone, __this.normal, __this.managed, __this.high])).unwrap());
         __this
     }
@@ -7131,7 +7131,7 @@ impl AutoRoleSettingsTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
     }
@@ -7153,7 +7153,7 @@ impl AutoRoleSettingsTest {
         __xlate_assert_eq(__XlatePyVal::List((roles.iter().map(|role| ((*role).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((10)) as i128)]), self.__base.long_message, None);
     }
     pub async fn test_join_assigns_configured_roles(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autorole::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("role_ids".to_string(), vec![serde_json::to_value(&(10)).unwrap()])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autorole::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("role_ids".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap()]))]))).await;
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(guild, 1, false);
         (crate::core::support::server_assist::features::autorole::on_member_join({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(member)).unwrap()))).await;
@@ -7168,19 +7168,19 @@ impl AutoRoleSettingsTest {
         (member.add_roles).assert_not_awaited();
     }
     pub async fn test_bot_is_ignored_by_default(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autorole::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("role_ids".to_string(), vec![serde_json::to_value(&(10)).unwrap()])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autorole::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("role_ids".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap()]))]))).await;
         let mut member = FakeMember::new(FakeGuild::new(), 1, true);
         (crate::core::support::server_assist::features::autorole::on_member_join({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(member)).unwrap()))).await;
         (member.add_roles).assert_not_awaited();
     }
     pub async fn test_bot_can_be_included(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autorole::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("role_ids".to_string(), vec![serde_json::to_value(&(10)).unwrap()]), ("include_bots".to_string(), serde_json::to_value(&(true)).unwrap())]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autorole::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("role_ids".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap()])), ("include_bots".to_string(), serde_json::to_value(&(true)).unwrap())]))).await;
         let mut member = FakeMember::new(FakeGuild::new(), 1, true);
         (crate::core::support::server_assist::features::autorole::on_member_join({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(member)).unwrap()))).await;
         (member.add_roles).assert_awaited_once();
     }
     pub async fn test_forbidden_is_swallowed(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autorole::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("role_ids".to_string(), vec![serde_json::to_value(&(10)).unwrap()])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autorole::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("role_ids".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap()]))]))).await;
         let mut guild = FakeGuild::new();
         let mut member = FakeMember::new(guild, 1, false);
         { let __mock = (member.add_roles).clone(); __mock.set_side_exc("Forbidden", __xlate_py_repr(&__XlatePyVal::Tuple(vec![{ let __pyo_11 = &((__XlateNamespace::new(vec![("status".to_string(), serde_json::to_value(&(403)).unwrap()), ("reason".to_string(), serde_json::to_value(&("Forbidden")).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_11), "SimpleNamespace".to_string(), __pyo_11.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }, __XlatePyVal::Str(("missing permissions").to_string())]))); }
@@ -7208,7 +7208,7 @@ impl AutoRoleSettingsTest {
         let mut view = crate::core::support::server_assist::features::autorole::build_view(&(serde_json::to_value(&(cog)).unwrap()), guild.id);
         let mut select = view.clone().get_children().iter().cloned().filter(|item| ({ let __t = &(item); (__t.is_ui_kind("Select")) })).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autorole.py:150:8)
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "user", 999, ((false) as i64), false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "user", 999, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
     }
@@ -7218,7 +7218,7 @@ impl AutoRoleSettingsTest {
         let mut view = crate::core::support::server_assist::features::autorole::build_view(&(serde_json::to_value(&(cog)).unwrap()), guild.id);
         let mut select = view.clone().get_children().iter().cloned().filter(|item| ({ let __t = &(item); (__t.is_ui_kind("Select")) })).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autorole.py:166:8)
-        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "user", 5, ((false) as i64), false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "user", 5, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
     }

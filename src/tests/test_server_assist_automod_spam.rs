@@ -5343,7 +5343,7 @@ impl SpamSettingsTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
     }

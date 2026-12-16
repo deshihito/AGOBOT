@@ -3799,7 +3799,7 @@ pub fn fronts_png(game: crate::core::game::mendou::mendou::MendouGame) -> Option
 pub fn hand_png(game: crate::core::game::mendou::mendou::MendouGame, uid: i64) -> Vec<u8> {
     let mut kinds = (game.hands).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone().clone().iter().filter_map(|__comp_item| { let (k, n) = __comp_item.clone(); if n > 0 { Some((k, n)) } else { None } }).collect::<Vec<_>>();
     let mut key = ("mendou-hand".to_string(), kinds.iter().cloned().collect::<Vec<_>>());
-    render_cached(key, || render_mendou_rows(vec![(serde_json::Value::String(("あなたの手札").to_string()), serde_json::to_value(&(kinds)).unwrap())], { None }, 880))
+    render_cached(key, || render_mendou_rows(vec![serde_json::Value::Array(vec![serde_json::Value::String(("あなたの手札").to_string()), serde_json::to_value(&(kinds)).unwrap()])], { None }, 880))
 }
 
 pub struct Mendou {
@@ -3823,11 +3823,11 @@ impl Mendou {
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/mendou/cog.py:151:4)
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/mendou/cog.py:188:4)
     pub async fn _panel(&self, game: crate::core::game::mendou::mendou::MendouGame) -> (crate::core::game::hub::game_v2::GamePanelView, Option<__XlateDiscordFile>) {
-        let mut panel = GamePanelView::new(("📨 めんどうパス").to_string(), status_text(game), serde_json::to_value(&(600)).unwrap(), { None });
+        let mut panel = GamePanelView::new(("📨 めんどうパス").to_string(), status_text(game), Some(((600) as f64)), { None });
         let mut fronts = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         let mut board = ();
         if fronts.is_some() {
-            panel.add_extra(__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new("attachment://mendou_fronts.png".to_string(), None, false)], None));
+            panel.add_extra((__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new("attachment://mendou_fronts.png".to_string(), None, false)], None)).into_item());
             board = __XlateDiscordFile::from_bytesio(io.BytesIO(fronts), Some("mendou_fronts.png".to_string()), None, None);
         }
         // UNIMPLEMENTED: function `on_hand` has unannotated parameter(s): inter (core/game/mendou/cog.py:232:8)
@@ -3840,7 +3840,7 @@ impl Mendou {
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/mendou/cog.py:271:8)
         let mut pass_btn = { let __ui_2 = Some("カードを渡す".to_string()); let __ui_3 = 3i64; __XlateButton::new(__ui_3, __ui_2, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/mendou/cog.py:273:8)
-        panel.add_row(vec![hand_btn, pass_btn]);
+        panel.add_row(vec![(hand_btn).into_item(), (pass_btn).into_item()]);
         if game.chain_active() {
             let mut peek_btn = { let __ui_4 = Some("中身を見る".to_string()); let __ui_5 = 2i64; __XlateButton::new(__ui_5, __ui_4, false, None, None, None, None, None, None) };
             // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/mendou/cog.py:277:12)
@@ -3850,7 +3850,7 @@ impl Mendou {
             // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/mendou/cog.py:281:12)
             let mut passon_btn = { let __ui_10 = Some("回す".to_string()); let __ui_11 = 3i64; __XlateButton::new(__ui_11, __ui_10, false, None, None, None, None, None, None) };
             // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/mendou/cog.py:283:12)
-            panel.add_row(vec![peek_btn, true_btn, false_btn, passon_btn]);
+            panel.add_row(vec![(peek_btn).into_item(), (true_btn).into_item(), (false_btn).into_item(), (passon_btn).into_item()]);
         }
         (panel, { let _ = (board); None })
     }

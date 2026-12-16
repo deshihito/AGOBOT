@@ -3352,7 +3352,7 @@ pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.NotFound|discord.Forbidden|discord.HTTPException|AttributeError") {
                         let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("一時VCの操作パネルを更新できませんでした: channel={}", channel.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                            __data_logger().debug(&format!("一時VCの操作パネルを更新できませんでした: channel={}", __str_of(&(channel.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                             None
                         }));
                         match __h_res_28 {
@@ -3409,7 +3409,7 @@ pub async fn _delete_temp(guild: &Value, channel: &Value) {
                         }
                     } else if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                         let __h_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().warning(&format!("一時VCを削除できませんでした: channel={}", channel.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                            __data_logger().warning(&format!("一時VCを削除できませんでした: channel={}", __str_of(&(channel.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                             return Some(());
                             None
                         }));
@@ -3460,7 +3460,7 @@ pub async fn _create_temp(cog: &Value, guild: &Value, member: &Value, join_chann
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                                 let __h_res_37 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    __data_logger().debug(&format!("既存の一時VCへ移動できませんでした: member={}", member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                                    __data_logger().debug(&format!("既存の一時VCへ移動できませんでした: member={}", __str_of(&(member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                                     None
                                 }));
                                 match __h_res_37 {
@@ -3514,7 +3514,7 @@ pub async fn _create_temp(cog: &Value, guild: &Value, member: &Value, join_chann
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                         let __h_res_41 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("一時VCへ移動できませんでした: member={}", member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                            __data_logger().debug(&format!("一時VCへ移動できませんでした: member={}", __str_of(&(member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                             None
                         }));
                         match __h_res_41 {

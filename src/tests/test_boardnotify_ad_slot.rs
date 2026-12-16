@@ -7147,7 +7147,7 @@ impl BumpRecordAdTest {
     }
     pub async fn test_record_embed_has_ad_field_by_default(&mut self) {
         use_ads_store(self, AdsFakeStore::new(serde_json::Value::Null));
-        let mut db = FakeDb::new(serde_json::to_value(&(false)).unwrap(), true, false);
+        let mut db = FakeDb::new(false, true, false);
         let mut cog = make_cog(db);
         (self.record(cog, db)).await;
         let mut fields = ad_fields(sent_embed(cog));
@@ -7157,7 +7157,7 @@ impl BumpRecordAdTest {
     }
     pub async fn test_record_embed_has_ad_field_even_with_legacy_off_setting(&mut self) {
         use_ads_store(self, AdsFakeStore::new(serde_json::Value::Object(vec![(("456").to_string(), (serde_json::Value::Object(vec![((LEGACY_SECTION).to_string(), (serde_json::Value::Object(vec![((LEGACY_KEY).to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
-        let mut db = FakeDb::new(serde_json::to_value(&(false)).unwrap(), true, false);
+        let mut db = FakeDb::new(false, true, false);
         let mut cog = make_cog(db);
         (self.record(cog, db)).await;
         __xlate_assert_eq(__XlatePyVal::Int(((((ad_fields(sent_embed(cog))).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -7218,7 +7218,7 @@ impl SokunukeRecordAdTest {
     }
     pub fn setUp(&mut self) {
         let mut joined = ((__XlateDatetime::now(Some(__XlateTimezone::utc())) ) - (__XlateTimedelta::from_parts(0, 300, 0, 0, 0, 0, 0))).isoformat();
-        self.store = use_store(self, FakeStore::new(serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object(vec![(("sokunuke_rta").to_string(), (serde_json::Value::Object(vec![(("joins").to_string(), (serde_json::Value::Object(vec![(("2").to_string(), serde_json::to_value(&(joined)).unwrap())].into_iter().collect())).clone()), (("records").to_string(), serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("3")).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(100.0)).unwrap())].into_iter().collect())])).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
+        self.store = use_store(self, FakeStore::new(serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object(vec![(("sokunuke_rta").to_string(), (serde_json::Value::Object(vec![(("joins").to_string(), (serde_json::Value::Object(vec![(("2").to_string(), serde_json::to_value(&(joined)).unwrap())].into_iter().collect())).clone()), (("records").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("3")).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(100.0)).unwrap())].into_iter().collect())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         self.channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("system_channel".to_string(), serde_json::to_value(&(self.channel)).unwrap())]);
         self.member = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(2)).unwrap()), ("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("ぬけお")).unwrap()), ("name".to_string(), serde_json::to_value(&("nukeo")).unwrap())]);

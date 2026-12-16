@@ -5721,7 +5721,7 @@ impl MixerTapTest {
         mixer.add("music".to_string(), _FakeSource::new(music_frame), ());
         mixer.add("match".to_string(), _FakeSource::new(match_frame), ());
         let mut received = vec![];
-        mixer.add_tap("match".to_string(), received.append, "match");
+        mixer.add_tap("match".to_string(), received.append, Some("match".to_string()));
         mixer.read();
         __xlate_assert_eq(__XlatePyVal::Int(((((received).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -5730,7 +5730,7 @@ impl MixerTapTest {
         let mut mixer = SharedAudioSource();
         mixer.add("match".to_string(), _FakeSource::new({ let __seq = (vec![1u8, 0u8]); let __n = ((__floordiv(FRAME_BYTES, 2))).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }), ());
         let mut received = vec![];
-        mixer.add_tap("match".to_string(), received.append, "match");
+        mixer.add_tap("match".to_string(), received.append, Some("match".to_string()));
         mixer.read();
         { let __v = &(received); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "list is not empty".to_string(), None); } };
     }
@@ -5738,7 +5738,7 @@ impl MixerTapTest {
         let mut mixer = SharedAudioSource();
         mixer.add("music".to_string(), _FakeSource::new({ let __seq = (vec![16u8, 0u8]); let __n = ((__floordiv(FRAME_BYTES, 2))).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }), ());
         let mut received = vec![];
-        mixer.add_tap("match".to_string(), received.append, "match");
+        mixer.add_tap("match".to_string(), received.append, Some("match".to_string()));
         __xlate_assert_true(__XlatePyVal::Bool((mixer.remove_tap("match".to_string()))), self.__base.long_message, None);
         mixer.read();
         { let __v = &(received); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "list is not empty".to_string(), None); } };
@@ -5834,7 +5834,7 @@ impl ChatRelayTest {
         let mut dest = _FakeTextChannel::new(serde_json::to_value(&(200)).unwrap());
         let mut cog = _make_cog(HashMap::from([(200, dest)]));
         cog.chat_links.insert(100, 200);
-        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("たろう")).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(100)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("A鯖")).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("やっほー")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("たろう")).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(100)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("A鯖")).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("やっほー")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
         (cog._relay_chat_message(message)).await;
         __xlate_assert_eq(__XlatePyVal::List((dest.sent).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("**たろう**（A鯖）\nやっほー").to_string())]), self.__base.long_message, None);
     }
@@ -5842,14 +5842,14 @@ impl ChatRelayTest {
         let mut dest = _FakeTextChannel::new(serde_json::to_value(&(200)).unwrap());
         let mut cog = _make_cog(HashMap::from([(200, dest)]));
         cog.chat_links.insert(100, 200);
-        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(true)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("AGOBOT")).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(100)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("A鯖")).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("中継文")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(true)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("AGOBOT")).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(100)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("A鯖")).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("中継文")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
         (cog._relay_chat_message(message)).await;
         __xlate_assert_eq(__XlatePyVal::List((dest.sent).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_unlinked_channel_not_forwarded(&mut self) {
         let mut dest = _FakeTextChannel::new(serde_json::to_value(&(200)).unwrap());
         let mut cog = _make_cog(HashMap::from([(200, dest)]));
-        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("たろう")).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(300)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("A鯖")).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("hello")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+        let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("たろう")).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(300)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("A鯖")).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("hello")).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
         (cog._relay_chat_message(message)).await;
         __xlate_assert_eq(__XlatePyVal::List((dest.sent).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
@@ -5903,8 +5903,8 @@ impl MembersPngTest {
         __errs
     }
     pub async fn test_members_png_and_call_end(&mut self) {
-        let mut voice_a = __XlateNamespace::new(vec![("members".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(_fake_member(1, "alice".to_string(), (), false))).unwrap(), serde_json::to_value(&(_fake_member(2, "bob".to_string(), (), false))).unwrap()])).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("A鯖")).unwrap())]))).unwrap())]);
-        let mut voice_b = __XlateNamespace::new(vec![("members".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(_fake_member(3, "carol".to_string(), (), false))).unwrap()])).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("B鯖")).unwrap())]))).unwrap())]);
+        let mut voice_a = __XlateNamespace::new(vec![("members".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_fake_member(1, "alice".to_string(), (), false))).unwrap(), serde_json::to_value(&(_fake_member(2, "bob".to_string(), (), false))).unwrap()]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("A鯖")).unwrap())]))).unwrap())]);
+        let mut voice_b = __XlateNamespace::new(vec![("members".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_fake_member(3, "carol".to_string(), (), false))).unwrap()]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("B鯖")).unwrap())]))).unwrap())]);
         let mut channels = HashMap::from([(900, voice_a), (901, voice_b)]);
         let mut cog = _make_cog(channels);
         cog.voice_sessions = _FakeManager::new(serde_json::to_value(&(serde_json::Value::Object(vec![((10).to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channel_id".to_string(), serde_json::to_value(&(900)).unwrap())]))).unwrap()), ((20).to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channel_id".to_string(), serde_json::to_value(&(901)).unwrap())]))).unwrap())].into_iter().collect()))).unwrap());

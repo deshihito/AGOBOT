@@ -7036,9 +7036,9 @@ impl HanafudaComposeTest {
         let mut data = render_hanafuda_rows({ let __src: Vec<(String, Vec<i64>)> = (rows); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }, { None }, 60, 1024);
         __xlate_assert_eq(__XlatePyVal::Bytes((data).clone()), __XlatePyVal::Bytes((render_hanafuda_rows({ let __src: Vec<(String, Vec<i64>)> = (rows); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }, { None }, 60, 1024)).clone()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Bytes((render_hanafuda_rows(vec![(serde_json::Value::String(("場の札").to_string()), Vec::<serde_json::Value>::new())], { None }, 60, 1024)).clone())]), __XlatePyVal::Int(((0)) as i128), "greater", self.__base.long_message, None);
-        let mut single = render_hanafuda_rows(vec![(serde_json::Value::String(("カス（3枚）").to_string()), vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(6)).unwrap(), serde_json::to_value(&(10)).unwrap()])], { None }, 60, 1024);
-        let mut wrapped = render_hanafuda_rows(vec![(serde_json::Value::String(("カス（24枚）").to_string()), serde_json::to_value(&((20..44).collect::<Vec<i64>>().iter().cloned().collect::<Vec<_>>())).unwrap())], { None }, 60, 1024);
+        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::Bytes((render_hanafuda_rows(vec![serde_json::Value::Array(vec![serde_json::Value::String(("場の札").to_string()), serde_json::Value::Array(Vec::new())])], { None }, 60, 1024)).clone())]), __XlatePyVal::Int(((0)) as i128), "greater", self.__base.long_message, None);
+        let mut single = render_hanafuda_rows(vec![serde_json::Value::Array(vec![serde_json::Value::String(("カス（3枚）").to_string()), serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(6)).unwrap(), serde_json::to_value(&(10)).unwrap()])])], { None }, 60, 1024);
+        let mut wrapped = render_hanafuda_rows(vec![serde_json::Value::Array(vec![serde_json::Value::String(("カス（24枚）").to_string()), serde_json::to_value(&((20..44).collect::<Vec<i64>>().iter().cloned().collect::<Vec<_>>())).unwrap()])], { None }, 60, 1024);
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
     }
 }
@@ -7095,7 +7095,7 @@ impl KoikoiImageIntegrationTest {
         __errs
     }
     pub fn test_public_rows_exclude_hands(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()]), __XlateRandom::new_seeded(3));
         let mut rows = crate::core::game::koikoi::cog::public_board_rows(r#match, &(serde_json::to_value(&(_members())).unwrap()));
         let mut shown = { let mut __out: std::collections::HashSet<_> = std::collections::HashSet::new(); for __comp_item in rows.iter() { let (_, cards) = __comp_item.clone(); for c in cards.into_iter() { __out.insert(c); }} __out };
         let mut public = r#match.field.into_iter().collect::<std::collections::HashSet<_>>() | { let __v = (((r#match.captured).as_ref().expect("NoneType is not subscriptable")).get(((111)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() | { let __v = (((r#match.captured).as_ref().expect("NoneType is not subscriptable")).get(((222)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>();
@@ -7105,7 +7105,7 @@ impl KoikoiImageIntegrationTest {
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_public_rows_grouped_by_kind(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()]), __XlateRandom::new_seeded(3));
         r#match.captured.as_mut().unwrap()[111] = serde_json::to_value(&(vec![0, 4, 1, 22, 2])).unwrap();
         let mut rows = dict(crate::core::game::koikoi::cog::public_board_rows(r#match, &(serde_json::to_value(&(_members())).unwrap())));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7114,19 +7114,19 @@ impl KoikoiImageIntegrationTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_board_file_none_without_public_cards(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()]), __XlateRandom::new_seeded(3));
         r#match.field = Some(serde_json::Value::Array(vec![]));
         r#match.captured = Some(serde_json::to_value(&(HashMap::from([(111, vec![]), (222, vec![])]))).unwrap());
         { let __v = match &(crate::core::game::koikoi::cog::public_board_file(r#match, &(serde_json::to_value(&(_members())).unwrap()))) { Some(__pyv_24) => { let __pyo_25 = (__pyv_24); __XlatePyVal::Object(format!("{:?}", __pyo_25), "File".to_string(), vec![("filename".to_string(), __XlatePyVal::Str((__pyo_25.get_filename()).to_string())), ("uri".to_string(), __XlatePyVal::Str((__pyo_25.get_uri()).to_string())), ("spoiler".to_string(), __XlatePyVal::Bool((__pyo_25.get_spoiler()))), ("description".to_string(), match &(__pyo_25.get_description()) { Some(__pyv_26) => __XlatePyVal::Str((__pyv_26).to_string()), None => __XlatePyVal::Null })], vec!["File".to_string()]) }, None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub fn test_board_file_is_png(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()]), __XlateRandom::new_seeded(3));
         let mut f = crate::core::game::koikoi::cog::public_board_file(r#match, &(serde_json::to_value(&(_members())).unwrap()));
         __xlate_assert_eq(__XlatePyVal::Str((f.filename).to_string()), __XlatePyVal::Str((crate::core::game::koikoi::cog::BOARD_IMAGE_NAME).to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_hand_image_depends_only_on_hand_and_field_months(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()]), __XlateRandom::new_seeded(3));
         let mut pid = r#match.current;
         let mut hand = { let __v = ((r#match.hands).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         let mut months = r#match.field.into_iter().map(|c| ((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone()).collect::<std::collections::HashSet<_>>();
@@ -7138,7 +7138,7 @@ impl KoikoiImageIntegrationTest {
         __xlate_assert_ne(__XlatePyVal::Bytes((crate::core::game::koikoi::cog::hand_image_data(serde_json::to_value(&(hand)).unwrap(), std::collections::HashSet::new())).clone()), __XlatePyVal::Bytes((crate::core::game::koikoi::cog::hand_image_data(serde_json::to_value(&(hand)).unwrap(), match_month)).clone()), self.__base.long_message, None);
     }
     pub fn test_hand_file_is_png(&mut self) {
-        let mut r#match = KoikoiMatch::new(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()], __XlateRandom::new_seeded(3));
+        let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()]), __XlateRandom::new_seeded(3));
         let mut f = crate::core::game::koikoi::cog::hand_file(r#match, r#match.current);
         __xlate_assert_eq(__XlatePyVal::Str((f.clone().get_filename()).to_string()), __XlatePyVal::Str((crate::core::game::koikoi::cog::HAND_IMAGE_NAME).to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

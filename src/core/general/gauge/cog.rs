@@ -2171,8 +2171,8 @@ pub const MIN_PLAYERS: i64 = 4;
 pub const MAX_PLAYERS: i64 = 12;
 
 pub fn gauge_panel(title: String, body: String, png: Vec<u8>, filename: String) -> crate::core::game::hub::game_v2::GamePanelView {
-    let mut panel = GamePanelView::new(title, body, serde_json::to_value(&(600)).unwrap(), { None });
-    panel.add_extra(__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new(format!("attachment://{}", filename), None, false)], None));
+    let mut panel = GamePanelView::new(title, body, Some(((600) as f64)), { None });
+    panel.add_extra((__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new(format!("attachment://{}", filename), None, false)], None)).into_item());
     panel
 }
 

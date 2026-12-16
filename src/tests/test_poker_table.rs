@@ -5883,7 +5883,7 @@ impl BettingRoundTest {
     }
     pub fn test_all_check_completes(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
-        let mut r = BettingRound::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()], serde_json::to_value(&(stacks)).unwrap());
+        let mut r = BettingRound::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]), serde_json::to_value(&(stacks)).unwrap());
         for uid in { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             __xlate_assert_eq(match &(r.current_player()) { Some(__pyv_1) => __xlate_py_from_json((__pyv_1)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((uid)) as i128), self.__base.long_message, None);
             r.act(uid, "call".to_string());
@@ -5893,7 +5893,7 @@ impl BettingRoundTest {
     }
     pub fn test_bet_and_call_match(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
-        let mut r = BettingRound::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()], serde_json::to_value(&(stacks)).unwrap());
+        let mut r = BettingRound::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]), serde_json::to_value(&(stacks)).unwrap());
         r.act(1, "raise".to_string());
         __xlate_assert_eq(match &(r.current_bet) { Some(__pyv_5) => __xlate_py_from_json((__pyv_5)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((20)) as i128), self.__base.long_message, None);
         r.act(2, "call".to_string());
@@ -5904,7 +5904,7 @@ impl BettingRoundTest {
     }
     pub fn test_raise_reopens_action(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
-        let mut r = BettingRound::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()], serde_json::to_value(&(stacks)).unwrap());
+        let mut r = BettingRound::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]), serde_json::to_value(&(stacks)).unwrap());
         r.act(1, "call".to_string());
         r.act(2, "raise".to_string());
         r.act(3, "call".to_string());
@@ -5915,20 +5915,20 @@ impl BettingRoundTest {
     }
     pub fn test_turn_order_after_raise(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
-        let mut r = BettingRound::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()], serde_json::to_value(&(stacks)).unwrap());
+        let mut r = BettingRound::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]), serde_json::to_value(&(stacks)).unwrap());
         r.act(1, "raise".to_string());
         __xlate_assert_eq(match &(r.current_player()) { Some(__pyv_15) => __xlate_py_from_json((__pyv_15)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub fn test_allin_call_for_less(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 5)]);
-        let mut r = BettingRound::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()], serde_json::to_value(&(stacks)).unwrap());
+        let mut r = BettingRound::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]), serde_json::to_value(&(stacks)).unwrap());
         r.act(1, "raise".to_string());
         r.act(2, "call".to_string());
         __xlate_assert_eq(__xlate_py_subscript(match &(r.contributions) { Some(__pyv_18) => __xlate_py_from_json((__pyv_18)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((r.is_complete())), self.__base.long_message, None);
     }
     pub fn test_out_of_turn_rejected(&mut self) {
-        let mut r = BettingRound::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()], serde_json::Value::Object(vec![((1).to_string(), serde_json::to_value(&(100)).unwrap()), ((2).to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect()));
+        let mut r = BettingRound::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]), serde_json::Value::Object(vec![((1).to_string(), serde_json::to_value(&(100)).unwrap()), ((2).to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect()));
         let __ut_res_19 = __xlate_catch(|| {
             r.act(2, "call".to_string());
         });

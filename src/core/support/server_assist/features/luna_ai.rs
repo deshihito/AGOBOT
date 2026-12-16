@@ -6131,7 +6131,7 @@ pub fn _reply_prefix(message: &Value) -> String {
         return "".to_string();
     }
     let mut name = sanitize_speaker_name(&(serde_json::to_value(&(crate::core::general::ai::ai_context::_sanitize(__str_of(&(raw))))).unwrap()), "不明".to_string());
-    let mut snippet = "";
+    let mut snippet = ("").to_string();
     {
         __xlate_install_exc_hook();
         let mut __try_ret_22: Option<String> = None;
@@ -6152,7 +6152,7 @@ pub fn _reply_prefix(message: &Value) -> String {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
-                            snippet = "";
+                            snippet = "".to_string();
                             None
                         }));
                         match __h_res_24 {
@@ -6432,12 +6432,12 @@ pub async fn _db_call(action: String, r#fn: &Value) -> (bool, Value) {
 
 pub fn _split_sections(guide: String) -> Vec<(String, String)> {
     let mut sections: Vec<(String, String)> = Vec::<(String, String)>::new();
-    let mut heading = "概要";
+    let mut heading = ("概要").to_string();
     let mut body: Vec<String> = Vec::<String>::new();
     for line in __xlate_splitlines(&format!("{}", { let __v = (guide).clone(); if !(__v).is_empty() { __v } else { "".to_string() } })) {
         if line.starts_with(&"## ") {
             if !(body).is_empty() {
-                sections.push((heading.to_string(), body.join("\n").trim().to_string()));
+                sections.push((heading, body.join("\n").trim().to_string()));
             }
             heading = { let __v = (__xlate_slice_str(&line, Some(3 as i64), None, None).trim().to_string()).clone(); if !(__v).is_empty() { __v } else { "概要".to_string() } };
             let mut body: Vec<String> = Vec::new();
@@ -6446,7 +6446,7 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
         }
     }
     if !(body).is_empty() {
-        sections.push((heading.to_string(), body.join("\n").trim().to_string()));
+        sections.push((heading, body.join("\n").trim().to_string()));
     }
     sections.iter().filter_map(|__comp_item| { let (name, text) = __comp_item.clone(); if !(text).is_empty() { Some((name, text)) } else { None } }).collect::<Vec<_>>()
 }
@@ -6468,10 +6468,10 @@ pub fn build_rag_corpus() -> Vec<Value> {
         let mut summary = __str_of(&{ let __v = (__get(&guide, "summary")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
         if !(summary).is_empty() {
             let mut meta = format!("（人数: {} / 所要時間: {}）", __str_of(&__get(&guide, "players")), __str_of(&__get(&guide, "duration")));
-            chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(name)).unwrap()), (("text").to_string(), serde_json::to_value(&(format!("{}: {}{}", name, summary, meta))).unwrap()), (("keys").to_string(), serde_json::to_value(&((serde_json::to_value(&(name)).unwrap(), serde_json::to_value(&(format!("{}", game_id))).unwrap()))).unwrap()), (("source").to_string(), serde_json::to_value(&("guide")).unwrap())].into_iter().collect()));
+            chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(name)).unwrap()), (("text").to_string(), serde_json::to_value(&(format!("{}: {}{}", name, summary, meta))).unwrap()), (("keys").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(name)).unwrap(), serde_json::to_value(&(format!("{}", game_id))).unwrap()]))).unwrap()), (("source").to_string(), serde_json::to_value(&("guide")).unwrap())].into_iter().collect()));
         }
         for (heading, body) in _split_sections(__str_of(&{ let __v = (__get(&guide, "guide")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })) {
-            chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(format!("{}｜{}", name, heading))).unwrap()), (("text").to_string(), serde_json::to_value(&(format!("{}の{}\n{}", name, heading, body))).unwrap()), (("keys").to_string(), serde_json::to_value(&((serde_json::to_value(&(name)).unwrap(), serde_json::to_value(&(format!("{}", game_id))).unwrap()))).unwrap()), (("source").to_string(), serde_json::to_value(&("guide")).unwrap())].into_iter().collect()));
+            chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(format!("{}｜{}", name, heading))).unwrap()), (("text").to_string(), serde_json::to_value(&(format!("{}の{}\n{}", name, heading, body))).unwrap()), (("keys").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(name)).unwrap(), serde_json::to_value(&(format!("{}", game_id))).unwrap()]))).unwrap()), (("source").to_string(), serde_json::to_value(&("guide")).unwrap())].into_iter().collect()));
         }
     }
     {
@@ -6484,7 +6484,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
                 if !(!(spec.description).is_empty()) {
                     continue;
                 }
-                chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(spec.label)).unwrap()), (("text").to_string(), serde_json::to_value(&(format!("{}: {}（所属: {} / {}）", spec.label, spec.description, spec.genre_label, spec.id))).unwrap()), (("keys").to_string(), serde_json::to_value(&((serde_json::to_value(&(spec.label)).unwrap(), serde_json::to_value(&(spec.value)).unwrap(), serde_json::to_value(&(spec.id)).unwrap()))).unwrap()), (("source").to_string(), serde_json::to_value(&("registry")).unwrap())].into_iter().collect()));
+                chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(spec.label)).unwrap()), (("text").to_string(), serde_json::to_value(&(format!("{}: {}（所属: {} / {}）", spec.label, spec.description, spec.genre_label, spec.id))).unwrap()), (("keys").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(spec.label)).unwrap(), serde_json::to_value(&(spec.value)).unwrap(), serde_json::to_value(&(spec.id)).unwrap()]))).unwrap()), (("source").to_string(), serde_json::to_value(&("registry")).unwrap())].into_iter().collect()));
             }
             None
         }));
@@ -6522,7 +6522,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
             return __v;
         }
     }
-    chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&("コマンド体系")).unwrap()), (("text").to_string(), serde_json::to_value(&(COMMAND_SYSTEM_TEXT)).unwrap()), (("keys").to_string(), serde_json::to_value(&((serde_json::Value::String(("/general").to_string()), serde_json::Value::String(("/vc").to_string()), serde_json::Value::String(("/game").to_string()), serde_json::Value::String(("/support").to_string()), serde_json::Value::String(("/help").to_string()), serde_json::Value::String(("/quick").to_string()), serde_json::Value::String(("コマンド").to_string())))).unwrap()), (("source").to_string(), serde_json::to_value(&("system")).unwrap())].into_iter().collect()));
+    chunks.push(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&("コマンド体系")).unwrap()), (("text").to_string(), serde_json::to_value(&(COMMAND_SYSTEM_TEXT)).unwrap()), (("keys").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("/general").to_string()), serde_json::Value::String(("/vc").to_string()), serde_json::Value::String(("/game").to_string()), serde_json::Value::String(("/support").to_string()), serde_json::Value::String(("/help").to_string()), serde_json::Value::String(("/quick").to_string()), serde_json::Value::String(("コマンド").to_string())]))).unwrap()), (("source").to_string(), serde_json::to_value(&("system")).unwrap())].into_iter().collect()));
     *__global__rag_corpus().lock().unwrap() = Some(chunks);
     chunks
 }
@@ -6781,18 +6781,18 @@ pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
         return __xlate_slice_vec(&parts, None, Some(max_parts as i64), None);
     }
     let mut packed: Vec<String> = Vec::<String>::new();
-    let mut current = "";
+    let mut current = ("").to_string();
     for unit in units {
         let mut candidate = if !(!(current).is_empty()) { unit } else { format!("{}\n{}", current, unit) };
         if (((candidate).chars().count() as i64) <= limit || !(!(current).is_empty())) {
             current = candidate;
         } else if ((packed).len() as i64) < max_parts - 1 {
-            packed.push(current.to_string());
+            packed.push(current.clone());
             current = unit;
         }
     }
     if !(current).is_empty() {
-        packed.push(current.to_string());
+        packed.push(current.clone());
     }
     __xlate_slice_vec(&packed, None, Some(max_parts as i64), None)
 }
@@ -7696,8 +7696,8 @@ impl LunaSettingsView {
         let mut __this = Self::__xlate_placeholder();
         __this.settings = settings(guild_id);
         __this.__base = AssistFeatureView::new(&(cog), guild_id);
-        __this.clone().add_item(AssistChannelSelect::new(__this, serde_json::Value::String(("channel_id").to_string()), ("Luna を設置するチャンネル").to_string(), |cid| if cid { format!("<#{}> を Luna の設置チャンネルにしました。", cid) } else { ("Luna の設置を取り消しました。").to_string() }, { let _ = (()); serde_json::Value::Null }, 0, 0, "send", serde_json::Value::String(("そのチャンネルには送信できません。").to_string()), (), { None }, Some(serde_json::to_value(&(true)).unwrap())).into_item());
-        __this.clone().add_item(AssistToggleButton::new("enabled".to_string(), ("Luna AI").to_string(), { let _ = (()); serde_json::Value::Null }, 1, (), serde_json::to_value(&(true)).unwrap(), ()).into_item());
+        __this.clone().add_item(AssistChannelSelect::new(__this, "channel_id".to_string(), ("Luna を設置するチャンネル").to_string(), |cid| if cid { format!("<#{}> を Luna の設置チャンネルにしました。", cid) } else { ("Luna の設置を取り消しました。").to_string() }, { None }, 0, 0, serde_json::Value::String(("send").to_string()), "そのチャンネルには送信できません。".to_string(), { None }, { None }, true).into_item());
+        __this.clone().add_item(AssistToggleButton::new("enabled".to_string(), ("Luna AI").to_string(), { None }, 1, { let _ = (()); serde_json::Value::Null }, true, { let _ = (()); serde_json::Value::Null }).into_item());
         __this.clone().add_item(LunaResetButton::new().into_item());
         __this.clone().add_item(LunaCustomButton::new().into_item());
         __this.clone().add_item(LunaCustomDeleteButton::new(__xlate_value_compare("is", &(__this.settings).get("custom").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom"))).clone(), &{ let _ = (()); serde_json::Value::Null })).into_item());

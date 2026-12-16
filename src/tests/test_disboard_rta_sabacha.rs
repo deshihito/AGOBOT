@@ -4662,12 +4662,12 @@ impl SabachaDetectionTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_next_time_from_jst_text(&mut self) {
-        let mut embeds = vec![__XlateNamespace::new(vec![("fields".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("次回")).unwrap()), ("value".to_string(), serde_json::to_value(&("2026/10/13 19:00 に投票可能")).unwrap())]))).unwrap()])).unwrap())])];
+        let mut embeds = vec![__XlateNamespace::new(vec![("fields".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("次回")).unwrap()), ("value".to_string(), serde_json::to_value(&("2026/10/13 19:00 に投票可能")).unwrap())]))).unwrap()]))).unwrap())])];
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_next_time_rejects_past_or_far_future(&mut self) {
-        let mut past = vec![__XlateNamespace::new(vec![("fields".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("n")).unwrap()), ("value".to_string(), serde_json::to_value(&("2020/01/01 00:00")).unwrap())]))).unwrap()])).unwrap())])];
-        let mut far = vec![__XlateNamespace::new(vec![("fields".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("n")).unwrap()), ("value".to_string(), serde_json::to_value(&("2030/01/01 00:00")).unwrap())]))).unwrap()])).unwrap())])];
+        let mut past = vec![__XlateNamespace::new(vec![("fields".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("n")).unwrap()), ("value".to_string(), serde_json::to_value(&("2020/01/01 00:00")).unwrap())]))).unwrap()]))).unwrap())])];
+        let mut far = vec![__XlateNamespace::new(vec![("fields".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("n")).unwrap()), ("value".to_string(), serde_json::to_value(&("2030/01/01 00:00")).unwrap())]))).unwrap()]))).unwrap())])];
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }

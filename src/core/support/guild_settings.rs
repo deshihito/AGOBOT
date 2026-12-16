@@ -1551,7 +1551,7 @@ pub const NEWS_SECTION: &str = "news";
 
 pub fn __data_NEWS_DEFAULTS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(())).unwrap()), (("feeds").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("top").to_string())])).unwrap()), (("seen").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("custom_feeds").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("custom_seen").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("custom_seeded").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect()))
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(())).unwrap()), (("feeds").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("top").to_string())]))).unwrap()), (("seen").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("custom_feeds").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("custom_seen").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("custom_seeded").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect()))
 }
 
 pub const NEWS_SEEN_LIMIT: i64 = 60;

@@ -7136,7 +7136,7 @@ impl StatsSettingsTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
     }
@@ -7224,7 +7224,7 @@ impl StatsSettingsTest {
     }
     pub fn test_start_tasks_tracks_task(&mut self) {
         async fn run() {
-            let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("_feature_tasks".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+            let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("_feature_tasks".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
             crate::core::support::server_assist::features::stats::start_tasks(&(serde_json::to_value(&(cog)).unwrap()));
             self.assertEqual(__len(&cog.get_attr("_feature_tasks")), 1);
             for task in { let __v = (cog.get_attr("_feature_tasks")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {

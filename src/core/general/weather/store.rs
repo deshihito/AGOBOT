@@ -1404,7 +1404,7 @@ impl WeatherUserStore {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().exception(&format!("weather: 前回地域の保存に失敗しました path={}", self._path));
+                                __data_logger().exception(&format!("weather: 前回地域の保存に失敗しました path={}", (self._path).display()));
                                 None
                             }));
                             match __h_res_3 {

@@ -5405,9 +5405,9 @@ impl FakeGuild {
     pub fn new() -> Self {
         let mut __this = Self { id: 0i64, me: __XlateNamespace::new(Vec::new()), normal: FakeRole::__xlate_placeholder(), high: FakeRole::__xlate_placeholder(), roles: None };
         __this.id = 1;
-        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, 999, ((false) as i64), false))).unwrap())]);
-        __this.normal = FakeRole::new(10, 10, ((false) as i64), false);
-        __this.high = FakeRole::new(20, 1000, ((false) as i64), false);
+        __this.me = __XlateNamespace::new(vec![("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, 999, false, false))).unwrap())]);
+        __this.normal = FakeRole::new(10, 10, false, false);
+        __this.high = FakeRole::new(20, 1000, false, false);
         __this.roles = Some(serde_json::to_value(&(vec![__this.normal, __this.high])).unwrap());
         __this
     }
@@ -5484,11 +5484,11 @@ impl StickyRolesTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::stickyroles::reset_cache();
-        { let __v = KVStore::new("server_assist_stickyroles".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"stickyroles.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 })); *crate::core::support::server_assist::features::stickyroles::__global__entries().lock().unwrap() = __v; }
+        { let __v = KVStore::new("server_assist_stickyroles".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"stickyroles.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false); *crate::core::support::server_assist::features::stickyroles::__global__entries().lock().unwrap() = __v; }
     }
     pub fn test_feature_is_discovered(&mut self) {
         let mut keys = discover_features(true).iter().map(|feature| ((*feature).key).clone()).collect::<Vec<_>>();

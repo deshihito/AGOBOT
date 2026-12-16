@@ -8120,7 +8120,7 @@ impl FakeTable {
         }
         if self._action.as_str() == "insert" {
             rows.push(dict(self._values));
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(vec![(self._values).unwrap()])).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self._values).unwrap()]))).unwrap())]);
         }
         if self._action.as_str() == "upsert" {
             let mut keys = { let __v = (self._on_conflict).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }.split(",").into_iter().filter(|k| k.strip()).map(|k| k.strip()).collect::<Vec<_>>();
@@ -8129,11 +8129,11 @@ impl FakeTable {
                     if !(self._ignore) {
                         { let __src = serde_json::to_value(&(self._values)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (row).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
                     }
-                    return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(vec![row])).unwrap())]);
+                    return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![row]))).unwrap())]);
                 }
             }
             rows.push(dict(self._values));
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(vec![(self._values).unwrap()])).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self._values).unwrap()]))).unwrap())]);
         }
         if self._action.as_str() == "update" {
             for row in { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
@@ -8141,13 +8141,13 @@ impl FakeTable {
                     { let __src = serde_json::to_value(&(self._values)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (row).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
                 }
             }
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
         }
         if self._action.as_str() == "delete" {
             (self._db).as_ref().and_then(|__v| __v.get("tables")).cloned().unwrap_or(serde_json::Value::Null)[self._name] = serde_json::to_value(&({ let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| !(self._match(&(r)))).map(|r| r).collect::<Vec<_>>())).unwrap();
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
         }
-        __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())])
+        __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())])
     }
 }
 

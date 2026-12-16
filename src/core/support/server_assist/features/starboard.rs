@@ -3178,7 +3178,7 @@ pub fn settings(guild_id: i64) -> Value {
 }
 
 pub async fn _reaction_count(message: &Value, emoji: String, allow_self: bool) -> i64 {
-    for reaction in { let __v = ({ let __v = (message.get("reactions").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for reaction in { let __v = ({ let __v = (message.get("reactions").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         if __str_of(&reaction.get("emoji").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())) == emoji {
             let mut total: i64 = 0i64;
             {
@@ -3260,7 +3260,7 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
     if __truthy(&(jump_url)) {
         embed.add_field("元メッセージ".to_string(), format!("[#{} へ飛ぶ]({})", channel_name, __str_of(&jump_url)), false);
     }
-    let mut attachments = { let __v = ({ let __v = (message.get("attachments").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+    let mut attachments = { let __v = ({ let __v = (message.get("attachments").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     let mut image = attachments.iter().cloned().filter(|item| __str_of(&item.get("content_type").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).starts_with(&"image/")).map(|item| item).next();
     if image.is_some() {
         embed.set_image(__str_of(&image.clone().unwrap().get("url").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())));
@@ -3342,7 +3342,7 @@ pub async fn _delete_board(guild: &Value, entry: &Value) {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.NotFound|discord.Forbidden|discord.HTTPException") {
                         let __h_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("Starboardの転載を削除できませんでした: guild={} board={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), board_id));
+                            __data_logger().debug(&format!("Starboardの転載を削除できませんでした: guild={} board={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), __str_of(&(board_id))));
                             None
                         }));
                         match __h_res_14 {

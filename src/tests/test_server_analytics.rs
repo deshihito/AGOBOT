@@ -5756,9 +5756,9 @@ impl StoreRecordTest {
         self.store = crate::core::support::server_analytics::store::ServerAnalyticsStore::new(std::path::PathBuf::from(self.tmp.name()).join("analytics.json"), 100, 300.0);
     }
     pub fn test_message_aggregation(&mut self) {
-        self.store.record_message(1, 10, vec![20], vec!["🎉".to_string()], __data_MON_19_JST());
-        self.store.record_message(1, 10, Vec::<i64>::new(), vec!["🎉".to_string(), "🎉".to_string()], __data_MON_19_JST());
-        self.store.record_message(1, 20, vec![10], Vec::<String>::new(), __data_MON_19_JST());
+        self.store.record_message(1, 10, vec![20], vec!["🎉".to_string()], Some(__data_MON_19_JST()));
+        self.store.record_message(1, 10, Vec::<i64>::new(), vec!["🎉".to_string(), "🎉".to_string()], Some(__data_MON_19_JST()));
+        self.store.record_message(1, 20, vec![10], Vec::<String>::new(), Some(__data_MON_19_JST()));
         let mut snapshot = self.store.guild_snapshot(1);
         let mut day = ((snapshot).get("days").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days"))).clone()).get("2026-11-09").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "2026-11-09"))).clone();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(day)), __XlatePyVal::Str(("messages").to_string())), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
@@ -5769,19 +5769,19 @@ impl StoreRecordTest {
         __xlate_assert_eq(__xlate_py_builtin("sum", vec![__xlate_py_subscript(__xlate_py_from_json(&(day)), __XlatePyVal::Str(("hours").to_string()))]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
     }
     pub fn test_day_rollover_by_jst(&mut self) {
-        self.store.record_message(1, 10, Vec::<i64>::new(), Vec::<String>::new(), __data_MON_19_JST());
-        self.store.record_message(1, 10, Vec::<i64>::new(), Vec::<String>::new(), __data_TUE_00_JST());
+        self.store.record_message(1, 10, Vec::<i64>::new(), Vec::<String>::new(), Some(__data_MON_19_JST()));
+        self.store.record_message(1, 10, Vec::<i64>::new(), Vec::<String>::new(), Some(__data_TUE_00_JST()));
         let mut snapshot = self.store.guild_snapshot(1);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("days").to_string())), __XlatePyVal::Str(("2026-11-09").to_string())), __XlatePyVal::Str(("messages").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("days").to_string())), __XlatePyVal::Str(("2026-11-10").to_string())), __XlatePyVal::Str(("messages").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("days").to_string())), __XlatePyVal::Str(("2026-11-10").to_string())), __XlatePyVal::Str(("hours").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn test_reaction_join_vc(&mut self) {
-        self.store.record_reaction(1, 10, __data_MON_19_JST());
-        self.store.record_reaction(1, 10, __data_MON_19_JST());
-        self.store.record_member_join(1, __data_MON_19_JST());
-        self.store.record_vc_seconds(1, 10, 3600, __data_MON_19_JST());
-        self.store.record_vc_seconds(1, 10, 0, __data_MON_19_JST());
+        self.store.record_reaction(1, 10, Some(__data_MON_19_JST()));
+        self.store.record_reaction(1, 10, Some(__data_MON_19_JST()));
+        self.store.record_member_join(1, Some(__data_MON_19_JST()));
+        self.store.record_vc_seconds(1, 10, 3600, Some(__data_MON_19_JST()));
+        self.store.record_vc_seconds(1, 10, 0, Some(__data_MON_19_JST()));
         let mut day = ((self.store.guild_snapshot(1)).get("days").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days"))).clone()).get("2026-11-09").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "2026-11-09"))).clone();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(day)), __XlatePyVal::Str(("reacted").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((2)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(day)), __XlatePyVal::Str(("new_members").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -5789,15 +5789,15 @@ impl StoreRecordTest {
     }
     pub fn test_retention_prunes_old_days(&mut self) {
         let mut old = ((__data_MON_19_JST() ) - (__XlateTimedelta::from_parts(crate::core::support::server_analytics::store::RETENTION_DAYS + 5, 0, 0, 0, 0, 0, 0)));
-        self.store.record_message(1, 10, Vec::<i64>::new(), Vec::<String>::new(), old);
-        self.store.record_message(1, 10, Vec::<i64>::new(), Vec::<String>::new(), __data_MON_19_JST());
+        self.store.record_message(1, 10, Vec::<i64>::new(), Vec::<String>::new(), Some(old));
+        self.store.record_message(1, 10, Vec::<i64>::new(), Vec::<String>::new(), Some(__data_MON_19_JST()));
         let mut snapshot = self.store.guild_snapshot(1);
         let mut old_key = old.astimezone(__data_JST()).date().isoformat();
         __xlate_assert_not_in(__XlatePyVal::Str((old_key).to_string()), __xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("days").to_string())), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("2026-11-09").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("days").to_string())), self.__base.long_message, None);
     }
     pub fn test_flush_roundtrip(&mut self) {
-        self.store.record_message(1, 10, vec![20], vec!["👍".to_string()], __data_MON_19_JST());
+        self.store.record_message(1, 10, vec![20], vec!["👍".to_string()], Some(__data_MON_19_JST()));
         self.store.flush();
         let mut reloaded = crate::core::support::server_analytics::store::ServerAnalyticsStore::new(self.store._path, 100, 300.0);
         let mut snapshot = reloaded.guild_snapshot(1);
@@ -6113,7 +6113,7 @@ impl PanelDisplayTest {
         self.cog = __XlateNamespace::new(vec![("store".to_string(), serde_json::to_value(&(self.store)).unwrap()), ("bot".to_string(), serde_json::to_value(&(())).unwrap())]);
     }
     pub fn _view(&mut self, enabled: bool, explicit: bool, is_admin: bool) -> crate::core::support::server_analytics::cog::ServerAnalyticsView {
-        ServerAnalyticsView::new(self.cog, 1, serde_json::to_value(&(1)).unwrap(), ((enabled) as i64), explicit, is_admin, false)
+        ServerAnalyticsView::new(self.cog, 1, 1, enabled, explicit, is_admin, false)
     }
     pub fn test_off_embed_explains_opt_out(&mut self) {
         let mut view = self._view(false, true, false);
@@ -6221,7 +6221,7 @@ impl PanelToggleTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_server_analytics.py:399:8)
     }
     pub async fn test_toggle_off_then_on_persists_explicit_values(&mut self) {
-        let mut view = ServerAnalyticsView::new(self.cog, 1, serde_json::to_value(&(1)).unwrap(), ((true) as i64), false, true, false);
+        let mut view = ServerAnalyticsView::new(self.cog, 1, 1, true, false, true, false);
         (self._toggle(view)).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(self.saved)), __XlatePyVal::Str((crate::core::support::server_analytics::store::SERVER_ANALYTICS_SECTION).to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((false)))]), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((view.enabled)), self.__base.long_message, None);

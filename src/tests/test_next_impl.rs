@@ -7941,8 +7941,8 @@ impl PartyBonusTest {
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()), false);
         let mut gacha_store = self._gacha_store(tmp, vec!["SSR".to_string(), "SSR".to_string(), "SSR".to_string()]);
         let mut bot_cogs = HashMap::from([("GachaCog".to_string(), __XlateNamespace::new(vec![("store".to_string(), serde_json::to_value(&(gacha_store)).unwrap())]))]);
-        let mut cog = _circulation_cog(tmp, wallet, bot_cogs, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(300)).unwrap(), serde_json::to_value(&(200)).unwrap()])).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((4)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null))).unwrap())]));
-        cog._rng = _StubRng::new(serde_json::to_value(&(())).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.1)).unwrap()])).unwrap(), serde_json::Value::Null);
+        let mut cog = _circulation_cog(tmp, wallet, bot_cogs, HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(300)).unwrap(), serde_json::to_value(&(200)).unwrap()]))).unwrap(), serde_json::to_value(&(({ let __seq = (vec![0.99]); let __n = ((4)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }))).unwrap(), serde_json::Value::Null))).unwrap())]));
+        cog._rng = _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.1)).unwrap()]))).unwrap(), serde_json::Value::Null);
         (cog.economy_store).as_ref().expect("NoneType has no attribute").add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("編成ボーナスで追加でもう1回掘れた").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
@@ -7954,7 +7954,7 @@ impl PartyBonusTest {
         let __td_60 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_60.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()), false);
-        let mut cog = _circulation_cog(tmp, wallet, serde_json::Value::Object(vec![].into_iter().collect()), HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(300)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()])).unwrap(), serde_json::Value::Null))).unwrap())]));
+        let mut cog = _circulation_cog(tmp, wallet, serde_json::Value::Object(vec![].into_iter().collect()), HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null))).unwrap())]));
         (cog.economy_store).as_ref().expect("NoneType has no attribute").add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_not_in(__XlatePyVal::Str(("編成ボーナス").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
@@ -8013,14 +8013,14 @@ impl DailyBonusTest {
             cogs["CirculationCog"] = serde_json::to_value(&(__XlateNamespace::new(vec![("prison_store".to_string(), serde_json::to_value(&(prison_store.clone().unwrap())).unwrap())]))).unwrap();
         }
         let mut bot = _FakeBot::new(cogs);
-        let mut cog = MoneyPanelCog::new(bot, |uid| match &(wallet.balances) { Some(__xlate_dict) => __get_or(&__xlate_dict, uid, serde_json::to_value(&(0)).unwrap()), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }, crate::core::general::money_panel::starter::StarterStore::new(std::path::PathBuf::from(tmp).join("starter.json"), 20, 60.0), crate::core::general::money_panel::daily_bonus::DailyBonusStore::new(Some(std::path::PathBuf::from(tmp).join("daily.json"))), { let __v = (rng).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { _StubRng::new(serde_json::to_value(&(())).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap()])).unwrap(), serde_json::Value::Null) } });
+        let mut cog = MoneyPanelCog::new(bot, |uid| match &(wallet.balances) { Some(__xlate_dict) => __get_or(&__xlate_dict, uid, serde_json::to_value(&(0)).unwrap()), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }, crate::core::general::money_panel::starter::StarterStore::new(std::path::PathBuf::from(tmp).join("starter.json"), 20, 60.0), crate::core::general::money_panel::daily_bonus::DailyBonusStore::new(Some(std::path::PathBuf::from(tmp).join("daily.json"))), { let __v = (rng).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null) } });
         (cog, item_store)
     }
     pub fn test_claim_grants_coins_and_box_by_chance(&mut self) {
         let __td_65 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_65.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect()), false);
-        let (mut cog, mut item_store) = self._panel_cog(tmp, wallet, _StubRng::new(serde_json::to_value(&(())).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.1)).unwrap()])).unwrap(), serde_json::Value::Null), { None });
+        let (mut cog, mut item_store) = self._panel_cog(tmp, wallet, Some(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.1)).unwrap()]))).unwrap(), serde_json::Value::Null)), { None });
         let mut message = __xlate_block_on(cog.claim_daily_bonus(1));
         __xlate_assert_in(__XlatePyVal::Str((format!("{} AGO", __xlate_pyformat_i64(crate::core::general::money_panel::daily_bonus::DAILY_BONUS_COINS, ","))).to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("宝箱×1").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
@@ -8036,8 +8036,8 @@ impl DailyBonusTest {
         let tmp = __td_72.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect()), false);
         let mut prison_store = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
-        prison_store.imprison("1".to_string(), 30, 0.0, "", ());
-        let (mut cog, mut _items) = self._panel_cog(tmp, wallet, (), prison_store);
+        prison_store.imprison("1".to_string(), 30.0, 0.0, "".to_string(), { None });
+        let (mut cog, mut _items) = self._panel_cog(tmp, wallet, { None }, Some(prison_store));
         let mut message = __xlate_block_on(cog.claim_daily_bonus(1));
         __xlate_assert_in(__XlatePyVal::Str(("逮捕").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_75) => __xlate_py_from_json((__pyv_75)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
@@ -8161,7 +8161,7 @@ impl DuelCoreTest {
         __errs
     }
     pub fn _store(&mut self, tmp: String, rng: Option<_StubRng>) -> crate::core::game::gambling::gambling::GamblingStore {
-        crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), { let __v = (rng).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { _StubRng::new(serde_json::to_value(&(())).unwrap(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Null) } }, 20, 60.0)
+        crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), { let __v = (rng).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null) } }, 20, 60.0)
     }
     pub fn test_min_bet_and_self_join_rejected(&mut self) {
         let __td_89 = __XlateTempDir::new(None, None, None, false, true);
@@ -8181,7 +8181,7 @@ impl DuelCoreTest {
     pub fn test_stand_off_picks_higher_total(&mut self) {
         let __td_92 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_92.name();
-        let mut store = self._store(tmp, Some(_StubRng::new(serde_json::to_value(&(())).unwrap(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Null)));
+        let mut store = self._store(tmp, Some(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null)));
         store._rng = _CardRng::new(vec![10, 9, 10, 6]);
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
@@ -8381,11 +8381,11 @@ impl NewItemsTest {
     pub fn test_mining_no_fail(&mut self) {
         let __td_145 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_145.name();
-        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap(), serde_json::to_value(&(300)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap(), serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.0)).unwrap(), serde_json::to_value(&(0.99)).unwrap()])).unwrap(), serde_json::Value::Null), 20, 60.0);
+        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.0)).unwrap(), serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.0)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null), 20, 60.0);
         store.start_session("1".to_string(), Some(__data_T0()), false);
         let mut failed = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(failed)), __XlatePyVal::Str(("failed").to_string())), self.__base.long_message, None);
-        let mut store2 = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining2.json"), _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.0)).unwrap(), serde_json::to_value(&(0.99)).unwrap()])).unwrap(), serde_json::Value::Null), 20, 60.0);
+        let mut store2 = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining2.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.0)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null), 20, 60.0);
         store2.start_session("1".to_string(), Some(__data_T0()), false);
         let mut result = store2.dig("1".to_string(), 10000, Some(__data_T0()), true);
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("failed").to_string())), self.__base.long_message, None);
@@ -8395,7 +8395,7 @@ impl NewItemsTest {
     pub fn test_mining_direct_session(&mut self) {
         let __td_146 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_146.name();
-        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(100)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.1)).unwrap()])).unwrap(), serde_json::to_value(&(0.1)).unwrap()), 20, 60.0);
+        let mut store = crate::core::game::mining::MiningStore::new(std::path::PathBuf::from(tmp).join("mining.json"), _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(100)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.1)).unwrap()]))).unwrap(), serde_json::to_value(&(0.1)).unwrap()), 20, 60.0);
         store.start_session("1".to_string(), Some(__data_T0()), true);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(store.status("1".to_string(), Some(__data_T0())))), __XlatePyVal::Str(("direct").to_string())), self.__base.long_message, None);
         let mut result = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
@@ -8411,13 +8411,13 @@ impl NewItemsTest {
         let tmp = __td_147.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![].into_iter().collect()), false);
         let mut prison_store = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
-        prison_store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
+        prison_store.imprison("1".to_string(), 30.0, 0.0, "".to_string(), Some(__data_T0()));
         let mut item_store = crate::core::general::items::items::ItemStore::new(std::path::PathBuf::from(tmp).join("items.json"), { None }, 20, 60.0);
-        let mut cog = _circulation_cog(tmp, wallet, serde_json::Value::Object(vec![].into_iter().collect()), HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()])).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()])).unwrap(), serde_json::Value::Null))).unwrap()), ("item_store".to_string(), item_store), ("prison_store".to_string(), prison_store)]));
+        let mut cog = _circulation_cog(tmp, wallet, serde_json::Value::Object(vec![].into_iter().collect()), HashMap::from([("mining_rng".to_string(), serde_json::to_value(&(_StubRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(300)).unwrap()]))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.99)).unwrap(), serde_json::to_value(&(0.99)).unwrap()]))).unwrap(), serde_json::Value::Null))).unwrap()), ("item_store".to_string(), item_store), ("prison_store".to_string(), prison_store)]));
         (cog.economy_store).as_ref().expect("NoneType has no attribute").add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("逮捕").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
-        item_store.add("1".to_string(), crate::core::general::items::items::PRISON_MINER_ITEM, 1, (), { None });
+        item_store.add("1".to_string(), crate::core::general::items::items::PRISON_MINER_ITEM, 1, { None }, { None });
         message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("採掘しました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((item_store.count("1".to_string(), crate::core::general::items::items::PRISON_MINER_ITEM, { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -8430,15 +8430,15 @@ impl NewItemsTest {
         let tmp = __td_148.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect()), false);
         let mut item_store = crate::core::general::items::items::ItemStore::new(std::path::PathBuf::from(tmp).join("items.json"), { None }, 20, 60.0);
-        item_store.add("1".to_string(), crate::core::general::items::items::DEVIL_REWARD_ITEM, 1, (), { None });
+        item_store.add("1".to_string(), crate::core::general::items::items::DEVIL_REWARD_ITEM, 1, { None }, { None });
         let mut economy = crate::core::general::circulation::economy_pool::EconomyPoolStore::new(std::path::PathBuf::from(tmp).join("economy.json"), 20, 60.0, { None });
         economy._state["pool"] = serde_json::to_value(&(100000)).unwrap();
         let mut bot = _FakeBot::new(serde_json::to_value(&(serde_json::Value::Object(vec![(("WalletCog").to_string(), serde_json::to_value(&(wallet)).unwrap())].into_iter().collect()))).unwrap());
         let mut cog = GamblingCog::new(bot, crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), { None }, 20, 60.0), |uid| match &(wallet.balances) { Some(__xlate_dict) => __get_or(&__xlate_dict, uid, serde_json::to_value(&(0)).unwrap()), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }, item_store, economy);
-        cog._rng = _StubRng::new(serde_json::to_value(&(())).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.9)).unwrap()])).unwrap(), serde_json::Value::Null);
+        cog._rng = _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.9)).unwrap()]))).unwrap(), serde_json::Value::Null);
         __xlate_assert_eq(__XlatePyVal::Int(((__xlate_block_on(cog._try_devil_reward("1".to_string(), 1000)))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((item_store.count("1".to_string(), crate::core::general::items::items::DEVIL_REWARD_ITEM, { None }))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        cog._rng = _StubRng::new(serde_json::to_value(&(())).unwrap(), serde_json::to_value(&(vec![serde_json::to_value(&(0.1)).unwrap()])).unwrap(), serde_json::Value::Null);
+        cog._rng = _StubRng::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(0.1)).unwrap()]))).unwrap(), serde_json::Value::Null);
         __xlate_assert_eq(__XlatePyVal::Int(((__xlate_block_on(cog._try_devil_reward("1".to_string(), 1000)))) as i128), __XlatePyVal::Int(((2000)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((item_store.count("1".to_string(), crate::core::general::items::items::DEVIL_REWARD_ITEM, { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_151) => __xlate_py_from_json((__pyv_151)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __XlatePyVal::Int(((2000)) as i128), self.__base.long_message, None);
@@ -8507,7 +8507,7 @@ impl MoneyPanelNextStepTest {
         __xlate_assert_in(__XlatePyVal::Str(("採掘と宝くじ").to_string()), match &(embed.description) { Some(__pyv_167) => __XlatePyVal::Str((__pyv_167).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }
     pub fn test_active_effects_field(&mut self) {
-        let mut embed = status_embed(&(self._status(HashMap::from([("active_effect_details".to_string(), vec![serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("落盤対策")).unwrap()), (("remaining").to_string(), serde_json::to_value(&(1800.0)).unwrap())].into_iter().collect())])]))), false);
+        let mut embed = status_embed(&(self._status(HashMap::from([("active_effect_details".to_string(), serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("落盤対策")).unwrap()), (("remaining").to_string(), serde_json::to_value(&(1800.0)).unwrap())].into_iter().collect())]))]))), false);
         let mut fields = embed.fields.iter().map(|field| (((*field).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*field).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_in(__XlatePyVal::Str(("発動中の効果").to_string()), __XlatePyVal::Dict((fields).iter().map(|(__pyk_170, __pyv_171)| (__xlate_py_from_json((__pyk_170)), __xlate_py_from_json((__pyv_171)))).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("落盤対策").to_string()), __xlate_py_from_json(&((fields).get("発動中の効果").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果"))).clone())), self.__base.long_message, None);

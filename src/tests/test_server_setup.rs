@@ -9056,7 +9056,7 @@ impl Base {
         self.cog = crate::core::support::server_setup::cog::ServerSetup::new(self.bot);
     }
     pub fn new_store(&mut self) -> crate::core::support::guild_settings::GuildSettings {
-        crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))))
+        crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)))
     }
     // UNIMPLEMENTED: return type of `reload` cannot be determined uniquely from its return statements (tests/test_server_setup.py:124:4)
     // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
@@ -9127,7 +9127,7 @@ impl SettingsStorageTest {
         self.db.error = missing_table_error();
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
         let __ut_res_0 = __xlate_catch_future(async {
-            (crate::core::support::guild_settings::get_store().update(self.guild.id, "auth".to_string(), false, (serde_json::Value::Object(vec![(("role_id").to_string(), serde_json::to_value(&(501)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+            (crate::core::support::guild_settings::get_store().update(self.guild.id, "auth".to_string(), false, HashMap::from([("role_id".to_string(), serde_json::to_value(&(501)).unwrap())]))).await;
         }).await;
         let __ut_records_1 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(__ut_res_0, __ut_records_1, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
@@ -9136,8 +9136,8 @@ impl SettingsStorageTest {
     }
     pub async fn test_clearing_last_value_deletes_row(&mut self) {
         let mut store = crate::core::support::guild_settings::get_store();
-        (store.update(self.guild.id, "auth".to_string(), false, (serde_json::Value::Object(vec![(("role_id").to_string(), serde_json::to_value(&(501)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
-        (store.update(self.guild.id, "auth".to_string(), false, (serde_json::Value::Object(vec![(("role_id").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(self.guild.id, "auth".to_string(), false, HashMap::from([("role_id".to_string(), serde_json::to_value(&(501)).unwrap())]))).await;
+        (store.update(self.guild.id, "auth".to_string(), false, HashMap::from([("role_id".to_string(), { let _ = (()); serde_json::Value::Null })]))).await;
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }
     pub async fn asyncSetUp(&mut self) {
@@ -9153,7 +9153,7 @@ impl SettingsStorageTest {
         self.cog = crate::core::support::server_setup::cog::ServerSetup::new(self.bot);
     }
     pub fn new_store(&mut self) -> crate::core::support::guild_settings::GuildSettings {
-        crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))))
+        crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)))
     }
     // UNIMPLEMENTED: return type of `reload` cannot be determined uniquely from its return statements (tests/test_server_setup.py:124:4)
     // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
@@ -9287,7 +9287,7 @@ impl WelcomeTest {
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_on_guild_join_keeps_saved_locale(&mut self) {
-        (crate::core::support::guild_settings::get_store().update(self.guild.id, "localization".to_string(), false, (serde_json::Value::Object(vec![(("locale").to_string(), serde_json::to_value(&("en")).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (crate::core::support::guild_settings::get_store().update(self.guild.id, "localization".to_string(), false, HashMap::from([("locale".to_string(), serde_json::Value::String(("en").to_string()))]))).await;
         { let __mock = (self.guild.general.send).clone(); __mock.set_return_py({ let __pyo_19 = &((__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(515151)).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_19), "SimpleNamespace".to_string(), __pyo_19.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }); }
         (self.cog.on_guild_join(self.guild)).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -9305,7 +9305,7 @@ impl WelcomeTest {
     }
     pub async fn test_on_guild_join_skips_when_recently_welcomed(&mut self) {
         // import datetime (mapped)
-        (crate::core::support::guild_settings::get_store().update(self.guild.id, "onboarding".to_string(), false, (serde_json::Value::Object(vec![(("welcomed_at").to_string(), serde_json::to_value(&(__XlateDatetime::now(Some(__XlateTimezone::utc())).isoformat())).unwrap()), (("version").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (crate::core::support::guild_settings::get_store().update(self.guild.id, "onboarding".to_string(), false, HashMap::from([("welcomed_at".to_string(), serde_json::to_value(&(__XlateDatetime::now(Some(__XlateTimezone::utc())).isoformat())).unwrap()), ("version".to_string(), serde_json::to_value(&(2)).unwrap())]))).await;
         (self.cog.on_guild_join(self.guild)).await;
         (self.guild.general.send).assert_not_awaited();
     }
@@ -9322,7 +9322,7 @@ impl WelcomeTest {
         self.cog = crate::core::support::server_setup::cog::ServerSetup::new(self.bot);
     }
     pub fn new_store(&mut self) -> crate::core::support::guild_settings::GuildSettings {
-        crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))))
+        crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)))
     }
     // UNIMPLEMENTED: return type of `reload` cannot be determined uniquely from its return statements (tests/test_server_setup.py:124:4)
     // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
@@ -9438,12 +9438,12 @@ impl AuthTest {
         let mut interaction = fake_interaction(self.guild, 42, Vec::new());
         (cog.start_verification(interaction, "settings".to_string())).await;
         __xlate_assert_in(__XlatePyVal::Str(("サーバー管理者にお問い合わせ").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        (crate::core::support::guild_settings::get_store().update(self.guild.id, "auth".to_string(), false, (serde_json::Value::Object(vec![(("role_id").to_string(), serde_json::to_value(&(501)).unwrap()), (("intro_channel_id").to_string(), serde_json::to_value(&(602)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (crate::core::support::guild_settings::get_store().update(self.guild.id, "auth".to_string(), false, HashMap::from([("role_id".to_string(), serde_json::to_value(&(501)).unwrap()), ("intro_channel_id".to_string(), serde_json::to_value(&(602)).unwrap())]))).await;
         interaction = fake_interaction(self.guild, 42, Vec::new());
         (cog.start_verification(interaction, "settings".to_string())).await;
         let mut modal = (interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__xlate_py_from_json(&(modal.get("role_id").cloned().unwrap_or(serde_json::Value::Null))), __xlate_py_from_json(&(modal.get("intro_channel_id").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((501)) as i128), __XlatePyVal::Int(((602)) as i128)]), self.__base.long_message, None);
-        (crate::core::support::guild_settings::get_store().update(self.guild.id, "auth".to_string(), false, (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (crate::core::support::guild_settings::get_store().update(self.guild.id, "auth".to_string(), false, HashMap::from([("enabled".to_string(), serde_json::to_value(&(false)).unwrap())]))).await;
         interaction = fake_interaction(self.guild, 42, Vec::new());
         (cog.start_verification(interaction, "501".to_string())).await;
         interaction.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).assert_not_awaited();
@@ -9504,7 +9504,7 @@ impl AuthTest {
         self.cog = crate::core::support::server_setup::cog::ServerSetup::new(self.bot);
     }
     pub fn new_store(&mut self) -> crate::core::support::guild_settings::GuildSettings {
-        crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))))
+        crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)))
     }
     // UNIMPLEMENTED: return type of `reload` cannot be determined uniquely from its return statements (tests/test_server_setup.py:124:4)
     // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)

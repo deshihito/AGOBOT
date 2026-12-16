@@ -6835,7 +6835,7 @@ impl CpuTest {
         __xlate_assert_cmp(__XlatePyVal::Int(((wrong)) as i128), __XlatePyVal::Int(((40)) as i128), "less", self.__base.long_message, None);
     }
     pub fn test_cpu_only_match_completes(&mut self) {
-        let mut s = NyokkiSession::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()], serde_json::to_value(&(std::collections::HashSet::from([1, 2, 3]))).unwrap(), Some(__XlateRandom::new_seeded(3)));
+        let mut s = NyokkiSession::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]), serde_json::to_value(&(std::collections::HashSet::from([1, 2, 3]))).unwrap(), Some(__XlateRandom::new_seeded(3)));
         let mut t = 0.0;
         s.start_round(t);
         for _ in 0..200000 {
@@ -6953,7 +6953,7 @@ impl CogMessageTest {
         self.cog = Nyokki(__XlateNamespace::new(vec![]));
         self.clock = vec![0.0];
         self.cog._now = || __xlate_index(&(self.clock), 0 as i64);
-        let mut session = NyokkiSession::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()], (), Some(__XlateRandom::new_seeded(1)));
+        let mut session = NyokkiSession::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]), serde_json::Value::Array(Vec::new()), Some(__XlateRandom::new_seeded(1)));
         session.start_round(0.0);
         self.session = Some(serde_json::to_value(&(session)).unwrap());
         self.r#match = _Match::new(serde_json::to_value(&(self.channel)).unwrap(), session);
@@ -7062,7 +7062,7 @@ impl CogMatchFlowTest {
         let mut clock = VirtualClock::new();
         cog._now = clock.now;
         cog._sleep = clock.sleep;
-        let mut session = NyokkiSession::new(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(-1001)).unwrap(), serde_json::to_value(&(-1002)).unwrap()], serde_json::to_value(&(std::collections::HashSet::from([-1001, -1002]))).unwrap(), Some(__XlateRandom::new_seeded(7)));
+        let mut session = NyokkiSession::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(-1001)).unwrap(), serde_json::to_value(&(-1002)).unwrap()]), serde_json::to_value(&(std::collections::HashSet::from([-1001, -1002]))).unwrap(), Some(__XlateRandom::new_seeded(7)));
         let mut r#match = _Match::new(serde_json::to_value(&(channel)).unwrap(), session);
         cog.matches[channel.id] = serde_json::to_value(&(r#match)).unwrap();
         (cog._run_match(r#match)).await;

@@ -6582,7 +6582,7 @@ impl JinrouGlobalProxyLoggingTests {
     }
     pub async fn test_send_failure_logs_debug_and_returns_none(&mut self) {
         let mut chan = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("send".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("send failed").to_string()))); __mock })).unwrap())]);
-        let mut game = __XlateNamespace::new(vec![("is_global".to_string(), serde_json::to_value(&(true)).unwrap()), ("channels".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(chan)).unwrap()])).unwrap()), ("_original_channel".to_string(), serde_json::to_value(&(chan)).unwrap())]);
+        let mut game = __XlateNamespace::new(vec![("is_global".to_string(), serde_json::to_value(&(true)).unwrap()), ("channels".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(chan)).unwrap()]))).unwrap()), ("_original_channel".to_string(), serde_json::to_value(&(chan)).unwrap())]);
         let mut proxy = crate::core::game::jinrou::views::GlobalChannelProxy::new(game);
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (result) escape into enclosing scope (tests/test_silent_except_logging.py:74:8)
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
@@ -6733,9 +6733,9 @@ impl SupportBulkRoleLoggingTests {
         { let __mock = (role).clone(); __mock.set_attr_py("managed", __XlatePyVal::Bool((false))); }
         { let __mock = ((role).attr("__ge__")).clone(); __mock.set_return_py(__XlatePyVal::Bool((false))); }
         let mut me = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap())]);
-        let mut member = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("roles".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("add_roles".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); __mock })).unwrap()), ("remove_roles".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
-        let mut guild = __XlateNamespace::new(vec![("me".to_string(), serde_json::to_value(&(me)).unwrap()), ("members".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(member)).unwrap()])).unwrap())]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (affected, skipped, failed) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        let mut member = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("roles".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("add_roles".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); __mock })).unwrap()), ("remove_roles".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
+        let mut guild = __XlateNamespace::new(vec![("me".to_string(), serde_json::to_value(&(me)).unwrap()), ("members".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(member)).unwrap()]))).unwrap())]);
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, skipped, affected) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.into_iter().map(|line| line.contains(&"一括ロール操作"))).collect::<Vec<_>>()).iter().map(|__pyv_23| __XlatePyVal::Bool(*(__pyv_23))).collect())]), self.__base.long_message, None);
     }
@@ -6896,7 +6896,7 @@ impl DoubtPanelDeleteLoggingTests {
         let mut cog = crate::core::game::doubt::cog::Doubt::__xlate_placeholder();
         let mut old_msg = __XlateNamespace::new(vec![("delete".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("already gone").to_string()))); __mock })).unwrap())]);
         let mut new_msg = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(100)).unwrap())]);
-        let mut game = __XlateNamespace::new(vec![("last_panel_msg".to_string(), serde_json::to_value(&(old_msg)).unwrap()), ("current_player_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("next_required_num".to_string(), serde_json::to_value(&(1)).unwrap()), ("field".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("hands".to_string(), serde_json::Value::Object(vec![].into_iter().collect())), ("players".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+        let mut game = __XlateNamespace::new(vec![("last_panel_msg".to_string(), serde_json::to_value(&(old_msg)).unwrap()), ("current_player_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("next_required_num".to_string(), serde_json::to_value(&(1)).unwrap()), ("field".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("hands".to_string(), serde_json::Value::Object(vec![].into_iter().collect())), ("players".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
         let mut channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap()), ("send".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_32 = &((new_msg)); __XlatePyVal::Object(format!("{:?}", __pyo_32), "SimpleNamespace".to_string(), __pyo_32.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }); __mock })).unwrap())]);
         { let __k = (99, "party".to_string()); let __v = serde_json::to_value(&(old_msg)).unwrap(); crate::core::game::hub::game_panels::__global__active().lock().unwrap().insert(__k, __v); }
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_silent_except_logging.py:200:8)
@@ -6955,8 +6955,8 @@ impl MutedSyncLoggingTests {
         let mut view = crate::core::support::muted::cog::Muted.MuteSettingView(fake_cog);
         let mut raw_callback = view.children[(0) as usize].callback.callback;
         let mut channel = __XlateNamespace::new(vec![("set_permissions".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("no perm").to_string()))); __mock })).unwrap())]);
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channels".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(channel)).unwrap()])).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
-        let mut select = __XlateNamespace::new(vec![("values".to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("link").to_string())])).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channels".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(channel)).unwrap()]))).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
+        let mut select = __XlateNamespace::new(vec![("values".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("link").to_string())]))).unwrap())]);
         __xlate_log_capture_begin(Some("cogs.muted".to_string()), 10i64);
         let __ut_res_36 = __xlate_catch_future(async {
             (raw_callback(view, interaction, select)).await;
@@ -7003,9 +7003,9 @@ impl _FakeGuessTable {
             __xlate_raise("RuntimeError", format!("{}", "history down"));
         }
         if __xlate_value_compare("==", &serde_json::to_value(&(self._op)).unwrap(), &serde_json::to_value(&("select")).unwrap()) {
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect())])).unwrap())]);
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect())]))).unwrap())]);
         }
-        __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(150)).unwrap())].into_iter().collect())])).unwrap())])
+        __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("balance").to_string(), serde_json::to_value(&(150)).unwrap())].into_iter().collect())]))).unwrap())])
     }
 }
 

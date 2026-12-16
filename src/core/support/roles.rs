@@ -3056,7 +3056,7 @@ impl RoleSupportMixin {
         let mut me = guild.attrs.iter().find(|(k, _)| k == "me").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());
         if (role.is_none() || role.is_default() || getattr(role, "managed", false) || __xlate_value_compare("is", &me, &{ let _ = (()); serde_json::Value::Null }) || !(__truthy(&(me.get("guild_permissions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("manage_roles").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) || role >= me.get("top_role").cloned().unwrap_or(serde_json::Value::Null)) {
             let mut member_count = guild.attrs.iter().find(|(k, _)| k == "member_count").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());
-            let mut total = if (((member_count.is_boolean() || member_count.is_i64() || member_count.is_u64())) && { let __v = &(member_count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { { let __v = &(member_count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } } else { __len(&guild.attrs.iter().find(|(k, _)| k == "members").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())) };
+            let mut total = if (((member_count.is_boolean() || member_count.is_i64() || member_count.is_u64())) && { let __v = &(member_count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { { let __v = &(member_count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } } else { __len(&guild.attrs.iter().find(|(k, _)| k == "members").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())) };
             return (0, 0, serde_json::to_value(&(total)).unwrap());
         }
         if !std::collections::HashSet::from(["humans".to_string(), "all".to_string(), "bots".to_string()]).contains(&target_mode) {
@@ -3075,7 +3075,7 @@ impl RoleSupportMixin {
                 skipped += 1;
                 continue;
             }
-            let mut has_role = member.get("roles").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()).get(&role).is_some();
+            let mut has_role = member.get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()).get(&role).is_some();
             if (((adding && has_role)) || ((!(adding) && !(has_role)))) {
                 skipped += 1;
                 continue;

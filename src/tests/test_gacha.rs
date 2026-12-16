@@ -7169,7 +7169,7 @@ impl PullTest {
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())].into_iter().collect()));
         let mut cog = self._cog(tmp, wallet, _FixedRandom::new("seer"));
         let mut shared = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
-        shared.imprison("1".to_string(), 30, 0.0, "", ());
+        shared.imprison("1".to_string(), 30.0, 0.0, "".to_string(), { None });
         let mut original = crate::core::game::hub::prison::__global__shared_store().lock().unwrap().clone();
         { let __v = shared; *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (message) escape into enclosing scope (tests/test_gacha.py:193:12)

@@ -3217,13 +3217,13 @@ impl MiqSettingsView {
     pub fn refresh(&self) {
         self.clone().clear_items();
         for (field, label) in { let __t = (MIQ_TOGGLES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
-            self.clone().add_item(MiqToggleButton::new(self, field.to_string(), label.to_string(), 0, ((false) as i64)).into_item());
+            self.clone().add_item(MiqToggleButton::new(self, field.to_string(), label.to_string(), 0, false).into_item());
         }
         self.clone().add_item(MiqFontSelect::new(self).into_item());
         self.clone().add_item(MiqThemeSelect::new(self).into_item());
         self.clone().add_item(MiqFormatSelect::new(self).into_item());
-        self.clone().add_item(MiqToggleButton::new(self, "gif".to_string(), "GIF出力".to_string(), 4, ((false) as i64)).into_item());
-        self.clone().add_item(MiqToggleButton::new(self, "refuse".to_string(), "引用を拒否".to_string(), 4, ((true) as i64)).into_item());
+        self.clone().add_item(MiqToggleButton::new(self, "gif".to_string(), "GIF出力".to_string(), 4, false).into_item());
+        self.clone().add_item(MiqToggleButton::new(self, "refuse".to_string(), "引用を拒否".to_string(), 4, true).into_item());
         self.clone().add_item(MiqPreviewButton::new(self).into_item());
         self.clone().add_item(MiqResetButton::new(self).into_item());
     }

@@ -4179,7 +4179,7 @@ pub fn detect_spam(content: String, current: &Value, guild_id: i64, user_id: i64
         (events).popleft();
     }
     let mut normalized = { let __v = (content).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>().join(" ").to_lowercase();
-    (events).append(serde_json::to_value(&((serde_json::to_value(&(now.unwrap())).unwrap(), serde_json::to_value(&(normalized)).unwrap()))).unwrap());
+    (events).append(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(now.unwrap())).unwrap(), serde_json::to_value(&(normalized)).unwrap()]))).unwrap());
     let mut recent = (events).to_vec().into_iter().filter(|(stamp, _)| now - stamp <= SPAM_WINDOW_SECONDS).count() as i64;
     if recent >= limit {
         return Some(format!("連投スパム（{}秒間に{}件）", ((SPAM_WINDOW_SECONDS) as i64), recent));
@@ -4213,7 +4213,7 @@ pub fn detect_cross_spam(content: String, current: &Value, guild_id: i64, user_i
     while __truthy(&({ let __v = (events).clone(); if !(__v).is_empty() { serde_json::to_value(&((__xlate_value_binop("-", &serde_json::to_value(&(now.unwrap())).unwrap(), &((events).get(0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())).as_f64().unwrap() > CROSS_WINDOW_SECONDS)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
         (events).popleft();
     }
-    (events).append(serde_json::to_value(&((serde_json::to_value(&(now.unwrap())).unwrap(), serde_json::to_value(&(user_id)).unwrap(), serde_json::to_value(&(channel_id)).unwrap()))).unwrap());
+    (events).append(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(now.unwrap())).unwrap(), serde_json::to_value(&(user_id)).unwrap(), serde_json::to_value(&(channel_id)).unwrap()]))).unwrap());
     if (cross_limit != 0) {
         let mut mine = (events).to_vec().into_iter().filter_map(|__comp_item| { let (stamp, uid, ch) = __comp_item.clone(); if uid == user_id { Some((stamp, ch)) } else { None } }).collect::<Vec<_>>();
         let mut channels = mine.iter().filter_map(|__comp_item| { let (_, ch) = __comp_item.clone(); Some(ch) }).collect::<std::collections::HashSet<_>>();
@@ -4282,7 +4282,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     if (!(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()))) || _exempt(message)) {
         return;
     }
-    let mut reason = detect_violation(__str_of(&({ let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } })), __len(&{ let __v = (message.get("mentions").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }), &(current));
+    let mut reason = detect_violation(__str_of(&({ let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } })), __len(&{ let __v = (message.get("mentions").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }), &(current));
     if reason.is_none() {
         reason = detect_cross_spam(__str_of(&({ let __v = (message.get("content").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } })), &(current), (message.get("guild").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap())).as_i64().unwrap(), (message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap())).as_i64().unwrap(), (message.get("channel").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("id").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap())).as_i64().unwrap(), { None });
     }
@@ -4318,7 +4318,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException|AttributeError") {
                         let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("AutoMod: メッセージを削除できませんでした: {}", message.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                            __data_logger().debug(&format!("AutoMod: メッセージを削除できませんでした: {}", __str_of(&(message.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                             return Some(());
                             None
                         }));
@@ -4366,7 +4366,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                             let __h_res_31 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().debug(&format!("AutoMod: タイムアウトできませんでした: {}", message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                                __data_logger().debug(&format!("AutoMod: タイムアウトできませんでした: {}", __str_of(&(message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                                 None
                             }));
                             match __h_res_31 {
@@ -4411,7 +4411,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                             let __h_res_35 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().debug(&format!("AutoMod: ログを送信できませんでした: {}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                                __data_logger().debug(&format!("AutoMod: ログを送信できませんでした: {}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                                 None
                             }));
                             match __h_res_35 {

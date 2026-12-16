@@ -5725,7 +5725,7 @@ impl _Bot {
 }
 
 pub fn _settings(tmp: String) -> crate::core::support::guild_settings::GuildSettings {
-    crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(std::path::PathBuf::from(&tmp).join(&"kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))))
+    crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, Some(std::path::PathBuf::from(&tmp).join(&"kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)))
 }
 
 pub fn _cog(tmp: String, wallet: _Wallet, guild: _Guild) -> crate::core::general::role_shop::cog::RoleShopCog {
@@ -5967,7 +5967,7 @@ impl RegisterAndBuyTest {
         let mut wallet = _Wallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(5000)).unwrap())].into_iter().collect()));
         let mut cog = _cog(tmp, wallet, guild);
         (cog.register_product(guild, role, 1000, 30, ())).await;
-        self.prison_store.imprison("1".to_string(), 30, 0.0, "", __data_T0());
+        self.prison_store.imprison("1".to_string(), 30.0, 0.0, "".to_string(), Some(__data_T0()));
         let mut message = (cog.buy(guild, member, 10, Some(__data_T0()))).await;
         __xlate_assert_in(__XlatePyVal::Str(("逮捕中").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(match &(wallet.balances) { Some(__pyv_94) => __xlate_py_from_json((__pyv_94)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("1").to_string())), __XlatePyVal::Int(((5000)) as i128), self.__base.long_message, None);

@@ -3798,7 +3798,7 @@ impl BgCutoutMixin {
             let mut __try_ret_16: Option<()> = None;
             let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
-                (self._bgcut_post_pending_results(())).await;
+                (self._bgcut_post_pending_results({ None })).await;
                 None
             })()).await;
             match __try_res_15 {

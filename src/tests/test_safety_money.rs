@@ -8823,7 +8823,7 @@ impl ClaimStarterSafetyTest {
         let tmp = __td_0.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(10)).unwrap())].into_iter().collect()));
         let mut prison_store = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
-        prison_store.imprison("1".to_string(), 30, 0.0, "", ());
+        prison_store.imprison("1".to_string(), 30.0, 0.0, "".to_string(), { None });
         let (mut cog, mut _items) = _panel_cog(tmp, wallet, Some(prison_store));
         let mut message = __xlate_block_on(cog.claim_starter(1));
         __xlate_assert_in(__XlatePyVal::Str(("逮捕").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
@@ -8911,7 +8911,7 @@ impl MoneyPanelPrisonDisplayTest {
         let tmp = __td_13.name();
         let mut wallet = _FakeWallet::new(serde_json::Value::Object(vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())].into_iter().collect()));
         let mut prison_store = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
-        prison_store.imprison("1".to_string(), 30, 0.0, "", ());
+        prison_store.imprison("1".to_string(), 30.0, 0.0, "".to_string(), { None });
         let (mut cog, mut _items) = _panel_cog(tmp, wallet, Some(prison_store));
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(cog.show_panel(interaction, "home".to_string()));
@@ -9131,7 +9131,7 @@ impl FlushBeforeWalletTest {
         let tmp = __td_262.name();
         let mut events: Vec<String> = Vec::new();
         let mut store = crate::core::general::items::items::ItemStore::new(std::path::PathBuf::from(tmp).join("items.json"), { None }, 20, 60.0);
-        store.add("1".to_string(), "scrap".to_string(), 3, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 3, { None }, { None });
         let mut orig_flush = store.flush;
         let mut tracked_flush = || {
             events.push("flush".to_string());

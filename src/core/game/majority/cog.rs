@@ -2745,7 +2745,7 @@ impl AnswerPanel {
         __this.session = session.clone();
         __this.answer = { let __ui_0 = Some("答えを出す".to_string()); let __ui_1 = 1i64; __XlateButton::new(__ui_1, __ui_0, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/majority/cog.py:55:8)
-        __this.__base.add_row(vec![__this.answer]);
+        __this.__base.add_row(vec![(__this.answer).into_item()]);
         __this
     }
     pub fn add_item(&self, __item: crate::core::game::hub::game_v2::__XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }

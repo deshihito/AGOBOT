@@ -1382,7 +1382,7 @@ pub struct _Query {
 impl _Query {
     pub fn __xlate_placeholder() -> Self { Self { client: APIClient::__xlate_placeholder(), payload: serde_json::Value::Null } }
     pub fn new(client: APIClient, table: String) -> Self {
-        Self { client, payload: serde_json::Value::Object(vec![(("table").to_string(), serde_json::to_value(&(table)).unwrap()), (("action").to_string(), serde_json::to_value(&("select")).unwrap()), (("columns").to_string(), serde_json::to_value(&("*")).unwrap()), (("filters").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("order").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect()) }
+        Self { client, payload: serde_json::Value::Object(vec![(("table").to_string(), serde_json::to_value(&(table)).unwrap()), (("action").to_string(), serde_json::to_value(&("select")).unwrap()), (("columns").to_string(), serde_json::to_value(&("*")).unwrap()), (("filters").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("order").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect()) }
     }
     pub fn select(&mut self, columns: String, _kwargs: HashMap<String, Value>) -> _Query {
         self.payload["columns"] = serde_json::to_value(&(columns)).unwrap();

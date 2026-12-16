@@ -7553,7 +7553,7 @@ impl Base {
         self.cog = self.new_cog();
     }
     pub fn new_cog(&mut self) -> crate::core::game::giveaway::cog::GiveawayCog {
-        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))), || __xlate_index(&(self.now), 0 as i64));
+        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, Some(self.path), 10.0, 5.0, 60.0, false)), || __xlate_index(&(self.now), 0 as i64));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
@@ -7678,7 +7678,7 @@ impl EntryTest {
         self.cog = Some(serde_json::to_value(&(self.new_cog())).unwrap());
     }
     pub fn new_cog(&mut self) -> crate::core::game::giveaway::cog::GiveawayCog {
-        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))), || __xlate_index(&(self.now), 0 as i64));
+        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, Some(self.path), 10.0, 5.0, 60.0, false)), || __xlate_index(&(self.now), 0 as i64));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
@@ -7805,7 +7805,7 @@ impl DrawTest {
         self.cog = Some(serde_json::to_value(&(self.new_cog())).unwrap());
     }
     pub fn new_cog(&mut self) -> crate::core::game::giveaway::cog::GiveawayCog {
-        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))), || __xlate_index(&(self.now), 0 as i64));
+        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, Some(self.path), 10.0, 5.0, 60.0, false)), || __xlate_index(&(self.now), 0 as i64));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
@@ -7914,7 +7914,7 @@ impl PersistenceTest {
         self.cog = Some(serde_json::to_value(&(self.new_cog())).unwrap());
     }
     pub fn new_cog(&mut self) -> crate::core::game::giveaway::cog::GiveawayCog {
-        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))), || __xlate_index(&(self.now), 0 as i64));
+        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, Some(self.path), 10.0, 5.0, 60.0, false)), || __xlate_index(&(self.now), 0 as i64));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
@@ -7982,7 +7982,7 @@ impl UiTest {
         __errs
     }
     pub fn test_embed_and_view(&mut self) {
-        let mut g = serde_json::Value::Object(vec![(("prize").to_string(), serde_json::to_value(&("P")).unwrap()), (("winners").to_string(), serde_json::to_value(&(2)).unwrap()), (("entrants").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(1)).unwrap()])).unwrap()), (("host_id").to_string(), serde_json::to_value(&(10)).unwrap()), (("role_id").to_string(), serde_json::to_value(&(7)).unwrap()), (("cost").to_string(), serde_json::to_value(&(5)).unwrap()), (("ends_at").to_string(), serde_json::to_value(&(100)).unwrap()), (("status").to_string(), serde_json::to_value(&(crate::core::game::giveaway::cog::RUNNING)).unwrap())].into_iter().collect());
+        let mut g = serde_json::Value::Object(vec![(("prize").to_string(), serde_json::to_value(&("P")).unwrap()), (("winners").to_string(), serde_json::to_value(&(2)).unwrap()), (("entrants").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap()]))).unwrap()), (("host_id").to_string(), serde_json::to_value(&(10)).unwrap()), (("role_id").to_string(), serde_json::to_value(&(7)).unwrap()), (("cost").to_string(), serde_json::to_value(&(5)).unwrap()), (("ends_at").to_string(), serde_json::to_value(&(100)).unwrap()), (("status").to_string(), serde_json::to_value(&(crate::core::game::giveaway::cog::RUNNING)).unwrap())].into_iter().collect());
         let (mut embed, _) = crate::core::game::giveaway::cog::build_embed(&(g));
         __xlate_assert_eq(__xlate_py_attr(match &(embed.color) { Some(__pyv_39) => __XlatePyVal::Int((*(__pyv_39)) as i128), None => __XlatePyVal::Null }, "value"), __XlatePyVal::Int(((15844367)) as i128), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("P").to_string()), match &(embed.title) { Some(__pyv_41) => __XlatePyVal::Str((__pyv_41).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
@@ -8016,7 +8016,7 @@ impl UiTest {
         self.cog = Some(serde_json::to_value(&(self.new_cog())).unwrap());
     }
     pub fn new_cog(&mut self) -> crate::core::game::giveaway::cog::GiveawayCog {
-        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))), || __xlate_index(&(self.now), 0 as i64));
+        let mut cog = crate::core::game::giveaway::cog::GiveawayCog::new(self.bot, Some(KVStore::new("giveaway".to_string(), { let _ = (()); serde_json::Value::Null }, Some(self.path), 10.0, 5.0, 60.0, false)), || __xlate_index(&(self.now), 0 as i64));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }

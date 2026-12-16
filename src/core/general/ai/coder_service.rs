@@ -656,8 +656,8 @@ pub fn _extract_result(stdout: String) -> (String, String) {
     let mut marker = "=== RESULT ===";
     let mut index = __xlate_str_find(&stdout, &marker);
     let mut section = if index >= 0 { __xlate_slice_str(&stdout, Some(index + ((marker).chars().count() as i64) as i64), None, None) } else { stdout };
-    let mut status = "";
-    let mut run_dir = "";
+    let mut status = ("").to_string();
+    let mut run_dir = ("").to_string();
     let mut body_lines: Vec<String> = Vec::<String>::new();
     for line in __xlate_splitlines(&section) {
         let mut stripped = line.trim().to_string();
@@ -732,11 +732,11 @@ pub fn _extract_result(stdout: String) -> (String, String) {
                 }
             }
             if !(text).is_empty() {
-                return (status.to_string(), text);
+                return (status, text);
             }
         }
     }
-    (status.to_string(), body_lines.join("\n").trim().to_string())
+    (status, body_lines.join("\n").trim().to_string())
 }
 
 pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String {

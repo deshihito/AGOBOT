@@ -2379,7 +2379,7 @@ pub fn next_draw_time(mut after: __XlateDatetime) -> __XlateDatetime {
 }
 
 pub fn _empty_state() -> Value {
-    serde_json::Value::Object(vec![(("round").to_string(), serde_json::to_value(&(())).unwrap()), (("history").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())
+    serde_json::Value::Object(vec![(("round").to_string(), serde_json::to_value(&(())).unwrap()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())
 }
 
 pub fn _clean_round(raw: &Value) -> Option<Value> {

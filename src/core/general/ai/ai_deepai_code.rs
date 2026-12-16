@@ -2448,7 +2448,7 @@ pub fn _raise_for_status(status: i64, payload: &Value, headers: HashMap<String, 
         __xlate_raise("DeepAICodeBusy|DeepAICodeError|RuntimeError|Exception", format!("{}", _retry_after(headers.get("Retry-After").cloned())));
     }
     if status == 403 {
-        let mut detail = "";
+        let mut detail = ("").to_string();
         if (payload.is_object()) {
             detail = __str_of(&{ let __v = (__get(&payload, "error")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&payload, "detail")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } } } });
         }
@@ -2541,7 +2541,7 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
     } else if (payload.is_array()) {
         raw = serde_json::to_value(&(payload.as_array().unwrap().clone())).unwrap();
     } else {
-        raw = Vec::<serde_json::Value>::new();
+        raw = serde_json::Value::Array(Vec::new());
     }
     let mut models: Vec<Value> = Vec::new();
     for item in if (raw.is_array()) { raw.as_array().unwrap().clone() } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } } {

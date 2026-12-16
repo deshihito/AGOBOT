@@ -4254,9 +4254,9 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
         let mut lifespan = { let __v = (__xlate_val_to_i64(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone())).clone(); if (__v != 0) { __v } else { 1 } };
         machine_rows.push(PanelRow::new(__str_of(&((tier).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("残り寿命 {} サイクル", __str_of(&__get_or(&machine, "cycles_left", serde_json::to_value(&(0)).unwrap()))), state, Some((0.0).max((1.0).min(__truediv((__xlate_val_to_i64(&__get_or(&machine, "cycles_left", serde_json::to_value(&(0)).unwrap())) as f64), (lifespan as f64)))))));
     }
-    let mut sections: Vec<Value> = vec![(serde_json::Value::String(("所有加工機").to_string()), serde_json::to_value(&(machine_rows)).unwrap())];
+    let mut sections: Vec<Value> = vec![serde_json::Value::Array(vec![serde_json::Value::String(("所有加工機").to_string()), serde_json::to_value(&(machine_rows)).unwrap()])];
     let mut streak = (store).as_mut().expect("NoneType has no attribute").streak_status(uid, Some(now));
-    let mut banner = "";
+    let mut banner = ("").to_string();
     if __truthy(&((streak).get("days").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days"))).clone())) {
         banner = format!("連続稼働ストリーク {} 日（受け取り続けると生産ボーナスが付きます）", __str_of(&(streak).get("days").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days"))).clone()));
     }
@@ -4276,7 +4276,7 @@ pub fn workshop_panel_content(cog: WorkshopCog, user_id: i64) -> (String, Vec<Va
         sections.push(serde_json::to_value(&(("委託加工".to_string(), job_rows))).unwrap());
     }
     sections.push(serde_json::to_value(&(("加工機（購入）".to_string(), _tier_rows()))).unwrap());
-    (banner.to_string(), sections)
+    (banner, sections)
 }
 
 pub fn workshop_panel_png(cog: WorkshopCog, user_id: i64) -> Vec<u8> {
@@ -4980,7 +4980,7 @@ impl WorkshopCog {
                 }
                 let mut store = self._item_store();
                 for (item_id, count) in (result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().as_object().unwrap().iter() {
-                    store.add(uid, item_id.to_string(), count, (), { None });
+                    store.add(uid, item_id.to_string(), count, { None }, { None });
                 }
                 let mut lines = vec![format!("{} **生産物を {} サイクル分受け取りました**", SUCCESS, __str_of(&(result).get("cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycles"))).clone()))];
                 for (item_id, count) in { let mut __v = (result).get("items").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v } {

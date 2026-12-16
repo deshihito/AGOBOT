@@ -3913,7 +3913,7 @@ pub async fn _sync_delete(guild: &Value, entry: &Value) {
                                             let __exc = __exc.clone();
                                             if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException|AttributeError") {
                                                 let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                                    __data_logger().debug(&format!("Scheduled Event を終了できませんでした: guild={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                                                    __data_logger().debug(&format!("Scheduled Event を終了できませんでした: guild={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                                                     None
                                                 }));
                                                 match __h_res_7 {

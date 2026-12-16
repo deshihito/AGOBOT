@@ -3,6 +3,8 @@
 //! 予報のパースは気象庁の実レスポンスを保存したフィクスチャで検証し、
 //! 実APIには依存しない。取得は差し替え可能な fetcher 経由。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -6732,7 +6734,7 @@ pub fn load_fixture(code: String) -> Value {
 pub fn use_temp_settings(test: SettingsTest) {
     let mut tmp = __XlateTempDir::new(None, None, None, false, true);
     { let __cleanup_recv = (tmp).clone(); test.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
-    crate::core::support::guild_settings::set_store(Some(crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(std::path::PathBuf::from(&tmp.name()).join(&"kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))))));
+    crate::core::support::guild_settings::set_store(Some(crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, Some(std::path::PathBuf::from(&tmp.name()).join(&"kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)))));
     { let __cleanup_arg_0 = { None }; test.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
 }
 
@@ -6921,7 +6923,7 @@ impl ParseTest {
         });
         let _ = __xlate_check_raises(__ut_res_85, "WeatherFetchError", "WeatherFetchError", None, self.__base.long_message, None);
         let __ut_res_86 = __xlate_catch(|| {
-            crate::core::general::weather::forecast::parse_forecast(&(serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("timeSeries").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())])).unwrap()), "130000".to_string(), __data_FETCHED());
+            crate::core::general::weather::forecast::parse_forecast(&(serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("timeSeries").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())])).unwrap()), "130000".to_string(), __data_FETCHED());
         });
         let _ = __xlate_check_raises(__ut_res_86, "WeatherFetchError", "WeatherFetchError", None, self.__base.long_message, None);
     }
@@ -7061,16 +7063,16 @@ impl SettingsTest {
     pub fn test_post_due(&mut self) {
         async fn scenario() {
             let mut store = crate::core::support::guild_settings::get_store();
-            (store.update(555, crate::core::support::guild_settings::WEATHER_SECTION, false, (serde_json::Value::Object(vec![(("post_enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("post_channel_id").to_string(), serde_json::to_value(&(999)).unwrap()), (("post_time").to_string(), serde_json::to_value(&("07:30")).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+            (store.update(555, crate::core::support::guild_settings::WEATHER_SECTION, false, HashMap::from([("post_enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("post_channel_id".to_string(), serde_json::to_value(&(999)).unwrap()), ("post_time".to_string(), serde_json::Value::String(("07:30").to_string()))]))).await;
             let mut before = __XlateDatetime::new(2026, 11, 10, 7, 29, 0, 0, Some(__data_JST()));
             let mut at = __XlateDatetime::new(2026, 11, 10, 7, 30, 0, 0, Some(__data_JST()));
             let mut later = __XlateDatetime::new(2026, 11, 10, 12, 0, 0, 0, Some(__data_JST()));
             self.assertIsNone(crate::core::support::guild_settings::weather_post_due(555, before));
             self.assertEqual(crate::core::support::guild_settings::weather_post_due(555, at), 999);
             self.assertEqual(crate::core::support::guild_settings::weather_post_due(555, later), 999);
-            (store.update(555, crate::core::support::guild_settings::WEATHER_SECTION, false, (serde_json::Value::Object(vec![(("posted_date").to_string(), serde_json::to_value(&("2026-11-10")).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+            (store.update(555, crate::core::support::guild_settings::WEATHER_SECTION, false, HashMap::from([("posted_date".to_string(), serde_json::Value::String(("2026-11-10").to_string()))]))).await;
             self.assertIsNone(crate::core::support::guild_settings::weather_post_due(555, later));
-            (store.update(555, crate::core::support::guild_settings::WEATHER_SECTION, false, (serde_json::Value::Object(vec![(("post_enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+            (store.update(555, crate::core::support::guild_settings::WEATHER_SECTION, false, HashMap::from([("post_enabled".to_string(), serde_json::to_value(&(false)).unwrap())]))).await;
             self.assertIsNone(crate::core::support::guild_settings::weather_post_due(555, later));
         }
         // import asyncio (mapped)

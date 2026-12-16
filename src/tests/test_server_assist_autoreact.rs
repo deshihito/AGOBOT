@@ -7156,7 +7156,7 @@ impl AutoReactTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::autoreact::reset_state();
@@ -7173,7 +7173,7 @@ impl AutoReactTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((crate::core::support::server_assist::features::autoreact::parse_emojis(&(serde_json::to_value(&(((0..20).collect::<Vec<i64>>().iter().cloned().map(|i| format!("{}", i))).collect::<Vec<_>>().join(","))).unwrap()))).iter().map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string())).collect())]), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
     }
     pub async fn test_message_gets_each_reaction(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string()), serde_json::Value::String(("🎉").to_string())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string()), serde_json::Value::String(("🎉").to_string())]))]))).await;
         let mut message = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::Value::Null, 500);
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (crate::core::support::server_assist::features::autoreact::drain()).await;
@@ -7182,14 +7182,14 @@ impl AutoReactTest {
         (message.add_reaction).assert_any_await(vec![__XlatePyVal::Str(("🎉").to_string())], vec![]);
     }
     pub async fn test_bot_message_is_ignored(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
         let mut message = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::to_value(&(FakeUser::new(1, true))).unwrap(), 500);
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (crate::core::support::server_assist::features::autoreact::drain()).await;
         (message.add_reaction).assert_not_awaited();
     }
     pub async fn test_other_channel_and_disabled_are_ignored(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
         let mut other = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::to_value(&(FakeChannel::new(200, "別".to_string(), true, true))).unwrap(), serde_json::Value::Null, 500);
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(other)).unwrap()))).await;
         (crate::core::support::server_assist::features::autoreact::drain()).await;
@@ -7201,7 +7201,7 @@ impl AutoReactTest {
         (disabled.add_reaction).assert_not_awaited();
     }
     pub async fn test_failure_is_logged_not_raised(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
         let mut message = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::Value::Null, 500);
         { let __mock = (message.add_reaction).clone(); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); }
         __xlate_log_capture_begin(Some("core.support.server_assist.features.autoreact".to_string()), 40i64);
@@ -7213,7 +7213,7 @@ impl AutoReactTest {
         let _ = __xlate_check_logs(__ut_res_7, __ut_records_8, "core.support.server_assist.features.autoreact".to_string(), 40i64, false, self.__base.long_message);
     }
     pub async fn test_same_message_is_only_processed_once(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
         let mut message = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::Value::Null, 500);
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
@@ -7221,7 +7221,7 @@ impl AutoReactTest {
         (message.add_reaction).assert_awaited_once();
     }
     pub async fn test_missing_permissions_skip_reactions(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
         let mut guild = FakeGuild::new();
         guild.channel = FakeChannel::new(100, "雑談".to_string(), false, false);
         guild.text_channels = Some(serde_json::to_value(&(vec![guild.channel])).unwrap());
@@ -7239,7 +7239,7 @@ impl AutoReactTest {
         interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
     }
     pub async fn test_settings_view_controls(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
         let mut guild = FakeGuild::new();
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
         let mut view = crate::core::support::server_assist::features::autoreact::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);
@@ -7256,7 +7256,7 @@ impl AutoReactTest {
     pub async fn test_pending_task_cap_and_shutdown(&mut self) {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup setattr on a non-mock target is unsupported");
         autoreact.MAX_TASKS = 1;
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
         let mut gate = todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported");
         // UNIMPLEMENTED: function `slow` has unannotated parameter(s): emoji (tests/test_server_assist_autoreact.py:207:8)
         let mut first = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::Value::Null, 1);
@@ -7271,7 +7271,7 @@ impl AutoReactTest {
         { let __v = &(crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set is not false".to_string(), None); } };
     }
     pub async fn test_cog_unload_cancels_reaction_tasks(&mut self) {
-        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), vec![serde_json::Value::String(("👍").to_string())])]))).await;
+        (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::autoreact::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap()), ("emojis".to_string(), serde_json::Value::Array(vec![serde_json::Value::String(("👍").to_string())]))]))).await;
         let mut gate = todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported");
         // UNIMPLEMENTED: function `slow` has unannotated parameter(s): emoji (tests/test_server_assist_autoreact.py:227:8)
         let mut message = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::Value::Null, 500);

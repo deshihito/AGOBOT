@@ -3271,7 +3271,7 @@ pub fn _normalized_votes(entry: &Value, count: i64) -> Vec<Vec<i64>> {
     let mut raw = (__get(&entry, "votes")).clone();
     let mut votes: Vec<Vec<i64>> = Vec::<Vec<i64>>::new();
     for index in 0..count {
-        let mut users: Value = Vec::<serde_json::Value>::new();
+        let mut users: Value = serde_json::Value::Array(Vec::new());
         if ((raw.is_array()) && index < ((raw.as_array().unwrap().clone()).len() as i64) && ({ let __v = &(__xlate_index(&(raw.as_array().unwrap().clone()), index as i64)); (__v.is_array()) })) {
             users = __xlate_index(&(raw.as_array().unwrap().clone()), index as i64);
         }

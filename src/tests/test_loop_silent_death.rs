@@ -2694,7 +2694,7 @@ impl SnsPollSurvivalTest {
     }
     pub fn make_cog(&mut self) -> crate::core::support::sns::SnsSupportMixin {
         let mut obj = crate::core::support::sns::SnsSupportMixin::__xlate_placeholder();
-        obj.bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+        obj.bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
         obj
     }
     pub async fn test_poll_survives_settings_load_failure(&mut self) {
@@ -2755,7 +2755,7 @@ impl QuestPollSurvivalTest {
     }
     pub fn make_cog(&mut self) -> crate::core::support::quest::QuestSupportMixin {
         let mut obj = crate::core::support::quest::QuestSupportMixin::__xlate_placeholder();
-        obj.bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+        obj.bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
         obj._quest = __XlateMock::new("Mock");
         obj
     }

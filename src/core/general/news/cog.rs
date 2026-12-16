@@ -815,7 +815,7 @@ pub fn format_post(items: Vec<crate::core::general::news::feeds::NewsItem>, topi
     let mut lines = vec![format!("📰 **ニュース（{}）**", labels)];
     for item in items {
         let mut title = item.title.replace("[", "［").replace("]", "］");
-        let mut when = "";
+        let mut when = ("").to_string();
         if item.published.is_some() {
             when = format!("（{}）", todo!("UNIMPLEMENTED: f-string format spec `%H:%M` on a value whose type is not statically known is unsupported"));
         }
@@ -830,7 +830,7 @@ pub fn format_custom_post(items: Vec<crate::core::general::news::feeds::NewsItem
     let mut lines = vec![format!("📡 **{}**", name)];
     for item in items {
         let mut title = item.title.replace("[", "［").replace("]", "］");
-        let mut when = "";
+        let mut when = ("").to_string();
         if item.published.is_some() {
             when = format!("（{}）", todo!("UNIMPLEMENTED: f-string format spec `%H:%M` on a value whose type is not statically known is unsupported"));
         }

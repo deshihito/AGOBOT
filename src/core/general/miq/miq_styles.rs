@@ -3135,13 +3135,13 @@ pub fn render_miq_tate_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut disp_name = _miq_truncate_units(d, shown_name, font_path, 27, 300, true);
     let mut nw = _miq_units_width(d, disp_name, font_path, 27);
     _miq_draw_name_units(img, d, 62, 408, disp_name, 27, font_path, ink, "la", 0);
-    _miq_heart(d, 62.0 + nw + 22.0, 424, serde_json::to_value(&(16)).unwrap(), (serde_json::to_value(&(196)).unwrap(), serde_json::to_value(&(80)).unwrap(), serde_json::to_value(&(90)).unwrap()));
+    _miq_heart(d, 62.0 + nw + 22.0, 424, serde_json::to_value(&(16)).unwrap(), serde_json::Value::Array(vec![serde_json::to_value(&(196)).unwrap(), serde_json::to_value(&(80)).unwrap(), serde_json::to_value(&(90)).unwrap()]));
     if !(shown_user).is_empty() {
         _miq_draw_name_units(img, d, 62, 448, format!("@{}", shown_user), 21, font_path, sub, "la", 0);
     }
     let mut stamp = vec![56, 512, 128, 584];
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-    _miq_heart(d, __floordiv(__xlate_index(&(stamp), 0 as i64) + __xlate_index(&(stamp), 2 as i64), 2), __floordiv(__xlate_index(&(stamp), 1 as i64) + __xlate_index(&(stamp), 3 as i64), 2) + 2, serde_json::to_value(&(40)).unwrap(), (serde_json::to_value(&(255)).unwrap(), serde_json::to_value(&(255)).unwrap(), serde_json::to_value(&(255)).unwrap()));
+    _miq_heart(d, __floordiv(__xlate_index(&(stamp), 0 as i64) + __xlate_index(&(stamp), 2 as i64), 2), __floordiv(__xlate_index(&(stamp), 1 as i64) + __xlate_index(&(stamp), 3 as i64), 2) + 2, serde_json::to_value(&(40)).unwrap(), serde_json::Value::Array(vec![serde_json::to_value(&(255)).unwrap(), serde_json::to_value(&(255)).unwrap(), serde_json::to_value(&(255)).unwrap()]));
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
     let (mut body_top, mut body_h) = (84, 500);
     let (mut font, mut columns, mut adv_y, mut adv_x, mut _size) = _miq_fit_vertical(shown_text, serif, body_h, 620, 50, 20);

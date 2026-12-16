@@ -2690,7 +2690,7 @@ pub fn build_tts_filters(pitch: f64, speed: f64) -> String {
 
 pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
     let mut chunks: Vec<String> = Vec::<String>::new();
-    let mut current = "";
+    let mut current = ("").to_string();
     for part in __XlatePattern::new(&"(?<=[。！？!?\\n])").split(&__xlate_slice_str(&text, None, Some(TTS_MAX_CHARS as i64), None)) {
         part = part.trim().to_string();
         if !(!(part).is_empty()) {
@@ -2698,21 +2698,21 @@ pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
         }
         while ((part).chars().count() as i64) > limit {
             if !(current).is_empty() {
-                chunks.push(current.to_string());
-                current = "";
+                chunks.push(current.clone());
+                current = "".to_string();
             }
             chunks.push(__xlate_slice_str(&part, None, Some(limit as i64), None));
             part = __xlate_slice_str(&part, Some(limit as i64), None, None);
         }
         if ((current).chars().count() as i64) + ((part).chars().count() as i64) <= limit {
-            current += part;
+            current.push_str(&part);
         } else {
-            chunks.push(current.to_string());
+            chunks.push(current.clone());
             current = part;
         }
     }
     if !(current).is_empty() {
-        chunks.push(current.to_string());
+        chunks.push(current.clone());
     }
     chunks
 }
@@ -3141,7 +3141,7 @@ impl TTSCog {
             let mut __try_ret_26: Option<Option<String>> = None;
             let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_25 = __xlate_catch_future((async || -> Option<Option<String>> {
-                (self.voice_sessions.acquire(guild, channel.clone().unwrap(), "tts".to_string(), r.user(), self._cleanup_tts((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap()), r.channel(), false, 30.0, (if (false) { 1.0 } else { 0.0 }), true)).await;
+                (self.voice_sessions.acquire(guild, channel.clone().unwrap(), "tts".to_string(), r.user(), self._cleanup_tts((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap()), r.channel(), false, 30.0, false, true)).await;
                 None
             })()).await;
             match __try_res_25 {
@@ -3213,11 +3213,11 @@ impl TTSCog {
         if vc.is_some() {
             remove_audio_source(vc.clone().unwrap(), "tts", (), false);
         }
-        (self.voice_sessions.release(guild_id, Some("tts".to_string()), "stop", (), (), true)).await;
+        (self.voice_sessions.release(guild_id, Some("tts".to_string()), "stop".to_string(), (), { None }, true)).await;
         if was_active {
-            (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_embed_v2(Some(we(Some(("🔇 読み上げを停止しました。VC には残っています（退出は `/vc` →「VC接続」の退出）。").to_string()), { None }, 16777215))), (), false, false, false, TRANSIENT_LOG_DELETE_AFTER_SECONDS)).await;
+            (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_embed_v2(Some(we(Some(("🔇 読み上げを停止しました。VC には残っています（退出は `/vc` →「VC接続」の退出）。").to_string()), { None }, 16777215))), { None }, false, false, false, Some(((TRANSIENT_LOG_DELETE_AFTER_SECONDS) as f64)))).await;
         } else {
-            (r.send(&(serde_json::Value::String(("読み上げは開始されていません。").to_string())), (), (), (), true, false, false, ())).await;
+            (r.send(&(serde_json::Value::String(("読み上げは開始されていません。").to_string())), (), (), { None }, true, false, false, { None })).await;
         }
     }
     // UNIMPLEMENTED: return type of `_say_impl` cannot be determined uniquely from its return statements (core/vc/tts.py:537:4)

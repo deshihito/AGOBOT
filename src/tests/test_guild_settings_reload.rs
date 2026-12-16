@@ -1,5 +1,7 @@
 //! GuildSettings の再読込（Web ダッシュボードからの書き換えを取り込む）のテスト。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -4941,7 +4943,7 @@ impl ReloadTest {
     pub async fn test_update_still_saves_after_change(&mut self) {
         let (mut store, mut kv) = self.make_store({ let _ = (()); &serde_json::Value::Null });
         store.reload_interval = ((0) as f64);
-        (store.update(456, "assist_invites".to_string(), false, (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(999)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(456, "assist_invites".to_string(), false, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(999)).unwrap())]))).await;
         __xlate_assert_eq(__xlate_py_subscript(match &(kv.remote) { Some(__pyv_2) => __xlate_py_from_json((__pyv_2)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("456").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("assist_invites").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((true))), (__XlatePyVal::Str(("channel_id").to_string()), __XlatePyVal::Int(((999)) as i128))]))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(store.get(456, "assist_invites".to_string()))), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((true))), (__XlatePyVal::Str(("channel_id").to_string()), __XlatePyVal::Int(((999)) as i128))]), self.__base.long_message, None);
     }

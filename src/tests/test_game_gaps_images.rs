@@ -4828,7 +4828,7 @@ impl TestRenderersDeterministic {
     pub fn test_mendou_rows(&mut self) {
         let mut rows = vec![(("A の場").to_string(), vec![("宿題".to_string(), 2), ("残業".to_string(), 1)]), (("B の場").to_string(), vec![("掃除当番".to_string(), 1)])];
         __xlate_assert_eq(__XlatePyVal::Bytes((crate::core::game::hub::board_image::render_mendou_rows({ let __src: Vec<(String, Vec<(String, i64)>)> = (rows); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }, { None }, 880)).clone()), __XlatePyVal::Bytes((crate::core::game::hub::board_image::render_mendou_rows({ let __src: Vec<(String, Vec<(String, i64)>)> = (rows); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }, { None }, 880)).clone()), self.__base.long_message, None);
-        __xlate_assert_ne(__XlatePyVal::Bytes((crate::core::game::hub::board_image::render_mendou_rows({ let __src: Vec<(String, Vec<(String, i64)>)> = (rows); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }, { None }, 880)).clone()), __XlatePyVal::Bytes((crate::core::game::hub::board_image::render_mendou_rows(vec![(serde_json::Value::String(("A の場").to_string()), vec![(serde_json::Value::String(("宿題").to_string()), serde_json::to_value(&(3)).unwrap())])], { None }, 880)).clone()), self.__base.long_message, None);
+        __xlate_assert_ne(__XlatePyVal::Bytes((crate::core::game::hub::board_image::render_mendou_rows({ let __src: Vec<(String, Vec<(String, i64)>)> = (rows); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }, { None }, 880)).clone()), __XlatePyVal::Bytes((crate::core::game::hub::board_image::render_mendou_rows(vec![serde_json::Value::Array(vec![serde_json::Value::String(("A の場").to_string()), serde_json::Value::Array(vec![serde_json::Value::Array(vec![serde_json::Value::String(("宿題").to_string()), serde_json::to_value(&(3)).unwrap()])])])], { None }, 880)).clone()), self.__base.long_message, None);
     }
     pub fn test_loveletter_cards(&mut self) {
         let mut cards = vec![(1, "門番".to_string()), (8, "アゴ姫".to_string())];
@@ -4865,7 +4865,7 @@ impl TestHoshiBoardPrivacy {
         __errs
     }
     pub fn test_rows_carry_counts_only(&mut self) {
-        let mut rows = vec![serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&("プレイヤー1")).unwrap()), (("stack").to_string(), serde_json::to_value(&(3)).unwrap()), (("flipped").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("star").to_string())])).unwrap()), (("active").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())];
+        let mut rows = vec![serde_json::Value::Object(vec![(("label").to_string(), serde_json::to_value(&("プレイヤー1")).unwrap()), (("stack").to_string(), serde_json::to_value(&(3)).unwrap()), (("flipped").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("star").to_string())]))).unwrap()), (("active").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())];
         let mut a = crate::core::game::hub::board_image::render_hoshi_board(rows, { None });
         let mut b = crate::core::game::hub::board_image::render_hoshi_board(vec![serde_json::to_value(&(__xlate_index(&(rows), 0 as i64))).unwrap_or(serde_json::Value::Null)], { None });
         __xlate_assert_eq(__XlatePyVal::Bytes((a).clone()), __XlatePyVal::Bytes((b).clone()), self.__base.long_message, None);

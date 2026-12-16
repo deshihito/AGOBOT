@@ -2932,7 +2932,7 @@ pub fn shortcut_vc_params(value: String, params: &Value) -> Value {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "ValueError") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                                crate::core::general::common::__data_logger().warning(&format!("shortcut vc params dropped: {}.{}={}", value, name, raw));
+                                crate::core::general::common::__data_logger().warning(&format!("shortcut vc params dropped: {}.{}={}", value, name, __str_of(&(raw))));
                                 None
                             }));
                             match __h_res_3 {

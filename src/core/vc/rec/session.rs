@@ -464,7 +464,7 @@ impl SessionMixin {
         } else {
             let mut embed = __XlateEmbed::new(Some(format!("{}{}", PAUSE, " 待機中")), Some("現在このサーバーで録音は行われていません。".to_string()), None, Some(9807270), None);
         }
-        (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_embed_v2(embed), (), false, false, false, ())).await;
+        (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_embed_v2(embed), { None }, false, false, false, { None })).await;
     }
 }
 

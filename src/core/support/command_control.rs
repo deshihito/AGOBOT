@@ -1726,7 +1726,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
                 if __try_jump_0 == 1 { break; } else if __try_jump_0 == 2 { continue; }
             }
             if ({ let __cmp_5 = count; (1 <= __cmp_5) && (__cmp_5 <= RATE_MAX_COUNT) } && { let __cmp_6 = window; (1 <= __cmp_6) && (__cmp_6 <= __data_RATE_MAX_WINDOW_SECONDS()) }) {
-                rates.insert(action_id.to_string(), serde_json::Value::Object(vec![(("count").to_string(), serde_json::to_value(&(count)).unwrap()), (("window_seconds").to_string(), serde_json::to_value(&(window)).unwrap())].into_iter().collect()));
+                rates.insert(action_id.to_string(), HashMap::from([("count".to_string(), count), ("window_seconds".to_string(), window)]));
             }
         }
     }

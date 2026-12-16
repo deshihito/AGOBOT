@@ -4251,12 +4251,12 @@ impl ServerAnalyticsView {
     }
     pub fn embed(&self) -> __XlateEmbed {
         if !(self.enabled) {
-            let mut description = "このサーバーでは活動データの収集が **OFF** です（収集は既定では ON で、サーバー管理者が停止しています）。\nサーバー管理者が収集を再開すると、その時点から発言数・VC 時間・絵文字の使用数などの記録が始まります（停止中の活動は記録されません。本文は保存しません）。";
+            let mut description = ("このサーバーでは活動データの収集が **OFF** です（収集は既定では ON で、サーバー管理者が停止しています）。\nサーバー管理者が収集を再開すると、その時点から発言数・VC 時間・絵文字の使用数などの記録が始まります（停止中の活動は記録されません。本文は保存しません）。").to_string();
             if !(self.is_admin) {
-                description += "\n収集の ON / OFF はサーバー管理者が変更できます。";
+                description.push_str("\n収集の ON / OFF はサーバー管理者が変更できます。");
             }
-            description += format!("\n{}", self._ranking_line());
-            return __XlateEmbed::new(Some("サーバー分析".to_string()), Some(description.to_string()), None, Some(16777215), None);
+            description.push_str(&format!("\n{}", self._ranking_line()));
+            return __XlateEmbed::new(Some("サーバー分析".to_string()), Some(description), None, Some(16777215), None);
         }
         let mut lines = vec![(if self.explicit { ("収集: ON").to_string() } else { ("収集: ON（既定）").to_string() }).to_string()];
         if !(self._started_at).is_empty() {

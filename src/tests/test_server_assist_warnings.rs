@@ -7180,11 +7180,11 @@ impl WarningTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::warnings::reset_cache();
-        { let __v = KVStore::new("server_assist_warnings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"warnings.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 })); *crate::core::support::server_assist::features::warnings::__global__entries().lock().unwrap() = __v; }
+        { let __v = KVStore::new("server_assist_warnings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"warnings.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false); *crate::core::support::server_assist::features::warnings::__global__entries().lock().unwrap() = __v; }
         warnings.WARN_COOLDOWN = 0.0;
     }
     pub fn test_feature_is_discovered(&mut self) {
@@ -7197,12 +7197,12 @@ impl WarningTest {
     pub fn test_can_warn(&mut self) {
         let mut manager = FakeUser::new(1, "あおい".to_string(), true, serde_json::Value::Null);
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::server_assist::features::warnings::can_warn(__XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(manager)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap())])))), self.__base.long_message, None);
-        let mut role_user = FakeUser::new(1, "あおい".to_string(), false, serde_json::to_value(&(vec![serde_json::to_value(&(FakeRole::new(5, "モデレーター".to_string()))).unwrap()])).unwrap());
+        let mut role_user = FakeUser::new(1, "あおい".to_string(), false, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeRole::new(5, "モデレーター".to_string()))).unwrap()]))).unwrap());
         __xlate_assert_false(__XlatePyVal::Bool((crate::core::support::server_assist::features::warnings::can_warn(__XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(role_user)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap())])))), self.__base.long_message, None);
     }
     pub async fn test_mod_role_can_warn(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::warnings::KEY, HashMap::from([("mod_role_id".to_string(), serde_json::to_value(&(5)).unwrap())]))).await;
-        let mut role_user = FakeUser::new(1, "あおい".to_string(), false, serde_json::to_value(&(vec![serde_json::to_value(&(FakeRole::new(5, "モデレーター".to_string()))).unwrap()])).unwrap());
+        let mut role_user = FakeUser::new(1, "あおい".to_string(), false, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeRole::new(5, "モデレーター".to_string()))).unwrap()]))).unwrap());
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::support::server_assist::features::warnings::can_warn(__XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(role_user)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap())])))), self.__base.long_message, None);
     }
     pub async fn test_panel_select_opens_modal_or_rejects(&mut self) {
@@ -7210,7 +7210,7 @@ impl WarningTest {
         let mut guild = FakeGuild::new();
         let mut select = crate::core::support::server_assist::features::warnings::WarningMemberSelect::new({ let _ = (()); &serde_json::Value::Null });
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_warnings.py:130:8)
-        let mut allowed = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(FakeUser::new(1, "あおい".to_string(), false, serde_json::to_value(&(vec![serde_json::to_value(&(FakeRole::new(5, "モデレーター".to_string()))).unwrap()])).unwrap()))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut allowed = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(FakeUser::new(1, "あおい".to_string(), false, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(FakeRole::new(5, "モデレーター".to_string()))).unwrap()]))).unwrap()))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (select.callback(allowed)).await;
         allowed.get_attr("response").get("send_modal").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
         let mut denied = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(FakeUser::new(1, "あおい".to_string(), false, serde_json::Value::Null))).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);

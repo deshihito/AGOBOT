@@ -4433,7 +4433,7 @@ pub async fn sync_target(client: crate::core::general::libretranslate::LibreTran
     println!("{}: translating {} key(s)", target, ((pending).len() as i64));
     for (index, key) in pending.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
         let (mut protected, mut tokens) = protect((source).get(&key).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))).clone());
-        let mut translated = (client.translate(protected, "ja", target, "text".to_string())).await;
+        let mut translated = (client.translate(protected, "ja".to_string(), target, "text".to_string())).await;
         translated = restore(translated, tokens).trim().to_string();
         if !(!(translated).is_empty()) {
             __xlate_raise("LibreTranslateError", format!("{}", format!("Empty translation for key {}", key)));

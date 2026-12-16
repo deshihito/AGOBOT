@@ -2827,7 +2827,7 @@ impl PanelMixin {
                 track_info.push_str(&format!("（自動再生: {}）", state["current_auto"].get("label", "")));
             }
         } else {
-            let mut track_info = "*楽曲が再生されていません*";
+            let mut track_info = ("*楽曲が再生されていません*").to_string();
             progress_info = "*進捗は再生開始後に表示されます*".to_string();
         }
         let mut queue_size = state["queue"].qsize();
@@ -2919,7 +2919,7 @@ impl PanelMixin {
     // UNIMPLEMENTED: return type of `_spatial_impl` cannot be determined uniquely from its return statements (core/vc/music/panel.py:229:4)
     pub async fn _spatial_panel(&self, r: crate::core::support::legacy::Responder, guild_id: i64) {
         let mut view = SpatialControlView(self, guild_id);
-        (r.send({ let _ = (()); &serde_json::Value::Null }, (), wrap_panel_view(view), (), false, false, false, ())).await;
+        (r.send({ let _ = (()); &serde_json::Value::Null }, (), wrap_panel_view(view), { None }, false, false, false, { None })).await;
     }
     pub fn build_queue_embed(&self, guild_id: i64) -> __XlateEmbed {
         let mut state = self.get_state(guild_id);

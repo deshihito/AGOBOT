@@ -5371,7 +5371,7 @@ impl HoshiFlowTest {
     }
     pub fn test_elimination_by_disc_loss(&mut self) {
         let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(2)));
-        g.owned.insert(10, serde_json::Value::Object(vec![((FLOWER).to_string(), serde_json::to_value(&(0)).unwrap()), ((BOMB).to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect()));
+        g.owned.insert(10, HashMap::from([((FLOWER).clone(), 0), ((BOMB).clone(), 0)]));
         g.stacks = HashMap::from([(10, vec![FLOWER]), (20, vec![BOMB]), (30, vec![FLOWER])]);
         g.phase = "reveal".to_string();
         g.challenger = Some(10);

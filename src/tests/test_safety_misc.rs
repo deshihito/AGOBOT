@@ -7422,14 +7422,14 @@ pub fn _kwargs_text(kwargs: &Value) -> Value {
         return { let __v = (embed.get("description").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } };
     }
     let mut texts = vec![];
-    let mut stack = { let __v = ({ let __v = (__get(&kwargs, "view").get("children").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
+    let mut stack = { let __v = ({ let __v = (__get(&kwargs, "view").get("children").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
     while !(stack).is_empty() {
         let mut item = stack.pop().unwrap();
         let mut content = item.get("content").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         if (content.is_string()) {
             texts.push(content.as_str().unwrap().to_string().clone());
         }
-        stack.extend({ let __v = (item.get("children").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } });
+        stack.extend({ let __v = (item.get("children").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } });
     }
     serde_json::to_value(&(texts.join("\n"))).unwrap()
 }
@@ -7489,7 +7489,7 @@ impl MusicImplGateTest {
     }
     pub async fn test_skip_denied_for_non_member_and_allowed_for_member(&mut self) {
         use crate::core::vc::music::playback::PlaybackMixin;
-        let mut state = serde_json::Value::Object(vec![(("is_paused").to_string(), serde_json::to_value(&(true)).unwrap()), (("current_track").to_string(), serde_json::to_value(&((serde_json::Value::String(("u").to_string()), serde_json::Value::String(("t").to_string()), serde_json::to_value(&(10)).unwrap(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(false)).unwrap()))).unwrap()), (("elapsed_offset").to_string(), serde_json::to_value(&(0)).unwrap()), (("start_time").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect());
+        let mut state = serde_json::Value::Object(vec![(("is_paused").to_string(), serde_json::to_value(&(true)).unwrap()), (("current_track").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("u").to_string()), serde_json::Value::String(("t").to_string()), serde_json::to_value(&(10)).unwrap(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(false)).unwrap()]))).unwrap()), (("elapsed_offset").to_string(), serde_json::to_value(&(0)).unwrap()), (("start_time").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect());
         let mut cog = _MusicCog::new(state);
         let mut vc = _vc(vec![2]);
         let mut outsider = self._interaction(1, vc);
@@ -7506,7 +7506,7 @@ impl MusicImplGateTest {
     pub async fn test_stop_denied_for_non_member(&mut self) {
         // UNIMPLEMENTED: import `queue` has no Rust mapping (tests/test_safety_misc.py:265:8)
         use crate::core::support::legacy::Responder;
-        let mut state = serde_json::Value::Object(vec![(("current_track").to_string(), serde_json::to_value(&((serde_json::Value::String(("u").to_string()), serde_json::Value::String(("t").to_string()), serde_json::to_value(&(10)).unwrap(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(false)).unwrap()))).unwrap()), (("elapsed_offset").to_string(), serde_json::to_value(&(0)).unwrap()), (("is_paused").to_string(), serde_json::to_value(&(false)).unwrap()), (("queue").to_string(), serde_json::to_value(&(queue_module.Queue())).unwrap())].into_iter().collect());
+        let mut state = serde_json::Value::Object(vec![(("current_track").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("u").to_string()), serde_json::Value::String(("t").to_string()), serde_json::to_value(&(10)).unwrap(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(false)).unwrap()]))).unwrap()), (("elapsed_offset").to_string(), serde_json::to_value(&(0)).unwrap()), (("is_paused").to_string(), serde_json::to_value(&(false)).unwrap()), (("queue").to_string(), serde_json::to_value(&(queue_module.Queue())).unwrap())].into_iter().collect());
         (state).get("queue").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue"))).clone().put(("u2".to_string(), "t2".to_string(), (), true));
         let mut cog = _MusicCog::new(state);
         let mut vc = _vc(vec![2]);
@@ -7587,12 +7587,12 @@ impl RoleShopDefenseTest {
         let __td_9 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_9.name();
         let (mut cog, mut guild, mut role) = self._setup_cog(tmp);
-        let mut plain = _Member::new(serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(false)).unwrap());
+        let mut plain = _Member::new(serde_json::to_value(&(7)).unwrap(), false);
         let mut message = (cog.register_product(guild, role, 1000, 30, plain)).await;
         __xlate_assert_in(__XlatePyVal::Str(("ロール管理").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         let mut snapshot = (cog.snapshot(guild, 7)).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(snapshot)), __XlatePyVal::Str(("products").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        let mut admin = _Member::new(serde_json::to_value(&(8)).unwrap(), serde_json::to_value(&(true)).unwrap());
+        let mut admin = _Member::new(serde_json::to_value(&(8)).unwrap(), true);
         message = (cog.register_product(guild, role, 1000, 30, admin)).await;
         __xlate_assert_in(__XlatePyVal::Str(("登録しました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         message = (cog.unregister_product(guild, ((role.id).unwrap()).as_i64().unwrap(), plain)).await;
@@ -8136,7 +8136,7 @@ impl PanelCooldownTest {
     }
     pub async fn test_game_panel_view_enforces_cooldown(&mut self) {
         use crate::core::game::hub::game_v2::GamePanelView;
-        let mut panel = GamePanelView::new("t".to_string(), "b".to_string(), serde_json::to_value(&(600)).unwrap(), { None });
+        let mut panel = GamePanelView::new("t".to_string(), "b".to_string(), Some(((600) as f64)), { None });
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): user_id (tests/test_safety_misc.py:684:8)
         __xlate_assert_true(__XlatePyVal::Bool(((panel.interaction_check(interaction(1))).await)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool(((panel.interaction_check(interaction(1))).await)), self.__base.long_message, None);

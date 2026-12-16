@@ -871,6 +871,9 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3136,7 +3139,7 @@ pub async fn on_member_remove(cog: &Value, member: &Value) {
     if __truthy(&({ let __v = (!(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())))).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { { let __v = ((current).get("ignore_bots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ignore_bots"))).clone()).clone(); if __truthy(&(__v)) { member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } else { __v } } } })) {
         return;
     }
-    let mut roles = _assignable_roles(&(member.get("guild").cloned().unwrap_or(serde_json::Value::Null)), { let __v = ({ let __v = (member.get("roles").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>());
+    let mut roles = _assignable_roles(&(member.get("guild").cloned().unwrap_or(serde_json::Value::Null)), { let __v = ({ let __v = (member.get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>());
     let mut role_ids = roles.iter().map(|role| __xlate_val_to_i64(&(*role).get("id").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>();
     let mut cache = (_cache_data()).await;
     let mut key = _key((member.get("guild").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(), (member.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
@@ -3184,7 +3187,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                         let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().warning(&format!("ロール復元に失敗しました: guild={} member={}", member.get("guild").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null), member.get("id").cloned().unwrap_or(serde_json::Value::Null)));
+                            __data_logger().warning(&format!("ロール復元に失敗しました: guild={} member={}", __str_of(&(member.get("guild").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null))), __str_of(&(member.get("id").cloned().unwrap_or(serde_json::Value::Null)))));
                             return Some(());
                             None
                         }));
@@ -3222,8 +3225,8 @@ impl StickySettingsView {
         let mut __this = Self::__xlate_placeholder();
         __this.settings = settings(guild_id);
         __this.__base = AssistFeatureView::new(&(cog), guild_id);
-        __this.clone().add_item(AssistToggleButton::new("enabled".to_string(), "ロール復元".to_string(), { let _ = (()); serde_json::Value::Null }, 2, (), serde_json::to_value(&(false)).unwrap(), ()).into_item());
-        __this.clone().add_item(AssistToggleButton::new("ignore_bots".to_string(), "BOTを除外".to_string(), { let _ = (()); serde_json::Value::Null }, 2, (), serde_json::to_value(&(false)).unwrap(), ()).into_item());
+        __this.clone().add_item(AssistToggleButton::new("enabled".to_string(), "ロール復元".to_string(), { None }, 2, { let _ = (()); serde_json::Value::Null }, false, { let _ = (()); serde_json::Value::Null }).into_item());
+        __this.clone().add_item(AssistToggleButton::new("ignore_bots".to_string(), "BOTを除外".to_string(), { None }, 2, { let _ = (()); serde_json::Value::Null }, false, { let _ = (()); serde_json::Value::Null }).into_item());
         __this
     }
     pub fn add_item(&self, __item: crate::core::support::server_assist::ui::__XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }

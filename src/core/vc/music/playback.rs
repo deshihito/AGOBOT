@@ -1315,7 +1315,7 @@ impl PlaybackMixin {
         let mut desc = format!("{}{}", format!("{}{}", "このサーバー内で再生可能な音声ID（`/vc` の音楽操作パネルから再生できます）\n", ("─").repeat(((20)).max(0) as usize)), "\n");
         desc.push_str(&if !(lines).is_empty() { lines.join("\n") } else { "音声ファイルは見つかりませんでした。".to_string() });
         embed.description = Some(__xlate_slice_str(&desc, None, Some(4000 as i64), None));
-        (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_embed_v2(Some(embed)), (), false, false, false, ())).await;
+        (r.send({ let _ = (()); &serde_json::Value::Null }, (), as_embed_v2(Some(embed)), { None }, false, false, false, { None })).await;
     }
 }
 

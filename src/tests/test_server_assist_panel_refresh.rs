@@ -4887,10 +4887,10 @@ impl FakeGuild {
         __this.name = "test".to_string();
         __this.member_count = 10;
         __this.premium_subscription_count = 2;
-        __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, ((false) as i64), false))).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("moderate_members".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]);
-        __this.normal = FakeRole::new(10, "normal".to_string(), 10, ((false) as i64), false);
-        __this.reaction = FakeRole::new(50, "reaction".to_string(), 10, ((false) as i64), false);
-        __this.default_role = FakeRole::new(1, "everyone".to_string(), 10, ((false) as i64), true);
+        __this.me = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, false, false))).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("moderate_members".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]);
+        __this.normal = FakeRole::new(10, "normal".to_string(), 10, false, false);
+        __this.reaction = FakeRole::new(50, "reaction".to_string(), 10, false, false);
+        __this.default_role = FakeRole::new(1, "everyone".to_string(), 10, false, true);
         __this.roles = Some(serde_json::to_value(&(vec![__this.default_role, __this.normal, __this.reaction])).unwrap());
         __this.text = FakeChannel::new(100, "text", __this);
         __this.voice = FakeChannel::new(30, "voice", __this);
@@ -4971,14 +4971,14 @@ impl AssistPanelRefreshRegressionTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         self.guild = FakeGuild::new();
         self.cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
     }
     pub fn interaction(&mut self) -> __XlateNamespace {
-        __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(self.guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, ((false) as i64), false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())])
+        __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(self.guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())])
     }
     pub async fn invoke_toggle<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `invoke_toggle` has unannotated parameter `feature`")

@@ -875,6 +875,9 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    __xlate_value_str(v)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3449,7 +3452,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                         let __h_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().warning(&format!("レベル報酬を付与できませんでした: guild={} member={} level={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), level));
+                            __data_logger().warning(&format!("レベル報酬を付与できませんでした: guild={} member={} level={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), __str_of(&(member.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), level));
                             None
                         }));
                         match __h_res_18 {

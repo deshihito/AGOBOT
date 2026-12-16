@@ -4378,7 +4378,7 @@ impl FakeGuild {
 // UNIMPLEMENTED: function `make_world` has unannotated parameter(s): guild_id (tests/test_voice_session.py:158:0)
 
 pub fn make_bot() -> (__XlateNamespace, crate::core::vc::voice_session::VoiceSessionManager) {
-    let mut bot = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(BOT_ID)).unwrap())]))).unwrap()), ("listeners".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())]);
+    let mut bot = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(BOT_ID)).unwrap())]))).unwrap()), ("listeners".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
     bot.set_attr("add_listener", serde_json::Value::Null);
     bot.set_attr("loop", { let _ = (todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null });
     let mut manager = crate::core::vc::voice_session::get_manager(bot);
@@ -4561,7 +4561,7 @@ impl ManagerTest {
     pub async fn test_same_feature_reuses_connection_and_moves(&mut self) {
         let mut w = self.w;
         let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "music", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        let mut other = FakeVoiceChannel::new((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), serde_json::to_value(&(999)).unwrap(), serde_json::to_value(&(vec![(w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null)])).unwrap());
+        let mut other = FakeVoiceChannel::new((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), serde_json::to_value(&(999)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![(w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null)]))).unwrap());
         let mut again = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), other, "music", (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -4601,7 +4601,7 @@ impl ManagerTest {
     pub async fn test_shared_features_refuse_to_move_the_common_voice_client(&mut self) {
         let mut w = self.w;
         let mut vc = (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), (w).as_ref().and_then(|__v| __v.get("voice")).cloned().unwrap_or(serde_json::Value::Null), "global", (w).as_ref().and_then(|__v| __v.get("alice")).cloned().unwrap_or(serde_json::Value::Null))).await;
-        let mut other = FakeVoiceChannel::new((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), serde_json::to_value(&(999)).unwrap(), serde_json::to_value(&(vec![(w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null)])).unwrap());
+        let mut other = FakeVoiceChannel::new((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), serde_json::to_value(&(999)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(vec![(w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null)]))).unwrap());
         let __ut_res_9 = __xlate_catch_future(async {
             (self.manager.acquire((w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null), other, "music", (w).as_ref().and_then(|__v| __v.get("bob")).cloned().unwrap_or(serde_json::Value::Null))).await;
         }).await;

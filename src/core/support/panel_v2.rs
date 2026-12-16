@@ -3260,10 +3260,10 @@ impl PanelLayoutView {
         if source_embed.is_none() {
             source_embed = __XlateEmbed::new(None, None, None, None, None);
         }
-        let mut items: Vec<__XlateUiItem> = vec![__XlateTextDisplay::new(embed_text(source_embed), None)];
+        let mut items: Vec<__XlateUiItem> = vec![(__XlateTextDisplay::new(embed_text(source_embed), None)).into_item()];
         let mut gallery = embed_media_gallery(source_embed);
         if gallery.is_some() {
-            items.push(gallery.clone().unwrap().clone());
+            items.push((gallery.clone().unwrap().clone()).into_item());
         }
         items.extend(rows.iter().cloned().map(|row| __XlateActionRow::new(row.clone(), None)));
         let mut container = todo!("UNIMPLEMENTED: discord.ui.Container argument types are not provable");
@@ -3294,10 +3294,10 @@ impl EmbedLayoutView {
         let __base: __XlateView = __XlateView::new_layout(Some(180.0f64));
         let mut __this = Self { __base };
         __this.__base = { let __ui_5 = None; __XlateView::new_layout(__ui_5) };
-        let mut items: Vec<__XlateUiItem> = vec![__XlateTextDisplay::new(embed_text(embed), None)];
+        let mut items: Vec<__XlateUiItem> = vec![(__XlateTextDisplay::new(embed_text(embed), None)).into_item()];
         let mut gallery = embed_media_gallery(embed);
         if gallery.is_some() {
-            items.push(gallery.clone().unwrap().clone());
+            items.push((gallery.clone().unwrap().clone()).into_item());
         }
         __this.clone().add_item(todo!("UNIMPLEMENTED: discord.ui.Container argument types are not provable"));
         __this

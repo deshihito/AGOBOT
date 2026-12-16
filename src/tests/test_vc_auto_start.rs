@@ -4887,7 +4887,7 @@ impl SettingsTest {
     }
     pub async fn test_save_and_load_roundtrip(&mut self) {
         let mut store = make_store();
-        (store.update(42, VC_AUTO_START_SECTION, false, (serde_json::Value::Object(vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap()), (("global_room").to_string(), serde_json::to_value(&("room1")).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(42, VC_AUTO_START_SECTION, false, HashMap::from([("tts".to_string(), serde_json::to_value(&(true)).unwrap()), ("global_room".to_string(), serde_json::Value::String(("room1").to_string()))]))).await;
         let mut settings = get_vc_auto_start_settings(store, 42);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("tts").to_string())), self.__base.long_message, None);
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("transcribe").to_string())), self.__base.long_message, None);
@@ -4895,7 +4895,7 @@ impl SettingsTest {
     }
     pub async fn test_non_bool_values_fall_back_to_off(&mut self) {
         let mut store = make_store();
-        (store.update(42, VC_AUTO_START_SECTION, false, (serde_json::Value::Object(vec![(("tts").to_string(), serde_json::to_value(&("yes")).unwrap()), (("global_room").to_string(), serde_json::to_value(&("  ")).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(42, VC_AUTO_START_SECTION, false, HashMap::from([("tts".to_string(), serde_json::Value::String(("yes").to_string())), ("global_room".to_string(), serde_json::Value::String(("  ").to_string()))]))).await;
         let mut settings = get_vc_auto_start_settings(store, 42);
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("tts").to_string())), self.__base.long_message, None);
         { let __v = __xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("global_room").to_string())); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
@@ -5004,7 +5004,7 @@ impl FakeVoiceChannel {
 pub fn _view_text(view: &Value) -> String {
     let mut out = vec![];
     // UNIMPLEMENTED: function `walk` has unannotated parameter(s): item (tests/test_vc_auto_start.py:131:4)
-    for top in { let __v = (view.get("children").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+    for top in { let __v = (view.get("children").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         walk(top);
     }
     out.join("\n")
@@ -5412,10 +5412,10 @@ impl AcquireHookTest {
         guild.vc_channel.connect = connect;
         let mut manager = VoiceSessionManager::new(__XlateNamespace::new(vec![]), 180, 5.0, 0);
         manager.fresh_session_hook = hook;
-        (manager.acquire(guild, guild.vc_channel, "music".to_string(), human, (), guild.text_channel, false, 30.0, (if (false) { 1.0 } else { 0.0 }), true)).await;
+        (manager.acquire(guild, guild.vc_channel, "music".to_string(), human, { None }, guild.text_channel, false, 30.0, false, true)).await;
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        (manager.acquire(guild, guild.vc_channel, "tts".to_string(), human, (), guild.text_channel, false, 30.0, (if (false) { 1.0 } else { 0.0 }), true)).await;
+        (manager.acquire(guild, guild.vc_channel, "tts".to_string(), human, { None }, guild.text_channel, false, 30.0, false, true)).await;
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }

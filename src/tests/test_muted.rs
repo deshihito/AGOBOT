@@ -4766,7 +4766,7 @@ impl Base {
         self.path = std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned();
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         self.guild = FakeGuild::new(1);
-        self.bot = FakeBot::new(serde_json::to_value(&(vec![serde_json::to_value(&(self.guild)).unwrap()])).unwrap(), true);
+        self.bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(self.guild)).unwrap()]))).unwrap(), true);
         self.cogs = Vec::<serde_json::Value>::new();
     }
     pub async fn asyncTearDown(&mut self) {
@@ -4775,7 +4775,7 @@ impl Base {
         }
     }
     pub fn store(&mut self, client: String) -> crate::core::support::storage::KVStore {
-        KVStore::new("muted".to_string(), if client.as_str() == "db" { serde_json::to_value(&(self.db)).unwrap() } else { serde_json::to_value(&(client)).unwrap() }, serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))
+        KVStore::new("muted".to_string(), if client.as_str() == "db" { serde_json::to_value(&(self.db)).unwrap() } else { serde_json::to_value(&(client)).unwrap() }, Some(self.path), 10.0, 5.0, 60.0, false)
     }
     pub fn cog(&mut self, bot: Option<FakeBot>, client: String) -> crate::core::support::muted::cog::Muted {
         let mut cog = crate::core::support::muted::cog::Muted::new({ let __v = (bot).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { self.bot } }, Some(self.store(client)));
@@ -4854,7 +4854,7 @@ impl LoopTest {
         __errs
     }
     pub async fn test_mute_added_during_unmute_does_not_crash(&mut self) {
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         let (mut a, mut b) = (self.guild.member(10), self.guild.member(11));
         cog.mute_tasks.insert((1, 10), ((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
         cog.mute_tasks.insert((1, 11), ((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
@@ -4869,7 +4869,7 @@ impl LoopTest {
         __xlate_assert_not_in({ let __pyo_25 = &((self.guild.role)); __XlatePyVal::Object(format!("{:?}", __pyo_25), "SimpleNamespace".to_string(), __pyo_25.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }, __XlatePyVal::List((b.roles).iter().map(|__pyv_27| __xlate_py_from_json((__pyv_27))).collect()), self.__base.long_message, None);
     }
     pub async fn test_one_failure_does_not_stop_others(&mut self) {
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         let (mut a, mut _b) = (self.guild.member(10), self.guild.member(11));
         a.remove_roles = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); __mock };
         cog.mute_tasks.insert((1, 10), ((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
@@ -4879,7 +4879,7 @@ impl LoopTest {
         __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_32, __pyv_33)| ({ let __pyt_34 = (__pyk_32); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_34.0)) as i128), __XlatePyVal::Int((*(&__pyt_34.1)) as i128)]) }, { let __pyo_35 = (__pyv_33); __XlatePyVal::Object(format!("{:?}", __pyo_35), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_35.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_35.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_35.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_35.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_35.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_35.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_35.microsecond as i128)), ("tzinfo".to_string(), match __pyo_35.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
     }
     pub async fn test_http_error_retries_later(&mut self) {
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         let mut a = self.guild.member(10);
         a.remove_roles = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("HTTPException", __xlate_py_repr(&__XlatePyVal::Tuple(vec![{ let __pyo_37 = &((__XlateNamespace::new(vec![("status".to_string(), serde_json::to_value(&(500)).unwrap()), ("reason".to_string(), serde_json::to_value(&("x")).unwrap())]))); __XlatePyVal::Object(format!("{:?}", __pyo_37), "SimpleNamespace".to_string(), __pyo_37.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }, __XlatePyVal::Str(("x").to_string())]))); __mock };
         cog.mute_tasks.insert((1, 10), ((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
@@ -4892,19 +4892,19 @@ impl LoopTest {
         __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_48, __pyv_49)| ({ let __pyt_50 = (__pyk_48); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_50.0)) as i128), __XlatePyVal::Int((*(&__pyt_50.1)) as i128)]) }, { let __pyo_51 = (__pyv_49); __XlatePyVal::Object(format!("{:?}", __pyo_51), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_51.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_51.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_51.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_51.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_51.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_51.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_51.microsecond as i128)), ("tzinfo".to_string(), match __pyo_51.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
     }
     pub async fn test_loop_body_never_raises(&mut self) {
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_muted.py:137:8)
     }
     pub async fn test_not_expired_kept_and_left_member_dropped(&mut self) {
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         cog.mute_tasks.insert((1, 10), ((__data_NOW() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
         cog.mute_tasks.insert((1, 12), ((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
         __xlate_assert_eq(__XlatePyVal::List(((cog.unmute_expired(Some(__data_NOW()))).await).iter().map(|__pyv_54| { let __pyt_55 = (__pyv_54); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_55.0)) as i128), __XlatePyVal::Int((*(&__pyt_55.1)) as i128)]) }).collect()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((12)) as i128)])]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_list_of(__XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_64, __pyv_65)| ({ let __pyt_66 = (__pyk_64); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_66.0)) as i128), __XlatePyVal::Int((*(&__pyt_66.1)) as i128)]) }, { let __pyo_67 = (__pyv_65); __XlatePyVal::Object(format!("{:?}", __pyo_67), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_67.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_67.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_67.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_67.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_67.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_67.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_67.microsecond as i128)), ("tzinfo".to_string(), match __pyo_67.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect())), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)])]), self.__base.long_message, None);
     }
     pub async fn test_unknown_guild_kept_until_ready(&mut self) {
-        let mut bot = FakeBot::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap(), false);
-        let mut cog = self.cog(bot, "db".to_string());
+        let mut bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), false);
+        let mut cog = self.cog(Some(bot), "db".to_string());
         cog.mute_tasks.insert((5, 10), ((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
         __xlate_assert_eq(__XlatePyVal::List(((cog.unmute_expired(Some(__data_NOW()))).await).iter().map(|__pyv_70| { let __pyt_71 = (__pyv_70); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_71.0)) as i128), __XlatePyVal::Int((*(&__pyt_71.1)) as i128)]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         bot.ready = true;
@@ -4916,7 +4916,7 @@ impl LoopTest {
         self.path = std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned();
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         self.guild = FakeGuild::new(1);
-        self.bot = FakeBot::new(serde_json::to_value(&(vec![serde_json::to_value(&(self.guild)).unwrap()])).unwrap(), true);
+        self.bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(self.guild)).unwrap()]))).unwrap(), true);
         self.cogs = Vec::<serde_json::Value>::new();
     }
     pub async fn asyncTearDown(&mut self) {
@@ -4925,7 +4925,7 @@ impl LoopTest {
         }
     }
     pub fn store(&mut self, client: String) -> crate::core::support::storage::KVStore {
-        KVStore::new("muted".to_string(), if client.as_str() == "db" { serde_json::to_value(&(self.db)).unwrap() } else { serde_json::to_value(&(client)).unwrap() }, serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))
+        KVStore::new("muted".to_string(), if client.as_str() == "db" { serde_json::to_value(&(self.db)).unwrap() } else { serde_json::to_value(&(client)).unwrap() }, Some(self.path), 10.0, 5.0, 60.0, false)
     }
     pub fn cog(&mut self, bot: Option<FakeBot>, client: String) -> crate::core::support::muted::cog::Muted {
         let mut cog = crate::core::support::muted::cog::Muted::new({ let __v = (bot).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { self.bot } }, Some(self.store(client)));
@@ -5019,14 +5019,14 @@ impl PersistenceTest {
         target
     }
     pub async fn test_saved_to_supabase_and_survive_restart(&mut self) {
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         let mut target = (self.mute_via_command(cog, 10, 5)).await;
         (cog.muted_setting(self.interaction(()), { None }, (), Some(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(555)).unwrap()), ("mention".to_string(), serde_json::to_value(&("@mod")).unwrap())])), ())).await;
         let mut saved = self.db.value("muted".to_string(), "1".to_string());
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         std::fs::remove_file(&self.path).unwrap();
-        let mut restarted = self.cog((), "db".to_string());
+        let mut restarted = self.cog({ None }, "db".to_string());
         __xlate_assert_eq(__XlatePyVal::Dict((restarted.mute_tasks).iter().map(|(__pyk_80, __pyv_81)| ({ let __pyt_82 = (__pyk_80); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_82.0)) as i128), __XlatePyVal::Int((*(&__pyt_82.1)) as i128)]) }, { let __pyo_83 = (__pyv_81); __XlatePyVal::Object(format!("{:?}", __pyo_83), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_83.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_83.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_83.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_83.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_83.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_83.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_83.microsecond as i128)), ("tzinfo".to_string(), match __pyo_83.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
         (restarted.load_remote()).await;
         __xlate_assert_eq(__XlatePyVal::Dict((restarted.admin_roles).iter().map(|(__pyk_86, __pyv_87)| (__XlatePyVal::Int((*(__pyk_86)) as i128), __XlatePyVal::Int((*(__pyv_87)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((555)) as i128))]), self.__base.long_message, None);
@@ -5038,7 +5038,7 @@ impl PersistenceTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_last_entry_removed_deletes_row(&mut self) {
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         (self.mute_via_command(cog, 10, 5)).await;
         let mut expire = (cog.mute_tasks).get(&(1, 10)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (1, 10)))).clone();
         (cog.unmute_expired(Some(((expire ) + (__XlateTimedelta::from_parts(0, 1, 0, 0, 0, 0, 0)))))).await;
@@ -5048,14 +5048,14 @@ impl PersistenceTest {
         let mut member = self.guild.member(10);
         (self.store("db".to_string()).set("1".to_string(), &(serde_json::Value::Object(vec![(("mutes").to_string(), (serde_json::Value::Object(vec![(("10").to_string(), serde_json::to_value(&(((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 3, 0))).isoformat())).unwrap())].into_iter().collect())).clone())].into_iter().collect())), true)).await;
         std::fs::remove_file(&self.path).unwrap();
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         (cog.load_remote()).await;
         __xlate_assert_eq(__XlatePyVal::List(((cog.unmute_expired(Some(__data_NOW()))).await).iter().map(|__pyv_104| { let __pyt_105 = (__pyv_104); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_105.0)) as i128), __XlatePyVal::Int((*(&__pyt_105.1)) as i128)]) }).collect()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)])]), self.__base.long_message, None);
         __xlate_assert_not_in({ let __pyo_107 = &((self.guild.role)); __XlatePyVal::Object(format!("{:?}", __pyo_107), "SimpleNamespace".to_string(), __pyo_107.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }, __XlatePyVal::List((member.roles).iter().map(|__pyv_109| __xlate_py_from_json((__pyv_109))).collect()), self.__base.long_message, None);
     }
     pub async fn test_missing_table_falls_back_to_local_file(&mut self) {
         self.db.error = missing_table_error();
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
         let __ut_res_110 = __xlate_catch_future(async {
             (self.mute_via_command(cog, 10, 5)).await;
@@ -5064,19 +5064,19 @@ impl PersistenceTest {
         let __ut_records_111 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(__ut_res_110, __ut_records_111, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
         __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((cog.mute_tasks).iter().map(|(__pyk_116, __pyv_117)| ({ let __pyt_118 = (__pyk_116); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_118.0)) as i128), __XlatePyVal::Int((*(&__pyt_118.1)) as i128)]) }, { let __pyo_119 = (__pyv_117); __XlatePyVal::Object(format!("{:?}", __pyo_119), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_119.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_119.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_119.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_119.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_119.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_119.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_119.microsecond as i128)), ("tzinfo".to_string(), match __pyo_119.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
-        let mut restarted = self.cog((), "db".to_string());
+        let mut restarted = self.cog({ None }, "db".to_string());
         __xlate_assert_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Dict((restarted.mute_tasks).iter().map(|(__pyk_124, __pyv_125)| ({ let __pyt_126 = (__pyk_124); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_126.0)) as i128), __XlatePyVal::Int((*(&__pyt_126.1)) as i128)]) }, { let __pyo_127 = (__pyv_125); __XlatePyVal::Object(format!("{:?}", __pyo_127), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_127.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_127.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_127.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_127.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_127.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_127.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_127.microsecond as i128)), ("tzinfo".to_string(), match __pyo_127.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) })).collect()), self.__base.long_message, None);
     }
     pub async fn test_local_only_data_pushed_to_supabase(&mut self) {
         (self.store(()).set("1".to_string(), &(serde_json::Value::Object(vec![(("admin_role_id").to_string(), serde_json::to_value(&(7)).unwrap())].into_iter().collect())), true)).await;
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         (cog.load_remote()).await;
         __xlate_assert_eq(__XlatePyVal::Dict((cog.admin_roles).iter().map(|(__pyk_130, __pyv_131)| (__XlatePyVal::Int((*(__pyk_130)) as i128), __XlatePyVal::Int((*(__pyv_131)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((7)) as i128))]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_broken_data_is_skipped(&mut self) {
         (self.store("db".to_string()).set("1".to_string(), &(serde_json::Value::Object(vec![(("mutes").to_string(), (serde_json::Value::Object(vec![(("10").to_string(), serde_json::to_value(&("not-a-date")).unwrap()), (("11").to_string(), serde_json::to_value(&(__data_NOW().isoformat())).unwrap())].into_iter().collect())).clone()), (("admin_role_id").to_string(), serde_json::to_value(&("x")).unwrap())].into_iter().collect())), true)).await;
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         __xlate_log_capture_begin(Some("cogs.muted".to_string()), 30i64);
         let __ut_res_132 = __xlate_catch_future(async {
             (cog.load_remote()).await;
@@ -5087,7 +5087,7 @@ impl PersistenceTest {
         __xlate_assert_eq(__XlatePyVal::Dict((cog.admin_roles).iter().map(|(__pyk_148, __pyv_149)| (__XlatePyVal::Int((*(__pyk_148)) as i128), __XlatePyVal::Int((*(__pyv_149)) as i128))).collect()), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
     pub async fn test_load_remote_runs_in_before_loop(&mut self) {
-        let mut cog = self.cog((), "db".to_string());
+        let mut cog = self.cog({ None }, "db".to_string());
         cog.bot.wait_until_ready = __XlateMock::new("AsyncMock");
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_muted.py:237:8)
         load.assert_awaited_once();
@@ -5098,7 +5098,7 @@ impl PersistenceTest {
         self.path = std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned();
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         self.guild = FakeGuild::new(1);
-        self.bot = FakeBot::new(serde_json::to_value(&(vec![serde_json::to_value(&(self.guild)).unwrap()])).unwrap(), true);
+        self.bot = FakeBot::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(self.guild)).unwrap()]))).unwrap(), true);
         self.cogs = Vec::<serde_json::Value>::new();
     }
     pub async fn asyncTearDown(&mut self) {
@@ -5107,7 +5107,7 @@ impl PersistenceTest {
         }
     }
     pub fn store(&mut self, client: String) -> crate::core::support::storage::KVStore {
-        KVStore::new("muted".to_string(), if client.as_str() == "db" { serde_json::to_value(&(self.db)).unwrap() } else { serde_json::to_value(&(client)).unwrap() }, serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))
+        KVStore::new("muted".to_string(), if client.as_str() == "db" { serde_json::to_value(&(self.db)).unwrap() } else { serde_json::to_value(&(client)).unwrap() }, Some(self.path), 10.0, 5.0, 60.0, false)
     }
     pub fn cog(&mut self, bot: Option<FakeBot>, client: String) -> crate::core::support::muted::cog::Muted {
         let mut cog = crate::core::support::muted::cog::Muted::new({ let __v = (bot).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { self.bot } }, Some(self.store(client)));

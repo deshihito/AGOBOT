@@ -4314,7 +4314,7 @@ impl LocalizationTransportTest {
     }
     pub fn test_localize_nested_components_v2_panel(&mut self) {
         let mut button = { let __ui_7 = Some("設定を保存".to_string()); __XlateButton::new(2i64, __ui_7, false, None, None, None, None, None, None) };
-        let mut nested_panel = __XlateNamespace::new(vec![("children".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("children".to_string(), serde_json::to_value(&(vec![button])).unwrap())]))).unwrap()])).unwrap())]);
+        let mut nested_panel = __XlateNamespace::new(vec![("children".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(__XlateNamespace::new(vec![("children".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![button]))).unwrap())]))).unwrap()]))).unwrap())]);
         let mut sender = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(77)).unwrap())]))).unwrap())]);
         let mut store = __XlateNamespace::new(vec![("get".to_string(), serde_json::Value::Null)]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_localization_transport.py:85:8)

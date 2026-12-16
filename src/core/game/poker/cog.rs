@@ -2579,19 +2579,19 @@ pub fn evaluate(hand: &Value) -> (Value, String) {
     let mut unique = { let mut __v = vals.iter().cloned().collect::<std::collections::HashSet<_>>().iter().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
     let mut straight_high = if (((unique).len() as i64) == 5 && __xlate_index(&(unique), -1 as i64) - __xlate_index(&(unique), 0 as i64) == 4) { __xlate_index(&(unique), -1 as i64) } else { if unique == vec![2, 3, 4, 5, 14] { 5 } else { 0 } };
     if ({ let __v = (flush).clone(); if __v { straight_high } else { ((__v) as i64) } } != 0) {
-        return ((serde_json::to_value(&(8)).unwrap(), serde_json::to_value(&(straight_high)).unwrap()), "ストレートフラッシュ".to_string());
+        return (serde_json::Value::Array(vec![serde_json::to_value(&(8)).unwrap(), serde_json::to_value(&(straight_high)).unwrap()]), "ストレートフラッシュ".to_string());
     }
     if (__xlate_index(&(groups), 0 as i64)).0 == 4 {
-        return ((serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap(), serde_json::to_value(&((__xlate_index(&(groups), 1 as i64)).1)).unwrap()), "フォーカード".to_string());
+        return (serde_json::Value::Array(vec![serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap(), serde_json::to_value(&((__xlate_index(&(groups), 1 as i64)).1)).unwrap()]), "フォーカード".to_string());
     }
     if groups.iter().map(|x| ((*x)).0).collect::<Vec<_>>() == vec![3, 2] {
-        return ((serde_json::to_value(&(6)).unwrap(), serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap(), serde_json::to_value(&((__xlate_index(&(groups), 1 as i64)).1)).unwrap()), "フルハウス".to_string());
+        return (serde_json::Value::Array(vec![serde_json::to_value(&(6)).unwrap(), serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap(), serde_json::to_value(&((__xlate_index(&(groups), 1 as i64)).1)).unwrap()]), "フルハウス".to_string());
     }
     if flush {
         return ({ let mut __star_0: Vec<serde_json::Value> = Vec::new(); __star_0.push(serde_json::to_value(&(5)).unwrap()); __star_0.extend(vals.iter().cloned().map(|__se| serde_json::to_value(&(__se)).unwrap())); __star_0 }, "フラッシュ".to_string());
     }
     if (straight_high != 0) {
-        return ((serde_json::to_value(&(4)).unwrap(), serde_json::to_value(&(straight_high)).unwrap()), "ストレート".to_string());
+        return (serde_json::Value::Array(vec![serde_json::to_value(&(4)).unwrap(), serde_json::to_value(&(straight_high)).unwrap()]), "ストレート".to_string());
     }
     if (__xlate_index(&(groups), 0 as i64)).0 == 3 {
         return ({ let mut __star_1: Vec<serde_json::Value> = Vec::new(); __star_1.push(serde_json::to_value(&(3)).unwrap()); __star_1.push(serde_json::to_value(&((__xlate_index(&(groups), 0 as i64)).1)).unwrap()); __star_1.extend({ let mut __v = vals.iter().cloned().filter(|v| v != (__xlate_index(&(groups), 0 as i64)).1).map(|v| v).clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().map(|__se| serde_json::to_value(&(__se)).unwrap())); __star_1 }, "スリーカード".to_string());
@@ -2942,7 +2942,7 @@ impl Poker {
         }
         let mut result = (wallet._change_balance(__str_of(&uid), amount)).await;
         if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
-            __data_logger().critical(&format!("poker: 精算に失敗しました。台帳に残し再起動時に返金します user={} amount={}", uid, amount));
+            __data_logger().critical(&format!("poker: 精算に失敗しました。台帳に残し再起動時に返金します user={} amount={}", __str_of(&(uid)), __str_of(&(amount))));
             return false;
         }
         (self._record_history(POKER_HOUSE_ID, __str_of(&uid), amount, "poker_cashout")).await;

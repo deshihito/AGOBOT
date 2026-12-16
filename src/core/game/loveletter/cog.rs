@@ -2343,10 +2343,10 @@ impl LoveLetter {
         session["pending_play"] = serde_json::to_value(&(())).unwrap();
         let mut body = format!("{}{}", public_state_text(game, &(members)), format!("\n\n{} さんの番です。", __str_of(&(members).get(((actor)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))));
         (crate::core::game::hub::game_panels::replace(channel, "party".to_string(), Vec::<serde_json::Value>::new(), HashMap::from([("view".to_string(), TurnPanel::new(self, session, body))]))).await;
-        let mut prefix = "";
+        let mut prefix = ("").to_string();
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (guess, rank, target) escape into enclosing scope (core/game/loveletter/cog.py:252:8)
         let mut event = game.play(rank, target, guess);
-        (self._announce(&(session), &(event), prefix.to_string())).await;
+        (self._announce(&(session), &(event), prefix)).await;
     }
     pub fn _auto_play(&self, game: crate::core::game::loveletter::loveletter::LoveLetterGame) -> (Value, Option<Value>, Option<i64>) {
         let mut legal = game.legal_cards();

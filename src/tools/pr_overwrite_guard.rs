@@ -4703,24 +4703,24 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
     let mut out = git(vec!["blame".to_string(), "--porcelain".to_string(), rev, "--".to_string(), path]);
     let mut result: HashMap<i64, (String, String, i64)> = HashMap::new();
     let mut info_by_sha: HashMap<String, Vec<Value>> = HashMap::new();
-    let mut sha = "";
+    let mut sha = ("").to_string();
     let mut lineno = 0;
     for line in __xlate_splitlines(&out) {
         if (__XlatePattern::new(&"^[0-9a-f]{40} \\d+ \\d+").match_(&line)).as_ref().is_some_and(|__x| true) {
             let mut parts = line.split_whitespace().map(|__s| __s.to_string()).collect::<Vec<String>>();
             sha = __xlate_index(&(parts), 0 as i64);
             lineno = __xlate_parse_int(&__xlate_index(&(parts), 2 as i64));
-            info_by_sha.entry(sha.to_string()).or_insert(vec![serde_json::Value::String(("").to_string()), serde_json::to_value(&(0)).unwrap()]).clone();
+            info_by_sha.entry(sha).or_insert(vec![serde_json::Value::String(("").to_string()), serde_json::to_value(&(0)).unwrap()]).clone();
         } else if (line.starts_with(&"author ") && !(line.starts_with(&"author-"))) {
-            (info_by_sha).get(sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[0 as usize] = serde_json::to_value(&(__xlate_slice_str(&line, Some((("author ").chars().count() as i64) as i64), None, None))).unwrap();
+            (info_by_sha).get(&sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[0 as usize] = serde_json::to_value(&(__xlate_slice_str(&line, Some((("author ").chars().count() as i64) as i64), None, None))).unwrap();
         } else if line.starts_with(&"author-mail ") {
             let mut mail = __xlate_slice_str(&line, Some((("author-mail ").chars().count() as i64) as i64), None, None);
-            (info_by_sha).get(sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[0 as usize] = serde_json::to_value(&(format!("{} {}", __str_of(&__xlate_index(&((info_by_sha).get(sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()), 0 as i64)), mail).trim().to_string())).unwrap();
+            (info_by_sha).get(&sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[0 as usize] = serde_json::to_value(&(format!("{} {}", __str_of(&__xlate_index(&((info_by_sha).get(&sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()), 0 as i64)), mail).trim().to_string())).unwrap();
         } else if line.starts_with(&"author-time ") {
-            (info_by_sha).get(sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[1 as usize] = serde_json::to_value(&(__xlate_parse_int(&__xlate_slice_str(&line, Some((("author-time ").chars().count() as i64) as i64), None, None)))).unwrap();
+            (info_by_sha).get(&sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[1 as usize] = serde_json::to_value(&(__xlate_parse_int(&__xlate_slice_str(&line, Some((("author-time ").chars().count() as i64) as i64), None, None)))).unwrap();
         } else if line.starts_with(&"\t") {
-            let (mut author, mut author_time) = { let __seq = &(info_by_sha.get(sha).cloned().unwrap_or(vec![serde_json::Value::String(("").to_string()), serde_json::to_value(&(0)).unwrap()])); (__seq[0].clone(), __seq[1].clone()) };
-            result.insert(lineno, (sha.to_string(), author.lower(), author_time));
+            let (mut author, mut author_time) = { let __seq = &(info_by_sha.get(&sha).cloned().unwrap_or(vec![serde_json::Value::String(("").to_string()), serde_json::to_value(&(0)).unwrap()])); (__seq[0].clone(), __seq[1].clone()) };
+            result.insert(lineno, (sha, author.lower(), (author_time).as_i64().unwrap()));
         }
     }
     result

@@ -7183,7 +7183,7 @@ impl ShowPanelCategoryTest {
         MoneyPanelCog::new(bot, |uid| 100, crate::core::general::money_panel::starter::StarterStore::new(std::path::PathBuf::from(tmp).join("starter.json"), 20, 60.0), crate::core::general::money_panel::daily_bonus::DailyBonusStore::new(Some(std::path::PathBuf::from(tmp).join("daily.json"))), ())
     }
     pub fn _interaction(&mut self) -> __XlateNamespace {
-        let mut response = __XlateNamespace::new(vec![("sent".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("deferred".to_string(), serde_json::to_value(&(false)).unwrap())]);
+        let mut response = __XlateNamespace::new(vec![("sent".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("deferred".to_string(), serde_json::to_value(&(false)).unwrap())]);
         async fn send_message(args: Vec<Value>, kwargs: HashMap<String, Value>) {
             response.get_attr("sent").push((args, kwargs));
         }

@@ -1553,7 +1553,7 @@ pub fn build_snapshot(exp_rows: Vec<Value>, coin_rows: Vec<Value>, names: HashMa
         let mut legacy_bump = (fast_by_service).get("bump").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bump"))).clone();
         let mut legacy_up = (fast_by_service).get("up").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "up"))).clone();
     } else {
-        rta = serde_json::Value::Object(vec![(("fast").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("slow").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect());
+        rta = serde_json::Value::Object(vec![(("fast").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("slow").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect());
         let mut legacy_bump = bump_rows;
         let mut legacy_up = up_rows;
     }
@@ -1615,7 +1615,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
                             if __xlate_exc_matches(&__exc, "Exception") {
                                 let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                     __data_logger().warning(&format!("公開ランキング: {} RTA ({}) の取得に失敗しました（空で続行します）", event_type, key));
-                                    boards.insert(key, { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() });
+                                    boards.insert(key, Vec::<serde_json::Value>::new());
                                     None
                                 }));
                                 match __h_res_7 {

@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 848,
-  "full": 764,
-  "partial": 61,
+  "full": 762,
+  "partial": 63,
   "unsupported": [
     {
       "src": "tests/test_vc_auto_start.py:41:4",
@@ -199,6 +199,18 @@
       "node": "Function",
       "rule": "return-type-inference",
       "reason": "return type of `make_store` inferred as `GuildSettings`"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": ":0:0",
+      "node": "DictLit",
+      "rule": "py-dict",
+      "reason": "dict literal lowered to HashMap"
     },
     {
       "src": "tests/test_vc_auto_start.py:79:4",

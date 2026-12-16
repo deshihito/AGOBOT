@@ -4808,7 +4808,7 @@ impl ZetaModokiDeepAITests {
     pub async fn test_empty_model_reply_does_not_add_an_invalid_turn(&mut self) {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(123, (crate::core::game::zeta::common::__data_PRESETS()).get("alice").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice"))).clone());
-        cog.chat_histories.insert(123, { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() });
+        cog.chat_histories.insert(123, Vec::<serde_json::Value>::new());
         async fn empty_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) -> String {
             "".to_string()
         }
@@ -4820,7 +4820,7 @@ impl ZetaModokiDeepAITests {
     pub async fn test_error_is_available_for_the_original_user_to_retry(&mut self) {
         let mut cog = ZetaModoki::new(());
         cog.active_personas.insert(123, (crate::core::game::zeta::common::__data_PRESETS()).get("alice").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "alice"))).clone());
-        cog.chat_histories.insert(123, { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() });
+        cog.chat_histories.insert(123, Vec::<serde_json::Value>::new());
         async fn failing_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) {
             __xlate_raise("RuntimeError", format!("{}", "temporary error"));
         }

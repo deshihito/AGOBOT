@@ -4985,7 +4985,7 @@ impl AutoModSettingsTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
     }
@@ -5017,28 +5017,28 @@ impl AutoModSettingsTest {
     }
     pub async fn test_disabled_does_nothing(&mut self) {
         let mut guild = FakeGuild::new();
-        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "discord.gg/abcd".to_string(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Null);
+        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "discord.gg/abcd".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null);
         (crate::core::support::server_assist::features::automod::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (message.delete).assert_not_awaited();
     }
     pub async fn test_admin_is_exempt(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::automod::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("block_invites".to_string(), serde_json::to_value(&(true)).unwrap())]))).await;
         let mut guild = FakeGuild::new();
-        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "discord.gg/abcd".to_string(), serde_json::to_value(&(())).unwrap(), serde_json::to_value(&(FakeMember::new(1, false, true, false))).unwrap());
+        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "discord.gg/abcd".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(FakeMember::new(1, false, true, false))).unwrap());
         (crate::core::support::server_assist::features::automod::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (message.delete).assert_not_awaited();
     }
     pub async fn test_bot_is_exempt(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::automod::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("block_invites".to_string(), serde_json::to_value(&(true)).unwrap())]))).await;
         let mut guild = FakeGuild::new();
-        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "discord.gg/abcd".to_string(), serde_json::to_value(&(())).unwrap(), serde_json::to_value(&(FakeMember::new(1, true, false, false))).unwrap());
+        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "discord.gg/abcd".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::to_value(&(FakeMember::new(1, true, false, false))).unwrap());
         (crate::core::support::server_assist::features::automod::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (message.delete).assert_not_awaited();
     }
     pub async fn test_deletes_and_logs(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::automod::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("block_invites".to_string(), serde_json::to_value(&(true)).unwrap()), ("log_channel_id".to_string(), serde_json::to_value(&(20)).unwrap())]))).await;
         let mut guild = FakeGuild::new();
-        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "discord.gg/abcd".to_string(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Null);
+        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "discord.gg/abcd".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null);
         (crate::core::support::server_assist::features::automod::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (message.delete).assert_awaited_once();
         (guild.log.send).assert_awaited_once();
@@ -5046,7 +5046,7 @@ impl AutoModSettingsTest {
     pub async fn test_timeout_is_applied(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::automod::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("block_links".to_string(), serde_json::to_value(&(true)).unwrap()), ("timeout_minutes".to_string(), serde_json::to_value(&(5)).unwrap())]))).await;
         let mut guild = FakeGuild::new();
-        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "https://example.com".to_string(), serde_json::to_value(&(())).unwrap(), serde_json::Value::Null);
+        let mut message = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), "https://example.com".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap(), serde_json::Value::Null);
         (crate::core::support::server_assist::features::automod::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
         (message.author).as_ref().and_then(|__v| __v.get("timeout")).cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
     }

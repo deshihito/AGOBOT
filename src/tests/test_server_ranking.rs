@@ -5810,8 +5810,8 @@ impl StoreSnapshotsTest {
         let __td_39 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_39.name();
         let mut store = ServerAnalyticsStore::new(std::path::PathBuf::from(tmp).join("sa.json"), 100, 300.0);
-        store.record_message(111, 42, Vec::<i64>::new(), Vec::<String>::new(), ());
-        store.record_vc_seconds(222, 43, 600, ());
+        store.record_message(111, 42, Vec::<i64>::new(), Vec::<String>::new(), { None });
+        store.record_vc_seconds(222, 43, 600, { None });
         let mut snaps = store.all_guild_snapshots();
         __xlate_assert_eq(__xlate_py_set_of(__XlatePyVal::Dict((snaps).iter().map(|(__pyk_44, __pyv_45)| (__XlatePyVal::Int((*(__pyk_44)) as i128), __xlate_py_from_json((__pyv_45)))).collect())), __XlatePyVal::Set(vec![__XlatePyVal::Int(((111)) as i128), __XlatePyVal::Int(((222)) as i128)]), self.__base.long_message, None);
         let mut today_key = date.today().isoformat();
@@ -5894,7 +5894,7 @@ impl SnapshotServersTest {
     }
     pub fn test_build_snapshot_includes_servers(&mut self) {
         use crate::core::support::public_ranking::snapshot::build_snapshot;
-        let mut boards = serde_json::Value::Object(vec![(("today").to_string(), serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(10)).unwrap()), (("points").to_string(), serde_json::to_value(&(100)).unwrap()), (("actives").to_string(), serde_json::to_value(&(5)).unwrap()), (("messages").to_string(), serde_json::to_value(&(80)).unwrap()), (("vc_seconds").to_string(), serde_json::to_value(&(600)).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(20)).unwrap()), (("points").to_string(), serde_json::to_value(&(50)).unwrap()), (("actives").to_string(), serde_json::to_value(&(2)).unwrap()), (("messages").to_string(), serde_json::to_value(&(40)).unwrap()), (("vc_seconds").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())])).unwrap())].into_iter().collect());
+        let mut boards = serde_json::Value::Object(vec![(("today").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(10)).unwrap()), (("points").to_string(), serde_json::to_value(&(100)).unwrap()), (("actives").to_string(), serde_json::to_value(&(5)).unwrap()), (("messages").to_string(), serde_json::to_value(&(80)).unwrap()), (("vc_seconds").to_string(), serde_json::to_value(&(600)).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(20)).unwrap()), (("points").to_string(), serde_json::to_value(&(50)).unwrap()), (("actives").to_string(), serde_json::to_value(&(2)).unwrap()), (("messages").to_string(), serde_json::to_value(&(40)).unwrap()), (("vc_seconds").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())]))).unwrap())].into_iter().collect());
         let mut info = serde_json::Value::Object(vec![((10).to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("サーバーA")).unwrap()), (("icon").to_string(), serde_json::to_value(&("https://cdn.example/a.png")).unwrap())].into_iter().collect())).clone()), ((20).to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("サーバーB")).unwrap()), (("icon").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone())].into_iter().collect());
         let mut snap = build_snapshot(Vec::<serde_json::Value>::new(), Vec::<serde_json::Value>::new(), HashMap::new(), { None }, Vec::new(), Vec::new(), { None }, boards, info);
         let mut today = ((snap).get("servers").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "servers"))).clone()).get("today").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "today"))).clone();
@@ -5914,7 +5914,7 @@ impl SnapshotServersTest {
     }
     pub fn test_unknown_guild_dropped(&mut self) {
         use crate::core::support::public_ranking::snapshot::build_snapshot;
-        let mut boards = serde_json::Value::Object(vec![(("today").to_string(), serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(99)).unwrap()), (("points").to_string(), serde_json::to_value(&(10)).unwrap()), (("actives").to_string(), serde_json::to_value(&(1)).unwrap()), (("messages").to_string(), serde_json::to_value(&(5)).unwrap()), (("vc_seconds").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())])).unwrap())].into_iter().collect());
+        let mut boards = serde_json::Value::Object(vec![(("today").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("guild_id").to_string(), serde_json::to_value(&(99)).unwrap()), (("points").to_string(), serde_json::to_value(&(10)).unwrap()), (("actives").to_string(), serde_json::to_value(&(1)).unwrap()), (("messages").to_string(), serde_json::to_value(&(5)).unwrap()), (("vc_seconds").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect())]))).unwrap())].into_iter().collect());
         let mut snap = build_snapshot(Vec::<serde_json::Value>::new(), Vec::<serde_json::Value>::new(), HashMap::new(), { None }, Vec::new(), Vec::new(), { None }, boards, Some(HashMap::new()));
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(snap)), __XlatePyVal::Str(("servers").to_string())), __XlatePyVal::Str(("today").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }

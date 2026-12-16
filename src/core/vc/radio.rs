@@ -2060,7 +2060,7 @@ impl RadioCog {
                 (state).as_ref().expect("NoneType has no attribute").restart_task.cancel();
             }
         }
-        let mut released = (self.manager.release(guild_id, Some(FEATURE.to_string()), "stop", (), (), true)).await;
+        let mut released = (self.manager.release(guild_id, Some(FEATURE.to_string()), "stop".to_string(), (), { None }, true)).await;
         (save_radio_settings(guild_id, HashMap::from([("playing".to_string(), serde_json::to_value(&(false)).unwrap()), ("always_on".to_string(), serde_json::to_value(&(false)).unwrap())]))).await;
         released
     }
@@ -2344,12 +2344,12 @@ impl RadioCog {
     pub async fn _radio_panel_impl(&self, r: crate::core::support::legacy::Responder) {
         let mut guild = r.guild();
         if __xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null }) {
-            (r.send(&(serde_json::to_value(&(format!("{} サーバー内でのみ使えます。", FAILED))).unwrap()), (), (), (), true, false, false, ())).await;
+            (r.send(&(serde_json::to_value(&(format!("{} サーバー内でのみ使えます。", FAILED))).unwrap()), (), (), { None }, true, false, false, { None })).await;
             return;
         }
         let mut cfg = radio_settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
         let mut view = RadioPanelView::new(self, (guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(), __str_of(&((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone())));
-        (r.send({ let _ = (()); &serde_json::Value::Null }, self.build_panel_embed(&(guild), &(cfg)), view, (), true, false, false, ())).await;
+        (r.send({ let _ = (()); &serde_json::Value::Null }, self.build_panel_embed(&(guild), &(cfg)), view, { None }, true, false, false, { None })).await;
     }
 }
 

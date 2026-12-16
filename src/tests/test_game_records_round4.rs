@@ -5208,7 +5208,7 @@ impl Round4RecordsTest {
     }
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store = GameRecordsStore::new(serde_json::to_value(&(std::path::PathBuf::from(self.tmp.name()).join("records.json"))).unwrap(), serde_json::to_value(&(20)).unwrap(), 60.0);
+        self.store = GameRecordsStore::new(serde_json::to_value(&(std::path::PathBuf::from(self.tmp.name()).join("records.json"))).unwrap(), 20, 60.0);
     }
     pub fn tearDown(&mut self) {
         self.tmp.cleanup();
@@ -5232,7 +5232,7 @@ impl Round4RecordsTest {
         let mut entry = self.store.record_hanabi(42, 12);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("best_score").to_string())), __XlatePyVal::Int(((18)) as i128), self.__base.long_message, None);
         self.store.flush();
-        let mut loaded = GameRecordsStore::new(serde_json::to_value(&(std::path::PathBuf::from(self.tmp.name()).join("records.json"))).unwrap(), serde_json::to_value(&(20)).unwrap(), 60.0);
+        let mut loaded = GameRecordsStore::new(serde_json::to_value(&(std::path::PathBuf::from(self.tmp.name()).join("records.json"))).unwrap(), 20, 60.0);
         __xlate_assert_eq(__xlate_py_subscript(match &(loaded.get_hanabi(42)) { Some(__pyv_6) => __XlatePyVal::Dict((__pyv_6).iter().map(|(__pyk_7, __pyv_8)| (__XlatePyVal::Str((__pyk_7).to_string()), __XlatePyVal::Int((*(__pyv_8)) as i128))).collect()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("best_score").to_string())), __XlatePyVal::Int(((18)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(match &(loaded.get_justone(42)) { Some(__pyv_12) => __XlatePyVal::Dict((__pyv_12).iter().map(|(__pyk_13, __pyv_14)| (__XlatePyVal::Str((__pyk_13).to_string()), __XlatePyVal::Int((*(__pyv_14)) as i128))).collect()), None => __XlatePyVal::Null }, __XlatePyVal::Null, self.__base.long_message, None);
     }

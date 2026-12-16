@@ -7244,14 +7244,14 @@ impl ShogiPromotePanel {
         __this.__base = GamePanelView::new("".to_string(), body, Some(((TURN_SECONDS) as f64)), { None });
         let mut gallery = __XlateMediaGallery::new(vec![], None);
         gallery.clone().add_item("attachment://shogi.png".to_string(), None, false);
-        __this.__base.add_extra(gallery);
+        __this.__base.add_extra((gallery).into_item());
         // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/game/shogi/cog.py:465:8)
         // UNIMPLEMENTED: assignment to discord UI .session attribute is unsupported (core/game/shogi/cog.py:465:8)
         __this.promote = { let __ui_0 = Some("成る".to_string()); let __ui_1 = 3i64; __XlateButton::new(__ui_1, __ui_0, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/shogi/cog.py:467:8)
         __this.not_promote = { let __ui_2 = Some("成らない".to_string()); let __ui_3 = 2i64; __XlateButton::new(__ui_3, __ui_2, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/shogi/cog.py:469:8)
-        __this.__base.add_row(vec![__this.promote, __this.not_promote]);
+        __this.__base.add_row(vec![(__this.promote).into_item(), (__this.not_promote).into_item()]);
         __this
     }
     pub fn add_item(&self, __item: crate::core::game::hub::game_v2::__XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }

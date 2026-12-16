@@ -7082,7 +7082,7 @@ impl FakeGuild {
 }
 
 pub fn entry(overrides: HashMap<String, Value>) -> Value {
-    let mut data = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("ev-1")).unwrap()), (("guild_id").to_string(), serde_json::to_value(&(1)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(100)).unwrap()), (("author_id").to_string(), serde_json::to_value(&(1)).unwrap()), (("author_name").to_string(), serde_json::to_value(&("あおい")).unwrap()), (("title").to_string(), serde_json::to_value(&("雑談会")).unwrap()), (("description").to_string(), serde_json::to_value(&("集まりましょう")).unwrap()), (("when_text").to_string(), serde_json::to_value(&("10月30日 20:00")).unwrap()), (("location").to_string(), serde_json::to_value(&("VC雑談")).unwrap()), (("yes").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("no").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("maybe").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("status").to_string(), serde_json::to_value(&("open")).unwrap())].into_iter().collect());
+    let mut data = serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&("ev-1")).unwrap()), (("guild_id").to_string(), serde_json::to_value(&(1)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(100)).unwrap()), (("author_id").to_string(), serde_json::to_value(&(1)).unwrap()), (("author_name").to_string(), serde_json::to_value(&("あおい")).unwrap()), (("title").to_string(), serde_json::to_value(&("雑談会")).unwrap()), (("description").to_string(), serde_json::to_value(&("集まりましょう")).unwrap()), (("when_text").to_string(), serde_json::to_value(&("10月30日 20:00")).unwrap()), (("location").to_string(), serde_json::to_value(&("VC雑談")).unwrap()), (("yes").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("no").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("maybe").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("status").to_string(), serde_json::to_value(&("open")).unwrap())].into_iter().collect());
     { let __src = serde_json::to_value(&(overrides)).unwrap(); if let Some(__o) = __src.as_object() { for (__k, __v) in __o { (data).as_object_mut().unwrap().insert(__k.clone(), __v.clone()); } } };
     data
 }
@@ -7161,11 +7161,11 @@ impl EventTest {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (self.tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
         self.db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        self.store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         crate::core::support::guild_settings::set_store(Some(self.store));
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::events::reset_cache();
-        { let __v = KVStore::new("server_assist_events".to_string(), serde_json::to_value(&(self.db)).unwrap(), serde_json::to_value(&(std::path::PathBuf::from(&self.tmp.name()).join(&"events.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 })); *crate::core::support::server_assist::features::events::__global__entries().lock().unwrap() = __v; }
+        { let __v = KVStore::new("server_assist_events".to_string(), serde_json::to_value(&(self.db)).unwrap(), Some(std::path::PathBuf::from(&self.tmp.name()).join(&"events.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false); *crate::core::support::server_assist::features::events::__global__entries().lock().unwrap() = __v; }
         events.CREATE_COOLDOWN = 0.0;
         events.RSVP_COOLDOWN = 0.0;
         events.REFRESH_COOLDOWN = 0.0;
@@ -7178,7 +7178,7 @@ impl EventTest {
         __xlate_assert_eq(__xlate_py_from_json(&(crate::core::support::server_assist::features::events::settings(1))), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((false))), (__XlatePyVal::Str(("channel_id").to_string()), __XlatePyVal::Null), (__XlatePyVal::Str(("sync_scheduled").to_string()), __XlatePyVal::Bool((false)))]), self.__base.long_message, None);
     }
     pub fn test_build_embed_counts(&mut self) {
-        let mut embed = crate::core::support::server_assist::features::events::build_embed(&(entry(HashMap::from([("yes".to_string(), vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]), ("no".to_string(), vec![serde_json::to_value(&(4)).unwrap()]), ("maybe".to_string(), vec![serde_json::to_value(&(5)).unwrap()])]))));
+        let mut embed = crate::core::support::server_assist::features::events::build_embed(&(entry(HashMap::from([("yes".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()])), ("no".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(4)).unwrap()])), ("maybe".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(5)).unwrap()]))]))));
         __xlate_assert_eq(match &(embed.title) { Some(__pyv_6) => __XlatePyVal::Str((__pyv_6).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("雑談会").to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("10月30日 20:00").to_string()), match &(embed.description) { Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(__xlate_index(&(embed.fields), 0 as i64).get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("2").to_string()), self.__base.long_message, None);
@@ -7243,7 +7243,7 @@ impl EventTest {
         __xlate_assert_eq(__XlatePyVal::Int((((message.edit).await_count())) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub async fn test_refresh_does_not_change_answers(&mut self) {
-        (crate::core::support::server_assist::features::events::_put_entry(500, &(entry(HashMap::from([("yes".to_string(), vec![serde_json::to_value(&(2)).unwrap()])]))))).await;
+        (crate::core::support::server_assist::features::events::_put_entry(500, &(entry(HashMap::from([("yes".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap()]))]))))).await;
         let mut message = FakeMessage::new(500);
         let mut interaction = __XlateNamespace::new(vec![("message".to_string(), serde_json::to_value(&(message)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(2, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::events::handle_refresh({ let _ = (()); &serde_json::Value::Null }, interaction)).await;

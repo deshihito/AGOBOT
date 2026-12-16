@@ -6175,7 +6175,7 @@ impl ValidateParamsTest {
         let _ = __xlate_check_raises(__ut_res_12, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub fn test_choice_outside_choices(&mut self) {
-        let mut spec = crate::core::general::action_registry::make_action("general".to_string(), "mode".to_string(), "モード".to_string(), "economy".to_string(), "経済".to_string(), HashMap::from([("params".to_string(), (serde_json::to_value(&(ParamSpec::new())).unwrap(),))]));
+        let mut spec = crate::core::general::action_registry::make_action("general".to_string(), "mode".to_string(), "モード".to_string(), "economy".to_string(), "経済".to_string(), HashMap::from([("params".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(ParamSpec::new())).unwrap()]))]));
         __xlate_assert_eq(__xlate_py_from_json(&(crate::core::general::action_registry::validate_params(spec, Some(serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("a")).unwrap())].into_iter().collect()))))), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("mode").to_string()), __XlatePyVal::Str(("a").to_string()))]), self.__base.long_message, None);
         let __ut_res_13 = __xlate_catch(|| {
             crate::core::general::action_registry::validate_params(spec, Some(serde_json::Value::Object(vec![(("mode").to_string(), serde_json::to_value(&("z")).unwrap())].into_iter().collect())));

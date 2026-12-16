@@ -5353,7 +5353,7 @@ impl JudgeHistoryTest {
 }
 
 pub fn _message(index: i64, text: String) -> __XlateNamespace {
-    __XlateNamespace::new(vec![("created_at".to_string(), serde_json::to_value(&(((__XlateDatetime::new(2026, 11, 7, 12, 0, 0, 0, Some(__XlateTimezone::utc())) ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, index, 0, 0))))).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("display_name".to_string(), serde_json::to_value(&(format!("user{}", index))).unwrap()), ("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("clean_content".to_string(), serde_json::to_value(&(text)).unwrap()), ("embeds".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), ("attachments".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())])
+    __XlateNamespace::new(vec![("created_at".to_string(), serde_json::to_value(&(((__XlateDatetime::new(2026, 11, 7, 12, 0, 0, 0, Some(__XlateTimezone::utc())) ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, index, 0, 0))))).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("display_name".to_string(), serde_json::to_value(&(format!("user{}", index))).unwrap()), ("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("clean_content".to_string(), serde_json::to_value(&(text)).unwrap()), ("embeds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("attachments".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())])
 }
 
 #[derive(Clone, Debug, serde::Serialize)]

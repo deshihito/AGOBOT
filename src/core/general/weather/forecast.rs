@@ -2502,7 +2502,7 @@ pub fn _daily_temps(series: Option<Value>, today: Option<String>) -> HashMap<Str
         let mut slot = result.entry(date).or_insert(serde_json::Value::Object(vec![(("min").to_string(), serde_json::to_value(&(())).unwrap()), (("max").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).clone();
         if __xlate_value_compare("==", &serde_json::to_value(&(date)).unwrap(), &serde_json::to_value(&(today)).unwrap()) {
             slot.insert("max".to_string(), if (slot).get("max").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max"))).clone().is_none() { temp.unwrap() } else { std::cmp::max((slot).get("max").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max"))).clone(), temp.unwrap()) });
-            slot.insert("min".to_string(), { let _ = (()); None });
+            slot.insert("min".to_string(), { None });
         } else if moment.clone().unwrap().hour == 0 {
             slot.insert("min".to_string(), Some(temp.unwrap()));
         } else if moment.clone().unwrap().hour == 9 {
@@ -2547,7 +2547,7 @@ pub fn parse_forecast(payload: &Value, office_code: String, fetched_at: __XlateD
     let mut _defines = { let __v = (__get(&weather_series.clone().unwrap(), "timeDefines")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };
     let mut _today = if __truthy(&(_defines)) { Some(_date_of(__str_of(&((_defines).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())))) } else { { let _ = (()); None } };
     let mut temps = _daily_temps(temps_series, _today);
-    let mut point_name = "";
+    let mut point_name = ("").to_string();
     if ({ let __v = (temps_series).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some((__get(&temps_series.clone().unwrap(), "areas")).clone()) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x)) {
         point_name = __str_of(&{ let __v = (__get(&{ let __v = (__get(&((temps_series.clone().unwrap()).get("areas").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "areas"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), "area")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
     }
@@ -2570,7 +2570,7 @@ pub fn parse_forecast(payload: &Value, office_code: String, fetched_at: __XlateD
         }
         days.push(DayForecast::new(date, if index < __len(&codes) { __str_of(&(codes).get(((index)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()) } else { "".to_string() }, if index < __len(&texts) { __str_of(&(texts).get(((index)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()) } else { "".to_string() }, if pops.get(&date).cloned().is_some() { pops.get(&date).cloned() } else { if (fill).as_ref().is_some_and(|__x| true) { fill.clone().unwrap().pop } else { { let _ = (()); None } } }, (_tmin).map(|__x| (__x).as_i64().unwrap()), (_tmax).map(|__x| (__x).as_i64().unwrap())));
     }
-    AreaForecast::new(format!("{}", office_code), area_name, point_name.to_string(), __str_of(&{ let __v = (__get(&short, "publishingOffice")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), _parse_dt(__get(&short, "reportDatetime")), fetched_at, days.iter().cloned().collect::<Vec<_>>(), weekly.iter().cloned().collect::<Vec<_>>())
+    AreaForecast::new(format!("{}", office_code), area_name, point_name, __str_of(&{ let __v = (__get(&short, "publishingOffice")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), _parse_dt(__get(&short, "reportDatetime")), fetched_at, days.iter().cloned().collect::<Vec<_>>(), weekly.iter().cloned().collect::<Vec<_>>())
 }
 
 pub fn _parse_weekly(report: &Value, area_code: String) -> Vec<WeeklyDay> {

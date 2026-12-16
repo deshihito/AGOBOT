@@ -4459,7 +4459,7 @@ impl BoardView {
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/wordle/cog.py:165:8)
         __this.give_up = { let __ui_3 = Some("ギブアップ".to_string()); let __ui_4 = 2i64; __XlateButton::new(__ui_4, __ui_3, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/wordle/cog.py:167:8)
-        __this.__base.add_row(vec![__this.guess, __this.give_up]);
+        __this.__base.add_row(vec![(__this.guess).into_item(), (__this.give_up).into_item()]);
         __this
     }
     pub fn add_item(&self, __item: crate::core::game::hub::game_v2::__XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }
@@ -4501,7 +4501,7 @@ impl Wordle {
         if (g.phase.as_str() != "playing" || g.winner.is_some()) {
             return;
         }
-        let mut state = serde_json::Value::Object(vec![(("host").to_string(), (crate::core::game::hub::game_restore::member_ref(g.host)).clone()), (("answer").to_string(), serde_json::to_value(&(g.answer)).unwrap()), (("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("daily").to_string(), serde_json::to_value(&(g.daily)).unwrap()), (("date_key").to_string(), serde_json::to_value(&(g.date_key)).unwrap()), (("guesses").to_string(), serde_json::to_value(&(g.guesses.iter().filter_map(|__comp_item| { let (u, word, colors) = __comp_item.clone(); Some(vec![crate::core::game::hub::game_restore::member_ref(u), word, colors.into_iter().collect::<Vec<_>>()]) }).collect::<Vec<_>>())).unwrap()), (("message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.message).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone()), (("started_at").to_string(), serde_json::to_value(&(g.started_at)).unwrap())].into_iter().collect());
+        let mut state = serde_json::Value::Object(vec![(("host").to_string(), (crate::core::game::hub::game_restore::member_ref(g.host)).clone()), (("answer").to_string(), serde_json::to_value(&(g.answer)).unwrap()), (("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("daily").to_string(), serde_json::to_value(&(g.daily)).unwrap()), (("date_key").to_string(), serde_json::to_value(&(g.date_key)).unwrap()), (("guesses").to_string(), serde_json::to_value(&(g.guesses.iter().filter_map(|__comp_item| { let (u, word, colors) = __comp_item.clone(); Some(serde_json::Value::Array(vec![crate::core::game::hub::game_restore::member_ref(u), word, colors.into_iter().collect::<Vec<_>>()])) }).collect::<Vec<_>>())).unwrap()), (("message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.message).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone()), (("started_at").to_string(), serde_json::to_value(&(g.started_at)).unwrap())].into_iter().collect());
         crate::core::game::hub::game_restore::save_session("wordle".to_string(), g.channel_id, g.guild_id, &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/wordle/cog.py:273:4)

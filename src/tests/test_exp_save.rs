@@ -5531,7 +5531,7 @@ impl ExpVcTickSaveTests {
         let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
         let mut user = _user(HashMap::from([("vc_last_tick".to_string(), serde_json::to_value(&(now - 60.0)).unwrap())]));
         let mut data = serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object(vec![(("42").to_string(), (user).clone())].into_iter().collect())).clone())].into_iter().collect());
-        let mut guild = _FakeGuild::new(1, serde_json::to_value(&(vec![serde_json::to_value(&(_FakeChannel::new(serde_json::to_value(&(serde_json::Value::Object(vec![((42).to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap())].into_iter().collect()))).unwrap()))).unwrap()])).unwrap());
+        let mut guild = _FakeGuild::new(1, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_FakeChannel::new(serde_json::to_value(&(serde_json::Value::Object(vec![((42).to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap())].into_iter().collect()))).unwrap()))).unwrap()]))).unwrap());
         let mut save = (self._run_tick(&(data), guild)).await;
         (save).assert_not_awaited();
         __xlate_assert_cmp(__xlate_py_subscript(__xlate_py_from_json(&(user)), __XlatePyVal::Str(("vc_accum_sec").to_string())), __XlatePyVal::Float((0.0)), "greater", self.__base.long_message, None);
@@ -5541,14 +5541,14 @@ impl ExpVcTickSaveTests {
         let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
         let mut user = _user(HashMap::from([("vc_last_tick".to_string(), serde_json::to_value(&(now - 60.0)).unwrap()), ("vc_accum_sec".to_string(), serde_json::to_value(&(280.0)).unwrap())]));
         let mut data = serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object(vec![(("42").to_string(), (user).clone())].into_iter().collect())).clone())].into_iter().collect());
-        let mut guild = _FakeGuild::new(1, serde_json::to_value(&(vec![serde_json::to_value(&(_FakeChannel::new(serde_json::to_value(&(serde_json::Value::Object(vec![((42).to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap())].into_iter().collect()))).unwrap()))).unwrap()])).unwrap());
+        let mut guild = _FakeGuild::new(1, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_FakeChannel::new(serde_json::to_value(&(serde_json::Value::Object(vec![((42).to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap())].into_iter().collect()))).unwrap()))).unwrap()]))).unwrap());
         let mut save = (self._run_tick(&(data), guild)).await;
         (save).assert_awaited_once();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(user)), __XlatePyVal::Str(("vc_exp").to_string())), __XlatePyVal::Int(((crate::core::general::common::VC_EXP_PER_GRANT)) as i128), self.__base.long_message, None);
     }
     pub async fn test_tick_with_nobody_in_vc_does_not_save(&mut self) {
         let mut data = serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object(vec![(("42").to_string(), (_user(HashMap::new())).clone())].into_iter().collect())).clone())].into_iter().collect());
-        let mut guild = _FakeGuild::new(1, serde_json::to_value(&(vec![serde_json::to_value(&(_FakeChannel::new(serde_json::Value::Null))).unwrap()])).unwrap());
+        let mut guild = _FakeGuild::new(1, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_FakeChannel::new(serde_json::Value::Null))).unwrap()]))).unwrap());
         let mut save = (self._run_tick(&(data), guild)).await;
         (save).assert_not_awaited();
     }
@@ -5556,7 +5556,7 @@ impl ExpVcTickSaveTests {
         let mut now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
         let mut user = _user(HashMap::from([("vc_last_tick".to_string(), serde_json::to_value(&(now - 60.0)).unwrap())]));
         let mut data = serde_json::Value::Object(vec![(("1").to_string(), (serde_json::Value::Object(vec![(("42").to_string(), (user).clone())].into_iter().collect())).clone())].into_iter().collect());
-        let mut guild = _FakeGuild::new(1, serde_json::to_value(&(vec![serde_json::to_value(&(_FakeChannel::new(serde_json::Value::Null))).unwrap()])).unwrap());
+        let mut guild = _FakeGuild::new(1, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_FakeChannel::new(serde_json::Value::Null))).unwrap()]))).unwrap());
         let mut save = (self._run_tick(&(data), guild)).await;
         (save).assert_awaited_once();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(user)), __XlatePyVal::Str(("vc_last_tick").to_string())), __XlatePyVal::Float((0.0)), self.__base.long_message, None);
@@ -5693,7 +5693,7 @@ impl StoreFetchGuildSettingsTests {
     pub fn _make_store(&mut self, data: &Value) -> crate::core::support::guild_settings::GuildSettings {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         { let __cleanup_recv = (tmp).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.cleanup(); }))); };
-        let mut store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(std::path::PathBuf::from(&tmp.name()).join(&"kv.json").to_string_lossy().into_owned())).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))));
+        let mut store = crate::core::support::guild_settings::GuildSettings::new(Some(KVStore::new("guild_settings".to_string(), { let _ = (()); serde_json::Value::Null }, Some(std::path::PathBuf::from(&tmp.name()).join(&"kv.json").to_string_lossy().into_owned()), 10.0, 5.0, 60.0, false)));
         store._data = (data.clone()).clone();
         store
     }

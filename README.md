@@ -19,7 +19,7 @@
 ## 変換元
 
 - deshihito/BOT main、コミット `efb87c4` の Python ファイル全 922 本。
-- 変換エンジン：deshihito/code-xlate main `f93a1b7`（PR #60 マージ済み）、
+- 変換エンジン：deshihito/code-xlate main `99d7413`（PR #62 マージ済み）、
   Rust コア版 `xlate 4.5.0` の `convert-project`（プロジェクト一括変換。
   プロジェクト内 import は mod ツリーへ解決される）。
 

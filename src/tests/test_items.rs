@@ -7398,8 +7398,8 @@ impl StoreTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut store = _store(tmp, { None });
-        __xlate_assert_eq(__XlatePyVal::Int(((store.add("1".to_string(), "scrap".to_string(), 3, (), { None }))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((store.add("1".to_string(), "scrap".to_string(), 2, (), { None }))) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((store.add("1".to_string(), "scrap".to_string(), 3, { None }, { None }))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((store.add("1".to_string(), "scrap".to_string(), 2, { None }, { None }))) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "scrap".to_string(), { None }))) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.remove("1".to_string(), "scrap".to_string(), 5, { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "scrap".to_string(), { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -7410,7 +7410,7 @@ impl StoreTest {
         let __td_10 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_10.name();
         let mut store = _store(tmp, { None });
-        store.add("1".to_string(), "metal_piece".to_string(), 1, (), { None });
+        store.add("1".to_string(), "metal_piece".to_string(), 1, { None }, { None });
         let __ut_res_11 = __xlate_catch(|| {
             store.remove("1".to_string(), "metal_piece".to_string(), 2, { None });
         });
@@ -7427,10 +7427,10 @@ impl StoreTest {
         let tmp = __td_13.name();
         let mut store = _store(tmp, { None });
         let mut now = __XlateDatetime::new(2026, 1, 1, 0, 0, 0, 0, Some(crate::core::general::items::items::__data_JST()));
-        store.add("1".to_string(), "scrap".to_string(), 2, ((now ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))), Some(now));
+        store.add("1".to_string(), "scrap".to_string(), 2, Some(((now ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0)))), Some(now));
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "scrap".to_string(), Some(now)))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Dict((store.inventory("1".to_string(), Some(now))).iter().map(|(__pyk_16, __pyv_17)| (__XlatePyVal::Str((__pyk_16).to_string()), __XlatePyVal::Int((*(__pyv_17)) as i128))).collect()), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
-        store.add("1".to_string(), "scrap".to_string(), 2, ((now ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))), Some(now));
+        store.add("1".to_string(), "scrap".to_string(), 2, Some(((now ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0)))), Some(now));
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "scrap".to_string(), Some(now)))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __td_13.exit();
     }
@@ -7443,8 +7443,8 @@ impl StoreTest {
             store.use_item("1".to_string(), "fee_pass".to_string(), Some(now));
         });
         let _ = __xlate_check_raises(__ut_res_19, "ItemError", "ItemError", None, self.__base.long_message, None);
-        store.add("1".to_string(), "fee_pass".to_string(), 1, (), { None });
-        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
+        store.add("1".to_string(), "fee_pass".to_string(), 1, { None }, { None });
+        store.add("1".to_string(), "scrap".to_string(), 1, { None }, { None });
         let mut message = store.use_item("1".to_string(), "fee_pass".to_string(), Some(now));
         __xlate_assert_in(__XlatePyVal::Str(("手数料").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "fee_pass".to_string(), Some(now)))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -7464,8 +7464,8 @@ impl StoreTest {
         let tmp = __td_27.name();
         let mut store = _store(tmp, { None });
         let mut now = __XlateDatetime::new(2026, 1, 1, 0, 0, 0, 0, Some(crate::core::general::items::items::__data_JST()));
-        store.add("7".to_string(), "gold_scrap".to_string(), 2, (), { None });
-        store.add("7".to_string(), "fee_pass".to_string(), 1, (), { None });
+        store.add("7".to_string(), "gold_scrap".to_string(), 2, { None }, { None });
+        store.add("7".to_string(), "fee_pass".to_string(), 1, { None }, { None });
         store.use_item("7".to_string(), "fee_pass".to_string(), Some(now));
         store.flush();
         let mut loaded = _store(tmp, { None });
@@ -7573,12 +7573,12 @@ impl ShopFlowTest {
         let __td_31 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_31.name();
         let (mut cog, mut wallet, mut store) = self._cog(tmp, HashMap::from([("1".to_string(), 0)]));
-        store.add("1".to_string(), "gold_scrap".to_string(), 2, (), { None });
+        store.add("1".to_string(), "gold_scrap".to_string(), 2, { None }, { None });
         let mut message = __xlate_block_on(cog.execute_sell(1, "gold_scrap".to_string(), 1));
         __xlate_assert_in(__XlatePyVal::Str(("売りました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::general::items::items::__data_ITEM_DEFS())), __XlatePyVal::Str(("gold_scrap").to_string())), __XlatePyVal::Str(("sell_price").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "gold_scrap".to_string(), { None }))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 1, { None }, { None });
         let mut before = (wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone();
         message = __xlate_block_on(cog.execute_sell(1, "scrap".to_string(), 1));
         __xlate_assert_in(__XlatePyVal::Str(("売りました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
@@ -7627,7 +7627,7 @@ impl FeePassMarketTest {
         let mut plain = __xlate_block_on(market_cog.execute_buy(1, 10000));
         __xlate_assert_in(__XlatePyVal::Str(("手数料 100 AGO").to_string()), __XlatePyVal::Str((plain).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Float((market_store.token_balance("1".to_string()))), __XlatePyVal::Float((99.0)), self.__base.long_message, None);
-        item_store.add("2".to_string(), "fee_pass".to_string(), 1, (), { None });
+        item_store.add("2".to_string(), "fee_pass".to_string(), 1, { None }, { None });
         item_store.use_item("2".to_string(), "fee_pass".to_string(), { None });
         let mut discounted = __xlate_block_on(market_cog.execute_buy(2, 10000));
         __xlate_assert_in(__XlatePyVal::Str(("手数料 50 AGO").to_string()), __XlatePyVal::Str((discounted).to_string()), self.__base.long_message, None);
@@ -7671,7 +7671,7 @@ impl BoxTest {
         let __td_35 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_35.name();
         let mut store = _store(tmp, Some(__XlateRandom::new_seeded(1234)));
-        store.add("1".to_string(), "treasure_box".to_string(), 30, (), { None });
+        store.add("1".to_string(), "treasure_box".to_string(), 30, { None }, { None });
         let mut result = store.open_boxes("1".to_string(), { None }, { None });
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("opened").to_string())), __XlatePyVal::Int(((30)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), "treasure_box".to_string(), { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -7694,7 +7694,7 @@ impl BoxTest {
             let __td_39 = __XlateTempDir::new(None, None, None, false, true);
             let tmp = __td_39.name();
             let mut store = _store(tmp, Some(__XlateRandom::new_seeded(99)));
-            store.add("1".to_string(), "treasure_box".to_string(), 10, (), { None });
+            store.add("1".to_string(), "treasure_box".to_string(), 10, { None }, { None });
             results.push(store.open_boxes("1".to_string(), { None }, { None }));
             __td_39.exit();
         }

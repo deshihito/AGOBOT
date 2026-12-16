@@ -7053,7 +7053,7 @@ impl SokunukeBoardTest {
         // project import `core.game.sokunuke_rta.cog` resolved via crate::
         use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
         // UNIMPLEMENTED: class FakeStore: field `value` has no usable type annotation (from the __init__ parameter) (tests/test_leaderboard_image.py:119:8)
-        let mut store = FakeStore(serde_json::Value::Object(vec![(("records").to_string(), serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("2")).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(1.5)).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("3")).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(2.5)).unwrap())].into_iter().collect())])).unwrap())].into_iter().collect()));
+        let mut store = FakeStore(serde_json::Value::Object(vec![(("records").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("2")).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(1.5)).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&("3")).unwrap()), (("elapsed").to_string(), serde_json::to_value(&(2.5)).unwrap())].into_iter().collect())]))).unwrap())].into_iter().collect()));
         let mut old = crate::core::support::guild_settings::get_store;
         module.guild_settings.get_store = || store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup setattr on a non-mock target is unsupported");

@@ -4312,7 +4312,7 @@ pub async fn send_due(guild: &Value, current: &Value, mut now: Option<__XlateDat
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                             let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().debug(&format!("タイマー告知を送信できませんでした: guild={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                                __data_logger().debug(&format!("タイマー告知を送信できませんでした: guild={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                                 { __try_jump_2 = 2; return None; }
                                 None
                             }));
@@ -4406,7 +4406,7 @@ pub async fn send_due_reminders(guild: &Value, current: &Value, mut now: Option<
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                             let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                __data_logger().debug(&format!("リマインダーを送信できませんでした: guild={}", guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())));
+                                __data_logger().debug(&format!("リマインダーを送信できませんでした: guild={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))));
                                 { __try_jump_7 = 2; return None; }
                                 None
                             }));
@@ -4446,7 +4446,7 @@ pub async fn _runner(cog: &Value) {
     (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).wait_until_ready()).await;
     while true {
         let mut now = if TIMEZONE.is_some() { __XlateDatetime::now(Some(TIMEZONE)) } else { __XlateDatetime::now(None) };
-        for guild in { let __v = ({ let __v = (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).get("guilds").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
+        for guild in { let __v = ({ let __v = (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).get("guilds").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
             let mut current = settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
             if __truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())) {
                 (send_due(&(guild), &(current), Some(now))).await;
@@ -4461,7 +4461,7 @@ pub async fn _runner(cog: &Value) {
 
 pub fn start_tasks(cog: &Value) {
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-    cog.get("_feature_tasks").cloned().unwrap_or(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()).push(task);
+    cog.get("_feature_tasks").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()).push(task);
 }
 
 // UNIMPLEMENTED: class TimedScheduleSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/timed.py:268:0)

@@ -4,6 +4,8 @@
 //! その写しを丸ごと書き戻すと、その間に Web が保存した変更が静かに消える。
 //! update は保存直前に最新を読み直し、変更分だけを重ねるので消えないことを確認する。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -5394,7 +5396,7 @@ impl LostUpdateTest {
         let (mut store, mut kv) = self.make_store(&(serde_json::Value::Object(vec![(("123").to_string(), (serde_json::Value::Object(vec![(("assist_welcome").to_string(), (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         (store.ensure_loaded()).await;
         kv.remote.as_mut().unwrap()["123"] = serde_json::to_value(&(serde_json::Value::Object(vec![(("assist_welcome").to_string(), (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone())].into_iter().collect()))).unwrap();
-        (store.update(123, "assist_timed".to_string(), false, (serde_json::Value::Object(vec![(("last_sent").to_string(), serde_json::to_value(&("2026-11-10T07:00:00")).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(123, "assist_timed".to_string(), false, HashMap::from([("last_sent".to_string(), serde_json::Value::String(("2026-11-10T07:00:00").to_string()))]))).await;
         __xlate_assert_eq(__xlate_py_subscript(match &(kv.remote) { Some(__pyv_2) => __xlate_py_from_json((__pyv_2)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("123").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("assist_welcome").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((true)))])), (__XlatePyVal::Str(("assist_timed").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("last_sent").to_string()), __XlatePyVal::Str(("2026-11-10T07:00:00").to_string()))]))]), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(store.get(123, "assist_welcome".to_string()))), __XlatePyVal::Str(("enabled").to_string())), self.__base.long_message, None);
     }
@@ -5402,14 +5404,14 @@ impl LostUpdateTest {
         let (mut store, mut kv) = self.make_store(&(serde_json::Value::Object(vec![(("123").to_string(), (serde_json::Value::Object(vec![(("assist_timed").to_string(), (serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(111)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         (store.ensure_loaded()).await;
         kv.remote.as_mut().unwrap()["123"] = serde_json::to_value(&(serde_json::Value::Object(vec![(("assist_timed").to_string(), (serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(222)).unwrap())].into_iter().collect())).clone())].into_iter().collect()))).unwrap();
-        (store.update(123, "assist_timed".to_string(), false, (serde_json::Value::Object(vec![(("last_sent").to_string(), serde_json::to_value(&("2026-11-10T07:00:00")).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(123, "assist_timed".to_string(), false, HashMap::from([("last_sent".to_string(), serde_json::Value::String(("2026-11-10T07:00:00").to_string()))]))).await;
         __xlate_assert_eq(__xlate_py_subscript(match &(kv.remote) { Some(__pyv_5) => __xlate_py_from_json((__pyv_5)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("123").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("assist_timed").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("channel_id").to_string()), __XlatePyVal::Int(((222)) as i128)), (__XlatePyVal::Str(("last_sent").to_string()), __XlatePyVal::Str(("2026-11-10T07:00:00").to_string()))]))]), self.__base.long_message, None);
     }
     pub async fn test_saved_value_intact_after_ttl_expiry(&mut self) {
         let (mut store, mut kv) = self.make_store(&(serde_json::Value::Object(vec![(("123").to_string(), (serde_json::Value::Object(vec![(("assist_welcome").to_string(), (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         (store.ensure_loaded()).await;
         kv.remote.as_mut().unwrap()["123"] = serde_json::to_value(&(serde_json::Value::Object(vec![(("assist_welcome").to_string(), (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())).clone())].into_iter().collect()))).unwrap();
-        (store.update(123, "assist_timed".to_string(), false, (serde_json::Value::Object(vec![(("last_sent").to_string(), serde_json::to_value(&("2026-11-10T07:00:00")).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(123, "assist_timed".to_string(), false, HashMap::from([("last_sent".to_string(), serde_json::Value::String(("2026-11-10T07:00:00").to_string()))]))).await;
         store.reload_interval = ((0) as f64);
         (store.ensure_loaded()).await;
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(store.get(123, "assist_welcome".to_string()))), __XlatePyVal::Str(("enabled").to_string())), self.__base.long_message, None);
@@ -5419,12 +5421,12 @@ impl LostUpdateTest {
         let (mut store, mut kv) = self.make_store(&(serde_json::Value::Object(vec![(("123").to_string(), (serde_json::Value::Object(vec![(("a").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())));
         (store.ensure_loaded()).await;
         kv.remote.as_mut().unwrap()["123"] = serde_json::to_value(&(serde_json::Value::Object(vec![(("a").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone()), (("b").to_string(), (serde_json::Value::Object(vec![(("y").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone())].into_iter().collect()))).unwrap();
-        (store.update(123, "a".to_string(), false, (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(123, "a".to_string(), false, HashMap::from([("x".to_string(), { let _ = (()); serde_json::Value::Null })]))).await;
         __xlate_assert_eq(__xlate_py_subscript(match &(kv.remote) { Some(__pyv_8) => __xlate_py_from_json((__pyv_8)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("123").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("b").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("y").to_string()), __XlatePyVal::Int(((2)) as i128))]))]), self.__base.long_message, None);
     }
     pub async fn test_plain_update_still_roundtrips(&mut self) {
         let (mut store, mut kv) = self.make_store({ let _ = (()); &serde_json::Value::Null });
-        (store.update(456, "assist_invites".to_string(), false, (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(999)).unwrap())].into_iter().collect())).as_bool().unwrap())).await;
+        (store.update(456, "assist_invites".to_string(), false, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(999)).unwrap())]))).await;
         __xlate_assert_eq(__xlate_py_subscript(match &(kv.remote) { Some(__pyv_11) => __xlate_py_from_json((__pyv_11)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("456").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("assist_invites").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((true))), (__XlatePyVal::Str(("channel_id").to_string()), __XlatePyVal::Int(((999)) as i128))]))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(store.get(456, "assist_invites".to_string()))), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((true))), (__XlatePyVal::Str(("channel_id").to_string()), __XlatePyVal::Int(((999)) as i128))]), self.__base.long_message, None);
     }
@@ -5491,16 +5493,16 @@ impl LoadOneTest {
         self.path = std::path::PathBuf::from(&self.tmp.name()).join(&"bot_kv.json").to_string_lossy().into_owned();
     }
     pub fn store(&mut self, client: crate::tests::fake_kv_supabase::FakeKVSupabase, namespace: String) -> crate::core::support::storage::KVStore {
-        KVStore::new(namespace, serde_json::to_value(&(client)).unwrap(), serde_json::to_value(&(self.path)).unwrap(), 10.0, 5.0, 60.0, (if (false) { 1.0 } else { 0.0 }))
+        KVStore::new(namespace, serde_json::to_value(&(client)).unwrap(), Some(self.path), 10.0, 5.0, 60.0, false)
     }
     pub async fn test_returns_remote_value_and_none_for_missing(&mut self) {
-        let mut db = FakeKVSupabase::new(vec![serde_json::Value::Object(vec![(("namespace").to_string(), serde_json::to_value(&("guild_settings")).unwrap()), (("key").to_string(), serde_json::to_value(&("1")).unwrap()), (("value").to_string(), (serde_json::Value::Object(vec![(("a").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())], { let _ = (()); serde_json::Value::Null });
+        let mut db = FakeKVSupabase::new(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("namespace").to_string(), serde_json::to_value(&("guild_settings")).unwrap()), (("key").to_string(), serde_json::to_value(&("1")).unwrap()), (("value").to_string(), (serde_json::Value::Object(vec![(("a").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())]), { let _ = (()); serde_json::Value::Null });
         let mut store = self.store(db, "guild_settings".to_string());
         __xlate_assert_eq(__xlate_py_from_json(&((store.load_one("1".to_string())).await)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]))]), self.__base.long_message, None);
         { let __v = __xlate_py_from_json(&((store.load_one("2".to_string())).await)); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub async fn test_unsent_local_value_wins_over_remote(&mut self) {
-        let mut db = FakeKVSupabase::new(vec![serde_json::Value::Object(vec![(("namespace").to_string(), serde_json::to_value(&("guild_settings")).unwrap()), (("key").to_string(), serde_json::to_value(&("1")).unwrap()), (("value").to_string(), (serde_json::Value::Object(vec![(("a").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())], { let _ = (()); serde_json::Value::Null });
+        let mut db = FakeKVSupabase::new(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("namespace").to_string(), serde_json::to_value(&("guild_settings")).unwrap()), (("key").to_string(), serde_json::to_value(&("1")).unwrap()), (("value").to_string(), (serde_json::Value::Object(vec![(("a").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())]), { let _ = (()); serde_json::Value::Null });
         let mut store = self.store(db, "guild_settings".to_string());
         db.block_next_write();
         (store.set("1".to_string(), &(serde_json::Value::Object(vec![(("a").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())).clone())].into_iter().collect())), false)).await;
@@ -5510,7 +5512,7 @@ impl LoadOneTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_external_write_is_seen(&mut self) {
-        let mut db = FakeKVSupabase::new(vec![serde_json::Value::Object(vec![(("namespace").to_string(), serde_json::to_value(&("guild_settings")).unwrap()), (("key").to_string(), serde_json::to_value(&("1")).unwrap()), (("value").to_string(), (serde_json::Value::Object(vec![(("a").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())], { let _ = (()); serde_json::Value::Null });
+        let mut db = FakeKVSupabase::new(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("namespace").to_string(), serde_json::to_value(&("guild_settings")).unwrap()), (("key").to_string(), serde_json::to_value(&("1")).unwrap()), (("value").to_string(), (serde_json::Value::Object(vec![(("a").to_string(), (serde_json::Value::Object(vec![(("x").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())]), { let _ = (()); serde_json::Value::Null });
         let mut store = self.store(db, "guild_settings".to_string());
         __xlate_assert_eq(__xlate_py_from_json(&((store.load_one("1".to_string())).await)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("x").to_string()), __XlatePyVal::Int(((1)) as i128))]))]), self.__base.long_message, None);
         db.rows.as_mut().unwrap()[todo!("UNIMPLEMENTED: slice object outside a subscript is unsupported")] = serde_json::to_value(&(db.rows.into_iter().filter(|r| !((r["namespace"] == "guild_settings" && r["key"] == "1"))).map(|r| r).collect::<Vec<_>>())).unwrap();

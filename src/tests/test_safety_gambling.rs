@@ -5921,7 +5921,7 @@ impl CancelDuelStoreTest {
     pub fn test_waiting_cancel_refunds_creator_only(&mut self) {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
-        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), _CardRng::new(serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), 20, 60.0);
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), _CardRng::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), 20, 60.0);
         store.create_duel("1".to_string(), 500);
         let mut result = store.cancel_duel("1".to_string());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(result)), __XlatePyVal::Str(("state").to_string())), __XlatePyVal::Str(("waiting").to_string()), self.__base.long_message, None);
@@ -5932,7 +5932,7 @@ impl CancelDuelStoreTest {
     pub fn test_playing_cancel_by_creator_forfeits_creator(&mut self) {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
-        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), _CardRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap(), serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(6)).unwrap()])).unwrap()), 20, 60.0);
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), _CardRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap(), serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(6)).unwrap()]))).unwrap()), 20, 60.0);
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
         let mut result = store.cancel_duel("1".to_string());
@@ -5948,7 +5948,7 @@ impl CancelDuelStoreTest {
     pub fn test_playing_cancel_by_challenger_forfeits_challenger(&mut self) {
         let __td_10 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_10.name();
-        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), _CardRng::new(serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap(), serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(6)).unwrap()])).unwrap()), 20, 60.0);
+        let mut store = crate::core::game::gambling::gambling::GamblingStore::new(std::path::PathBuf::from(tmp).join("gambling.json"), _CardRng::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(9)).unwrap(), serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(6)).unwrap()]))).unwrap()), 20, 60.0);
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
         let mut result = store.cancel_duel("2".to_string());

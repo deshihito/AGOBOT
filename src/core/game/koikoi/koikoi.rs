@@ -1910,7 +1910,7 @@ impl KoikoiMatch {
         while true {
             let mut deck = (0..48).collect::<Vec<i64>>().iter().cloned().collect::<Vec<_>>();
             self.rng.shuffle(&mut deck);
-            self.hands = serde_json::to_value(&(serde_json::Value::Object(vec![(__str_of(&(((self.players).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (__str_of(&(((self.players).as_ref().expect("NoneType is not subscriptable")).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect()))).unwrap();
+            self.hands = serde_json::to_value(&(serde_json::Value::Object(vec![(__str_of(&(((self.players).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (__str_of(&(((self.players).as_ref().expect("NoneType is not subscriptable")).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect()))).unwrap();
             for _ in 0..8 {
                 for pid in self.players.into_iter() {
                     (self.hands).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().push(deck.pop().unwrap());

@@ -3115,7 +3115,7 @@ pub fn __data_FEATURE() -> &'static Feature {
 }
 
 pub fn _empty_state() -> Value {
-    serde_json::Value::Object(vec![(("last_word").to_string(), serde_json::to_value(&(())).unwrap()), (("used").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("chain").to_string(), serde_json::to_value(&(0)).unwrap()), (("best").to_string(), serde_json::to_value(&(0)).unwrap()), (("breaks").to_string(), serde_json::to_value(&(0)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())
+    serde_json::Value::Object(vec![(("last_word").to_string(), serde_json::to_value(&(())).unwrap()), (("used").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("chain").to_string(), serde_json::to_value(&(0)).unwrap()), (("best").to_string(), serde_json::to_value(&(0)).unwrap()), (("breaks").to_string(), serde_json::to_value(&(0)).unwrap()), (("players").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect())
 }
 
 pub fn _normalize_state(raw: &Value) -> Value {
@@ -3298,7 +3298,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                         let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                            __data_logger().debug(&format!("常駐しりとりの通知を送信できませんでした: guild={}", guild.get("id").cloned().unwrap_or(serde_json::Value::Null)));
+                            __data_logger().debug(&format!("常駐しりとりの通知を送信できませんでした: guild={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::Value::Null)))));
                             None
                         }));
                         match __h_res_8 {
@@ -3454,7 +3454,7 @@ impl ShiritoriResidentSettingsView {
         __this.clone().add_item(ShiritoriChannelSelect::new(__this).into_item());
         __this.clone().add_item(ShiritoriRegisterButton::new().into_item());
         __this.clone().add_item(ShiritoriResetButton::new().into_item());
-        __this.clone().add_item(AssistToggleButton::new("enabled".to_string(), "常駐しりとり".to_string(), { let _ = (()); serde_json::Value::Null }, 1, (), serde_json::to_value(&(true)).unwrap(), ()).into_item());
+        __this.clone().add_item(AssistToggleButton::new("enabled".to_string(), "常駐しりとり".to_string(), { None }, 1, { let _ = (()); serde_json::Value::Null }, true, { let _ = (()); serde_json::Value::Null }).into_item());
         __this
     }
     pub fn add_item(&self, __item: crate::core::support::server_assist::ui::__XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }
@@ -3480,7 +3480,7 @@ impl ShiritoriResidentSettingsView {
             let mut last = if __truthy(&((state).get("last_word").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last_word"))).clone())) { format!("最終: 「{}」", __str_of(&(state).get("last_word").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last_word"))).clone())) } else { "チェーン未開始".to_string() };
             lines.push(format!("{}<#{}> — {} / 現在 {} 連 / 最長 {} 連", mark, channel_id, last, __str_of(&(state).get("chain").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain"))).clone()), __str_of(&(state).get("best").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best"))).clone())));
         }
-        let mut ranking = "";
+        let mut ranking = ("").to_string();
         let mut selected = (__get(&(self.settings).get("channels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels"))).clone(), { let __v = (self.selected_channel_id).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { 0 } })).clone();
         if __truthy(&({ let __v = (selected).clone(); if __truthy(&(__v)) { (selected).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone() } else { __v } })) {
             let mut top = __xlate_slice_vec(&{ let __v = (selected).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; let __kf = |__xlate_elem: (String, Value)| { let item = __xlate_elem; __xlate_value_unary("-", &(item).1) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(5 as i64), None);

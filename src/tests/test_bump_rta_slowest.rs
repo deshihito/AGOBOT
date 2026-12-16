@@ -5232,7 +5232,7 @@ pub struct FakeDb {
 impl FakeDb {
     pub fn __xlate_placeholder() -> Self { Self { tables: serde_json::Value::Null, rpc_calls: Vec::new(), fail_worst: false } }
     pub fn new(fail_worst: bool) -> Self {
-        Self { tables: serde_json::Value::Object(vec![(("bump_rta_pending").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("bump_rta_events").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("bump_rta_records").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("bump_rta_worst_records").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("bump_rta_settings").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect()), rpc_calls: Vec::<String>::new(), fail_worst }
+        Self { tables: serde_json::Value::Object(vec![(("bump_rta_pending").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("bump_rta_events").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("bump_rta_records").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("bump_rta_worst_records").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("bump_rta_settings").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect()), rpc_calls: Vec::<String>::new(), fail_worst }
     }
     // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_bump_rta_slowest.py:79:4)
     // UNIMPLEMENTED: function `rpc` has unannotated parameter(s): name, params (tests/test_bump_rta_slowest.py:82:4)
@@ -5312,13 +5312,13 @@ impl WorstRecordingTest {
     pub async fn test_worst_updates_independently_of_best(&mut self) {
         let mut db = FakeDb::new(false);
         let mut cog = make_cog(db);
-        (self.record(cog, db, __data_T0(), 90, "111")).await;
+        (self.record(cog, db, __data_T0(), 90, "111".to_string())).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_records").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("elapsed_ms").to_string())), __XlatePyVal::Int(((90000)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_worst_records").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("elapsed_ms").to_string())), __XlatePyVal::Int(((90000)) as i128), self.__base.long_message, None);
-        (self.record(cog, db, ((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 3, 0))), 30, "112")).await;
+        (self.record(cog, db, ((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 3, 0))), 30, "112".to_string())).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_records").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("elapsed_ms").to_string())), __XlatePyVal::Int(((30000)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_worst_records").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("elapsed_ms").to_string())), __XlatePyVal::Int(((90000)) as i128), self.__base.long_message, None);
-        (self.record(cog, db, ((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 6, 0))), 150, "113")).await;
+        (self.record(cog, db, ((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 6, 0))), 150, "113".to_string())).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_records").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("elapsed_ms").to_string())), __XlatePyVal::Int(((30000)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_worst_records").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("elapsed_ms").to_string())), __XlatePyVal::Int(((150000)) as i128), self.__base.long_message, None);
         let mut names = db.rpc_calls.iter().filter_map(|__comp_item| { let (name, _) = __comp_item.clone(); Some(name) }).collect::<Vec<_>>();
@@ -5329,7 +5329,7 @@ impl WorstRecordingTest {
     pub async fn test_worst_rpc_failure_does_not_break_recording(&mut self) {
         let mut db = FakeDb::new(true);
         let mut cog = make_cog(db);
-        (self.record(cog, db, __data_T0(), 90, "111")).await;
+        (self.record(cog, db, __data_T0(), 90, "111".to_string())).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_records").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("elapsed_ms").to_string())), __XlatePyVal::Int(((90000)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(db.tables)), __XlatePyVal::Str(("bump_rta_pending").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         cog._send_timed.assert_awaited();

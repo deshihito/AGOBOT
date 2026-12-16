@@ -2567,7 +2567,7 @@ impl APIClientTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.client = APIClient::new("http://127.0.0.1:8787/".to_string(), "test-secret".to_string(), serde_json::to_value(&(3)).unwrap());
+        self.client = APIClient::new("http://127.0.0.1:8787/".to_string(), "test-secret".to_string(), 3.0);
         self.response = { let __mock = __XlateMock::new("Mock"); __mock.set_attr_py("ok", __XlatePyVal::Bool((true))); __mock.set_attr_py("status_code", __XlatePyVal::Int(((200)) as i128)); __mock };
         { let __mock = ((self.response).attr("json")).clone(); __mock.set_return_py(__XlatePyVal::Dict(vec![(__XlatePyVal::Str(("data").to_string()), __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![(__XlatePyVal::Str(("balance").to_string()), __XlatePyVal::Int(((10)) as i128))])]))])); }
     }

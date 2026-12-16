@@ -6561,11 +6561,11 @@ impl NormalizeTest {
         __xlate_assert_eq(__xlate_py_from_json(&(crate::core::general::commentgacha::settings::normalize_settings(&(serde_json::Value::Object(vec![].into_iter().collect()))))), __xlate_py_from_json(&(crate::core::general::commentgacha::settings::normalize_settings({ let _ = (()); &serde_json::Value::Null }))), self.__base.long_message, None);
     }
     pub fn test_valid_values_kept(&mut self) {
-        let mut result = crate::core::general::commentgacha::settings::normalize_settings(&(serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("cooldown_seconds").to_string(), serde_json::to_value(&(60)).unwrap()), (("blocked_source_channel_ids").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(20)).unwrap()])).unwrap()), (("blocked_trigger_channel_ids").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(30)).unwrap()])).unwrap())].into_iter().collect())));
+        let mut result = crate::core::general::commentgacha::settings::normalize_settings(&(serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("cooldown_seconds").to_string(), serde_json::to_value(&(60)).unwrap()), (("blocked_source_channel_ids").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::to_value(&(20)).unwrap()]))).unwrap()), (("blocked_trigger_channel_ids").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(30)).unwrap()]))).unwrap())].into_iter().collect())));
         __xlate_assert_eq(__xlate_py_from_json(&(result)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((false))), (__XlatePyVal::Str(("cooldown_seconds").to_string()), __XlatePyVal::Int(((60)) as i128)), (__XlatePyVal::Str(("blocked_source_channel_ids").to_string()), __XlatePyVal::List(vec![__XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((20)) as i128)])), (__XlatePyVal::Str(("blocked_trigger_channel_ids").to_string()), __XlatePyVal::List(vec![__XlatePyVal::Int(((30)) as i128)]))]), self.__base.long_message, None);
     }
     pub fn test_invalid_values_fall_back(&mut self) {
-        let mut result = crate::core::general::commentgacha::settings::normalize_settings(&(serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&("yes")).unwrap()), (("cooldown_seconds").to_string(), serde_json::to_value(&(7)).unwrap()), (("blocked_source_channel_ids").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap(), serde_json::Value::String(("20").to_string()), serde_json::to_value(&(true)).unwrap(), serde_json::to_value(&(10)).unwrap(), { let _ = (()); serde_json::Value::Null }])).unwrap()), (("blocked_trigger_channel_ids").to_string(), serde_json::to_value(&("123")).unwrap())].into_iter().collect())));
+        let mut result = crate::core::general::commentgacha::settings::normalize_settings(&(serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&("yes")).unwrap()), (("cooldown_seconds").to_string(), serde_json::to_value(&(7)).unwrap()), (("blocked_source_channel_ids").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(10)).unwrap(), serde_json::Value::String(("20").to_string()), serde_json::to_value(&(true)).unwrap(), serde_json::to_value(&(10)).unwrap(), { let _ = (()); serde_json::Value::Null }]))).unwrap()), (("blocked_trigger_channel_ids").to_string(), serde_json::to_value(&("123")).unwrap())].into_iter().collect())));
         __xlate_assert_eq(__xlate_py_from_json(&(result)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("enabled").to_string()), __XlatePyVal::Bool((true))), (__XlatePyVal::Str(("cooldown_seconds").to_string()), __XlatePyVal::Int(((1)) as i128)), (__XlatePyVal::Str(("blocked_source_channel_ids").to_string()), __XlatePyVal::List(vec![__XlatePyVal::Int(((10)) as i128)])), (__XlatePyVal::Str(("blocked_trigger_channel_ids").to_string()), __XlatePyVal::List(vec![]))]), self.__base.long_message, None);
     }
     pub fn test_blocked_cap_25(&mut self) {
@@ -6700,7 +6700,7 @@ impl FakeWebhook {
 // UNIMPLEMENTED: function `hist_message` has unannotated parameter(s): author (tests/test_commentgacha_settings.py:177:0)
 
 pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
-    __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("me".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(5)).unwrap())]))).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(channels.iter().cloned().collect::<Vec<_>>())).unwrap()), ("threads".to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())])
+    __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("me".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(5)).unwrap())]))).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(channels.iter().cloned().collect::<Vec<_>>())).unwrap()), ("threads".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())])
 }
 
 // UNIMPLEMENTED: class FakeMessage: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:191:0)
@@ -6781,43 +6781,43 @@ impl CogSettingsGateTest {
         cog
     }
     pub async fn test_disabled_guild_does_not_repost(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general".to_string());
         (self.run_with(&(settings_dict(HashMap::from([("enabled".to_string(), serde_json::to_value(&(false)).unwrap())]))), FakeMessage::new("コメントガチャ".to_string(), channel, (), ()))).await;
         (channel.create_webhook).assert_not_awaited();
     }
     pub async fn test_blocked_trigger_channel_does_not_repost(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general");
-        (self.run_with(&(settings_dict(HashMap::from([("blocked_trigger_channel_ids".to_string(), vec![serde_json::to_value(&(100)).unwrap()])]))), FakeMessage::new("コメントガチャ".to_string(), channel, (), ()))).await;
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general".to_string());
+        (self.run_with(&(settings_dict(HashMap::from([("blocked_trigger_channel_ids".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(100)).unwrap()]))]))), FakeMessage::new("コメントガチャ".to_string(), channel, (), ()))).await;
         (channel.create_webhook).assert_not_awaited();
     }
     pub async fn test_blocked_source_same_channel_does_not_repost(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general");
-        (self.run_with(&(settings_dict(HashMap::from([("blocked_source_channel_ids".to_string(), vec![serde_json::to_value(&(100)).unwrap()])]))), FakeMessage::new("コメントガチャ".to_string(), channel, (), ()))).await;
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general".to_string());
+        (self.run_with(&(settings_dict(HashMap::from([("blocked_source_channel_ids".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(100)).unwrap()]))]))), FakeMessage::new("コメントガチャ".to_string(), channel, (), ()))).await;
         (channel.create_webhook).assert_not_awaited();
     }
     pub async fn test_blocked_source_named_channel_does_not_repost(&mut self) {
-        let mut here = FakeChannel::new(vec![], 100, "general");
-        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言".to_string(), ())], 200, "雑談");
+        let mut here = FakeChannel::new(vec![], 100, "general".to_string());
+        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言".to_string(), ())], 200, "雑談".to_string());
         let mut message = FakeMessage::new("コメントガチャ#雑談".to_string(), here, make_guild(vec![serde_json::to_value(&(here)).unwrap(), serde_json::to_value(&(there)).unwrap()]), ());
-        (self.run_with(&(settings_dict(HashMap::from([("blocked_source_channel_ids".to_string(), vec![serde_json::to_value(&(200)).unwrap()])]))), message)).await;
+        (self.run_with(&(settings_dict(HashMap::from([("blocked_source_channel_ids".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(200)).unwrap()]))]))), message)).await;
         (here.create_webhook).assert_not_awaited();
     }
     pub async fn test_unblocked_named_channel_still_works(&mut self) {
-        let mut here = FakeChannel::new(vec![], 100, "general");
-        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言".to_string(), ())], 200, "雑談");
+        let mut here = FakeChannel::new(vec![], 100, "general".to_string());
+        let mut there = FakeChannel::new(vec![hist_message(700, "雑談の名発言".to_string(), ())], 200, "雑談".to_string());
         let mut message = FakeMessage::new("コメントガチャ#雑談".to_string(), here, make_guild(vec![serde_json::to_value(&(here)).unwrap(), serde_json::to_value(&(there)).unwrap()]), ());
-        (self.run_with(&(settings_dict(HashMap::from([("blocked_source_channel_ids".to_string(), vec![serde_json::to_value(&(999)).unwrap()])]))), message)).await;
+        (self.run_with(&(settings_dict(HashMap::from([("blocked_source_channel_ids".to_string(), serde_json::Value::Array(vec![serde_json::to_value(&(999)).unwrap()]))]))), message)).await;
         let mut kwargs = ((here.webhook.send).await_args()).kwargs_pyval();
         __xlate_assert_eq(__xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("content").to_string())), __XlatePyVal::Str(("雑談の名発言").to_string()), self.__base.long_message, None);
     }
     pub async fn test_cooldown_preset_applies(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general".to_string());
         let mut now = vec![1000.0];
         let mut cog = self.make_cog(|| __xlate_index(&(now), 0 as i64));
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha_settings.py:254:8)
     }
     pub async fn test_cooldown_zero_allows_immediate_redraw(&mut self) {
-        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general");
+        let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general".to_string());
         let mut cog = self.make_cog(|| 1000.0);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha_settings.py:267:8)
         __xlate_assert_eq(__XlatePyVal::Int((((channel.webhook.send).await_count())) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);

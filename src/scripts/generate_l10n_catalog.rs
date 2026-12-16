@@ -475,7 +475,7 @@ pub fn main() {
                     if (((value).len() as i64) > 500 || value.startswith(("http://".to_string(), "https://".to_string(), ("SELECT ").to_string(), ("INSERT ").to_string(), ("UPDATE ").to_string(), ("CREATE ").to_string(), ("ALTER ").to_string()))) {
                         continue;
                     }
-                    let mut entry = (__global_values().lock().unwrap().clone()).as_object_mut().unwrap().entry(value).or_insert(serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&(value)).unwrap()), (("locations").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect())).clone();
+                    let mut entry = (__global_values().lock().unwrap().clone()).as_object_mut().unwrap().entry(value).or_insert(serde_json::Value::Object(vec![(("text").to_string(), serde_json::to_value(&(value)).unwrap()), (("locations").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect())).clone();
                     let mut locations = (entry).get("locations").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locations"))).clone();
                     if !((locations.is_array())) { __xlate_raise("AssertionError", String::new()); }
                     if ((locations.as_array().unwrap().clone()).len() as i64) < 5 {

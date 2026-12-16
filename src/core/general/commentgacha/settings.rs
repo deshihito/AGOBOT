@@ -1352,7 +1352,7 @@ pub const MAX_BLOCKED_CHANNELS: i64 = 25;
 
 pub fn __data_DEFAULTS() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("cooldown_seconds").to_string(), serde_json::to_value(&(DEFAULT_COOLDOWN_SECONDS)).unwrap()), (("blocked_source_channel_ids").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap()), (("blocked_trigger_channel_ids").to_string(), serde_json::to_value(&(Vec::<serde_json::Value>::new())).unwrap())].into_iter().collect()))
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(true)).unwrap()), (("cooldown_seconds").to_string(), serde_json::to_value(&(DEFAULT_COOLDOWN_SECONDS)).unwrap()), (("blocked_source_channel_ids").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("blocked_trigger_channel_ids").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())].into_iter().collect()))
 }
 
 pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {

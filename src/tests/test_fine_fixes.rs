@@ -9066,9 +9066,9 @@ impl PanelComponentsTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut store = crate::core::general::items::items::ItemStore::new(std::path::PathBuf::from(tmp).join("items.json"), Some(__XlateRandom::new_seeded(42)), 20, 60.0);
-        store.add("1".to_string(), "scrap".to_string(), 3, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 3, { None }, { None });
         let mut cog = WorkshopCog::new(_FakeBot::new(&(serde_json::Value::Object(vec![].into_iter().collect()))), { None }, Some(store));
-        let mut view = CraftView::new(cog, 1, serde_json::to_value(&(false)).unwrap());
+        let mut view = CraftView::new(cog, 1, false);
         let mut selects = view.clone().get_children().iter().filter(|c| ({ let __t = &((**c)); (__t.is_ui_kind("Select")) })).map(|c| ((*c)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((selects).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         { let __v = match &(view.first) { Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
@@ -9111,7 +9111,7 @@ impl PrisonStoreTest {
         let __td_10 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_10.name();
         let mut store = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
-        store.imprison("1".to_string(), 5, 0.0, "baton_counter", __data_T0());
+        store.imprison("1".to_string(), 5.0, 0.0, "baton_counter".to_string(), Some(__data_T0()));
         __xlate_assert_true(__XlatePyVal::Bool((store.is_imprisoned("1".to_string(), Some(__data_T0())))), self.__base.long_message, None);
         __xlate_assert_almost_eq(__XlatePyVal::Float((store.remaining_seconds("1".to_string(), Some(__data_T0())))), __XlatePyVal::Int(((300)) as i128), None, Some((1) as f64), false, self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((store.is_imprisoned("1".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 6, 0, 0))))))), self.__base.long_message, None);
@@ -9123,7 +9123,7 @@ impl PrisonStoreTest {
         let tmp = __td_11.name();
         let mut path = std::path::PathBuf::from(tmp).join("prison.json");
         let mut store = crate::core::game::hub::prison::PrisonStore::new(path, { None }, 20, 60.0);
-        store.imprison("1".to_string(), 0.0, 6.0, "mud_hat_failure", __data_T0());
+        store.imprison("1".to_string(), 0.0, 6.0, "mud_hat_failure".to_string(), Some(__data_T0()));
         store.flush();
         let mut reloaded = crate::core::game::hub::prison::PrisonStore::new(path, { None }, 20, 60.0);
         __xlate_assert_true(__XlatePyVal::Bool((reloaded.is_imprisoned("1".to_string(), Some(((__data_T0() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))))))), self.__base.long_message, None);
@@ -9134,8 +9134,8 @@ impl PrisonStoreTest {
         let __td_12 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_12.name();
         let mut store = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
-        store.imprison("1".to_string(), 0.0, 6.0, "", __data_T0());
-        store.imprison("1".to_string(), 5, 0.0, "", __data_T0());
+        store.imprison("1".to_string(), 0.0, 6.0, "".to_string(), Some(__data_T0()));
+        store.imprison("1".to_string(), 5.0, 0.0, "".to_string(), Some(__data_T0()));
         __xlate_assert_almost_eq(__XlatePyVal::Float((store.remaining_seconds("1".to_string(), Some(__data_T0())))), __xlate_py_binop("*", __XlatePyVal::Int(((6)) as i128), __XlatePyVal::Int(((3600)) as i128)), None, Some((1) as f64), false, self.__base.long_message, None);
         __td_12.exit();
     }
@@ -9144,7 +9144,7 @@ impl PrisonStoreTest {
         let tmp = __td_13.name();
         let mut store = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(tmp).join("prison.json"), { None }, 20, 60.0);
         { let __v = match &(crate::core::game::hub::prison::block_message("1".to_string(), Some(__data_T0()), Some(store))) { Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
-        store.imprison("1".to_string(), 5, 0.0, "", __data_T0());
+        store.imprison("1".to_string(), 5.0, 0.0, "".to_string(), Some(__data_T0()));
         let mut message = crate::core::game::hub::prison::block_message("1".to_string(), Some(__data_T0()), Some(store));
         __xlate_assert_in(__XlatePyVal::Str(("逮捕中").to_string()), match &(message) { Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("あと約5分").to_string()), match &(message) { Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
@@ -9192,8 +9192,8 @@ impl StealItemsTest {
         let tmp = __td_20.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]));
         let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
-        store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, (), { None });
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, { None }, { None });
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("大警棒で撃退").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("逮捕されました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -9209,8 +9209,8 @@ impl StealItemsTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]));
         let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
         cog._rng = _ScriptedRandom::new(vec![0.0]);
-        store.add("2".to_string(), crate::core::general::items::items::BATON_ITEM, 1, (), { None });
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        store.add("2".to_string(), crate::core::general::items::items::BATON_ITEM, 1, { None }, { None });
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("警棒で撃退").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("2".to_string(), crate::core::general::items::items::BATON_ITEM, { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_almost_eq(__XlatePyVal::Float(((cog.prison_store).as_ref().expect("NoneType has no attribute").remaining_seconds("1".to_string(), Some(__data_T0())))), __xlate_py_binop("*", __XlatePyVal::Int(((30)) as i128), __XlatePyVal::Int(((60)) as i128)), None, Some((1) as f64), false, self.__base.long_message, None);
@@ -9222,8 +9222,8 @@ impl StealItemsTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]));
         let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
         cog._rng = _ScriptedRandom::new(vec![0.99]);
-        store.add("2".to_string(), crate::core::general::items::items::BATON_ITEM, 1, (), { None });
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        store.add("2".to_string(), crate::core::general::items::items::BATON_ITEM, 1, { None }, { None });
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("成功").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("2".to_string(), crate::core::general::items::items::BATON_ITEM, { None }))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool(((cog.prison_store).as_ref().expect("NoneType has no attribute").is_imprisoned("1".to_string(), Some(__data_T0())))), self.__base.long_message, None);
@@ -9234,10 +9234,10 @@ impl StealItemsTest {
         let tmp = __td_27.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]));
         let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
-        store.add("2".to_string(), "steal_charm".to_string(), 1, (), { None });
+        store.add("2".to_string(), "steal_charm".to_string(), 1, { None }, { None });
         store.use_item("2".to_string(), "steal_charm".to_string(), { None });
-        store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, (), { None });
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        store.add("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, 1, { None }, { None });
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("防犯チャーム").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("2".to_string(), crate::core::general::items::items::DAI_BATON_ITEM, { None }))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool(((cog.prison_store).as_ref().expect("NoneType has no attribute").is_imprisoned("1".to_string(), Some(__data_T0())))), self.__base.long_message, None);
@@ -9249,8 +9249,8 @@ impl StealItemsTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]));
         let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
         cog._rng = _ScriptedRandom::new(vec![0.5]);
-        store.add("1".to_string(), crate::core::general::items::items::MUD_HAT_ITEM, 1, (), { None });
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        store.add("1".to_string(), crate::core::general::items::items::MUD_HAT_ITEM, 1, { None }, { None });
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("上乗せ").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Dict((wallet.balances).iter().map(|(__pyk_31, __pyv_32)| (__XlatePyVal::Str((__pyk_31).to_string()), __XlatePyVal::Int((*(__pyv_32)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("1").to_string()), __XlatePyVal::Int(((7000)) as i128)), (__XlatePyVal::Str(("2").to_string()), __XlatePyVal::Int(((4000)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), crate::core::general::items::items::MUD_HAT_ITEM, { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -9262,8 +9262,8 @@ impl StealItemsTest {
         let tmp = __td_33.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]));
         let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.99])));
-        store.add("1".to_string(), crate::core::general::items::items::MUD_HAT_ITEM, 1, (), { None });
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        store.add("1".to_string(), crate::core::general::items::items::MUD_HAT_ITEM, 1, { None }, { None });
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("失敗").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("逮捕されました").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((store.count("1".to_string(), crate::core::general::items::items::MUD_HAT_ITEM, { None }))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -9275,8 +9275,8 @@ impl StealItemsTest {
         let tmp = __td_34.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]));
         let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.99])));
-        store.add("1".to_string(), crate::core::general::items::items::DAI_MUD_HAT_ITEM, 1, (), { None });
-        __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        store.add("1".to_string(), crate::core::general::items::items::DAI_MUD_HAT_ITEM, 1, { None }, { None });
+        __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_almost_eq(__XlatePyVal::Float(((cog.prison_store).as_ref().expect("NoneType has no attribute").remaining_seconds("1".to_string(), Some(__data_T0())))), __xlate_py_binop("*", __XlatePyVal::Int(((60)) as i128), __XlatePyVal::Int(((60)) as i128)), None, Some((1) as f64), false, self.__base.long_message, None);
         __td_34.exit();
     }
@@ -9285,9 +9285,9 @@ impl StealItemsTest {
         let tmp = __td_35.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]));
         let (mut cog, mut store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.5])));
-        store.add("1".to_string(), crate::core::general::items::items::MASTER_THIEF_ITEM, 1, (), { None });
+        store.add("1".to_string(), crate::core::general::items::items::MASTER_THIEF_ITEM, 1, { None }, { None });
         store.use_item("1".to_string(), crate::core::general::items::items::MASTER_THIEF_ITEM, { None });
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("成功").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Dict((wallet.balances).iter().map(|(__pyk_38, __pyv_39)| (__XlatePyVal::Str((__pyk_38).to_string()), __XlatePyVal::Int((*(__pyv_39)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("1").to_string()), __XlatePyVal::Int(((2000)) as i128)), (__XlatePyVal::Str(("2").to_string()), __XlatePyVal::Int(((9000)) as i128))]), self.__base.long_message, None);
         __td_35.exit();
@@ -9297,8 +9297,8 @@ impl StealItemsTest {
         let tmp = __td_40.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]));
         let (mut cog, mut _store) = _circulation(tmp, wallet, Some(_ScriptedRandom::new(vec![0.0])));
-        (cog.prison_store).as_ref().expect("NoneType has no attribute").imprison("1".to_string(), 5, 0.0, "", __data_T0());
-        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
+        (cog.prison_store).as_ref().expect("NoneType has no attribute").imprison("1".to_string(), 5.0, 0.0, "".to_string(), Some(__data_T0()));
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, Some(__data_T0())));
         __xlate_assert_in(__XlatePyVal::Str(("逮捕中").to_string()), __XlatePyVal::Str((message).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Dict((wallet.balances).iter().map(|(__pyk_43, __pyv_44)| (__XlatePyVal::Str((__pyk_43).to_string()), __XlatePyVal::Int((*(__pyv_44)) as i128))).collect()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("1").to_string()), __XlatePyVal::Int(((1000)) as i128)), (__XlatePyVal::Str(("2").to_string()), __XlatePyVal::Int(((10000)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((cog.steal_store).as_ref().expect("NoneType has no attribute").actor_status("1".to_string(), Some(__data_T0())))), __XlatePyVal::Str(("today_count").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
@@ -9347,7 +9347,7 @@ impl PrisonBlockTest {
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         self._old_shared = crate::core::game::hub::prison::__global__shared_store().lock().unwrap().clone();
         { let __v = crate::core::game::hub::prison::PrisonStore::new(std::path::PathBuf::from(self._tmp.name()).join("prison.json"), { None }, 20, 60.0); *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
-        crate::core::game::hub::prison::shared_store().imprison("1".to_string(), 0.0, 1.0, "", ());
+        crate::core::game::hub::prison::shared_store().imprison("1".to_string(), 0.0, 1.0, "".to_string(), { None });
     }
     pub fn tearDown(&mut self) {
         { let __v = self._old_shared; *crate::core::game::hub::prison::__global__shared_store().lock().unwrap() = __v; }
@@ -9379,7 +9379,7 @@ impl PrisonBlockTest {
         let __td_62 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_62.name();
         let mut store = crate::core::general::items::items::ItemStore::new(std::path::PathBuf::from(tmp).join("items.json"), Some(__XlateRandom::new_seeded(42)), 20, 60.0);
-        store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 2, { None }, { None });
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000)]));
         let mut cog = ItemsCog::new(_FakeBot::new(&(serde_json::to_value(&(serde_json::Value::Object(vec![(("WalletCog").to_string(), serde_json::to_value(&(wallet)).unwrap())].into_iter().collect()))).unwrap())), Some(store));
         __xlate_assert_in(__XlatePyVal::Str(("逮捕中").to_string()), __XlatePyVal::Str((__xlate_block_on(cog.execute_sell(1, "scrap".to_string(), 1))).to_string()), self.__base.long_message, None);
@@ -9420,7 +9420,7 @@ impl PrisonBlockTest {
         let tmp = __td_67.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut _store) = _circulation(tmp, wallet, { None });
-        (cog.prison_store).as_ref().expect("NoneType has no attribute").imprison("1".to_string(), 0.0, 1.0, "", __data_T0());
+        (cog.prison_store).as_ref().expect("NoneType has no attribute").imprison("1".to_string(), 0.0, 1.0, "".to_string(), Some(__data_T0()));
         __xlate_assert_in(__XlatePyVal::Str(("逮捕中").to_string()), __XlatePyVal::Str((__xlate_block_on(cog.execute_mining(1, Some(__data_T0())))).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("逮捕中").to_string()), __XlatePyVal::Str((__xlate_block_on(cog.execute_lottery_buy(1, 1, Some(__data_T0())))).to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((wallet.balances).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1"))).clone())) as i128), __XlatePyVal::Int(((10000)) as i128), self.__base.long_message, None);
@@ -9484,7 +9484,7 @@ impl SellUnificationTest {
         let __td_76 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_76.name();
         let mut store = crate::core::general::items::items::ItemStore::new(std::path::PathBuf::from(tmp).join("items.json"), Some(__XlateRandom::new_seeded(42)), 20, 60.0);
-        store.add("1".to_string(), "circuit_piece".to_string(), 3, (), { None });
+        store.add("1".to_string(), "circuit_piece".to_string(), 3, { None }, { None });
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 0)]));
         let mut cog = ItemsCog::new(_FakeBot::new(&(serde_json::to_value(&(serde_json::Value::Object(vec![(("WalletCog").to_string(), serde_json::to_value(&(wallet)).unwrap())].into_iter().collect()))).unwrap())), Some(store));
         let mut message = __xlate_block_on(cog.execute_sell(1, "circuit_piece".to_string(), 2));
@@ -9497,7 +9497,7 @@ impl SellUnificationTest {
         let __td_77 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_77.name();
         let mut store = crate::core::general::items::items::ItemStore::new(std::path::PathBuf::from(tmp).join("items.json"), Some(__XlateRandom::new_seeded(42)), 20, 60.0);
-        store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 1, { None }, { None });
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 500)]));
         let mut cog = ItemsCog::new(_FakeBot::new(&(serde_json::to_value(&(serde_json::Value::Object(vec![(("WalletCog").to_string(), serde_json::to_value(&(wallet)).unwrap())].into_iter().collect()))).unwrap())), Some(store));
         let mut message = __xlate_block_on(cog.execute_sell(1, "scrap".to_string(), 5));
@@ -9630,10 +9630,10 @@ impl PanelV2Test {
         let __td_91 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_91.name();
         let mut store = crate::core::general::items::items::ItemStore::new(std::path::PathBuf::from(tmp).join("items.json"), Some(__XlateRandom::new_seeded(42)), 20, 60.0);
-        store.add("1".to_string(), "scrap".to_string(), 2, (), { None });
+        store.add("1".to_string(), "scrap".to_string(), 2, { None }, { None });
         let mut cog = WorkshopCog::new(_FakeBot::new(&(serde_json::Value::Object(vec![].into_iter().collect()))), { None }, Some(store));
         self._assert_wrappable(BuyMachineView::new(cog, 1));
-        self._assert_wrappable(CraftView::new(cog, 1, serde_json::to_value(&(false)).unwrap()));
+        self._assert_wrappable(CraftView::new(cog, 1, false));
         __td_91.exit();
     }
     pub fn test_market_view_wraps(&mut self) {

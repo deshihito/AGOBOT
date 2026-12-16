@@ -8903,7 +8903,7 @@ impl SetupRolesTest {
     }
     pub async fn test_yandere_selectable_via_second_exclude_select(&mut self) {
         let mut view = SetupView::new(self.game, (), self.channel);
-        let mut inter = __XlateNamespace::new(vec![("data".to_string(), serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("ヤンデレ").to_string())])).unwrap())].into_iter().collect())), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
+        let mut inter = __XlateNamespace::new(vec![("data".to_string(), serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("ヤンデレ").to_string())]))).unwrap())].into_iter().collect())), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (view._exc_callback_b(inter)).await;
         __xlate_assert_in(__XlatePyVal::Str(("ヤンデレ").to_string()), __XlatePyVal::List((self.game.excluded_roles).iter().map(|__pyv_34| __xlate_py_from_json((__pyv_34))).collect()), self.__base.long_message, None);
     }

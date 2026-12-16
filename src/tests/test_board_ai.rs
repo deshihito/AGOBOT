@@ -5050,9 +5050,9 @@ impl ShogiMoveFlowTest {
         let mut session = self.promotion_session(cog);
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = self.make_interaction(channel);
-        (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("A").to_string(), serde_json::to_value(&((serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap())].into_iter().collect()), "A", 0)).await;
+        (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("A").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(3)).unwrap(), serde_json::to_value(&(3)).unwrap()]))).unwrap())].into_iter().collect()), "A", 0)).await;
         __xlate_assert_eq(__XlatePyVal::Str((session.state).to_string()), __XlatePyVal::Str(("select_dest").to_string()), self.__base.long_message, None);
-        (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("A").to_string(), serde_json::to_value(&((serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap())].into_iter().collect()), "A", 0)).await;
+        (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("A").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]))).unwrap())].into_iter().collect()), "A", 0)).await;
         __xlate_assert_eq(__XlatePyVal::Str((session.state).to_string()), __XlatePyVal::Str(("select_promote").to_string()), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((session.acted)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((session.game).as_ref().and_then(|__v| __v.get("turn")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Repr(format!("{:?}", (Color::SENTE)), "Color".to_string()), self.__base.long_message, None);
@@ -5091,10 +5091,10 @@ impl ShogiMoveFlowTest {
         game.turn = serde_json::to_value(&(Color::SENTE)).unwrap();
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = self.make_interaction(channel);
-        (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("A").to_string(), serde_json::to_value(&((serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(4)).unwrap()))).unwrap())].into_iter().collect()), "A", 0)).await;
+        (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("A").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(4)).unwrap()]))).unwrap())].into_iter().collect()), "A", 0)).await;
         __xlate_assert_eq(__XlatePyVal::Str((session.state).to_string()), __XlatePyVal::Str(("select_dest").to_string()), self.__base.long_message, None);
         interaction.get_attr("followup").reset_mock();
-        (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("B").to_string(), serde_json::to_value(&((serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap())].into_iter().collect()), "B", 0)).await;
+        (cog.handle_select(interaction, session, serde_json::Value::Object(vec![(("B").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(3)).unwrap()]))).unwrap())].into_iter().collect()), "B", 0)).await;
         __xlate_assert_false(__XlatePyVal::Bool((session.acted)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((session.state).to_string()), __XlatePyVal::Str(("select_dest").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((session.game).as_ref().and_then(|__v| __v.get("turn")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Repr(format!("{:?}", (Color::SENTE)), "Color".to_string()), self.__base.long_message, None);
