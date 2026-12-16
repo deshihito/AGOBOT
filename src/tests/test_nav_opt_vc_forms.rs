@@ -6379,7 +6379,7 @@ impl VcFormRegistryTest {
     }
     pub fn test_form_actions_not_for_ai(&mut self) {
         for value in { let __t = (("gvc_room_create".to_string(), "gvc_room_theme".to_string(), "gvc_room_delete".to_string(), "gvc_lang_setting".to_string(), "tts_start".to_string(), "trigger_register".to_string(), "echo_delay".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone(), __t.6.clone()].into_iter() } {
-            let mut spec = (self.specs).get(&value).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value))).clone();
+            let mut spec = (self.specs).get((value).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value))).clone();
             __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_127| __XlatePyVal::Str((__pyv_127).to_string())).collect()), self.__base.long_message, Some(format!("{}", value)));
             __xlate_assert_in(__XlatePyVal::Str(("palette").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_129| __XlatePyVal::Str((__pyv_129).to_string())).collect()), self.__base.long_message, Some(format!("{}", value)));
             __xlate_assert_in(__XlatePyVal::Str(("shortcut").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_131| __XlatePyVal::Str((__pyv_131).to_string())).collect()), self.__base.long_message, Some(format!("{}", value)));

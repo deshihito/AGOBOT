@@ -870,12 +870,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -4214,75 +4208,6 @@ fn __xlate_arg_format_action(
     __parts.concat()
 }
 
-#[allow(dead_code)]
-fn __xlate_arg_to_json(__v: &__XlateArgValue) -> serde_json::Value {
-    match __v {
-        __XlateArgValue::Null => serde_json::Value::Null,
-        __XlateArgValue::Suppress => serde_json::Value::String("==SUPPRESS==".to_string()),
-        __XlateArgValue::Bool(__b) => serde_json::Value::Bool(*__b),
-        __XlateArgValue::Int(__n) => serde_json::json!(*__n),
-        __XlateArgValue::Float(__f) => serde_json::json!(*__f),
-        __XlateArgValue::Str(__s) | __XlateArgValue::Path(__s) => {
-            serde_json::Value::String(__s.clone())
-        }
-        __XlateArgValue::List(__xs) => {
-            serde_json::Value::Array(__xs.iter().map(__xlate_arg_to_json).collect())
-        }
-        __XlateArgValue::Dict(__xs) => {
-            let mut __map = serde_json::Map::new();
-            for (__k, __val) in __xs {
-                __map.insert(__k.clone(), __xlate_arg_to_json(__val));
-            }
-            serde_json::Value::Object(__map)
-        }
-        __XlateArgValue::Func(_) => serde_json::Value::String(__v.py_repr()),
-    }
-}
-#[allow(dead_code)]
-fn __xlate_arg_from_json(__v: &serde_json::Value) -> __XlateArgValue {
-    match __v {
-        serde_json::Value::Null => __XlateArgValue::Null,
-        serde_json::Value::Bool(__b) => __XlateArgValue::Bool(*__b),
-        serde_json::Value::Number(__n) => {
-            if let Some(__i) = __n.as_i64() {
-                __XlateArgValue::Int(__i)
-            } else if let Some(__f) = __n.as_f64() {
-                __XlateArgValue::Float(__f)
-            } else {
-                __XlateArgValue::Null
-            }
-        }
-        serde_json::Value::String(__s) => __XlateArgValue::Str(__s.clone()),
-        serde_json::Value::Array(__xs) => {
-            __XlateArgValue::List(__xs.iter().map(__xlate_arg_from_json).collect())
-        }
-        serde_json::Value::Object(__map) => __XlateArgValue::Dict(
-            __map.iter().map(|(__k, __val)| (__k.clone(), __xlate_arg_from_json(__val))).collect(),
-        ),
-    }
-}
-#[allow(dead_code)]
-fn __xlate_args_to_json(__args: &__XlateArgs) -> serde_json::Value {
-    let mut __map = serde_json::Map::new();
-    for (__k, __v) in __args.snapshot() {
-        __map.insert(__k, __xlate_arg_to_json(&__v));
-    }
-    serde_json::Value::Object(__map)
-}
-#[allow(dead_code)]
-impl __XlateArgs {
-    fn get_json(&self, __name: &str) -> serde_json::Value {
-        __xlate_arg_to_json(&self.get_value(__name))
-    }
-    fn get_json_or(&self, __name: &str, __default: serde_json::Value) -> serde_json::Value {
-        if self.has_attr(__name) {
-            self.get_json(__name)
-        } else {
-            __default
-        }
-    }
-}
-
 
 // from __future__ import annotations (compile-time only)
 
@@ -4429,10 +4354,10 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut parser = __XlateArgParser::new(__XlateParserConfig { description: Some("Safely reconcile a local bot_kv.json snapshot with the local botdb.\n\nDefault mode is read-only. Normal JSON entries are inserted only when their\n(namespace, key) is absent in PostgreSQL. The durable __pending__ journal is\nthen applied last: pending values overwrite their key and pending deletes remove\nit, matching KVStore's latest intended local state. Values are never printed.\n".to_string()), ..Default::default() });
-        todo!("UNIMPLEMENTED: argparse value expression of unknown type (None) is unsupported");
+        parser.clone().add_argument(__XlateActionConfig { option_strings: vec!["--file".to_string()], type_name: Some("Path".to_string()), default: Some(__XlateArgValue::from_path({ let __p_ref = &(std::path::PathBuf::from({ let __d = std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default()).join("BOT").join("bot_kv.json").to_string_lossy().into_owned().to_string(); std::env::var(&"BOT_KV_FILE").unwrap_or(__d) })); let __p = __p_ref.to_string_lossy(); if __p == "~" { std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default()) } else if let Some(__rest) = __p.strip_prefix("~/") { std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(__rest) } else { __p_ref.to_path_buf() } })), help: Some("bot_kv.json snapshot (default: BOT_KV_FILE or ~/BOT/bot_kv.json)".to_string()), ..Default::default() });
         parser.clone().add_argument(__XlateActionConfig { option_strings: vec!["--apply".to_string()], kind: __XlateActionKind::StoreTrue, help: Some("apply missing local entries and pending journal operations".to_string()), ..Default::default() });
         let mut args = parser.clone().parse_args_ns(None, None);
-        reconcile(args.clone().get_json("file"), args.clone().get_bool("apply"));
+        reconcile(&(args.clone().get_path("file")), args.clone().get_bool("apply"));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

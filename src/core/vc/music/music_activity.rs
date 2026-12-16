@@ -1691,8 +1691,8 @@ pub fn build_music_activity_snapshot(state: &Value, is_playing: bool, now: Optio
     if (!((track.is_array() || track.is_array())) || __len(&track) < 5) {
         return result;
     }
-    let mut title = __xlate_slice_str(&__str_of(&{ let __v = ((track).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }).replace("\r", " ").replace("\n", " ").trim().to_string(), None, Some(200 as i64), None);
-    if __xlate_value_compare("is-not", &(track).get(((4)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &serde_json::to_value(&(true)).unwrap()) {
+    let mut title = __xlate_slice_str(&__str_of(&{ let __v = ({ let __v = &(track); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }).replace("\r", " ").replace("\n", " ").trim().to_string(), None, Some(200 as i64), None);
+    if __xlate_value_compare("is-not", &{ let __v = &(track); let __i: i64 = (4) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, &serde_json::to_value(&(true)).unwrap()) {
         return { let mut __dict_4 = serde_json::Map::new(); match &(result) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_4.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_4.insert(("status").to_string(), serde_json::to_value(&("unsupported")).unwrap()); __dict_4.insert(("title").to_string(), serde_json::to_value(&(title)).unwrap()); serde_json::Value::Object(__dict_4) };
     }
     let mut video_id = extract_youtube_video_id(__get(&state, "current_yt_page_url"));
@@ -1712,7 +1712,7 @@ pub fn build_music_activity_snapshot(state: &Value, is_playing: bool, now: Optio
             position += f64::max(((0.0) as f64), ((server_time - started_at) as f64)) * speed;
         }
     }
-    let mut duration = f64::max(((0.0) as f64), ((_finite_number(&((track).get(((2)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()), 0.0)) as f64));
+    let mut duration = f64::max(((0.0) as f64), ((_finite_number(&({ let __v = &(track); let __i: i64 = (2) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }), 0.0)) as f64));
     if duration > 0.0 {
         position = f64::min(((position) as f64), ((duration) as f64));
     }

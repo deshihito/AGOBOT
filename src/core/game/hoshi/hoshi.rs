@@ -1927,7 +1927,7 @@ impl HoshiGame {
         if (self.phase.as_str() != "place" || user_id != self.current()) {
             return false;
         }
-        if (!{ let __in_lhs = kind; let __in_t = (FLOWER.to_string(), BOMB.to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } || ((self.owned).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).get(&kind).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))).clone() <= 0) {
+        if (!{ let __in_lhs = kind; let __in_t = (FLOWER.to_string(), BOMB.to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } || ((self.owned).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).get((kind).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))).clone() <= 0) {
             return false;
         }
         { let __v = 1; let __slot = (self.owned).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone().get_mut(&kind).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot -= __v; }
@@ -2014,7 +2014,7 @@ impl HoshiGame {
     pub fn _discard_random(&mut self, user_id: i64) -> Option<String> {
         let mut pool = vec![];
         for kind in { let __t = ((FLOWER.to_string(), BOMB.to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            pool.extend({ let __seq = (vec![kind]); let __n = ((((self.owned).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).get(&kind).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))).clone())).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
+            pool.extend({ let __seq = (vec![kind]); let __n = ((((self.owned).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).get((kind).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))).clone())).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
             pool.extend({ let __seq = (vec![kind]); let __n = (({ let __v = kind; (self.stacks).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone().iter().filter(|__x| *__x == &__v).count() as i64 })).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
             pool.extend({ let __seq = (vec![kind]); let __n = ((self.flipped.iter().filter(|(owner, k)| (owner == user_id && k == kind)).count() as i64)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
         }

@@ -1918,7 +1918,7 @@ impl LoveLetterGame {
         self.protected = std::collections::HashSet::new();
         let mut starter: Value = serde_json::Value::Null;
         if (first || !(!(self.last_round_winners).is_empty())) {
-            starter = ((self.players).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+            starter = { let __v = &((self.players).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         } else {
             starter = __xlate_index(&(self.last_round_winners), 0 as i64);
         }
@@ -1972,7 +1972,7 @@ impl LoveLetterGame {
     }
     pub fn _after_play(&mut self, event: &Value) {
         if __len((self.alive).as_ref().expect("object of type 'NoneType' has no len()")) == 1 {
-            self._finish_round(vec![((self.alive).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()], event);
+            self._finish_round(vec![{ let __v = &((self.alive).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }], event);
             return;
         }
         if !(!(self.deck).is_empty()) {
@@ -1988,7 +1988,7 @@ impl LoveLetterGame {
         }
         let mut idx = self.players.index((event).get("actor").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actor"))).clone());
         for step in 1..__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")) + 1 {
-            let mut nxt = ((self.players).as_ref().expect("NoneType is not subscriptable")).get(((__pymod(idx + step, __len((self.players).as_ref().expect("object of type 'NoneType' has no len()"))))) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+            let mut nxt = { let __v = &((self.players).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (__pymod(idx + step, __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
             if __xlate_value_compare("in", &nxt, &(self.alive).unwrap_or(serde_json::Value::Null)) {
                 self.turn_index = Some(serde_json::to_value(&(self.players.index(nxt))).unwrap());
                 break;

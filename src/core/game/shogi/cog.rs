@@ -4698,7 +4698,7 @@ impl ShogiRenderer {
             todo!("UNIMPLEMENTED: PIL Image.thumbnail is unsupported (resampling filter is not proven pixel-identical)");
             self.cache[ck] = serde_json::to_value(&(im)).unwrap();
         }
-        (self.cache).get(((ck)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()
+        { let __v = &(self.cache); let __i: i64 = (ck) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }
     }
     pub fn render<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> BytesIO {
         todo!("UNIMPLEMENTED: method `render` has unannotated parameter `labels`")

@@ -7763,7 +7763,7 @@ impl AutoplayRefillTest {
         let mut state = cog.get_state(1);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(state)), __XlatePyVal::Str(("autoplay_auto_count").to_string())), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        let mut meta = ((state).get("queue_requesters").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue_requesters"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut meta = { let __v = &((state).get("queue_requesters").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue_requesters"))).clone()); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(meta)), __XlatePyVal::Str(("user_id").to_string())), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(meta)), __XlatePyVal::Str(("auto").to_string())), __XlatePyVal::Str(("kind").to_string())), __XlatePyVal::Str(("history").to_string()), self.__base.long_message, None);
     }

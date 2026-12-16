@@ -3106,10 +3106,10 @@ impl WebApp {
                         let mut busy_projects: HashSet<String> = { let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<HashSet<String>>() };
                         let mut par_cache: HashMap<String, bool> = HashMap::new();
                         let mut parallel_ok = |pid: String| -> bool {
-                            if !par_cache.contains_key(&pid) {
+                            if !par_cache.contains_key((pid).as_str()) {
                                 par_cache.insert(pid, self._project_parallel_ok(pid));
                             }
-                            (par_cache).get(&pid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", pid))).clone()
+                            (par_cache).get((pid).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", pid))).clone()
                         };
                         for j in active {
                             user_counts.insert(((j).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).as_i64().unwrap(), user_counts.get(&(j).get("user_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id"))).clone()).cloned().unwrap_or(0) + 1);

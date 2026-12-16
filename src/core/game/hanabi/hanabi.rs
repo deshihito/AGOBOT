@@ -1923,7 +1923,7 @@ impl HanabiGame {
         }
         let mut card = self._take(user_id, index);
         let (mut color, mut num) = card;
-        let mut success = num == (self.piles).get(&color).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", color))).clone() + 1;
+        let mut success = num == (self.piles).get((color).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", color))).clone() + 1;
         if success {
             self.piles.insert(color, num);
             if (num == 5 && self.hints < MAX_HINTS) {

@@ -1376,7 +1376,7 @@ impl DoubtEngine {
         }
     }
     pub fn current_player_id(&mut self) -> Value {
-        ((self.players).as_ref().expect("NoneType is not subscriptable")).get(((self.current_turn_idx)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()
+        { let __v = &((self.players).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (self.current_turn_idx) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }
     }
     pub fn next_turn(&mut self) {
         self.current_turn_idx = __pymod(self.current_turn_idx + 1, __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")));

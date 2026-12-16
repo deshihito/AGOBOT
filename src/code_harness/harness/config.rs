@@ -865,12 +865,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1416,7 +1410,7 @@ pub fn config_path(explicit: Option<String>) -> PathBuf {
     if (env).as_ref().is_some_and(|__x| !__x.is_empty()) {
         return std::path::PathBuf::from(env.clone().unwrap());
     }
-    __truediv(((Path.cwd()) as f64), (("ago-harness.config.json") as f64))
+    std::env::current_dir().unwrap().join("ago-harness.config.json")
 }
 
 pub fn load_config(explicit: Option<String>) -> (HarnessConfig, PathBuf) {

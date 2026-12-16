@@ -2139,7 +2139,7 @@ pub fn build_history(previous: &Value, snapshot: &Value, cmd_hours: &Value, mut 
         }
     }
     if ((hours).len() as i64) > CMD_HOURS_KEEP {
-        hours = __xlate_slice_vec(&{ let mut __v = hours.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }, Some(-CMD_HOURS_KEEP as i64), None, None).iter().map(|k| (((*k)).clone(), (hours).get(&(*k)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*k)))).clone())).collect::<std::collections::HashMap<_, _>>();
+        hours = __xlate_slice_vec(&{ let mut __v = hours.keys().cloned().collect::<Vec<_>>(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }, Some(-CMD_HOURS_KEEP as i64), None, None).iter().map(|k| (((*k)).clone(), (hours).get(((*k)).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*k)))).clone())).collect::<std::collections::HashMap<_, _>>();
     }
     serde_json::Value::Object(vec![(("days").to_string(), serde_json::to_value(&(days)).unwrap()), (("cmd_hours").to_string(), serde_json::to_value(&(hours)).unwrap())].into_iter().collect())
 }

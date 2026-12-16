@@ -5891,7 +5891,7 @@ impl CipherGameTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((ALL_CODES).iter().map(|__pyv_4| __XlatePyVal::List((__pyv_4).iter().map(|__pyv_5| __XlatePyVal::Int((*(__pyv_5)) as i128)).collect())).collect())]), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
         let mut game = make_game();
         for team in { let __t = ((0, 1)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            let mut code = ((game.codes).as_ref().expect("NoneType is not subscriptable")).get(((team)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+            let mut code = { let __v = &((game.codes).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (team) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_set_of(__xlate_py_from_json(&(code)))]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
             __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List((({ let __v = (code); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|d| { let __cmp_8 = d; (__xlate_value_compare("<=", &serde_json::to_value(&(1)).unwrap(), &__cmp_8)) && (__xlate_value_compare("<=", &__cmp_8, &serde_json::to_value(&(4)).unwrap())) })).collect::<Vec<_>>()).iter().map(|__pyv_9| __XlatePyVal::Bool(*(__pyv_9))).collect())]), self.__base.long_message, None);
         }
@@ -5927,14 +5927,14 @@ impl CipherGameTest {
         let mut game = make_game();
         game.submit_hints(0, 1, vec!["a".to_string(), "b".to_string(), "c".to_string()]);
         game.submit_hints(1, 2, vec!["a".to_string(), "b".to_string(), "c".to_string()]);
-        __xlate_assert_false(__XlatePyVal::Bool((game.submit_intercept(0, 1, ((game.codes).as_ref().expect("NoneType is not subscriptable")).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()))), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((game.submit_intercept(0, 1, { let __v = &((game.codes).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }))), self.__base.long_message, None);
     }
     pub fn test_two_miscommunications_lose(&mut self) {
         let mut game = make_game();
-        play_round(game, Some(wrong_code(&(((game.codes).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()))), { None }, (), { let _ = (()); serde_json::Value::Null });
+        play_round(game, Some(wrong_code(&({ let __v = &((game.codes).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }))), { None }, (), { let _ = (()); serde_json::Value::Null });
         __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((game.miscom_tokens).iter().map(|__pyv_32| __XlatePyVal::Int((*(__pyv_32)) as i128)).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         game.start_round();
-        play_round(game, Some(wrong_code(&(((game.codes).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()))), { None }, (), { let _ = (()); serde_json::Value::Null });
+        play_round(game, Some(wrong_code(&({ let __v = &((game.codes).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }))), { None }, (), { let _ = (()); serde_json::Value::Null });
         __xlate_assert_true(__XlatePyVal::Bool((game.finished())), self.__base.long_message, None);
         __xlate_assert_eq(match &(game.winner) { Some(__pyv_34) => __XlatePyVal::Int((*(__pyv_34)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
@@ -5942,10 +5942,10 @@ impl CipherGameTest {
         let mut game = make_game();
         play_round(game, { None }, { None }, (), { let _ = (()); serde_json::Value::Null });
         game.start_round();
-        play_round(game, { None }, { None }, (), ((game.codes).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
+        play_round(game, { None }, { None }, (), { let __v = &((game.codes).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } });
         __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((game.intercept_tokens).iter().map(|__pyv_37| __XlatePyVal::Int((*(__pyv_37)) as i128)).collect()), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         game.start_round();
-        play_round(game, { None }, { None }, (), ((game.codes).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
+        play_round(game, { None }, { None }, (), { let __v = &((game.codes).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } });
         __xlate_assert_true(__XlatePyVal::Bool((game.finished())), self.__base.long_message, None);
         __xlate_assert_eq(match &(game.winner) { Some(__pyv_39) => __XlatePyVal::Int((*(__pyv_39)) as i128), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
@@ -5958,7 +5958,7 @@ impl CipherGameTest {
     }
     pub fn test_final_round_tiebreak_by_tokens(&mut self) {
         let mut game = make_game();
-        play_round(game, { None }, Some(wrong_code(&(((game.codes).as_ref().expect("NoneType is not subscriptable")).get(((1)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()))), (), { let _ = (()); serde_json::Value::Null });
+        play_round(game, { None }, Some(wrong_code(&({ let __v = &((game.codes).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (1) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }))), (), { let _ = (()); serde_json::Value::Null });
         game.round_index = MAX_ROUNDS - 1;
         __xlate_assert_false(__XlatePyVal::Bool((game.start_round())), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((game.finished())), self.__base.long_message, None);

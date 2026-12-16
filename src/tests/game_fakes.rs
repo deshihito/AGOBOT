@@ -4336,7 +4336,7 @@ impl FakeMessage {
         __this
     }
     pub fn embed(&mut self) -> Option<Value> {
-        if (self.embeds).as_ref().is_some_and(|__x| __truthy(__x)) { Some(((self.embeds).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()) } else { { let _ = (()); None } }
+        if (self.embeds).as_ref().is_some_and(|__x| __truthy(__x)) { Some({ let __v = &((self.embeds).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }) } else { { let _ = (()); None } }
     }
     pub fn text(&mut self) -> String {
         let mut parts = vec![{ let __v = (self.content).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::String(("").to_string()) } }];

@@ -5322,8 +5322,8 @@ impl PanelTest {
         __xlate_assert_in(__XlatePyVal::Str((COMMENTGACHA_ACTION_ID).to_string()), __XlatePyVal::List((general_ids).iter().map(|__pyv_33| __xlate_py_from_json((__pyv_33))).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str((OMIKUJI_ACTION_ID).to_string()), __XlatePyVal::List((general_ids).iter().map(|__pyv_35| __xlate_py_from_json((__pyv_35))).collect()), self.__base.long_message, None);
         let mut labels = _action_labels();
-        __xlate_assert_eq(__XlatePyVal::Str(((labels).get(&IMAKITA_ACTION_ID).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", IMAKITA_ACTION_ID))).clone()).to_string()), __XlatePyVal::Str(("今北産業").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Str(((labels).get(&COMMENTGACHA_ACTION_ID).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", COMMENTGACHA_ACTION_ID))).clone()).to_string()), __XlatePyVal::Str(("コメントガチャ").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Str(((labels).get((IMAKITA_ACTION_ID).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", IMAKITA_ACTION_ID))).clone()).to_string()), __XlatePyVal::Str(("今北産業").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Str(((labels).get((COMMENTGACHA_ACTION_ID).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", COMMENTGACHA_ACTION_ID))).clone()).to_string()), __XlatePyVal::Str(("コメントガチャ").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(crate::core::support::command_control::__data_MESSAGE_ONLY_ACTION_LABELS()))), __XlatePyVal::Set(vec![__XlatePyVal::Str((IMAKITA_ACTION_ID).to_string()), __XlatePyVal::Str((COMMENTGACHA_ACTION_ID).to_string())]), self.__base.long_message, None);
     }
     pub fn test_message_only_actions_not_in_registry(&mut self) {

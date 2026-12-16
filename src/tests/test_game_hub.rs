@@ -6568,7 +6568,7 @@ impl GameHubTest {
     pub async fn test_jinrou_end_button_stops_game(&mut self) {
         let mut message = (self.open_detail("jinrou")).await;
         (press(message.view, "recruit", FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
-        let mut g = ((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)).get(((self.channel.id)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut g = { let __v = &((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (self.channel.id) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_true(__xlate_py_from_json(&(g.get("is_running").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
         let mut inter = FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(message.view, "end_game", inter)).await;
@@ -6577,7 +6577,7 @@ impl GameHubTest {
     pub async fn start_jinrou_for_end(&mut self) -> (crate::tests::game_fakes::FakeMessage, Value) {
         let mut message = (self.open_detail("jinrou")).await;
         (press(message.view, "recruit", FakeInteraction::new(self.host, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
-        let mut g = ((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)).get(((self.channel.id)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut g = { let __v = &((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (self.channel.id) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         (message, g)
     }
     pub fn plain_member(&mut self, user_id: i64) -> crate::tests::game_fakes::FakeMember {
@@ -6627,7 +6627,7 @@ impl GameHubTest {
         (press(message.view, "recruit", inter)).await;
         let mut sent = inter.response.sent[((0) as i64) as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        let mut g = ((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)).get(((self.channel.id)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut g = { let __v = &((self.jinrou).as_ref().and_then(|__v| __v.get("games")).cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (self.channel.id) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_true(__xlate_py_from_json(&(g.get("is_running").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
         __xlate_assert_false(__xlate_py_from_json(&(g.get("is_global").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(g.get("host_id").cloned().unwrap_or(serde_json::Value::Null))), match &(self.host.id) { Some(__pyv_68) => __xlate_py_from_json((__pyv_68)), None => __XlatePyVal::Null }, self.__base.long_message, None);

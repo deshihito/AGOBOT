@@ -3262,7 +3262,7 @@ pub fn _blackjack_embed(cog: GamblingCog, user_id: i64, result: Option<String>, 
         } else {
             let mut total = crate::core::game::gambling::gambling::calc_total((session.clone().unwrap()).get("player").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "player"))).clone());
             embed.add_field("あなたの手札".to_string(), format!("{}（{}）", __str_of(&(session.clone().unwrap()).get("player").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "player"))).clone()), total), true);
-            embed.add_field("ディーラー".to_string(), format!("{} ?", __str_of(&((session.clone().unwrap()).get("dealer").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dealer"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), true);
+            embed.add_field("ディーラー".to_string(), format!("{} ?", __str_of(&{ let __v = &((session.clone().unwrap()).get("dealer").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dealer"))).clone()); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } })), true);
             embed.add_field("ベット".to_string(), format!("**{} AGO**", __xlate_pyformat_value(&(session.clone().unwrap()).get("bet").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bet"))).clone(), ",")), true);
         }
     } else if board {

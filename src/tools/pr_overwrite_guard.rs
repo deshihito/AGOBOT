@@ -4702,12 +4702,12 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
             lineno = __xlate_parse_int(&__xlate_index(&(parts), 2 as i64));
             info_by_sha.entry(sha).or_insert(vec![serde_json::Value::String(("").to_string()), serde_json::to_value(&(0)).unwrap()]).clone();
         } else if (line.starts_with(&"author ") && !(line.starts_with(&"author-"))) {
-            (info_by_sha).get(&sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[0 as usize] = serde_json::to_value(&(__xlate_slice_str(&line, Some((("author ").chars().count() as i64) as i64), None, None))).unwrap();
+            (info_by_sha).get((sha).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[0 as usize] = serde_json::to_value(&(__xlate_slice_str(&line, Some((("author ").chars().count() as i64) as i64), None, None))).unwrap();
         } else if line.starts_with(&"author-mail ") {
             let mut mail = __xlate_slice_str(&line, Some((("author-mail ").chars().count() as i64) as i64), None, None);
-            (info_by_sha).get(&sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[0 as usize] = serde_json::to_value(&(format!("{} {}", __str_of(&__xlate_index(&((info_by_sha).get(&sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()), 0 as i64)), mail).trim().to_string())).unwrap();
+            (info_by_sha).get((sha).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[0 as usize] = serde_json::to_value(&(format!("{} {}", __str_of(&__xlate_index(&((info_by_sha).get((sha).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()), 0 as i64)), mail).trim().to_string())).unwrap();
         } else if line.starts_with(&"author-time ") {
-            (info_by_sha).get(&sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[1 as usize] = serde_json::to_value(&(__xlate_parse_int(&__xlate_slice_str(&line, Some((("author-time ").chars().count() as i64) as i64), None, None)))).unwrap();
+            (info_by_sha).get((sha).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone()[1 as usize] = serde_json::to_value(&(__xlate_parse_int(&__xlate_slice_str(&line, Some((("author-time ").chars().count() as i64) as i64), None, None)))).unwrap();
         } else if line.starts_with(&"\t") {
             let (mut author, mut author_time) = { let __seq = &(info_by_sha.get(&sha).cloned().unwrap_or(vec![serde_json::Value::String(("").to_string()), serde_json::to_value(&(0)).unwrap()])); (__seq[0].clone(), __seq[1].clone()) };
             result.insert(lineno, (sha, author.lower(), (author_time).as_i64().unwrap()));
@@ -4795,7 +4795,7 @@ pub fn __py_main() -> i64 {
     let mut flagged: Vec<String> = Vec::<String>::new();
     let mut report: Vec<String> = Vec::<String>::new();
     for path in changed {
-        if __xlate_value_compare("==", &(__get_or(&numstat, &path, serde_json::to_value(&(("0".to_string(), "0".to_string()))).unwrap())).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &serde_json::to_value(&("-")).unwrap()) {
+        if __xlate_value_compare("==", &{ let __v = &(__get_or(&numstat, &path, serde_json::to_value(&(("0".to_string(), "0".to_string()))).unwrap())); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }, &serde_json::to_value(&("-")).unwrap()) {
             continue;
         }
         let mut diff_text = git(vec!["diff".to_string(), "--unified=0".to_string(), "--no-color".to_string(), merge_base, args.clone().get_string("head"), "--".to_string(), path]);
@@ -4918,7 +4918,7 @@ pub fn __py_main() -> i64 {
             }
             if (age_days <= ((FOREIGN_DAYS) as f64) && author_foreign) {
                 foreign.push((lineno, sha, stripped));
-                if !subjects.contains_key(&sha) {
+                if !subjects.contains_key((sha).as_str()) {
                     {
                         __xlate_install_exc_hook();
                         let mut __try_ret_16: Option<i64> = None;
@@ -4977,7 +4977,7 @@ pub fn __py_main() -> i64 {
             report.extend(reasons.iter().cloned().map(|r| format!("- {}", r)));
             let mut by_sha: HashMap<String, Vec<String>> = defaultdict(list);
             for (_, sha, content) in foreign {
-                (by_sha).get(&sha).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone().push(content.clone());
+                (by_sha).get((sha).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha))).clone().push(content.clone());
             }
             for (sha, lines) in by_sha.iter() {
                 report.push(format!("- introduced by `{}` {}", __xlate_slice_str(&sha, None, Some(7 as i64), None), subjects.get(&sha).cloned().unwrap_or("".to_string())));

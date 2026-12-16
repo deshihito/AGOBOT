@@ -3856,7 +3856,7 @@ impl GardenView {
     // UNIMPLEMENTED: function `_add_button` has unannotated parameter(s): callback (core/general/garden/cog.py:130:4)
     pub fn _add_action_buttons(&self) {
         let mut now = _now();
-        let mut plant = ((self.snapshot).get("pots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pots"))).clone()).get(((self.selected)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut plant = { let __v = &((self.snapshot).get("pots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pots"))).clone()); let __i: i64 = (self.selected) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         if __xlate_value_compare("is", &plant, &{ let _ = (()); serde_json::Value::Null }) {
             for (species_id, definition) in crate::core::general::garden::garden::__data_SPECIES().as_object().unwrap().iter() {
                 self._add_button(format!("{}を植える", __str_of(&(definition).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), self._make_plant(species_id.to_string()), false, 3i64);

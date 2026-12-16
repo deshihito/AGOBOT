@@ -2932,7 +2932,7 @@ pub fn _authorized(expected_path: String) -> bool {
 
 pub fn _within_rate_limit(user_id: String) -> bool {
     let mut now = __xlate_monotonic();
-    let mut requests = (_recent_requests).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone();
+    let mut requests = (_recent_requests).get((user_id).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone();
     while (!(requests).is_empty() && now - (requests).get(0 as i64) >= ((_WINDOW_SECONDS) as f64)) {
         requests.popleft();
     }

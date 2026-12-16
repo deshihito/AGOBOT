@@ -7757,7 +7757,7 @@ impl DrawTest {
         (self.start(900, HashMap::from([("winner_dm_message".to_string(), serde_json::Value::String(("おめでとう").to_string())), ("winner_dm_link".to_string(), serde_json::Value::String(("https://example.com").to_string()))]))).await;
         (self.cog.toggle_entry(900, member(1, Vec::new(), false))).await;
         (self.cog.finish(900)).await;
-        let mut message = (winner.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut message = { let __v = &(winner.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_in(__XlatePyVal::Str(("おめでとう").to_string()), __xlate_py_from_json(&(message)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("https://example.com").to_string()), __xlate_py_from_json(&(message)), self.__base.long_message, None);
     }

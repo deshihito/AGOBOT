@@ -559,7 +559,7 @@ impl ModelGateway {
             return false;
         }
         let __lock_2 = { let __l = (self._lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
-        return self._tokens.contains_key(&token.clone().unwrap());
+        return self._tokens.contains_key((token.clone().unwrap()).as_str());
         drop(__lock_2);
     }
     pub fn job_id_for(&self, token: Option<String>) -> Option<String> {

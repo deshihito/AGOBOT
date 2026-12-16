@@ -1882,7 +1882,7 @@ impl CodenamesGame {
         }
         self.revealed[index as usize] = true;
         let mut kind = __xlate_index(&(self.key), index as i64);
-        let mut event = serde_json::Value::Object(vec![(("index").to_string(), serde_json::to_value(&(index)).unwrap()), (("word").to_string(), (((self.words).as_ref().expect("NoneType is not subscriptable")).get(((index)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone()), (("kind").to_string(), serde_json::to_value(&(kind)).unwrap()), (("turn_end").to_string(), serde_json::to_value(&(false)).unwrap()), (("winner").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect());
+        let mut event = serde_json::Value::Object(vec![(("index").to_string(), serde_json::to_value(&(index)).unwrap()), (("word").to_string(), ({ let __v = &((self.words).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (index) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).clone()), (("kind").to_string(), serde_json::to_value(&(kind)).unwrap()), (("turn_end").to_string(), serde_json::to_value(&(false)).unwrap()), (("winner").to_string(), serde_json::to_value(&(())).unwrap())].into_iter().collect());
         if kind.as_str() == "assassin" {
             self.winner = Some(serde_json::to_value(&(other_team(team))).unwrap());
             self.loser_reason = "assassin".to_string();

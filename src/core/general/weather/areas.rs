@@ -62,7 +62,7 @@ pub fn resolve_area(query: Option<String>) -> Option<String> {
         return { None };
     }
     let mut text = format!("{}", query.clone().unwrap()).trim().to_string();
-    if __data_OFFICE_NAMES().contains_key(&text) {
+    if __data_OFFICE_NAMES().contains_key((text).as_str()) {
         return Some(text);
     }
     for (code, name) in __data_OFFICE_NAMES().iter() {

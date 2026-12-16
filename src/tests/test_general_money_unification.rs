@@ -7195,7 +7195,7 @@ impl ShowPanelCategoryTest {
         interaction
     }
     pub fn _sent_panel(&mut self, interaction: __XlateNamespace) -> Value {
-        let (mut _args, mut kwargs) = { let __seq = &((interaction.get_attr("response_sent")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
+        let (mut _args, mut kwargs) = { let __seq = &({ let __v = &(interaction.get_attr("response_sent")); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
         let mut view = (kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone();
         view.get("panel").cloned().unwrap_or(view)
     }

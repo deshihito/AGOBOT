@@ -4415,14 +4415,14 @@ pub fn save_json(path: &PathBuf, data: HashMap<String, String>) {
 pub async fn sync_target(client: crate::core::general::libretranslate::LibreTranslateClient, source: HashMap<String, String>, target: String, output_dir: &PathBuf, overwrite: bool) -> Option<PathBuf> {
     let mut path = output_dir.join(&format!("{}.json", target));
     let mut existing = load_json(&(path));
-    let mut pending = (source).keys().cloned().collect::<Vec<_>>().into_iter().filter(|key| (overwrite || !existing.contains_key(&key))).map(|key| key).collect::<Vec<_>>();
+    let mut pending = (source).keys().cloned().collect::<Vec<_>>().into_iter().filter(|key| (overwrite || !existing.contains_key((key).as_str()))).map(|key| key).collect::<Vec<_>>();
     if !(!(pending).is_empty()) {
         println!("{}: up to date ({} keys)", target, ((existing).len() as i64));
         return { None };
     }
     println!("{}: translating {} key(s)", target, ((pending).len() as i64));
     for (index, key) in pending.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
-        let (mut protected, mut tokens) = protect((source).get(&key).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))).clone());
+        let (mut protected, mut tokens) = protect((source).get((key).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))).clone());
         let mut translated = (client.translate(protected, "ja".to_string(), target, "text".to_string())).await;
         translated = restore(translated, tokens).trim().to_string();
         if !(!(translated).is_empty()) {
@@ -4531,7 +4531,7 @@ pub async fn __py_main() -> i64 {
     let mut missing: HashMap<String, Vec<String>> = HashMap::new();
     for target in targets {
         let mut existing = load_json(&(std::path::PathBuf::from(args.clone().get_string("output_dir")).join(&format!("{}.json", target))));
-        let mut keys = (source).keys().cloned().collect::<Vec<_>>().into_iter().filter(|key| !existing.contains_key(&key)).map(|key| key).collect::<Vec<_>>();
+        let mut keys = (source).keys().cloned().collect::<Vec<_>>().into_iter().filter(|key| !existing.contains_key((key).as_str())).map(|key| key).collect::<Vec<_>>();
         if !(keys).is_empty() {
             missing.insert(target, keys);
         }

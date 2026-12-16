@@ -811,7 +811,7 @@ pub const RATE_LIMIT_BACKOFF_SECONDS: i64 = 1800;
 pub const CUSTOM_FETCH_SPACING_SECONDS: i64 = 2;
 
 pub fn format_post(items: Vec<crate::core::general::news::feeds::NewsItem>, topic_keys: Vec<String>) -> String {
-    let mut labels = (topic_keys.iter().cloned().filter(|key| crate::core::general::news::feeds::__data_TOPICS().contains_key(&key)).map(|key| ((crate::core::general::news::feeds::__data_TOPICS()).get(&key).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))).clone()).0)).collect::<Vec<_>>().join("・");
+    let mut labels = (topic_keys.iter().cloned().filter(|key| crate::core::general::news::feeds::__data_TOPICS().contains_key((key).as_str())).map(|key| ((crate::core::general::news::feeds::__data_TOPICS()).get((key).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))).clone()).0)).collect::<Vec<_>>().join("・");
     let mut lines = vec![format!("📰 **ニュース（{}）**", labels)];
     for item in items {
         let mut title = item.title.replace("[", "［").replace("]", "］");

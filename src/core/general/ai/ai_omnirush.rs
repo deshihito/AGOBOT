@@ -870,12 +870,6 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1597,6 +1591,103 @@ fn __xlate_expandvars(__p: &str) -> String {
     }
     __out
 }
+fn __xlate_glob_match(__pat: &str, __name: &str) -> bool {
+    let __p: Vec<char> = __pat.chars().collect();
+    let __n: Vec<char> = __name.chars().collect();
+    fn __m(__p: &[char], __n: &[char]) -> bool {
+        if __p.is_empty() {
+            return __n.is_empty();
+        }
+        match __p[0] {
+            '*' => {
+                for __i in 0..=__n.len() {
+                    if __m(&__p[1..], &__n[__i..]) {
+                        return true;
+                    }
+                }
+                false
+            }
+            '?' => !__n.is_empty() && __m(&__p[1..], &__n[1..]),
+            '[' => {
+                if __n.is_empty() {
+                    return false;
+                }
+                let mut __i = 1usize;
+                let __neg = __i < __p.len() && (__p[__i] == '!' || __p[__i] == '^');
+                if __neg {
+                    __i += 1;
+                }
+                let mut __matched = false;
+                let mut __first = true;
+                while __i < __p.len() && (__p[__i] != ']' || __first) {
+                    __first = false;
+                    if __i + 2 < __p.len() && __p[__i + 1] == '-' && __p[__i + 2] != ']' {
+                        if __p[__i] <= __n[0] && __n[0] <= __p[__i + 2] {
+                            __matched = true;
+                        }
+                        __i += 3;
+                    } else {
+                        if __p[__i] == __n[0] {
+                            __matched = true;
+                        }
+                        __i += 1;
+                    }
+                }
+                if __i >= __p.len() {
+                    return __n[0] == '[' && __m(&__p[1..], &__n[1..]);
+                }
+                (__matched != __neg) && __m(&__p[__i + 1..], &__n[1..])
+            }
+            __c => !__n.is_empty() && __n[0] == __c && __m(&__p[1..], &__n[1..]),
+        }
+    }
+    __m(&__p, &__n)
+}
+fn __xlate_glob(__base: &std::path::Path, __pat: &str, __recursive: bool) -> Vec<std::path::PathBuf> {
+    fn __walk(
+        __dir: &std::path::Path,
+        __parts: &[&str],
+        __out: &mut Vec<std::path::PathBuf>,
+    ) {
+        if __parts.is_empty() {
+            return;
+        }
+        let __head = __parts[0];
+        if __head == "**" {
+            __walk(__dir, &__parts[1..], __out);
+            if let Ok(__rd) = std::fs::read_dir(__dir) {
+                for __e in __rd.flatten() {
+                    if __e.path().is_dir() {
+                        __walk(&__e.path(), __parts, __out);
+                    }
+                }
+            }
+            return;
+        }
+        if let Ok(__rd) = std::fs::read_dir(__dir) {
+            for __e in __rd.flatten() {
+                let __name = __e.file_name().to_string_lossy().into_owned();
+                if __xlate_glob_match(__head, &__name) {
+                    if __parts.len() == 1 {
+                        __out.push(__e.path());
+                    } else if __e.path().is_dir() {
+                        __walk(&__e.path(), &__parts[1..], __out);
+                    }
+                }
+            }
+        }
+    }
+    let mut __out = Vec::new();
+    if __recursive {
+        let mut __parts: Vec<&str> = vec!["**"];
+        __parts.extend(__pat.split('/'));
+        __walk(__base, &__parts, &mut __out);
+    } else {
+        let __parts: Vec<&str> = __pat.split('/').collect();
+        __walk(__base, &__parts, &mut __out);
+    }
+    __out
+}
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
     let __digits = if __neg { &__int_part[1..] } else { __int_part };
@@ -2179,15 +2270,15 @@ pub fn cli_path() -> Option<String> {
     if (found).as_ref().is_some_and(|__x| !__x.is_empty()) {
         return Some(found.clone().unwrap());
     }
-    let mut home = Path.home();
+    let mut home = std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default());
     let mut candidates: Vec<PathBuf> = Vec::<PathBuf>::new();
-    let mut npm_prefix = { let __v = (std::env::var(&"NPM_CONFIG_PREFIX").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (std::env::var(&"npm_config_prefix").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { format!("{}", __truediv(((home) as f64), ((".npm-global") as f64))) } } } }.trim().to_string();
+    let mut npm_prefix = { let __v = (std::env::var(&"NPM_CONFIG_PREFIX").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { { let __v = (std::env::var(&"npm_config_prefix").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { home.join(".npm-global").to_string_lossy().into_owned() } } } }.trim().to_string();
     if !(npm_prefix).is_empty() {
-        candidates.push(__truediv(((__truediv(((std::path::PathBuf::from(npm_prefix).expanduser()) as f64), (("bin") as f64))) as f64), (("omnirush") as f64)));
+        candidates.push({ let __p_ref = &(std::path::PathBuf::from(npm_prefix)); let __p = __p_ref.to_string_lossy(); if __p == "~" { std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default()) } else if let Some(__rest) = __p.strip_prefix("~/") { std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(__rest) } else { __p_ref.to_path_buf() } }.join("bin").join("omnirush"));
     }
     candidates.extend((std::path::PathBuf::from("/usr/local/bin/omnirush"), std::path::PathBuf::from("/usr/bin/omnirush")));
-    let mut nvm_root = __truediv(((__truediv(((__truediv(((home) as f64), ((".nvm") as f64))) as f64), (("versions") as f64))) as f64), (("node") as f64));
-    candidates.extend(nvm_root.glob("*/bin/omnirush"));
+    let mut nvm_root = home.join(".nvm").join("versions").join("node");
+    candidates.extend(__xlate_glob(&nvm_root, &"*/bin/omnirush", false));
     for candidate in candidates {
         if (candidate.is_file() && os.access(candidate, os.X_OK)) {
             return Some(candidate.to_string_lossy().into_owned());
@@ -2282,17 +2373,17 @@ pub async fn chat(model_id: String, mut prompt: String, reasoning_effort: Option
         args.extend(vec![Some("--thinking".to_string()), reasoning_effort]);
     }
     args.extend(vec!["--print".to_string(), format!("{}\n\nユーザーの質問:\n{}", _SYSTEM_INSTRUCTION, prompt)]);
-    let mut home = format!("{}", Path.home());
+    let mut home = std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default()).to_string_lossy().into_owned();
     let mut path_entries = vec![std::path::PathBuf::from(executable.clone().unwrap()).parent().unwrap_or(std::path::Path::new("")).to_path_buf().to_string_lossy().into_owned()];
     let mut node_executable = { let __name = ("node").to_string(); let __direct = std::path::PathBuf::from(&__name); if __name.contains('/') { if __direct.is_file() { Some(__name.clone()) } else { None } } else { std::env::var_os("PATH").and_then(|__p| std::env::split_paths(&__p).map(|__d| __d.join(&__name)).find(|__c| __c.is_file())).map(|__c| __c.display().to_string()) } };
     if (node_executable).as_ref().is_some_and(|__x| !__x.is_empty()) {
         path_entries.push(std::path::PathBuf::from(node_executable.clone().unwrap()).parent().unwrap_or(std::path::Path::new("")).to_path_buf().to_string_lossy().into_owned());
     } else {
-        let mut nvm_node_root = __truediv(((__truediv(((__truediv(((Path.home()) as f64), ((".nvm") as f64))) as f64), (("versions") as f64))) as f64), (("node") as f64));
-        let mut nvm_nodes = nvm_node_root.glob("*/bin/node").into_iter().filter(|path| (path.is_file() && os.access(path, os.X_OK))).map(|path| path).collect::<Vec<_>>();
-        if nvm_nodes {
-            let mut newest_node = max(nvm_nodes);
-            path_entries.push(format!("{}", newest_node.parent));
+        let mut nvm_node_root = std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(".nvm").join("versions").join("node");
+        let mut nvm_nodes = __xlate_glob(&nvm_node_root, &"*/bin/node", false).iter().filter(|path| ((**path).is_file() && os.access((**path), os.X_OK))).map(|path| ((*path)).clone()).collect::<Vec<_>>();
+        if !(nvm_nodes).is_empty() {
+            let mut newest_node = { let __kf = |__xlate_elem: PathBuf| { let path = __xlate_elem; path.stat().st_mtime }; nvm_nodes.iter().cloned().map(|__x| (__kf(__x.clone()), __x)).reduce(|__a, __b| if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).map(|__p| __p.1).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) };
+            path_entries.push(newest_node.parent().unwrap_or(std::path::Path::new("")).to_path_buf().to_string_lossy().into_owned());
         }
     }
     path_entries.extend(("/usr/local/bin".to_string(), "/usr/bin".to_string(), "/bin".to_string()));

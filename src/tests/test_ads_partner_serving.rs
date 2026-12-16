@@ -4476,9 +4476,9 @@ impl RefreshTest {
         { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         (crate::core::ads::refresh_partner_ads(false)).await;
         (crate::core::ads::refresh_partner_ads(false)).await;
-        __xlate_assert_eq(__XlatePyVal::Int((((stores).get(&crate::core::ads::PARTNER_NAMESPACE).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", crate::core::ads::PARTNER_NAMESPACE))).clone().calls)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((stores).get((crate::core::ads::PARTNER_NAMESPACE).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", crate::core::ads::PARTNER_NAMESPACE))).clone().calls)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (crate::core::ads::refresh_partner_ads(true)).await;
-        __xlate_assert_eq(__XlatePyVal::Int((((stores).get(&crate::core::ads::PARTNER_NAMESPACE).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", crate::core::ads::PARTNER_NAMESPACE))).clone().calls)) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((stores).get((crate::core::ads::PARTNER_NAMESPACE).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", crate::core::ads::PARTNER_NAMESPACE))).clone().calls)) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub async fn test_refresh_failure_keeps_previous_cache(&mut self) {
         self.install_kv({ let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null }, RuntimeError("api down"), ());

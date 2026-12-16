@@ -1996,7 +1996,7 @@ impl ActionRegistry {
         Self { _by_id: HashMap::new() }
     }
     pub fn register(&mut self, spec: ActionSpec) -> ActionSpec {
-        if self._by_id.contains_key(&spec.id) {
+        if self._by_id.contains_key((spec.id).as_str()) {
             __xlate_raise("ValueError", format!("{}", format!("アクション id が重複しています: {}", spec.id)));
         }
         self._by_id.insert(spec.id, spec);
@@ -2014,10 +2014,10 @@ impl ActionRegistry {
         ((self._by_id).len() as i64)
     }
     pub fn __contains__(&self, action_id: String) -> bool {
-        self._by_id.contains_key(&action_id)
+        self._by_id.contains_key((action_id).as_str())
     }
     pub fn by_id(&self, action_id: String) -> ActionSpec {
-        (self._by_id).get(&action_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id))).clone()
+        (self._by_id).get((action_id).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id))).clone()
     }
     pub fn get(&self, action_id: String, default: Option<ActionSpec>) -> Option<ActionSpec> {
         self._by_id.get(&action_id).cloned().map(|__v| Some(__v)).unwrap_or(default)
@@ -2149,8 +2149,8 @@ pub fn build_shortcut_roots(mut specs: Option<Vec<ActionSpec>>) -> HashMap<Strin
     }
     let mut by_root: HashMap<String, Vec<Value>> = { let __t = (ROOT_ORDER); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|root| (root.to_string(), vec![])).collect::<std::collections::HashMap<_, _>>();
     for spec in specs.clone().unwrap() {
-        if (spec.surfaces.contains("shortcut") && by_root.contains_key(&spec.root)) {
-            (by_root).get(&spec.root).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root))).clone().push(serde_json::to_value(&((spec.label, spec.value))).unwrap());
+        if (spec.surfaces.contains("shortcut") && by_root.contains_key((spec.root).as_str())) {
+            (by_root).get((spec.root).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root))).clone().push(serde_json::to_value(&((spec.label, spec.value))).unwrap());
         }
     }
     { let __t = (ROOT_ORDER); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() }.map(|root| (root.to_string(), (ROOT_LABELS.iter().find(|(__k, _)| *__k == root).map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root))).to_string(), (by_root).get(root).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root))).clone()))).collect::<std::collections::HashMap<_, _>>()

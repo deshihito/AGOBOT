@@ -1781,7 +1781,7 @@ pub fn build_heatmap(snapshot: &Value, end: __XlateDate, days: i64) -> Vec<Vec<i
         let mut row = __xlate_index(&(matrix), day_date.weekday() as i64);
         for hour in 0..24 {
             if hour < __len(&hours) {
-                { let __v = __xlate_val_to_i64(&{ let __v = ((hours).get(((hour)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }); let __i: i64 = (hour) as i64; let __vec = &mut row; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
+                { let __v = __xlate_val_to_i64(&{ let __v = ({ let __v = &(hours); let __i: i64 = (hour) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(0)).unwrap() } }); let __i: i64 = (hour) as i64; let __vec = &mut row; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
             }
         }
     }

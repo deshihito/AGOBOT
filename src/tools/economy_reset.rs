@@ -899,12 +899,6 @@ fn __truthy(v: &serde_json::Value) -> bool {
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -4768,8 +4762,8 @@ pub fn __py_main(argv: Option<Vec<String>>, users_io: Option<UsersIO>, data_dir:
         println!("{}", "既にリセット後の状態です（冪等ガード）。何も書きませんでした。");
         return 0;
     }
-    let mut backup_dir = ((args.clone().get_opt_path("backup_dir")).as_ref().is_some_and(|__x| true) || __truediv(((__truediv(((Path.home()) as f64), (("BOT-backups") as f64))) as f64), ((format!("economy-reset-{}", __XlateDatetime::now(None).strftime(&"%Y%m%d-%H%M%S"))) as f64)));
-    let mut result = apply_reset(io, &(data), backup_dir, __XlateDatetime::now(None).date().isoformat());
+    let mut backup_dir = { let __v = (args.clone().get_opt_path("backup_dir")).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default()).join("BOT-backups").join(&format!("economy-reset-{}", __XlateDatetime::now(None).strftime(&"%Y%m%d-%H%M%S"))) } };
+    let mut result = apply_reset(io, &(data), &(backup_dir), __XlateDatetime::now(None).date().isoformat());
     println!();
     println!("バックアップ: {}", __str_of(&(result).get("backup_dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "backup_dir"))).clone()));
     _print_summary("リセット後の状態".to_string(), &(result));

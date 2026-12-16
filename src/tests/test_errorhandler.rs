@@ -5893,7 +5893,7 @@ impl PrefixHandlerTest {
     pub async fn test_usage_from_signature(&mut self) {
         let mut ctx = self.ctx(self.bot.get_command("sample"));
         (self.handler.on_command_error(ctx, commands.MissingRequiredArgument(fake_param("amount".to_string())))).await;
-        let mut text = (ctx.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut text = { let __v = &(ctx.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_in(__XlatePyVal::Str(("!sample <amount>").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
     }
     pub async fn test_usage_from_command_meta(&mut self) {
@@ -5908,7 +5908,7 @@ impl PrefixHandlerTest {
         }).await;
         let __ut_records_79 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(__ut_res_78, __ut_records_79, "cogs.errorhandler".to_string(), 40i64, false, self.__base.long_message);
-        let mut text = (ctx.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut text = { let __v = &(ctx.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_not_in(__XlatePyVal::Str(("secret-token-123").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         let mut error_id = text.split("`")[((1) as i64) as usize];
         __xlate_assert_eq(__XlatePyVal::Int(((((error_id).len() as i64))) as i128), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);

@@ -8342,7 +8342,7 @@ impl ModalSaveTest {
     pub async fn test_moderation_modal_saves_to_globalchat_section(&mut self) {
         let mut gc = _gc_cog(());
         let mut guild = _guild((55,));
-        let mut channel = (guild.get_attr("channels")).get(((55)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut channel = { let __v = &(guild.get_attr("channels")); let __i: i64 = (55) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]))).unwrap())]);
         let mut view = crate::core::support::globalchat::globalchat_panel::GlobalChatSettingsView::new(cog, guild, channel);
         // UNIMPLEMENTED: assignment to discord UI .refresh attribute is unsupported (tests/test_support_globalchat.py:145:8)

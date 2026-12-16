@@ -4296,7 +4296,7 @@ impl Uno {
         }
         let mut body = format!("*** {} さんが手札をすべて使い切り、見事勝利しました！ ***", cached_display_name(self.bot, winner_id, ()));
         if __xlate_value_compare("in", &serde_json::to_value(&(channel_id)).unwrap(), &self.games) {
-            let mut game = (self.games).get(((channel_id)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+            let mut game = { let __v = &(self.games); let __i: i64 = (channel_id) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
             let mut remains: Vec<String> = Vec::new();
             for p_id in { let __v = (game.get("players").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 if __xlate_value_compare("!=", &p_id, &serde_json::to_value(&(winner_id)).unwrap()) {

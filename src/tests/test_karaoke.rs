@@ -6182,29 +6182,29 @@ impl KaraokeImplDispatchTests {
         let mut cog = _cog({ let _ = (()); &serde_json::Value::Null });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "stop".to_string(), { None })).await;
-        __xlate_assert_in(__XlatePyVal::Str(("実行されていません").to_string()), __xlate_py_from_json(&((__xlate_index(&(r.sent), 0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("実行されていません").to_string()), __xlate_py_from_json(&({ let __v = &(__xlate_index(&(r.sent), 0 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((r.sent).iter().map(|__pyv_3| __xlate_py_from_json((__pyv_3))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_unknown_action_shows_help(&mut self) {
         let mut cog = _cog({ let _ = (()); &serde_json::Value::Null });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "help".to_string(), { None })).await;
-        __xlate_assert_in(__XlatePyVal::Str(("カラオケ機能の使い方").to_string()), __xlate_py_from_json(&((__xlate_index(&(r.sent), 0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("カラオケ機能の使い方").to_string()), __xlate_py_from_json(&({ let __v = &(__xlate_index(&(r.sent), 0 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
     }
     pub async fn test_start_without_lyrics_warns(&mut self) {
         let mut cog = _cog({ let _ = (()); &serde_json::Value::Null });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "start".to_string(), { None })).await;
-        __xlate_assert_in(__XlatePyVal::Str(("お題の歌詞").to_string()), __xlate_py_from_json(&((__xlate_index(&(r.sent), 0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("お題の歌詞").to_string()), __xlate_py_from_json(&({ let __v = &(__xlate_index(&(r.sent), 0 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
         let mut r2 = _FakeResponder::new(1);
         (cog._karaoke_impl(r2, "start".to_string(), Some(("   ").to_string()))).await;
-        __xlate_assert_in(__XlatePyVal::Str(("お題の歌詞").to_string()), __xlate_py_from_json(&((__xlate_index(&(r2.sent), 0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("お題の歌詞").to_string()), __xlate_py_from_json(&({ let __v = &(__xlate_index(&(r2.sent), 0 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
     }
     pub async fn test_score_without_session_warns(&mut self) {
         let mut cog = _cog({ let _ = (()); &serde_json::Value::Null });
         let mut r = _FakeResponder::new(1);
         (cog._karaoke_impl(r, "score".to_string(), { None })).await;
-        __xlate_assert_in(__XlatePyVal::Str(("実行されていません").to_string()), __xlate_py_from_json(&((__xlate_index(&(r.sent), 0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("実行されていません").to_string()), __xlate_py_from_json(&({ let __v = &(__xlate_index(&(r.sent), 0 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("description").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
     }
 }
 
@@ -6268,7 +6268,7 @@ impl ScoreTests {
         let mut cog = _cog(&(serde_json::Value::Object(vec![((1).to_string(), (session).clone())].into_iter().collect())));
         let mut r = _FakeResponder::new(1);
         (cog._score(r)).await;
-        (__xlate_index(&(r.sent), 0 as i64)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("description").cloned().unwrap_or(serde_json::Value::Null).clone()
+        { let __v = &(__xlate_index(&(r.sent), 0 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("description").cloned().unwrap_or(serde_json::Value::Null).clone()
     }
     pub async fn test_perfect_score(&mut self) {
         let mut text = (self._score("あいうえお".to_string(), &(serde_json::Value::Object(vec![((11).to_string(), (serde_json::Value::Object(vec![(("display_name").to_string(), serde_json::to_value(&("歌手")).unwrap()), (("history").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("あい").to_string()), serde_json::Value::String(("うえお").to_string())]))).unwrap())].into_iter().collect())).clone())].into_iter().collect())))).await;

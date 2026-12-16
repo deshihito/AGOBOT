@@ -6602,7 +6602,7 @@ impl DiceCogTest {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("1d6".to_string());
         (cog.on_message(message)).await;
-        let mut text = (message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut text = { let __v = &(message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_in(__XlatePyVal::Str(("1d6").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         let mut value = ((text.split("**")[((1) as i64) as usize].split("**")[((0) as i64) as usize]) as i64);
         __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_72 = __XlatePyVal::Int(((1)) as i128); let __pyc_73 = __XlatePyVal::Int(((value)) as i128); __xlate_py_compare("<=", &__pyc_72, &__pyc_73) && { let __pyc_74 = __XlatePyVal::Int(((6)) as i128); __xlate_py_compare("<=", &__pyc_73, &__pyc_74) } }), self.__base.long_message, None);
@@ -6614,7 +6614,7 @@ impl DiceCogTest {
         message.get_attr("reply").assert_not_awaited();
         message = self.message("3d8".to_string());
         (cog.on_message(message)).await;
-        let mut text = (message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut text = { let __v = &(message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_in(__XlatePyVal::Str(("3d8").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("内訳").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         let mut value = ((text.split("**")[((1) as i64) as usize].split("**")[((0) as i64) as usize]) as i64);
@@ -6624,7 +6624,7 @@ impl DiceCogTest {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message("4id7".to_string());
         (cog.on_message(message)).await;
-        let mut text = (message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut text = { let __v = &(message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_in(__XlatePyVal::Str(("4id7").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("内訳").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
     }
@@ -6632,7 +6632,7 @@ impl DiceCogTest {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(1));
         let mut message = self.message(("1d8 int8").to_string());
         (cog.on_message(message)).await;
-        let mut text = (message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut text = { let __v = &(message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_in(__XlatePyVal::Str(("int8").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
         __xlate_assert_regex(__str_of(&text), "\\*\\*0o[0-7]+\\*\\*".to_string(), false, self.__base.long_message, None);
     }
@@ -6640,7 +6640,7 @@ impl DiceCogTest {
         let mut cog = DiceCog::new((), __XlateRandom::new_seeded(2));
         let mut message = self.message("3dany".to_string());
         (cog.on_message(message)).await;
-        let mut text = (message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
+        let mut text = { let __v = &(message.get_attr("reply").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         let mut sides = ((text.split("3d")[((1) as i64) as usize].split("`")[((0) as i64) as usize]) as i64);
         let mut value = ((text.split("**")[((1) as i64) as usize].split("**")[((0) as i64) as usize]) as i64);
         __xlate_assert_true(__XlatePyVal::Bool(({ let __cmp_78 = sides; (3 <= __cmp_78) && (__cmp_78 <= MAX_SIDES) })), self.__base.long_message, None);

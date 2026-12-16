@@ -4133,7 +4133,7 @@ impl Shinkei {
     pub fn board_text(&self, g: ShinkeiGame, note: String) -> String {
         let mut head: String = String::new();
         if g.phase.as_str() == "playing" {
-            head = format!("{} さんの番です（{}秒）。? のカードを2枚めくってください。", __str_of(&(g.players).get(((g.current())) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null)), TURN_SECONDS);
+            head = format!("{} さんの番です（{}秒）。? のカードを2枚めくってください。", __str_of(&{ let __v = &(g.players); let __i: i64 = (g.current()) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("mention").cloned().unwrap_or(serde_json::Value::Null)), TURN_SECONDS);
         } else {
             head = "ゲーム終了".to_string();
         }
