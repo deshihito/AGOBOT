@@ -7788,7 +7788,7 @@ impl DrawTest {
     }
     pub async fn test_timer_finishes(&mut self) {
         (self.start(900, HashMap::from([("minutes".to_string(), serde_json::to_value(&(1)).unwrap())]))).await;
-        __xlate_index(&(self.now), 0 as i64) += ((120) as f64);
+        { let __v = 120; let __i: i64 = (0) as i64; let __vec = &mut self.now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         self.cog.schedule("900");
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&((self.cog).as_ref().and_then(|__v| __v.get("data")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("900").to_string())), __XlatePyVal::Str(("status").to_string())), __XlatePyVal::Str((crate::core::game::giveaway::cog::ENDED).to_string()), self.__base.long_message, None);
@@ -7888,7 +7888,7 @@ impl PersistenceTest {
         (self.start(900, HashMap::from([("minutes".to_string(), serde_json::to_value(&(1)).unwrap())]))).await;
         (self.cog.toggle_entry(900, member(1, Vec::new(), false))).await;
         self.cog.cog_unload();
-        __xlate_index(&(self.now), 0 as i64) += ((3600) as f64);
+        { let __v = 3600; let __i: i64 = (0) as i64; let __vec = &mut self.now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         let mut cog2 = self.new_cog();
         (cog2.resume(false)).await;
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
@@ -7897,7 +7897,7 @@ impl PersistenceTest {
     pub async fn test_old_finished_ones_are_dropped(&mut self) {
         (self.start(900, HashMap::new())).await;
         (self.cog.finish(900)).await;
-        __xlate_index(&(self.now), 0 as i64) += ((crate::core::game::giveaway::cog::__data_KEEP_FINISHED_SECONDS() + 10) as f64);
+        { let __v = crate::core::game::giveaway::cog::__data_KEEP_FINISHED_SECONDS() + 10; let __i: i64 = (0) as i64; let __vec = &mut self.now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         let mut cog2 = self.new_cog();
         (cog2.resume(false)).await;
         __xlate_assert_not_in(__XlatePyVal::Str(("900").to_string()), __xlate_py_from_json(&(cog2.data)), self.__base.long_message, None);

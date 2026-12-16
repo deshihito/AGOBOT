@@ -1408,7 +1408,7 @@ pub async fn update_settings(guild_id: i64, key: String, values: HashMap<String,
 
 pub fn has_manage_permission(interaction: &Value) -> bool {
     let mut permissions = interaction.get("user").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("guild_permissions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    __truthy(&({ let __v = (permissions.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())).clone(); if __truthy(&(__v)) { __v } else { permissions.get("manage_guild").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } }))
+    (__truthy(&(permissions.get("administrator").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))) || __truthy(&(permissions.get("manage_guild").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))))
 }
 
 pub fn as_int(value: &Value) -> Option<i64> {
@@ -1595,7 +1595,7 @@ pub fn can_assign_roles(interaction: &Value, guild: &Value, role_ids: Vec<i64>) 
 }
 
 pub fn format_template(template: String, member: &Value, guild: &Value) -> String {
-    let mut text = if __truthy(&({ let __v = (({ let _ = &template; true })).clone(); if __v { serde_json::to_value(&(template.trim().to_string())).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) { template } else { "".to_string() };
+    let mut text = if (({ let _ = &template; true }) && !(template.trim().to_string()).is_empty()) { template } else { "".to_string() };
     let mut values = serde_json::Value::Object(vec![(("{user}").to_string(), ({ let __v = (member.get("mention").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(format!("<@{}>", __str_of(&member.get("id").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap()))))).unwrap() } }).clone()), (("{name}").to_string(), ({ let __v = (member.get("display_name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { member.get("name").cloned().unwrap_or(serde_json::to_value(&("メンバー")).unwrap()) } }).clone()), (("{id}").to_string(), serde_json::to_value(&(__str_of(&member.get("id").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())))).unwrap()), (("{server}").to_string(), (guild.get("name").cloned().unwrap_or(serde_json::to_value(&("サーバー")).unwrap())).clone()), (("{count}").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (guild.get("member_count").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }))).unwrap())].into_iter().collect());
     for (placeholder, value) in values.as_object().unwrap().iter() {
         text = text.replace(placeholder, &__str_of(&value));

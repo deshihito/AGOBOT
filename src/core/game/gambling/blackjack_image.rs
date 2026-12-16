@@ -875,16 +875,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -2239,7 +2229,7 @@ pub fn render_blackjack_png(player_hand: Vec<i64>, dealer_hand: Vec<i64>, dealer
     let mut name = format!("{}", { let __v = (player_name).clone(); if !(__v).is_empty() { __v } else { "あなた".to_string() } });
     bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     if bbox[((2) as i64) as usize] - bbox[((0) as i64) as usize] > 380 {
-        while __truthy(&({ let __v = (name).clone(); if !(__v).is_empty() { serde_json::to_value(&(bbox[((2) as i64) as usize] - bbox[((0) as i64) as usize] > 380)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        while (!(name).is_empty() && bbox[((2) as i64) as usize] - bbox[((0) as i64) as usize] > 380) {
             name = __xlate_slice_str(&name, None, Some(-1 as i64), None);
             bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         }

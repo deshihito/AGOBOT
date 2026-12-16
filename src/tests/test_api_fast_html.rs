@@ -4736,7 +4736,7 @@ impl _FakeCursor {
         __this
     }
     pub fn __enter__(&mut self) -> _FakeCursor {
-        self
+        self.clone()
     }
     pub fn __exit__(&mut self, _args: Vec<Value>) -> bool {
         false

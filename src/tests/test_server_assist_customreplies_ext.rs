@@ -5489,7 +5489,6 @@ impl CustomReplyExtTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_setup" => __xlate_catch(|| { __xlate_block_on(async { (self._setup(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_variables_are_expanded" => __xlate_catch(|| { __xlate_block_on(async { (self.test_variables_are_expanded()).await; }); }),
                         "test_role_is_granted_on_trigger" => __xlate_catch(|| { __xlate_block_on(async { (self.test_role_is_granted_on_trigger()).await; }); }),
                         "test_role_not_granted_twice" => __xlate_catch(|| { __xlate_block_on(async { (self.test_role_not_granted_twice()).await; }); }),
@@ -5514,7 +5513,6 @@ impl CustomReplyExtTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "_setup" => __xlate_catch_future(async { (self._setup(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_variables_are_expanded" => __xlate_catch_future(async { (self.test_variables_are_expanded()).await; }).await,
                         "test_role_is_granted_on_trigger" => __xlate_catch_future(async { (self.test_role_is_granted_on_trigger()).await; }).await,
                         "test_role_not_granted_twice" => __xlate_catch_future(async { (self.test_role_not_granted_twice()).await; }).await,

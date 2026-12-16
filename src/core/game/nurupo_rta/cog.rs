@@ -1277,7 +1277,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1328,7 +1328,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1378,7 +1378,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1390,7 +1390,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -2425,14 +2425,14 @@ impl PendingNurupo {
         __this
     }
     pub fn _prune(&mut self, queue: __XlateDeque<Value>, now: __XlateDatetime) {
-        while __truthy(&({ let __v = (queue).clone(); if !(__v).is_empty() { { let _ = (todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Value\")) is unsupported").total_seconds() > self.window); serde_json::Value::Null } } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        while (!(queue).is_empty() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Value\")) is unsupported").total_seconds() > self.window) {
             (queue).popleft();
         }
     }
     pub fn add(&mut self, channel_id: i64, user_id: i64, at: __XlateDatetime) {
         let mut queue = self._queues.entry(channel_id).or_insert(__XlateDeque::<Value>::new(None)).clone();
         self._prune(queue, at);
-        queue.push((user_id, at));
+        (queue).append(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(user_id)).unwrap(), serde_json::to_value(&(at)).unwrap()]))).unwrap());
     }
     // UNIMPLEMENTED: return type of `match` cannot be determined uniquely from its return statements (core/game/nurupo_rta/cog.py:94:4)
 }

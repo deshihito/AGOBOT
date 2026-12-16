@@ -3287,7 +3287,7 @@ pub fn parse_emojis(value: &Value) -> Vec<String> {
     let mut result: Vec<String> = Vec::<String>::new();
     for token in __data__SPLIT().split(&__str_of(&{ let __v = (value).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } })) {
         token = token.trim().to_string();
-        if __truthy(&({ let __v = (token).clone(); if !(__v).is_empty() { serde_json::to_value(&(!result.contains(&(token)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(token).is_empty() && !result.contains(&(token))) {
             result.push(__xlate_slice_str(&token, None, Some(100 as i64), None));
         }
     }
@@ -3378,7 +3378,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         return;
     }
     let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __truthy(&({ let __v = (__xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
+    if (__xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return;
     }
     let mut channel = message.get("channel").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());

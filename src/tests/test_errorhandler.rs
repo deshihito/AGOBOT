@@ -5833,7 +5833,6 @@ impl PrefixHandlerTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "ctx" => __xlate_catch(|| { self.ctx(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_command_not_found_sends_nothing" => __xlate_catch(|| { __xlate_block_on(async { (self.test_command_not_found_sends_nothing()).await; }); }),
                         "test_usage_from_signature" => __xlate_catch(|| { __xlate_block_on(async { (self.test_usage_from_signature()).await; }); }),
                         "test_usage_from_command_meta" => __xlate_catch(|| { __xlate_block_on(async { (self.test_usage_from_command_meta()).await; }); }),
@@ -5859,7 +5858,6 @@ impl PrefixHandlerTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "ctx" => __xlate_catch(|| { self.ctx(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_command_not_found_sends_nothing" => __xlate_catch_future(async { (self.test_command_not_found_sends_nothing()).await; }).await,
                         "test_usage_from_signature" => __xlate_catch_future(async { (self.test_usage_from_signature()).await; }).await,
                         "test_usage_from_command_meta" => __xlate_catch_future(async { (self.test_usage_from_command_meta()).await; }).await,
@@ -5958,7 +5956,6 @@ impl AppHandlerTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
-                        "interaction" => __xlate_catch(|| { self.interaction(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_tree_on_error_installed_and_restored" => __xlate_catch(|| { __xlate_block_on(async { (self.test_tree_on_error_installed_and_restored()).await; }); }),
                         "test_friendly_message_ephemeral" => __xlate_catch(|| { __xlate_block_on(async { (self.test_friendly_message_ephemeral()).await; }); }),
                         "test_followup_when_already_responded" => __xlate_catch(|| { __xlate_block_on(async { (self.test_followup_when_already_responded()).await; }); }),
@@ -5982,7 +5979,6 @@ impl AppHandlerTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
-                        "interaction" => __xlate_catch(|| { self.interaction(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_tree_on_error_installed_and_restored" => __xlate_catch_future(async { (self.test_tree_on_error_installed_and_restored()).await; }).await,
                         "test_friendly_message_ephemeral" => __xlate_catch_future(async { (self.test_friendly_message_ephemeral()).await; }).await,
                         "test_followup_when_already_responded" => __xlate_catch_future(async { (self.test_followup_when_already_responded()).await; }).await,

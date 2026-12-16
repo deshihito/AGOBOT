@@ -4933,7 +4933,6 @@ impl AssistPanelRefreshRegressionTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "interaction" => __xlate_catch(|| { self.interaction(); }),
-                        "invoke_toggle" => __xlate_catch(|| { __xlate_block_on(async { (self.invoke_toggle(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_all_feature_toggles_survive_v2_wrapper" => __xlate_catch(|| { __xlate_block_on(async { (self.test_all_feature_toggles_survive_v2_wrapper()).await; }); }),
                         _ => Ok(()),
                     };
@@ -4954,7 +4953,6 @@ impl AssistPanelRefreshRegressionTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "interaction" => __xlate_catch(|| { self.interaction(); }),
-                        "invoke_toggle" => __xlate_catch_future(async { (self.invoke_toggle(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_all_feature_toggles_survive_v2_wrapper" => __xlate_catch_future(async { (self.test_all_feature_toggles_survive_v2_wrapper()).await; }).await,
                         _ => Ok(()),
                     };

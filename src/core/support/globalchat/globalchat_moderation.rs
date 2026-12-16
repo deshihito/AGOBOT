@@ -12,16 +12,6 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -550,7 +540,7 @@ pub fn find_ng_word(text: String, words: Vec<String>) -> Option<String> {
     let mut body = normalize(text);
     for word in words {
         let mut w = normalize(word);
-        if __truthy(&({ let __v = (w).clone(); if !(__v).is_empty() { serde_json::to_value(&(body.contains(&w))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(w).is_empty() && body.contains(&w)) {
             return Some(word);
         }
     }
@@ -561,7 +551,7 @@ pub fn parse_words(text: String) -> Vec<String> {
     let (mut seen, mut result) = (std::collections::HashSet::new(), vec![]);
     for part in { let __v = (text).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.replace("、", ",").replace("\n", ",").split(&",").map(|__s| __s.to_string()).collect::<Vec<String>>() {
         part = part.trim().to_string();
-        if __truthy(&({ let __v = (part).clone(); if !(__v).is_empty() { serde_json::to_value(&(!seen.contains(&normalize(part)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(part).is_empty() && !seen.contains(&normalize(part))) {
             { seen.insert(serde_json::to_value(&(normalize(part))).unwrap()); };
             result.push(__xlate_slice_str(&part, None, Some(50 as i64), None));
         }
@@ -631,7 +621,7 @@ impl RateLimiter {
             return (false, (self._until).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone() - now, false);
         }
         let mut hits = (self._hits).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone();
-        while __truthy(&({ let __v = (hits).clone(); if !(__v).is_empty() { serde_json::to_value(&(now - (hits).get(0 as i64) > self.window)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        while (!(hits).is_empty() && now - (hits).get(0 as i64) > self.window) {
             (hits).popleft();
         }
         if ((hits).len() as i64) >= self.limit {

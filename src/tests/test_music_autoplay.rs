@@ -7532,7 +7532,6 @@ impl HistoryStoreTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "tearDown" => __xlate_catch(|| { self.tearDown(); }),
-                        "_play" => __xlate_catch(|| { self._play(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_record_play_aggregates" => __xlate_catch(|| { self.test_record_play_aggregates(); }),
                         "test_record_outcome" => __xlate_catch(|| { self.test_record_outcome(); }),
                         "test_caps_evict_oldest" => __xlate_catch(|| { self.test_caps_evict_oldest(); }),

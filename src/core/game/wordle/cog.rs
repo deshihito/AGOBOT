@@ -1809,7 +1809,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1860,7 +1860,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1910,7 +1910,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1922,7 +1922,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -4428,7 +4428,7 @@ impl WordleGame {
         format!("Wordle（{}）", mode)
     }
     pub fn board_body(&mut self, reveal: bool) -> String {
-        let mut lines = self.guesses.iter().filter_map(|__comp_item| { let (u, w, cols) = __comp_item.clone(); Some(format!("{}　`{}`　{}", cols.join(""), w.upper(), getattr(u, "display_name", ""))) }).collect::<Vec<_>>();
+        let mut lines = self.guesses.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let u = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let w = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let cols = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); Some(format!("{}　`{}`　{}", cols.join(""), w.upper(), __str_of(&u.get("display_name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())))) }).collect::<Vec<_>>();
         lines.extend({ let __seq = (vec!["⬜⬜⬜⬜⬜".to_string()]); let __n = ((MAX_GUESSES - ((self.guesses).len() as i64))).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() });
         let mut st = self.letter_status();
         let mut used = { let __v = (({ let mut __v = st.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().map(|c| format!("{}{}", c.upper(), __str_of(&(st).get((c).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", c))).clone())))).collect::<Vec<_>>().join(" ")).clone(); if !(__v).is_empty() { __v } else { "まだありません".to_string() } };
@@ -4505,7 +4505,7 @@ impl Wordle {
         if (g.phase.as_str() != "playing" || g.winner.is_some()) {
             return;
         }
-        let mut state = serde_json::Value::Object(vec![(("host").to_string(), (crate::core::game::hub::game_restore::member_ref(g.host)).clone()), (("answer").to_string(), serde_json::to_value(&(g.answer)).unwrap()), (("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("daily").to_string(), serde_json::to_value(&(g.daily)).unwrap()), (("date_key").to_string(), serde_json::to_value(&(g.date_key)).unwrap()), (("guesses").to_string(), serde_json::to_value(&(g.guesses.iter().filter_map(|__comp_item| { let (u, word, colors) = __comp_item.clone(); Some(serde_json::Value::Array(vec![crate::core::game::hub::game_restore::member_ref(u), word, colors.into_iter().collect::<Vec<_>>()])) }).collect::<Vec<_>>())).unwrap()), (("message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.message).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone()), (("started_at").to_string(), serde_json::to_value(&(g.started_at)).unwrap())].into_iter().collect());
+        let mut state = serde_json::Value::Object(vec![(("host").to_string(), (crate::core::game::hub::game_restore::member_ref(g.host)).clone()), (("answer").to_string(), serde_json::to_value(&(g.answer)).unwrap()), (("mode").to_string(), serde_json::to_value(&(g.mode)).unwrap()), (("daily").to_string(), serde_json::to_value(&(g.daily)).unwrap()), (("date_key").to_string(), serde_json::to_value(&(g.date_key)).unwrap()), (("guesses").to_string(), serde_json::to_value(&(g.guesses.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let u = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let word = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); let colors = __arr.and_then(|__a| __a.get(2)).cloned().unwrap_or(serde_json::Value::Null); Some(serde_json::Value::Array(vec![crate::core::game::hub::game_restore::member_ref(u), word, serde_json::to_value(&({ let __v = (colors); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap()])) }).collect::<Vec<_>>())).unwrap()), (("message_id").to_string(), ({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (g.message).as_ref().and_then(|__v| __v.get("id").cloned()).unwrap_or(__xlate_default) }).clone()), (("started_at").to_string(), serde_json::to_value(&(g.started_at)).unwrap())].into_iter().collect());
         crate::core::game::hub::game_restore::save_session("wordle".to_string(), ((g.channel_id).unwrap()).as_i64().unwrap(), (g.guild_id).map(|__x| (__x).as_i64().unwrap()), &(state));
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/wordle/cog.py:273:4)

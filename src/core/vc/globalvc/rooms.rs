@@ -1741,7 +1741,7 @@ pub fn rotate_room_themes(now: Option<__XlateDatetime>) -> Vec<String> {
             continue;
         }
         let mut theme = theme_for(room.name, day, Some({ let __v = (room.language).clone(); if !(__v).is_empty() { __v } else { "ja".to_string() } }), { None });
-        if __truthy(&({ let __v = (theme).clone(); if !(__v).is_empty() { serde_json::to_value(&(theme != room.theme)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(theme).is_empty() && theme != room.theme) {
             room.theme = theme.clone();
             changed.push(room.name);
         }
@@ -2114,7 +2114,7 @@ pub fn _can_delete_room(room: RoomConfig, user: &Value, guild: &Value) -> bool {
         return false;
     }
     let mut permissions = user.get("guild_permissions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    __truthy(&({ let __v = (permissions).clone(); if __truthy(&(__v)) { permissions.get("manage_guild").cloned().unwrap_or(serde_json::Value::Null) } else { __v } }))
+    (__truthy(&(permissions)) && __truthy(&(permissions.get("manage_guild").cloned().unwrap_or(serde_json::Value::Null))))
 }
 
 pub fn main() {

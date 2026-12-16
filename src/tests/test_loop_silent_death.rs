@@ -2784,7 +2784,6 @@ impl RadioSupervisorSurvivalTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_supervisor_survives_settings_load_failure" => __xlate_catch(|| { __xlate_block_on(async { (self.test_supervisor_survives_settings_load_failure()).await; }); }),
                         "test_supervisor_skips_failing_guild_and_continues" => __xlate_catch(|| { __xlate_block_on(async { (self.test_supervisor_skips_failing_guild_and_continues()).await; }); }),
                         _ => Ok(()),
@@ -2805,7 +2804,6 @@ impl RadioSupervisorSurvivalTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_supervisor_survives_settings_load_failure" => __xlate_catch_future(async { (self.test_supervisor_survives_settings_load_failure()).await; }).await,
                         "test_supervisor_skips_failing_guild_and_continues" => __xlate_catch_future(async { (self.test_supervisor_skips_failing_guild_and_continues()).await; }).await,
                         _ => Ok(()),
@@ -2860,7 +2858,6 @@ impl WorldBoxDiscordLoopSurvivalTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_loop_survives_publish_failure" => __xlate_catch(|| { __xlate_block_on(async { (self.test_loop_survives_publish_failure()).await; }); }),
                         "test_loop_runs_publish_once" => __xlate_catch(|| { __xlate_block_on(async { (self.test_loop_runs_publish_once()).await; }); }),
                         _ => Ok(()),
@@ -2880,7 +2877,6 @@ impl WorldBoxDiscordLoopSurvivalTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_loop_survives_publish_failure" => __xlate_catch_future(async { (self.test_loop_survives_publish_failure()).await; }).await,
                         "test_loop_runs_publish_once" => __xlate_catch_future(async { (self.test_loop_runs_publish_once()).await; }).await,
                         _ => Ok(()),

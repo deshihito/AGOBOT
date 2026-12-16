@@ -6691,7 +6691,6 @@ impl LevelUpPanelTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_panel" => __xlate_catch(|| { self._panel(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_patched_store" => __xlate_catch(|| { self._patched_store(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_interaction_check_requires_manage_guild" => __xlate_catch(|| { __xlate_block_on(async { (self.test_interaction_check_requires_manage_guild()).await; }); }),
                         "test_save_channel_and_read_back" => __xlate_catch(|| { __xlate_block_on(async { (self.test_save_channel_and_read_back()).await; }); }),
@@ -6716,7 +6715,6 @@ impl LevelUpPanelTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_panel" => __xlate_catch(|| { self._panel(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "_patched_store" => __xlate_catch(|| { self._patched_store(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_interaction_check_requires_manage_guild" => __xlate_catch_future(async { (self.test_interaction_check_requires_manage_guild()).await; }).await,
                         "test_save_channel_and_read_back" => __xlate_catch_future(async { (self.test_save_channel_and_read_back()).await; }).await,

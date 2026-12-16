@@ -802,7 +802,7 @@ impl __XlateTempFile {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -853,7 +853,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -903,7 +903,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -915,7 +915,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -7443,7 +7443,7 @@ impl FakeGuild {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMember {
     pub guild: Option<Value>,
     pub id: i64,
@@ -7556,7 +7556,7 @@ impl InviteSettingsTest {
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (crate::core::support::server_assist::features::invites::prime(&(serde_json::to_value(&(cog)).unwrap()))).await;
         guild.invite.uses = 1;
-        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
+        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).unwrap()))).await;
         (guild.channel.send).assert_awaited_once();
         let mut embed = __xlate_py_subscript((((guild.channel.send).await_args()).kwargs_pyval()).clone(), __XlatePyVal::Str(("embed").to_string()));
         __xlate_assert_eq(((__xlate_py_attr((embed).clone(), "title"))).clone(), __XlatePyVal::Str(("招待で参加").to_string()), self.__base.long_message, None);
@@ -7565,7 +7565,7 @@ impl InviteSettingsTest {
     pub async fn test_disabled_does_nothing(&mut self) {
         let mut guild = FakeGuild::new();
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap())]))).unwrap())]);
-        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
+        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).unwrap()))).await;
         (guild.channel.send).assert_not_awaited();
     }
     pub async fn test_unprimed_join_is_logged_as_unknown(&mut self) {
@@ -7573,7 +7573,7 @@ impl InviteSettingsTest {
         let mut guild = FakeGuild::new();
         guild.invite.uses = 5;
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap())]))).unwrap())]);
-        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
+        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).unwrap()))).await;
         let mut embed = __xlate_py_subscript((((guild.channel.send).await_args()).kwargs_pyval()).clone(), __XlatePyVal::Str(("embed").to_string()));
         __xlate_assert_in(__XlatePyVal::Str(("不明").to_string()), ((__xlate_py_attr((__xlate_py_subscript((__xlate_py_attr((embed).clone(), "fields")).clone(), __XlatePyVal::Int(((1)) as i128))).clone(), "value"))).clone(), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int((((crate::core::support::server_assist::features::invites::__global__invites().lock().unwrap().clone()).get("1:abc").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1:abc"))).clone())) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
@@ -7585,13 +7585,13 @@ impl InviteSettingsTest {
         let mut forbidden = discord.Forbidden(__XlateNamespace::new(vec![("status".to_string(), serde_json::to_value(&(403)).unwrap()), ("reason".to_string(), serde_json::to_value(&("Forbidden")).unwrap())]), "no permission");
         // UNIMPLEMENTED: assignment to mock attribute .side_effect with a value whose type cannot be proven is unsupported (tests/test_server_assist_invites.py:135:8)
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(guild)).unwrap()]))).unwrap())]))).unwrap())]);
-        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
+        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).unwrap()))).await;
         __xlate_assert_not_in(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Set((crate::core::support::server_assist::features::invites::__global__primed().lock().unwrap().clone()).iter().map(|__pyv_15| __XlatePyVal::Int((*(__pyv_15)) as i128)).collect()), self.__base.long_message, None);
         guild.invite.uses = 101;
-        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
+        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).unwrap()))).await;
         __xlate_assert_in(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Set((crate::core::support::server_assist::features::invites::__global__primed().lock().unwrap().clone()).iter().map(|__pyv_17| __XlatePyVal::Int((*(__pyv_17)) as i128)).collect()), self.__base.long_message, None);
         guild.invite.uses = 102;
-        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
+        (crate::core::support::server_assist::features::invites::on_member_join(&(serde_json::to_value(&(cog)).unwrap()), &(serde_json::to_value(&(FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).unwrap()))).await;
         let mut embed = __xlate_py_subscript((((guild.channel.send).await_args()).kwargs_pyval()).clone(), __XlatePyVal::Str(("embed").to_string()));
         __xlate_assert_not_in(__XlatePyVal::Str(("不明").to_string()), ((__xlate_py_attr((__xlate_py_subscript((__xlate_py_attr((embed).clone(), "fields")).clone(), __XlatePyVal::Int(((1)) as i128))).clone(), "value"))).clone(), self.__base.long_message, None);
     }

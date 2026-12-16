@@ -1147,7 +1147,7 @@ struct __XlateLockGuard { lock: std::sync::Arc<__XlateLock> }
 impl Drop for __XlateLockGuard { fn drop(&mut self) { self.lock.release(); } }
 struct __XlateRLockGuard { lock: std::sync::Arc<__XlateRLock> }
 impl Drop for __XlateRLockGuard { fn drop(&mut self) { self.lock.release(); } }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1198,7 +1198,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1248,7 +1248,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1260,7 +1260,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -1896,7 +1896,7 @@ impl UsageStatsStore {
             return _empty_data(__XlateDatetime::now(Some(__data_JST())));
         }
         let mut data = _empty_data(__XlateDatetime::now(Some(__data_JST())));
-        if __truthy(&({ let __v = (({ let __v = &(__get(&raw, "started_at")); (__v.is_string()) })).clone(); if __v { (raw).get("started_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at"))).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (({ let __v = &(__get(&raw, "started_at")); (__v.is_string()) }) && __truthy(&((raw).get("started_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at"))).clone()))) {
             data["started_at"] = serde_json::to_value(&((raw).get("started_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at"))).clone())).unwrap();
         }
         data["commands"] = serde_json::to_value(&(_clean_counts(__get(&raw, "commands")))).unwrap();

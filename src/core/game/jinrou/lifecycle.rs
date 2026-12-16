@@ -854,16 +854,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
@@ -2033,7 +2023,7 @@ impl LifecycleMixin {
         }
         let mut wolves_ids = game.roles.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (p_id, r) = __comp_item.clone(); if __xlate_value_compare("in", &r, &serde_json::to_value(&(vec!["人狼".to_string(), "デカ狼".to_string()])).unwrap()) { Some(p_id) } else { None } }).collect::<Vec<_>>();
         for (p_id, r) in game.roles.as_object().unwrap().iter() {
-            if __truthy(&({ let __v = (__xlate_value_compare("==", &(r).clone(), &serde_json::to_value(&("ヤンデレ")).unwrap())).clone(); if __v { serde_json::to_value(&(wolves_ids)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if (__xlate_value_compare("==", &(r).clone(), &serde_json::to_value(&("ヤンデレ")).unwrap()) && !(wolves_ids).is_empty()) {
                 game.yandere_targets[p_id] = serde_json::to_value(&(rng.choice(&wolves_ids))).unwrap();
             }
         }
@@ -2055,7 +2045,7 @@ impl LifecycleMixin {
         if ((riacchu_ids).len() as i64) >= 2 {
             game.riacchu_pairs.push((__xlate_index(&(riacchu_ids), 0 as i64), __xlate_index(&(riacchu_ids), 1 as i64)));
         }
-        if { let _ = ({ let __v = (kizoku_id).clone(); if { let _ = (__v); false } { dorei_id } else { __v } }); false } {
+        if ({ let _ = (kizoku_id); false } && { let _ = (dorei_id); false }) {
             game.kizoku_slave[kizoku_id] = serde_json::to_value(&(dorei_id)).unwrap();
         }
     }

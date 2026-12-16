@@ -2958,15 +2958,15 @@ impl Koikoi {
         let mut pid = r#match.current;
         if r#match.phase.as_str() == "play" {
             let mut event = r#match.play_hand(pid, cpu_choose_play(r#match, pid));
-            (session).get("turn_events").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_events"))).clone().push(event.clone());
+            { let __v = (event).clone(); if let Some(__a) = (session["turn_events"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         }
         if { let __in_lhs = r#match.phase; let __in_t = ("choose_hand_capture".to_string(), "choose_draw_capture".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs } {
             let mut event = r#match.choose_capture(pid, cpu_choose_capture(r#match, pid, (r#match.pending).get("candidates").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "candidates"))).clone()));
-            (session).get("turn_events").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_events"))).clone().push(event.clone());
+            { let __v = (event).clone(); if let Some(__a) = (session["turn_events"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         }
         if r#match.phase.as_str() == "decision" {
             let mut event = r#match.decide(pid, cpu_decide(r#match, pid, ((r#match.pending).get("points").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points"))).clone()).as_i64().unwrap()));
-            (session).get("turn_events").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_events"))).clone().push(event.clone());
+            { let __v = (event).clone(); if let Some(__a) = (session["turn_events"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         }
     }
     pub async fn _announce_turn(&self, session: &Value) {

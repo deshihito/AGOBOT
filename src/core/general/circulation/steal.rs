@@ -833,14 +833,14 @@ pub fn _clean_state(raw: &Value) -> Value {
             let mut last = (__get(&entry, "last")).clone();
             let mut day = (__get(&entry, "day")).clone();
             let mut count = (__get(&entry, "count")).clone();
-            (state).get("actors").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actors"))).clone()[format!("{}", uid)] = serde_json::to_value(&(serde_json::Value::Object(vec![(("last").to_string(), serde_json::to_value(&(if (last.is_string()) { serde_json::to_value(&(last.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("day").to_string(), serde_json::to_value(&(if (day.is_string()) { serde_json::to_value(&(day.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("count").to_string(), serde_json::to_value(&(if (((count.is_boolean() || count.is_i64() || count.is_u64())) && { let __v = &(count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { serde_json::to_value(&((({ let __v = &(count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) as i64))).unwrap() } else { serde_json::to_value(&(0)).unwrap() })).unwrap())].into_iter().collect()))).unwrap();
+            state["actors"][(format!("{}", uid)).as_str()] = serde_json::Value::Object(vec![(("last").to_string(), serde_json::to_value(&(if (last.is_string()) { serde_json::to_value(&(last.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("day").to_string(), serde_json::to_value(&(if (day.is_string()) { serde_json::to_value(&(day.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("count").to_string(), serde_json::to_value(&(if (((count.is_boolean() || count.is_i64() || count.is_u64())) && { let __v = &(count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) { serde_json::to_value(&((({ let __v = &(count); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) as i64))).unwrap() } else { serde_json::to_value(&(0)).unwrap() })).unwrap())].into_iter().collect());
         }
     }
     let mut targets = (__get(&raw, "targets")).clone();
     if (targets.is_object()) {
         for (uid, entry) in targets.as_object().unwrap().iter() {
             if ((entry.is_object()) && ({ let __v = &(__get(&entry, "last")); (__v.is_string()) })) {
-                (state).get("targets").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "targets"))).clone()[format!("{}", uid)] = serde_json::to_value(&(serde_json::Value::Object(vec![(("last").to_string(), ((entry).get("last").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last"))).clone()).clone())].into_iter().collect()))).unwrap();
+                state["targets"][(format!("{}", uid)).as_str()] = serde_json::Value::Object(vec![(("last").to_string(), ((entry).get("last").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last"))).clone()).clone())].into_iter().collect());
             }
         }
     }

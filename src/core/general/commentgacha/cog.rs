@@ -4163,7 +4163,7 @@ pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
         return false;
     }
     let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __truthy(&({ let __v = (__xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
+    if (__xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return false;
     }
     if crate::core::general::optout::is_opted_out(Some((author.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).as_i64().unwrap()), crate::core::general::optout::FEATURE_COMMENTGACHA, { None }) {
@@ -4181,7 +4181,7 @@ pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
         return false;
     }
     let mut attachments = { let __v = (message.get("attachments").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } };
-    __truthy(&({ let __v = (__str_of(&content).trim().to_string()).clone(); if !(__v).is_empty() { serde_json::to_value(&(__v)).unwrap() } else { attachments } }))
+    (!(__str_of(&content).trim().to_string()).is_empty() || __truthy(&(attachments)))
 }
 
 pub async fn _edge_message(channel: &Value, oldest: bool) -> Option<Value> {

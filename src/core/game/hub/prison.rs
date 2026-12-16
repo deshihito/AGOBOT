@@ -2010,7 +2010,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 if (((attempts.is_boolean() || attempts.is_i64() || attempts.is_u64())) && { let __v = &(attempts); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0) {
                     cleaned["jb_attempts"] = serde_json::to_value(&({ let __v = &(attempts); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap();
                 }
-                (state).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()[format!("{}", uid)] = serde_json::to_value(&(cleaned)).unwrap();
+                state["users"][(format!("{}", uid)).as_str()] = cleaned;
             }
         }
     }

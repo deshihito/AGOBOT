@@ -858,16 +858,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
@@ -1962,7 +1952,7 @@ impl AutoplayMixin {
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
                 let mut alive_ids = { let __v = ((game).as_ref().and_then(|__v| __v.get("alive_players")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p| p.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>();
                 let mut wolves = alive_ids.iter().filter(|pid| (__xlate_value_compare("in", &(__get(&(game).as_ref().and_then(|__v| __v.get("roles")).cloned().unwrap_or(serde_json::Value::Null), ((**pid)).as_str().unwrap_or(""))).clone(), &serde_json::to_value(&(("人狼".to_string(), "デカ狼".to_string()))).unwrap()) && !(crate::core::game::jinrou::ai_fill::is_ai(game, (**pid))))).map(|pid| ((*pid)).clone()).collect::<Vec<_>>();
-                if __truthy(&({ let __v = (wolves).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(wolves.iter().any(|w| __xlate_value_compare("in", &(*w), &(game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)))))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+                if (!(wolves).is_empty() && !(wolves.iter().any(|w| __xlate_value_compare("in", &(*w), &(game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null))))) {
                     let mut targets = alive_ids.iter().filter(|pid| !(_is_wolf_side(game, (**pid)))).map(|pid| ((*pid)).clone()).collect::<Vec<_>>();
                     if !(targets).is_empty() {
                         let (mut result, mut t_id) = (self._autoplay_pick_target(game, &(__xlate_index(&(wolves), 0 as i64)), "night".to_string(), targets, ("人狼として今夜襲撃する相手を 1 人選んでください。").to_string(), |a| "夜のアクションを", ())).await;

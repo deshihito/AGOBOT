@@ -6659,7 +6659,6 @@ impl ContextIsolationTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_all_keys" => __xlate_catch(|| { self._all_keys(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_context_has_no_role_map" => __xlate_catch(|| { self.test_context_has_no_role_map(); }),
                         "test_seer_private_result_not_leaked_to_villager" => __xlate_catch(|| { self.test_seer_private_result_not_leaked_to_villager(); }),
                         "test_wolf_partners_shared_only_between_wolves" => __xlate_catch(|| { self.test_wolf_partners_shared_only_between_wolves(); }),
@@ -6883,7 +6882,7 @@ impl OrchestrationFallbackTest {
         game.in_discussion = true;
         // UNIMPLEMENTED: function `fake_call` has unannotated parameter(s): g, pid, scene (tests/test_jinrou_ai_fill.py:204:8)
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_jinrou_ai_fill.py:208:8)
-        let mut speeches = { let __v = ((game.game_channel).as_ref().and_then(|__v| __v.get("sent")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| __truthy(&({ let __v = (c).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__str_of(&c).contains("："))).unwrap() } else { __v } }))).map(|c| c).collect::<Vec<_>>();
+        let mut speeches = { let __v = ((game.game_channel).as_ref().and_then(|__v| __v.get("sent")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| (__truthy(&(c)) && __str_of(&c).contains("："))).map(|c| c).collect::<Vec<_>>();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((speeches).iter().map(|__pyv_42| __xlate_py_from_json((__pyv_42))).collect())]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((speeches.iter().cloned().map(|c| __str_of(&c).contains("🤖"))).collect::<Vec<_>>()).iter().map(|__pyv_45| __XlatePyVal::Bool(*(__pyv_45))).collect())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((game.ai_public_log).iter().map(|__pyv_48| __xlate_py_from_json((__pyv_48))).collect())]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);

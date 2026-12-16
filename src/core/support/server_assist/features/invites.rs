@@ -1598,7 +1598,7 @@ pub async fn prime(cog: &Value) {
 
 pub fn start_tasks(cog: &Value) {
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-    cog.get("_feature_tasks").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()).push(task);
+    { let __v = serde_json::to_value(&(task)).unwrap(); if let Some(__a) = (cog.get("_feature_tasks").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
 }
 
 pub async fn on_invite_create(cog: &Value, invite: &Value) {
@@ -1608,7 +1608,7 @@ pub async fn on_invite_create(cog: &Value, invite: &Value) {
 pub async fn on_invite_delete(cog: &Value, invite: &Value) {
     let mut guild = invite.get("guild").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut code = invite.get("code").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    if __truthy(&({ let __v = (__xlate_value_compare("is-not", &guild, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { code } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (__xlate_value_compare("is-not", &guild, &{ let _ = (()); serde_json::Value::Null }) && __truthy(&(code))) {
         { let __ga0 = _key((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(), __str_of(&(code))); let __ga1 = (); let mut __g = __global__invites().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
     }
 }

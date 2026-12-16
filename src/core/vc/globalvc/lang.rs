@@ -869,16 +869,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1438,7 +1428,7 @@ pub fn lang_override(guild_id: i64) -> Option<String> {
             return __v;
         }
     }
-    if __truthy(&({ let __v = ((raw.is_string())).clone(); if __v { raw.as_str().unwrap().to_string() } else { serde_json::to_value(&(__v)).unwrap() } })) { Some(raw.as_str().unwrap().to_string()) } else { { let _ = (()); None } }
+    if ((raw.is_string()) && !(raw.as_str().unwrap().to_string()).is_empty()) { Some(raw.as_str().unwrap().to_string()) } else { { let _ = (()); None } }
 }
 
 pub fn effective_filter_lang(guild_id: Option<i64>) -> Option<String> {

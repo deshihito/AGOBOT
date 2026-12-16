@@ -6932,7 +6932,6 @@ impl TriggerTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "tearDown" => __xlate_catch(|| { self.tearDown(); }),
-                        "_dispatch" => __xlate_catch(|| { __xlate_block_on(async { (self._dispatch(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_ja_guild_trigger_posts_result" => __xlate_catch(|| { __xlate_block_on(async { (self.test_ja_guild_trigger_posts_result()).await; }); }),
                         "test_bot_fixer_blocked_guild_does_not_trigger" => __xlate_catch(|| { __xlate_block_on(async { (self.test_bot_fixer_blocked_guild_does_not_trigger()).await; }); }),
                         "test_non_ja_guild_does_not_trigger" => __xlate_catch(|| { __xlate_block_on(async { (self.test_non_ja_guild_does_not_trigger()).await; }); }),
@@ -6961,7 +6960,6 @@ impl TriggerTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "tearDown" => __xlate_catch(|| { self.tearDown(); }),
-                        "_dispatch" => __xlate_catch_future(async { (self._dispatch(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_ja_guild_trigger_posts_result" => __xlate_catch_future(async { (self.test_ja_guild_trigger_posts_result()).await; }).await,
                         "test_bot_fixer_blocked_guild_does_not_trigger" => __xlate_catch_future(async { (self.test_bot_fixer_blocked_guild_does_not_trigger()).await; }).await,
                         "test_non_ja_guild_does_not_trigger" => __xlate_catch_future(async { (self.test_non_ja_guild_does_not_trigger()).await; }).await,
@@ -7043,7 +7041,7 @@ impl TriggerTest {
         (self._dispatch(message, "ja".to_string())).await;
         (self._dispatch(message, "ja".to_string())).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((replies).iter().map(|__pyv_177| __XlatePyVal::Str((__pyv_177).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_index(&(self.now), 0 as i64) += ((31) as f64);
+        { let __v = 31; let __i: i64 = (0) as i64; let __vec = &mut self.now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         (self._dispatch(message, "ja".to_string())).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((replies).iter().map(|__pyv_180| __XlatePyVal::Str((__pyv_180).to_string())).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         let mut first_bytes = __xlate_str_index(&__xlate_index(&(replies), 0 as i64), "file" as i64).fp.getvalue();

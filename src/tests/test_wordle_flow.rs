@@ -5376,15 +5376,15 @@ pub use crate::tests::game_fakes::_view_texts;
 
 pub fn __data_G() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| crate::core::game::wordle::cog::__data_GREEN())
+    DATA.get_or_init(|| crate::core::game::wordle::cog::__data_GREEN().clone())
 }
 pub fn __data_Y() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| crate::core::game::wordle::cog::__data_YELLOW())
+    DATA.get_or_init(|| crate::core::game::wordle::cog::__data_YELLOW().clone())
 }
 pub fn __data_X() -> &'static String {
     static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| crate::core::game::wordle::cog::__data_GRAY())
+    DATA.get_or_init(|| crate::core::game::wordle::cog::__data_GRAY().clone())
 }
 
 pub struct ScoreTest {
@@ -5472,7 +5472,6 @@ impl WordleFlowTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "start" => __xlate_catch(|| { __xlate_block_on(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
-                        "guess" => __xlate_catch(|| { __xlate_block_on(async { (self.guess(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_shared_win_records_ranking" => __xlate_catch(|| { __xlate_block_on(async { (self.test_shared_win_records_ranking()).await; }); }),
                         "test_solo_only_host_and_six_misses" => __xlate_catch(|| { __xlate_block_on(async { (self.test_solo_only_host_and_six_misses()).await; }); }),
                         "test_give_up_and_duplicate" => __xlate_catch(|| { __xlate_block_on(async { (self.test_give_up_and_duplicate()).await; }); }),
@@ -5497,7 +5496,6 @@ impl WordleFlowTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "start" => __xlate_catch_future(async { (self.start(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "guess" => __xlate_catch_future(async { (self.guess(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_shared_win_records_ranking" => __xlate_catch_future(async { (self.test_shared_win_records_ranking()).await; }).await,
                         "test_solo_only_host_and_six_misses" => __xlate_catch_future(async { (self.test_solo_only_host_and_six_misses()).await; }).await,
                         "test_give_up_and_duplicate" => __xlate_catch_future(async { (self.test_give_up_and_duplicate()).await; }).await,
@@ -5602,7 +5600,7 @@ impl RealMessage {
         if kwargs.contains_key("view") {
             self.rendered = Some((kwargs).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view"))).clone());
         }
-        self
+        self.clone()
     }
     pub async fn delete(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
         self.deleted = true;
@@ -5636,7 +5634,6 @@ impl WordleRealMessageTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "start_real" => __xlate_catch(|| { __xlate_block_on(async { (self.start_real()).await; }); }),
-                        "guess" => __xlate_catch(|| { __xlate_block_on(async { (self.guess(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_board_is_edited_in_place" => __xlate_catch(|| { __xlate_block_on(async { (self.test_board_is_edited_in_place()).await; }); }),
                         "test_win_on_sixth_guess_ends_game" => __xlate_catch(|| { __xlate_block_on(async { (self.test_win_on_sixth_guess_ends_game()).await; }); }),
                         "test_guess_after_over_is_rejected" => __xlate_catch(|| { __xlate_block_on(async { (self.test_guess_after_over_is_rejected()).await; }); }),
@@ -5660,7 +5657,6 @@ impl WordleRealMessageTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "start_real" => __xlate_catch_future(async { (self.start_real()).await; }).await,
-                        "guess" => __xlate_catch_future(async { (self.guess(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_board_is_edited_in_place" => __xlate_catch_future(async { (self.test_board_is_edited_in_place()).await; }).await,
                         "test_win_on_sixth_guess_ends_game" => __xlate_catch_future(async { (self.test_win_on_sixth_guess_ends_game()).await; }).await,
                         "test_guess_after_over_is_rejected" => __xlate_catch_future(async { (self.test_guess_after_over_is_rejected()).await; }).await,

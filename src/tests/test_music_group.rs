@@ -2731,7 +2731,7 @@ impl FakeInteraction {
         __XlateNamespace::new(vec![("edit".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())])
     }
     pub fn texts(&mut self) -> String {
-        (self.sent.iter().cloned().filter_map(|__comp_item| { let (content, kwargs) = __comp_item.clone(); Some(sent_text(content, kwargs)) })).collect::<Vec<_>>().join("\n")
+        (self.sent.iter().cloned().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let content = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let kwargs = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(sent_text(content, kwargs)) })).collect::<Vec<_>>().join("\n")
     }
 }
 
@@ -2763,7 +2763,7 @@ impl FakeCtx {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub fn texts(&mut self) -> String {
-        (self.sent.iter().cloned().filter_map(|__comp_item| { let (content, kwargs) = __comp_item.clone(); Some(sent_text(content, kwargs)) })).collect::<Vec<_>>().join("\n")
+        (self.sent.iter().cloned().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let content = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let kwargs = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(sent_text(content, kwargs)) })).collect::<Vec<_>>().join("\n")
     }
 }
 

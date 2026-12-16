@@ -2555,7 +2555,7 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -2606,7 +2606,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -2656,7 +2656,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -2668,7 +2668,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -5656,7 +5656,7 @@ pub fn _sarashina_api_keys() -> Vec<String> {
             continue;
         }
         let mut key = candidate.clone().unwrap().trim().to_string();
-        if __truthy(&({ let __v = (key).clone(); if !(__v).is_empty() { serde_json::to_value(&(!keys.contains(&(key)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(key).is_empty() && !keys.contains(&(key))) {
             keys.push(key.clone());
         }
     }
@@ -5958,7 +5958,7 @@ pub fn _normalize_custom(raw: &Value) -> Option<Value> {
         return { None };
     }
     let mut persona_id = (__get(&raw, "id")).clone();
-    if { let __v = ((persona_id.is_string())).clone(); if __v { __data__PERSONA_ID_RE().match_(&persona_id.as_str().unwrap().to_string()) } else { __v } } {
+    if ((persona_id.is_string()) && (__data__PERSONA_ID_RE().match_(&persona_id.as_str().unwrap().to_string())).as_ref().is_some_and(|__x| true)) {
         cleaned.as_mut().unwrap()["id"] = serde_json::to_value(&(persona_id.as_str().unwrap().to_string().clone())).unwrap();
     }
     Some(cleaned.clone().unwrap())
@@ -5979,7 +5979,7 @@ pub fn persona_key(custom: &Value) -> String {
 pub fn with_persona_id(cleaned: &Value, existing_custom: &Value) -> Value {
     let mut result = serde_json::to_value(&(cleaned)).unwrap_or(serde_json::Value::Null);
     let mut existing = _normalize_custom(existing_custom);
-    if __truthy(&({ let __v = (existing.is_some()).clone(); if __v { (__get(&existing.clone().unwrap(), "id")).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (existing.is_some() && __truthy(&(__get(&existing.clone().unwrap(), "id")))) {
         result["id"] = serde_json::to_value(&((existing.clone().unwrap()).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())).unwrap();
     } else if !(__truthy(&(__get(&result, "id")))) {
         result["id"] = serde_json::to_value(&(new_persona_id())).unwrap();
@@ -6056,7 +6056,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
     }
     let mut channel_id: Option<i64> = { None };
     let mut raw_channel = (__get(&raw, "channel_id")).clone();
-    if __truthy(&({ let __v = (__xlate_value_compare("is", &raw_channel, &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { { let __v = (({ let __v = &(__get(&raw, "channel_ids")); (__v.is_array()) })).clone(); if __v { (raw).get("channel_ids").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_ids"))).clone() } else { serde_json::to_value(&(__v)).unwrap() } } } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (__xlate_value_compare("is", &raw_channel, &{ let _ = (()); serde_json::Value::Null }) && ({ let __v = &(__get(&raw, "channel_ids")); (__v.is_array()) }) && __truthy(&((raw).get("channel_ids").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_ids"))).clone()))) {
         raw_channel = ((raw).get("channel_ids").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_ids"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
     }
     {
@@ -6275,7 +6275,7 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
     }
     let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut name = sanitize_speaker_name(&(serde_json::to_value(&(crate::core::general::ai::ai_context::_sanitize(__str_of(&({ let __v = (author.get("display_name").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("不明").to_string()) } }))))).unwrap()), "不明".to_string());
-    let mut is_luna = __truthy(&({ let __v = (name.as_str() == PERSONA_NAME).clone(); if __v { { let __v = (__xlate_value_compare("is-not", &author.get("webhook_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } } } else { serde_json::to_value(&(__v)).unwrap() } }));
+    let mut is_luna = (name.as_str() == PERSONA_NAME && ((__xlate_value_compare("is-not", &author.get("webhook_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()), &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))))));
     let mut raw_id = author.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut author_id = if (((raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64())) && !(({ let _ = &{ let __v = &(raw_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false }))) { Some({ let __v = &(raw_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) } else { { let _ = (()); None } };
     let mut prefix = _reply_prefix(message);
@@ -6288,12 +6288,12 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
 pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
     let mut ids_by_name: HashMap<String, HashSet<i64>> = HashMap::new();
     for turn in turns {
-        if __truthy(&({ let __v = (!((turn.is_object()))).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { (__get(&turn, "is_luna")).clone() } })) {
+        if (!((turn.is_object())) || __truthy(&(__get(&turn, "is_luna")))) {
             continue;
         }
         let mut name = sanitize_speaker_name(&(serde_json::to_value(&(__str_of(&{ let __v = (__get(&turn, "author_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string())).unwrap()), "不明".to_string());
         let mut author_id = (__get(&turn, "author_id")).clone();
-        if __truthy(&({ let __v = (name).clone(); if !(__v).is_empty() { { let __v = (((author_id.is_boolean() || author_id.is_i64() || author_id.is_u64()))).clone(); if __v { serde_json::to_value(&(!(({ let _ = &{ let __v = &(author_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } } } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(name).is_empty() && ((author_id.is_boolean() || author_id.is_i64() || author_id.is_u64())) && !(({ let _ = &{ let __v = &(author_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false }))) {
             { ids_by_name.entry(name).or_insert({ let __src: HashSet<Value> = (std::collections::HashSet::new()); __src.into_iter().map(|__x| (__x).as_i64().unwrap()).collect::<HashSet<i64>>() }).clone().insert({ let __v = &(author_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }); };
         }
     }
@@ -6784,7 +6784,7 @@ pub fn sanitize_speaker_name(name: &Value, fallback: String) -> String {
     if !(!(cleaned).is_empty()) {
         return fallback;
     }
-    if { let __v = (re.r#match("system", cleaned, re.IGNORECASE)).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { cleaned.starts_with(&"システム") } } {
+    if ((re.r#match("system", cleaned, re.IGNORECASE)).as_ref().is_some_and(|__x| true) || cleaned.starts_with(&"システム")) {
         return "システム風の名前の人".to_string();
     }
     cleaned

@@ -1534,7 +1534,7 @@ pub fn _draw_emoji_key(img: __XlateImage, draw: __XlateImageDraw, x: i64, y: i64
     (img).paste(&(glyph), (x), (y + __floordiv(30 - (glyph).height(), 2)), Some(&(glyph)));
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct OverviewImage {
     pub server_name: String,
     pub member_count: Option<i64>,

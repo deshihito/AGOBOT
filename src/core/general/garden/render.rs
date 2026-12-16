@@ -2784,7 +2784,7 @@ pub fn render_garden_png(pots: Vec<Option<Value>>, now: i64) -> Vec<u8> {
         let mut cx = __data_CELL() * index + __floordiv(__data_CELL(), 2);
         let mut plant = if index < ((pots).len() as i64) { __xlate_index(&(pots), index as i64) } else { { let _ = (()); None } };
         _centered(draw, ((cx) as f64), 18.0, format!("鉢{}", index + 1), title_font, _TEXT_SUB);
-        _draw_pot(draw, ((cx) as f64), ({ let __v = (plant).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(serde_json::to_value(&(__xlate_value_compare("==", &(plant.clone().unwrap()).get("species").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species"))).clone(), &serde_json::to_value(&("bonsai")).unwrap()))).unwrap()) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x)));
+        _draw_pot(draw, ((cx) as f64), ((plant).as_ref().is_some_and(|__x| __truthy(__x)) && __xlate_value_compare("==", &(plant.clone().unwrap()).get("species").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species"))).clone(), &serde_json::to_value(&("bonsai")).unwrap())));
         if plant.is_some() {
             let mut rng = __XlateRandom::new_seeded(__xlate_val_to_i64(&(plant.clone().unwrap()).get("planted_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "planted_at"))).clone()) * 31 + index);
             let mut status = crate::core::general::garden::garden::plant_status(&(plant.clone().unwrap()), now);

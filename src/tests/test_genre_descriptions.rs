@@ -5880,7 +5880,6 @@ impl PanelEmbedTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "assert_title_only" => __xlate_catch(|| { self.assert_title_only(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_general_panel" => __xlate_catch(|| { self.test_general_panel(); }),
                         "test_voice_panel" => __xlate_catch(|| { self.test_voice_panel(); }),
                         "test_support_panel" => __xlate_catch(|| { self.test_support_panel(); }),
@@ -5993,8 +5992,8 @@ impl GenreDescriptionPolicyTest {
                 if !(!(description).is_empty()) {
                     continue;
                 }
-                let mut labels = { let __v = (__get_or(&actions_by_genre, genre, serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let (label, _value) = __comp_item.clone(); Some(label) }).collect::<Vec<_>>();
-                let mut hits = labels.iter().filter(|label| __truthy(&({ let __v = ((**label)).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__xlate_value_compare("in", &(**label), &serde_json::to_value(&(description)).unwrap()))).unwrap() } else { __v } }))).map(|label| ((*label)).clone()).collect::<Vec<_>>();
+                let mut labels = { let __v = (__get_or(&actions_by_genre, genre, serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let label = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let _value = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(label) }).collect::<Vec<_>>();
+                let mut hits = labels.iter().filter(|label| (__truthy(&((**label))) && __xlate_value_compare("in", &(**label), &serde_json::to_value(&(description)).unwrap()))).map(|label| ((*label)).clone()).collect::<Vec<_>>();
                 __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((hits).iter().map(|__pyv_74| __xlate_py_from_json((__pyv_74))).collect())]), __XlatePyVal::Int(((2)) as i128), "less", self.__base.long_message, Some(format!("{}", format!("{}: {} enumerates {}", genre, description, hits))));
             }
         }

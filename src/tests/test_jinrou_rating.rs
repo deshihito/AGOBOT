@@ -4853,7 +4853,7 @@ impl FakeQuery {
     }
     pub fn select(&mut self, _: Vec<Value>) -> FakeQuery {
         self.op = "select".to_string();
-        self
+        self.clone()
     }
     pub fn insert<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `insert` has unannotated parameter `values`")
@@ -4875,7 +4875,7 @@ impl FakeQuery {
         let mut r#match = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self.filters.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().all(|(k, v)| __get(&r, k) == v)).map(|r| r).collect::<Vec<_>>();
         if self.op.as_str() == "insert" {
             let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
-            rows.push(row.clone());
+            { let __v = (row).clone(); if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
             return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![row]))).unwrap())]);
         }
         if self.op.as_str() == "update" {
@@ -4931,9 +4931,7 @@ impl RatingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "use" => __xlate_catch(|| { self.r#use(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "cog" => __xlate_catch(|| { self.cog(); }),
-                        "by_id" => __xlate_catch(|| { self.by_id(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_village_win_saves_everyone" => __xlate_catch(|| { __xlate_block_on(async { (self.test_village_win_saves_everyone()).await; }); }),
                         "test_result_does_not_depend_on_order" => __xlate_catch(|| { __xlate_block_on(async { (self.test_result_does_not_depend_on_order()).await; }); }),
                         "test_second_game_updates_existing_rows" => __xlate_catch(|| { __xlate_block_on(async { (self.test_second_game_updates_existing_rows()).await; }); }),
@@ -4956,9 +4954,7 @@ impl RatingTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "use" => __xlate_catch(|| { self.r#use(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "cog" => __xlate_catch(|| { self.cog(); }),
-                        "by_id" => __xlate_catch(|| { self.by_id(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_village_win_saves_everyone" => __xlate_catch_future(async { (self.test_village_win_saves_everyone()).await; }).await,
                         "test_result_does_not_depend_on_order" => __xlate_catch_future(async { (self.test_result_does_not_depend_on_order()).await; }).await,
                         "test_second_game_updates_existing_rows" => __xlate_catch_future(async { (self.test_second_game_updates_existing_rows()).await; }).await,

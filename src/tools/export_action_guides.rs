@@ -1339,7 +1339,7 @@ pub fn _genre_meta(root: String) -> HashMap<String, (String, String)> {
 
 pub fn _vc_genre_by_value() -> HashMap<String, String> {
     // project import `core.vc.common` resolved via crate::
-    { let __src: HashMap<Value, String> = ({ let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new(); for __comp_item in crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter() { let (genre, items) = __comp_item.clone(); for __comp_item in { let __v = (items); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { let (_label, value) = __comp_item.clone(); __out.insert(value, genre); }} __out }); __src.into_iter().map(|(__k, __v)| (__str_of(&(__k)), __v)).collect::<std::collections::HashMap<String, String>>() }
+    { let __src: HashMap<Value, String> = ({ let mut __out: std::collections::HashMap<_, _> = std::collections::HashMap::new(); for __comp_item in crate::core::vc::common::__data_VOICE_ACTIONS_BY_GENRE().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter() { let (genre, items) = __comp_item.clone(); for __comp_item in { let __v = (items); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { let __arr = __comp_item.as_array(); let _label = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let value = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); __out.insert(value, genre); }} __out }); __src.into_iter().map(|(__k, __v)| (__str_of(&(__k)), __v)).collect::<std::collections::HashMap<String, String>>() }
 }
 
 pub fn build_action_guides() -> Value {
@@ -1386,7 +1386,7 @@ pub fn build_action_guides() -> Value {
             if (spec.permission).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 entry["permission"] = serde_json::to_value(&(spec.permission)).unwrap();
             }
-            (genre).get("functions").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "functions"))).clone().push(entry.clone());
+            { let __v = (entry).clone(); if let Some(__a) = (genre["functions"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         }
         counts.insert(root.to_string(), genres.as_object().unwrap().values().map(|g| __len(&(g).get("functions").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "functions"))).clone())).sum::<i64>());
         let mut ordered = (meta).keys().cloned().collect::<Vec<_>>().into_iter().filter(|key| __xlate_value_compare("in", &serde_json::to_value(&(key)).unwrap(), &genres)).map(|key| (genres).get(key.as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str()))).clone()).collect::<Vec<_>>();

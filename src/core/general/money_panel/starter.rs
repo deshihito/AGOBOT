@@ -231,7 +231,7 @@ pub fn _clean_state(raw: &Value) -> Value {
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
             if ((entry.is_object()) && ({ let __v = &(__get(&entry, "claimed_at")); (__v.is_string()) })) {
-                (state).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()[format!("{}", uid)] = serde_json::to_value(&(serde_json::Value::Object(vec![(("claimed_at").to_string(), ((entry).get("claimed_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claimed_at"))).clone()).clone())].into_iter().collect()))).unwrap();
+                state["users"][(format!("{}", uid)).as_str()] = serde_json::Value::Object(vec![(("claimed_at").to_string(), ((entry).get("claimed_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claimed_at"))).clone()).clone())].into_iter().collect());
             }
         }
     }

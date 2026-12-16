@@ -6735,7 +6735,7 @@ impl SupportBulkRoleLoggingTests {
         let mut me = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(__XlateObject::new())).unwrap())]);
         let mut member = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("roles".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("add_roles".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("RuntimeError", __xlate_py_str(&__XlatePyVal::Str(("boom").to_string()))); __mock })).unwrap()), ("remove_roles".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut guild = __XlateNamespace::new(vec![("me".to_string(), serde_json::to_value(&(me)).unwrap()), ("members".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(member)).unwrap()]))).unwrap())]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (affected, failed, skipped) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.into_iter().map(|line| line.contains(&"一括ロール操作"))).collect::<Vec<_>>()).iter().map(|__pyv_23| __XlatePyVal::Bool(*(__pyv_23))).collect())]), self.__base.long_message, None);
     }
@@ -6985,18 +6985,18 @@ impl _FakeGuessTable {
     }
     pub fn select(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> _FakeGuessTable {
         self._op = Some("select".to_string());
-        self
+        self.clone()
     }
     pub fn update(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> _FakeGuessTable {
         self._op = Some("update".to_string());
-        self
+        self.clone()
     }
     pub fn insert(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> _FakeGuessTable {
         self._op = Some("insert".to_string());
-        self
+        self.clone()
     }
     pub fn eq(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> _FakeGuessTable {
-        self
+        self.clone()
     }
     pub fn execute(&mut self) -> __XlateNamespace {
         if __xlate_value_compare("==", &(self._name).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&("transaction_history")).unwrap()) {

@@ -1208,7 +1208,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1259,7 +1259,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1309,7 +1309,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1321,7 +1321,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -4270,7 +4270,6 @@ impl RecordFilterTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "select" => __xlate_catch(|| { self.select(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_approved_in_registry_is_selected" => __xlate_catch(|| { self.test_approved_in_registry_is_selected(); }),
                         "test_non_approved_statuses_are_excluded" => __xlate_catch(|| { self.test_non_approved_statuses_are_excluded(); }),
                         "test_expires_at_is_ignored" => __xlate_catch(|| { self.test_expires_at_is_ignored(); }),
@@ -4385,7 +4384,7 @@ impl DistributionTest {
         __xlate_assert_eq(__XlatePyVal::Int(((((partner).len() as i64))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
     }
     pub fn setUp(&mut self) {
-        self._old = (crate::core::ads::__data__slot_counter(), crate::core::ads::__data__house_counter(), crate::core::ads::__data__partner_counter(), crate::core::ads::__global__partner_creatives().lock().unwrap().clone(), crate::core::ads::__global__partner_loaded_at().lock().unwrap().clone(), crate::core::ads::__global__kv_factory().lock().unwrap().clone());
+        self._old = (crate::core::ads::__data__slot_counter().clone(), crate::core::ads::__data__house_counter().clone(), crate::core::ads::__data__partner_counter().clone(), crate::core::ads::__global__partner_creatives().lock().unwrap().clone(), crate::core::ads::__global__partner_loaded_at().lock().unwrap().clone(), crate::core::ads::__global__kv_factory().lock().unwrap().clone());
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:69:8)
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:70:8)
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:71:8)
@@ -4420,7 +4419,6 @@ impl RefreshTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "install_kv" => __xlate_catch(|| { self.install_kv(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_refresh_loads_filtered_partners" => __xlate_catch(|| { __xlate_block_on(async { (self.test_refresh_loads_filtered_partners()).await; }); }),
                         "test_refresh_respects_ttl" => __xlate_catch(|| { __xlate_block_on(async { (self.test_refresh_respects_ttl()).await; }); }),
                         "test_refresh_failure_keeps_previous_cache" => __xlate_catch(|| { __xlate_block_on(async { (self.test_refresh_failure_keeps_previous_cache()).await; }); }),
@@ -4445,7 +4443,6 @@ impl RefreshTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "install_kv" => __xlate_catch(|| { self.install_kv(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_refresh_loads_filtered_partners" => __xlate_catch_future(async { (self.test_refresh_loads_filtered_partners()).await; }).await,
                         "test_refresh_respects_ttl" => __xlate_catch_future(async { (self.test_refresh_respects_ttl()).await; }).await,
                         "test_refresh_failure_keeps_previous_cache" => __xlate_catch_future(async { (self.test_refresh_failure_keeps_previous_cache()).await; }).await,
@@ -4505,7 +4502,7 @@ impl RefreshTest {
         __xlate_assert_eq(__XlatePyVal::Int(((((crate::core::ads::__global__partner_creatives().lock().unwrap().clone()).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn setUp(&mut self) {
-        self._old = (crate::core::ads::__data__slot_counter(), crate::core::ads::__data__house_counter(), crate::core::ads::__data__partner_counter(), crate::core::ads::__global__partner_creatives().lock().unwrap().clone(), crate::core::ads::__global__partner_loaded_at().lock().unwrap().clone(), crate::core::ads::__global__kv_factory().lock().unwrap().clone());
+        self._old = (crate::core::ads::__data__slot_counter().clone(), crate::core::ads::__data__house_counter().clone(), crate::core::ads::__data__partner_counter().clone(), crate::core::ads::__global__partner_creatives().lock().unwrap().clone(), crate::core::ads::__global__partner_loaded_at().lock().unwrap().clone(), crate::core::ads::__global__kv_factory().lock().unwrap().clone());
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:69:8)
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:70:8)
         // UNIMPLEMENTED: assignment to a shared data global is unsupported (tests/test_ads_partner_serving.py:71:8)

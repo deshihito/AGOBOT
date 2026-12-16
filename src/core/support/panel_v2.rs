@@ -3070,10 +3070,10 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
     for field in embed.clone().unwrap().fields {
         parts.push(format!("**{}**\n{}", __str_of(&field.get("name").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&field.get("value").cloned().unwrap_or(serde_json::Value::Null))));
     }
-    if ({ let __v = (embed.clone().unwrap().footer).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some((embed.clone().unwrap().footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null)) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+    if ((embed.clone().unwrap().footer).as_ref().is_some_and(|__x| __truthy(__x)) && __truthy(&((embed.clone().unwrap().footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null)))) {
         parts.push(format!("-# {}", __str_of(&(embed.clone().unwrap().footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null))));
     }
-    if __truthy(&({ let __v = ({ let __v = ({ let _ = (getattr(embed.clone().unwrap(), "author", ())); false }).clone(); if __v { { let __xlate_default = serde_json::to_value(&(())).unwrap(); (embed.clone().unwrap().author).as_ref().and_then(|__v| __v.get("name").cloned()).unwrap_or(__xlate_default) } } else { serde_json::to_value(&(__v)).unwrap() } }).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&({ let _ = (getattr(embed.clone().unwrap(), "timestamp", ())); false })).unwrap() } })) {
+    if ((({ let _ = (getattr(embed.clone().unwrap(), "author", ())); false } && __truthy(&({ let __xlate_default = serde_json::to_value(&(())).unwrap(); (embed.clone().unwrap().author).as_ref().and_then(|__v| __v.get("name").cloned()).unwrap_or(__xlate_default) })))) || { let _ = (getattr(embed.clone().unwrap(), "timestamp", ())); false }) {
         __data_logger().debug(&format!("panel_v2: embed の author/timestamp は V2 変換で保持されません (title={})", embed.clone().unwrap().title));
     }
     let mut text = parts.join("\n\n");
@@ -3091,7 +3091,7 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
     let mut urls: Vec<String> = Vec::<String>::new();
     for holder in { let __t = ((getattr(embed.clone().unwrap(), "image", ()), getattr(embed.clone().unwrap(), "thumbnail", ()))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
         let mut url = { let _ = &holder; () };
-        if ({ let __v = (url).clone(); if { let _ = (__v); false } { Some(!urls.contains(&(url))) } else { { let _ = (__v); None } } }).as_ref().is_some_and(|__x| *__x) {
+        if ({ let _ = (url); false } && !urls.contains(&(url))) {
             urls.push(url.clone());
         }
     }

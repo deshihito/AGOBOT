@@ -1212,7 +1212,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1263,7 +1263,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1313,7 +1313,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1325,7 +1325,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -6821,7 +6821,6 @@ impl StatusEmbedTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_embed_for_age_hours" => __xlate_catch(|| { __xlate_block_on(async { (self._embed_for_age_hours(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_status_thresholds" => __xlate_catch(|| { __xlate_block_on(async { (self.test_status_thresholds()).await; }); }),
                         "test_unregistered_returns_none" => __xlate_catch(|| { __xlate_block_on(async { (self.test_unregistered_returns_none()).await; }); }),
                         "test_no_activity_yet" => __xlate_catch(|| { __xlate_block_on(async { (self.test_no_activity_yet()).await; }); }),
@@ -6842,7 +6841,6 @@ impl StatusEmbedTests {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_embed_for_age_hours" => __xlate_catch_future(async { (self._embed_for_age_hours(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_status_thresholds" => __xlate_catch_future(async { (self.test_status_thresholds()).await; }).await,
                         "test_unregistered_returns_none" => __xlate_catch_future(async { (self.test_unregistered_returns_none()).await; }).await,
                         "test_no_activity_yet" => __xlate_catch_future(async { (self.test_no_activity_yet()).await; }).await,
@@ -6865,7 +6863,7 @@ impl StatusEmbedTests {
         for (hours, label) in cases {
             let mut embed = (self._embed_for_age_hours(hours)).await;
             let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*f).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
-            __xlate_assert_eq(__xlate_py_from_json(&((fields).get("判定").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "判定"))).clone())), __XlatePyVal::Str((label).to_string()), self.__base.long_message, Some(format!("{}", format!("{}h", hours))));
+            __xlate_assert_eq(__xlate_py_from_json(&((fields).get(&serde_json::to_value(&("判定")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "判定"))).clone())), __XlatePyVal::Str((label).to_string()), self.__base.long_message, Some(format!("{}", format!("{}h", hours))));
         }
     }
     pub async fn test_unregistered_returns_none(&mut self) {

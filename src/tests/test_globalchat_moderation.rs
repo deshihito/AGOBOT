@@ -5359,17 +5359,17 @@ impl RateLimiterTest {
         let mut rl = crate::core::support::globalchat::globalchat_moderation::RateLimiter::new(5, 10.0, 30.0, 300.0, || __xlate_index(&(now), 0 as i64));
         for _ in 0..5 {
             __xlate_assert_true(__xlate_py_subscript({ let __pyt_16 = (rl.check(1)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Bool(*(&__pyt_16.0)), __XlatePyVal::Float(*(&__pyt_16.1)), __XlatePyVal::Bool(*(&__pyt_16.2))]) }, __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-            __xlate_index(&(now), 0 as i64) += ((1) as f64);
+            { let __v = 1; let __i: i64 = (0) as i64; let __vec = &mut now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         }
         let (mut ok, mut wait, mut first) = rl.check(1);
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__XlatePyVal::Bool((ok)), __XlatePyVal::Float((wait)), __XlatePyVal::Bool((first))]), __XlatePyVal::Tuple(vec![__XlatePyVal::Bool((false)), __XlatePyVal::Int(((30)) as i128), __XlatePyVal::Bool((true))]), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_subscript({ let __pyt_19 = (rl.check(2)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Bool(*(&__pyt_19.0)), __XlatePyVal::Float(*(&__pyt_19.1)), __XlatePyVal::Bool(*(&__pyt_19.2))]) }, __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        __xlate_index(&(now), 0 as i64) += ((5) as f64);
+        { let __v = 5; let __i: i64 = (0) as i64; let __vec = &mut now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         let (mut ok, mut wait, mut first) = rl.check(1);
         __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((first)), self.__base.long_message, None);
         __xlate_assert_cmp(__XlatePyVal::Float((wait)), __XlatePyVal::Int(((25)) as i128), "greater", self.__base.long_message, None);
-        __xlate_index(&(now), 0 as i64) += ((100) as f64);
+        { let __v = 100; let __i: i64 = (0) as i64; let __vec = &mut now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         __xlate_assert_true(__xlate_py_subscript({ let __pyt_22 = (rl.check(1)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Bool(*(&__pyt_22.0)), __XlatePyVal::Float(*(&__pyt_22.1)), __XlatePyVal::Bool(*(&__pyt_22.2))]) }, __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub fn test_window_slides(&mut self) {
@@ -5377,7 +5377,7 @@ impl RateLimiterTest {
         let mut rl = crate::core::support::globalchat::globalchat_moderation::RateLimiter::new(5, 10.0, 30.0, 300.0, || __xlate_index(&(now), 0 as i64));
         for _ in 0..20 {
             __xlate_assert_true(__xlate_py_subscript({ let __pyt_25 = (rl.check(1)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Bool(*(&__pyt_25.0)), __XlatePyVal::Float(*(&__pyt_25.1)), __XlatePyVal::Bool(*(&__pyt_25.2))]) }, __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-            __xlate_index(&(now), 0 as i64) += 2.5;
+            { let __v = 2.5; let __i: i64 = (0) as i64; let __vec = &mut now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         }
     }
     pub fn test_repeat_offender_longer(&mut self) {
@@ -5386,7 +5386,7 @@ impl RateLimiterTest {
         rl.check(1);
         rl.check(1);
         __xlate_assert_eq(__xlate_py_subscript({ let __pyt_28 = (rl.check(1)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Bool(*(&__pyt_28.0)), __XlatePyVal::Float(*(&__pyt_28.1)), __XlatePyVal::Bool(*(&__pyt_28.2))]) }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
-        __xlate_index(&(now), 0 as i64) += ((11) as f64);
+        { let __v = 11; let __i: i64 = (0) as i64; let __vec = &mut now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         rl.check(1);
         rl.check(1);
         __xlate_assert_eq(__xlate_py_subscript({ let __pyt_31 = (rl.check(1)).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Bool(*(&__pyt_31.0)), __XlatePyVal::Float(*(&__pyt_31.1)), __XlatePyVal::Bool(*(&__pyt_31.2))]) }, __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((20)) as i128), self.__base.long_message, None);

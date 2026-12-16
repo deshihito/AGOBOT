@@ -3124,7 +3124,7 @@ pub fn _normalize_state(raw: &Value) -> Value {
         return state;
     }
     let mut last_word = (__get(&raw, "last_word")).clone();
-    state["last_word"] = serde_json::to_value(&(if __truthy(&({ let __v = ((last_word.is_string())).clone(); if __v { last_word.as_str().unwrap().to_string() } else { serde_json::to_value(&(__v)).unwrap() } })) { Some(format!("{}", last_word.as_str().unwrap().to_string())) } else { { let _ = (()); None } })).unwrap();
+    state["last_word"] = serde_json::to_value(&(if ((last_word.is_string()) && !(last_word.as_str().unwrap().to_string()).is_empty()) { Some(format!("{}", last_word.as_str().unwrap().to_string())) } else { { let _ = (()); None } })).unwrap();
     let mut used = (__get(&raw, "used")).clone();
     if (used.is_array()) {
         state["used"] = serde_json::to_value(&(used.as_array().unwrap().clone().iter().filter(|word| ({ let __v = &((**word)); (__v.is_string()) })).map(|word| __str_of(&(*word))).collect::<Vec<_>>())).unwrap();
@@ -3225,7 +3225,7 @@ pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, Stri
     let (mut result, mut reason) = check_answer(Some((state).get("last_word").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last_word"))).clone()), text, serde_json::to_value(&({ let __v = ((state).get("used").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "used"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>())).unwrap());
     if result.as_str() == "ok" {
         state["last_word"] = serde_json::to_value(&(text)).unwrap();
-        (state).get("used").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "used"))).clone().push(norm.clone());
+        { let __v = serde_json::to_value(&(norm)).unwrap(); if let Some(__a) = (state["used"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         { let __v = 1; let __slot = &mut state["chain"]; if let Some(__cur) = __slot.as_i64() { *__slot = serde_json::json!(__cur + __v); } else if let Some(__cur) = __slot.as_f64() { *__slot = serde_json::json!(__cur + (__v as f64)); } }
         state["best"] = serde_json::to_value(&(std::cmp::max((state).get("best").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best"))).clone(), (state).get("chain").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain"))).clone()))).unwrap();
         _count_player(&(state), user_id);
@@ -3243,7 +3243,7 @@ pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, Stri
 pub fn _count_player(state: &Value, user_id: &Value) {
     let mut state = state.clone();
     let mut key = __str_of(&user_id);
-    (state).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone()[key] = serde_json::to_value(&(__xlate_val_to_i64(&__get_or(&(state).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone(), &key, serde_json::to_value(&(0)).unwrap())) + 1)).unwrap();
+    state["players"][(key).as_str()] = serde_json::to_value(&(__xlate_val_to_i64(&__get_or(&(state).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone(), &key, serde_json::to_value(&(0)).unwrap())) + 1)).unwrap();
 }
 
 pub async fn on_message(cog: &Value, message: &Value) {
@@ -3253,7 +3253,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     if (__xlate_value_compare("is", &guild, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &author, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &channel, &{ let _ = (()); serde_json::Value::Null })) {
         return;
     }
-    if __truthy(&({ let __v = (author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())).clone(); if __truthy(&(__v)) { __v } else { author.get("webhook_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()) } })) {
+    if (__truthy(&(author.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))) || __truthy(&(author.get("webhook_id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())))) {
         return;
     }
     let mut current = settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
@@ -3482,7 +3482,7 @@ impl ShiritoriResidentSettingsView {
         }
         let mut ranking = ("").to_string();
         let mut selected = (__get(&(self.settings).get("channels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels"))).clone(), &({ let __v = (self.selected_channel_id).clone(); if (__v).as_ref().is_some_and(|__x| (*__x != 0)) { __v.unwrap() } else { 0 } }).to_string())).clone();
-        if __truthy(&({ let __v = (selected).clone(); if __truthy(&(__v)) { (selected).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone() } else { __v } })) {
+        if (__truthy(&(selected)) && __truthy(&((selected).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone()))) {
             let mut top = __xlate_slice_vec(&{ let __v = (selected).get("players").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; let __kf = |__xlate_elem: (String, Value)| { let item = __xlate_elem; __xlate_value_unary("-", &(item).1) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() }, None, Some(5 as i64), None);
             ranking = format!("{}{}", "\n\n**参加者ランキング（選択中チャンネル）**\n", (top.iter().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x.clone())).collect::<Vec<_>>().iter().cloned().filter_map(|__comp_item| { let (index, (user_id, count)) = __comp_item.clone(); Some(format!("{}. {} — {}回", index, cached_display_name(self.__base.cog.get("bot").cloned().unwrap_or(serde_json::Value::Null), user_id, ()), count)) })).collect::<Vec<_>>().join("\n"));
         }

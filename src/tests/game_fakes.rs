@@ -4360,7 +4360,7 @@ impl FakeMessage {
         if kwargs.contains_key("embed") {
             self.embeds = Some(serde_json::to_value(&(if __truthy(&((kwargs).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed"))).clone())) { vec![(kwargs).get("embed").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed"))).clone()] } else { { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() } })).unwrap());
         }
-        self
+        self.clone()
     }
 }
 

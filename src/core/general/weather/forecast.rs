@@ -1571,7 +1571,7 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1622,7 +1622,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1672,7 +1672,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1684,7 +1684,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -2314,7 +2314,7 @@ impl WeeklyDay {
     }
 }
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct AreaForecast {
     pub office_code: String,
     pub area_name: String,
@@ -2463,7 +2463,7 @@ pub fn _parse_dt(iso: &Value) -> Option<__XlateDatetime> {
 pub fn _series_with(report: &Value, key: String) -> Option<Value> {
     for series in { let __v = (__get_or(&report, "timeSeries", serde_json::Value::Array(vec![]))); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
         let mut areas = { let __v = (__get(&series, "areas")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };
-        if __truthy(&({ let __v = (areas).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__xlate_value_compare("in", &serde_json::to_value(&(key)).unwrap(), &(areas).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()))).unwrap() } else { __v } })) {
+        if (__truthy(&(areas)) && __xlate_value_compare("in", &serde_json::to_value(&(key)).unwrap(), &(areas).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())) {
             return Some(series);
         }
     }
@@ -2548,7 +2548,7 @@ pub fn parse_forecast(payload: &Value, office_code: String, fetched_at: __XlateD
     let mut _today = if __truthy(&(_defines)) { Some(_date_of(__str_of(&((_defines).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())))) } else { { let _ = (()); None } };
     let mut temps = _daily_temps(temps_series, _today);
     let mut point_name = ("").to_string();
-    if ({ let __v = (temps_series).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some((__get(&temps_series.clone().unwrap(), "areas")).clone()) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+    if ((temps_series).as_ref().is_some_and(|__x| __truthy(__x)) && __truthy(&(__get(&temps_series.clone().unwrap(), "areas")))) {
         point_name = __str_of(&{ let __v = (__get(&{ let __v = (__get(&((temps_series.clone().unwrap()).get("areas").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "areas"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), "area")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
     }
     let mut weekly: Vec<WeeklyDay> = Vec::<WeeklyDay>::new();
@@ -2563,7 +2563,7 @@ pub fn parse_forecast(payload: &Value, office_code: String, fetched_at: __XlateD
         let mut date = _date_of(__str_of(&(iso)));
         let mut slot = temps.get(&date).cloned().map(|__v| serde_json::to_value(&(__v)).unwrap()).unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut fill = weekly_by_date.get(&date).cloned();
-        let mut _tmin = if __xlate_value_compare("is-not", &(__get(&slot, "min")).clone(), &{ let _ = (()); serde_json::Value::Null }) { Some((__get(&slot, "min")).clone()) } else { (if { let __v = (fill).clone(); if (__v).as_ref().is_some_and(|__x| true) { __xlate_value_compare("!=", &serde_json::to_value(&(date)).unwrap(), &serde_json::to_value(&(_today)).unwrap()) } else { __v } } { fill.clone().unwrap().temp_min } else { { let _ = (()); None } }).map(|__x| serde_json::to_value(&(__x)).unwrap()) };
+        let mut _tmin = if __xlate_value_compare("is-not", &(__get(&slot, "min")).clone(), &{ let _ = (()); serde_json::Value::Null }) { Some((__get(&slot, "min")).clone()) } else { (if ((fill).as_ref().is_some_and(|__x| true) && __xlate_value_compare("!=", &serde_json::to_value(&(date)).unwrap(), &serde_json::to_value(&(_today)).unwrap())) { fill.clone().unwrap().temp_min } else { { let _ = (()); None } }).map(|__x| serde_json::to_value(&(__x)).unwrap()) };
         let mut _tmax = if __xlate_value_compare("is-not", &(__get(&slot, "max")).clone(), &{ let _ = (()); serde_json::Value::Null }) { Some((__get(&slot, "max")).clone()) } else { (if (fill).as_ref().is_some_and(|__x| true) { fill.clone().unwrap().temp_max } else { { let _ = (()); None } }).map(|__x| serde_json::to_value(&(__x)).unwrap()) };
         if (_tmin.is_some() && _tmax.is_some() && __xlate_value_compare(">", &_tmin.clone().unwrap(), &_tmax.clone().unwrap())) {
             _tmin = { let _ = (()); None };
@@ -2581,7 +2581,7 @@ pub fn _parse_weekly(report: &Value, area_code: String) -> Vec<WeeklyDay> {
         return Vec::<WeeklyDay>::new();
     }
     let mut temps_area = ();
-    if ({ let __v = (temps_series).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some((__get(&temps_series.clone().unwrap(), "areas")).clone()) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+    if ((temps_series).as_ref().is_some_and(|__x| __truthy(__x)) && __truthy(&(__get(&temps_series.clone().unwrap(), "areas")))) {
         temps_area = ((temps_series.clone().unwrap()).get("areas").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "areas"))).clone()).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone();
     }
     let mut codes = { let __v = (__get(&weather_area.clone().unwrap(), "weatherCodes")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } };

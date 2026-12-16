@@ -4031,7 +4031,7 @@ pub fn _quest_from_discord(row: &Value) -> Option<QuestItem> {
             names.push(__str_of(&(r_msgs).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()));
         }
     }
-    let mut parts = (if (orbs != 0) { vec![format!("{} Orbs", __xlate_pyformat_i64(orbs, ","))] } else { vec![] }).iter().cloned().chain((names.iter().filter(|n| !(({ let __v = (orbs).clone(); if (__v != 0) { (((**n).to_lowercase().contains("orb")) as i64) } else { __v } } != 0))).map(|n| ((*n)).clone()).collect::<Vec<_>>()).iter().cloned()).collect::<Vec<_>>();
+    let mut parts = (if (orbs != 0) { vec![format!("{} Orbs", __xlate_pyformat_i64(orbs, ","))] } else { vec![] }).iter().cloned().chain((names.iter().filter(|n| !(((orbs != 0) && (**n).to_lowercase().contains("orb")))).map(|n| ((*n)).clone()).collect::<Vec<_>>()).iter().cloned()).collect::<Vec<_>>();
     let mut cta = if ({ let __v = &(__get(&cfg, "cta_config")); (__v.is_object()) }) { (__get(&cfg, "cta_config")).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) };
     Some(QuestItem::new(__xlate_slice_str(&__str_of(&raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&msgs, "quest_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(__get(&cta, "link"))).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, __xlate_slice_str(&parts.join(", "), None, Some(100 as i64), None), reward_type, __xlate_slice_str(&__str_of(&{ let __v = (__get(&msgs, "game_title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), if __truthy(&(__get(&cfg, "expires_at"))) { Some(__str_of(&(cfg).get("expires_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "expires_at"))).clone())) } else { { let _ = (()); None } }, { None }))
 }
@@ -4109,7 +4109,7 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
             }
             items.push(QuestItem::new(__xlate_slice_str(&__str_of(&raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&row, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&row, "quest_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } } } } } }).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(__get(&row, "url"))).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "reward")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "reward_type")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "game")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), if __truthy(&(__get(&row, "ends_at"))) { Some(__str_of(&(row).get("ends_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ends_at"))).clone())) } else { { let _ = (()); None } }, _quest_http_url(__get(&row, "image"))));
         }
-        if __truthy(&({ let __v = (rows.as_array().unwrap().clone()).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(!(items).is_empty()))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(rows.as_array().unwrap().clone()).is_empty() && !(!(items).is_empty())) {
             let mut sample = rows.as_array().unwrap().clone().iter().cloned().filter(|r| (r.is_object())).map(|r| r).next();
             let mut keys = if (sample).as_ref().is_some_and(|__x| __truthy(__x)) { __xlate_slice_vec(&{ let __v = (sample.clone().unwrap()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(12 as i64), None).join(", ") } else { "?".to_string() };
             __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
@@ -4278,7 +4278,7 @@ impl QuestFetcher {
     }
     pub async fn _fetch_regions(&mut self) {
         let mut headers = serde_json::Value::Object(vec![(("User-Agent").to_string(), serde_json::to_value(&(QUEST_USER_AGENT)).unwrap()), (("Accept").to_string(), serde_json::to_value(&("application/json")).unwrap())].into_iter().collect());
-        if { let __v = (self._regions_etag).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { self.regions } else { __v } } {
+        if ((self._regions_etag).as_ref().is_some_and(|__x| !__x.is_empty()) && !(self.regions).is_empty()) {
             headers["If-None-Match"] = serde_json::to_value(&(self._regions_etag)).unwrap();
         }
         {
@@ -4451,7 +4451,7 @@ impl QuestSupportMixin {
                 targets = Vec::<String>::new();
                 for guild in self.bot.guilds.into_iter().collect::<Vec<_>>() {
                     let mut settings = get_quest_settings(store, guild.id);
-                    if __truthy(&({ let __v = ((settings).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()).clone(); if __truthy(&(__v)) { (settings).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone() } else { __v } })) {
+                    if (__truthy(&((settings).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())) && __truthy(&((settings).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()))) {
                         targets.push((guild, settings));
                     }
                 }

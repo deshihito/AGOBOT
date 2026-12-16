@@ -3136,7 +3136,7 @@ pub fn _assignable_roles(guild: &Value, roles: Vec<Value>) -> Vec<Value> {
 
 pub async fn on_member_remove(cog: &Value, member: &Value) {
     let mut current = settings((member.get("guild").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
-    if __truthy(&({ let __v = (!(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())))).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { { let __v = ((current).get("ignore_bots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ignore_bots"))).clone()).clone(); if __truthy(&(__v)) { member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } else { __v } } } })) {
+    if (!(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()))) || ((__truthy(&((current).get("ignore_bots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ignore_bots"))).clone())) && __truthy(&(member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))))) {
         return;
     }
     let mut roles = _assignable_roles(&(member.get("guild").cloned().unwrap_or(serde_json::Value::Null)), { let __v = ({ let __v = (member.get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>());
@@ -3154,7 +3154,7 @@ pub async fn on_member_remove(cog: &Value, member: &Value) {
 
 pub async fn on_member_join(cog: &Value, member: &Value) {
     let mut current = settings((member.get("guild").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
-    if __truthy(&({ let __v = (!(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())))).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { { let __v = ((current).get("ignore_bots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ignore_bots"))).clone()).clone(); if __truthy(&(__v)) { member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } else { __v } } } })) {
+    if (!(__truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()))) || ((__truthy(&((current).get("ignore_bots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ignore_bots"))).clone())) && __truthy(&(member.get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))))) {
         return;
     }
     let mut cache = (_cache_data()).await;

@@ -7040,7 +7040,7 @@ impl ShortcutModeCatalogTest {
         __xlate_assert_in(__XlatePyVal::Str(("play").to_string()), __XlatePyVal::List((general_panel_genres(true)).iter().map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string())).collect()), self.__base.long_message, None);
     }
     pub fn test_shortcut_mode_keeps_full_actions(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::List((general_panel_actions("trade_craft".to_string(), true).iter().filter_map(|__comp_item| { let (_l, v) = __comp_item.clone(); Some(v) }).collect::<Vec<_>>()).iter().map(|__pyv_53| __xlate_py_from_json((__pyv_53))).collect()), __XlatePyVal::List(((GENERAL_ACTIONS.iter().find(|(__k, _)| *__k == "trade_craft").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "trade_craft")))).iter().cloned().filter_map(|__comp_item| { let (_l, v) = __comp_item.clone(); Some(v) }).collect::<Vec<_>>()).iter().map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((general_panel_actions("trade_craft".to_string(), true).iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let _l = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let v = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some(v) }).collect::<Vec<_>>()).iter().map(|__pyv_53| __xlate_py_from_json((__pyv_53))).collect()), __XlatePyVal::List(((GENERAL_ACTIONS.iter().find(|(__k, _)| *__k == "trade_craft").map(|(_, __v)| *__v).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "trade_craft")))).iter().cloned().filter_map(|__comp_item| { let (_l, v) = __comp_item.clone(); Some(v) }).collect::<Vec<_>>()).iter().map(|__pyv_55| __XlatePyVal::Str((__pyv_55).to_string())).collect()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((general_panel_actions("money".to_string(), true)).iter().map(|__pyv_58| __xlate_py_from_json((__pyv_58))).collect())]), __XlatePyVal::Int(((10)) as i128), self.__base.long_message, None);
         let mut panel = GeneralPanel::new((), "play", true, serde_json::Value::Object(vec![(("action").to_string(), (serde_json::Value::Object(vec![(("genre").to_string(), serde_json::to_value(&("play")).unwrap()), (("value").to_string(), serde_json::to_value(&("slot")).unwrap())].into_iter().collect())).clone())].into_iter().collect()), (), ());
         __xlate_assert_eq(__XlatePyVal::Str((panel.genre).to_string()), __XlatePyVal::Str(("play").to_string()), self.__base.long_message, None);
@@ -7185,7 +7185,7 @@ impl ShowPanelCategoryTest {
     pub fn _interaction(&mut self) -> __XlateNamespace {
         let mut response = __XlateNamespace::new(vec![("sent".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("deferred".to_string(), serde_json::to_value(&(false)).unwrap())]);
         async fn send_message(args: Vec<Value>, kwargs: HashMap<String, Value>) {
-            response.get_attr("sent").push((args, kwargs));
+            { let __v = serde_json::to_value(&((args, kwargs))).unwrap(); if let Some(__a) = (response.sent).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
         }
         async fn original_response() -> __XlateNamespace {
             __XlateNamespace::new(vec![])

@@ -1771,7 +1771,7 @@ impl Drop for __XlateEnvPatch {
         for (k, v) in &self.saved { std::env::set_var(k, v); }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1822,7 +1822,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1872,7 +1872,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1884,7 +1884,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -9593,14 +9593,14 @@ impl FakePostgrestQuery {
         __this
     }
     pub fn select(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> FakePostgrestQuery {
-        self
+        self.clone()
     }
     pub fn upsert<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `upsert` has unannotated parameter `payload`")
     }
     pub fn delete(&mut self) -> FakePostgrestQuery {
         self.op = "delete".to_string();
-        self
+        self.clone()
     }
     pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `column`")
@@ -9616,7 +9616,7 @@ impl FakePostgrestQuery {
                     return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![row]))).unwrap())]);
                 }
             }
-            rows.push(dict(self.payload));
+            { let __v = serde_json::to_value(&(dict(self.payload))).unwrap(); if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
             return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![(self.payload).unwrap()]))).unwrap())]);
         }
         if self.op.as_str() == "delete" {
@@ -10586,7 +10586,7 @@ impl FakeSarashinaResponse {
         __this
     }
     pub async fn __aenter__(&mut self) -> FakeSarashinaResponse {
-        self
+        self.clone()
     }
     pub async fn __aexit__(&mut self, exc: Vec<Value>) -> bool {
         false
@@ -10611,7 +10611,7 @@ impl FakeSarashinaSession {
         DATA.get_or_init(|| Vec::<serde_json::Value>::new()).clone()
     }
     pub async fn __aenter__(&mut self) -> FakeSarashinaSession {
-        self
+        self.clone()
     }
     pub async fn __aexit__(&mut self, exc: Vec<Value>) -> bool {
         false

@@ -4819,7 +4819,6 @@ impl DoubtButtonTest {
                         "test_pass_button_advances_turn" => __xlate_catch(|| { __xlate_block_on(async { (self.test_pass_button_advances_turn()).await; }); }),
                         "test_pass_button_by_wrong_player_is_refused" => __xlate_catch(|| { __xlate_block_on(async { (self.test_pass_button_by_wrong_player_is_refused()).await; }); }),
                         "test_prefix_start_records_usage" => __xlate_catch(|| { __xlate_block_on(async { (self.test_prefix_start_records_usage()).await; }); }),
-                        "_fake_record" => __xlate_catch(|| { __xlate_block_on(async { (self._fake_record(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -4846,7 +4845,6 @@ impl DoubtButtonTest {
                         "test_pass_button_advances_turn" => __xlate_catch_future(async { (self.test_pass_button_advances_turn()).await; }).await,
                         "test_pass_button_by_wrong_player_is_refused" => __xlate_catch_future(async { (self.test_pass_button_by_wrong_player_is_refused()).await; }).await,
                         "test_prefix_start_records_usage" => __xlate_catch_future(async { (self.test_prefix_start_records_usage()).await; }).await,
-                        "_fake_record" => __xlate_catch_future(async { (self._fake_record(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }

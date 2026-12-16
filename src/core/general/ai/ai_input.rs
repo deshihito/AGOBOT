@@ -1785,7 +1785,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
         __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("添付は一度に{}個までです。", MAX_ATTACHMENTS)));
     }
     let mut image_attachments = attachments.iter().filter(|item| attachment_mime(&((**item))).starts_with(&"image/")).map(|item| ((*item)).clone()).collect::<Vec<_>>();
-    if __truthy(&({ let __v = (image_attachments).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(images_supported))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (!(image_attachments).is_empty() && !(images_supported)) {
         __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", IMAGE_UNSUPPORTED_MESSAGE));
     }
     let mut sections = if !(prompt.trim().to_string()).is_empty() { vec![prompt.trim().to_string()] } else { vec![] };

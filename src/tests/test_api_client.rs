@@ -2548,11 +2548,6 @@ impl APIClientTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "test_select_filters_and_range" => __xlate_catch(|| { self.test_select_filters_and_range(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_select_after_mutation_preserves_mutation_action" => __xlate_catch(|| { self.test_select_after_mutation_preserves_mutation_action(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_upsert_and_rpc" => __xlate_catch(|| { self.test_upsert_and_rpc(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_rpc_scalar_is_preserved" => __xlate_catch(|| { self.test_rpc_scalar_is_preserved(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "test_server_error_becomes_api_error_without_leaking_key" => __xlate_catch(|| { self.test_server_error_becomes_api_error_without_leaking_key(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_missing_or_complete_environment" => __xlate_catch(|| { self.test_missing_or_complete_environment(); }),
                         "test_range_validation" => __xlate_catch(|| { self.test_range_validation(); }),
                         _ => Ok(()),

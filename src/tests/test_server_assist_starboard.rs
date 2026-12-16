@@ -7045,7 +7045,7 @@ impl FakeReaction {
 
 // UNIMPLEMENTED: class FakeMessage: field `reactions` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_starboard.py:46:0)
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -7062,7 +7062,7 @@ impl FakeChannel {
     // UNIMPLEMENTED: function `permissions_for` has unannotated parameter(s): member (tests/test_server_assist_starboard.py:69:4)
 }
 
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize)]
 pub struct FakeGuild {
     pub id: i64,
     pub me: __XlateNamespace,

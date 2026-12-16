@@ -4,16 +4,6 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -283,7 +273,7 @@ pub fn validate_custom_fields(mut name: String, mut persona: String, mut situati
     if !(!(first_message).is_empty()) {
         return ({ None }, Some("最初のセリフを入力してください。".to_string()));
     }
-    if __truthy(&({ let __v = (icon_url).clone(); if !(__v).is_empty() { serde_json::to_value(&(!((icon_url.starts_with(&"https://") || icon_url.starts_with(&"http://"))))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (!(icon_url).is_empty() && !((icon_url.starts_with(&"https://") || icon_url.starts_with(&"http://")))) {
         return ({ None }, Some(("アイコンURLは http(s):// から始まるURLにしてください（空欄ならデフォルト画像）。").to_string()));
     }
     (Some(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("persona").to_string(), serde_json::to_value(&(persona)).unwrap()), (("situation").to_string(), serde_json::to_value(&(situation)).unwrap()), (("first_message").to_string(), serde_json::to_value(&(first_message)).unwrap()), (("icon_url").to_string(), serde_json::to_value(&(icon_url)).unwrap())].into_iter().collect())), { None })

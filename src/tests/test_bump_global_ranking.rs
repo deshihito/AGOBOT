@@ -4883,8 +4883,6 @@ impl UnifiedBoardDispatchTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_cog_and_interaction" => __xlate_catch(|| { self.make_cog_and_interaction(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "dispatch" => __xlate_catch(|| { __xlate_block_on(async { (self.dispatch(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
-                        "board_view" => __xlate_catch(|| { self.board_view(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_rta_board_opens_with_defaults" => __xlate_catch(|| { __xlate_block_on(async { (self.test_rta_board_opens_with_defaults()).await; }); }),
                         "test_legacy_local_fastest_presets" => __xlate_catch(|| { __xlate_block_on(async { (self.test_legacy_local_fastest_presets()).await; }); }),
                         "test_legacy_global_fastest_presets" => __xlate_catch(|| { __xlate_block_on(async { (self.test_legacy_global_fastest_presets()).await; }); }),
@@ -4907,8 +4905,6 @@ impl UnifiedBoardDispatchTest {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "make_cog_and_interaction" => __xlate_catch(|| { self.make_cog_and_interaction(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "dispatch" => __xlate_catch_future(async { (self.dispatch(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
-                        "board_view" => __xlate_catch(|| { self.board_view(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_rta_board_opens_with_defaults" => __xlate_catch_future(async { (self.test_rta_board_opens_with_defaults()).await; }).await,
                         "test_legacy_local_fastest_presets" => __xlate_catch_future(async { (self.test_legacy_local_fastest_presets()).await; }).await,
                         "test_legacy_global_fastest_presets" => __xlate_catch_future(async { (self.test_legacy_global_fastest_presets()).await; }).await,

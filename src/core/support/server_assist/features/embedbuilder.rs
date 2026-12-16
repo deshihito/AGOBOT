@@ -3524,7 +3524,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
         }
         let mut name = __xlate_slice_str(&__str_of(&{ let __v = (__get(&item, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), None, Some(256 as i64), None);
         let mut value = __xlate_slice_str(&__str_of(&{ let __v = (__get(&item, "value")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }), None, Some(1024 as i64), None);
-        if !({ let __v = (name).clone(); if !(__v).is_empty() { value } else { __v } }).is_empty() {
+        if (!(name).is_empty() && !(value).is_empty()) {
             fields.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("value").to_string(), serde_json::to_value(&(value)).unwrap()), (("inline").to_string(), serde_json::to_value(&(__truthy(&(__get(&item, "inline"))))).unwrap())].into_iter().collect()));
         }
         if ((fields).len() as i64) >= MAX_FIELDS {
@@ -3548,7 +3548,7 @@ pub fn settings(guild_id: i64) -> Value {
     if (raw_templates.is_object()) {
         for (name, spec) in __xlate_slice_vec(&raw_templates.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().collect::<Vec<_>>(), None, Some(MAX_TEMPLATES as i64), None) {
             let mut cleaned = _clean_spec(&(spec));
-            if __truthy(&({ let __v = (cleaned.is_some()).clone(); if __v { serde_json::to_value(&(format!("{}", name).trim().to_string())).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if (cleaned.is_some() && !(format!("{}", name).trim().to_string()).is_empty()) {
                 templates[__xlate_slice_str(&format!("{}", name), None, Some(30 as i64), None)] = serde_json::to_value(&(cleaned.clone().unwrap())).unwrap();
             }
         }
@@ -3569,8 +3569,8 @@ pub fn parse_extra_lines(text: String) -> Value {
             extra["thumbnail_url"] = serde_json::to_value(&(__xlate_slice_str(&line, Some(4 as i64), None, None).trim().to_string())).unwrap();
         } else if { let __s: &str = AsRef::<str>::as_ref(&(line)); __s.starts_with(AsRef::<str>::as_ref(&("F:"))) || __s.starts_with(AsRef::<str>::as_ref(&("F："))) } {
             let mut parts = __xlate_slice_str(&line, Some(2 as i64), None, None).split(&"|").map(|__s| __s.to_string()).collect::<Vec<String>>().iter().map(|part| (*part).trim().to_string()).collect::<Vec<_>>();
-            if __truthy(&({ let __v = (((parts).len() as i64) >= 2).clone(); if __v { { let __v = (__xlate_index(&(parts), 0 as i64)).clone(); if !(__v).is_empty() { serde_json::to_value(&(__xlate_index(&(parts), 1 as i64))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } } } else { serde_json::to_value(&(__v)).unwrap() } })) {
-                (extra).get("fields").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fields"))).clone().push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(__xlate_slice_str(&__xlate_index(&(parts), 0 as i64), None, Some(256 as i64), None))).unwrap()), (("value").to_string(), serde_json::to_value(&(__xlate_slice_str(&__xlate_index(&(parts), 1 as i64), None, Some(1024 as i64), None))).unwrap()), (("inline").to_string(), serde_json::to_value(&((((parts).len() as i64) >= 3 && { let __in_lhs = __xlate_index(&(parts), 2 as i64).to_lowercase(); let __in_t = ("inline".to_string(), "横並び".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }))).unwrap())].into_iter().collect()));
+            if (((parts).len() as i64) >= 2 && !(__xlate_index(&(parts), 0 as i64)).is_empty() && !(__xlate_index(&(parts), 1 as i64)).is_empty()) {
+                { let __v = (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(__xlate_slice_str(&__xlate_index(&(parts), 0 as i64), None, Some(256 as i64), None))).unwrap()), (("value").to_string(), serde_json::to_value(&(__xlate_slice_str(&__xlate_index(&(parts), 1 as i64), None, Some(1024 as i64), None))).unwrap()), (("inline").to_string(), serde_json::to_value(&((((parts).len() as i64) >= 3 && { let __in_lhs = __xlate_index(&(parts), 2 as i64).to_lowercase(); let __in_t = ("inline".to_string(), "横並び".to_string()); __in_t.0 == __in_lhs || __in_t.1 == __in_lhs }))).unwrap())].into_iter().collect())).clone(); if let Some(__a) = (extra["fields"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
             }
         }
     }
@@ -3581,7 +3581,7 @@ pub fn parse_extra_lines(text: String) -> Value {
 pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
     for (key_name, label) in { let __t = ((("image_url".to_string(), "画像URL".to_string()), ("thumbnail_url".to_string(), "サムネイルURL".to_string()))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
         let mut url = __str_of(&{ let __v = (__get(&spec, &key_name)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } });
-        if __truthy(&({ let __v = (url).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(_is_http_url(url)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(url).is_empty() && !(_is_http_url(url))) {
             __xlate_raise("ValueError", format!("{}", format!("{}は http/https のURLで指定してください。", label)));
         }
     }

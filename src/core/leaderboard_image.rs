@@ -13,16 +13,6 @@
 
 use std::path::PathBuf;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -989,7 +979,7 @@ pub fn _has_ink(text: String) -> bool {
 
 pub fn board_safe_name(name: Option<String>, fallback: String) -> String {
     let mut folded = __xlate_unicode_normalize(&"NFKC", &format!("{}", { let __v = (name).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } })).trim().to_string();
-    if __truthy(&({ let __v = (folded).clone(); if !(__v).is_empty() { serde_json::to_value(&(_has_ink(folded))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (!(folded).is_empty() && _has_ink(folded)) {
         return folded;
     }
     format!("{}", { let __v = (fallback).clone(); if !(__v).is_empty() { __v } else { "".to_string() } })

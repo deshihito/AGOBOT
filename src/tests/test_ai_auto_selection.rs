@@ -4801,7 +4801,7 @@ pub struct Typing {
 impl Typing {
     pub fn __xlate_placeholder() -> Self { Self {  } }
     pub async fn __aenter__(&self) -> Typing {
-        self
+        self.clone()
     }
     pub async fn __aexit__(&self, _: Vec<Value>) -> bool {
         false

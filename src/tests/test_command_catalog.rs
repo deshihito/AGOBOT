@@ -8333,7 +8333,6 @@ impl CommandCatalogTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "run_async" => __xlate_catch(|| { self.run_async(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_every_registered_command_has_metadata" => __xlate_catch(|| { self.test_every_registered_command_has_metadata(); }),
                         "test_metadata_refers_to_existing_commands" => __xlate_catch(|| { self.test_metadata_refers_to_existing_commands(); }),
                         "test_removed_legacy_voice_commands_are_gone" => __xlate_catch(|| { self.test_removed_legacy_voice_commands_are_gone(); }),

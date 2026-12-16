@@ -869,16 +869,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -2005,7 +1995,7 @@ impl HoshiGame {
         if (self.phase.as_str() != "reveal" || __xlate_value_compare("!=", &serde_json::to_value(&(user_id)).unwrap(), &serde_json::to_value(&(self.challenger)).unwrap())) {
             return serde_json::Value::Object(vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect());
         }
-        if __truthy(&({ let __v = ((self.stacks).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).clone(); if !(__v).is_empty() { serde_json::to_value(&(target != user_id)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!((self.stacks).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone()).is_empty() && target != user_id) {
             return serde_json::Value::Object(vec![(("ok").to_string(), serde_json::to_value(&(false)).unwrap()), (("reason").to_string(), serde_json::to_value(&("まず自分の山からめくってください")).unwrap())].into_iter().collect());
         }
         if (!self.stacks.contains_key(&target) || !(!((self.stacks).get(&target).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", target))).clone()).is_empty())) {

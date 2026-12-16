@@ -2135,7 +2135,7 @@ impl __XlateTempFile {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -2186,7 +2186,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -2236,7 +2236,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -2248,7 +2248,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -7518,7 +7518,7 @@ impl NewItemDefinitionTest {
     }
     pub fn test_every_item_has_an_acquisition_route(&mut self) {
         let mut craft_outcomes = { let mut __out: std::collections::HashSet<_> = std::collections::HashSet::new(); for recipe in crate::core::general::workshop::craft::__data_RECIPES().iter() { for row in { let __v = (((*recipe)).get("outcomes").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { __out.insert((row).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()); }} __out };
-        let mut produced = { let mut __out: std::collections::HashSet<_> = std::collections::HashSet::new(); for tier in crate::core::general::workshop::workshop::__data_MACHINE_TIERS().as_object().unwrap().values() { for __comp_item in { let __v = (((*tier)).get("production").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { let (item_id, _w) = __comp_item.clone(); __out.insert((item_id).clone()); }} __out };
+        let mut produced = { let mut __out: std::collections::HashSet<_> = std::collections::HashSet::new(); for tier in crate::core::general::workshop::workshop::__data_MACHINE_TIERS().as_object().unwrap().values() { for __comp_item in { let __v = (((*tier)).get("production").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "production"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } { let __arr = __comp_item.as_array(); let item_id = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let _w = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); __out.insert((item_id).clone()); }} __out };
         for (item_id, definition) in crate::core::general::items::items::__data_ITEM_DEFS().as_object().unwrap().iter() {
             let mut route = { let __v = ((definition).get("purchasable").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purchasable"))).clone()).clone(); if __truthy(&(__v)) { __v } else { { let __v = ((definition).get("box_drop").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "box_drop"))).clone()).clone(); if __truthy(&(__v)) { __v } else { { let __v = (craft_outcomes.contains(item_id)).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { serde_json::to_value(&(produced.contains(item_id))).unwrap() } } } } } };
             __xlate_assert_true(__xlate_py_from_json(&(route)), self.__base.long_message, Some(format!("{}", format!("入手経路が無い: {}", item_id))));

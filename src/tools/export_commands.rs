@@ -13,16 +13,6 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3423,7 +3413,7 @@ impl OfflineDBAPI {
     pub fn __xlate_placeholder() -> Self { Self {  } }
     // UNIMPLEMENTED: function `__getattr__` has unannotated parameter(s): name (tools/export_commands.py:45:4)
     pub fn __call__(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> OfflineDBAPI {
-        self
+        self.clone()
     }
     pub fn execute(&self) -> _Result {
         _Result::new()
@@ -3477,7 +3467,7 @@ pub async fn load_offline_bot() -> (__XlateBot, Value) {
         }
         let mut module = __xlate_slice_str(&name, None, Some(-3 as i64), None);
         let mut optional = OPTIONAL_COGS.iter().find(|(__k, _)| *__k == module).map(|(_, __v)| *__v);
-        if __truthy(&({ let __v = (optional).clone(); if !(__v).is_empty() { serde_json::to_value(&(importlib.util.find_spec(optional).is_none())).unwrap() } else { serde_json::Value::String((__v).to_string()) } })) {
+        if (!(optional).is_empty() && importlib.util.find_spec(optional).is_none()) {
             skipped[module] = serde_json::to_value(&(optional)).unwrap();
             continue;
         }

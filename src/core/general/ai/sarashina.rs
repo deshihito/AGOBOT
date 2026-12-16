@@ -865,16 +865,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
@@ -1849,7 +1839,7 @@ pub fn api_keys() -> Vec<String> {
             continue;
         }
         let mut key = candidate.clone().unwrap().trim().to_string();
-        if __truthy(&({ let __v = (key).clone(); if !(__v).is_empty() { serde_json::to_value(&(!keys.contains(&(key)))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(key).is_empty() && !keys.contains(&(key))) {
             keys.push(key.clone());
         }
     }

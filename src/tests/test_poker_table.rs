@@ -5977,25 +5977,25 @@ impl DistributePotTest {
         let mut scores = HashMap::from([(1, (1, 9)), (2, (1, 9)), (3, (0, 9))]);
         let (mut payouts, mut rake) = distribute_pot(HashMap::from([(1, 25), (2, 25), (3, 25)]), std::collections::HashSet::new(), scores);
         __xlate_assert_eq(__xlate_py_binop("+", __xlate_py_builtin("sum", vec![__xlate_py_method(__XlatePyVal::Dict((payouts).iter().map(|(__pyk_32, __pyv_33)| (__xlate_py_from_json((__pyk_32)), __XlatePyVal::Int((*(__pyv_33)) as i128))).collect()), "values", vec![])]), __XlatePyVal::Int(((rake)) as i128)), __XlatePyVal::Int(((75)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())) as i128), __XlatePyVal::Int(((37)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&2).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2))).clone())) as i128), __XlatePyVal::Int(((36)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&3).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(1)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())) as i128), __XlatePyVal::Int(((37)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(2)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2))).clone())) as i128), __XlatePyVal::Int(((36)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(3)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((rake)) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub fn test_uneven_contributions_make_side_tiers(&mut self) {
         let mut scores = HashMap::from([(1, (1, 9)), (2, (1, 9)), (3, (1, 9))]);
         let (mut payouts, mut rake) = distribute_pot(HashMap::from([(1, 40), (2, 30), (3, 30)]), std::collections::HashSet::new(), scores);
         __xlate_assert_eq(__xlate_py_binop("+", __xlate_py_builtin("sum", vec![__xlate_py_method(__XlatePyVal::Dict((payouts).iter().map(|(__pyk_42, __pyv_43)| (__xlate_py_from_json((__pyk_42)), __XlatePyVal::Int((*(__pyv_43)) as i128))).collect()), "values", vec![])]), __XlatePyVal::Int(((rake)) as i128)), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())) as i128), __XlatePyVal::Int(((38)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&2).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2))).clone())) as i128), __XlatePyVal::Int(((29)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&3).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3))).clone())) as i128), __XlatePyVal::Int(((29)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(1)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())) as i128), __XlatePyVal::Int(((38)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(2)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2))).clone())) as i128), __XlatePyVal::Int(((29)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(3)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3))).clone())) as i128), __XlatePyVal::Int(((29)) as i128), self.__base.long_message, None);
     }
     pub fn test_side_pot(&mut self) {
         let mut scores = HashMap::from([(1, (0, 2)), (2, (8, 14))]);
         let (mut payouts, mut rake) = distribute_pot(HashMap::from([(1, 20), (2, 5)]), std::collections::HashSet::new(), scores);
         __xlate_assert_eq(__xlate_py_binop("+", __xlate_py_builtin("sum", vec![__xlate_py_method(__XlatePyVal::Dict((payouts).iter().map(|(__pyk_52, __pyv_53)| (__xlate_py_from_json((__pyk_52)), __XlatePyVal::Int((*(__pyv_53)) as i128))).collect()), "values", vec![])]), __XlatePyVal::Int(((rake)) as i128)), __XlatePyVal::Int(((25)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&2).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2))).clone())) as i128), __xlate_py_binop("-", __XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())) as i128), __xlate_py_binop("-", __XlatePyVal::Int(((15)) as i128), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(2)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2))).clone())) as i128), __xlate_py_binop("-", __XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(1)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())) as i128), __xlate_py_binop("-", __XlatePyVal::Int(((15)) as i128), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub fn test_conservation_randomized(&mut self) {
         let mut rng = __XlateRandom::new_seeded(20261106);
@@ -6014,7 +6014,7 @@ impl DistributePotTest {
             __xlate_assert_eq(__xlate_py_binop("+", __xlate_py_builtin("sum", vec![__xlate_py_method(__XlatePyVal::Dict((payouts).iter().map(|(__pyk_62, __pyv_63)| (__xlate_py_from_json((__pyk_62)), __XlatePyVal::Int((*(__pyv_63)) as i128))).collect()), "values", vec![])]), __XlatePyVal::Int(((rake)) as i128)), __xlate_py_builtin("sum", vec![__xlate_py_method(__XlatePyVal::Dict((contributions).iter().map(|(__pyk_70, __pyv_71)| (__XlatePyVal::Int((*(__pyk_70)) as i128), __XlatePyVal::Int((*(__pyv_71)) as i128))).collect()), "values", vec![])]), self.__base.long_message, None);
             __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((payouts.values().cloned().collect::<Vec<_>>().iter().cloned().map(|amount| amount >= 0)).collect::<Vec<_>>()).iter().map(|__pyv_74| __XlatePyVal::Bool(*(__pyv_74))).collect())]), self.__base.long_message, None);
             for uid in folded.iter().cloned() {
-                __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
+                __xlate_assert_eq(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(uid)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
             }
         }
     }
@@ -6025,7 +6025,7 @@ impl DistributePotTest {
         let mut before = stacks.values().cloned().collect::<Vec<_>>().iter().cloned().sum::<i64>() + contributions.values().cloned().collect::<Vec<_>>().iter().cloned().sum::<i64>();
         let (mut payouts, mut rake) = settle_hand(stacks, contributions, std::collections::HashSet::new(), scores);
         __xlate_assert_eq(__xlate_py_binop("+", __xlate_py_builtin("sum", vec![__xlate_py_method(__XlatePyVal::Dict((stacks).iter().map(|(__pyk_83, __pyv_84)| (__XlatePyVal::Int((*(__pyk_83)) as i128), __XlatePyVal::Int((*(__pyv_84)) as i128))).collect()), "values", vec![])]), __XlatePyVal::Int(((rake)) as i128)), __XlatePyVal::Int(((before)) as i128), self.__base.long_message, None);
-        __xlate_assert_cmp(__XlatePyVal::Int((((payouts).get(&1).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), "greater", self.__base.long_message, None);
+        __xlate_assert_cmp(__XlatePyVal::Int((((payouts).get(&serde_json::to_value(&(1)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1))).clone())) as i128), __XlatePyVal::Int(((0)) as i128), "greater", self.__base.long_message, None);
     }
 }
 

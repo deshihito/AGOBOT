@@ -7982,7 +7982,7 @@ impl _FakeResp {
         self._body.clone()
     }
     pub async fn __aenter__(&mut self) -> _FakeResp {
-        self
+        self.clone()
     }
     pub async fn __aexit__(&mut self, args: Vec<Value>) -> bool {
         false

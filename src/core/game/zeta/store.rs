@@ -1561,7 +1561,7 @@ impl CustomSituationStore {
     }
     pub fn list(&self, user_id: i64) -> Vec<Value> {
         let mut entries = __get_or(&self._root(), &format!("{}", user_id), serde_json::Value::Array(vec![]));
-        { let __v = (entries); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|e| __truthy(&({ let __v = ((e.is_object())).clone(); if __v { (__get(&e, "id")).clone() } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|e| e).collect::<Vec<_>>()
+        { let __v = (entries); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|e| ((e.is_object()) && __truthy(&(__get(&e, "id"))))).map(|e| e).collect::<Vec<_>>()
     }
     pub fn get(&self, user_id: i64, entry_id: String) -> Option<Value> {
         self.list(user_id).iter().cloned().filter(|e| __xlate_value_compare("==", &(e).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone(), &serde_json::to_value(&(entry_id)).unwrap())).map(|e| e).next()

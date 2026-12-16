@@ -2052,7 +2052,7 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -2103,7 +2103,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -2153,7 +2153,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -2165,7 +2165,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -7705,7 +7705,7 @@ impl FakeQuery {
     }
     pub fn select(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> FakeQuery {
         self.action = if self.action.as_str() == "select" { "select".to_string() } else { self.action };
-        self
+        self.clone()
     }
     pub fn insert<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `insert` has unannotated parameter `payload`")
@@ -7718,7 +7718,7 @@ impl FakeQuery {
     }
     pub fn delete(&mut self, kwargs: HashMap<String, Value>) -> FakeQuery {
         self.action = "delete".to_string();
-        self
+        self.clone()
     }
     pub fn _add<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `_add` has unannotated parameter `column`")
@@ -7753,7 +7753,7 @@ impl FakeQuery {
     // UNIMPLEMENTED: class variable `ilike` has no determinable type (tests/test_all_commands.py:137:4)
     pub fn not_(&mut self) -> FakeQuery {
         self.negate = true;
-        self
+        self.clone()
     }
     pub fn order<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `order` has unannotated parameter `column`")
@@ -7766,7 +7766,7 @@ impl FakeQuery {
     }
     pub fn single(&mut self) -> FakeQuery {
         self._single = true;
-        self
+        self.clone()
     }
     // UNIMPLEMENTED: class variable `maybe_single` has no determinable type (tests/test_all_commands.py:159:4)
     pub fn _match(&mut self, row: &Value) -> bool {
@@ -7789,7 +7789,7 @@ impl FakeQuery {
                     out.push(dict(existing));
                 } else {
                     let mut row = { let mut __dict_0 = serde_json::Map::new(); __dict_0.insert(("id").to_string(), serde_json::to_value(&(__len(&rows) + 1)).unwrap()); match &(payload) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_0.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } serde_json::Value::Object(__dict_0) };
-                    rows.push(row.clone());
+                    { let __v = (row).clone(); if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
                     out.push(serde_json::to_value(&(row)).unwrap_or(serde_json::Value::Null));
                 }
             }
@@ -7939,7 +7939,7 @@ pub struct AsyncCM {
 impl AsyncCM {
     pub fn __xlate_placeholder() -> Self { Self {  } }
     pub async fn __aenter__(&self) -> AsyncCM {
-        self
+        self.clone()
     }
     pub async fn __aexit__(&self, exc: Vec<Value>) -> bool {
         false
@@ -8131,7 +8131,7 @@ impl AllCommandsTest {
         }
     }
     pub fn tearDownClass() {
-        if ({ let __v = (AllCommandsTest::__classvar_loop().lock().unwrap().clone()).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some(serde_json::to_value(&(!(AllCommandsTest::__classvar_loop().lock().unwrap().clone().is_closed()))).unwrap()) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+        if ((AllCommandsTest::__classvar_loop().lock().unwrap().clone()).as_ref().is_some_and(|__x| __truthy(__x)) && !(AllCommandsTest::__classvar_loop().lock().unwrap().clone().is_closed())) {
             for task in todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported") {
                 task.cancel();
             }
@@ -8259,7 +8259,7 @@ impl AllCommandsTest {
                                 let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     let error: String = __exc.msg.clone();
                                     let mut optional = OPTIONAL_COGS.iter().find(|(__k, _)| *__k == module).map(|(_, __v)| *__v);
-                                    if __truthy(&({ let __v = (optional).clone(); if !(__v).is_empty() { { let __v = (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).clone(); if __v { serde_json::to_value(&(format!("{}", error.original).contains(optional))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } } } else { serde_json::Value::String((__v).to_string()) } })) {
+                                    if (!(optional).is_empty() && todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && format!("{}", error.original).contains(optional)) {
                                         AllCommandsTest::__classvar_skipped().lock().unwrap().clone()[module] = serde_json::to_value(&(optional)).unwrap();
                                         { __try_jump_28 = 2; return None; }
                                     }

@@ -2071,8 +2071,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                 streak = serde_json::Value::Object(vec![(("days").to_string(), serde_json::to_value(&({ let __v = &(days); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap()), (("last").to_string(), serde_json::to_value(&(last.as_str().unwrap().to_string())).unwrap())].into_iter().collect());
             }
         }
-        if __truthy(&({ let __v = (machines).clone(); if !(__v).is_empty() { serde_json::to_value(&(__v)).unwrap() } else { { let __v = (commissions).clone(); if !(__v).is_empty() { serde_json::to_value(&(__v)).unwrap() } else { (streak).get("days").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days"))).clone() } } } })) {
-            (state).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()[format!("{}", uid)] = serde_json::to_value(&(serde_json::Value::Object(vec![(("machines").to_string(), serde_json::to_value(&(machines)).unwrap()), (("commissions").to_string(), serde_json::to_value(&(commissions)).unwrap()), (("streak").to_string(), (streak).clone())].into_iter().collect()))).unwrap();
+        if (!(machines).is_empty() || !(commissions).is_empty() || __truthy(&((streak).get("days").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days"))).clone()))) {
+            state["users"][(format!("{}", uid)).as_str()] = serde_json::Value::Object(vec![(("machines").to_string(), serde_json::to_value(&(machines)).unwrap()), (("commissions").to_string(), serde_json::to_value(&(commissions)).unwrap()), (("streak").to_string(), (streak).clone())].into_iter().collect());
         }
     }
     state

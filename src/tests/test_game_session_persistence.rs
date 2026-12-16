@@ -5247,28 +5247,6 @@ impl StoreTestCase {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "tearDown" => __xlate_catch(|| { self.tearDown(); }),
                         "reload_store_from_file" => __xlate_catch(|| { self.reload_store_from_file(); }),
-                        "wait_until" => __xlate_catch(|| { __xlate_block_on(async { (self.wait_until(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res { __errs.push(__e); }
-                }
-                __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "tearDown" => __xlate_catch(|| { self.tearDown(); }),
-                        "reload_store_from_file" => __xlate_catch(|| { self.reload_store_from_file(); }),
-                        "wait_until" => __xlate_catch_future(async { (self.wait_until(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }
@@ -5320,30 +5298,6 @@ impl StoreBasicsTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "tearDown" => __xlate_catch(|| { self.tearDown(); }),
                         "reload_store_from_file" => __xlate_catch(|| { self.reload_store_from_file(); }),
-                        "wait_until" => __xlate_catch(|| { __xlate_block_on(async { (self.wait_until(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res { __errs.push(__e); }
-                }
-                __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "test_save_flush_reload_and_clear" => __xlate_catch(|| { self.test_save_flush_reload_and_clear(); }),
-                        "test_broken_json_does_not_break_store" => __xlate_catch(|| { self.test_broken_json_does_not_break_store(); }),
-                        "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "tearDown" => __xlate_catch(|| { self.tearDown(); }),
-                        "reload_store_from_file" => __xlate_catch(|| { self.reload_store_from_file(); }),
-                        "wait_until" => __xlate_catch_future(async { (self.wait_until(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         _ => Ok(()),
                     };
                     if let Err(__e) = __res { __errs.push(__e); }

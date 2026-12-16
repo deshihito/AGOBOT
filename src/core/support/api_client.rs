@@ -1429,27 +1429,27 @@ impl _Query {
     }
     pub fn select(&mut self, columns: String, _kwargs: HashMap<String, Value>) -> _Query {
         self.payload["columns"] = serde_json::to_value(&(columns)).unwrap();
-        self
+        self.clone()
     }
     pub fn insert(&mut self, values: &Value, _kwargs: HashMap<String, Value>) -> _Query {
         { (self.payload).as_object_mut().unwrap().insert("action".to_string(), serde_json::to_value(&("insert")).unwrap()); (self.payload).as_object_mut().unwrap().insert("values".to_string(), (values).clone()); };
-        self
+        self.clone()
     }
     pub fn upsert(&mut self, values: &Value, on_conflict: Option<String>, _kwargs: HashMap<String, Value>) -> _Query {
         { (self.payload).as_object_mut().unwrap().insert("action".to_string(), serde_json::to_value(&("upsert")).unwrap()); (self.payload).as_object_mut().unwrap().insert("values".to_string(), (values).clone()); (self.payload).as_object_mut().unwrap().insert("on_conflict".to_string(), serde_json::to_value(&(on_conflict)).unwrap()); };
-        self
+        self.clone()
     }
     pub fn update(&mut self, values: &Value, _kwargs: HashMap<String, Value>) -> _Query {
         { (self.payload).as_object_mut().unwrap().insert("action".to_string(), serde_json::to_value(&("update")).unwrap()); (self.payload).as_object_mut().unwrap().insert("values".to_string(), (values).clone()); };
-        self
+        self.clone()
     }
     pub fn delete(&mut self, _kwargs: HashMap<String, Value>) -> _Query {
         self.payload["action"] = serde_json::to_value(&("delete")).unwrap();
-        self
+        self.clone()
     }
     pub fn _filter(&mut self, column: String, operator: String, value: &Value) -> _Query {
-        (self.payload).get("filters").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "filters"))).clone().push(serde_json::Value::Object(vec![(("column").to_string(), serde_json::to_value(&(column)).unwrap()), (("op").to_string(), serde_json::to_value(&(operator)).unwrap()), (("value").to_string(), (value).clone())].into_iter().collect()));
-        self
+        { let __v = (serde_json::Value::Object(vec![(("column").to_string(), serde_json::to_value(&(column)).unwrap()), (("op").to_string(), serde_json::to_value(&(operator)).unwrap()), (("value").to_string(), (value).clone())].into_iter().collect())).clone(); if let Some(__a) = (self.payload["filters"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
+        self.clone()
     }
     pub fn eq(&self, column: String, value: &Value) -> _Query {
         self._filter(column, "eq".to_string(), value)
@@ -1485,12 +1485,12 @@ impl _Query {
         self._filter(column, "in".to_string(), &(serde_json::to_value(&(values.iter().cloned().collect::<Vec<_>>())).unwrap()))
     }
     pub fn order(&mut self, column: String, desc: bool, _kwargs: HashMap<String, Value>) -> _Query {
-        (self.payload).get("order").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "order"))).clone().push(serde_json::Value::Object(vec![(("column").to_string(), serde_json::to_value(&(column)).unwrap()), (("desc").to_string(), serde_json::to_value(&(desc)).unwrap())].into_iter().collect()));
-        self
+        { let __v = (serde_json::Value::Object(vec![(("column").to_string(), serde_json::to_value(&(column)).unwrap()), (("desc").to_string(), serde_json::to_value(&(desc)).unwrap())].into_iter().collect())).clone(); if let Some(__a) = (self.payload["order"]).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
+        self.clone()
     }
     pub fn limit(&mut self, count: i64, _kwargs: HashMap<String, Value>) -> _Query {
         self.payload["limit"] = serde_json::to_value(&(((count) as i64))).unwrap();
-        self
+        self.clone()
     }
     pub fn range(&mut self, mut start: i64, mut end: i64, _kwargs: HashMap<String, Value>) -> _Query {
         let (mut start, mut end) = (((start) as i64), ((end) as i64));
@@ -1499,7 +1499,7 @@ impl _Query {
         }
         self.payload["offset"] = serde_json::to_value(&(start)).unwrap();
         self.payload["limit"] = serde_json::to_value(&(end - start + 1)).unwrap();
-        self
+        self.clone()
     }
     pub fn execute(&self) -> APIResponse {
         self.client._execute("/v1/query".to_string(), &(self.payload))

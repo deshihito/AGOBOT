@@ -3474,7 +3474,7 @@ pub fn _miq_line_wrap_atoms(atoms: String, draw: __XlateImageDraw, chain: Vec<St
             continue;
         }
         let mut w = _miq_line_atom_width(atom, draw, chain, size, emoji_path);
-        if __truthy(&({ let __v = (line).clone(); if !(__v).is_empty() { serde_json::to_value(&(line_w + w > max_w)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(line).is_empty() && line_w + w > max_w) {
             lines.push(serde_json::to_value(&(line.clone())).unwrap());
             let (mut line, mut line_w) = (vec![], 0.0);
         }
@@ -3828,7 +3828,7 @@ impl MiqLineMixin {
             if !(_miq_is_image_attachment(__str_of(&(att)))) {
                 continue;
             }
-            if __truthy(&({ let __v = (att.get("size").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap())).clone(); if __truthy(&(__v)) { serde_json::to_value(&(__xlate_value_compare(">", &att.get("size").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(limit)).unwrap()))).unwrap() } else { __v } })) {
+            if (__truthy(&(att.get("size").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap()))) && __xlate_value_compare(">", &att.get("size").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(limit)).unwrap())) {
                 continue;
             }
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/general/miq/miq_line.py:952:12)
@@ -3865,7 +3865,7 @@ impl MiqLineMixin {
             let mut images = (self._miq_line_image_bytes_for(&(msg), limit)).await;
             let mut stickers = (self._miq_line_sticker_bytes_for(&(msg), limit)).await;
             let mut text = _miq_clean_text(Some((segments.iter().cloned().map(|seg| if __xlate_value_compare("==", &(__get(&seg, "type")).clone(), &serde_json::to_value(&("text")).unwrap()) { __get_str(&seg, "text", "") } else { format!(":{}:", __str_of(&{ let __v = (__get(&seg, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("emoji").to_string()) } })) })).collect::<Vec<_>>().join("")));
-            let mut has_emoji_image = segments.iter().any(|seg| __truthy(&({ let __v = (__xlate_value_compare("==", &(__get(&(*seg), "type")).clone(), &serde_json::to_value(&("emoji")).unwrap())).clone(); if __v { (__get(&(*seg), "image")).clone() } else { serde_json::to_value(&(__v)).unwrap() } })));
+            let mut has_emoji_image = segments.iter().any(|seg| (__xlate_value_compare("==", &(__get(&(*seg), "type")).clone(), &serde_json::to_value(&("emoji")).unwrap()) && __truthy(&(__get(&(*seg), "image")))));
             if (!(!(text).is_empty()) && !(has_emoji_image) && !(!(images).is_empty()) && !(!(stickers).is_empty())) {
                 continue;
             }

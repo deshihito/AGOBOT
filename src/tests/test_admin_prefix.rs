@@ -4816,7 +4816,6 @@ impl AdminPrefixTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "run_cmd" => __xlate_catch(|| { self.run_cmd(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_check_api" => __xlate_catch(|| { self.test_check_api(); }),
                         "test_d1ping" => __xlate_catch(|| { self.test_d1ping(); }),
                         _ => Ok(()),

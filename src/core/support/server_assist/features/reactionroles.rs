@@ -3332,7 +3332,7 @@ pub fn settings(guild_id: i64) -> Value {
                 if __try_jump_0 == 1 { break; } else if __try_jump_0 == 2 { continue; }
             }
             let mut emoji_text = format!("{}", emoji).trim().to_string();
-            if __truthy(&({ let __v = (emoji_text).clone(); if !(__v).is_empty() { serde_json::to_value(&(role_int > 0)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if (!(emoji_text).is_empty() && role_int > 0) {
                 mappings.insert(emoji_text, role_int);
             }
         }
@@ -3612,7 +3612,7 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
 }
 
 pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
-    if __truthy(&({ let __v = (__xlate_value_compare("is", &(role).clone(), &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { role.get("managed").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
+    if (__xlate_value_compare("is", &(role).clone(), &{ let _ = (()); serde_json::Value::Null }) || __truthy(&(role.get("managed").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return false;
     }
     let mut top_role = guild.get("me").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("top_role").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
@@ -3681,7 +3681,7 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
         return;
     }
     let mut member = (_member(guild, __xlate_val_to_i64(&payload.get("user_id").cloned().unwrap_or(serde_json::Value::Null)))).await;
-    if __truthy(&({ let __v = (member.is_none()).clone(); if __v { serde_json::to_value(&(__v)).unwrap() } else { member.clone().unwrap().get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()) } })) {
+    if (member.is_none() || __truthy(&(member.clone().unwrap().get("bot").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap())))) {
         return;
     }
     let mut role = guild.get_role(role_id);

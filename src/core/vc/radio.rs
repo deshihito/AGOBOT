@@ -2214,7 +2214,7 @@ impl RadioCog {
     }
     pub async fn _supervise_guild(&self, guild_key: &Value, raw: &Value) {
         let mut cfg = clean_radio_settings(raw);
-        if !(__truthy(&({ let __v = ((cfg).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone()).clone(); if __truthy(&(__v)) { (cfg).get("playing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playing"))).clone() } else { __v } }))) {
+        if !((__truthy(&((cfg).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone())) && __truthy(&((cfg).get("playing").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playing"))).clone())))) {
             return;
         }
         let mut guild_id: i64 = 0i64;

@@ -2720,7 +2720,7 @@ impl ToolExecutor {
         let mut lines = vec![];
         for line in raw.splitlines() {
             let mut m = __XlatePattern::new(&"^(.*?):\\d+:").match_(&line);
-            if { let __v = (m).clone(); if (__v).as_ref().is_some_and(|__x| true) { is_denied(&(std::path::PathBuf::from(m.clone().unwrap().group(1)))) } else { __v } } {
+            if ((m).as_ref().is_some_and(|__x| true) && is_denied(&(std::path::PathBuf::from(m.clone().unwrap().group(1))))) {
                 continue;
             }
             lines.push(line);
@@ -2740,7 +2740,7 @@ impl ToolExecutor {
             { let __lo = 0usize; let __hi = dirnames.len().max(__lo); dirnames.splice(__lo..__hi, dirnames.iter().filter(|d| !__data_SKIP_DIRS().contains(&(**d))).map(|d| ((*d)).clone()).collect::<Vec<_>>()); }
             for r#fn in filenames {
                 let mut fp = std::path::PathBuf::from(dirpath).join(&r#fn);
-                if ({ let __v = (is_denied(&(fp))).clone(); if __v { Some(serde_json::to_value(&(__v)).unwrap()) } else { { let __v = (pattern).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(serde_json::to_value(&(!((__XlatePattern::new(&pattern.clone().unwrap()).search(&r#fn)).as_ref().is_some_and(|__x| true)))).unwrap()) } else { (__v).map(|__x| serde_json::to_value(&(__x)).unwrap()) } } } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+                if (is_denied(&(fp)) || (((pattern).as_ref().is_some_and(|__x| !__x.is_empty()) && !((__XlatePattern::new(&pattern.clone().unwrap()).search(&r#fn)).as_ref().is_some_and(|__x| true))))) {
                     continue;
                 }
                 {
@@ -2811,7 +2811,7 @@ impl ToolExecutor {
         let mut lowered = command.to_lowercase();
         for pat in __data_DENY_BASENAME_PATTERNS() {
             for token in __XlatePattern::new(&"[\\s'\\\";|&]+").split(&lowered) {
-                if { let __v = (token).clone(); if !(__v).is_empty() { pat.search(&std::path::Path::new(&token).file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default()) } else { __v } } {
+                if (!(token).is_empty() && (pat.search(&std::path::Path::new(&token).file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default())).as_ref().is_some_and(|__x| true)) {
                     return ("ERROR: command references a file denied by the harness guard").to_string();
                 }
             }

@@ -1619,7 +1619,7 @@ pub fn partner_creatives_from_records(records: &Value, registry_guild_ids: HashS
             continue;
         }
         let mut name = (__get(&record, "guild_name")).clone();
-        result.push(Creative::new(if __truthy(&({ let __v = ((name.is_string())).clone(); if __v { name.as_str().unwrap().to_string() } else { serde_json::to_value(&(__v)).unwrap() } })) { format!("{}", name.as_str().unwrap().to_string()) } else { "パートナー".to_string() }, text.as_str().unwrap().to_string(), url.as_str().unwrap().to_string()));
+        result.push(Creative::new(if ((name.is_string()) && !(name.as_str().unwrap().to_string()).is_empty()) { format!("{}", name.as_str().unwrap().to_string()) } else { "パートナー".to_string() }, text.as_str().unwrap().to_string(), url.as_str().unwrap().to_string()));
     }
     result
 }

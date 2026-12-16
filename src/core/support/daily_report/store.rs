@@ -1086,7 +1086,7 @@ impl __XlateLogger {
     fn critical(&self, msg: impl AsRef<str>) { self.emit(50, msg); }
     fn exception(&self, msg: impl AsRef<str>) { self.emit(40, msg); }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1137,7 +1137,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1187,7 +1187,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1199,7 +1199,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -1778,7 +1778,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 continue;
             }
             let mut last_sent = (__get(&entry, "last_sent")).clone();
-            (state).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()[format!("{}", uid)] = serde_json::to_value(&(serde_json::Value::Object(vec![(("opt_in").to_string(), serde_json::to_value(&(__truthy(&(__get(&entry, "opt_in"))))).unwrap()), (("last_sent").to_string(), serde_json::to_value(&(if (last_sent.is_string()) { serde_json::to_value(&(last_sent.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect()))).unwrap();
+            state["users"][(format!("{}", uid)).as_str()] = serde_json::Value::Object(vec![(("opt_in").to_string(), serde_json::to_value(&(__truthy(&(__get(&entry, "opt_in"))))).unwrap()), (("last_sent").to_string(), serde_json::to_value(&(if (last_sent.is_string()) { serde_json::to_value(&(last_sent.as_str().unwrap().to_string())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect());
         }
     }
     state
@@ -1805,7 +1805,7 @@ pub fn build_report_lines(status: &Value, mut now: Option<__XlateDatetime>) -> V
     if __xlate_value_compare("is-not", &(__get(&status, "items_total")).clone(), &{ let _ = (()); serde_json::Value::Null }) {
         lines.push(format!("アイテム: **{} 個**（{} 種／宝箱 {} 個）", __xlate_val_to_i64(&(status).get("items_total").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "items_total"))).clone()), __xlate_val_to_i64(&{ let __v = (__get(&status, "items_kinds")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } }), __xlate_val_to_i64(&{ let __v = (__get(&status, "boxes")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::to_value(&(0)).unwrap() } })));
     }
-    if __truthy(&({ let __v = (__xlate_value_compare("is-not", &(__get(&status, "machines")).clone(), &{ let _ = (()); serde_json::Value::Null })).clone(); if __v { (__get(&status, "pending_cycles")).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (__xlate_value_compare("is-not", &(__get(&status, "machines")).clone(), &{ let _ = (()); serde_json::Value::Null }) && __truthy(&(__get(&status, "pending_cycles")))) {
         lines.push(format!("工房: 受け取り可能 **{} サイクル分**", __xlate_val_to_i64(&(status).get("pending_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pending_cycles"))).clone())));
     }
     if __truthy(&(__get(&status, "commissions_ready"))) {

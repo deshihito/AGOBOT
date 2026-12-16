@@ -874,16 +874,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
@@ -1026,7 +1016,7 @@ fn __xlate_parse_int(s: &str) -> i64 {
         Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1077,7 +1067,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1127,7 +1117,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1139,7 +1129,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -5094,7 +5084,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
             continue;
         }
         { seen.insert(number); };
-        if { let __v = (__data_MERGE_SUBJECT_RE().match_(&subject)).clone(); if (__v).as_ref().is_some_and(|__x| true) { body_lines } else { __v } } {
+        if ((__data_MERGE_SUBJECT_RE().match_(&subject)).as_ref().is_some_and(|__x| true) && !(body_lines).is_empty()) {
             let mut title = __xlate_index(&(body_lines), 0 as i64);
         } else {
             let mut title = { let __v = (__XlatePattern::new(&"\\s*\\(#\\d+\\)\\s*$").sub(&"", &subject).trim().to_string()).clone(); if !(__v).is_empty() { __v } else { subject } };
@@ -5158,7 +5148,7 @@ pub fn __py_main() -> i64 {
         }
     }
     let mut base = args.clone().get_string("base");
-    if __truthy(&({ let __v = (base).clone(); if !(__v).is_empty() { serde_json::to_value(&(base == head)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    if (!(base).is_empty() && base == head) {
         base = "".to_string();
     }
     let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc())).isoformat_sep_timespec("T", "seconds");

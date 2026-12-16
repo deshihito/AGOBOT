@@ -1905,7 +1905,7 @@ pub fn git_diff(root: &PathBuf) -> (String, String) {
         let (mut stats, mut diffs) = (vec![], vec![]);
         for sub in child_repos(root) {
             let (mut s, mut d) = git_diff(&(sub));
-            if !({ let __v = (s).clone(); if !(__v).is_empty() { __v } else { d } }).is_empty() {
+            if (!(s).is_empty() || !(d).is_empty()) {
                 stats.push(format!("== {} ==\n{}", sub.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), s));
                 if !(d).is_empty() {
                     diffs.push(format!("== {} ==\n{}", sub.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default(), d));

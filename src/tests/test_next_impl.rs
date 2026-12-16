@@ -2152,7 +2152,7 @@ impl __XlateTempFile {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -2203,7 +2203,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -2253,7 +2253,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -2265,7 +2265,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -8510,13 +8510,13 @@ impl MoneyPanelNextStepTest {
         let mut embed = status_embed(&(self._status(HashMap::from([("active_effect_details".to_string(), serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("落盤対策")).unwrap()), (("remaining").to_string(), serde_json::to_value(&(1800.0)).unwrap())].into_iter().collect())]))]))), false);
         let mut fields = embed.fields.iter().map(|field| (((*field).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*field).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_in(__XlatePyVal::Str(("発動中の効果").to_string()), __XlatePyVal::Dict((fields).iter().map(|(__pyk_170, __pyv_171)| (__xlate_py_from_json((__pyk_170)), __xlate_py_from_json((__pyv_171)))).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("落盤対策").to_string()), __xlate_py_from_json(&((fields).get("発動中の効果").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果"))).clone())), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("約30分").to_string()), __xlate_py_from_json(&((fields).get("発動中の効果").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果"))).clone())), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("落盤対策").to_string()), __xlate_py_from_json(&((fields).get(&serde_json::to_value(&("発動中の効果")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果"))).clone())), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("約30分").to_string()), __xlate_py_from_json(&((fields).get(&serde_json::to_value(&("発動中の効果")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "発動中の効果"))).clone())), self.__base.long_message, None);
     }
     pub fn test_party_count_field(&mut self) {
         let mut embed = status_embed(&(self._status(HashMap::from([("party_count".to_string(), serde_json::to_value(&(3)).unwrap())]))), false);
         let mut fields = embed.fields.iter().map(|field| (((*field).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*field).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
-        __xlate_assert_eq(__xlate_py_from_json(&((fields).get("編成").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "編成"))).clone())), __XlatePyVal::Str(("**3 体**").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&((fields).get(&serde_json::to_value(&("編成")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "編成"))).clone())), __XlatePyVal::Str(("**3 体**").to_string()), self.__base.long_message, None);
     }
 }
 

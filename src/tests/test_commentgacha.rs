@@ -4932,7 +4932,6 @@ impl CommentGachaCogTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_registered_in_general_entry" => __xlate_catch(|| { self.test_registered_in_general_entry(); }),
                         "test_trigger_reposts_drawn_message_via_webhook" => __xlate_catch(|| { __xlate_block_on(async { (self.test_trigger_reposts_drawn_message_via_webhook()).await; }); }),
                         "test_trigger_phrase_inside_longer_message_also_fires" => __xlate_catch(|| { __xlate_block_on(async { (self.test_trigger_phrase_inside_longer_message_also_fires()).await; }); }),
@@ -4968,7 +4967,6 @@ impl CommentGachaCogTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "make_cog" => __xlate_catch(|| { self.make_cog(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_registered_in_general_entry" => __xlate_catch(|| { self.test_registered_in_general_entry(); }),
                         "test_trigger_reposts_drawn_message_via_webhook" => __xlate_catch_future(async { (self.test_trigger_reposts_drawn_message_via_webhook()).await; }).await,
                         "test_trigger_phrase_inside_longer_message_also_fires" => __xlate_catch_future(async { (self.test_trigger_phrase_inside_longer_message_also_fires()).await; }).await,
@@ -5063,7 +5061,7 @@ impl CommentGachaCogTest {
         (cog.on_message(FakeMessage::new("コメントガチャ".to_string(), channel, false, true, ()))).await;
         (cog.on_message(FakeMessage::new("コメントガチャ".to_string(), channel, false, true, ()))).await;
         __xlate_assert_eq(__XlatePyVal::Int((((channel.webhook.send).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_index(&(now), 0 as i64) += 1.1;
+        { let __v = 1.1; let __i: i64 = (0) as i64; let __vec = &mut now; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
         (cog.on_message(FakeMessage::new("コメントガチャ".to_string(), channel, false, true, ()))).await;
         __xlate_assert_eq(__XlatePyVal::Int((((channel.webhook.send).await_count())) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }

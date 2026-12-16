@@ -6947,7 +6947,7 @@ impl CastTest {
     }
     pub fn test_key_characters_have_app_emoji(&mut self) {
         for char_id in { let __t = (("werewolf".to_string(), "seer".to_string(), "medium".to_string(), "knight".to_string(), "madman".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
-            __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&((crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()).get(&char_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id))).clone())), __XlatePyVal::Str(("emoji").to_string())), self.__base.long_message, Some(format!("{}", char_id)));
+            __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&((crate::core::game::gacha::gacha::__data_CHARACTER_BY_ID()).get(&serde_json::to_value(&(char_id)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id))).clone())), __XlatePyVal::Str(("emoji").to_string())), self.__base.long_message, Some(format!("{}", char_id)));
         }
     }
 }
@@ -7098,7 +7098,6 @@ impl PullTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "_cog" => __xlate_catch(|| { self._cog(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_pull_new_character" => __xlate_catch(|| { self.test_pull_new_character(); }),
                         "test_duplicate_converts_to_coins" => __xlate_catch(|| { self.test_duplicate_converts_to_coins(); }),
                         "test_insufficient_funds" => __xlate_catch(|| { self.test_insufficient_funds(); }),

@@ -2835,7 +2835,7 @@ pub fn __global__worker_down_until() -> &'static std::sync::Mutex<f64> {
 pub const _HLS_MANIFEST_WAIT_SECONDS: i64 = 25;
 
 pub fn _media_worker_configured() -> bool {
-    ({ let __v = (std::env::var(&"ACTIVITY_MEDIA_WORKER_URL").ok()).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET").ok() } else { __v } }).as_ref().is_some_and(|__x| !__x.is_empty())
+    ((std::env::var(&"ACTIVITY_MEDIA_WORKER_URL").ok()).as_ref().is_some_and(|__x| !__x.is_empty()) && (std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET").ok()).as_ref().is_some_and(|__x| !__x.is_empty()))
 }
 
 // UNIMPLEMENTED: return type of `_proxy_activity_hls_to_worker` cannot be determined uniquely from its return statements (keep_alive.py:63:0)
@@ -2933,7 +2933,7 @@ pub fn _authorized(expected_path: String) -> bool {
 pub fn _within_rate_limit(user_id: String) -> bool {
     let mut now = __xlate_monotonic();
     let mut requests = (_recent_requests).get(&user_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id))).clone();
-    while __truthy(&({ let __v = (requests).clone(); if !(__v).is_empty() { serde_json::to_value(&(now - (requests).get(0 as i64) >= ((_WINDOW_SECONDS) as f64))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    while (!(requests).is_empty() && now - (requests).get(0 as i64) >= ((_WINDOW_SECONDS) as f64)) {
         requests.popleft();
     }
     if ((requests).len() as i64) >= _MAX_REQUESTS_PER_WINDOW {
@@ -2948,7 +2948,7 @@ pub fn _within_activity_rate_limit(user_id: String, guild_id: String, channel_id
     let mut key = (user_id, guild_id, channel_id);
     let __lock_5 = { let __l = (_activity_rate_lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
     let mut requests = (_activity_requests).get(&key).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key))).clone();
-    while __truthy(&({ let __v = (requests).clone(); if !(__v).is_empty() { serde_json::to_value(&(now - (requests).get(0 as i64) >= ((_WINDOW_SECONDS) as f64))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+    while (!(requests).is_empty() && now - (requests).get(0 as i64) >= ((_WINDOW_SECONDS) as f64)) {
         requests.popleft();
     }
     if ((requests).len() as i64) >= _ACTIVITY_MAX_REQUESTS_PER_WINDOW {

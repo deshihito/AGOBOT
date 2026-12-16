@@ -6394,41 +6394,6 @@ impl PayTest {
                         "setUp" => __xlate_catch(|| { self.setUp(); }),
                         "set_balance" => __xlate_catch(|| { self.set_balance(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "balance" => __xlate_catch(|| { self.balance(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "pay" => __xlate_catch(|| { __xlate_block_on(async { (self.pay(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
-                        "test_successful_pay_moves_coins_and_records_history" => __xlate_catch(|| { self.test_successful_pay_moves_coins_and_records_history(); }),
-                        "test_pay_replies_are_coin_embeds" => __xlate_catch(|| { self.test_pay_replies_are_coin_embeds(); }),
-                        "test_wallet_reply_is_coin_embed" => __xlate_catch(|| { self.test_wallet_reply_is_coin_embed(); }),
-                        "test_coin_image_is_in_assets" => __xlate_catch(|| { self.test_coin_image_is_in_assets(); }),
-                        "test_new_receiver_gets_starting_balance_plus_amount" => __xlate_catch(|| { self.test_new_receiver_gets_starting_balance_plus_amount(); }),
-                        "test_self_pay_negative_zero_and_bots_are_rejected" => __xlate_catch(|| { self.test_self_pay_negative_zero_and_bots_are_rejected(); }),
-                        "test_insufficient_balance_is_rejected" => __xlate_catch(|| { self.test_insufficient_balance_is_rejected(); }),
-                        "test_ambiguous_atomic_rpc_failure_does_not_run_legacy_transfer" => __xlate_catch(|| { self.test_ambiguous_atomic_rpc_failure_does_not_run_legacy_transfer(); }),
-                        "test_failure_after_debit_refunds_sender" => __xlate_catch(|| { self.test_failure_after_debit_refunds_sender(); }),
-                        "test_refund_failure_is_logged_and_sender_told_privately" => __xlate_catch(|| { self.test_refund_failure_is_logged_and_sender_told_privately(); }),
-                        "test_balance_changed_between_read_and_write_is_not_overwritten" => __xlate_catch(|| { self.test_balance_changed_between_read_and_write_is_not_overwritten(); }),
-                        "test_concurrent_pays_do_not_lose_updates" => __xlate_catch(|| { self.test_concurrent_pays_do_not_lose_updates(); }),
-                        "test_concurrent_pays_cannot_overdraw" => __xlate_catch(|| { self.test_concurrent_pays_cannot_overdraw(); }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res { __errs.push(__e); }
-                }
-                __XlateCleanup::Closure(__f) => {
-                    if let Err(__e) = __xlate_catch(move || __f()) { __errs.push(__e); }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| { self.setUp(); }),
-                        "set_balance" => __xlate_catch(|| { self.set_balance(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "balance" => __xlate_catch(|| { self.balance(todo!("UNIMPLEMENTED: cleanup method argument")); }),
-                        "pay" => __xlate_catch_future(async { (self.pay(todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"), todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_successful_pay_moves_coins_and_records_history" => __xlate_catch(|| { self.test_successful_pay_moves_coins_and_records_history(); }),
                         "test_pay_replies_are_coin_embeds" => __xlate_catch(|| { self.test_pay_replies_are_coin_embeds(); }),
                         "test_wallet_reply_is_coin_embed" => __xlate_catch(|| { self.test_wallet_reply_is_coin_embed(); }),

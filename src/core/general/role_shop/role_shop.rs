@@ -1533,7 +1533,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 }
             }
             if __truthy(&(cleaned_users)) {
-                (state).get("grants").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "grants"))).clone()[format!("{}", gid)] = serde_json::to_value(&(cleaned_users)).unwrap();
+                state["grants"][(format!("{}", gid)).as_str()] = cleaned_users;
             }
         }
     }

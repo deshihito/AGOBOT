@@ -860,16 +860,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2953,7 +2943,7 @@ impl AssistFeatureView {
 }
 
 pub fn channel_label(channel_id: &Value) -> String {
-    if __truthy(&({ let __v = (((channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64()))).clone(); if __v { ({ let __v = &(channel_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }).clone() } else { serde_json::to_value(&(__v)).unwrap() } })) { format!("<#{}>", { let __v = &(channel_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) } else { "未設定".to_string() }
+    if (((channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())) && ({ let __v = &(channel_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } != 0)) { format!("<#{}>", { let __v = &(channel_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }) } else { "未設定".to_string() }
 }
 
 pub fn notice_line(notice: Option<String>) -> String {

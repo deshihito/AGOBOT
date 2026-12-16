@@ -3660,7 +3660,7 @@ pub fn category_pages(catalog: &Value, category_id: String) -> Vec<__XlateEmbed>
     let mut pages: Vec<Vec<String>> = vec![Vec::<String>::new()];
     let mut size = ((header).chars().count() as i64);
     for line in lines {
-        if __truthy(&({ let __v = (__xlate_index(&(pages), -1 as i64)).clone(); if !(__v).is_empty() { serde_json::to_value(&(size + ((line).chars().count() as i64) + 2 > PAGE_BUDGET)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+        if (!(__xlate_index(&(pages), -1 as i64)).is_empty() && size + ((line).chars().count() as i64) + 2 > PAGE_BUDGET) {
             pages.push(vec![]);
             size = ((header).chars().count() as i64);
         }
@@ -3857,7 +3857,7 @@ impl GuideSelect {
         __this.category_id = category_id.clone();
         let mut options = vec![];
         let mut category = _category(&(catalog), category_id);
-        if ({ let __v = (category).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { Some((category.clone().unwrap()).get("guide").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide"))).clone()) } else { __v } }).as_ref().is_some_and(|__x| __truthy(__x)) {
+        if ((category).as_ref().is_some_and(|__x| __truthy(__x)) && __truthy(&((category.clone().unwrap()).get("guide").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide"))).clone()))) {
             options.push(__XlateSelectOption::new("このカテゴリの説明".to_string(), CATEGORY_GUIDE.to_string(), None, None, false));
         }
         for entry in visible_commands(&(catalog), Some(category_id)) {

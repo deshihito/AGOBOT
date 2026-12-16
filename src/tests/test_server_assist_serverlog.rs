@@ -792,7 +792,7 @@ impl __XlateTempFile {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -843,7 +843,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -893,7 +893,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -905,7 +905,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -5211,7 +5211,7 @@ impl FakeRole {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeMember {
     pub guild: Option<Value>,
     pub id: i64,
@@ -5387,12 +5387,12 @@ impl ServerLogSettingsTest {
     pub async fn test_join_logs(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::serverlog::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(20)).unwrap())]))).await;
         let mut guild = FakeGuild::new();
-        (crate::core::support::server_assist::features::serverlog::on_member_join({ let _ = (()); &serde_json::Value::Null }, FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
+        (crate::core::support::server_assist::features::serverlog::on_member_join({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).unwrap()))).await;
         (guild.log.send).assert_awaited_once();
     }
     pub async fn test_disabled_does_nothing(&mut self) {
         let mut guild = FakeGuild::new();
-        (crate::core::support::server_assist::features::serverlog::on_member_join({ let _ = (()); &serde_json::Value::Null }, FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).await;
+        (crate::core::support::server_assist::features::serverlog::on_member_join({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(FakeMember::new(serde_json::to_value(&(guild)).unwrap(), 1))).unwrap()))).await;
         (guild.log.send).assert_not_awaited();
     }
     pub async fn test_message_delete_logs(&mut self) {

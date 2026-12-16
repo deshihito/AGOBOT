@@ -6373,7 +6373,6 @@ impl GameHubTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch(|| { __xlate_block_on(async { (self.asyncSetUp()).await; }); }),
                         "open_hub" => __xlate_catch(|| { __xlate_block_on(async { (self.open_hub()).await; }); }),
-                        "open_detail" => __xlate_catch(|| { __xlate_block_on(async { (self.open_detail(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }); }),
                         "test_guides_schema" => __xlate_catch(|| { self.test_guides_schema(); }),
                         "test_hub_lists_all_games" => __xlate_catch(|| { __xlate_block_on(async { (self.test_hub_lists_all_games()).await; }); }),
                         "test_detail_and_rules_for_every_game" => __xlate_catch(|| { __xlate_block_on(async { (self.test_detail_and_rules_for_every_game()).await; }); }),
@@ -6412,7 +6411,6 @@ impl GameHubTest {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
                         "asyncSetUp" => __xlate_catch_future(async { (self.asyncSetUp()).await; }).await,
                         "open_hub" => __xlate_catch_future(async { (self.open_hub()).await; }).await,
-                        "open_detail" => __xlate_catch_future(async { (self.open_detail(todo!("UNIMPLEMENTED: cleanup method argument"))).await; }).await,
                         "test_guides_schema" => __xlate_catch(|| { self.test_guides_schema(); }),
                         "test_hub_lists_all_games" => __xlate_catch_future(async { (self.test_hub_lists_all_games()).await; }).await,
                         "test_detail_and_rules_for_every_game" => __xlate_catch_future(async { (self.test_detail_and_rules_for_every_game()).await; }).await,
@@ -6515,8 +6513,8 @@ impl GameHubTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         for g in (GAME_ORDER).iter().cloned() {
             let mut fields = crate::core::game::hub::cog::detail_embed(g.to_string()).fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*f).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
-            __xlate_assert_eq(__xlate_py_from_json(&((fields).get("人数の目安").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "人数の目安"))).clone())), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone())), __XlatePyVal::Str((g).to_string())), __XlatePyVal::Str(("players").to_string())), self.__base.long_message, None);
-            __xlate_assert_eq(__xlate_py_from_json(&((fields).get("所要時間").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "所要時間"))).clone())), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone())), __XlatePyVal::Str((g).to_string())), __XlatePyVal::Str(("duration").to_string())), self.__base.long_message, None);
+            __xlate_assert_eq(__xlate_py_from_json(&((fields).get(&serde_json::to_value(&("人数の目安")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "人数の目安"))).clone())), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone())), __XlatePyVal::Str((g).to_string())), __XlatePyVal::Str(("players").to_string())), self.__base.long_message, None);
+            __xlate_assert_eq(__xlate_py_from_json(&((fields).get(&serde_json::to_value(&("所要時間")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "所要時間"))).clone())), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::game::hub::game_guides::__global_GAME_GUIDES().lock().unwrap().clone())), __XlatePyVal::Str((g).to_string())), __XlatePyVal::Str(("duration").to_string())), self.__base.long_message, None);
         }
     }
     pub async fn test_detail_and_rules_for_every_game(&mut self) {
@@ -6594,7 +6592,7 @@ impl GameHubTest {
                 let (mut message, mut g) = (self.start_jinrou_for_end()).await;
                 let mut user = self.plain_member(50);
                 if kind.as_str() == "participant" {
-                    g.get("players").cloned().unwrap_or(serde_json::Value::Null).push(user.clone());
+                    { let __v = serde_json::to_value(&(user)).unwrap(); if let Some(__a) = (g.players).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
                 } else {
                     user.guild_permissions = __XlatePermissions::new(0i64).with_flags(vec![("manage_guild", true)]);
                 }

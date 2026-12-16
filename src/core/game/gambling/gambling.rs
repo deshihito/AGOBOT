@@ -2135,7 +2135,7 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
     }
     let mut bet = (__get(&raw, "bet")).clone();
     let mut creator = (__get(&raw, "creator")).clone();
-    if !(__truthy(&({ let __v = (((bet.is_boolean() || bet.is_i64() || bet.is_u64()))).clone(); if __v { { let __v = ({ let __v = &(bet); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0).clone(); if __v { creator } else { serde_json::to_value(&(__v)).unwrap() } } } else { serde_json::to_value(&(__v)).unwrap() } }))) {
+    if !((((bet.is_boolean() || bet.is_i64() || bet.is_u64())) && { let __v = &(bet); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0 && __truthy(&(creator)))) {
         return { None };
     }
     let mut challenger = (__get(&raw, "challenger")).clone();
@@ -2166,7 +2166,7 @@ pub fn _clean_state(raw: &Value) -> Value {
     let mut users = (__get(&raw, "users")).clone();
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
-            (state).get("users").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users"))).clone()[format!("{}", uid)] = serde_json::to_value(&(_clean_user(entry))).unwrap();
+            state["users"][(format!("{}", uid)).as_str()] = _clean_user(entry);
         }
     }
     let mut sessions = (__get(&raw, "sessions")).clone();
@@ -2174,7 +2174,7 @@ pub fn _clean_state(raw: &Value) -> Value {
         for (uid, entry) in sessions.as_object().unwrap().iter() {
             let mut cleaned = _clean_session(entry);
             if cleaned.is_some() {
-                (state).get("sessions").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sessions"))).clone()[format!("{}", uid)] = serde_json::to_value(&(cleaned.clone().unwrap())).unwrap();
+                state["sessions"][(format!("{}", uid)).as_str()] = cleaned.clone().unwrap();
             }
         }
     }
@@ -2183,7 +2183,7 @@ pub fn _clean_state(raw: &Value) -> Value {
         for (key, entry) in duels.as_object().unwrap().iter() {
             let mut cleaned = _clean_duel(entry);
             if cleaned.is_some() {
-                (state).get("duels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "duels"))).clone()[format!("{}", key)] = serde_json::to_value(&(cleaned.clone().unwrap())).unwrap();
+                state["duels"][(format!("{}", key)).as_str()] = cleaned.clone().unwrap();
             }
         }
     }

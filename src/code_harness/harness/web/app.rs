@@ -1136,7 +1136,7 @@ struct __XlateLockGuard { lock: std::sync::Arc<__XlateLock> }
 impl Drop for __XlateLockGuard { fn drop(&mut self) { self.lock.release(); } }
 struct __XlateRLockGuard { lock: std::sync::Arc<__XlateRLock> }
 impl Drop for __XlateRLockGuard { fn drop(&mut self) { self.lock.release(); } }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateTimedelta { pub total_us: i128 }
 impl __XlateTimedelta {
     pub fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
@@ -1187,7 +1187,7 @@ impl std::fmt::Display for __XlateTimedelta {
         }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDate { pub year: i64, pub month: i64, pub day: i64 }
 impl __XlateDate {
     pub fn new(year: i64, month: i64, day: i64) -> Self {
@@ -1237,7 +1237,7 @@ impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
 impl std::fmt::Display for __XlateDate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day) }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct __XlateTimezone { pub offset_min: i64 }
 impl __XlateTimezone {
     pub fn utc() -> Self { Self { offset_min: 0 } }
@@ -1249,7 +1249,7 @@ impl __XlateTimezone {
         Self { offset_min: mins }
     }
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 pub struct __XlateDatetime {
     pub date: __XlateDate,
     pub hour: i64,
@@ -2681,7 +2681,7 @@ pub fn project_repos(project: &Value) -> Vec<String> {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
                 let mut repos = serde_json::from_str::<serde_json::Value>(&raw).unwrap();
-                if __truthy(&({ let __v = ((repos.is_array())).clone(); if __v { repos.as_array().unwrap().clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+                if ((repos.is_array()) && !(repos.as_array().unwrap().clone()).is_empty()) {
                     return Some(repos.as_array().unwrap().clone().iter().map(|r| __str_of(&(*r))).collect::<Vec<_>>());
                 }
                 None
@@ -2979,7 +2979,7 @@ impl WebApp {
                 let mut d = (unit).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone();
                 let mut target = if ((git_units).len() as i64) == 1 { wt_root } else { wt_root.join(d.get("name").cloned().unwrap_or(serde_json::Value::Null)) };
                 let (_, mut st) = _git(d, vec!["status".to_string(), "--porcelain".to_string()], 300);
-                if !(!(__xlate_splitlines(&st).iter().filter(|ln| __truthy(&({ let __v = ((**ln).trim().to_string()).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(**ln).contains(".ago-harness"))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|ln| ((*ln)).clone()).collect::<Vec<_>>()).is_empty()) {
+                if !(!(__xlate_splitlines(&st).iter().filter(|ln| (!((**ln).trim().to_string()).is_empty() && !(**ln).contains(".ago-harness"))).map(|ln| ((*ln)).clone()).collect::<Vec<_>>()).is_empty()) {
                     for cand in { let __t = (("main".to_string(), "master".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
                         let (mut code, _) = _git(d, vec!["checkout".to_string(), "-q".to_string(), cand], 300);
                         if code == 0 {
@@ -3003,8 +3003,8 @@ impl WebApp {
             for unit in units {
                 let mut d = (unit).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone();
                 let (mut code, mut status_out) = _git(d, vec!["status".to_string(), "--porcelain".to_string()], 300);
-                let mut dirty = __xlate_splitlines(&status_out).iter().filter(|ln| __truthy(&({ let __v = ((**ln).trim().to_string()).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(**ln).contains(".ago-harness"))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|ln| ((*ln)).clone()).collect::<Vec<_>>();
-                if __truthy(&({ let __v = (code == 0).clone(); if __v { serde_json::to_value(&(dirty)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+                let mut dirty = __xlate_splitlines(&status_out).iter().filter(|ln| (!((**ln).trim().to_string()).is_empty() && !(**ln).contains(".ago-harness"))).map(|ln| ((*ln)).clone()).collect::<Vec<_>>();
+                if (code == 0 && !(dirty).is_empty()) {
                     self.store.update_job(__str_of(&((job).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())), HashMap::from([("status".to_string(), serde_json::Value::String(("failed").to_string())), ("error".to_string(), serde_json::to_value(&(format!("workspace has unshipped changes in {}; ship or discard the previous run first", __str_of(&d.get("name").cloned().unwrap_or(serde_json::Value::Null))))).unwrap())]));
                     return;
                 }
@@ -3191,7 +3191,7 @@ impl WebApp {
     }
     pub fn _unit_changes(&mut self, d: &PathBuf) -> Vec<String> {
         let (_, mut status_out) = _git(d, vec!["status".to_string(), "--porcelain".to_string()], 300);
-        __xlate_splitlines(&status_out).iter().filter(|ln| __truthy(&({ let __v = ((**ln).trim().to_string()).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(**ln).contains(".ago-harness"))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } }))).map(|ln| __xlate_slice_str(&(*ln), Some(3 as i64), None, None).trim().to_string()).collect::<Vec<_>>()
+        __xlate_splitlines(&status_out).iter().filter(|ln| (!((**ln).trim().to_string()).is_empty() && !(**ln).contains(".ago-harness"))).map(|ln| __xlate_slice_str(&(*ln), Some(3 as i64), None, None).trim().to_string()).collect::<Vec<_>>()
     }
     pub fn _guard_push(&mut self, d: &PathBuf, changed: Vec<String>) {
         for path in changed {
@@ -3242,7 +3242,7 @@ impl WebApp {
         let (mut code, mut pr) = _http_json(format!("https://api.github.com/repos/{}/pulls", __str_of(&full)), "POST".to_string(), Some(token), Some(serde_json::Value::Object(vec![(("title").to_string(), serde_json::to_value(&(__xlate_slice_str(&title, None, Some(70 as i64), None))).unwrap()), (("head").to_string(), serde_json::to_value(&(branch)).unwrap()), (("base").to_string(), serde_json::to_value(&(base)).unwrap()), (("body").to_string(), serde_json::to_value(&(format!("{}{}", __xlate_slice_str(&body, None, Some(3000 as i64), None), "\n\n— AGO CODE HARNESS"))).unwrap())].into_iter().collect())), { None }, "application/json".to_string());
         if code == 422 {
             let (_, mut prs) = _http_json(format!("https://api.github.com/repos/{}/pulls?head={}", __str_of(&full), urllib.parse.quote(format!("{}{}", __str_of(&__xlate_value_binop("+", &(conn).get("github_login").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "github_login"))).clone(), &serde_json::to_value(&(":")).unwrap())), branch))), "GET".to_string(), Some(token), { None }, { None }, "application/json".to_string());
-            if __truthy(&({ let __v = ((prs.is_array())).clone(); if __v { prs.as_array().unwrap().clone() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            if ((prs.is_array()) && !(prs.as_array().unwrap().clone()).is_empty()) {
                 pr = __xlate_index(&(prs.as_array().unwrap().clone()), 0 as i64);
                 code = 200;
             }
@@ -3327,7 +3327,7 @@ impl WebApp {
                         pr_urls.push(self._create_pr(__str_of(&(token)), &(conn.clone().unwrap()), &(unit), __str_of(&(branch)), __str_of(&{ let __v = (__get(&payload, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { ((job).as_ref().expect("NoneType is not subscriptable")).get("task").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "task"))).clone() } }), __str_of(&{ let __v = (__get(&payload, "body")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (match &(job) { Some(__xlate_dict) => __get(&__xlate_dict, "final_text"), None => __xlate_raise("AttributeError", "'NoneType' object has no attribute 'get'".to_string()) }).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } } } })));
                     }
                 }
-                if __truthy(&({ let __v = (make_pr).clone(); if __v { serde_json::to_value(&(pr_urls)).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+                if (make_pr && !(pr_urls).is_empty()) {
                     self.store.update_job(__str_of(&(((job).as_ref().expect("NoneType is not subscriptable")).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())), HashMap::from([("pr_url".to_string(), serde_json::to_value(&(__xlate_index(&(pr_urls), 0 as i64))).unwrap()), ("pr_urls".to_string(), serde_json::to_value(&(serde_json::to_string(&pr_urls).unwrap())).unwrap())]));
                 }
                 return Some((200, serde_json::Value::Object(vec![(("ok").to_string(), serde_json::to_value(&(true)).unwrap()), (("branch").to_string(), (branch).clone()), (("pushed").to_string(), serde_json::to_value(&(pushed)).unwrap()), (("pr_urls").to_string(), serde_json::to_value(&(pr_urls)).unwrap())].into_iter().collect())));

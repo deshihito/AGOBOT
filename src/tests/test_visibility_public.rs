@@ -7445,7 +7445,6 @@ impl GeneralRankingVisibilityTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "followup_kwargs" => __xlate_catch(|| { self.followup_kwargs(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_exp_ranking_dispatch_posts_publicly" => __xlate_catch(|| { __xlate_block_on(async { (self.test_exp_ranking_dispatch_posts_publicly()).await; }); }),
                         "test_exp_status_dispatch_is_public" => __xlate_catch(|| { __xlate_block_on(async { (self.test_exp_status_dispatch_is_public()).await; }); }),
                         _ => Ok(()),
@@ -7465,7 +7464,6 @@ impl GeneralRankingVisibilityTest {
             match __cleanup {
                 __XlateCleanup::Named(__name) => {
                     let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "followup_kwargs" => __xlate_catch(|| { self.followup_kwargs(todo!("UNIMPLEMENTED: cleanup method argument")); }),
                         "test_exp_ranking_dispatch_posts_publicly" => __xlate_catch_future(async { (self.test_exp_ranking_dispatch_posts_publicly()).await; }).await,
                         "test_exp_status_dispatch_is_public" => __xlate_catch_future(async { (self.test_exp_status_dispatch_is_public()).await; }).await,
                         _ => Ok(()),

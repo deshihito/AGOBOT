@@ -2114,11 +2114,11 @@ impl CipherGame {
             let mut opp = 1 - team;
             let mut intercepted = (self.round_index > 0 && __xlate_value_compare("==", &(__get(&self.intercepts, &(opp).to_string())).clone(), &((self.codes).as_ref().expect("NoneType is not subscriptable")).get(((team)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()));
             if intercepted {
-                __xlate_index(&(self.intercept_tokens), opp as i64) += 1;
+                { let __v = 1; let __i: i64 = (opp) as i64; let __vec = &mut self.intercept_tokens; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
             }
             let mut decoded = __xlate_value_compare("==", &(__get(&self.decodes, &(team).to_string())).clone(), &((self.codes).as_ref().expect("NoneType is not subscriptable")).get(((team)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone());
             if !(decoded) {
-                __xlate_index(&(self.miscom_tokens), team as i64) += 1;
+                { let __v = 1; let __i: i64 = (team) as i64; let __vec = &mut self.miscom_tokens; let __idx = if __i < 0 { (__vec.len() as i64 + __i) as usize } else { __i as usize }; __vec[__idx] += __v; }
             }
             (self.history).get(&team).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", team))).clone().push(serde_json::Value::Object(vec![(("code").to_string(), (((self.codes).as_ref().expect("NoneType is not subscriptable")).get(((team)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).clone()), (("hints").to_string(), serde_json::to_value(&(self.hints.get(&team).cloned().unwrap_or(vec![]).iter().cloned().collect::<Vec<_>>())).unwrap()), (("intercepted").to_string(), serde_json::to_value(&(intercepted)).unwrap()), (("decoded").to_string(), serde_json::to_value(&(decoded)).unwrap())].into_iter().collect()));
             events[(team) as usize] = serde_json::to_value(&(serde_json::Value::Object(vec![(("intercepted").to_string(), serde_json::to_value(&(intercepted)).unwrap()), (("decoded").to_string(), serde_json::to_value(&(decoded)).unwrap())].into_iter().collect()))).unwrap();
