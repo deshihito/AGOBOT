@@ -5436,7 +5436,7 @@ impl NGWordTest {
     }
     pub async fn test_not_enough_players_cleans_state(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ngword_flow.py:42:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("人数不足").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.cog.games)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
     pub async fn test_duplicate_recruit_refused(&mut self) {
@@ -5448,7 +5448,7 @@ impl NGWordTest {
         let mut last = __xlate_index(&(self.channel.sent), -1 as i64).text();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List(((crate::core::game::hub::party_ranking::shared().top(self.guild.id, "ngword".to_string(), 10)).await).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((1)) as i128)])]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(((crate::core::game::hub::party_ranking::shared().top(self.guild.id, "ngword".to_string(), 10)).await).iter().map(|__pyv_8| __xlate_py_from_json((__pyv_8))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((1)) as i128)])]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.cog.games)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
     pub async fn test_non_player_and_idle_channel_ignored(&mut self) {

@@ -7106,7 +7106,7 @@ impl KoikoiImageIntegrationTest {
     }
     pub fn test_public_rows_grouped_by_kind(&mut self) {
         let mut r#match = KoikoiMatch::new(serde_json::Value::Array(vec![serde_json::to_value(&(111)).unwrap(), serde_json::to_value(&(222)).unwrap()]), __XlateRandom::new_seeded(3));
-        r#match.captured.as_mut().unwrap()[111] = serde_json::to_value(&(vec![0, 4, 1, 22, 2])).unwrap();
+        r#match.captured.as_mut().unwrap()[(111) as usize] = serde_json::to_value(&(vec![0, 4, 1, 22, 2])).unwrap();
         let mut rows = dict(crate::core::game::koikoi::cog::public_board_rows(r#match, &(serde_json::to_value(&(_members())).unwrap())));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

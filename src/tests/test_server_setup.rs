@@ -8884,7 +8884,7 @@ pub struct FakeChannel {
     pub mention: String,
     pub send: __XlateMock,
     pub hooks: Vec<Value>,
-    pub created: Vec<Value>,
+    pub created: Vec<FakeWebhook>,
 }
 impl FakeChannel {
     pub fn __xlate_placeholder() -> Self { Self { mention: String::new(), send: __XlateMock::new("Mock"), hooks: Vec::new(), created: Vec::new() } }
@@ -8897,7 +8897,7 @@ impl FakeChannel {
         __this.mention = format!("<#{}>", __str_of(&channel_id));
         __this.send = __XlateMock::new("AsyncMock");
         __this.hooks = Vec::<serde_json::Value>::new();
-        __this.created = Vec::<serde_json::Value>::new();
+        __this.created = Vec::<FakeWebhook>::new();
         __this
     }
     pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
@@ -9471,9 +9471,9 @@ impl AuthTest {
     pub async fn test_creates_own_webhook_when_only_foreign_exist(&mut self) {
         self.guild.intro.hooks = { let __src: Vec<FakeWebhook> = (vec![FakeWebhook::new(serde_json::to_value(&(555)).unwrap(), "hook".to_string(), "t".to_string())]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         (self.modal(501, 602).on_submit(fake_interaction(self.guild, 42, Vec::new()))).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.guild.intro.created).iter().map(|__pyv_31| __xlate_py_from_json((__pyv_31))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_from_json(&(__xlate_index(&(self.guild.intro.created), 0 as i64).get("name").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str((crate::core::support::auth::cog::WEBHOOK_NAME).to_string()), self.__base.long_message, None);
-        __xlate_index(&(self.guild.intro.created), 0 as i64).get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
+        __xlate_assert_eq(__XlatePyVal::Int(((((self.guild.intro.created).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        (__xlate_index(&(self.guild.intro.created), 0 as i64).send).assert_awaited_once();
     }
     pub async fn test_add_roles_failure_tells_reason_and_skips_intro(&mut self) {
         let mut own = FakeWebhook::new(serde_json::to_value(&(1)).unwrap(), "hook".to_string(), "t".to_string());

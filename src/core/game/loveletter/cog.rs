@@ -866,16 +866,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
@@ -2271,8 +2261,8 @@ pub const MAX_PLAYERS: i64 = 4;
 
 pub fn public_state_text(game: crate::core::game::loveletter::loveletter::LoveLetterGame, members: &Value) -> String {
     let mut lines = vec![format!("ラウンド {}／山札の残り: {}枚", game.round_no, ((game.deck).len() as i64))];
-    if (game.removed).as_ref().is_some_and(|__x| __truthy(__x)) {
-        lines.push(format!("{}{}", "公開除外: ", (game.removed.into_iter().map(|r| card_name(r))).collect::<Vec<_>>().join("、")));
+    if !(game.removed).is_empty() {
+        lines.push(format!("{}{}", "公開除外: ", (game.removed.iter().cloned().map(|r| card_name((r).as_i64().unwrap()))).collect::<Vec<_>>().join("、")));
     }
     for pid in game.players.into_iter() {
         let mut status: Vec<String> = Vec::new();

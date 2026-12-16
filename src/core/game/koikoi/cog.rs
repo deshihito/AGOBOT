@@ -2816,7 +2816,7 @@ impl Koikoi {
                 pub const mention: &'static str = "CPU";
                 pub const display_name: &'static str = "CPU";
             }
-            members[CPU_ID] = serde_json::to_value(&(_Cpu())).unwrap();
+            members[(CPU_ID) as usize] = serde_json::to_value(&(_Cpu())).unwrap();
         }
         members
     }

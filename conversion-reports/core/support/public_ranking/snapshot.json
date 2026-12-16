@@ -3,21 +3,9 @@
   "from": "python",
   "to": "rust",
   "total": 728,
-  "full": 673,
-  "partial": 31,
+  "full": 674,
+  "partial": 32,
   "unsupported": [
-    {
-      "src": "core/support/public_ranking/snapshot.py:209:17",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `now` has no rule"
-    },
-    {
-      "src": "core/support/public_ranking/snapshot.py:260:22",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `isoformat` has no rule"
-    },
     {
       "src": "core/support/public_ranking/snapshot.py:275:4",
       "node": "Import",
@@ -223,6 +211,12 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/support/public_ranking/snapshot.py:209:17",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
     },
     {
       "src": "core/support/public_ranking/snapshot.py:212:4",

@@ -1538,8 +1538,8 @@ impl SettingsMixin {
         // UNIMPLEMENTED: function `fmt` has unannotated parameter(s): by_type, event_type (core/game/rta/settings.py:179:8)
         let mut label = if slowest { "最遅記録" } else { "自己ベスト" };
         let mut lines = vec![format!("{} の**{}**", __str_of(&user_name), label)];
-        let mut shown = RTA_SERVICE_TYPES.into_iter().filter(|t| (local_by_type.contains_key(&t) || global_by_type.contains_key(&t))).map(|t| t).collect::<Vec<_>>();
-        if !(shown) {
+        let mut shown = crate::core::game::rta::common::__data_RTA_SERVICE_TYPES().iter().filter(|t| (__xlate_value_compare("in", &(**t), &serde_json::to_value(&(local_by_type)).unwrap()) || __xlate_value_compare("in", &(**t), &serde_json::to_value(&(global_by_type)).unwrap()))).map(|t| ((*t)).clone()).collect::<Vec<_>>();
+        if !(!(shown).is_empty()) {
             lines.push("まだ記録がありません。".to_string());
         }
         for event_type in shown {

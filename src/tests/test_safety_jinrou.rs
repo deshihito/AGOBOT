@@ -8812,19 +8812,19 @@ impl RecruitCapTest {
         let mut game = self.make_game(24);
         let mut view = RecruitView::new(game, (), "");
         let mut newcomer = FakeMember::new(serde_json::to_value(&(25)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
-        let mut inter = FakeInteraction::new(newcomer, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(newcomer, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(view, "join", inter)).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((game.players).iter().map(|__pyv_27| __xlate_py_from_json((__pyv_27))).collect())]), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Int(((25)) as i128), __XlatePyVal::List((game.players.iter().map(|p| ((*p).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_29| __xlate_py_from_json((__pyv_29))).collect()), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("定員").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_32| __XlatePyVal::Str((__pyv_32).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_24th_join_is_accepted(&mut self) {
         let mut game = self.make_game(23);
         let mut view = RecruitView::new(game, (), "");
         let mut newcomer = FakeMember::new(serde_json::to_value(&(24)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
-        let mut inter = FakeInteraction::new(newcomer, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(newcomer, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (press(view, "join", inter)).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((game.players).iter().map(|__pyv_32| __xlate_py_from_json((__pyv_32))).collect())]), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((game.players).iter().map(|__pyv_35| __xlate_py_from_json((__pyv_35))).collect())]), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
     }
 }
 
@@ -8905,7 +8905,7 @@ impl SetupRolesTest {
         let mut view = SetupView::new(self.game, (), self.channel);
         let mut inter = __XlateNamespace::new(vec![("data".to_string(), serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("ヤンデレ").to_string())]))).unwrap())].into_iter().collect())), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (view._exc_callback_b(inter)).await;
-        __xlate_assert_in(__XlatePyVal::Str(("ヤンデレ").to_string()), __XlatePyVal::List((self.game.excluded_roles).iter().map(|__pyv_34| __xlate_py_from_json((__pyv_34))).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ヤンデレ").to_string()), __XlatePyVal::List((self.game.excluded_roles).iter().map(|__pyv_37| __xlate_py_from_json((__pyv_37))).collect()), self.__base.long_message, None);
     }
     pub fn test_adv_roles_include_netmin_and_fit_select(&mut self) {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -8991,7 +8991,7 @@ impl NightActionGuardTest {
     }
     pub fn make_game(&mut self) -> crate::core::game::jinrou::game::JinrouGame {
         let mut game = JinrouGame::new();
-        game.game_channel = Some(serde_json::to_value(&(self.channel)).unwrap());
+        game.game_channel = self.channel;
         game.players = self.players.iter().cloned().collect::<Vec<_>>();
         game.alive_players = __xlate_slice_vec(&self.players, None, Some(4 as i64), None).iter().cloned().collect::<Vec<_>>();
         game.roles = serde_json::to_value(&(HashMap::from([(1, ("占い師").to_string()), (2, ("人狼").to_string()), (3, ("騎士").to_string()), (4, ("一般通過あごむに").to_string()), (5, ("占い師").to_string())]))).unwrap();
@@ -9006,7 +9006,7 @@ impl NightActionGuardTest {
         ActionSelectView::new(game, opts, "占い師", actor_id, "対象を選択してください：")
     }
     pub async fn act(&mut self, game: crate::core::game::jinrou::game::JinrouGame, view: crate::core::game::jinrou::views::ActionSelectView, user: crate::tests::game_fakes::FakeMember, target: String) -> crate::tests::game_fakes::FakeInteraction {
-        let mut inter = FakeInteraction::new(user, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(user, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (choose(view.select, target, inter)).await;
         inter
     }
@@ -9015,21 +9015,21 @@ impl NightActionGuardTest {
         let mut view = self.make_view(game, 1);
         let mut inter = (self.act(game, view, __xlate_index(&(self.players), 0 as i64), "2".to_string())).await;
         __xlate_assert_eq(__xlate_py_method(__xlate_py_from_json(&(game.night_actions)), "get", vec![__XlatePyVal::Int(((1)) as i128)]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("占い結果").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_40| __XlatePyVal::Str((__pyv_40).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_dead_player_is_rejected(&mut self) {
         let mut game = self.make_game();
         let mut view = self.make_view(game, 5);
         let mut inter = (self.act(game, view, __xlate_index(&(self.players), 4 as i64), "2".to_string())).await;
         __xlate_assert_not_in(__XlatePyVal::Int(((5)) as i128), __xlate_py_from_json(&(game.night_actions)), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("占い結果").to_string()), __XlatePyVal::Str((inter.texts().join(" ")).to_string()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("占い結果").to_string()), __xlate_py_method(__XlatePyVal::Str((" ").to_string()), "join", vec![__XlatePyVal::List((inter.texts()).iter().map(|__pyv_43| __XlatePyVal::Str((__pyv_43).to_string())).collect())]), self.__base.long_message, None);
     }
     pub async fn test_wrong_role_is_rejected_and_no_divine_leak(&mut self) {
         let mut game = self.make_game();
         let mut view = self.make_view(game, 2);
         let mut inter = (self.act(game, view, __xlate_index(&(self.players), 1 as i64), "3".to_string())).await;
         __xlate_assert_not_in(__XlatePyVal::Int(((2)) as i128), __xlate_py_from_json(&(game.night_actions)), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("占い結果").to_string()), __XlatePyVal::Str((inter.texts().join(" ")).to_string()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("占い結果").to_string()), __xlate_py_method(__XlatePyVal::Str((" ").to_string()), "join", vec![__XlatePyVal::List((inter.texts()).iter().map(|__pyv_46| __XlatePyVal::Str((__pyv_46).to_string())).collect())]), self.__base.long_message, None);
     }
     pub async fn test_other_users_view_is_rejected(&mut self) {
         let mut game = self.make_game();
@@ -9096,10 +9096,10 @@ impl AssignRolesSystemRandomTest {
         game.players = self.players.iter().cloned().collect::<Vec<_>>();
         game.game_mode = "プロ".to_string();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_safety_jinrou.py:322:8)
-        __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(game.roles))), __XlatePyVal::Set((self.players.iter().map(|p| ((*p).id).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_37| match (__pyv_37) { Some(__pyv_38) => __xlate_py_from_json((__pyv_38)), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(game.roles))), __XlatePyVal::Set((self.players.iter().map(|p| ((*p).id).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_49| match (__pyv_49) { Some(__pyv_50) => __xlate_py_from_json((__pyv_50)), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_builtin("all", vec![__xlate_py_method(__xlate_py_from_json(&(game.roles)), "values", vec![])]), self.__base.long_message, None);
         let mut wolves = game.roles.as_object().unwrap().values().filter(|r| __xlate_value_compare("in", &((**r)).clone(), &serde_json::to_value(&(("人狼".to_string(), "デカ狼".to_string()))).unwrap())).map(|r| ((*r)).clone()).collect::<Vec<_>>();
-        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((wolves).iter().map(|__pyv_41| __xlate_py_from_json((__pyv_41))).collect())]), __XlatePyVal::Int(((1)) as i128), "greater_equal", self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((wolves).iter().map(|__pyv_53| __xlate_py_from_json((__pyv_53))).collect())]), __XlatePyVal::Int(((1)) as i128), "greater_equal", self.__base.long_message, None);
     }
 }
 

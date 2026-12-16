@@ -2,22 +2,10 @@
   "source": "core/support/bot_status/snapshot.py",
   "from": "python",
   "to": "rust",
-  "total": 434,
-  "full": 393,
-  "partial": 27,
+  "total": 439,
+  "full": 404,
+  "partial": 29,
   "unsupported": [
-    {
-      "src": "core/support/bot_status/snapshot.py:58:17",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `now` has no rule"
-    },
-    {
-      "src": "core/support/bot_status/snapshot.py:60:22",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `isoformat` has no rule"
-    },
     {
       "src": "core/support/bot_status/snapshot.py:78:8",
       "node": "Import",
@@ -47,42 +35,6 @@
       "node": "Call",
       "rule": null,
       "reason": "module function `resource.getrusage` has no rule"
-    },
-    {
-      "src": "core/support/bot_status/snapshot.py:160:17",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `now` has no rule"
-    },
-    {
-      "src": "core/support/bot_status/snapshot.py:161:12",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `astimezone` has no rule"
-    },
-    {
-      "src": "core/support/bot_status/snapshot.py:161:12",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `date` has no rule"
-    },
-    {
-      "src": "core/support/bot_status/snapshot.py:166:10",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `isoformat` has no rule"
-    },
-    {
-      "src": "core/support/bot_status/snapshot.py:172:14",
-      "node": "BinOp",
-      "rule": "py-stdlib-datetime",
-      "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
-    },
-    {
-      "src": "core/support/bot_status/snapshot.py:172:13",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `isoformat` has no rule"
     },
     {
       "src": "core/support/bot_status/snapshot.py:205:18",
@@ -129,6 +81,12 @@
       "reason": "module-level data `SAMPLES_PER_DAY` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
     },
     {
+      "src": "core/support/bot_status/snapshot.py:58:17",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
+    },
+    {
       "src": "core/support/bot_status/snapshot.py:106:4",
       "node": "For",
       "rule": "py-for-iter",
@@ -151,6 +109,12 @@
       "node": "DictLit",
       "rule": "py-dict",
       "reason": "dict literal lowered to HashMap"
+    },
+    {
+      "src": "core/support/bot_status/snapshot.py:160:17",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
     },
     {
       "src": "core/support/bot_status/snapshot.py:162:38",

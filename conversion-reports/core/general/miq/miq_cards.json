@@ -2,8 +2,8 @@
   "source": "core/general/miq/miq_cards.py",
   "from": "python",
   "to": "rust",
-  "total": 2562,
-  "full": 2403,
+  "total": 2627,
+  "full": 2469,
   "partial": 20,
   "unsupported": [
     {
@@ -25,10 +25,10 @@
       "reason": "return type of `_miq_pick_card_rarity` cannot be determined uniquely from its return statements"
     },
     {
-      "src": "core/general/miq/miq_cards.py:59:8",
+      "src": "core/general/miq/miq_cards.py:59:41",
       "node": "Call",
-      "rule": "py-pil",
-      "reason": "PIL ImageDraw.line is unsupported (fill shape not proven)"
+      "rule": null,
+      "reason": "unknown function `_miq_mix` (no rule; not defined in this module)"
     },
     {
       "src": "core/general/miq/miq_cards.py:66:8",
@@ -55,10 +55,10 @@
       "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
     },
     {
-      "src": "core/general/miq/miq_cards.py:79:8",
+      "src": "core/general/miq/miq_cards.py:79:45",
       "node": "Call",
-      "rule": "py-pil",
-      "reason": "PIL ImageDraw.line is unsupported (fill shape not proven)"
+      "rule": null,
+      "reason": "unknown function `_miq_mix` (no rule; not defined in this module)"
     },
     {
       "src": "core/general/miq/miq_cards.py:81:4",
@@ -205,10 +205,10 @@
       "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
     },
     {
-      "src": "core/general/miq/miq_cards.py:166:8",
+      "src": "core/general/miq/miq_cards.py:166:41",
       "node": "Call",
-      "rule": "py-pil",
-      "reason": "PIL ImageDraw.line is unsupported (fill shape not proven)"
+      "rule": null,
+      "reason": "unknown function `_miq_mix` (no rule; not defined in this module)"
     },
     {
       "src": "core/general/miq/miq_cards.py:172:4",
@@ -443,12 +443,6 @@
       "node": "Call",
       "rule": null,
       "reason": "unknown function `_miq_mix` (no rule; not defined in this module)"
-    },
-    {
-      "src": "core/general/miq/miq_cards.py:309:8",
-      "node": "Call",
-      "rule": "py-pil",
-      "reason": "PIL ImageDraw.line is unsupported (fill shape not proven)"
     },
     {
       "src": "core/general/miq/miq_cards.py:314:12",

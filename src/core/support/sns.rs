@@ -4405,7 +4405,7 @@ impl SnsFetcher {
         headers
     }
     pub async fn _github_json(&self, path: String, params: &Value) -> Value {
-        let (mut status, mut body) = (self._get(format!("https://api.github.com{}", path), params, &(self._github_headers()))).await;
+        let (mut status, mut body) = (self._get(format!("https://api.github.com{}", path), params, &((self._github_headers()).clone()))).await;
         if status == 404 {
             __xlate_raise("SnsError|Exception|Exception", format!("{}", "リポジトリが見つかりませんでした。"));
         }

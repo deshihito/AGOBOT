@@ -2,15 +2,15 @@
   "source": "core/game/bingo/bingo.py",
   "from": "python",
   "to": "rust",
-  "total": 210,
-  "full": 200,
-  "partial": 8,
+  "total": 247,
+  "full": 233,
+  "partial": 12,
   "unsupported": [
     {
-      "src": "core/game/bingo/bingo.py:22:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `generate` cannot be determined uniquely from its return statements"
+      "src": "core/game/bingo/bingo.py:29:8",
+      "node": "Assign",
+      "rule": "py-assign-target",
+      "reason": "assignment target is unsupported"
     },
     {
       "src": "core/game/bingo/bingo.py:65:0",
@@ -34,6 +34,30 @@
     },
     {
       "src": "core/game/bingo/bingo.py:18:22",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:22:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `generate` inferred as `BingoCard`"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:24:8",
+      "node": "For",
+      "rule": "py-for-iter",
+      "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:28:15",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/bingo/bingo.py:28:16",
       "node": "ListComp",
       "rule": "py-listcomp",
       "reason": "list comprehension lowered to iterator chain"

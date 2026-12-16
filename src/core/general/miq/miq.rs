@@ -3162,7 +3162,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
     _miq_draw_centered(layer, d, cx, y, format!("- {}", shown_name), name_size, fg4, nsw, font_path);
     y += name_lh;
     if !(shown_user).is_empty() {
-        _miq_draw_centered(layer, d, cx, y, format!("@{}", shown_user), 22, sub.into_iter().collect::<Vec<_>>() + (255,), 0, font_path);
+        _miq_draw_centered(layer, d, cx, y, format!("@{}", shown_user), 22, sub.iter().cloned().collect::<Vec<_>>() + (255,), 0, font_path);
     }
     if !(watermark).is_empty() {
         let mut wm = _levelup_safe_name(watermark, _miq_can_cjk);

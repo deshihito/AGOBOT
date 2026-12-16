@@ -2,8 +2,8 @@
   "source": "tests/test_uno_flow.py",
   "from": "python",
   "to": "rust",
-  "total": 896,
-  "full": 838,
+  "total": 908,
+  "full": 853,
   "partial": 22,
   "unsupported": [
     {
@@ -109,19 +109,7 @@
       "reason": "method `on_timeout` has no rule"
     },
     {
-      "src": "tests/test_uno_flow.py:116:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
       "src": "tests/test_uno_flow.py:123:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_uno_flow.py:127:8",
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"
@@ -215,12 +203,6 @@
       "node": "Call",
       "rule": null,
       "reason": "unknown function `choose` (no rule; not defined in this module)"
-    },
-    {
-      "src": "tests/test_uno_flow.py:189:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

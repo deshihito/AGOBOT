@@ -2,8 +2,8 @@
   "source": "core/game/rta/settings.py",
   "from": "python",
   "to": "rust",
-  "total": 257,
-  "full": 201,
+  "total": 256,
+  "full": 200,
   "partial": 21,
   "unsupported": [
     {

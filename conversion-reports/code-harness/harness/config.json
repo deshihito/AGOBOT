@@ -15,8 +15,8 @@
     {
       "src": "code-harness/harness/config.py:70:14",
       "node": "Call",
-      "rule": null,
-      "reason": "unknown function `cls` (no rule; not defined in this module)"
+      "rule": "py-call-default",
+      "reason": "default argument requires non-literal expression or unsupported parameter signature"
     },
     {
       "src": "code-harness/harness/config.py:95:32",

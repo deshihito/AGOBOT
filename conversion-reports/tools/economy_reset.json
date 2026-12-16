@@ -4,7 +4,7 @@
   "to": "rust",
   "total": 712,
   "full": 647,
-  "partial": 49,
+  "partial": 50,
   "unsupported": [
     {
       "src": "tools/economy_reset.py:33:0",
@@ -89,12 +89,6 @@
       "node": "MethodCall",
       "rule": null,
       "reason": "method `home` has no rule"
-    },
-    {
-      "src": "tools/economy_reset.py:302:36",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `today` has no rule"
     },
     {
       "src": "tools/economy_reset.py:302:36",
@@ -241,6 +235,12 @@
       "node": "MethodCall",
       "rule": "py-stdlib-datetime",
       "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+    },
+    {
+      "src": "tools/economy_reset.py:302:36",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "date.today() modelled via system UTC clock"
     },
     {
       "src": "tools/economy_reset.py:306:15",

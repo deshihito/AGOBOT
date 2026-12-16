@@ -961,6 +961,23 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
+    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
+    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
+    let mut __out = Vec::new();
+    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
+}
+fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -1825,7 +1842,17 @@ impl BingoCard {
         self.marked[2 as usize][2 as usize] = true;
         __this
     }
-    // UNIMPLEMENTED: return type of `generate` cannot be determined uniquely from its return statements (core/game/bingo/bingo.py:22:4)
+    pub fn generate(rng: __XlateRandom) -> BingoCard {
+        let mut columns = vec![];
+        for (lo, hi) in COLUMN_RANGES.iter().copied() {
+            let mut nums = (lo..hi + 1).collect::<Vec<i64>>().iter().cloned().collect::<Vec<_>>();
+            rng.shuffle(&mut nums);
+            columns.push(__xlate_slice_vec(&nums, None, Some(SIZE as i64), None));
+        }
+        let mut grid = (0..SIZE).collect::<Vec<i64>>().iter().map(|r| (0..SIZE).collect::<Vec<i64>>().iter().map(|c| __xlate_index(&(columns), (*c) as i64)[((*r)) as usize]).collect::<Vec<_>>()).collect::<Vec<_>>();
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/bingo/bingo.py:29:8)
+        BingoCard::new(grid)
+    }
     pub fn mark(&mut self, number: i64) -> bool {
         for r in 0..SIZE {
             for c in 0..SIZE {

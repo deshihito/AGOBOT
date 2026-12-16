@@ -2,8 +2,8 @@
   "source": "core/general/miq/miq_line.py",
   "from": "python",
   "to": "rust",
-  "total": 1515,
-  "full": 1346,
+  "total": 1532,
+  "full": 1363,
   "partial": 84,
   "unsupported": [
     {
@@ -85,10 +85,10 @@
       "reason": "function `render_miq_line_png` has unannotated parameter(s): entries"
     },
     {
-      "src": "core/general/miq/miq_line.py:577:8",
+      "src": "core/general/miq/miq_line.py:577:31",
       "node": "Call",
-      "rule": "py-pil",
-      "reason": "PIL Image.putpixel is unsupported (color shape not proven)"
+      "rule": null,
+      "reason": "unknown function `_miq_mix` (no rule; not defined in this module)"
     },
     {
       "src": "core/general/miq/miq_line.py:578:10",

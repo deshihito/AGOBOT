@@ -5775,7 +5775,7 @@ impl BoardTest {
     pub fn test_first_open_is_always_safe_and_places_mines(&mut self) {
         for seed in 0..30 {
             let mut board = MinesweeperBoard::new("hard".to_string(), __XlateRandom::new_seeded(seed));
-            board.open((0, 0));
+            board.open(Some(serde_json::to_value(&((0, 0))).unwrap()));
             { let __v = { let _ = (board.exploded); __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
             __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::Set((board.mines).iter().map(|__pyv_2| __xlate_py_from_json((__pyv_2))).collect())]), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
             __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((0)) as i128), __XlatePyVal::Int(((0)) as i128)]), __XlatePyVal::Set((board.mines).iter().map(|__pyv_4| __xlate_py_from_json((__pyv_4))).collect()), self.__base.long_message, None);
@@ -5783,33 +5783,33 @@ impl BoardTest {
     }
     pub fn test_open_number_cell_does_not_flood_wrongly(&mut self) {
         let mut board = self.make("normal".to_string());
-        board.open((2, 2));
+        board.open(Some(serde_json::to_value(&((2, 2))).unwrap()));
         __xlate_assert_true(__XlatePyVal::Set((board.opened).iter().map(|__pyv_6| __xlate_py_from_json((__pyv_6))).collect()), self.__base.long_message, None);
     }
     pub fn test_flag_toggle(&mut self) {
         let mut board = self.make("normal".to_string());
-        board.open((0, 0));
-        let mut cell = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        __xlate_assert_true(__XlatePyVal::Bool((board.toggle_flag(cell))), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::Set((board.open(cell)).iter().map(|__pyv_8| __xlate_py_from_json((__pyv_8))).collect()), __XlatePyVal::Set(vec![]), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool((board.toggle_flag(cell))), self.__base.long_message, None);
+        board.open(Some(serde_json::to_value(&((0, 0))).unwrap()));
+        let mut cell = { let mut __next = None; '__xlate_gen_7: { for r in (0..ROWS).collect::<Vec<i64>>().iter() { for c in (0..COLS).collect::<Vec<i64>>().iter() { if !board.opened.contains(&((*r), (*c))) { __next = Some(((*r), (*c))); break '__xlate_gen_7; }}} } __next }.unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        __xlate_assert_true(__XlatePyVal::Bool((board.toggle_flag(Some({ let __t = (cell); (Some(__t.0), Some(__t.1)) })))), self.__base.long_message, None);
+        __xlate_assert_in({ let __pyt_9 = (cell).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_9.0)) as i128), __XlatePyVal::Int((*(&__pyt_9.1)) as i128)]) }, __XlatePyVal::Set((board.flags).iter().map(|__pyv_11| __xlate_py_from_json((__pyv_11))).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Set((board.open(Some(serde_json::to_value(&(cell)).unwrap()))).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), __XlatePyVal::Set(vec![]), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((board.toggle_flag(Some({ let __t = (cell); (Some(__t.0), Some(__t.1)) })))), self.__base.long_message, None);
     }
     pub fn test_explosion(&mut self) {
         let mut board = self.make("normal".to_string());
-        board.open((0, 0));
+        board.open(Some(serde_json::to_value(&((0, 0))).unwrap()));
         let mut mine = board.mines.iter().cloned().next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        board.open(mine);
+        board.open(Some(mine));
         __xlate_assert_eq({ let _ = (board.exploded); __XlatePyVal::Null }, __xlate_py_from_json(&(mine)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((board.cleared)), self.__base.long_message, None);
     }
     pub fn test_clear_detection(&mut self) {
         let mut board = self.make("easy".to_string());
-        board.open((0, 0));
+        board.open(Some(serde_json::to_value(&((0, 0))).unwrap()));
         for r in 0..ROWS {
             for c in 0..COLS {
                 if !board.mines.contains(&(r, c)) {
-                    board.open((r, c));
+                    board.open(Some(serde_json::to_value(&((r, c))).unwrap()));
                 }
             }
         }
@@ -5859,20 +5859,20 @@ impl BigBoardTest {
         for key in { let __t = (("wide".to_string(), "expert".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             for seed in 0..10 {
                 let mut board = MinesweeperBoard::new(key, __XlateRandom::new_seeded(seed));
-                board.open((5, 5));
+                board.open(Some(serde_json::to_value(&((5, 5))).unwrap()));
                 { let __v = { let _ = (board.exploded); __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-                __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((5)) as i128)]), __XlatePyVal::Set((board.mines).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), self.__base.long_message, None);
+                __xlate_assert_not_in(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((5)) as i128)]), __XlatePyVal::Set((board.mines).iter().map(|__pyv_18| __xlate_py_from_json((__pyv_18))).collect()), self.__base.long_message, None);
             }
         }
     }
     pub fn test_clear_on_wide(&mut self) {
         let mut board = MinesweeperBoard::new("wide".to_string(), __XlateRandom::new_seeded(3));
-        board.open((0, 0));
+        board.open(Some(serde_json::to_value(&((0, 0))).unwrap()));
         for r in 0..board.rows {
             for c in 0..board.cols {
                 if !board.mines.contains(&(r, c)) {
-                    board.open((r, c));
+                    board.open(Some(serde_json::to_value(&((r, c))).unwrap()));
                 }
             }
         }
@@ -5945,7 +5945,7 @@ impl SweeperRecordTest {
         // import pathlib (mapped)
         let mut reloaded = crate::core::game::hub::game_records::GameRecordsStore::new(std::path::PathBuf::from(self.tmp.name()).join("records.json"), 20, 60.0);
         let mut entry = reloaded.get_sweeper(7, "hard".to_string());
-        __xlate_assert_eq(__xlate_py_subscript(match &(entry) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("best_seconds").to_string())), __XlatePyVal::Float((12.5)), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(entry) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("best_seconds").to_string())), __XlatePyVal::Float((12.5)), self.__base.long_message, None);
     }
 }
 

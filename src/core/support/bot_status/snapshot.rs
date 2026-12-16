@@ -1901,8 +1901,8 @@ pub fn _as_count(value: &Value) -> i64 {
 }
 
 pub fn build_snapshot(guild_count: &Value, member_count: &Value, latency_ms: &Value, started_at: Option<__XlateDatetime>, mut now: Option<__XlateDatetime>, process_rss_mb: &Value, cached_member_count: &Value, cached_user_count: &Value) -> Value {
-    now = ((now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc));
-    let mut snapshot = serde_json::Value::Object(vec![(("updated_at").to_string(), serde_json::to_value(&(now.isoformat())).unwrap()), (("started_at").to_string(), serde_json::to_value(&(if started_at.is_some() { serde_json::to_value(&(started_at.clone().unwrap().isoformat())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("guild_count").to_string(), serde_json::to_value(&(_as_count(guild_count))).unwrap()), (("member_count").to_string(), serde_json::to_value(&(_as_count(member_count))).unwrap()), (("latency_ms").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &(latency_ms).clone(), &{ let _ = (()); serde_json::Value::Null }) { serde_json::to_value(&(_as_count(latency_ms))).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect());
+    now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(datetime.timezone.utc)) } });
+    let mut snapshot = serde_json::Value::Object(vec![(("updated_at").to_string(), serde_json::to_value(&(now.clone().unwrap().isoformat())).unwrap()), (("started_at").to_string(), serde_json::to_value(&(if started_at.is_some() { serde_json::to_value(&(started_at.clone().unwrap().isoformat())).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("guild_count").to_string(), serde_json::to_value(&(_as_count(guild_count))).unwrap()), (("member_count").to_string(), serde_json::to_value(&(_as_count(member_count))).unwrap()), (("latency_ms").to_string(), serde_json::to_value(&(if __xlate_value_compare("is-not", &(latency_ms).clone(), &{ let _ = (()); serde_json::Value::Null }) { serde_json::to_value(&(_as_count(latency_ms))).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap())].into_iter().collect());
     if __xlate_value_compare("is-not", &(process_rss_mb).clone(), &{ let _ = (()); serde_json::Value::Null }) {
         snapshot["process_rss_mb"] = serde_json::to_value(&(_as_count(process_rss_mb))).unwrap();
     }
@@ -2116,8 +2116,8 @@ pub fn _clean_day_entry(value: &Value) -> HashMap<String, i64> {
 }
 
 pub fn build_history(previous: &Value, snapshot: &Value, cmd_hours: &Value, mut now: Option<__XlateDatetime>) -> Value {
-    now = ((now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc));
-    let mut today = now.astimezone(__data_JST()).date();
+    now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(datetime.timezone.utc)) } });
+    let mut today = now.clone().unwrap().astimezone(__data_JST()).date();
     let mut days: HashMap<String, HashMap<String, i64>> = HashMap::new();
     if ((previous.is_object()) && ({ let __v = &(__get(&previous, "days")); (__v.is_object()) })) {
         for (key, value) in (previous).get("days").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days"))).clone().as_object().unwrap().iter() {
@@ -2130,7 +2130,7 @@ pub fn build_history(previous: &Value, snapshot: &Value, cmd_hours: &Value, mut 
     entry["guilds"] = serde_json::to_value(&(_as_count(__get(&snapshot, "guild_count")))).unwrap();
     entry["users"] = serde_json::to_value(&(_as_count(__get(&snapshot, "member_count")))).unwrap();
     days.insert(key, entry);
-    let mut cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported").isoformat();
+    let mut cutoff = ((today ) - (__XlateTimedelta::from_parts(HISTORY_DAYS - 1, 0, 0, 0, 0, 0, 0))).isoformat();
     days = days.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if k >= cutoff { Some((k, v)) } else { None } }).collect::<std::collections::HashMap<_, _>>();
     let mut hours: HashMap<String, i64> = HashMap::new();
     if (cmd_hours.is_object()) {

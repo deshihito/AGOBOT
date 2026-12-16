@@ -4922,7 +4922,7 @@ impl MendouPanelTest {
         cog.channels.insert(99, Some(game));
         let mut panel_msg = __XlateMock::new("MagicMock");
         { let __mock = (panel_msg).clone(); __mock.set_attr_mock("edit", (__XlateMock::new("AsyncMock")).clone()); }
-        cog.messages[99] = serde_json::to_value(&(panel_msg)).unwrap();
+        cog.messages[(99) as usize] = serde_json::to_value(&(panel_msg)).unwrap();
         let mut channel = __XlateMock::new("MagicMock");
         { let __mock = (channel).clone(); __mock.set_attr_py("id", __XlatePyVal::Int(((99)) as i128)); }
         { let __mock = (channel).clone(); __mock.set_attr_mock("send", ({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("AssertionError", __xlate_py_str(&__XlatePyVal::Str(("ゲーム中に新規投稿してはいけない").to_string()))); __mock }).clone()); }

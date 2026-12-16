@@ -503,8 +503,8 @@ impl ShogiGame {
         false
     }
     pub fn is_in_check(&self, color: Color) -> bool {
-        let mut king = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().next();
-        (king.is_some() && self.is_square_attacked(king, if color == Color::SENTE { Color::GOTE } else { Color::SENTE }))
+        let mut king = { let mut __next = None; '__xlate_gen_7: { for r in (0..9).collect::<Vec<i64>>().iter() { for f in (0..9).collect::<Vec<i64>>().iter() { if { let __v = (__xlate_index(&(__xlate_index(&(self.board), (*r) as i64)), (*f) as i64)).clone(); if (__v).as_ref().is_some_and(|__x| true) { { let __v = ((__xlate_index(&(__xlate_index(&(self.board), (*r) as i64)), (*f) as i64)).as_ref().expect("NoneType has no attribute").color.clone() == color).clone(); if __v { (__xlate_index(&(__xlate_index(&(self.board), (*r) as i64)), (*f) as i64)).as_ref().expect("NoneType has no attribute").r#type.clone() == PieceType::KING } else { __v } } } else { __v } } { __next = Some(((*r), (*f))); break '__xlate_gen_7; }}} } __next };
+        (king.is_some() && self.is_square_attacked(king.clone().unwrap(), if color == Color::SENTE { Color::GOTE } else { Color::SENTE }))
     }
     pub fn has_legal_move(&mut self, mut color: Option<Color>, validate_uchifuzume: bool) -> bool {
         color = Some({ let __v = (color).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { self.turn } });
@@ -512,9 +512,9 @@ impl ShogiGame {
         self.turn = color.clone().unwrap().clone();
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_8: Option<bool> = None;
-            let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+            let mut __try_ret_9: Option<bool> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 for r in 0..9 {
                     for f in 0..9 {
                         let mut piece = __xlate_index(&(__xlate_index(&(self.board), r as i64)), f as i64);
@@ -541,22 +541,22 @@ impl ShogiGame {
                 return Some(false);
                 None
             }));
-            match __try_res_7 {
+            match __try_res_8 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_8 = __r;
+                        __try_ret_9 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_9 = Some(__payload);
+                    __try_pend_10 = Some(__payload);
                 }
             }
             self.turn = original_turn.clone();
-            if let Some(__p) = __try_pend_9 {
+            if let Some(__p) = __try_pend_10 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_8 {
+            if let Some(__v) = __try_ret_9 {
                 return __v;
             }
         }
@@ -567,7 +567,7 @@ impl ShogiGame {
         (self.is_in_check(color.clone().unwrap()) && !(self.has_legal_move(Some(color.clone().unwrap()), validate_uchifuzume)))
     }
     pub fn legal_destinations(&self, rank: i64, file: i64) -> Vec<(i64, i64)> {
-        if !(({ let __cmp_10 = rank; (0 <= __cmp_10) && (__cmp_10 < 9) } && { let __cmp_11 = file; (0 <= __cmp_11) && (__cmp_11 < 9) })) {
+        if !(({ let __cmp_11 = rank; (0 <= __cmp_11) && (__cmp_11 < 9) } && { let __cmp_12 = file; (0 <= __cmp_12) && (__cmp_12 < 9) })) {
             return Vec::<(i64, i64)>::new();
         }
         let mut piece = __xlate_index(&(__xlate_index(&(self.board), rank as i64)), file as i64);

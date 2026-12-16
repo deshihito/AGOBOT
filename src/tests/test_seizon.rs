@@ -7352,9 +7352,9 @@ impl SimpleEmbedTests {
     }
     pub fn test_footer_and_color(&mut self) {
         let mut embed = crate::core::game::seizon::cog::FujoSurvival::create_simple_embed("題".to_string(), "文".to_string(), 1193046);
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(match &(embed.title) { Some(__pyv_76) => __XlatePyVal::Str((__pyv_76).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("題").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_from_json(&((embed.footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str((crate::core::game::seizon::cog::FOOTER).to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_attr(match &(embed.color) { Some(__pyv_79) => __XlatePyVal::Int((*(__pyv_79)) as i128), None => __XlatePyVal::Null }, "value"), __XlatePyVal::Int(((1193046)) as i128), self.__base.long_message, None);
     }
 }
 

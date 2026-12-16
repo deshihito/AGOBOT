@@ -5038,9 +5038,9 @@ impl ShogiMoveFlowTest {
         session.phase = "playing".to_string();
         let mut game = session.game;
         game.board = serde_json::to_value(&((0..9).collect::<Vec<i64>>().iter().map(|_| (0..9).collect::<Vec<i64>>().iter().map(|_| ()).collect::<Vec<_>>()).collect::<Vec<_>>())).unwrap();
-        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((8)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[4] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::SENTE, false))).unwrap();
-        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[0] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::GOTE, false))).unwrap();
-        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((3)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[3] = serde_json::to_value(&(Piece::new(PieceType::PAWN, Color::SENTE, false))).unwrap();
+        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((8)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(4) as usize] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::SENTE, false))).unwrap();
+        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(0) as usize] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::GOTE, false))).unwrap();
+        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((3)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(3) as usize] = serde_json::to_value(&(Piece::new(PieceType::PAWN, Color::SENTE, false))).unwrap();
         game.turn = serde_json::to_value(&(Color::SENTE)).unwrap();
         cog._update_board_msg = __XlateMock::new("AsyncMock");
         session
@@ -5084,10 +5084,10 @@ impl ShogiMoveFlowTest {
         session.phase = "playing".to_string();
         let mut game = session.game;
         game.board = serde_json::to_value(&((0..9).collect::<Vec<i64>>().iter().map(|_| (0..9).collect::<Vec<i64>>().iter().map(|_| ()).collect::<Vec<_>>()).collect::<Vec<_>>())).unwrap();
-        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((8)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[4] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::SENTE, false))).unwrap();
-        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((7)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[4] = serde_json::to_value(&(Piece::new(PieceType::ROOK, Color::SENTE, false))).unwrap();
-        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[4] = serde_json::to_value(&(Piece::new(PieceType::ROOK, Color::GOTE, false))).unwrap();
-        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[0] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::GOTE, false))).unwrap();
+        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((8)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(4) as usize] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::SENTE, false))).unwrap();
+        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((7)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(4) as usize] = serde_json::to_value(&(Piece::new(PieceType::ROOK, Color::SENTE, false))).unwrap();
+        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(4) as usize] = serde_json::to_value(&(Piece::new(PieceType::ROOK, Color::GOTE, false))).unwrap();
+        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(0) as usize] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::GOTE, false))).unwrap();
         game.turn = serde_json::to_value(&(Color::SENTE)).unwrap();
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = self.make_interaction(channel);
@@ -5226,8 +5226,8 @@ impl ShogiPageTurnTest {
         session.phase = "playing".to_string();
         let mut game = session.game;
         game.board = serde_json::to_value(&((0..9).collect::<Vec<i64>>().iter().map(|_| (0..9).collect::<Vec<i64>>().iter().map(|_| ()).collect::<Vec<_>>()).collect::<Vec<_>>())).unwrap();
-        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((8)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[4] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::SENTE, false))).unwrap();
-        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[4] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::GOTE, false))).unwrap();
+        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((8)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(4) as usize] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::SENTE, false))).unwrap();
+        ((game).as_ref().and_then(|__v| __v.get("board")).cloned().unwrap_or(serde_json::Value::Null)).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(4) as usize] = serde_json::to_value(&(Piece::new(PieceType::KING, Color::GOTE, false))).unwrap();
         ((game).as_ref().and_then(|__v| __v.get("hands")).cloned().unwrap_or(serde_json::Value::Null)).get(((Color::SENTE)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[PieceType::ROOK] = serde_json::to_value(&(1)).unwrap();
         game.turn = serde_json::to_value(&(Color::SENTE)).unwrap();
         session.state = "select_drop_dest".to_string();
@@ -5249,7 +5249,7 @@ impl ShogiPageTurnTest {
         __xlate_assert_false(__XlatePyVal::Bool((session.acted)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((session.state).to_string()), __XlatePyVal::Str(("select_drop_dest").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((session.game).as_ref().and_then(|__v| __v.get("turn")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Repr(format!("{:?}", (Color::SENTE)), "Color".to_string()), self.__base.long_message, None);
-        __xlate_assert_true(__XlatePyVal::Bool((todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().all(|__x| __x))), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)")).collect::<Vec<_>>()).iter().map(|__pyv_62| __XlatePyVal::Bool(*(__pyv_62))).collect())]), self.__base.long_message, None);
         let (_, mut kwargs) = cog._update_board_msg.call_args;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let (mut page_labels, _, _) = paginate_labels(labels, 1);

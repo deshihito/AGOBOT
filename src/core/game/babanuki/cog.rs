@@ -895,6 +895,13 @@ fn __len(v: &serde_json::Value) -> i64 {
         _ => 0,
     }
 }
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) { r + b } else { r }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3973,14 +3980,14 @@ pub struct BabanukiGame {
     pub finished: Vec<Value>,
     pub loser: Option<Value>,
     pub phase: String,
-    pub turn_index: Option<Value>,
+    pub turn_index: i64,
     pub drawn: Option<Value>,
     pub last_notice: Option<Value>,
 }
 impl BabanukiGame {
-    pub fn __xlate_placeholder() -> Self { Self { players: serde_json::Value::Null, hands: serde_json::Value::Null, finished: Vec::new(), loser: None, phase: String::new(), turn_index: None, drawn: None, last_notice: None } }
+    pub fn __xlate_placeholder() -> Self { Self { players: serde_json::Value::Null, hands: serde_json::Value::Null, finished: Vec::new(), loser: None, phase: String::new(), turn_index: 0i64, drawn: None, last_notice: None } }
     pub fn new(channel_id: Value, guild_id: Value, host_id: Value) -> Self {
-        let mut __this = Self { players: serde_json::Value::Null, hands: serde_json::Value::Null, finished: Vec::new(), loser: None, phase: String::new(), turn_index: None, drawn: None, last_notice: None };
+        let mut __this = Self { players: serde_json::Value::Null, hands: serde_json::Value::Null, finished: Vec::new(), loser: None, phase: String::new(), turn_index: 0i64, drawn: None, last_notice: None };
         __this.channel_id = channel_id.clone();
         __this.guild_id = guild_id.clone();
         __this.host_id = host_id.clone();
@@ -3989,7 +3996,7 @@ impl BabanukiGame {
         __this.finished = Vec::<serde_json::Value>::new();
         __this.loser = None;
         __this.phase = "recruit".to_string();
-        __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
+        __this.turn_index = 0;
         __this.drawn = None;
         __this.last_notice = None;
         __this
@@ -4003,7 +4010,7 @@ impl BabanukiGame {
     pub fn current(&mut self) -> Option<Value> {
         let mut order = { let __v = (self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         for k in 0..((order).len() as i64) {
-            let mut uid = __xlate_index(&(order), __xlate_value_binop("%", &__xlate_value_binop("+", &(self.turn_index).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(k)).unwrap()), &serde_json::to_value(&(((order).len() as i64))).unwrap()) as i64);
+            let mut uid = __xlate_index(&(order), __pymod(self.turn_index + k, ((order).len() as i64)) as i64);
             if __truthy(&(__get(&self.hands, uid))) {
                 return Some(uid);
             }

@@ -5526,7 +5526,7 @@ impl CogConnectionTest {
         // UNIMPLEMENTED: function `fake_apply` has unannotated parameter(s): user_id, delta, won (tests/test_game_records.py:108:8)
         cog._get_profile = fake_profile;
         cog._apply_delta = fake_apply;
-        let mut inter = FakeInteraction::new(self.member, serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(self.member, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (cog.play(inter, 100, 2)).await;
         let mut text = inter.response.sent[(0) as usize].text();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

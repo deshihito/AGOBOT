@@ -4394,7 +4394,7 @@ pub struct FakeGuild {
     pub id: i64,
     pub name: String,
     pub _members: Value,
-    pub roles: Vec<Value>,
+    pub roles: Vec<FakeRole>,
     pub default_role: FakeRole,
 }
 impl FakeGuild {
@@ -4404,7 +4404,7 @@ impl FakeGuild {
         __this.id = guild_id;
         __this.name = format!("guild{}", guild_id);
         __this._members = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.roles = Vec::<serde_json::Value>::new();
+        __this.roles = Vec::<FakeRole>::new();
         __this.default_role = FakeRole::new(serde_json::to_value(&(guild_id)).unwrap(), serde_json::to_value(&("@everyone")).unwrap());
         __this
     }
@@ -4429,7 +4429,7 @@ pub struct FakeMember {
     pub bot: bool,
     pub guild: Option<Value>,
     pub roles: Option<Value>,
-    pub dms: Vec<Value>,
+    pub dms: Vec<FakeMessage>,
     pub guild_permissions: __XlatePermissions,
 }
 impl FakeMember {
@@ -4447,9 +4447,9 @@ impl FakeMember {
         __this.bot = false;
         __this.guild = Some(guild);
         __this.roles = Some(serde_json::Value::Array(vec![]));
-        __this.dms = Vec::<serde_json::Value>::new();
+        __this.dms = Vec::<FakeMessage>::new();
         __this.guild_permissions = __XlatePermissions::none();
-        guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[user_id] = serde_json::to_value(&(__this)).unwrap();
+        { let __vk_7 = user_id; let __vv_8 = serde_json::to_value(&(__this)).unwrap(); match &__vk_7 { serde_json::Value::String(__ks) => guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__ks.as_str()] = __vv_8, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__ki as usize] = __vv_8; } else { guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__kn.to_string().as_str()] = __vv_8; }, __other => { guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__other.to_string().as_str()] = __vv_8; } } }
         __this
     }
     pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -4475,7 +4475,7 @@ pub struct FakeChannel {
     pub guild: Option<Value>,
     pub name: String,
     pub mention: String,
-    pub sent: Vec<Value>,
+    pub sent: Vec<FakeMessage>,
     pub overwrites: Value,
 }
 impl FakeChannel {
@@ -4486,7 +4486,7 @@ impl FakeChannel {
         __this.guild = Some(guild);
         __this.name = name;
         __this.mention = format!("<#{}>", __str_of(&channel_id));
-        __this.sent = Vec::<serde_json::Value>::new();
+        __this.sent = Vec::<FakeMessage>::new();
         __this.overwrites = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
@@ -4496,13 +4496,15 @@ impl FakeChannel {
     pub async fn set_permissions<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `set_permissions` has unannotated parameter `target`")
     }
-    // UNIMPLEMENTED: return type of `texts` cannot be determined uniquely from its return statements (tests/game_fakes.py:170:4)
+    pub fn texts(&mut self) -> Vec<String> {
+        self.sent.iter().map(|m| (*m).text()).collect::<Vec<_>>()
+    }
 }
 
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeResponse {
     pub interaction: Option<Value>,
-    pub sent: Vec<Value>,
+    pub sent: Vec<FakeMessage>,
     pub _done: bool,
     pub modal: Option<Value>,
 }
@@ -4511,7 +4513,7 @@ impl FakeResponse {
     pub fn new(interaction: Value) -> Self {
         let mut __this = Self { interaction: None, sent: Vec::new(), _done: false, modal: None };
         __this.interaction = Some(interaction);
-        __this.sent = Vec::<serde_json::Value>::new();
+        __this.sent = Vec::<FakeMessage>::new();
         __this._done = false;
         __this
     }
@@ -4544,14 +4546,14 @@ impl FakeResponse {
 #[derive(Clone, Debug, serde::Serialize)]
 pub struct FakeFollowup {
     pub channel: Option<Value>,
-    pub sent: Vec<Value>,
+    pub sent: Vec<FakeMessage>,
 }
 impl FakeFollowup {
     pub fn __xlate_placeholder() -> Self { Self { channel: None, sent: Vec::new() } }
     pub fn new(channel: Value) -> Self {
         let mut __this = Self { channel: None, sent: Vec::new() };
         __this.channel = Some(channel);
-        __this.sent = Vec::<serde_json::Value>::new();
+        __this.sent = Vec::<FakeMessage>::new();
         __this
     }
     pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -4586,7 +4588,9 @@ impl FakeInteraction {
         __this.followup = FakeFollowup::new(channel);
         __this
     }
-    // UNIMPLEMENTED: return type of `texts` cannot be determined uniquely from its return statements (tests/game_fakes.py:230:4)
+    pub fn texts(&mut self) -> Vec<String> {
+        (self.response.sent).iter().cloned().chain((self.followup.sent).iter().cloned()).collect::<Vec<_>>().iter().map(|m| (*m).text()).collect::<Vec<_>>()
+    }
 }
 
 // UNIMPLEMENTED: class FakeBot: field `channels` has no usable type annotation (from the __init__ parameter) (tests/game_fakes.py:234:0)

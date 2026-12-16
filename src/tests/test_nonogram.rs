@@ -5366,9 +5366,9 @@ impl PatternTest {
     pub fn test_pick_and_clues_consistency(&mut self) {
         for key in { let __t = (SIZES); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let mut puzzle = crate::core::game::nonogram::nonogram::NonogramPuzzle::pick(key.to_string(), __XlateRandom::new_seeded(0));
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(__XlatePyVal::Int(((puzzle.n)) as i128), __xlate_py_builtin("int", vec![__xlate_py_subscript(__xlate_py_method(__XlatePyVal::Str((key).to_string()), "split", vec![__XlatePyVal::Str(("x").to_string())]), __XlatePyVal::Int(((0)) as i128))]), self.__base.long_message, None);
+            __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((puzzle.row_clues).iter().map(|__pyv_29| __XlatePyVal::List((__pyv_29).iter().map(|__pyv_30| __xlate_py_from_json((__pyv_30))).collect())).collect())]), __XlatePyVal::Int(((puzzle.n)) as i128), self.__base.long_message, None);
+            __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((puzzle.col_clues).iter().map(|__pyv_35| __XlatePyVal::List((__pyv_35).iter().map(|__pyv_36| __xlate_py_from_json((__pyv_36))).collect())).collect())]), __XlatePyVal::Int(((puzzle.n)) as i128), self.__base.long_message, None);
         }
     }
 }

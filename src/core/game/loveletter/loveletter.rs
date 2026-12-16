@@ -876,16 +876,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -1876,9 +1866,9 @@ pub struct LoveLetterGame {
     pub round_no: i64,
     pub game_winner: Option<Value>,
     pub last_round_winners: Vec<Value>,
-    pub burn: Option<Value>,
-    pub removed: Option<Value>,
-    pub deck: Option<Value>,
+    pub burn: Value,
+    pub removed: Vec<Value>,
+    pub deck: Vec<Value>,
     pub hands: Option<Value>,
     pub discards: Option<Value>,
     pub alive: Option<Value>,
@@ -1889,9 +1879,9 @@ pub struct LoveLetterGame {
     pub drawn: Value,
 }
 impl LoveLetterGame {
-    pub fn __xlate_placeholder() -> Self { Self { players: None, rng: __XlateRandom::new_seeded(0), tokens: None, round_no: 0i64, game_winner: None, last_round_winners: Vec::new(), burn: None, removed: None, deck: None, hands: None, discards: None, alive: None, protected: std::collections::HashSet::new(), turn_index: None, round_over: false, round_winners: Vec::new(), drawn: serde_json::Value::Null } }
+    pub fn __xlate_placeholder() -> Self { Self { players: None, rng: __XlateRandom::new_seeded(0), tokens: None, round_no: 0i64, game_winner: None, last_round_winners: Vec::new(), burn: serde_json::Value::Null, removed: Vec::new(), deck: Vec::new(), hands: None, discards: None, alive: None, protected: std::collections::HashSet::new(), turn_index: None, round_over: false, round_winners: Vec::new(), drawn: serde_json::Value::Null } }
     pub fn new(player_ids: Value, rng: __XlateRandom) -> Self {
-        let mut __this = Self { players: None, rng: __XlateRandom::new_seeded(0), tokens: None, round_no: 0i64, game_winner: None, last_round_winners: Vec::new(), burn: None, removed: None, deck: None, hands: None, discards: None, alive: None, protected: std::collections::HashSet::new(), turn_index: None, round_over: false, round_winners: Vec::new(), drawn: serde_json::Value::Null };
+        let mut __this = Self { players: None, rng: __XlateRandom::new_seeded(0), tokens: None, round_no: 0i64, game_winner: None, last_round_winners: Vec::new(), burn: serde_json::Value::Null, removed: Vec::new(), deck: Vec::new(), hands: None, discards: None, alive: None, protected: std::collections::HashSet::new(), turn_index: None, round_over: false, round_winners: Vec::new(), drawn: serde_json::Value::Null };
         let mut ids = { let __v = (player_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         if !({ let __cmp_0 = ((ids).len() as i64); (2 <= __cmp_0) && (__cmp_0 <= 4) }) {
             __xlate_raise("ValueError", format!("{}", "2〜4人です"));
@@ -1908,13 +1898,13 @@ impl LoveLetterGame {
     pub fn start_round(&mut self, first: bool) {
         self.round_no += 1;
         let mut deck = build_deck(self.rng);
-        self.burn = Some(deck.pop().unwrap());
-        self.removed = Some(serde_json::Value::Array(vec![]));
+        self.burn = deck.pop().unwrap();
+        self.removed = Vec::<serde_json::Value>::new();
         if ((self.players).len() as i64) == 2 {
-            self.removed = Some(serde_json::to_value(&((0..3).collect::<Vec<i64>>().iter().map(|_| deck.pop().unwrap()).collect::<Vec<_>>())).unwrap());
+            self.removed = (0..3).collect::<Vec<i64>>().iter().map(|_| deck.pop().unwrap()).collect::<Vec<_>>();
         }
-        self.deck = Some(serde_json::to_value(&(deck)).unwrap());
-        self.hands = Some(serde_json::to_value(&(self.players.into_iter().map(|pid| (pid, self.deck.pop())).collect::<std::collections::HashMap<_, _>>())).unwrap());
+        self.deck = deck;
+        self.hands = Some(serde_json::to_value(&(self.players.into_iter().map(|pid| (pid, self.deck.pop().unwrap())).collect::<std::collections::HashMap<_, _>>())).unwrap());
         self.discards = Some(serde_json::to_value(&(self.players.into_iter().map(|pid| (pid, vec![])).collect::<std::collections::HashMap<_, _>>())).unwrap());
         self.alive = Some(serde_json::to_value(&(self.players.into_iter().collect::<Vec<_>>())).unwrap());
         self.protected = std::collections::HashSet::new();
@@ -1941,8 +1931,8 @@ impl LoveLetterGame {
     pub fn begin_turn(&mut self) -> Option<Value> {
         let mut player = self.current();
         { self.protected.remove(&player); };
-        if (self.deck).as_ref().is_some_and(|__x| __truthy(__x)) {
-            self.drawn = self.deck.pop();
+        if !(self.deck).is_empty() {
+            self.drawn = self.deck.pop().unwrap();
         } else {
             self.drawn = serde_json::Value::Null;
         }
@@ -1977,7 +1967,7 @@ impl LoveLetterGame {
             self._finish_round(vec![((self.alive).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()], event);
             return;
         }
-        if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
+        if !(!(self.deck).is_empty()) {
             let mut best = self.alive.into_iter().map(|pid| ((self.hands).as_ref().expect("NoneType is not subscriptable")).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()).reduce(|__a: Value, __b: Value| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string()));
             let mut cands = self.alive.into_iter().filter(|pid| __xlate_value_compare("==", &((self.hands).as_ref().expect("NoneType is not subscriptable")).get(((pid)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone(), &best)).map(|pid| pid).collect::<Vec<_>>();
             if ((cands).len() as i64) > 1 {

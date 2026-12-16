@@ -1101,7 +1101,7 @@ impl Muted {
             }
         }
         for gid in (local_guilds).difference(&(remote_guilds)).cloned().collect::<std::collections::HashSet<_>>().iter().cloned() {
-            local_only_values[gid] = serde_json::to_value(&(self.guild_value(gid))).unwrap();
+            local_only_values[(gid) as usize] = serde_json::to_value(&(self.guild_value(gid))).unwrap();
         }
         self._apply(&(remote), true);
         for (gid, value) in local_only_values.as_object().unwrap().iter() {

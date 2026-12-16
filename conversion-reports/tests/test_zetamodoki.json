@@ -2,8 +2,8 @@
   "source": "tests/test_zetamodoki.py",
   "from": "python",
   "to": "rust",
-  "total": 371,
-  "full": 343,
+  "total": 372,
+  "full": 345,
   "partial": 2,
   "unsupported": [
     {
@@ -155,12 +155,6 @@
       "node": "With",
       "rule": "py-with",
       "reason": "unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)"
-    },
-    {
-      "src": "tests/test_zetamodoki.py:147:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

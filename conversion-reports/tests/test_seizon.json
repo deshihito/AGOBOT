@@ -2,9 +2,9 @@
   "source": "tests/test_seizon.py",
   "from": "python",
   "to": "rust",
-  "total": 1516,
-  "full": 1376,
-  "partial": 62,
+  "total": 1527,
+  "full": 1389,
+  "partial": 63,
   "unsupported": [
     {
       "src": "tests/test_seizon.py:13:0",
@@ -455,24 +455,6 @@
       "node": "Function",
       "rule": "py-fn-def",
       "reason": "function `fake_reply_view` has unannotated parameter(s): interaction, view, file"
-    },
-    {
-      "src": "tests/test_seizon.py:507:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_seizon.py:508:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_seizon.py:509:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     }
   ],
   "partial_notes": [

@@ -2,27 +2,15 @@
   "source": "core/game/trpg/session.py",
   "from": "python",
   "to": "rust",
-  "total": 767,
-  "full": 750,
-  "partial": 14,
+  "total": 787,
+  "full": 770,
+  "partial": 16,
   "unsupported": [
     {
       "src": "core/game/trpg/session.py:149:24",
       "node": "MethodCall",
       "rule": null,
       "reason": "method `remove` has no rule"
-    },
-    {
-      "src": "core/game/trpg/session.py:207:18",
-      "node": "Call",
-      "rule": null,
-      "reason": "keyword arguments are not supported"
-    },
-    {
-      "src": "core/game/trpg/session.py:207:18",
-      "node": "Call",
-      "rule": null,
-      "reason": "unknown function `cls` (no rule; not defined in this module)"
     }
   ],
   "partial_notes": [
@@ -109,6 +97,12 @@
       "node": "For",
       "rule": "py-for-iter",
       "reason": "for-loop over iterable lowered to Rust for-in"
+    },
+    {
+      "src": "core/game/trpg/session.py:213:23",
+      "node": "DictComp",
+      "rule": "py-dictcomp",
+      "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
     }
   ],
   "llm_filled": 0,

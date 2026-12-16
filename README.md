@@ -19,7 +19,7 @@
 ## 変換元
 
 - deshihito/BOT main、コミット `efb87c4` の Python ファイル全 922 本。
-- 変換エンジン：deshihito/code-xlate main `99d7413`（PR #62 マージ済み）、
+- 変換エンジン：deshihito/code-xlate main `3a29893`（PR #64 マージ済み）、
   Rust コア版 `xlate 4.5.0` の `convert-project`（プロジェクト一括変換。
   プロジェクト内 import は mod ツリーへ解決される）。
 
@@ -44,7 +44,7 @@
 
 ## 整形とビルドの到達点（実測、2026-12-16）
 
-- 変換率 **96.35%**（341,045 / 353,951 ノード）、未対応 **12,906** 件（PR #58 比 -73、LLM 穴埋め 0）。PR #59（batch44）・PR #60（batch45）で `typing` シャドーイング・裸コンテナ dataclass 既定値推論・`TupleLit`→`Vec`・`PartialEq` アサーション・所有イテレータ `set`/`any`/`all`/`sum`・タプル `startswith`/`endswith`・`Path.joinpath(*parts)`・参照 `dict`/`bytes.decode` を反映。
+- 変換率 **96.40%**（342,636 / 355,429 ノード）、未対応 **12,793** 件（PR #62 比 -113、LLM 穴埋め 0）。PR #63（batch48）・PR #64（batch49）で 2 階層 `datetime` 型推論・変換、`@classmethod` の `cls(...)` コンストラクタ化、多重ジェネレータ式の消費組込関数展開、`Value` 添字代入キー変換、継承 `__init__` 引数型同期、`setUp` ローカル型追跡、`self` 借用競合回避、`&HashMap` 辞書リテラルを反映。
 - rustfmt：929 ファイル全て整形完了（失敗 0）。
-- `cargo check`：フル計測はVMで完走不可のため K=16 シャード（`rustc --emit=metadata`、較正比 1.169）で同一条件比較を実施。生合計 **8,117**（PR #58 比 -166、較正推定 **6,944**、エラー密度 **2.38%** / -0.05pp）。現状ではビルドは通らない（到達点と切り分けは `CONVERSION.md`）。
+- `cargo check`：フル計測はVMで完走不可のため K=16 シャード（`rustc --emit=metadata`、較正比 1.169）で同一条件比較を実施。生合計 **7,856**（PR #62 比 -48、較正推定 **6,720**、エラー密度 **2.29%** / -0.0248pp）。現状ではビルドは通らない（到達点と切り分けは `CONVERSION.md`）。
 - 本番には一切触れていない。このツリーは本番未投入の変換ベースラインである。

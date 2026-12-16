@@ -2,8 +2,8 @@
   "source": "tests/test_doubt_buttons.py",
   "from": "python",
   "to": "rust",
-  "total": 232,
-  "full": 210,
+  "total": 240,
+  "full": 220,
   "partial": 10,
   "unsupported": [
     {
@@ -31,12 +31,6 @@
       "reason": "unknown function `press` (no rule; not defined in this module)"
     },
     {
-      "src": "tests/test_doubt_buttons.py:55:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
       "src": "tests/test_doubt_buttons.py:61:14",
       "node": "Call",
       "rule": null,
@@ -53,12 +47,6 @@
       "node": "Call",
       "rule": null,
       "reason": "unknown function `press` (no rule; not defined in this module)"
-    },
-    {
-      "src": "tests/test_doubt_buttons.py:70:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
     },
     {
       "src": "tests/test_doubt_buttons.py:71:8",

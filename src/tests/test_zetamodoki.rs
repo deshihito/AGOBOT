@@ -95,23 +95,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
-fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
-    let __step = __step.unwrap_or(1);
-    if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
-    let (__lower, __upper) = if __step > 0 { (0i64, __len) } else { (-1i64, __len - 1) };
-    let mut __start = match __lo { None => if __step > 0 { __lower } else { __upper }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let __stop = match __hi { None => if __step > 0 { __upper } else { __lower }, Some(mut __v) => { if __v < 0 { __v += __len; if __v < __lower { __v = __lower; } } else if __v > __upper { __v = __upper; } __v } };
-    let mut __out = Vec::new();
-    if __step > 0 { while __start < __stop { __out.push(__start as usize); __start += __step; } } else { while __start > __stop { __out.push(__start as usize); __start += __step; } }
-    __out
-}
-fn __xlate_slice_vec<T: Clone>(__xs: &[T], __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<T> {
-    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __xs[__i].clone()).collect()
-}
-fn __xlate_slice_str(__s: impl AsRef<str>, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step).into_iter().map(|__i| __chars[__i]).collect()
-}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker { raw() }
@@ -4862,14 +4845,14 @@ impl ZetaModokiDeepAITests {
     pub fn test_discord_content_is_split_without_losing_characters(&mut self) {
         let mut text = format!("{}{}", format!("{}{}", ("あ").repeat(((1801)).max(0) as usize), "。"), ("い").repeat(((1900)).max(0) as usize));
         let mut parts = crate::core::game::zeta::entry::ZetaModoki::_split_long_message(text, 1800);
-        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((parts.into_iter().map(|part| ((part).len() as i64) <= 1800)).collect::<Vec<_>>()).iter().map(|__pyv_21| __XlatePyVal::Bool(*(__pyv_21))).collect())]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Str((parts.join("")).to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((parts.iter().cloned().map(|part| ((part).chars().count() as i64) <= 1800)).collect::<Vec<_>>()).iter().map(|__pyv_21| __XlatePyVal::Bool(*(__pyv_21))).collect())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_method(__XlatePyVal::Str(("").to_string()), "join", vec![__XlatePyVal::List((parts).iter().map(|__pyv_24| __XlatePyVal::Str((__pyv_24).to_string())).collect())]), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
     }
     pub fn test_stream_flushes_a_completed_sentence(&mut self) {
         let mut text = "今日は雨が降っていますが、あなたとここで話せるのは少し嬉しいです。晴れの日にも、またこうしてゆっくり話せたらいいなと思います。まだ続きます";
         let mut cut = crate::core::game::zeta::entry::ZetaModoki::_ready_stream_cut(text.to_string());
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        __xlate_assert_true(__xlate_py_method(__XlatePyVal::Str((__xlate_slice_str(&text, None, Some(cut as i64), None)).to_string()), "endswith", vec![__XlatePyVal::Str(("。").to_string())]), self.__base.long_message, None);
+        { let __v = match &(cut) { Some(__pyv_26) => __XlatePyVal::Int((*(__pyv_26)) as i128), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        __xlate_assert_true(__xlate_py_method(__xlate_py_slice(__XlatePyVal::Str((text).to_string()), None, Some(match &(cut) { Some(__pyv_30) => __XlatePyVal::Int((*(__pyv_30)) as i128), None => __XlatePyVal::Null }), None), "endswith", vec![__XlatePyVal::Str(("。").to_string())]), self.__base.long_message, None);
     }
 }
 

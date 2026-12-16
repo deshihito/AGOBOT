@@ -947,6 +947,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -8165,7 +8173,7 @@ impl CharLogicTest {
         let mut bad = crate::core::support::ngword::cog::NGGame::new(1, 1, 1, 7, "x".to_string());
         __xlate_assert_eq(__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((bad.minutes)) as i128), __XlatePyVal::Str((bad.mode).to_string())]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Str(("word").to_string())]), self.__base.long_message, None);
         for uid in { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
-            g.players[uid] = serde_json::to_value(&(uid)).unwrap();
+            g.players[(uid) as usize] = serde_json::to_value(&(uid)).unwrap();
         }
         g.deal(__XlateRandom::new_seeded(0));
         __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((g.words.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().map(|w| __xlate_value_compare("in", &w, &serde_json::to_value(&(crate::core::support::ngword::cog::__data_NG_CHARS())).unwrap()))).collect::<Vec<_>>()).iter().map(|__pyv_20| __XlatePyVal::Bool(*(__pyv_20))).collect())]), self.__base.long_message, None);
@@ -8225,7 +8233,7 @@ impl CharModeFlowTest {
         let mut members = { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|i| FakeMember::new(serde_json::to_value(&(i)).unwrap(), guild, { let _ = (()); serde_json::Value::Null })).collect::<Vec<_>>();
         let mut cog = crate::core::support::ngword::cog::NGWord::new(__XlateNamespace::new(vec![]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ngword_options.py:59:8)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(__XlatePyVal::Str(("P3").to_string()), __XlatePyVal::Str((__xlate_index(&(channel.sent), -1 as i64).text()).to_string()), self.__base.long_message, None);
     }
 }
 

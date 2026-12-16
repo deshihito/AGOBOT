@@ -2,22 +2,10 @@
   "source": "tests/test_game2048.py",
   "from": "python",
   "to": "rust",
-  "total": 450,
-  "full": 439,
+  "total": 459,
+  "full": 450,
   "partial": 7,
   "unsupported": [
-    {
-      "src": "tests/test_game2048.py:33:20",
-      "node": "GeneratorExp",
-      "rule": "py-list-comprehension",
-      "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
-    },
-    {
-      "src": "tests/test_game2048.py:34:8",
-      "node": "Call",
-      "rule": "py-stdlib-unittest",
-      "reason": "argument type cannot be proven for assertion comparison"
-    },
     {
       "src": "tests/test_game2048.py:38:18",
       "node": "Slice",

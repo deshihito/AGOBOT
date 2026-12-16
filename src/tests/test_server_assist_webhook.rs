@@ -7034,7 +7034,7 @@ pub struct FakeChannel {
     pub id: i64,
     pub mention: String,
     pub _webhooks: Option<Value>,
-    pub created: Vec<Value>,
+    pub created: Vec<FakeWebhook>,
 }
 impl FakeChannel {
     pub fn __xlate_placeholder() -> Self { Self { id: 0i64, mention: String::new(), _webhooks: None, created: Vec::new() } }
@@ -7043,7 +7043,7 @@ impl FakeChannel {
         __this.id = channel_id;
         __this.mention = format!("<#{}>", channel_id);
         __this._webhooks = Some(serde_json::to_value(&(({ let __v = (webhooks); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
-        __this.created = Vec::<serde_json::Value>::new();
+        __this.created = Vec::<FakeWebhook>::new();
         __this
     }
     // UNIMPLEMENTED: return type of `webhooks` cannot be determined uniquely from its return statements (tests/test_server_assist_webhook.py:39:4)
@@ -7178,23 +7178,23 @@ impl WebhookBuilderTest {
         let mut channel = FakeChannel::new(100, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(existing)).unwrap()]))).unwrap());
         let mut webhook = (crate::core::support::server_assist::features::webhookbuilder::get_or_create_webhook(&(serde_json::to_value(&(channel)).unwrap()), Some(999))).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((channel.created).iter().map(|__pyv_22| __xlate_py_from_json((__pyv_22))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((channel.created).iter().map(|__pyv_25| { let __pyo_26 = (__pyv_25); __XlatePyVal::Object(format!("{:?}", __pyo_26), "FakeWebhook".to_string(), vec![("name".to_string(), match (&__pyo_26.name) { Some(__pyv_27) => __xlate_py_from_json((__pyv_27)), None => __XlatePyVal::Null }), ("user".to_string(), { let __pyo_28 = (&__pyo_26.user); __XlatePyVal::Object(format!("{:?}", __pyo_28), "SimpleNamespace".to_string(), __pyo_28.attrs.iter().map(|(__k, __v)| (__k.clone(), __xlate_py_from_json(__v))).collect(), vec!["SimpleNamespace".to_string()]) }), ("token".to_string(), __XlatePyVal::Str((&__pyo_26.token).to_string())), ("send".to_string(), ((&__pyo_26.send)).pyval())], vec!["FakeWebhook".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_get_or_create_creates_when_missing(&mut self) {
         let mut other = FakeWebhook::new(serde_json::to_value(&("AGOBOT-Translate")).unwrap(), 999);
         let mut channel = FakeChannel::new(100, serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(other)).unwrap()]))).unwrap());
         let mut webhook = (crate::core::support::server_assist::features::webhookbuilder::get_or_create_webhook(&(serde_json::to_value(&(channel)).unwrap()), Some(999))).await;
         __xlate_assert_eq(__xlate_py_from_json(&(webhook.get("name").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str((crate::core::support::server_assist::features::webhookbuilder::WEBHOOK_NAME).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.created).iter().map(|__pyv_25| __xlate_py_from_json((__pyv_25))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((((channel.created).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_post_via_webhook_sends_with_overrides(&mut self) {
         let mut channel = FakeChannel::new(100, serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         (crate::core::support::server_assist::features::webhookbuilder::post_via_webhook(&(serde_json::to_value(&(channel)).unwrap()), Some(999), "hello".to_string(), Some("告知".to_string()), { None })).await;
         let mut webhook = __xlate_index(&(channel.created), 0 as i64);
-        webhook.get("send").cloned().unwrap_or(serde_json::Value::Null).assert_awaited_once();
-        let mut kwargs = webhook.get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Str(("content").to_string())), __XlatePyVal::Str(("hello").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Str(("username").to_string())), __XlatePyVal::Str(("告知").to_string()), self.__base.long_message, None);
+        (webhook.send).assert_awaited_once();
+        let mut kwargs = ((webhook.send).await_args()).kwargs_pyval();
+        __xlate_assert_eq(__xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("content").to_string())), __XlatePyVal::Str(("hello").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("username").to_string())), __XlatePyVal::Str(("告知").to_string()), self.__base.long_message, None);
     }
     pub async fn test_modal_posts(&mut self) {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::webhookbuilder::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), serde_json::to_value(&(100)).unwrap())]))).await;
@@ -7217,8 +7217,8 @@ impl WebhookBuilderTest {
         let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("get_guild".to_string(), serde_json::Value::Null)]))).unwrap())]);
         let mut view = crate::core::support::server_assist::features::webhookbuilder::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);
         let mut labels = view.clone().get_children().iter().filter(|item| ({ let __t = &((**item)); (__t.is_ui_kind("Button")) })).map(|item| ((*item).clone().get_label()).clone()).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("Webhookビルダー").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_28| match (__pyv_28) { Some(__pyv_29) => __XlatePyVal::Str((__pyv_29).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("Webhookで投稿").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_32| match (__pyv_32) { Some(__pyv_33) => __XlatePyVal::Str((__pyv_33).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("Webhookビルダー").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_31| match (__pyv_31) { Some(__pyv_32) => __XlatePyVal::Str((__pyv_32).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("Webhookで投稿").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_35| match (__pyv_35) { Some(__pyv_36) => __XlatePyVal::Str((__pyv_36).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
     }
 }
 

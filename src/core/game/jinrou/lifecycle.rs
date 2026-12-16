@@ -2024,11 +2024,11 @@ impl LifecycleMixin {
         pool = __xlate_slice_vec(&pool, None, Some(num as i64), None);
         rng.shuffle(&mut pool);
         for (i, p) in game.players.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-            game.roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap();
-            game.display_roles[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap();
-            game.ura_reveal_triggers[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(false)).unwrap();
+            { let __vk_0 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_1 = serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => game.roles[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.roles[__ki as usize] = __vv_1; } else { game.roles[__kn.to_string().as_str()] = __vv_1; }, __other => { game.roles[__other.to_string().as_str()] = __vv_1; } } }
+            { let __vk_2 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_3 = serde_json::to_value(&(__xlate_index(&(pool), i as i64))).unwrap(); match &__vk_2 { serde_json::Value::String(__ks) => game.display_roles[__ks.as_str()] = __vv_3, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.display_roles[__ki as usize] = __vv_3; } else { game.display_roles[__kn.to_string().as_str()] = __vv_3; }, __other => { game.display_roles[__other.to_string().as_str()] = __vv_3; } } }
+            { let __vk_4 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_5 = serde_json::to_value(&(false)).unwrap(); match &__vk_4 { serde_json::Value::String(__ks) => game.ura_reveal_triggers[__ks.as_str()] = __vv_5, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.ura_reveal_triggers[__ki as usize] = __vv_5; } else { game.ura_reveal_triggers[__kn.to_string().as_str()] = __vv_5; }, __other => { game.ura_reveal_triggers[__other.to_string().as_str()] = __vv_5; } } }
             if __xlate_value_compare("==", &__xlate_index(&(pool), i as i64), &serde_json::to_value(&("アホ")).unwrap()) {
-                game.aho_fake_role[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(rng.choice(AHO_FAKE_CANDIDATES))).unwrap();
+                { let __vk_6 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_7 = serde_json::to_value(&(rng.choice(AHO_FAKE_CANDIDATES))).unwrap(); match &__vk_6 { serde_json::Value::String(__ks) => game.aho_fake_role[__ks.as_str()] = __vv_7, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { game.aho_fake_role[__ki as usize] = __vv_7; } else { game.aho_fake_role[__kn.to_string().as_str()] = __vv_7; }, __other => { game.aho_fake_role[__other.to_string().as_str()] = __vv_7; } } }
             }
         }
         let mut wolves_ids = game.roles.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (p_id, r) = __comp_item.clone(); if __xlate_value_compare("in", &r, &serde_json::to_value(&(vec!["人狼".to_string(), "デカ狼".to_string()])).unwrap()) { Some(p_id) } else { None } }).collect::<Vec<_>>();
@@ -2038,10 +2038,10 @@ impl LifecycleMixin {
             }
         }
         let mut riacchu_ids = vec![];
-        let __chain_0 = ();
-        let __chain_1 = __chain_0.clone();
-        let mut kizoku_id = __chain_1;
-        let mut dorei_id = __chain_0;
+        let __chain_8 = ();
+        let __chain_9 = __chain_8.clone();
+        let mut kizoku_id = __chain_9;
+        let mut dorei_id = __chain_8;
         for p in game.players {
             let mut role = (game.roles).get((p.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", p.get("id").cloned().unwrap_or(serde_json::Value::Null)))).clone();
             if __xlate_value_compare("==", &role, &serde_json::to_value(&("リア充")).unwrap()) {

@@ -1543,7 +1543,7 @@ pub fn average_hourly_profile(records: Vec<Value>, now: __XlateDatetime) -> Opti
         return { None };
     }
     let mut averages = (0..24).collect::<Vec<i64>>().iter().cloned().map(|hour| __truediv((daily.values().cloned().collect::<Vec<_>>().iter().map(|counts| __xlate_index(&(counts), hour as i64)).sum::<i64>() as f64), (days as f64))).collect::<Vec<_>>();
-    let mut peak_hour = { let __kf = |__xlate_elem: i64| { let h = __xlate_elem; averages[(h) as usize] }; (0..24).collect::<Vec<i64>>().iter().cloned().map(|__x| (__kf(__x.clone()), __x)).reduce(|__a, __b| if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).map(|__p| __p.1).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) };
+    let mut peak_hour = { let __kf = |__xlate_elem: i64| { let h = __xlate_elem; __xlate_index(&(averages), h as i64) }; (0..24).collect::<Vec<i64>>().iter().cloned().map(|__x| (__kf(__x.clone()), __x)).reduce(|__a, __b| if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).map(|__p| __p.1).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) };
     Some(HourlyProfile::new(averages, days, total, peak_hour, start, end))
 }
 

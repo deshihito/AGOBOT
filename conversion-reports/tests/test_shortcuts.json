@@ -2,8 +2,8 @@
   "source": "tests/test_shortcuts.py",
   "from": "python",
   "to": "rust",
-  "total": 542,
-  "full": 472,
+  "total": 562,
+  "full": 492,
   "partial": 50,
   "unsupported": [
     {
@@ -73,10 +73,10 @@
       "reason": "method `callback` has no rule"
     },
     {
-      "src": "tests/test_shortcuts.py:110:12",
-      "node": "GeneratorExp",
-      "rule": "py-list-comprehension",
-      "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
+      "src": "tests/test_shortcuts.py:111:24",
+      "node": "Call",
+      "rule": null,
+      "reason": "unknown function `getattr` (no rule; not defined in this module)"
     },
     {
       "src": "tests/test_shortcuts.py:118:14",

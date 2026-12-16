@@ -2,39 +2,15 @@
   "source": "core/game/nonogram/nonogram.py",
   "from": "python",
   "to": "rust",
-  "total": 338,
-  "full": 321,
-  "partial": 11,
+  "total": 423,
+  "full": 408,
+  "partial": 13,
   "unsupported": [
     {
       "src": "core/game/nonogram/nonogram.py:39:0",
       "node": "Function",
       "rule": "py-fn-def",
       "reason": "function `clues_for` has unannotated parameter(s): line"
-    },
-    {
-      "src": "core/game/nonogram/nonogram.py:64:4",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `pick` cannot be determined uniquely from its return statements"
-    },
-    {
-      "src": "core/game/nonogram/nonogram.py:86:19",
-      "node": "GeneratorExp",
-      "rule": "py-list-comprehension",
-      "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
-    },
-    {
-      "src": "core/game/nonogram/nonogram.py:90:19",
-      "node": "GeneratorExp",
-      "rule": "py-list-comprehension",
-      "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
-    },
-    {
-      "src": "core/game/nonogram/nonogram.py:92:16",
-      "node": "GeneratorExp",
-      "rule": "py-list-comprehension",
-      "reason": "generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)"
     },
     {
       "src": "core/game/nonogram/nonogram.py:113:28",
@@ -79,6 +55,18 @@
       "node": "ListComp",
       "rule": "py-listcomp",
       "reason": "list comprehension lowered to iterator chain"
+    },
+    {
+      "src": "core/game/nonogram/nonogram.py:64:4",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `pick` inferred as `NonogramPuzzle`"
+    },
+    {
+      "src": "core/game/nonogram/nonogram.py:65:21",
+      "node": "Call",
+      "rule": "py-stdlib-random",
+      "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
     },
     {
       "src": "core/game/nonogram/nonogram.py:70:0",

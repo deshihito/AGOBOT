@@ -2175,7 +2175,7 @@ pub fn _felt_background() -> __XlateImage {
     let mut draw = __XlateImageDraw { img: (img).clone() };
     for y in 0..BOARD_H {
         let mut t = __truediv((y as f64), (std::cmp::max(1, BOARD_H - 1) as f64));
-        todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (fill shape not proven)");
+        (draw).line(&vec![((0), (y)), ((BOARD_W), (y))], __XlatePilColor::Tuple((0..3).collect::<Vec<i64>>().iter().cloned().map(|i| ((({ let __tup = FELT_TOP; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } as f64) + (({ let __tup = FELT_BOTTOM; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } - { let __tup = FELT_TOP; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } as f64)) * t) as i64)).collect::<Vec<_>>()));
     }
     let mut overlay = __XlateImage::new("RGBA", (BOARD_W), (BOARD_H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
     let mut odraw = __XlateImageDraw { img: (overlay).clone() };

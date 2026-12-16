@@ -6979,6 +6979,11 @@ pub fn __data_IMG_H() -> i64 {
     *DATA.get_or_init(|| __data_BOARD_SIZE() + 2 * MARGIN)
 }
 
+pub fn __data_MOVE_LABELS() -> &'static Vec<String> {
+    static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".chars().map(|__c| __c.to_string()).collect::<Vec<_>>())
+}
+
 pub const PAGE_NEXT_VALUE: &str = "__next_page__";
 
 pub const PAGE_PREV_VALUE: &str = "__prev_page__";
@@ -7010,7 +7015,7 @@ pub fn _shogi_background() -> __XlateImage {
         let mut strip = __XlateImage::new("RGB", (1), (__data_IMG_H()), __XlatePilColor::Int(0));
         for y in 0..__data_IMG_H() {
             let mut t = __truediv((y as f64), (std::cmp::max(1, __data_IMG_H() - 1) as f64));
-            todo!("UNIMPLEMENTED: PIL Image.putpixel is unsupported (color shape not proven)");
+            (strip).putpixel((0), (y), __XlatePilColor::Tuple((0..3).collect::<Vec<i64>>().iter().cloned().map(|i| ((({ let __tup = top; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } as f64) + (({ let __tup = bottom; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } - { let __tup = top; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } as f64)) * t) as i64)).collect::<Vec<_>>()));
         }
         let mut img = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)");
         let mut draw = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
@@ -7048,7 +7053,7 @@ pub fn _draw_piece_base(scale: i64) -> __XlateImage {
     let mut strip = __XlateImage::new("RGB", (1), (h), __XlatePilColor::Int(0));
     for y in 0..h {
         let mut t = __truediv((y as f64), (std::cmp::max(1, h - 1) as f64));
-        todo!("UNIMPLEMENTED: PIL Image.putpixel is unsupported (color shape not proven)");
+        (strip).putpixel((0), (y), __XlatePilColor::Tuple((0..3).collect::<Vec<i64>>().iter().cloned().map(|i| ((({ let __tup = top; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } as f64) + (({ let __tup = bottom; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } - { let __tup = top; match (i as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), -3 => __tup.0.clone(), -2 => __tup.1.clone(), -1 => __tup.2.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } } as f64)) * t) as i64)).collect::<Vec<_>>()));
     }
     let mut body = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)").convert("RGBA");
     let mut mask = __XlateImage::new("L", (w), (h), __XlatePilColor::Int(0));
@@ -7410,7 +7415,6 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
         let mut ASSET_DIR = asset_path(vec!["shogi".to_string()]);
-        let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".chars().map(|__c| __c.to_string()).collect::<Vec<_>>();
         let mut ShogiMoveView = ShogiMovePanel;
         let mut ShogiPromoteView = ShogiPromotePanel;
     })) {

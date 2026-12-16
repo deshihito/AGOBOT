@@ -2,8 +2,8 @@
   "source": "core/game/codenames/codenames.py",
   "from": "python",
   "to": "rust",
-  "total": 545,
-  "full": 541,
+  "total": 538,
+  "full": 534,
   "partial": 4,
   "unsupported": [],
   "partial_notes": [

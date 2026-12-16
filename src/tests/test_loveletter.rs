@@ -6428,7 +6428,7 @@ pub use crate::core::game::loveletter::loveletter::build_deck;
 pub fn make_game(hands: HashMap<i64, i64>, deck: Vec<i64>, players: &Value, turn: i64) -> crate::core::game::loveletter::loveletter::LoveLetterGame {
     let mut game = LoveLetterGame::new(serde_json::to_value(&({ let __v = (players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap(), __XlateRandom::new_seeded(0));
     game.hands = Some(serde_json::to_value(&(hands.clone())).unwrap());
-    game.deck = Some(serde_json::to_value(&(deck.iter().cloned().collect::<Vec<_>>())).unwrap());
+    game.deck = { let __src: Vec<i64> = (deck.iter().cloned().collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
     game.discards = { let __v = (players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|pid| (pid, vec![])).collect::<std::collections::HashMap<_, _>>();
     game.alive = Some(serde_json::to_value(&({ let __v = (players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap());
     game.protected = std::collections::HashSet::new();
@@ -6475,7 +6475,7 @@ impl DeckTest {
     }
     pub fn test_two_player_public_removed_3(&mut self) {
         let mut game = LoveLetterGame::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()]), __XlateRandom::new_seeded(0));
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![match &(game.removed) { Some(__pyv_5) => __xlate_py_from_json((__pyv_5)), None => __XlatePyVal::Null }]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((game.removed).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect())]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
     }
     pub fn test_player_count_validation(&mut self) {
         let __ut_res_6 = __xlate_catch(|| {
@@ -6571,7 +6571,7 @@ impl CardEffectTest {
     pub fn test_knight_tie_no_elimination(&mut self) {
         let mut game = make_game(HashMap::from([(1, 3), (2, 5), (3, 4)]), vec![6], &(serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()))).unwrap()), 0);
         game.begin_turn();
-        game.hands.as_mut().unwrap()[2] = serde_json::to_value(&(6)).unwrap();
+        game.hands.as_mut().unwrap()[(2) as usize] = serde_json::to_value(&(6)).unwrap();
         let mut ev = game.play(3, 2, ());
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("eliminated").to_string())), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }

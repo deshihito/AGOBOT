@@ -4903,7 +4903,7 @@ impl SokuNukeRtaFixTest {
         let mut guild = FakeGuild::new(serde_json::to_value(&(voice_client)).unwrap());
         let mut member = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(2)).unwrap()), ("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("guild".to_string(), serde_json::to_value(&(guild)).unwrap())]);
         let mut state = __XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(guild.channel)).unwrap()), ("member".to_string(), serde_json::to_value(&(member)).unwrap())]);
-        guild.channel.voice_states[member.get_attr("id")] = serde_json::to_value(&(state)).unwrap();
+        { let __vk_0 = member.get_attr("id"); let __vv_1 = serde_json::to_value(&(state)).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => guild.channel.voice_states[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { guild.channel.voice_states[__ki as usize] = __vv_1; } else { guild.channel.voice_states[__kn.to_string().as_str()] = __vv_1; }, __other => { guild.channel.voice_states[__other.to_string().as_str()] = __vv_1; } } }
         guild.voice_channels.push(serde_json::to_value(&(guild.channel)).unwrap());
         (SokuNukeRta::new(__XlateNamespace::new(vec![])).on_voice_state_update(member, __XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(())).unwrap())]), __XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(guild.channel)).unwrap())]))).await;
         (guild.channel.connect).assert_awaited_once_with(vec![], vec![("self_deaf".to_string(), __XlatePyVal::Bool((true)))]);

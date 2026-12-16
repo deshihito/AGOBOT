@@ -2,23 +2,34 @@
   "source": "tests/test_codenames.py",
   "from": "python",
   "to": "rust",
-  "total": 385,
-  "full": 381,
-  "partial": 3,
-  "unsupported": [
-    {
-      "src": "tests/test_codenames.py:9:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "return type of `indices_of` cannot be determined uniquely from its return statements"
-    }
-  ],
+  "total": 395,
+  "full": 389,
+  "partial": 6,
+  "unsupported": [],
   "partial_notes": [
     {
       "src": "tests/test_codenames.py:3:0",
       "node": "Import",
       "rule": "py-import-stdlib",
       "reason": "Python `random` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "tests/test_codenames.py:9:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `indices_of` inferred from same-module call sites/defaults: game: CodenamesGame, kind: String"
+    },
+    {
+      "src": "tests/test_codenames.py:9:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `indices_of` inferred as `Vec<i64>`"
+    },
+    {
+      "src": "tests/test_codenames.py:10:11",
+      "node": "ListComp",
+      "rule": "py-listcomp",
+      "reason": "list comprehension lowered to iterator chain"
     },
     {
       "src": "tests/test_codenames.py:50:4",

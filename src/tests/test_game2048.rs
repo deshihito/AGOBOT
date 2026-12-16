@@ -5363,8 +5363,8 @@ impl MoveTest {
         __xlate_assert_true(__XlatePyVal::Bool((game.r#move("left".to_string()))), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(game.board) { Some(__pyv_27) => __xlate_py_from_json((__pyv_27)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.score)) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
-        let mut tiles = todo!("UNIMPLEMENTED: generator expressions with multiple generators are not supported (laziness/short-circuit semantics are not modelled)").into_iter().sum::<i64>();
-        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        let mut tiles = { let mut __sum: i64 = 0; for row in game.board.into_iter() { for v in row.into_iter() { if v { __sum += 1; }}} __sum };
+        __xlate_assert_eq(__XlatePyVal::Int(((tiles)) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub fn test_ineffective_move_returns_false_and_no_spawn(&mut self) {
         let mut game = self.make(vec![vec![2, 4, 8, 16], vec![0, 0, 0, 0], vec![0, 0, 0, 0], vec![0, 0, 0, 0]]);

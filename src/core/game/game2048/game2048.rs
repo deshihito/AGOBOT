@@ -1870,7 +1870,7 @@ impl Game2048 {
             return;
         }
         let (mut r, mut c) = self.rng.choice(&empty);
-        ((self.board).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[c] = serde_json::to_value(&(if self.rng.random() < 0.1 { 4 } else { 2 })).unwrap();
+        ((self.board).as_ref().expect("NoneType is not subscriptable")).get(((r)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone()[(c) as usize] = serde_json::to_value(&(if self.rng.random() < 0.1 { 4 } else { 2 })).unwrap();
     }
     pub fn max_tile(&mut self) -> i64 {
         max(self.board.into_iter().map(|row| max(row)))

@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 375,
-  "full": 319,
-  "partial": 46,
+  "full": 324,
+  "partial": 42,
   "unsupported": [
     {
       "src": "tests/test_server_assist_webhook.py:39:4",
@@ -35,12 +35,6 @@
       "node": "Call",
       "rule": "py-stdlib-unittest",
       "reason": "argument type cannot be proven for assertion comparison"
-    },
-    {
-      "src": "tests/test_server_assist_webhook.py:114:8",
-      "node": "MethodCall",
-      "rule": null,
-      "reason": "method `assert_awaited_once` has no rule"
     },
     {
       "src": "tests/test_server_assist_webhook.py:125:8",

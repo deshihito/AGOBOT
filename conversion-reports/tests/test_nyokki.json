@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 1532,
-  "full": 1476,
-  "partial": 38,
+  "full": 1485,
+  "partial": 29,
   "unsupported": [
     {
       "src": "tests/test_nyokki.py:16:0",

@@ -2174,10 +2174,10 @@ impl TrpgSession {
         serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(self.channel_id)).unwrap()), (("thread_id").to_string(), serde_json::to_value(&(self.thread_id)).unwrap()), (("host_id").to_string(), serde_json::to_value(&(self.host_id)).unwrap()), (("pack_id").to_string(), (self.pack_id).clone()), (("scenario").to_string(), (self.scenario).clone()), (("characters").to_string(), (self.characters).clone()), (("phase").to_string(), serde_json::to_value(&(self.phase)).unwrap()), (("scene").to_string(), (self.scene).clone()), (("round").to_string(), serde_json::to_value(&(self.round)).unwrap()), (("pending_checks").to_string(), serde_json::to_value(&(self.pending_checks)).unwrap()), (("check_results").to_string(), serde_json::to_value(&(self.check_results)).unwrap()), (("revealed").to_string(), serde_json::to_value(&(self.revealed)).unwrap()), (("flags").to_string(), serde_json::to_value(&(self.flags)).unwrap()), (("log").to_string(), serde_json::to_value(&(__xlate_slice_vec(&self.log, Some(-20 as i64), None, None))).unwrap())].into_iter().collect())
     }
     pub fn from_dict(data: &Value, pack: &Value) -> TrpgSession {
-        let mut session = cls();
+        let mut session = TrpgSession::new(((data).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone()).as_i64().unwrap(), __get(&data, "thread_id"), ((data).get("host_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "host_id"))).clone()).as_i64().unwrap(), pack, &((data).get("scenario").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "scenario"))).clone()), (data).get("characters").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "characters"))).clone().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (uid, c) = __comp_item.clone(); Some((__xlate_parse_int(&uid), c)) }).collect::<std::collections::HashMap<_, _>>());
         session.phase = __get_str(&data, "phase", "playing");
-        session.scene = __get_or(&data, "scene", serde_json::to_value(&(session.scene)).unwrap());
-        session.round = __get_or(&data, "round", serde_json::to_value(&(0)).unwrap());
+        session.scene = __get_or(&data, "scene", session.scene);
+        session.round = (__get_or(&data, "round", serde_json::to_value(&(0)).unwrap())).as_i64().unwrap();
         session.pending_checks = __get_or(&data, "pending_checks", serde_json::Value::Array(vec![]));
         session.check_results = __get_or(&data, "check_results", serde_json::Value::Array(vec![]));
         session.revealed = __get_or(&data, "revealed", serde_json::Value::Array(vec![]));

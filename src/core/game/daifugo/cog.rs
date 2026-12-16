@@ -2519,7 +2519,7 @@ pub fn table_image(g: DaifugoGame) -> Option<Vec<u8>> {
         return { None };
     }
     let mut specs = cards_specs(g.table);
-    Some(render_cached(("daifugo-table".to_string(), specs), || render_card_hand(specs.into_iter().collect::<Vec<_>>(), "場のカード", 104, 1024)))
+    Some(render_cached(("daifugo-table".to_string(), specs), || render_card_hand(specs.iter().cloned().collect::<Vec<_>>(), "場のカード", 104, 1024)))
 }
 
 // UNIMPLEMENTED: function `hand_file` has unannotated parameter(s): cards, filename (core/game/daifugo/cog.py:298:0)

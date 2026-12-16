@@ -6154,10 +6154,10 @@ impl PokerMoneyTest {
     }
     pub async fn test_rebuy_only_when_low(&mut self) {
         self.table.phase = "continue".to_string();
-        self.table.stacks[1] = serde_json::to_value(&(500)).unwrap();
+        self.table.stacks[(1) as usize] = serde_json::to_value(&(500)).unwrap();
         let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 100)).await;
         __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
-        self.table.stacks[1] = serde_json::to_value(&(50)).unwrap();
+        self.table.stacks[(1) as usize] = serde_json::to_value(&(50)).unwrap();
         let (mut ok, _) = (self.cog.buy_in(self.table, user(1), 100)).await;
         __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(self.table.stacks)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((150)) as i128), self.__base.long_message, None);

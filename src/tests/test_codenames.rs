@@ -950,6 +950,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -6399,7 +6407,9 @@ fn __xlate_py_bytes_method(__b: &[u8], __name: &str, __args: &[__XlatePyVal]) ->
 pub use crate::core::game::codenames::codenames::WORD_BANK;
 pub use crate::core::game::codenames::codenames::CodenamesGame;
 
-// UNIMPLEMENTED: return type of `indices_of` cannot be determined uniquely from its return statements (tests/test_codenames.py:9:0)
+pub fn indices_of(game: crate::core::game::codenames::codenames::CodenamesGame, kind: String) -> Vec<i64> {
+    game.key.iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().iter().filter_map(|__comp_item| { let (i, k) = __comp_item.clone(); if k == kind { Some(i) } else { None } }).collect::<Vec<_>>()
+}
 
 pub struct BankAndSetupTest {
     pub __base: __XlateTestCase,
@@ -6438,16 +6448,16 @@ impl BankAndSetupTest {
         let mut game = CodenamesGame::new("red".to_string(), __XlateRandom::new_seeded(0));
         __xlate_assert_eq(__xlate_py_builtin("len", vec![match &(game.words) { Some(__pyv_12) => __xlate_py_from_json((__pyv_12)), None => __XlatePyVal::Null }]), __XlatePyVal::Int(((25)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_set_of(match &(game.words) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null })]), __XlatePyVal::Int(((25)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((((indices_of(game, "red".to_string())).len() as i64))) as i128), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((((indices_of(game, "blue".to_string())).len() as i64))) as i128), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((((indices_of(game, "neutral".to_string())).len() as i64))) as i128), __XlatePyVal::Int(((7)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((((indices_of(game, "assassin".to_string())).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((indices_of(game, "red".to_string())).iter().map(|__pyv_19| __XlatePyVal::Int((*(__pyv_19)) as i128)).collect())]), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((indices_of(game, "blue".to_string())).iter().map(|__pyv_22| __XlatePyVal::Int((*(__pyv_22)) as i128)).collect())]), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((indices_of(game, "neutral".to_string())).iter().map(|__pyv_25| __XlatePyVal::Int((*(__pyv_25)) as i128)).collect())]), __XlatePyVal::Int(((7)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((indices_of(game, "assassin".to_string())).iter().map(|__pyv_28| __XlatePyVal::Int((*(__pyv_28)) as i128)).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.remaining("red".to_string()))) as i128), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
     }
     pub fn test_first_team_blue_gets_9(&mut self) {
         let mut game = CodenamesGame::new("blue".to_string(), __XlateRandom::new_seeded(0));
-        __xlate_assert_eq(__XlatePyVal::Int(((((indices_of(game, "blue".to_string())).len() as i64))) as i128), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((((indices_of(game, "red".to_string())).len() as i64))) as i128), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((indices_of(game, "blue".to_string())).iter().map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128)).collect())]), __XlatePyVal::Int(((9)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((indices_of(game, "red".to_string())).iter().map(|__pyv_34| __XlatePyVal::Int((*(__pyv_34)) as i128)).collect())]), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
     }
 }
 
@@ -6481,18 +6491,18 @@ impl HintTest {
     pub fn test_hint_flow_and_validation(&mut self) {
         let mut game = CodenamesGame::new("red".to_string(), __XlateRandom::new_seeded(1));
         __xlate_assert_eq(__XlatePyVal::Str((game.phase).to_string()), __XlatePyVal::Str(("hint").to_string()), self.__base.long_message, None);
-        let __ut_res_17 = __xlate_catch(|| {
+        let __ut_res_35 = __xlate_catch(|| {
             game.give_hint("blue".to_string(), "手がかり".to_string(), 1);
         });
-        let _ = __xlate_check_raises(__ut_res_17, "ValueError", "ValueError", None, self.__base.long_message, None);
-        let __ut_res_18 = __xlate_catch(|| {
+        let _ = __xlate_check_raises(__ut_res_35, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let __ut_res_36 = __xlate_catch(|| {
             game.give_hint("red".to_string(), __str_of(&(((game.words).as_ref().expect("NoneType is not subscriptable")).get(((0)) as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone())), 1);
         });
-        let _ = __xlate_check_raises(__ut_res_18, "ValueError", "ValueError", None, self.__base.long_message, None);
-        let __ut_res_19 = __xlate_catch(|| {
+        let _ = __xlate_check_raises(__ut_res_36, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let __ut_res_37 = __xlate_catch(|| {
             game.give_hint("red".to_string(), "手がかり".to_string(), 10);
         });
-        let _ = __xlate_check_raises(__ut_res_19, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_37, "ValueError", "ValueError", None, self.__base.long_message, None);
         game.give_hint("red".to_string(), "手がかり".to_string(), 2);
         __xlate_assert_eq(__XlatePyVal::Str((game.phase).to_string()), __XlatePyVal::Str(("guess").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.guesses_left)) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
@@ -6541,28 +6551,28 @@ impl GuessTest {
     }
     pub fn test_own_color_continues(&mut self) {
         let mut game = self.make(2);
-        let mut ev = game.guess("red".to_string(), indices_of(game, "red".to_string())[(0) as usize]);
+        let mut ev = game.guess("red".to_string(), __xlate_index(&(indices_of(game, "red".to_string())), 0 as i64));
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(ev)), __XlatePyVal::Str(("kind").to_string())), __XlatePyVal::Str(("red").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((game.turn).to_string()), __XlatePyVal::Str(("red").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.remaining("red".to_string()))) as i128), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
     }
     pub fn test_neutral_ends_turn(&mut self) {
         let mut game = self.make(2);
-        game.guess("red".to_string(), indices_of(game, "neutral".to_string())[(0) as usize]);
+        game.guess("red".to_string(), __xlate_index(&(indices_of(game, "neutral".to_string())), 0 as i64));
         __xlate_assert_eq(__XlatePyVal::Str((game.turn).to_string()), __XlatePyVal::Str(("blue").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((game.phase).to_string()), __XlatePyVal::Str(("hint").to_string()), self.__base.long_message, None);
     }
     pub fn test_opponent_color_ends_turn_and_helps_opponent(&mut self) {
         let mut game = self.make(2);
-        game.guess("red".to_string(), indices_of(game, "blue".to_string())[(0) as usize]);
+        game.guess("red".to_string(), __xlate_index(&(indices_of(game, "blue".to_string())), 0 as i64));
         __xlate_assert_eq(__XlatePyVal::Str((game.turn).to_string()), __XlatePyVal::Str(("blue").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((game.remaining("blue".to_string()))) as i128), __XlatePyVal::Int(((7)) as i128), self.__base.long_message, None);
     }
     pub fn test_assassin_instant_loss(&mut self) {
         let mut game = self.make(2);
-        let mut ev = game.guess("red".to_string(), indices_of(game, "assassin".to_string())[(0) as usize]);
+        let mut ev = game.guess("red".to_string(), __xlate_index(&(indices_of(game, "assassin".to_string())), 0 as i64));
         __xlate_assert_eq(__XlatePyVal::Str((game.phase).to_string()), __XlatePyVal::Str(("done").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(match &(game.winner) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("blue").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(game.winner) { Some(__pyv_39) => __xlate_py_from_json((__pyv_39)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("blue").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((game.loser_reason).to_string()), __XlatePyVal::Str(("assassin").to_string()), self.__base.long_message, None);
         { let __v = __xlate_py_from_json(&(ev)); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
     }
@@ -6570,7 +6580,7 @@ impl GuessTest {
         let mut game = CodenamesGame::new("red".to_string(), __XlateRandom::new_seeded(5));
         game.give_hint("red".to_string(), "ヒント".to_string(), 0);
         __xlate_assert_eq(__XlatePyVal::Int(((game.guesses_left)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        game.guess("red".to_string(), indices_of(game, "red".to_string())[(0) as usize]);
+        game.guess("red".to_string(), __xlate_index(&(indices_of(game, "red".to_string())), 0 as i64));
         __xlate_assert_eq(__XlatePyVal::Str((game.turn).to_string()), __XlatePyVal::Str(("blue").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((game.phase).to_string()), __XlatePyVal::Str(("hint").to_string()), self.__base.long_message, None);
     }
@@ -6589,16 +6599,16 @@ impl GuessTest {
             game.guess("red".to_string(), i);
         }
         __xlate_assert_eq(__XlatePyVal::Str((game.phase).to_string()), __XlatePyVal::Str(("done").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(match &(game.winner) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("red").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(game.winner) { Some(__pyv_41) => __xlate_py_from_json((__pyv_41)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("red").to_string()), self.__base.long_message, None);
     }
     pub fn test_revealed_word_cannot_be_guessed_again(&mut self) {
         let mut game = self.make(2);
-        let mut idx = indices_of(game, "red".to_string())[(0) as usize];
+        let mut idx = __xlate_index(&(indices_of(game, "red".to_string())), 0 as i64);
         game.guess("red".to_string(), idx);
-        let __ut_res_24 = __xlate_catch(|| {
+        let __ut_res_42 = __xlate_catch(|| {
             game.guess("red".to_string(), idx);
         });
-        let _ = __xlate_check_raises(__ut_res_24, "ValueError", "ValueError", None, self.__base.long_message, None);
+        let _ = __xlate_check_raises(__ut_res_42, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
 }
 

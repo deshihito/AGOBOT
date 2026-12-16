@@ -2,8 +2,8 @@
   "source": "tests/test_sarashina_ai.py",
   "from": "python",
   "to": "rust",
-  "total": 640,
-  "full": 574,
+  "total": 639,
+  "full": 573,
   "partial": 43,
   "unsupported": [
     {

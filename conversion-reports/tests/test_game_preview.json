@@ -3,8 +3,8 @@
   "from": "python",
   "to": "rust",
   "total": 662,
-  "full": 611,
-  "partial": 32,
+  "full": 613,
+  "partial": 30,
   "unsupported": [
     {
       "src": "tests/test_game_preview.py:15:0",

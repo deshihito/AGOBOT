@@ -8477,7 +8477,7 @@ impl CogPanelAsyncTest {
         let mut channel = FakeChannel::new(serde_json::to_value(&(777)).unwrap(), guild, "game".to_string());
         let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, { let _ = (()); serde_json::Value::Null });
         let mut cog = WireCut::new(FakeBot::new(vec![channel]));
-        let mut inter = FakeInteraction::new(host, serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(host, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_game_preview.py:174:8)
         let mut view = inter.response.sent[(0) as usize].view;
         __xlate_assert_in(match &(preview_notice_line("wirecut".to_string())) { Some(__pyv_38) => __XlatePyVal::Str((__pyv_38).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((panel_text(view)).to_string()), self.__base.long_message, None);
@@ -8491,7 +8491,7 @@ impl CogPanelAsyncTest {
         let mut session = ItoSession::new(vec![1, 2], vec!["テーマ".to_string()], { None });
         session.next_round();
         (cog._round_panel(channel, session)).await;
-        __xlate_assert_in(match &(preview_notice_line("ito".to_string())) { Some(__pyv_40) => __XlatePyVal::Str((__pyv_40).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((panel_text(__xlate_index(&(channel.sent), 0 as i64).get("view").cloned().unwrap_or(serde_json::Value::Null))).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(match &(preview_notice_line("ito".to_string())) { Some(__pyv_40) => __XlatePyVal::Str((__pyv_40).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((panel_text(__xlate_index(&(channel.sent), 0 as i64).view)).to_string()), self.__base.long_message, None);
     }
     pub async fn test_hoshi_phase_panel(&mut self) {
         use crate::core::game::hoshi::cog::Hoshi;
@@ -8501,7 +8501,7 @@ impl CogPanelAsyncTest {
         let mut cog = Hoshi::new(FakeBot::new(vec![channel]));
         let mut game = HoshiGame::new(vec![1, 2, 3], Some(__XlateRandom::new_seeded(0)));
         (cog._phase_panel(channel, game)).await;
-        __xlate_assert_in(match &(preview_notice_line("hoshi".to_string())) { Some(__pyv_42) => __XlatePyVal::Str((__pyv_42).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((panel_text(__xlate_index(&(channel.sent), 0 as i64).get("view").cloned().unwrap_or(serde_json::Value::Null))).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(match &(preview_notice_line("hoshi".to_string())) { Some(__pyv_42) => __XlatePyVal::Str((__pyv_42).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str((panel_text(__xlate_index(&(channel.sent), 0 as i64).view)).to_string()), self.__base.long_message, None);
     }
 }
 
@@ -8605,7 +8605,7 @@ impl StartNoticeTest {
         let mut channel = FakeChannel::new(serde_json::to_value(&(780)).unwrap(), guild, "game".to_string());
         let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, { let _ = (()); serde_json::Value::Null });
         let mut hub = GameHub::new(serde_json::to_value(&(_StubBot::new(serde_json::to_value(&(cogs)).unwrap()))).unwrap());
-        let mut inter = FakeInteraction::new(host, serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(host, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         inter.followup = _RecordingFollowup::new();
         (hub, inter)
     }

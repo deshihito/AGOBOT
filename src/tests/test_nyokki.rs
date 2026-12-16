@@ -863,16 +863,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
     }
 }
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -6886,13 +6876,13 @@ pub struct CogMessageTest {
     pub members: HashMap<i64, crate::tests::game_fakes::FakeMember>,
     pub cog: crate::core::game::nyokki::cog::Nyokki,
     pub clock: Vec<f64>,
-    pub session: Option<Value>,
+    pub session: crate::core::game::nyokki::nyokki::NyokkiSession,
     pub r#match: crate::core::game::nyokki::cog::_Match,
 }
 impl CogMessageTest {
-    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), other_channel: FakeChannel::__xlate_placeholder(), members: std::collections::HashMap::new(), cog: Nyokki::__xlate_placeholder(), clock: Vec::new(), session: None, r#match: _Match::__xlate_placeholder() } }
+    pub fn __xlate_placeholder() -> Self { Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), other_channel: FakeChannel::__xlate_placeholder(), members: std::collections::HashMap::new(), cog: Nyokki::__xlate_placeholder(), clock: Vec::new(), session: NyokkiSession::__xlate_placeholder(), r#match: _Match::__xlate_placeholder() } }
     pub fn new() -> Self {
-        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), other_channel: FakeChannel::__xlate_placeholder(), members: std::collections::HashMap::new(), cog: Nyokki::__xlate_placeholder(), clock: Vec::new(), session: None, r#match: _Match::__xlate_placeholder() };
+        let mut __this = Self { __base: __XlateTestCase::new(), guild: crate::tests::game_fakes::FakeGuild::new(0i64), channel: FakeChannel::__xlate_placeholder(), other_channel: FakeChannel::__xlate_placeholder(), members: std::collections::HashMap::new(), cog: Nyokki::__xlate_placeholder(), clock: Vec::new(), session: NyokkiSession::__xlate_placeholder(), r#match: _Match::__xlate_placeholder() };
         __this
     }
     pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
@@ -6955,56 +6945,56 @@ impl CogMessageTest {
         self.cog._now = || __xlate_index(&(self.clock), 0 as i64);
         let mut session = NyokkiSession::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(3)).unwrap()]), serde_json::Value::Array(Vec::new()), Some(__XlateRandom::new_seeded(1)));
         session.start_round(0.0);
-        self.session = Some(serde_json::to_value(&(session)).unwrap());
-        self.r#match = _Match::new(serde_json::to_value(&(self.channel)).unwrap(), session);
+        self.session = session;
+        self.r#match = _Match::new(self.channel, session);
         self.cog.matches[self.channel.id] = serde_json::to_value(&(self.r#match)).unwrap();
     }
     pub async fn say(&mut self, uid: i64, text: String, channel: Option<crate::tests::game_fakes::FakeChannel>) -> ReactableMessage {
-        let mut message = ReactableMessage::new(vec![(self.members).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone(), serde_json::to_value(&({ let __v = (channel).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { self.channel } })).unwrap(), serde_json::to_value(&(text)).unwrap()], HashMap::new());
+        let mut message = ReactableMessage::new(vec![(self.members).get(&uid).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid))).clone(), { let __v = (channel).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { self.channel } }, serde_json::to_value(&(text)).unwrap()], HashMap::new());
         (self.cog.on_message(message)).await;
         message
     }
     pub async fn test_first_declaration_reacts_sprout(&mut self) {
         let mut message = (self.say(1, "1ニョッキ！".to_string(), { None })).await;
         __xlate_assert_eq(__XlatePyVal::List((message.reactions).iter().map(|__pyv_123| __XlatePyVal::Str((__pyv_123).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("🌱").to_string())]), self.__base.long_message, None);
-        { let __v = __xlate_py_from_json(&((self.session).as_ref().and_then(|__v| __v.get("pending")).cloned().unwrap_or(serde_json::Value::Null))); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(self.session.pending) { Some(__pyv_125) => __xlate_py_from_json((__pyv_125)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
     }
     pub async fn test_chat_text_is_not_a_declaration(&mut self) {
         let mut message = (self.say(1, "1ニョッキ！って言えばいいの？".to_string(), { None })).await;
-        __xlate_assert_eq(__XlatePyVal::List((message.reactions).iter().map(|__pyv_125| __XlatePyVal::Str((__pyv_125).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        { let __v = __xlate_py_from_json(&((self.session).as_ref().and_then(|__v| __v.get("pending")).cloned().unwrap_or(serde_json::Value::Null))); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __xlate_assert_eq(__XlatePyVal::List((message.reactions).iter().map(|__pyv_127| __XlatePyVal::Str((__pyv_127).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        { let __v = match &(self.session.pending) { Some(__pyv_129) => __xlate_py_from_json((__pyv_129)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub async fn test_non_participant_and_other_channel_ignored(&mut self) {
         let mut outsider = FakeMember::new(serde_json::to_value(&(99)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
-        let mut message = ReactableMessage::new(vec![outsider, serde_json::to_value(&(self.channel)).unwrap(), serde_json::Value::String(("1ニョッキ！").to_string())], HashMap::new());
+        let mut message = ReactableMessage::new(vec![outsider, self.channel, serde_json::Value::String(("1ニョッキ！").to_string())], HashMap::new());
         (self.cog.on_message(message)).await;
-        { let __v = __xlate_py_from_json(&((self.session).as_ref().and_then(|__v| __v.get("pending")).cloned().unwrap_or(serde_json::Value::Null))); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(self.session.pending) { Some(__pyv_131) => __xlate_py_from_json((__pyv_131)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         message = (self.say(1, "1ニョッキ！".to_string(), Some(self.other_channel))).await;
-        __xlate_assert_eq(__XlatePyVal::List((message.reactions).iter().map(|__pyv_127| __XlatePyVal::Str((__pyv_127).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        { let __v = __xlate_py_from_json(&((self.session).as_ref().and_then(|__v| __v.get("pending")).cloned().unwrap_or(serde_json::Value::Null))); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        __xlate_assert_eq(__XlatePyVal::List((message.reactions).iter().map(|__pyv_133| __XlatePyVal::Str((__pyv_133).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        { let __v = match &(self.session.pending) { Some(__pyv_135) => __xlate_py_from_json((__pyv_135)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub async fn test_bot_author_ignored(&mut self) {
         let mut bot_member = FakeMember::new(serde_json::to_value(&(50)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         bot_member.bot = true;
-        let mut message = ReactableMessage::new(vec![bot_member, serde_json::to_value(&(self.channel)).unwrap(), serde_json::Value::String(("1ニョッキ！").to_string())], HashMap::new());
+        let mut message = ReactableMessage::new(vec![bot_member, self.channel, serde_json::Value::String(("1ニョッキ！").to_string())], HashMap::new());
         (self.cog.on_message(message)).await;
-        { let __v = __xlate_py_from_json(&((self.session).as_ref().and_then(|__v| __v.get("pending")).cloned().unwrap_or(serde_json::Value::Null))); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(self.session.pending) { Some(__pyv_137) => __xlate_py_from_json((__pyv_137)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
     pub async fn test_collision_reactions_and_announcement(&mut self) {
         let mut first = (self.say(1, "1ニョッキ！".to_string(), { None })).await;
         let mut second = (self.say(2, "1ニョッキ！".to_string(), { None })).await;
-        __xlate_assert_eq(__XlatePyVal::List((first.reactions).iter().map(|__pyv_129| __XlatePyVal::Str((__pyv_129).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("🌱").to_string()), __XlatePyVal::Str(("💥").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((second.reactions).iter().map(|__pyv_131| __XlatePyVal::Str((__pyv_131).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("💥").to_string())]), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_from_json(&((self.session).as_ref().and_then(|__v| __v.get("round_over")).cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.texts().into_iter().map(|t| t.contains(&"カブり"))).collect::<Vec<_>>()).iter().map(|__pyv_134| __XlatePyVal::Bool(*(__pyv_134))).collect())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((first.reactions).iter().map(|__pyv_139| __XlatePyVal::Str((__pyv_139).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("🌱").to_string()), __XlatePyVal::Str(("💥").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((second.reactions).iter().map(|__pyv_141| __XlatePyVal::Str((__pyv_141).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("💥").to_string())]), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((self.session.round_over)), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((self.channel.texts().iter().cloned().map(|t| t.contains("カブり"))).collect::<Vec<_>>()).iter().map(|__pyv_144| __XlatePyVal::Bool(*(__pyv_144))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_late_same_number_is_wrong_number(&mut self) {
         (self.say(1, "1ニョッキ！".to_string(), { None })).await;
         self.clock[0 as usize] = GRACE_SECONDS + 0.5;
         let mut message = (self.say(2, "1ニョッキ！".to_string(), { None })).await;
-        __xlate_assert_eq(__XlatePyVal::List((message.reactions).iter().map(|__pyv_136| __XlatePyVal::Str((__pyv_136).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("❌").to_string())]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&((self.session).as_ref().and_then(|__v| __v.get("outs")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Int(((1)) as i128), __xlate_py_from_json(&((self.session).as_ref().and_then(|__v| __v.get("escaped")).cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((message.reactions).iter().map(|__pyv_146| __XlatePyVal::Str((__pyv_146).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("❌").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(match &(self.session.outs) { Some(__pyv_149) => __xlate_py_from_json((__pyv_149)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Set((self.session.escaped).iter().map(|__pyv_151| __xlate_py_from_json((__pyv_151))).collect()), self.__base.long_message, None);
     }
 }
 
@@ -7063,14 +7053,14 @@ impl CogMatchFlowTest {
         cog._now = clock.now;
         cog._sleep = clock.sleep;
         let mut session = NyokkiSession::new(serde_json::Value::Array(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(-1001)).unwrap(), serde_json::to_value(&(-1002)).unwrap()]), serde_json::to_value(&(std::collections::HashSet::from([-1001, -1002]))).unwrap(), Some(__XlateRandom::new_seeded(7)));
-        let mut r#match = _Match::new(serde_json::to_value(&(channel)).unwrap(), session);
+        let mut r#match = _Match::new(channel, session);
         cog.matches[channel.id] = serde_json::to_value(&(r#match)).unwrap();
         (cog._run_match(r#match)).await;
         __xlate_assert_true(__XlatePyVal::Bool((r#match.over)), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((session.finished)), self.__base.long_message, None);
         let mut texts = channel.texts();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"最終結果"))).collect::<Vec<_>>()).iter().map(|__pyv_140| __XlatePyVal::Bool(*(__pyv_140))).collect())]), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((channel.sent.iter().cloned().map(|m| __xlate_value_compare("in", &serde_json::to_value(&("ニョッキ！")).unwrap(), &{ let __v = (m.get("content").cloned().unwrap_or(serde_json::Value::Null)).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::String(("").to_string()) } }))).collect::<Vec<_>>()).iter().map(|__pyv_143| __XlatePyVal::Bool(*(__pyv_143))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.iter().cloned().map(|t| t.contains("最終結果"))).collect::<Vec<_>>()).iter().map(|__pyv_154| __XlatePyVal::Bool(*(__pyv_154))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((channel.sent.iter().cloned().map(|m| (m.content || !("").is_empty()).contains(&"ニョッキ！"))).collect::<Vec<_>>()).iter().map(|__pyv_157| __XlatePyVal::Bool(*(__pyv_157))).collect())]), self.__base.long_message, None);
     }
     pub async fn test_lobby_to_match_end_to_end(&mut self) {
         let mut guild = FakeGuild::new(1);
@@ -7081,7 +7071,7 @@ impl CogMatchFlowTest {
         let mut clock = VirtualClock::new();
         cog._now = clock.now;
         cog._sleep = clock.sleep;
-        let mut inter = FakeInteraction::new(host, serde_json::to_value(&(channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
+        let mut inter = FakeInteraction::new(host, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (cog.start_recruit(inter)).await;
         let mut panel = inter.response.sent[(0) as usize].view;
         let mut buttons = panel.walk_children().into_iter().filter(|b| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|b| (b.label, b)).collect::<std::collections::HashMap<_, _>>();
@@ -7096,8 +7086,8 @@ impl CogMatchFlowTest {
                 break;
             }
         }
-        __xlate_assert_not_in(match &(channel.id) { Some(__pyv_145) => __xlate_py_from_json((__pyv_145)), None => __XlatePyVal::Null }, __XlatePyVal::Set((cog.channels).iter().map(|__pyv_147| __xlate_py_from_json((__pyv_147))).collect()), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((channel.texts().into_iter().map(|t| t.contains(&"最終結果"))).collect::<Vec<_>>()).iter().map(|__pyv_150| __XlatePyVal::Bool(*(__pyv_150))).collect())]), self.__base.long_message, None);
+        __xlate_assert_not_in(match &(channel.id) { Some(__pyv_159) => __xlate_py_from_json((__pyv_159)), None => __XlatePyVal::Null }, __XlatePyVal::Set((cog.channels).iter().map(|__pyv_161| __xlate_py_from_json((__pyv_161))).collect()), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((channel.texts().iter().cloned().map(|t| t.contains("最終結果"))).collect::<Vec<_>>()).iter().map(|__pyv_164| __XlatePyVal::Bool(*(__pyv_164))).collect())]), self.__base.long_message, None);
     }
 }
 

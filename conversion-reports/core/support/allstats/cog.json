@@ -2,9 +2,9 @@
   "source": "core/support/allstats/cog.py",
   "from": "python",
   "to": "rust",
-  "total": 43,
-  "full": 33,
-  "partial": 5,
+  "total": 115,
+  "full": 90,
+  "partial": 6,
   "unsupported": [
     {
       "src": "core/support/allstats/cog.py:3:0",
@@ -31,10 +31,94 @@
       "reason": "discord transport attribute .author is unsupported"
     },
     {
-      "src": "core/support/allstats/cog.py:30:0",
-      "node": "Class",
-      "rule": "py-class-data",
-      "reason": "inheritance from commands.Cog is not supported in v1"
+      "src": "core/support/allstats/cog.py:37:26",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/support/allstats/cog.py:37:26",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `subprocess.check_output` has no rule"
+    },
+    {
+      "src": "core/support/allstats/cog.py:37:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `decode` has no rule"
+    },
+    {
+      "src": "core/support/allstats/cog.py:37:26",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/support/allstats/cog.py:40:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "keyword arguments are not supported"
+    },
+    {
+      "src": "core/support/allstats/cog.py:40:25",
+      "node": "Call",
+      "rule": null,
+      "reason": "module function `subprocess.check_output` has no rule"
+    },
+    {
+      "src": "core/support/allstats/cog.py:40:25",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `decode` has no rule"
+    },
+    {
+      "src": "core/support/allstats/cog.py:40:25",
+      "node": "MethodCall",
+      "rule": null,
+      "reason": "method `strip` has no rule"
+    },
+    {
+      "src": "core/support/allstats/cog.py:47:4",
+      "node": "Function",
+      "rule": "py-fn-def",
+      "reason": "function `_get_py_file_tree` has unannotated parameter(s): ignore_dirs"
+    },
+    {
+      "src": "core/support/allstats/cog.py:89:4",
+      "node": "Decorator",
+      "rule": "py-decorator",
+      "reason": "decorator `@commands.check(is_all_stats_allowed)` is unsupported by default"
+    },
+    {
+      "src": "core/support/allstats/cog.py:90:8",
+      "node": "AsyncWith",
+      "rule": null,
+      "reason": "statement AsyncWith is not supported in v1"
+    },
+    {
+      "src": "core/support/allstats/cog.py:222:4",
+      "node": "Decorator",
+      "rule": "py-decorator",
+      "reason": "decorator `@all_stats.error` is unsupported by default"
+    },
+    {
+      "src": "core/support/allstats/cog.py:224:11",
+      "node": "Call",
+      "rule": "py-isinstance",
+      "reason": "isinstance target/class is not statically known"
+    },
+    {
+      "src": "core/support/allstats/cog.py:226:22",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "discord transport method .send() is unsupported"
+    },
+    {
+      "src": "core/support/allstats/cog.py:231:18",
+      "node": "MethodCall",
+      "rule": "py-discord-cog",
+      "reason": "discord transport method .send() is unsupported"
     }
   ],
   "partial_notes": [
@@ -67,6 +151,12 @@
       "node": "Import",
       "rule": "py-discord-data",
       "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/support/allstats/cog.py:33:26",
+      "node": "MethodCall",
+      "rule": "py-stdlib-datetime",
+      "reason": "naive now() modelled in UTC"
     }
   ],
   "llm_filled": 0,

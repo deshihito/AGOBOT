@@ -2867,7 +2867,9 @@ impl PokerTable {
 
 // UNIMPLEMENTED: class ContinuePanel: inheritance from GamePanelView is not supported in v1 (core/game/poker/cog.py:514:0)
 
-// UNIMPLEMENTED: return type of `_round_signature` cannot be determined uniquely from its return statements (core/game/poker/cog.py:558:0)
+pub fn _round_signature(r: BettingRound) -> (Option<Value>, Option<Value>, i64, Vec<(String, Value)>) {
+    (r.current_player(), r.current_bet, ((r.folded).len() as i64), { let mut __v = (r.contributions).as_ref().expect("NoneType has no attribute 'items'").as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned().collect::<Vec<_>>())
+}
 
 #[derive(Clone)]
 pub struct Poker {
@@ -2922,7 +2924,7 @@ impl Poker {
             return (false, Some("バイインの処理に失敗しました。もう一度お試しください。".to_string()));
         }
         (self._record_history(__str_of(&user.get_attr("id")), POKER_HOUSE_ID, amount, "poker_buyin")).await;
-        t.stacks[user.get_attr("id")] = serde_json::to_value(&(__xlate_value_binop("+", &__get_or(&t.stacks, user.get_attr("id"), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(amount)).unwrap()))).unwrap();
+        { let __vk_14 = user.get_attr("id"); let __vv_15 = serde_json::to_value(&(__xlate_value_binop("+", &__get_or(&t.stacks, user.get_attr("id"), serde_json::to_value(&(0)).unwrap()), &serde_json::to_value(&(amount)).unwrap()))).unwrap(); match &__vk_14 { serde_json::Value::String(__ks) => t.stacks[__ks.as_str()] = __vv_15, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { t.stacks[__ki as usize] = __vv_15; } else { t.stacks[__kn.to_string().as_str()] = __vv_15; }, __other => { t.stacks[__other.to_string().as_str()] = __vv_15; } } }
         self.custody.set(t.channel_id, user.get_attr("id"), &((t.stacks).get((user.get_attr("id")).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", user.get_attr("id")))).clone()));
         (true, Some(format!("{} チップをバイインしました（残りスタック {}）。", __xlate_pyformat_i64(amount, ","), __xlate_pyformat_value(&(t.stacks).get((user.get_attr("id")).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", user.get_attr("id")))).clone(), ","))))
     }
@@ -2946,7 +2948,7 @@ impl Poker {
             return false;
         }
         (self._record_history(POKER_HOUSE_ID, __str_of(&uid), amount, "poker_cashout")).await;
-        t.stacks[uid] = serde_json::to_value(&(0)).unwrap();
+        { let __vk_16 = uid; let __vv_17 = serde_json::to_value(&(0)).unwrap(); match &__vk_16 { serde_json::Value::String(__ks) => t.stacks[__ks.as_str()] = __vv_17, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { t.stacks[__ki as usize] = __vv_17; } else { t.stacks[__kn.to_string().as_str()] = __vv_17; }, __other => { t.stacks[__other.to_string().as_str()] = __vv_17; } } }
         self.custody.set(t.channel_id, uid, &(serde_json::to_value(&(0)).unwrap()));
         true
     }
@@ -2968,24 +2970,24 @@ impl Poker {
             for (uid, amount) in users.iter() {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_16: Option<()> = None;
-                    let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
-                    let mut __try_jump_14: u8 = 0;
-                    let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
+                    let mut __try_ret_20: Option<()> = None;
+                    let mut __try_pend_21: Option<Box<dyn std::any::Any + Send>> = None;
+                    let mut __try_jump_18: u8 = 0;
+                    let __try_res_19 = __xlate_catch_future((async || -> Option<()> {
                         let mut result = (wallet._change_balance(format!("{}", uid), amount)).await;
                         if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                             __data_logger().critical(&format!("poker: 未精算チップの返金に失敗しました。手動対応が必要です user={} amount={}", uid, amount));
-                            { __try_jump_14 = 2; return None; }
+                            { __try_jump_18 = 2; return None; }
                         }
                         (self._record_history(POKER_HOUSE_ID, format!("{}", uid), amount, "poker_chips_refund")).await;
                         self.custody.set(channel_id, uid, &(serde_json::to_value(&(0)).unwrap()));
                         __data_logger().info(&format!("poker: 未精算チップを返金しました user={} amount={}", uid, amount));
                         None
                     })()).await;
-                    match __try_res_15 {
+                    match __try_res_19 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_16 = __r;
+                                __try_ret_20 = __r;
                             } else {
                             }
                         }
@@ -2993,29 +2995,29 @@ impl Poker {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    let __h_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                         __data_logger().exception(&format!("poker: 未精算チップの返金で例外 user={}", uid));
                                         None
                                     }));
-                                    match __h_res_18 {
-                                        Ok(__hr) => { __try_ret_16 = __hr; }
-                                        Err(__hp) => { __try_pend_17 = Some(__hp); }
+                                    match __h_res_22 {
+                                        Ok(__hr) => { __try_ret_20 = __hr; }
+                                        Err(__hp) => { __try_pend_21 = Some(__hp); }
                                     }
                                 } else {
-                                    __try_pend_17 = Some(__payload);
+                                    __try_pend_21 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_17 = Some(__payload);
+                                __try_pend_21 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_17 {
+                    if let Some(__p) = __try_pend_21 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_16 {
+                    if let Some(__v) = __try_ret_20 {
                         return;
                     }
-                    if __try_jump_14 == 1 { break; } else if __try_jump_14 == 2 { continue; }
+                    if __try_jump_18 == 1 { break; } else if __try_jump_18 == 2 { continue; }
                 }
             }
         }

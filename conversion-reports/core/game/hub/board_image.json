@@ -2,9 +2,9 @@
   "source": "core/game/hub/board_image.py",
   "from": "python",
   "to": "rust",
-  "total": 2220,
-  "full": 2078,
-  "partial": 62,
+  "total": 2242,
+  "full": 2096,
+  "partial": 67,
   "unsupported": [
     {
       "src": "core/game/hub/board_image.py:38:0",
@@ -175,12 +175,6 @@
       "reason": "function `render_bingo_card` has unannotated parameter(s): grid, marked"
     },
     {
-      "src": "core/game/hub/board_image.py:508:0",
-      "node": "Function",
-      "rule": "py-fn-def",
-      "reason": "function `card_hand_file` has unannotated parameter(s): specs"
-    },
-    {
       "src": "core/game/hub/board_image.py:519:0",
       "node": "Function",
       "rule": "py-fn-def",
@@ -262,19 +256,19 @@
       "src": "core/game/hub/board_image.py:839:0",
       "node": "Function",
       "rule": "py-fn-def",
-      "reason": "function `_hana_lens` has unannotated parameter(s): draw, cx, cy, length, width, ang_deg, fill"
+      "reason": "function `_hana_lens` has unannotated parameter(s): draw, cx, cy, length, width, ang_deg"
     },
     {
       "src": "core/game/hub/board_image.py:858:0",
       "node": "Function",
       "rule": "py-fn-def",
-      "reason": "function `_hana_blossom` has unannotated parameter(s): draw, cx, cy, r, petal"
+      "reason": "function `_hana_blossom` has unannotated parameter(s): draw, cx, cy, r"
     },
     {
       "src": "core/game/hub/board_image.py:869:0",
       "node": "Function",
       "rule": "py-fn-def",
-      "reason": "function `_hana_bird` has unannotated parameter(s): draw, cx, cy, s, body"
+      "reason": "function `_hana_bird` has unannotated parameter(s): draw, cx, cy, s"
     },
     {
       "src": "core/game/hub/board_image.py:892:0",
@@ -603,6 +597,36 @@
       "reason": "return type of `suited_card_spec` inferred as `(String, String)`"
     },
     {
+      "src": "core/game/hub/board_image.py:508:0",
+      "node": "Function",
+      "rule": "param-type-inference",
+      "reason": "parameter type(s) of `card_hand_file` inferred from same-module call sites/defaults: specs: Vec<(String, String)>"
+    },
+    {
+      "src": "core/game/hub/board_image.py:508:0",
+      "node": "Function",
+      "rule": "return-type-inference",
+      "reason": "return type of `card_hand_file` inferred as `__XlateDiscordFile`"
+    },
+    {
+      "src": "core/game/hub/board_image.py:510:4",
+      "node": "Import",
+      "rule": "py-import-stdlib",
+      "reason": "Python `io` mapped to Rust std/crate equivalent"
+    },
+    {
+      "src": "core/game/hub/board_image.py:512:4",
+      "node": "Import",
+      "rule": "py-discord-data",
+      "reason": "discord/aiohttp subset mapped to value-object rule packs (transport uses keep the import unsupported)"
+    },
+    {
+      "src": "core/game/hub/board_image.py:514:36",
+      "node": "Call",
+      "rule": "py-builtin-tuple",
+      "reason": "tuple() lowered to Vec"
+    },
+    {
       "src": "core/game/hub/board_image.py:560:0",
       "node": "Function",
       "rule": "param-type-inference",
@@ -696,13 +720,13 @@
       "src": "core/game/hub/board_image.py:1528:0",
       "node": "Function",
       "rule": "param-type-inference",
-      "reason": "parameter type(s) of `codenames_public_cells` inferred from same-module call sites/defaults: key: Option<Value>, revealed: Vec<bool>"
+      "reason": "parameter type(s) of `codenames_public_cells` inferred from same-module call sites/defaults: key: Vec<String>, revealed: Vec<bool>"
     },
     {
       "src": "core/game/hub/board_image.py:1528:0",
       "node": "Function",
       "rule": "return-type-inference",
-      "reason": "return type of `codenames_public_cells` inferred as `Vec<(Option<Value>, bool)>`"
+      "reason": "return type of `codenames_public_cells` inferred as `Vec<(Option<String>, bool)>`"
     },
     {
       "src": "core/game/hub/board_image.py:1530:11",
@@ -714,13 +738,13 @@
       "src": "core/game/hub/board_image.py:1533:0",
       "node": "Function",
       "rule": "param-type-inference",
-      "reason": "parameter type(s) of `codenames_key_cells` inferred from same-module call sites/defaults: key: Option<Value>, revealed: Vec<bool>"
+      "reason": "parameter type(s) of `codenames_key_cells` inferred from same-module call sites/defaults: key: Vec<String>, revealed: Vec<bool>"
     },
     {
       "src": "core/game/hub/board_image.py:1533:0",
       "node": "Function",
       "rule": "return-type-inference",
-      "reason": "return type of `codenames_key_cells` inferred as `Vec<(Value, bool)>`"
+      "reason": "return type of `codenames_key_cells` inferred as `Vec<(String, bool)>`"
     },
     {
       "src": "core/game/hub/board_image.py:1535:11",
@@ -840,6 +864,7 @@
   "llm_filled": 0,
   "elapsed_ms": 0.0,
   "dependencies": [
+    "serde = { version = \"1.0\", features = [\"derive\"] }",
     "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
   ]
 }

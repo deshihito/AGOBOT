@@ -1970,7 +1970,7 @@ impl AutoplayMixin {
                             return Some(());
                         }
                         if (t_id.is_some() && __xlate_value_compare("not-in", &__xlate_index(&(wolves), 0 as i64), &(game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null))) {
-                            (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[__xlate_index(&(wolves), 0 as i64)] = serde_json::to_value(&(t_id.clone().unwrap())).unwrap();
+                            { let __vk_3 = __xlate_index(&(wolves), 0 as i64); let __vv_4 = serde_json::to_value(&(t_id.clone().unwrap())).unwrap(); match &__vk_3 { serde_json::Value::String(__ks) => (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[__ks.as_str()] = __vv_4, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[__ki as usize] = __vv_4; } else { (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[__kn.to_string().as_str()] = __vv_4; }, __other => { (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[__other.to_string().as_str()] = __vv_4; } } }
                         }
                     }
                 }
@@ -1994,7 +1994,7 @@ impl AutoplayMixin {
                     if (t_id.is_none() || __xlate_value_compare("in", &pid, &(game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null))) {
                         continue;
                     }
-                    (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[pid] = serde_json::to_value(&(t_id.clone().unwrap())).unwrap();
+                    { let __vk_5 = pid; let __vv_6 = serde_json::to_value(&(t_id.clone().unwrap())).unwrap(); match &__vk_5 { serde_json::Value::String(__ks) => (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[__ks.as_str()] = __vv_6, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[__ki as usize] = __vv_6; } else { (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[__kn.to_string().as_str()] = __vv_6; }, __other => { (game).as_ref().and_then(|__v| __v.get("night_actions")).cloned().unwrap_or(serde_json::Value::Null)[__other.to_string().as_str()] = __vv_6; } } }
                     (self._notify_autoplay_night(game, &(pid), &(role), t_id.clone().unwrap())).await;
                 }
                 None
@@ -2010,11 +2010,11 @@ impl AutoplayMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 __data_logger().exception(&format!("{}", "人狼の夜の代打ちでエラー（放置のまま続けます）"));
                                 None
                             }));
-                            match __h_res_3 {
+                            match __h_res_7 {
                                 Ok(__hr) => { __try_ret_1 = __hr; }
                                 Err(__hp) => { __try_pend_2 = Some(__hp); }
                             }
@@ -2038,9 +2038,9 @@ impl AutoplayMixin {
     pub async fn _autoplay_votes(&self, mut game: Option<Value>) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<()> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
+            let mut __try_ret_9: Option<()> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
                 for p in { let __v = ((game).as_ref().and_then(|__v| __v.get("alive_players")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>() {
                     if crate::core::game::jinrou::ai_fill::is_ai(game, p.get("id").cloned().unwrap_or(serde_json::Value::Null)) {
                         continue;
@@ -2062,14 +2062,14 @@ impl AutoplayMixin {
                     if (__xlate_value_compare("is", &result.clone().unwrap().action, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("in", &p.get("id").cloned().unwrap_or(serde_json::Value::Null), &(game).as_ref().and_then(|__v| __v.get("voted_count")).cloned().unwrap_or(serde_json::Value::Null))) {
                         continue;
                     }
-                    (game).as_ref().and_then(|__v| __v.get("voted_count")).cloned().unwrap_or(serde_json::Value::Null)[p.get("id").cloned().unwrap_or(serde_json::Value::Null)] = serde_json::to_value(&(names.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().filter_map(|__comp_item| { let (k, n) = __comp_item.clone(); if __xlate_value_compare("==", &n, &result.clone().unwrap().action) { Some(k) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new())))).unwrap();
+                    { let __vk_11 = p.get("id").cloned().unwrap_or(serde_json::Value::Null); let __vv_12 = serde_json::to_value(&(names.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().cloned().filter_map(|__comp_item| { let (k, n) = __comp_item.clone(); if __xlate_value_compare("==", &n, &result.clone().unwrap().action) { Some(k) } else { None } }).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new())))).unwrap(); match &__vk_11 { serde_json::Value::String(__ks) => (game).as_ref().and_then(|__v| __v.get("voted_count")).cloned().unwrap_or(serde_json::Value::Null)[__ks.as_str()] = __vv_12, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { (game).as_ref().and_then(|__v| __v.get("voted_count")).cloned().unwrap_or(serde_json::Value::Null)[__ki as usize] = __vv_12; } else { (game).as_ref().and_then(|__v| __v.get("voted_count")).cloned().unwrap_or(serde_json::Value::Null)[__kn.to_string().as_str()] = __vv_12; }, __other => { (game).as_ref().and_then(|__v| __v.get("voted_count")).cloned().unwrap_or(serde_json::Value::Null)[__other.to_string().as_str()] = __vv_12; } } }
                 }
                 None
             })()).await;
-            match __try_res_4 {
+            match __try_res_8 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_9 = __r;
                     } else {
                     }
                 }
@@ -2077,26 +2077,26 @@ impl AutoplayMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 __data_logger().exception(&format!("{}", "人狼の投票の代打ちでエラー（放置のまま続けます）"));
                                 None
                             }));
-                            match __h_res_7 {
-                                Ok(__hr) => { __try_ret_5 = __hr; }
-                                Err(__hp) => { __try_pend_6 = Some(__hp); }
+                            match __h_res_13 {
+                                Ok(__hr) => { __try_ret_9 = __hr; }
+                                Err(__hp) => { __try_pend_10 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_10 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_10 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_10 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_9 {
                 return;
             }
         }

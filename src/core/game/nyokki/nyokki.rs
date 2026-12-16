@@ -2246,7 +2246,7 @@ impl NyokkiSession {
                 continue;
             }
             if self.rng.random() < CPU_DECLARE_CHANCE {
-                self._cpu_plans[uid] = serde_json::to_value(&(((now) as f64) + self.rng.uniform(0.4, WINDOW_SECONDS - 1.0))).unwrap();
+                { let __vk_0 = uid; let __vv_1 = serde_json::to_value(&(((now) as f64) + self.rng.uniform(0.4, WINDOW_SECONDS - 1.0))).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => self._cpu_plans[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { self._cpu_plans[__ki as usize] = __vv_1; } else { self._cpu_plans[__kn.to_string().as_str()] = __vv_1; }, __other => { self._cpu_plans[__other.to_string().as_str()] = __vv_1; } } }
             }
         }
     }

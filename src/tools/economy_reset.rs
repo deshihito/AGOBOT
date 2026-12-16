@@ -4769,7 +4769,7 @@ pub fn __py_main(argv: Option<Vec<String>>, users_io: Option<UsersIO>, data_dir:
         return 0;
     }
     let mut backup_dir = ((args.clone().get_opt_path("backup_dir")).as_ref().is_some_and(|__x| true) || __truediv((__truediv((Path.home() as f64), ("BOT-backups" as f64)) as f64), (format!("economy-reset-{}", __XlateDatetime::now(None).strftime(&"%Y%m%d-%H%M%S")) as f64)));
-    let mut result = apply_reset(io, &(data), backup_dir, date.today().isoformat());
+    let mut result = apply_reset(io, &(data), backup_dir, __XlateDatetime::now(None).date().isoformat());
     println!();
     println!("バックアップ: {}", __str_of(&(result).get("backup_dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "backup_dir"))).clone()));
     _print_summary("リセット後の状態".to_string(), &(result));

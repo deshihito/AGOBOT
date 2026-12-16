@@ -2273,6 +2273,11 @@ pub fn __data_DIRECTIONS() -> &'static Vec<(i64, i64)> {
 
 pub const BOARD_SIZE: i64 = 800;
 
+pub fn __data_MOVE_LABELS() -> &'static Vec<String> {
+    static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".chars().map(|__c| __c.to_string()).collect::<Vec<_>>())
+}
+
 pub const SELECT_PAGE_SIZE: i64 = 25;
 
 // UNIMPLEMENTED: function `labelled_moves` has unannotated parameter(s): moves (core/game/othello/cog.py:32:0)
@@ -2363,7 +2368,9 @@ impl OthelloGame {
     pub fn current_user(&mut self) -> Value {
         (self.players).get(if __xlate_value_compare("==", &(self.turn).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(BLACK)).unwrap()) { BLACK } else { WHITE }).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", if __xlate_value_compare("==", &(self.turn).unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(BLACK)).unwrap()) { BLACK } else { WHITE }))).clone()
     }
-    // UNIMPLEMENTED: return type of `score` cannot be determined uniquely from its return statements (core/game/othello/cog.py:214:4)
+    pub fn score(&mut self) -> (i64, i64) {
+        ({ let mut __sum: i64 = 0; for row in self.board.into_iter() { for cell in row.into_iter() { __sum += if cell == BLACK { 1i64 } else { 0i64 }; }} __sum }, { let mut __sum: i64 = 0; for row in self.board.into_iter() { for cell in row.into_iter() { __sum += if cell == WHITE { 1i64 } else { 0i64 }; }} __sum })
+    }
 }
 
 pub fn board_panel(title: String, body: String, filename: String) -> crate::core::game::hub::game_v2::GamePanelView {
@@ -2469,7 +2476,6 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
         let mut ASSET_DIR = asset_path(vec!["reversi".to_string()]);
-        let mut MOVE_LABELS = "123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".chars().map(|__c| __c.to_string()).collect::<Vec<_>>();
         let mut OthelloMoveView = OthelloMovePanel;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

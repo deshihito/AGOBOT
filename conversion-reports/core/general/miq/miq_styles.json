@@ -2,8 +2,8 @@
   "source": "core/general/miq/miq_styles.py",
   "from": "python",
   "to": "rust",
-  "total": 3090,
-  "full": 2880,
+  "total": 3109,
+  "full": 2899,
   "partial": 45,
   "unsupported": [
     {
@@ -577,10 +577,10 @@
       "reason": "PIL Image.blend is unsupported (image type not proven)"
     },
     {
-      "src": "core/general/miq/miq_styles.py:361:8",
+      "src": "core/general/miq/miq_styles.py:361:49",
       "node": "Call",
-      "rule": "py-pil",
-      "reason": "PIL ImageDraw.line is unsupported (fill shape not proven)"
+      "rule": null,
+      "reason": "unknown function `_miq_mix` (no rule; not defined in this module)"
     },
     {
       "src": "core/general/miq/miq_styles.py:365:4",

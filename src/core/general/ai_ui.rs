@@ -976,6 +976,18 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+async fn __xlate_catch_future<T, F: std::future::Future<Output = T>>(__f: F) -> Result<T, Box<dyn std::any::Any + Send>> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(__v)) => std::task::Poll::Ready(Ok(__v)),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__payload)),
+        }
+    })
+    .await
+}
 fn __xlate_slice_indices(__len: i64, __lo: Option<i64>, __hi: Option<i64>, __step: Option<i64>) -> Vec<usize> {
     let __step = __step.unwrap_or(1);
     if __step == 0 { __xlate_raise("ValueError", "slice step cannot be zero".to_string()); }
@@ -3051,7 +3063,230 @@ impl AIDefaultView {
         self.select = AIDefaultSelect::new(self.user_id, self.models, self.page);
         self.clone().add_item(self.select.into_item());
     }
-    // UNIMPLEMENTED: return type of `create` cannot be determined uniquely from its return statements (core/general/ai_ui.py:96:4)
+    pub async fn create(user_id: i64) -> AIDefaultView {
+        let mut models: Vec<String> = Vec::new();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_6: Option<AIDefaultView> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = __xlate_catch_future((async || -> Option<AIDefaultView> {
+                (crate::core::general::ai::ai_preferences::ensure_loaded()).await;
+                models = Vec::<String>::new();
+                if crate::core::general::ai::ai_provider_router::enabled() {
+                    let mut name = { let __v = (crate::core::general::ai::ai_provider_router::logical_model()).clone(); if !(__v).is_empty() { __v } else { "設定済みモデル".to_string() } };
+                    models.push(__str_of(&(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(crate::core::general::ai::ai_provider_router::AUTO_MODEL)).unwrap()), (("name").to_string(), serde_json::to_value(&(format!("自動切替: {}", name))).unwrap())].into_iter().collect()))));
+                }
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_9: Option<AIDefaultView> = None;
+                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_8 = __xlate_catch_future((async || -> Option<AIDefaultView> {
+                        let mut kios_models = (crate::core::general::ai::ai_provider_router::fetch_kiosapi_models()).await;
+                        models.extend(kios_models.iter().cloned().map(|model| { let mut __dict_11 = serde_json::Map::new(); match &(model) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_11.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_11.insert(("id").to_string(), serde_json::to_value(&(format!("kiosapi::{}", __str_of(&(model).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())))).unwrap()); __dict_11.insert(("name").to_string(), serde_json::to_value(&(format!("KiosAPI · {}", __str_of(&(model).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())))).unwrap()); serde_json::Value::Object(__dict_11) }));
+                        None
+                    })()).await;
+                    match __try_res_8 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_9 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<AIDefaultView> {
+                                        crate::core::general::common::__data_logger().warning(&format!("{}", "AI設定: KiosAPI のモデル一覧の取得に失敗しました"));
+                                        None
+                                    }));
+                                    match __h_res_12 {
+                                        Ok(__hr) => { __try_ret_9 = __hr; }
+                                        Err(__hp) => { __try_pend_10 = Some(__hp); }
+                                    }
+                                } else {
+                                    __try_pend_10 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_10 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_9 {
+                        return Some(__v);
+                    }
+                }
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_14: Option<AIDefaultView> = None;
+                    let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_13 = __xlate_catch_future((async || -> Option<AIDefaultView> {
+                        let mut apinex_models = (crate::core::general::ai::ai_provider_router::fetch_apinex_free_models()).await;
+                        models.extend(apinex_models.iter().cloned().map(|model| { let mut __dict_16 = serde_json::Map::new(); match &(model) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_16.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_16.insert(("id").to_string(), serde_json::to_value(&(format!("apinex::{}", __str_of(&(model).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())))).unwrap()); __dict_16.insert(("name").to_string(), serde_json::to_value(&(format!("APInex Free · {}", (model).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone().removeprefix("free/")))).unwrap()); serde_json::Value::Object(__dict_16) }));
+                        None
+                    })()).await;
+                    match __try_res_13 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_14 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<AIDefaultView> {
+                                        crate::core::general::common::__data_logger().warning(&format!("{}", "AI設定: APInex のモデル一覧の取得に失敗しました"));
+                                        None
+                                    }));
+                                    match __h_res_17 {
+                                        Ok(__hr) => { __try_ret_14 = __hr; }
+                                        Err(__hp) => { __try_pend_15 = Some(__hp); }
+                                    }
+                                } else {
+                                    __try_pend_15 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_15 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_15 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_14 {
+                        return Some(__v);
+                    }
+                }
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_19: Option<AIDefaultView> = None;
+                    let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_18 = __xlate_catch_future((async || -> Option<AIDefaultView> {
+                        let mut numes_models = (crate::core::general::ai::ai_provider_router::fetch_numes_models()).await;
+                        models.extend(numes_models.iter().cloned().map(|model| { let mut __dict_21 = serde_json::Map::new(); match &(model) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_21.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_21.insert(("id").to_string(), serde_json::to_value(&(format!("numes::{}", __str_of(&(model).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())))).unwrap()); __dict_21.insert(("name").to_string(), serde_json::to_value(&(format!("Numes · {}", __str_of(&(model).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone())))).unwrap()); serde_json::Value::Object(__dict_21) }));
+                        None
+                    })()).await;
+                    match __try_res_18 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_19 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<AIDefaultView> {
+                                        crate::core::general::common::__data_logger().warning(&format!("{}", "AI設定: Numes のモデル一覧の取得に失敗しました"));
+                                        None
+                                    }));
+                                    match __h_res_22 {
+                                        Ok(__hr) => { __try_ret_19 = __hr; }
+                                        Err(__hp) => { __try_pend_20 = Some(__hp); }
+                                    }
+                                } else {
+                                    __try_pend_20 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_20 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_20 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_19 {
+                        return Some(__v);
+                    }
+                }
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_24: Option<AIDefaultView> = None;
+                    let mut __try_pend_25: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_23 = __xlate_catch_future((async || -> Option<AIDefaultView> {
+                        models.extend((crate::core::general::ai::ai_deepai_code::model_choices()).await);
+                        None
+                    })()).await;
+                    match __try_res_23 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_24 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_26 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<AIDefaultView> {
+                                        crate::core::general::common::__data_logger().warning(&format!("{}", "AI設定: DeepAI Code のモデル一覧の取得に失敗しました"));
+                                        None
+                                    }));
+                                    match __h_res_26 {
+                                        Ok(__hr) => { __try_ret_24 = __hr; }
+                                        Err(__hp) => { __try_pend_25 = Some(__hp); }
+                                    }
+                                } else {
+                                    __try_pend_25 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_25 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_25 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_24 {
+                        return Some(__v);
+                    }
+                }
+                models.extend(crate::core::general::ai::ai_omnirush::model_choices());
+                None
+            })()).await;
+            match __try_res_5 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_6 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<AIDefaultView> {
+                                let exc: String = __exc.msg.clone();
+                                return Some(AIDefaultView::new(user_id, Vec::<serde_json::Value>::new(), exc));
+                                None
+                            }));
+                            match __h_res_27 {
+                                Ok(__hr) => { __try_ret_6 = __hr; }
+                                Err(__hp) => { __try_pend_7 = Some(__hp); }
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_7 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_7 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_6 {
+                return __v;
+            }
+        }
+        AIDefaultView::new(user_id, { let __src: Vec<String> = (models); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }, { None })
+    }
     pub fn embed(&self) -> __XlateEmbed {
         let mut current = { let __v = (crate::core::general::ai::ai_preferences::get_model(self.user_id)).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { crate::core::general::ai::ai_deepai_code::default_prefixed_model() } };
         __XlateEmbed::new(Some("AI設定".to_string()), Some(format!("`!ai` で使うデフォルトAIを選択してください。\n現在: `{}`\n\nチャットモデルを選べます。自動切替を選ぶと設定済みのAPIを順に使います。画像入力は対応モデルのみ利用できます。OmniRushは質問を同サービスへ送信します（[プライバシー](https://omnirush.ai/privacy)）。DeepAI Codeも質問をDeepAIへ送信します（[プライバシー](https://deepai.org/privacy-policy)）。\nモデル一覧 {}/{}ページ（全{}件）", current, self.page + 1, self.page_count, ((self.models).len() as i64))), None, Some(16777215), None)
@@ -3073,7 +3308,7 @@ impl ReasoningSelect {
         __this.efforts = efforts.iter().cloned().collect::<std::collections::HashSet<_>>();
         let mut options = vec![__XlateSelectOption::new("モデルの既定値".to_string(), "__default__".to_string(), None, None, current.is_none())];
         options.extend(efforts.iter().cloned().map(|effort| __XlateSelectOption::new(effort, effort, None, None, __xlate_value_compare("==", &serde_json::to_value(&(effort)).unwrap(), &serde_json::to_value(&(current)).unwrap()))));
-        __this.__base = { let __ui_5 = Some("思考強度を選択".to_string()); let __ui_6 = options.clone(); let __ui_7 = Some(0); __XlateSelect::new(3i64, None, __ui_5, 1i64, 1i64, false, true, __ui_6, Vec::new(), Vec::new(), __ui_7, None) };
+        __this.__base = { let __ui_28 = Some("思考強度を選択".to_string()); let __ui_29 = options.clone(); let __ui_30 = Some(0); __XlateSelect::new(3i64, None, __ui_28, 1i64, 1i64, false, true, __ui_29, Vec::new(), Vec::new(), __ui_30, None) };
         __this
     }
     pub fn to_component_dict(&self) -> serde_json::Value { self.__base.to_component_dict() }
@@ -3115,7 +3350,7 @@ impl ReasoningView {
     pub fn new(user_id: i64, model_id: String, efforts: Vec<String>) -> Self {
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
         let mut __this = Self { __base };
-        __this.__base = { let __ui_8 = Some(300 as f64); __XlateView::new(__ui_8) };
+        __this.__base = { let __ui_31 = Some(300 as f64); __XlateView::new(__ui_31) };
         // UNIMPLEMENTED: assignment to discord UI .user_id attribute is unsupported (core/general/ai_ui.py:196:8)
         // UNIMPLEMENTED: assignment to discord UI .model_id attribute is unsupported (core/general/ai_ui.py:196:8)
         // UNIMPLEMENTED: assignment to discord UI .efforts attribute is unsupported (core/general/ai_ui.py:196:8)
@@ -3134,7 +3369,38 @@ impl ReasoningView {
     pub fn set_timeout(&self, __v: Option<f64>) { self.__base.set_timeout(__v) }
     pub fn get_id(&self) -> String { self.__base.get_id() }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/ai_ui.py:201:4)
-    // UNIMPLEMENTED: return type of `create` cannot be determined uniquely from its return statements (core/general/ai_ui.py:205:4)
+    pub async fn create(user_id: i64) -> (Option<ReasoningView>, Option<String>) {
+        (crate::core::general::ai::ai_preferences::ensure_loaded()).await;
+        let mut model_id = { let __v = (crate::core::general::ai::ai_preferences::get_model(user_id)).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { crate::core::general::ai::ai_deepai_code::default_prefixed_model() } };
+        if model_id == crate::core::general::ai::ai_provider_router::AUTO_MODEL {
+            return ({ None }, Some("自動切替モデルでは、この思考強度設定を使えません。".to_string()));
+        }
+        if model_id.starts_with(&"kiosapi::") {
+            return ({ None }, Some(format!("モデル `{}` はこの接続先の思考強度設定に対応していません。", { let __s = &model_id; __s.strip_prefix(&"kiosapi::").unwrap_or(__s).to_string() })));
+        }
+        if model_id.starts_with(&"numes::") {
+            return ({ None }, Some(format!("モデル `{}` はこの接続先の思考強度設定に対応していません。", { let __s = &model_id; __s.strip_prefix(&"numes::").unwrap_or(__s).to_string() })));
+        }
+        if model_id.starts_with(&"deepaicode::") {
+            return ({ None }, Some(format!("モデル `{}` はこの接続先の思考強度設定に対応していません。", { let __s = &model_id; __s.strip_prefix(&"deepaicode::").unwrap_or(__s).to_string() })));
+        }
+        if model_id.starts_with(&"apinex::") {
+            let mut apinex_model = { let __s = &model_id; __s.strip_prefix(&"apinex::").unwrap_or(__s).to_string() };
+            let mut efforts = crate::core::general::ai::ai_provider_router::supported_reasoning_efforts("apinex".to_string(), apinex_model);
+            if !(!(efforts).is_empty()) {
+                return ({ None }, Some(format!("APInexモデル `{}` は思考強度の設定に対応していません。", apinex_model)));
+            }
+            return (Some(ReasoningView::new(user_id, model_id, efforts)), { None });
+        }
+        if model_id.starts_with(&"omnirush::") {
+            let mut efforts = crate::core::general::ai::ai_omnirush::supports_reasoning_efforts(model_id);
+            if !(!(efforts).is_empty()) {
+                return ({ None }, Some("選択したOmniRushモデルは思考強度を設定できません。".to_string()));
+            }
+            return (Some(ReasoningView::new(user_id, model_id, efforts)), { None });
+        }
+        ({ None }, Some(format!("モデル `{}` はこの接続先の思考強度設定に対応していません。", model_id)))
+    }
     pub fn embed(&self) -> __XlateEmbed {
         let mut current = { let __v = (crate::core::general::ai::ai_preferences::get_reasoning_effort(self.user_id)).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "モデルの既定値".to_string() } };
         __XlateEmbed::new(Some("思考強度設定".to_string()), Some(format!("モデル `{}` の思考強度を選択してください。\n現在: `{}`\n対応値: {}", self.model_id, current, self.efforts.join(", "))), None, Some(16777215), None)

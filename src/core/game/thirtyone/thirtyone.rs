@@ -1257,14 +1257,14 @@ pub struct ThirtyOneGame {
     pub total: i64,
     pub turn_index: Option<Value>,
     pub eliminated: Vec<Value>,
-    pub last_said: Option<Value>,
+    pub last_said: Vec<i64>,
     pub finished: bool,
     pub winner: Option<Value>,
 }
 impl ThirtyOneGame {
-    pub fn __xlate_placeholder() -> Self { Self { players: None, alive: None, total: 0i64, turn_index: None, eliminated: Vec::new(), last_said: None, finished: false, winner: None } }
+    pub fn __xlate_placeholder() -> Self { Self { players: None, alive: None, total: 0i64, turn_index: None, eliminated: Vec::new(), last_said: Vec::new(), finished: false, winner: None } }
     pub fn new(player_ids: Value) -> Self {
-        let mut __this = Self { players: None, alive: None, total: 0i64, turn_index: None, eliminated: Vec::new(), last_said: None, finished: false, winner: None };
+        let mut __this = Self { players: None, alive: None, total: 0i64, turn_index: None, eliminated: Vec::new(), last_said: Vec::new(), finished: false, winner: None };
         let mut ids = { let __v = (player_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>();
         if !({ let __cmp_0 = ((ids).len() as i64); (2 <= __cmp_0) && (__cmp_0 <= 8) }) {
             __xlate_raise("ValueError", format!("{}", "31ゲームは2〜8人です"));
@@ -1274,7 +1274,7 @@ impl ThirtyOneGame {
         __this.total = 0;
         __this.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         __this.eliminated = Vec::<serde_json::Value>::new();
-        __this.last_said = Some(serde_json::Value::Array(vec![]));
+        __this.last_said = Vec::<i64>::new();
         __this.finished = false;
         __this.winner = None;
         __this
@@ -1294,7 +1294,7 @@ impl ThirtyOneGame {
         }
         let mut player = self.current();
         let mut said = (self.total + 1..self.total + step + 1).collect::<Vec<i64>>().iter().cloned().collect::<Vec<_>>();
-        self.last_said = Some(serde_json::to_value(&(said)).unwrap());
+        self.last_said = said;
         let mut hit31 = said.contains(&(TARGET));
         let mut eliminated = ();
         if hit31 {
