@@ -4948,7 +4948,7 @@ impl EchoSinkTest {
                 }
             }
             sink.cleanup();
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             if let Some(__p) = __try_pend_2 {
                 std::panic::resume_unwind(__p);
             }
@@ -4966,7 +4966,7 @@ impl EchoSinkTest {
         let mut sink = self.make_sink(FakeVC::new(false));
         let mut tasks = sink._echo_tasks.iter().cloned().collect::<Vec<_>>();
         sink.cleanup();
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_true(__XlatePyVal::Bool((tasks.iter().all(|t| (todo!("UNIMPLEMENTED: method `cancelled` has no rule") || todo!("UNIMPLEMENTED: method `done` has no rule"))))), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((sink._echo_tasks).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
@@ -5064,7 +5064,7 @@ impl ChangerSinkTest {
                 }
             }
             sink.cleanup();
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             if let Some(__p) = __try_pend_14 {
                 std::panic::resume_unwind(__p);
             }
@@ -5101,7 +5101,7 @@ impl ChangerSinkTest {
                 }
             }
             sink.cleanup();
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             if let Some(__p) = __try_pend_17 {
                 std::panic::resume_unwind(__p);
             }
@@ -5137,7 +5137,7 @@ impl ChangerSinkTest {
                 }
             }
             sink.cleanup();
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             if let Some(__p) = __try_pend_20 {
                 std::panic::resume_unwind(__p);
             }
@@ -5151,7 +5151,7 @@ impl ChangerSinkTest {
         let mut task = sink._watchdog_task;
         { let __v = { let _ = (task); __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         sink.cleanup();
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         { let __v = { let _ = (sink._watchdog_task); __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }

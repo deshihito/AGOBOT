@@ -1518,7 +1518,7 @@ impl CustomSituationStore {
             let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_9 = __xlate_catch_future((async || -> Option<bool> {
                 let mut payload = serde_json::to_string(&self._root()).unwrap();
-                (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
                 return Some(true);
                 None
             })()).await;

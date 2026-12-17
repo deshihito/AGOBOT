@@ -1941,7 +1941,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         let mut response = (config.db_api).as_ref().expect("NoneType has no attribute").table("users".to_string()).select("user_id, balance").order("balance").limit(TOP_N).execute();
         (response.data || !(vec![]).is_empty()).into_iter().collect::<Vec<_>>()
     }
-    let mut coin_rows = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    let mut coin_rows = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
     fn _fetch_rta_board(event_type: String, slowest: bool) -> Vec<Value> {
         let mut page_size = 1000;
         let mut events: Vec<Value> = Vec::<serde_json::Value>::new();
@@ -1966,7 +1966,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
                 let mut __try_ret_5: Option<Value> = None;
                 let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_4 = __xlate_catch_future((async || -> Option<Value> {
-                    boards.insert(key, (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await);
+                    boards.insert(key, todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"));
                     None
                 })()).await;
                 match __try_res_4 {

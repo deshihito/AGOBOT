@@ -1409,7 +1409,7 @@ pub fn _json_default(value: &Value) -> Value {
         return todo!("UNIMPLEMENTED: method `isoformat` has no rule");
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return serde_json::to_value(&(if value == todo!("UNIMPLEMENTED: method `to_integral_value` has no rule") { serde_json::to_value(&(__xlate_val_to_i64(value))).unwrap() } else { serde_json::to_value(&(__xlate_val_to_f64(value))).unwrap() })).unwrap();
+        return serde_json::to_value(&(if todo!("UNIMPLEMENTED: method `to_integral_value` has no rule") { serde_json::to_value(&(__xlate_val_to_i64(value))).unwrap() } else { serde_json::to_value(&(__xlate_val_to_f64(value))).unwrap() })).unwrap();
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return serde_json::to_value(&(__str_of(&value))).unwrap();

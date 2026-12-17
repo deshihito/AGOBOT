@@ -276,7 +276,7 @@ pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
     if __global__warned_strays().lock().unwrap().clone().contains((key).as_str()) {
         return;
     }
-    { let __ga0 = key; let mut __g = __global__warned_strays().lock().unwrap(); __g.add(__ga0) };
+    { let __ga0 = key; let mut __g = __global__warned_strays().lock().unwrap(); { __g.insert(__ga0); } };
     __data_logger().warning(&format!("data_paths: 旧保存先 {} にデータが残っていますが、正規保存先 {} が存在するため無視します (stray は正規ファイルが無い場合の初回移行にだけ使います)。旧ファイルは退避・削除できます", (stray).display(), canonical));
 }
 

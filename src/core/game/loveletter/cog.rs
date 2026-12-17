@@ -2305,22 +2305,22 @@ impl LoveLetter {
         let mut game: LoveLetterGame = (session).get("game").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "game"))).clone();
         let mut members = (session).get("members").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "members"))).clone();
         while game.game_winner.is_none() {
-            let mut round_msg = (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+            let mut round_msg = todo!("UNIMPLEMENTED: method `send` has no rule");
             while !(game.round_over) {
                 (self._run_turn(session)).await;
             }
             let mut winners = (game.round_winners.iter().cloned().map(|pid| (members).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>().join("、");
             (safe_delete(round_msg)).await;
-            (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `send` has no rule");
             if game.game_winner.is_none() {
                 game.start_round(false);
-                (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             }
         }
         let mut winner = { let __v = &(members); let __i: i64 = (game.game_winner) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         (crate::core::game::hub::party_ranking::shared().record_win((session).get("guild_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guild_id"))).clone(), game.game_winner, GAME_ID.to_string())).await;
         (crate::core::game::hub::game_panels::clear(channel, "party".to_string())).await;
-        (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `send` has no rule");
     }
     pub async fn _run_turn(&self, session: &Value) {
         let mut session = session.clone();
@@ -2387,7 +2387,7 @@ impl LoveLetter {
         for pid in { let __v = &((event).get("eliminated").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "eliminated"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
             parts.push(format!("💀 {} さんが脱落しました。", __str_of(&(members).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))));
         }
-        (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `send` has no rule");
     }
 }
 

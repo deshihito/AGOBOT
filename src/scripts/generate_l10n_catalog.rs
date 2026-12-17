@@ -465,7 +465,7 @@ pub fn main() {
             for path in __xlate_glob(&folder, &"*.py", true).iter().cloned() {
                 // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (tree) escape into enclosing scope (scripts/generate_l10n_catalog.py:12:8)
                 for node in ast.walk(tree) {
-                    if (!(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))) {
+                    if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
                         continue;
                     }
                     let mut value = node.value;

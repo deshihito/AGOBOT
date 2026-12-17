@@ -1557,7 +1557,7 @@ pub fn _remember(message_id: i64) -> bool {
 
 pub async fn drain() {
     if !(__global__tasks().lock().unwrap().clone()).is_empty() {
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
     }
 }
 
@@ -1567,7 +1567,7 @@ pub async fn shutdown(cog: &Value) {
         task.cancel();
     }
     if !(tasks).is_empty() {
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
     }
 }
 
@@ -1577,7 +1577,7 @@ pub async fn _create_thread(message: &Value, name: String, archive_minutes: i64,
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: method `create_thread` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `create_thread` has no rule");
             None
         })()).await;
         match __try_res_0 {
@@ -1697,7 +1697,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         return;
     }
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-    { let __ga0 = task; let mut __g = __global__tasks().lock().unwrap(); __g.add(__ga0) };
+    { let __ga0 = task; let mut __g = __global__tasks().lock().unwrap(); { __g.insert(__ga0); } };
     task.add_done_callback(__global__tasks().lock().unwrap().clone().discard);
 }
 

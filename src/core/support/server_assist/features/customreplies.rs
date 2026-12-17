@@ -4310,7 +4310,7 @@ pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
         let mut __try_ret_5: Option<()> = None;
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `add_roles` has no rule");
             None
         })()).await;
         match __try_res_4 {
@@ -4437,7 +4437,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
         let mut __try_ret_13: Option<()> = None;
         let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_12 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: method `reply` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `reply` has no rule");
             None
         })()).await;
         match __try_res_12 {
@@ -4457,7 +4457,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                                 let mut __try_ret_17: Option<()> = None;
                                 let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
                                 let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
-                                    (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+                                    todo!("UNIMPLEMENTED: method `send` has no rule");
                                     None
                                 })()).await;
                                 match __try_res_16 {

@@ -412,7 +412,7 @@ impl SessionMixin {
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `send` has no rule");
                 None
             })()).await;
             match __try_res_0 {

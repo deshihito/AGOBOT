@@ -7748,7 +7748,7 @@ impl GameHubPagerTest {
         __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((pages).iter().map(|__pyv_26| __xlate_py_from_json((__pyv_26))).collect())]), __XlatePyVal::Int(((1)) as i128), "greater", self.__base.long_message, None);
         let mut next_button = (self.pager_buttons(view)).get(&Some("panel:game:page_next".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_next"))).clone();
         let mut interaction = fake_interaction();
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__XlatePyVal::Int(((view.page)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(interaction.get_attr("response").get("edits").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut sent_view = ({ let __v = &(interaction.get_attr("response").get("edits").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone();
@@ -7766,7 +7766,7 @@ impl GameHubPagerTest {
         use crate::core::game::hub::cog::game_select_pages;
         let mut view = GameHubView::new({ let _ = (()); serde_json::Value::Null }, false, { None }, { None }, { None }, 1);
         let mut prev_button = (self.pager_buttons(view)).get(&Some("panel:game:page_prev".to_string())).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "panel:game:page_prev"))).clone();
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__XlatePyVal::Int(((view.page)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         let mut select = view.clone().get_children().iter().cloned().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7783,7 +7783,7 @@ impl GameHubPagerTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_nav_opt_game.py:156:8)
         let mut interaction = fake_interaction();
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(interaction.get_attr("response").get("edits").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut sent_view = ({ let __v = &(interaction.get_attr("response").get("edits").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone();
         __xlate_assert_is_instance(__xlate_py_from_json(&(sent_view)), &["PanelLayoutView"], false, self.__base.long_message, None);

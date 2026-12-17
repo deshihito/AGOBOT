@@ -5514,7 +5514,7 @@ impl OthelloSelectTest {
         let mut view = OthelloMoveView::new((), game, moves, "");
         let mut select = __xlate_index(&(view.selects), 0 as i64);
         select._values = vec!["1".to_string()];
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         __xlate_assert_true(__XlatePyVal::Bool((game.acted)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(game.board) { Some(__pyv_41) => __xlate_py_from_json((__pyv_41)), None => __XlatePyVal::Null }, __xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((moves).iter().map(|__pyv_48| { let __pyt_49 = (__pyv_48); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_49.0)) as i128), __XlatePyVal::Int((*(&__pyt_49.1)) as i128)]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128))), __xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((moves).iter().map(|__pyv_56| { let __pyt_57 = (__pyv_56); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_57.0)) as i128), __XlatePyVal::Int((*(&__pyt_57.1)) as i128)]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str((BLACK).to_string()), self.__base.long_message, None);
     }
@@ -5531,7 +5531,7 @@ impl OthelloSelectTest {
         let mut view = OthelloMoveView::new((), game, moves, "");
         let mut select = __xlate_index(&(view.selects), 0 as i64);
         select._values = vec!["1".to_string()];
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         __xlate_assert_false(__XlatePyVal::Bool((game.acted)), self.__base.long_message, None);
         __xlate_assert_eq(match &(game.board) { Some(__pyv_59) => __xlate_py_from_json((__pyv_59)), None => __XlatePyVal::Null }, __XlatePyVal::List((new_board()).iter().map(|__pyv_62| __XlatePyVal::List((__pyv_62).iter().map(|__pyv_63| __XlatePyVal::Str((__pyv_63).to_string())).collect())).collect()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -5549,7 +5549,7 @@ impl OthelloSelectTest {
         let mut select = __xlate_index(&(view.selects), 0 as i64);
         select._values = vec!["1".to_string()];
         game.turn = Some(serde_json::Value::String((WHITE).to_string()));
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }

@@ -2238,7 +2238,7 @@ impl GatewayClient {
                         if __xlate_exc_matches(&__exc, "urllib.error.HTTPError") {
                             let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                 let exc: String = __exc.msg.clone();
-                                let mut raw = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+                                let mut raw = todo!("UNIMPLEMENTED: method `decode` has no rule");
                                 __xlate_raise("DeepAIError|RuntimeError|Exception", format!("{}", format!("model gateway HTTP {}: {}", exc.code, raw)));
                                 None
                             }));

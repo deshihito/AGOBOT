@@ -5531,7 +5531,7 @@ impl WordleFlowTest {
         (self.guess(self.m1, "react".to_string(), g)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         (self.guess(self.m2, "crane".to_string(), g)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_in(__XlatePyVal::Str(("<@2>").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("2/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_68| __XlatePyVal::Str((__pyv_68).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -5547,7 +5547,7 @@ impl WordleFlowTest {
         for word in { let __t = (("react".to_string(), "stone".to_string(), "pious".to_string(), "lumpy".to_string(), "width".to_string(), "fjord".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() } {
             (self.guess(self.m1, word, g)).await;
         }
-        (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_in(__XlatePyVal::Str(("正解できませんでした").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }
@@ -5560,7 +5560,7 @@ impl WordleFlowTest {
         (press(g.message.view, "give_up", not_host)).await;
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         (press(g.message.view, "give_up", FakeInteraction::new(self.m1, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
-        (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_in(__XlatePyVal::Str(("CRANE").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_74| __XlatePyVal::Str((__pyv_74).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
     }
     pub async fn test_timeout_ends(&mut self) {
@@ -5690,7 +5690,7 @@ impl WordleRealMessageTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::Int(((((self.channel.sent).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (self.guess(self.cog, self.m2, "crane".to_string(), g)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("<@2>").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_80| __XlatePyVal::Str((__pyv_80).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("2/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_83| __XlatePyVal::Str((__pyv_83).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
@@ -5703,14 +5703,14 @@ impl WordleRealMessageTest {
         }
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         (self.guess(self.cog, self.m1, "crane".to_string(), g)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("6/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_86| __XlatePyVal::Str((__pyv_86).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
     }
     pub async fn test_guess_after_over_is_rejected(&mut self) {
         let (mut g, mut task, mut real) = (self.start_real()).await;
         (self.guess(self.cog, self.m1, "crane".to_string(), g)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut edits = ((real.edits).len() as i64);
         let mut inter = (self.guess(self.cog, self.m1, "react".to_string(), g)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

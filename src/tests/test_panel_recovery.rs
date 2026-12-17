@@ -7201,10 +7201,10 @@ impl RecoveryLivenessFlowTest {
         let mut views = HashMap::from([(MESSAGE_ID, HashMap::from([(GENERAL_GENRE_KEY, __XlateNamespace::new(vec![("view".to_string(), serde_json::to_value(&(live_view(false))).unwrap())]))]))]);
         let mut recovery = self.make_recovery(HashMap::from([("views".to_string(), views)]));
         let mut interaction = make_store_interaction("panel:general:genre".to_string(), { None });
-        async fn respond_later() {
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let mut respond_later = || async {
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             interaction.get_attr("response")._done = serde_json::to_value(&(true)).unwrap();
-        }
+        };
         let mut flip = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut started = __xlate_monotonic();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_recovery.py:409:8)

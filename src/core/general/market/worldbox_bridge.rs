@@ -2534,11 +2534,11 @@ impl WorldBoxMarketBridge {
         Self { _kv: (kv).clone(), _buy: buy, _sell: sell, _convert: convert, _snapshot: snapshot }
     }
     pub async fn publish_snapshot(&self) {
-        (todo!("UNIMPLEMENTED: method `set` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `set` has no rule");
     }
     pub async fn poll_once(&self, limit: i64) -> i64 {
-        let mut records = (todo!("UNIMPLEMENTED: method `load_all` has no rule")).await;
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        let mut records = todo!("UNIMPLEMENTED: method `load_all` has no rule");
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             return 0;
         }
         let mut handled = 0;
@@ -2546,7 +2546,7 @@ impl WorldBoxMarketBridge {
             if handled >= limit {
                 break;
             }
-            if (key == SNAPSHOT_KEY || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))) {
+            if (key == SNAPSHOT_KEY || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
                 continue;
             }
             let mut status = raw.get("status");
@@ -2557,7 +2557,7 @@ impl WorldBoxMarketBridge {
             } else if status == "processing" {
                 let mut started = raw.get("processingAt");
                 if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && _now_ms() - ((started) as i64) > PROCESSING_STALE_MS) {
-                    (todo!("UNIMPLEMENTED: method `set` has no rule")).await;
+                    todo!("UNIMPLEMENTED: method `set` has no rule");
                     handled += 1;
                 }
             }
@@ -2611,13 +2611,13 @@ impl WorldBoxMarketBridge {
     pub async fn _process_one(&self, key: String, raw: &Value) -> bool {
         let mut op = parse_market_op(raw);
         if (op.is_none() || __xlate_value_compare("!=", &(op.clone().unwrap()).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone(), &serde_json::to_value(&(key)).unwrap())) {
-            (todo!("UNIMPLEMENTED: method `set` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `set` has no rule");
             return true;
         }
         let mut claim = __xlate_random_bytes(8 as usize).iter().map(|__b| format!("{:02x}", __b)).collect::<String>();
-        (todo!("UNIMPLEMENTED: method `set` has no rule")).await;
-        let mut current = (todo!("UNIMPLEMENTED: method `load_one` has no rule")).await;
-        if (!(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) || current.get("claim") != claim) {
+        todo!("UNIMPLEMENTED: method `set` has no rule");
+        let mut current = todo!("UNIMPLEMENTED: method `load_one` has no rule");
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || current.get("claim") != claim) {
             return false;
         }
         let mut user_id = __xlate_val_to_i64(&(op.clone().unwrap()).get("userId").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "userId"))).clone());
@@ -2628,7 +2628,7 @@ impl WorldBoxMarketBridge {
         } else {
             record = { let mut __dict_7 = serde_json::Map::new(); match &(raw) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_7.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_7.insert(("status").to_string(), serde_json::to_value(&("failed")).unwrap()); __dict_7.insert(("error").to_string(), serde_json::to_value(&(format!("{}", __XlateOrStr::__xlate_or_str((result.get("error")).clone(), || ("取引できませんでした。").to_string())))).unwrap()); __dict_7.insert(("appliedAt").to_string(), serde_json::to_value(&(_now_ms())).unwrap()); serde_json::Value::Object(__dict_7) };
         }
-        (todo!("UNIMPLEMENTED: method `set` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `set` has no rule");
         true
     }
 }

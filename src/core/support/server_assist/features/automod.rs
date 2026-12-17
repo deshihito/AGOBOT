@@ -4343,10 +4343,10 @@ pub async fn on_message(cog: &Value, message: &Value) {
         let mut __try_ret_25: Option<()> = None;
         let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_24 = __xlate_catch_future((async || -> Option<()> {
-            if (__xlate_value_compare("is", &me, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &channel, &{ let _ = (()); serde_json::Value::Null }) || !(todo!("UNIMPLEMENTED: method `permissions_for` has no rule"))) {
+            if (__xlate_value_compare("is", &me, &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &channel, &{ let _ = (()); serde_json::Value::Null }) || todo!("UNIMPLEMENTED: method `permissions_for` has no rule")) {
                 return Some(());
             }
-            (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `delete` has no rule");
             None
         })()).await;
         match __try_res_24 {
@@ -4393,7 +4393,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             let __try_res_28 = __xlate_catch_future((async || -> Option<()> {
                 let mut permissions = me.get("guild_permissions").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
                 if __truthy(&(permissions.get("moderate_members").cloned().unwrap_or(serde_json::to_value(&(false)).unwrap()))) {
-                    (todo!("UNIMPLEMENTED: method `timeout` has no rule")).await;
+                    todo!("UNIMPLEMENTED: method `timeout` has no rule");
                 }
                 None
             })()).await;

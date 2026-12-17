@@ -4470,7 +4470,7 @@ impl WorkshopView {
                 let mut __try_ret_15: Option<()> = None;
                 let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_14 = __xlate_catch_future((async || -> Option<()> {
-                    self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    self._png = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
                     None
                 })()).await;
                 match __try_res_14 {
@@ -4636,7 +4636,7 @@ impl CraftView {
                 let mut __try_ret_36: Option<()> = None;
                 let mut __try_pend_37: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_35 = __xlate_catch_future((async || -> Option<()> {
-                    self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    self._png = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
                     None
                 })()).await;
                 match __try_res_35 {
@@ -4782,7 +4782,7 @@ impl WorkshopCog {
     }
     // UNIMPLEMENTED: decorator `@flush_loop.before_loop` is unsupported by default (core/general/workshop/cog.py:456:4)
     pub async fn _before_flush_loop(&self) {
-        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported");
     }
     // UNIMPLEMENTED: function `show_workshop` has unannotated parameter(s): interaction (core/general/workshop/cog.py:460:4)
     // UNIMPLEMENTED: function `open_buy_machine` has unannotated parameter(s): interaction (core/general/workshop/cog.py:470:4)
@@ -4812,7 +4812,7 @@ impl WorkshopCog {
                 }
                 let mut price = __xlate_val_to_i64(&(tier).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone());
                 let mut wallet = self._wallet();
-                let mut debit = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+                let mut debit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
                 if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
                     return Some(workshop_action_failed(&(serde_json::Value::String(("コインが不足しています。").to_string()))));
                 }
@@ -4840,7 +4840,7 @@ impl WorkshopCog {
                                 if __xlate_exc_matches(&__exc, "items_core.ItemError") {
                                     let __h_res_49 = __xlate_catch_future((async || -> Option<String> {
                                         let exc: String = __exc.msg.clone();
-                                        let mut refund = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+                                        let mut refund = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
                                         if refund.is_none() {
                                             __data_logger().critical(&format!("workshop: 加工機購入の返金に失敗しました。手動で戻してください user={} amount={}", uid, price));
                                             return Some(workshop_action_failed(&(serde_json::to_value(&(format!("{}\n{}", exc, REFUND_FAILED_CONTACT))).unwrap())));

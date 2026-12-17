@@ -1800,7 +1800,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
         }
         if __data_IMAGE_TYPES().contains((mime).as_str()) {
-            let mut data = (todo!("UNIMPLEMENTED: method `read` has no rule")).await;
+            let mut data = todo!("UNIMPLEMENTED: method `read` has no rule");
             if ((data).len() as i64) > __data_MAX_ATTACHMENT_BYTES() {
                 __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
             }
@@ -1818,7 +1818,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
         if (!__data_TEXT_EXTENSIONS().contains((suffix).as_str()) && !(mime.starts_with(&"text/")) && !(is_pdf) && !(is_docx)) {
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 対応形式はJPG/PNG/WEBP画像、PDF、DOCX、テキスト系ファイルです。", __str_of(&filename))));
         }
-        let mut data = (todo!("UNIMPLEMENTED: method `read` has no rule")).await;
+        let mut data = todo!("UNIMPLEMENTED: method `read` has no rule");
         if ((data).len() as i64) > __data_MAX_ATTACHMENT_BYTES() {
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
         }

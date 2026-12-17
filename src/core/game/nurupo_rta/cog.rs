@@ -2425,7 +2425,7 @@ impl PendingNurupo {
         __this
     }
     pub fn _prune(&mut self, queue: __XlateDeque<Value>, now: __XlateDatetime) {
-        while (!(queue).is_empty() && todo!("UNIMPLEMENTED: method `total_seconds` has no rule") > self.window) {
+        while (!(queue).is_empty() && todo!("UNIMPLEMENTED: method `total_seconds` has no rule")) {
             (queue).popleft();
         }
     }
@@ -2476,9 +2476,9 @@ pub fn _global_pair_records(all_settings: &Value, slowest: bool) -> Vec<Value> {
 
 pub fn _rank_of(elapsed_ms: i64, rows: Vec<Value>, slowest: bool) -> i64 {
     if slowest {
-        return 1 + rows.iter().filter(|row| (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some() && value > elapsed_ms)).count() as i64;
+        return 1 + rows.iter().filter(|row| (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1") && value > elapsed_ms)).count() as i64;
     }
-    1 + rows.iter().filter(|row| (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some() && value < elapsed_ms)).count() as i64
+    1 + rows.iter().filter(|row| (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1") && value < elapsed_ms)).count() as i64
 }
 
 pub struct NurupoRta {
@@ -2508,7 +2508,7 @@ impl NurupoRta {
         _settings(store, guild_id)
     }
     pub async fn _save(&self, guild_id: i64, values: HashMap<String, Value>) -> Value {
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
+        todo!("UNIMPLEMENTED: keyword arguments are not supported")
     }
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/nurupo_rta/cog.py:213:4)
     // UNIMPLEMENTED: function `_record` has unannotated parameter(s): message (core/game/nurupo_rta/cog.py:251:4)

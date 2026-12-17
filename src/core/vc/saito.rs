@@ -1767,7 +1767,7 @@ impl SaitoRelay {
             sections.push((guild_name.to_string(), rows));
         }
         let mut avatars = (fetch_avatar_bytes(self.bot, user_ids)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await
+        todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")
     }
     // UNIMPLEMENTED: function `_announce_start` has unannotated parameter(s): vc_a, vc_b (core/vc/saito.py:264:4)
     // UNIMPLEMENTED: return type of `_match_impl` cannot be determined uniquely from its return statements (core/vc/saito.py:314:4)
@@ -1777,7 +1777,7 @@ impl SaitoRelay {
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `send` has no rule");
                 None
             })()).await;
             match __try_res_0 {

@@ -6278,7 +6278,7 @@ impl WordWolfSession {
             self.last_notice = None;
             (safe_delete(old.clone().unwrap())).await;
         }
-        self.last_notice = Some(serde_json::to_value(&((todo!("UNIMPLEMENTED: method `send` has no rule")).await)).unwrap());
+        self.last_notice = Some({ let _ = (todo!("UNIMPLEMENTED: method `send` has no rule")); serde_json::Value::Null });
     }
     pub async fn finish_recruitment<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `finish_recruitment` has unannotated parameter `lobby`")
@@ -6301,16 +6301,16 @@ impl WordWolfSession {
     }
     pub async fn game_timer(&mut self) {
         for i in (CHAT_MINUTES - 1..0).step_by(-1 as usize) {
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             if !(self.game_running) {
                 return;
             }
             let mut alive_names = { let __v = &((self.alive_players).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p| p.get("display_name").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>();
             (self.notice("経過報告".to_string(), format!("**残り {} 分** / **チャレンジ残り: {}回**\n生存者: {}", i, self.remaining_challenges, alive_names.join(", ")))).await;
         }
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         if self.game_running {
-            (todo!("UNIMPLEMENTED: method `end_game` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `end_game` has no rule");
         }
     }
     pub async fn execute_challenge<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -6428,7 +6428,7 @@ impl CustomWordWolf {
                     let mut __try_ret_3: Option<()> = None;
                     let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_2 = __xlate_catch_future((async || -> Option<()> {
-                        (todo!("UNIMPLEMENTED: method `remove_roles` has no rule")).await;
+                        todo!("UNIMPLEMENTED: method `remove_roles` has no rule");
                         None
                     })()).await;
                     match __try_res_2 {

@@ -6551,9 +6551,9 @@ impl PayTest {
         self.set_balance(__data_THIRD().clone(), 100);
         self.set_balance(__data_RECEIVER().clone(), 0);
         self.db.delay = 0.01;
-        async fn run_all() {
-            (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        }
+        let mut run_all = || async {
+            todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
+        };
         __xlate_block_on(run_all());
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

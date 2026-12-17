@@ -4496,7 +4496,7 @@ impl RefreshTest {
         self.install_kv(&(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::new())).clone())].into_iter().collect())), &(serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("対象鯖")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), (), ());
         { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         crate::core::ads::pick_creative();
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_eq(__XlatePyVal::Int(((((crate::core::ads::__global__partner_creatives().lock().unwrap().clone()).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn setUp(&mut self) {

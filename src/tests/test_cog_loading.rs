@@ -3094,7 +3094,7 @@ impl CogLoadingTest {
         // UNIMPLEMENTED: assignment to undeclared class attribute `cls.failures` is unsupported (tests/test_cog_loading.py:48:8)
         // UNIMPLEMENTED: assignment to undeclared class attribute `cls.skipped` is unsupported (tests/test_cog_loading.py:48:8)
         // UNIMPLEMENTED: assignment to undeclared class attribute `cls.slash_names` is unsupported (tests/test_cog_loading.py:48:8)
-        async fn run() {
+        let mut run = || async {
             let mut bot = __XlateBot::new(serde_json::Value::String("!".to_string()), true);
             for ext in _cog_modules().iter().cloned() {
                 {
@@ -3103,7 +3103,7 @@ impl CogLoadingTest {
                     let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
                     let mut __try_jump_0: u8 = 0;
                     let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
-                        (todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported")).await;
+                        todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported");
                         None
                     })()).await;
                     match __try_res_1 {
@@ -3149,14 +3149,14 @@ impl CogLoadingTest {
                     // UNIMPLEMENTED: assignment target is unsupported (tests/test_cog_loading.py:61:20)
                 }
             }
-            cls.slash_names = bot.get_tree().get_commands().iter().map(|c| ((*c).get("qualified_name").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>();
+            // UNIMPLEMENTED: assignment to undeclared class attribute `cls.slash_names` is unsupported (tests/test_cog_loading.py:62:12)
             for ext in bot.extensions.into_iter().collect::<Vec<_>>() {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_6: Option<()> = None;
                     let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
-                        (todo!("UNIMPLEMENTED: discord transport method .unload_extension() is unsupported")).await;
+                        todo!("UNIMPLEMENTED: discord transport method .unload_extension() is unsupported");
                         None
                     })()).await;
                     match __try_res_5 {
@@ -3193,8 +3193,8 @@ impl CogLoadingTest {
                     }
                 }
             }
-            (todo!("UNIMPLEMENTED: discord transport method .close() is unsupported")).await;
-        }
+            todo!("UNIMPLEMENTED: discord transport method .close() is unsupported");
+        };
         __xlate_block_on(run());
     }
     pub fn tearDownClass() {

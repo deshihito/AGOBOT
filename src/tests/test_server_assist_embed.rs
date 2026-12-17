@@ -7195,7 +7195,7 @@ impl EmbedBuilderTest {
         __xlate_assert_in(__XlatePyVal::Str(("サポートへ戻る").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_22| match (__pyv_22) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         let mut create = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "埋め込みを作成").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
     pub async fn test_create_button_requires_enabled_state(&mut self) {
@@ -7204,7 +7204,7 @@ impl EmbedBuilderTest {
         let mut view = crate::core::support::server_assist::features::embedbuilder::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);
         let mut create = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "埋め込みを作成").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_modal".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }

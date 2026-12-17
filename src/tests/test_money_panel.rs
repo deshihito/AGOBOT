@@ -8034,10 +8034,10 @@ impl ViewStructureTest {
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         let mut interaction = _FakeInteraction::new(1);
         interaction.data = serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("market").to_string())]))).unwrap())].into_iter().collect());
-        async fn _run() {
+        let mut _run = || async {
             let mut select = view.children.into_iter().filter(|child| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|child| child).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
             (select.callback(interaction)).await;
-        }
+        };
         __xlate_block_on(_run());
         __xlate_assert_eq(__XlatePyVal::Str((view.category).to_string()), __XlatePyVal::Str(("market").to_string()), self.__base.long_message, None);
         { let __v = match &(interaction.response.edited) { Some(__pyv_15) => __XlatePyVal::Dict((__pyv_15).iter().map(|(__pyk_16, __pyv_17)| (__XlatePyVal::Str((__pyk_16).to_string()), __xlate_py_from_json((__pyv_17)))).collect()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };

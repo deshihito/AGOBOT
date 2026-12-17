@@ -1579,7 +1579,7 @@ pub fn _is_gateway_html_error(exc: Exception) -> bool {
         return true;
     }
     let mut details = getattr(exc, "details", ());
-    if (({ let _ = &details; false }) && todo!("UNIMPLEMENTED: method `lower` has no rule").contains(&"<html")) {
+    if (({ let _ = &details; false }) && todo!("UNIMPLEMENTED: method `lower` has no rule")) {
         return true;
     }
     false

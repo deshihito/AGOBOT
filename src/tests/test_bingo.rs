@@ -8316,7 +8316,7 @@ impl DrawCycleTest {
         let mut interaction = __XlateMock::new("MagicMock");
         { let __mock = ((interaction).attr("user")).clone(); __mock.set_attr_py("id", __XlatePyVal::Int(((1)) as i128)); }
         { let __mock = ((interaction).attr("response")).clone(); __mock.set_attr_mock("send_message", (__XlateMock::new("AsyncMock")).clone()); }
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         let (mut _args, mut kwargs) = { let __c = (((interaction).attr("response")).attr("send_message")).call_args(); (__c.args_pyval(), __c.kwargs_pyval()) };
         __xlate_assert_true(__xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
         __xlate_assert_eq(((__xlate_py_attr((__xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("file").to_string()))).clone(), "filename"))).clone(), __XlatePyVal::Str(("bingo_card.png").to_string()), self.__base.long_message, None);

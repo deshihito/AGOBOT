@@ -8131,7 +8131,7 @@ impl AllCommandsTest {
         }
     }
     pub fn tearDownClass() {
-        if ((AllCommandsTest::__classvar_loop().lock().unwrap().clone()).as_ref().is_some_and(|__x| __truthy(__x)) && !(todo!("UNIMPLEMENTED: method `is_closed` has no rule"))) {
+        if ((AllCommandsTest::__classvar_loop().lock().unwrap().clone()).as_ref().is_some_and(|__x| __truthy(__x)) && todo!("UNIMPLEMENTED: method `is_closed` has no rule")) {
             for task in todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported") {
                 task.cancel();
             }
@@ -8242,7 +8242,7 @@ impl AllCommandsTest {
                 let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
                 let mut __try_jump_28: u8 = 0;
                 let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
-                    (todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported")).await;
+                    todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported");
                     None
                 })()).await;
                 match __try_res_29 {
@@ -8287,7 +8287,7 @@ impl AllCommandsTest {
                 if __try_jump_28 == 1 { break; } else if __try_jump_28 == 2 { continue; }
             }
         }
-        *AllCommandsTest::__classvar_slash().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported").into_iter().filter(|c| !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))).map(|c| (c.qualified_name, c)).collect::<std::collections::HashMap<_, _>>()); serde_json::Value::Null });
+        *AllCommandsTest::__classvar_slash().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported").into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| (c.qualified_name, c)).collect::<std::collections::HashMap<_, _>>()); serde_json::Value::Null });
         *AllCommandsTest::__classvar_prefix().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported").into_iter().filter(|c| !__data_BUILTIN_PREFIX().contains(&c.qualified_name)).map(|c| (c.qualified_name, c)).collect::<std::collections::HashMap<_, _>>()); serde_json::Value::Null });
         for (name, command) in { let mut __v = (AllCommandsTest::__classvar_slash().lock().unwrap().clone()).as_ref().expect("NoneType has no attribute 'items'").as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_all_commands.py:484:12)

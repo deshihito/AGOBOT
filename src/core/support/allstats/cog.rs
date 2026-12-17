@@ -847,7 +847,7 @@ pub const FIELD_VALUE_LIMIT: i64 = 1024;
 // project import `core.support.terminal.cog` resolved via crate::
 
 pub async fn is_all_stats_allowed(ctx: __XlateContext) -> bool {
-    crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported"))
+    todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")
 }
 
 pub fn _limit_field_value(value: String, limit: i64) -> String {
@@ -934,7 +934,7 @@ impl SystemStatsCog {
                 let mut __try_ret_5: Option<()> = None;
                 let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
-                    (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                    todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                     None
                 })()).await;
                 match __try_res_4 {
@@ -977,7 +977,7 @@ impl SystemStatsCog {
             let mut __try_ret_9: Option<()> = None;
             let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                 None
             })()).await;
             match __try_res_8 {

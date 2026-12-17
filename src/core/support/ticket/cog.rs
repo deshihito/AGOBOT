@@ -4462,7 +4462,7 @@ impl TicketCog {
     pub fn get_qualified_name(&self) -> String { "TicketCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn save_settings(&self, guild_id: i64, settings: &Value) {
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
     }
     // UNIMPLEMENTED: function `show_settings` has unannotated parameter(s): interaction (core/support/ticket/cog.py:489:4)
     // UNIMPLEMENTED: function `show_advanced` has unannotated parameter(s): interaction (core/support/ticket/cog.py:497:4)

@@ -2809,22 +2809,22 @@ impl Guess {
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/guess/cog.py:68:4)
     // UNIMPLEMENTED: function `play` has unannotated parameter(s): interaction (core/game/guess/cog.py:72:4)
     pub async fn _get_profile(&self, user_id: String) -> Value {
-        let mut result = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let mut result = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         if result.data {
             return result.data[((0) as i64) as usize];
         }
-        let mut inserted = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let mut inserted = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         inserted.data[((0) as i64) as usize]
     }
     pub async fn _apply_delta(&self, user_id: String, delta: i64, won: bool) -> Option<(i64, i64)> {
         for _ in 0..UPDATE_ATTEMPTS {
-            let mut current = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            let mut current = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
             if !(current.data) {
                 return { None };
             }
             let mut old_balance = (((current.data[((0) as i64) as usize].get("balance") || (0 != 0))) as i64);
             let mut new_balance = std::cmp::max(0, old_balance + delta);
-            let mut result = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            let mut result = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
             if !(result.data) {
                 continue;
             }
@@ -2834,7 +2834,7 @@ impl Guess {
                 let mut __try_ret_7: Option<Option<(i64, i64)>> = None;
                 let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_6 = __xlate_catch_future((async || -> Option<Option<(i64, i64)>> {
-                    (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
                     None
                 })()).await;
                 match __try_res_6 {

@@ -328,7 +328,7 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
     if ((peaks).len() as i64) == 0 {
         return Vec::<(String, String, i64)>::new();
     }
-    let mut sorted_peaks = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+    let mut sorted_peaks = todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type");
     let (mut results, mut seen_midi) = (vec![], std::collections::HashSet::new());
     for p in sorted_peaks {
         let mut res = freq_to_notes(freqs[p]);

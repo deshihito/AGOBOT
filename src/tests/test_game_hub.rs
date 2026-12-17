@@ -6463,7 +6463,7 @@ impl GameHubTest {
     }
     pub async fn open_hub(&mut self) -> crate::tests::game_fakes::FakeMessage {
         let mut inter = FakeInteraction::new(serde_json::to_value(&(self.host)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         let mut sent = inter.followup.sent[((0) as i64) as usize];
         let mut panel = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { sent.view.panel } else { sent.view };
         FakeMessage::new(serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, panel.embed(), { let _ = (()); serde_json::Value::Null }, panel)

@@ -3486,7 +3486,7 @@ pub fn export_catalog() -> Value {
         let (mut bot, _) = (load_offline_bot()).await;
         let mut catalog = build_catalog(bot, { None }, { None }, { None });
         for task in todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported") {
-            if task != todo!("UNIMPLEMENTED: `asyncio.current_task()` requires an async runtime (tokio/async-std) and is unsupported") {
+            if todo!("UNIMPLEMENTED: `asyncio.current_task()` requires an async runtime (tokio/async-std) and is unsupported") {
                 task.cancel();
             }
         }

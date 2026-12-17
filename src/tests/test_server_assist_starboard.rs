@@ -7246,7 +7246,7 @@ impl StarboardSettingsTest {
         { let _ = (FakeMessage::new(50, (), "こんにちは".to_string(), 3, guild.source)); }
         let mut board = FakeMessage::new(900, (), "こんにちは".to_string(), 0, guild.board);
         { let _ = &(board); }
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         (guild.board.send).assert_awaited_once();
         (board.edit).assert_awaited_once();
     }

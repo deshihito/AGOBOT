@@ -3212,7 +3212,7 @@ impl PanelLayoutView {
             let mut __try_ret_2: Option<()> = None;
             let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `delete` has no rule");
                 None
             })()).await;
             match __try_res_1 {
@@ -3274,7 +3274,7 @@ impl PanelLayoutView {
         if __xlate_value_compare("is-not", &message, &{ let _ = (()); serde_json::Value::Null }) {
             self._tracked_message = message.clone();
         }
-        (todo!("UNIMPLEMENTED: discord UI method interaction_check has no rule")).await
+        todo!("UNIMPLEMENTED: discord UI method interaction_check has no rule")
     }
     // UNIMPLEMENTED: function `on_error` has unannotated parameter(s): item (core/support/panel_v2.py:240:4)
     // UNIMPLEMENTED: return type of `refresh` cannot be determined uniquely from its return statements (core/support/panel_v2.py:261:4)

@@ -6949,7 +6949,7 @@ impl PanelTest {
         let mut interaction = self.make_interaction();
         let mut select = view.clone().get_children().iter().cloned().filter(|i| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|i| i).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_commentgacha_settings.py:355:8)
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         let mut saved = ((self.kv.remote).get("1").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "1"))).clone()).get("commentgacha").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commentgacha"))).clone();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(saved)), __XlatePyVal::Str(("cooldown_seconds").to_string())), __XlatePyVal::Int(((300)) as i128), self.__base.long_message, None);
     }

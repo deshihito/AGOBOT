@@ -4234,12 +4234,12 @@ impl ServerAnalyticsView {
         if self.mode.as_str() == MODE_HEATMAP {
             let mut matrix = crate::core::support::server_analytics::metrics::build_heatmap(&(snapshot), today, crate::core::support::server_analytics::store::WINDOW_DAYS);
             let mut data = crate::core::support::server_analytics::render::HeatmapImage::new(server_name.to_string(), self._started_at, format!("{}/{}", overview.start.month, overview.start.day), format!("{}/{}", overview.end.month, overview.end.day), matrix);
-            self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            self._png = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         } else {
             let mut name_ids = { let mut __star_5: std::collections::HashSet<i64> = std::collections::HashSet::new(); __star_5.extend(overview.top_users.iter().cloned().filter_map(|__comp_item| { let (uid, _c) = __comp_item.clone(); Some(uid) })); __star_5.extend(overview.top_reacted.iter().cloned().filter_map(|__comp_item| { let (uid, _c) = __comp_item.clone(); Some(uid) })); __star_5.extend(overview.top_mentioned.iter().cloned().filter_map(|__comp_item| { let (uid, _c) = __comp_item.clone(); Some(uid) })); __star_5 }.iter().cloned().collect::<Vec<_>>();
             let mut names = (resolve_display_names(self.cog.bot, name_ids, ())).await;
             let mut data = crate::core::support::server_analytics::render::OverviewImage::new(server_name.to_string(), { let _ = (member_count); None }, self._started_at, overview, names, names, names);
-            self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            self._png = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         }
         self._sync_controls();
     }

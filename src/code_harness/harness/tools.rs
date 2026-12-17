@@ -2883,7 +2883,7 @@ pub fn _bing_unwrap(url: String) -> String {
             let mut u = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
             if (u.startswith("a1") && ((u).len() as i64) > 10) {
                 // import base64 (mapped)
-                let mut raw = __xlate_b64decode(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + ("=").repeat(((__pymod(-((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).len() as i64), 4))).max(0) as usize), true);
+                let mut raw = __xlate_b64decode(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), true);
                 let mut real = __xlate_bytes_decode_replace(&raw);
                 if real.starts_with(&"http") {
                     return Some(real);

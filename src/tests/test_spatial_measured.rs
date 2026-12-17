@@ -7164,9 +7164,9 @@ impl SpatialPanelFixesTest {
         let mut order: Vec<String> = Vec::new();
         let mut interaction = __XlateMock::new("MagicMock");
         { let __mock = ((interaction).attr("response")).clone(); __mock.set_attr_mock("is_done", ({ let __mock = __XlateMock::new("MagicMock"); __mock.set_return_py(__XlatePyVal::Bool((false))); __mock }).clone()); }
-        async fn _defer() {
+        let mut _defer = || async {
             order.push("defer".to_string());
-        }
+        };
         // UNIMPLEMENTED: function `_apply` has unannotated parameter(s): _interaction (tests/test_spatial_measured.py:250:8)
         // UNIMPLEMENTED: function `_update` has unannotated parameter(s): _interaction (tests/test_spatial_measured.py:253:8)
         { let __mock = ((interaction).attr("response")).clone(); __mock.set_attr_mock("defer", (__XlateMock::new("AsyncMock")).clone()); }

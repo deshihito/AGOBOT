@@ -3336,7 +3336,7 @@ pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &
         let mut __try_ret_26: Option<()> = None;
         let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_25 = __xlate_catch_future((async || -> Option<()> {
-            let mut panel = (todo!("UNIMPLEMENTED: method `fetch_message` has no rule")).await;
+            let mut panel = todo!("UNIMPLEMENTED: method `fetch_message` has no rule");
             (panel.edit()).await;
             None
         })()).await;
@@ -3386,7 +3386,7 @@ pub async fn _delete_temp(guild: &Value, channel: &Value) {
         let mut __try_ret_30: Option<()> = None;
         let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `delete` has no rule");
             None
         })()).await;
         match __try_res_29 {
@@ -3445,7 +3445,7 @@ pub async fn _create_temp(cog: &Value, guild: &Value, member: &Value, join_chann
                 let mut __try_ret_35: Option<()> = None;
                 let mut __try_pend_36: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_34 = __xlate_catch_future((async || -> Option<()> {
-                    (todo!("UNIMPLEMENTED: method `move_to` has no rule")).await;
+                    todo!("UNIMPLEMENTED: method `move_to` has no rule");
                     None
                 })()).await;
                 match __try_res_34 {
@@ -3499,7 +3499,7 @@ pub async fn _create_temp(cog: &Value, guild: &Value, member: &Value, join_chann
         let mut __try_ret_39: Option<()> = None;
         let mut __try_pend_40: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_38 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: method `move_to` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `move_to` has no rule");
             None
         })()).await;
         match __try_res_38 {
@@ -3573,31 +3573,31 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
 
 pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: String) {
     if (__xlate_value_compare("is", &interaction.get_attr("guild"), &{ let _ = (()); serde_json::Value::Null }) || __xlate_value_compare("is", &interaction.get_attr("channel_id"), &{ let _ = (()); serde_json::Value::Null })) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     let mut key = __str_of(&interaction.get_attr("channel_id"));
     let mut entry = (__get(&(_entries_cache()).await, &key)).clone();
     if __xlate_value_compare("is", &entry, &{ let _ = (()); serde_json::Value::Null }) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     if !(_allowed(interaction, &(entry))) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
     if channel.is_none() {
         (_pop_entry((interaction.get_attr("channel_id")).as_i64().unwrap())).await;
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     if action.as_str() == "rename" {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_modal` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_modal` has no rule"); return; }
     }
     if action.as_str() == "limit" {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_modal` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_modal` has no rule"); return; }
     }
     if std::collections::HashSet::from(["lock".to_string(), "unlock".to_string()]).contains((action).as_str()) {
         let mut default_role = interaction.get_attr("guild").get("default_role").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
         if __xlate_value_compare("is", &default_role, &{ let _ = (()); serde_json::Value::Null }) {
-            { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+            { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
         }
         {
             __xlate_install_exc_hook();
@@ -3630,7 +3630,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                             let __h_res_45 = __xlate_catch_future((async || -> Option<()> {
-                                { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return Some(()); }
+                                { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return Some(()); }
                                 None
                             })()).await;
                             match __h_res_45 {
@@ -3653,7 +3653,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
             }
         }
         (_update_panel(&(interaction.get_attr("guild")), channel, &(entry), cog)).await;
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     if action.as_str() == "delete" {
         {
@@ -3676,7 +3676,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden|discord.HTTPException") {
                             let __h_res_49 = __xlate_catch_future((async || -> Option<()> {
-                                { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return Some(()); }
+                                { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return Some(()); }
                                 None
                             })()).await;
                             match __h_res_49 {
@@ -3699,9 +3699,9 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
             }
         }
         (_pop_entry((interaction.get_attr("channel_id")).as_i64().unwrap())).await;
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
-    let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+    let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule");
 }
 
 #[derive(Clone)]

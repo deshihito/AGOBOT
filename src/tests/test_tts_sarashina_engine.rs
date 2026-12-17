@@ -7024,7 +7024,7 @@ impl ApplyConfigTests {
         self.tmp.cleanup();
     }
     pub async fn test_apply_sarashina_engine(&mut self) {
-        let mut text = (todo!("UNIMPLEMENTED: method `_apply_config` has no rule")).await;
+        let mut text = todo!("UNIMPLEMENTED: method `_apply_config` has no rule");
         let mut cfg = { let __v = &((self.cog).as_ref().and_then(|__v| __v.get("settings")).cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (7) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_eq(__xlate_py_from_json(&(cfg.get("engine").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("sarashina").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(cfg.get("sarashina_voice").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("haruka").to_string()), self.__base.long_message, None);
@@ -7033,12 +7033,12 @@ impl ApplyConfigTests {
     }
     pub async fn test_apply_invalid_engine(&mut self) {
         let __ut_res_2 = __xlate_catch_future(async {
-            (todo!("UNIMPLEMENTED: method `_apply_config` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `_apply_config` has no rule");
         }).await;
         let _ = __xlate_check_raises(__ut_res_2, "ValueError", "ValueError", None, self.__base.long_message, None);
     }
     pub async fn test_voicevox_message_unchanged(&mut self) {
-        let mut text = (todo!("UNIMPLEMENTED: method `_apply_config` has no rule")).await;
+        let mut text = todo!("UNIMPLEMENTED: method `_apply_config` has no rule");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -7149,7 +7149,7 @@ impl SynthesizeDispatchTests {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((split_tts_text(text, 100)).iter().map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string())).collect())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         self.cog._synthesize = serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Str(("/tmp/fake_tts.mp3").to_string())); __mock })).unwrap();
         let mut cfg = TTSSettings::new();
-        let mut paths = (todo!("UNIMPLEMENTED: method `_synthesize_all` has no rule")).await;
+        let mut paths = todo!("UNIMPLEMENTED: method `_synthesize_all` has no rule");
         __xlate_assert_eq(__xlate_py_from_json(&((self.cog).as_ref().and_then(|__v| __v.get("_synthesize")).cloned().unwrap_or(serde_json::Value::Null).get("await_count").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         for call in { let __v = &((self.cog).as_ref().and_then(|__v| __v.get("_synthesize")).cloned().unwrap_or(serde_json::Value::Null).get("await_args_list").cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {

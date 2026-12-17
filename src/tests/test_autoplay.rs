@@ -5260,7 +5260,7 @@ impl ChooseActionTest {
         __errs
     }
     pub async fn choose(&mut self, kw: HashMap<String, Value>) -> crate::core::game::hub::autoplay::AutoplayResult {
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
+        todo!("UNIMPLEMENTED: keyword arguments are not supported")
     }
     pub async fn test_valid_answer_is_used(&mut self) {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_autoplay.py:32:8)

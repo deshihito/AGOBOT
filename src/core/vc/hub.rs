@@ -1094,7 +1094,7 @@ impl VoiceHub {
             let mut __try_ret_2: Option<Option<Value>> = None;
             let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_1 = __xlate_catch_future((async || -> Option<Option<Value>> {
-                (todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported")).await;
+                todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported");
                 None
             })()).await;
             match __try_res_1 {
@@ -1166,7 +1166,7 @@ impl VoiceHub {
             let mut __try_ret_8: Option<()> = None;
             let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_7 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `defer` has no rule");
                 None
             })()).await;
             match __try_res_7 {
@@ -1209,7 +1209,7 @@ impl VoiceHub {
             }
         }
         let mut history_specs = vec![];
-        if todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported").is_some() {
+        if todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported") {
             // project import `core.support` resolved via crate::
             let mut store = crate::core::support::guild_settings::get_store();
             (store.ensure_loaded()).await;
@@ -1218,10 +1218,10 @@ impl VoiceHub {
         let mut view = VoicePanelView::new(self, { None }, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported"), history_specs);
         let mut panel = as_panel_v2(view);
         if deferred {
-            let mut message = (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+            let mut message = todo!("UNIMPLEMENTED: method `send` has no rule");
             track_panel_message(panel, message);
-        } else if todo!("UNIMPLEMENTED: discord transport attribute .channel is unsupported").is_some() {
-            let mut message = (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+        } else if todo!("UNIMPLEMENTED: discord transport attribute .channel is unsupported") {
+            let mut message = todo!("UNIMPLEMENTED: method `send` has no rule");
             track_panel_message(panel, message);
         }
     }

@@ -3190,7 +3190,7 @@ impl TranslationPanelV2Test {
         let mut send_flags = payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
         let mut interaction = make_interaction(42, 999);
         self.target_select._values = serde_json::to_value(&(vec!["en".to_string()])).unwrap();
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("target_locale".to_string(), __XlatePyVal::Str(("en").to_string()))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
         let mut edited = kwargs["view"];
@@ -3204,7 +3204,7 @@ impl TranslationPanelV2Test {
         let mut send_flags = payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
         let mut interaction = make_interaction(42, 999);
         self.source_select._values = serde_json::to_value(&(vec!["ja".to_string()])).unwrap();
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("source_locale".to_string(), __XlatePyVal::Str(("ja").to_string()))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
         __xlate_assert_in(__XlatePyVal::Str(("翻訳前: **日本語**").to_string()), __XlatePyVal::Str((rendered_text(kwargs["view"])).to_string()), self.__base.long_message, None);
@@ -3212,7 +3212,7 @@ impl TranslationPanelV2Test {
     pub async fn test_toggle_edit_is_v2_clean(&mut self) {
         let mut send_flags = payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
         let mut interaction = make_interaction(42, 999);
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("enabled".to_string(), __XlatePyVal::Bool((true)))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
         __xlate_assert_in(__XlatePyVal::Str(("状態: **オン**").to_string()), __XlatePyVal::Str((rendered_text(kwargs["view"])).to_string()), self.__base.long_message, None);

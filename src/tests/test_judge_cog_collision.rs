@@ -3119,7 +3119,7 @@ impl JudgeCogCollisionTest {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = __xlate_catch_future((async || -> Option<__XlateBot> {
-                                (todo!("UNIMPLEMENTED: discord transport method .close() is unsupported")).await;
+                                todo!("UNIMPLEMENTED: discord transport method .close() is unsupported");
                                 __xlate_raise(&__exc.kind, __exc.msg.clone());
                                 None
                             })()).await;
@@ -3152,7 +3152,7 @@ impl JudgeCogCollisionTest {
         {};
     }
     pub fn test_both_extensions_load_judgement_first(&mut self) {
-        async fn run() {
+        let mut run = || async {
             let mut bot = (self._load_both(vec!["cogs.judgement".to_string(), "cogs.judge_comment".to_string()])).await;
             {
                 __xlate_install_exc_hook();
@@ -3163,10 +3163,10 @@ impl JudgeCogCollisionTest {
                     // project import `core.general.judgement` resolved via crate::
                     let mut judge = bot.get_cog_meta("JudgeCog");
                     let mut comment = bot.get_cog_meta("JudgeCommentCog");
-                    self.assertIsInstance(judge, judgement.JudgeCog);
-                    self.assertIsInstance(comment, crate::core::general::judge_comment::cog::JudgeCommentCog);
+                    __xlate_assert_is_instance(match &(judge) { Some(__pyv_8) => __xlate_py_from_json((__pyv_8)), None => __XlatePyVal::Null }, &["JudgeCog"], false, self.__base.long_message, None);
+                    __xlate_assert_is_instance(match &(comment) { Some(__pyv_10) => __xlate_py_from_json((__pyv_10)), None => __XlatePyVal::Null }, &["JudgeCommentCog"], false, self.__base.long_message, None);
                     let mut listener_names = todo!("UNIMPLEMENTED: method `get_listeners` has no rule").into_iter().filter_map(|__comp_item| { let (name, _) = __comp_item.clone(); Some(name) }).collect::<Vec<_>>();
-                    self.assertIn("on_message", listener_names);
+                    todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
                     None
                 }));
                 match __try_res_4 {
@@ -3180,7 +3180,7 @@ impl JudgeCogCollisionTest {
                         __try_pend_6 = Some(__payload);
                     }
                 }
-                (todo!("UNIMPLEMENTED: discord transport method .close() is unsupported")).await;
+                todo!("UNIMPLEMENTED: discord transport method .close() is unsupported");
                 if let Some(__p) = __try_pend_6 {
                     std::panic::resume_unwind(__p);
                 }
@@ -3188,43 +3188,43 @@ impl JudgeCogCollisionTest {
                     return;
                 }
             }
-        }
+        };
         __xlate_block_on(run());
     }
     pub fn test_both_extensions_load_judge_comment_first(&mut self) {
-        async fn run() {
+        let mut run = || async {
             let mut bot = (self._load_both(vec!["cogs.judge_comment".to_string(), "cogs.judgement".to_string()])).await;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_8: Option<()> = None;
-                let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut __try_ret_12: Option<()> = None;
+                let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     // project import `core.general.judge_comment` resolved via crate::
                     // project import `core.general.judgement` resolved via crate::
-                    self.assertIsInstance(bot.get_cog_meta("JudgeCog"), judgement.JudgeCog);
-                    self.assertIsInstance(bot.get_cog_meta("JudgeCommentCog"), crate::core::general::judge_comment::cog::JudgeCommentCog);
+                    __xlate_assert_is_instance(match &(bot.get_cog_meta("JudgeCog")) { Some(__pyv_15) => __xlate_py_from_json((__pyv_15)), None => __XlatePyVal::Null }, &["JudgeCog"], false, self.__base.long_message, None);
+                    __xlate_assert_is_instance(match &(bot.get_cog_meta("JudgeCommentCog")) { Some(__pyv_17) => __xlate_py_from_json((__pyv_17)), None => __XlatePyVal::Null }, &["JudgeCommentCog"], false, self.__base.long_message, None);
                     None
                 }));
-                match __try_res_7 {
+                match __try_res_11 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_8 = __r;
+                            __try_ret_12 = __r;
                         } else {
                         }
                     }
                     Err(__payload) => {
-                        __try_pend_9 = Some(__payload);
+                        __try_pend_13 = Some(__payload);
                     }
                 }
-                (todo!("UNIMPLEMENTED: discord transport method .close() is unsupported")).await;
-                if let Some(__p) = __try_pend_9 {
+                todo!("UNIMPLEMENTED: discord transport method .close() is unsupported");
+                if let Some(__p) = __try_pend_13 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_8 {
+                if let Some(__v) = __try_ret_12 {
                     return;
                 }
             }
-        }
+        };
         __xlate_block_on(run());
     }
 }

@@ -6471,7 +6471,7 @@ impl PublicShareViewTest {
         let mut embed = __XlateEmbed::new(Some("私の結果".to_string()), None, None, None, None);
         let mut view = PublicShareView::new(456, embed, 300, ());
         let (mut interaction, mut sent, mut channel_sent) = fake_interaction(456, true);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel_sent).iter().map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_method(__xlate_py_from_json(&(sent)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), __XlatePyVal::Bool((true)), self.__base.long_message, None);
@@ -6479,7 +6479,7 @@ impl PublicShareViewTest {
     pub async fn test_share_supports_callable_factory(&mut self) {
         let mut view = PublicShareView::new(456, || __XlateEmbed::new(Some("動的".to_string()), None, None, None, None), 300, ());
         let (mut interaction, mut _sent, mut channel_sent) = fake_interaction(456, true);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_attr(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((channel_sent).iter().map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("embed").to_string())), "title"), __XlatePyVal::Str(("動的").to_string()), self.__base.long_message, None);
     }
 }
@@ -6610,7 +6610,7 @@ impl ExpStatusShareTest {
         let mut view = self.make_view();
         let (mut interaction, mut sent, mut channel_sent) = fake_interaction(456, true);
         let mut button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "公開で出す").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel_sent).iter().map(|__pyv_26| __XlatePyVal::Str((__pyv_26).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_attr(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((channel_sent).iter().map(|__pyv_32| __XlatePyVal::Str((__pyv_32).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("embed").to_string())), "title"), __XlatePyVal::Str(("EXP状況").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_method(__xlate_py_from_json(&(sent)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), __XlatePyVal::Bool((true)), self.__base.long_message, None);
@@ -6667,7 +6667,7 @@ impl PublicRankingRefreshTest {
         let mut view = ExpRankingView::new(123, ());
         let (mut interaction, mut _sent, mut _channel_sent) = fake_interaction(999, true);
         let mut button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "更新").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut kwargs = interaction.get_attr("response").get("edit_message").cloned().unwrap_or(serde_json::Value::Null).get("call_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         { let __v = __xlate_py_method(__xlate_py_from_json(&(kwargs)), "get", vec![__XlatePyVal::Str(("embed").to_string())]); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };

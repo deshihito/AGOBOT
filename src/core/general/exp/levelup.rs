@@ -2297,7 +2297,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
     let mut up_size = px(64.0);
     let mut up_font = _levelup_display_font(up_size);
     let mut max_up_w = (((right - TX) as f64)) * 0.58;
-    while (up_size > px(30.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > max_up_w) {
+    while (up_size > px(30.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)")) {
         up_size -= px(2.0);
         up_font = _levelup_display_font(up_size);
     }
@@ -2350,7 +2350,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
         let mut pct_text = format!("{}%", __xlate_pyformat_f64(prog * 100.0, ".0f"));
         let mut label_size = px(21.0);
         let mut lfont = _levelup_font(label_size);
-        while (label_size > px(14.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") + px(16.0) + todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX) {
+        while (label_size > px(14.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)")) {
             label_size -= px(1.0);
             lfont = _levelup_font(label_size);
         }
@@ -2372,7 +2372,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
         let mut nfont_small = _levelup_font(px(20.0));
         let mut maxw = W - px(112.0);
         let mut text = shown;
-        while (((text).chars().count() as i64) > 1 && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > maxw) {
+        while (((text).chars().count() as i64) > 1 && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)")) {
             text = __xlate_slice_str(&text, None, Some(-1 as i64), None);
         }
         if text != shown {

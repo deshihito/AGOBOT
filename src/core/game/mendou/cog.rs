@@ -3824,7 +3824,7 @@ impl Mendou {
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel (core/game/mendou/cog.py:188:4)
     pub async fn _panel(&self, game: crate::core::game::mendou::mendou::MendouGame) -> (crate::core::game::hub::game_v2::GamePanelView, Option<__XlateDiscordFile>) {
         let mut panel = GamePanelView::new(("📨 めんどうパス").to_string(), status_text(game), Some(((600) as f64)), { None });
-        let mut fronts = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let mut fronts = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut board: Option<__XlateDiscordFile> = None;
         if fronts.is_some() {
             panel.add_extra((__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new("attachment://mendou_fronts.png".to_string(), None, false)], None)).into_item());

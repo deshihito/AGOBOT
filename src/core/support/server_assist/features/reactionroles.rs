@@ -3519,7 +3519,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
             let mut __try_ret_18: Option<i64> = None;
             let mut __try_pend_19: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_17 = __xlate_catch_future((async || -> Option<i64> {
-                (todo!("UNIMPLEMENTED: method `add_reaction` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `add_reaction` has no rule");
                 added += 1;
                 None
             })()).await;
@@ -3571,7 +3571,7 @@ pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
         let mut __try_ret_22: Option<Option<Value>> = None;
         let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_21 = __xlate_catch_future((async || -> Option<Option<Value>> {
-            return Some((todo!("UNIMPLEMENTED: method `fetch_member` has no rule")).await);
+            return Some(todo!("UNIMPLEMENTED: method `fetch_member` has no rule"));
             None
         })()).await;
         match __try_res_21 {
@@ -3694,9 +3694,9 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
         let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
             if adding {
-                (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `add_roles` has no rule");
             } else {
-                (todo!("UNIMPLEMENTED: method `remove_roles` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `remove_roles` has no rule");
             }
             None
         })()).await;

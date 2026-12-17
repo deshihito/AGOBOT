@@ -1349,8 +1349,8 @@ pub async fn _delete_message_later(message: &Value, delay: f64) {
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
+            todo!("UNIMPLEMENTED: method `delete` has no rule");
             None
         })()).await;
         match __try_res_0 {
@@ -1431,8 +1431,8 @@ impl Responder {
         (self.is_interaction && todo!("UNIMPLEMENTED: method `is_done` has no rule"))
     }
     pub async fn defer(&mut self, ephemeral: bool) {
-        if (self.is_interaction && !(todo!("UNIMPLEMENTED: method `is_done` has no rule"))) {
-            (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
+        if (self.is_interaction && todo!("UNIMPLEMENTED: method `is_done` has no rule")) {
+            todo!("UNIMPLEMENTED: method `defer` has no rule");
         }
     }
     pub async fn send<__T0, __T1, __T2, __T3, __T4, __T5, __T6, __T7>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3, __arg4: __T4, __arg5: __T5, __arg6: __T6, __arg7: __T7) {

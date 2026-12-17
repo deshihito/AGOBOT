@@ -3546,47 +3546,47 @@ impl PollCreateModal {
 pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, values: Vec<String>) {
     let mut message = interaction.attrs.iter().find(|(k, _)| k == "message").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());
     if __xlate_value_compare("is", &message, &{ let _ = (()); serde_json::Value::Null }) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     let mut user_id = interaction.get_attr("user").get("id").cloned().unwrap_or(serde_json::Value::Null);
     let mut cooldown_key = (message.get("id").cloned().unwrap_or(serde_json::Value::Null), user_id);
     let mut now = __xlate_monotonic();
     if now - __global__last_vote().lock().unwrap().clone().get(&cooldown_key).cloned().unwrap_or(0.0) < VOTE_COOLDOWN {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     { let __k = { let __t = (cooldown_key); ((__t.0).as_i64().unwrap(), (__t.1).as_i64().unwrap()) }; let __v = now; __global__last_vote().lock().unwrap().insert(__k, __v); }
-    (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
+    todo!("UNIMPLEMENTED: method `defer` has no rule");
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/polls.py:326:4)
 }
 
 pub async fn handle_close(cog: &Value, interaction: __XlateNamespace) {
     let mut message = interaction.attrs.iter().find(|(k, _)| k == "message").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());
     if __xlate_value_compare("is", &message, &{ let _ = (()); serde_json::Value::Null }) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
-    (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
+    todo!("UNIMPLEMENTED: method `defer` has no rule");
     let mut changed = false;
     let mut edited = false;
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/polls.py:383:4)
     if !(edited) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send` has no rule"); return; }
     }
     if changed {
-        { let _ = (todo!("UNIMPLEMENTED: method `send` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send` has no rule"); return; }
     }
 }
 
 pub async fn handle_refresh(cog: &Value, interaction: __XlateNamespace) {
     let mut message = interaction.attrs.iter().find(|(k, _)| k == "message").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());
     if __xlate_value_compare("is", &message, &{ let _ = (()); serde_json::Value::Null }) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     let mut now = __xlate_monotonic();
     if now - __global__last_refresh().lock().unwrap().clone().get(&message.get("id").cloned().unwrap_or(serde_json::Value::Null)).cloned().unwrap_or(0.0) < REFRESH_COOLDOWN {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     { let __k = (message.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __v = now; __global__last_refresh().lock().unwrap().insert(__k, __v); }
-    (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
+    todo!("UNIMPLEMENTED: method `defer` has no rule");
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/polls.py:424:4)
 }
 

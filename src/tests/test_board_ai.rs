@@ -5002,8 +5002,8 @@ impl ShogiMoveFlowTest {
         cog._update_board_msg = __XlateMock::new("AsyncMock");
         let mut session = ShogiSession::new(serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), "cpu".to_string(), 5);
         session.phase = "playing".to_string();
-        let mut source = todo!("UNIMPLEMENTED: method `get_selectable_pieces` has no rule")[((0) as i64) as usize];
-        let mut destination = todo!("UNIMPLEMENTED: method `_generate_moves` has no rule")[((0) as i64) as usize];
+        let mut source = todo!("UNIMPLEMENTED: method `get_selectable_pieces` has no rule");
+        let mut destination = todo!("UNIMPLEMENTED: method `_generate_moves` has no rule");
         let mut labels = vec![("A".to_string(), source), ("B".to_string(), destination)];
         #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {

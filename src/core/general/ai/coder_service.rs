@@ -741,7 +741,7 @@ pub fn _extract_result(stdout: String) -> (String, String) {
 
 pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String {
     let mut command = vec![std::env::current_exe().map(|__p| __p.to_string_lossy().into_owned()).unwrap_or_default(), __data_HARNESS_ENTRY().to_string_lossy().into_owned(), "run".to_string(), task, "--dir".to_string(), __data_REPO_ROOT().to_string_lossy().into_owned(), "--mode".to_string(), "plan".to_string(), "--profile".to_string(), profile, "--no-branch".to_string()];
-    let mut process = (todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    let mut process = todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported");
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (stderr_bytes, stdout_bytes) escape into enclosing scope (core/general/ai/coder_service.py:108:4)
     let mut stdout = stdout_bytes.decode("utf-8");
     let (mut status, mut final_text) = _extract_result(stdout);

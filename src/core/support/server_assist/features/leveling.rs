@@ -3437,7 +3437,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
         let mut __try_ret_16: Option<()> = None;
         let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `add_roles` has no rule");
             None
         })()).await;
         match __try_res_15 {

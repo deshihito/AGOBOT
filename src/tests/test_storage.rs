@@ -5350,7 +5350,7 @@ impl RemoteTest {
         let mut store = self.store(Some(db), "ns".to_string());
         (store.set("k".to_string(), &(serde_json::to_value(&(1)).unwrap()), false)).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(self.local())), __XlatePyVal::Str(("ns").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("k").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_1) => __xlate_py_from_json((__pyv_1)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_background_writes_coalesce_to_latest_value(&mut self) {
@@ -5358,7 +5358,7 @@ impl RemoteTest {
         let mut store = self.store(Some(db), "ns".to_string());
         (store.set("k".to_string(), &(serde_json::to_value(&(1)).unwrap()), false)).await;
         (store.set("k".to_string(), &(serde_json::to_value(&(2)).unwrap()), false)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_3) => __xlate_py_from_json((__pyv_3)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub async fn test_background_set_does_not_overwrite_newer_sync_set(&mut self) {
@@ -5366,9 +5366,9 @@ impl RemoteTest {
         db.block_next_write();
         let mut store = self.store(Some(db), "ns".to_string());
         (store.set("k".to_string(), &(serde_json::Value::String(("old").to_string())), false)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         db.release();
         (task).await;
         __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_5) => __xlate_py_from_json((__pyv_5)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("new").to_string()), self.__base.long_message, None);
@@ -5378,9 +5378,9 @@ impl RemoteTest {
         db.block_next_write();
         let mut store = self.store(Some(db), "ns".to_string());
         (store.set("k".to_string(), &(serde_json::Value::String(("old").to_string())), false)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         db.release();
         (task).await;
         { let __v = match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_7) => __xlate_py_from_json((__pyv_7)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
@@ -5391,7 +5391,7 @@ impl RemoteTest {
         db.block_next("select".to_string());
         let mut store = self.store(Some(db), "ns".to_string());
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         (store.set("k".to_string(), &(serde_json::Value::String(("new").to_string())), true)).await;
         db.release();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -5441,13 +5441,13 @@ impl RemoteTest {
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
         let __ut_res_16 = __xlate_catch_future(async {
             (store.set("k".to_string(), &(serde_json::to_value(&(1)).unwrap()), false)).await;
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         }).await;
         let __ut_records_17 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(__ut_res_16, __ut_records_17, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
         __xlate_assert_true(__XlatePyVal::Bool((store.has_pending())), self.__base.long_message, None);
         db.error = { let _ = (()); None };
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_19) => __xlate_py_from_json((__pyv_19)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((store.has_pending())), self.__base.long_message, None);
     }
@@ -5457,13 +5457,13 @@ impl RemoteTest {
         let mut store = self.store(Some(db), "ns".to_string());
         store.timeout = 0.1;
         (store.set("k".to_string(), &(serde_json::Value::String(("old").to_string())), false)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut newest = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-        async fn release_later() {
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let mut release_later = || async {
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             db.release();
-        }
+        };
         let mut release = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         (store.aclose()).await;
         (release).await;

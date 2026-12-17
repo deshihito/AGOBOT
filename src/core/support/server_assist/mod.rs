@@ -1403,7 +1403,7 @@ pub fn get_settings(guild_id: i64, key: String) -> Value {
 }
 
 pub async fn update_settings(guild_id: i64, key: String, values: HashMap<String, Value>) -> Value {
-    (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
+    todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
 pub fn has_manage_permission(interaction: &Value) -> bool {

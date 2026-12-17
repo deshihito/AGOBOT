@@ -1027,7 +1027,7 @@ impl BotStatusCog {
     }
     // UNIMPLEMENTED: decorator `@publish_loop.before_loop` is unsupported by default (core/support/bot_status/cog.py:77:4)
     pub async fn _before_publish_loop(&self) {
-        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported");
     }
 }
 

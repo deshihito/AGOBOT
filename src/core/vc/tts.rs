@@ -2753,7 +2753,7 @@ impl TTSCog {
             task.cancel();
         }
         if (self._session.is_some() && !(self._session.closed)) {
-            (todo!("UNIMPLEMENTED: method `close` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `close` has no rule");
         }
     }
     pub fn _load_settings(&mut self) {
@@ -2994,7 +2994,7 @@ impl TTSCog {
         let mut audio = ();
         for _ in 0..5 {
             // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/vc/tts.py:316:12)
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         }
         if { let _ = (audio); true } {
             __xlate_raise("TTSError|Exception|Exception", format!("{}", "音声ファイルを取得できませんでした。"));
@@ -3062,7 +3062,7 @@ impl TTSCog {
             return paths;
         }
         let mut chunks = split_tts_text(text, 100);
-        let mut results = (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let mut results = todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut errors = results.into_iter().filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|r| r).collect::<Vec<_>>();
         if errors {
             for r in results {
@@ -3199,12 +3199,12 @@ impl TTSCog {
         let mut was_active = self.read_channels.remove(&guild_id).map(|__v| Some(__v)).unwrap_or({ let _ = (()); None }).is_some();
         let mut queue = self.queues.get(&guild_id).cloned();
         if queue.is_some() {
-            while !(todo!("UNIMPLEMENTED: method `empty` has no rule")) {
+            while todo!("UNIMPLEMENTED: method `empty` has no rule") {
                 todo!("UNIMPLEMENTED: method `get_nowait` has no rule");
             }
         }
         let mut worker = self.workers.get(&guild_id).cloned();
-        if (worker.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+        if (worker.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
             todo!("UNIMPLEMENTED: method `cancel` has no rule");
             was_active = true;
         }

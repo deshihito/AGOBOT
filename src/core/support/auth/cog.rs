@@ -2561,33 +2561,33 @@ impl QuestionModal {
         let mut ans3 = todo!("UNIMPLEMENTED: method `strip` has no rule");
         let mut ans4 = todo!("UNIMPLEMENTED: method `strip` has no rule").to_uppercase();
         if (((ans1).chars().count() as i64) > 5 || ((ans1).chars().count() as i64) == 0) {
-            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
         if !vec!["堅実型".to_string(), "発想型".to_string()].contains(&(ans3)) {
-            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
         if !vec!["Y".to_string(), "N".to_string(), "Ｙ".to_string(), "Ｎ".to_string()].contains(&(ans4)) {
-            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
         let mut role = todo!("UNIMPLEMENTED: method `get_role` has no rule");
         if role.is_none() {
-            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
         if interaction.get_attr("user").get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()).get(&role).is_some() {
-            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
-        (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `defer` has no rule");
         {
             __xlate_install_exc_hook();
             let mut __try_ret_17: Option<()> = None;
             let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `add_roles` has no rule");
                 None
             })()).await;
             match __try_res_16 {
@@ -2602,7 +2602,7 @@ impl QuestionModal {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "discord.Forbidden") {
                             let __h_res_19 = __xlate_catch_future((async || -> Option<()> {
-                                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+                                todo!("UNIMPLEMENTED: method `send` has no rule");
                                 return Some(());
                                 None
                             })()).await;
@@ -2613,7 +2613,7 @@ impl QuestionModal {
                         } else if __xlate_exc_matches(&__exc, "discord.HTTPException") {
                             let __h_res_20 = __xlate_catch_future((async || -> Option<()> {
                                 __data_logger().warning(&format!("{}", "認証ロールの付与に失敗しました"));
-                                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+                                todo!("UNIMPLEMENTED: method `send` has no rule");
                                 return Some(());
                                 None
                             })()).await;
@@ -2683,7 +2683,7 @@ impl QuestionModal {
                 }
             }
         }
-        (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `send` has no rule");
     }
 }
 

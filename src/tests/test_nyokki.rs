@@ -7124,7 +7124,7 @@ impl CogMatchFlowTest {
         (press("CPUを追加（ホスト）", host)).await;
         (press("開始する（ホスト）", host)).await;
         for _ in 0..200000 {
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             if !cog.channels.contains(&channel.id) {
                 break;
             }

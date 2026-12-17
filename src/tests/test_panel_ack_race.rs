@@ -6464,7 +6464,7 @@ pub fn fake_interaction(done: bool) -> __XlateNamespace {
 pub async fn drain_background_records() {
     let mut tasks = crate::core::general::action_usage::__global__background_tasks().lock().unwrap().clone().iter().cloned().collect::<Vec<_>>();
     if !(tasks).is_empty() {
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
     }
 }
 
@@ -6825,9 +6825,9 @@ impl LotteryAckOrderTest {
         // project import `core.general.circulation.cog` resolved via crate::
         let mut events: Vec<String> = Vec::new();
         let mut cog = circulation.CirculationCog.__new__(circulation.CirculationCog);
-        async fn settle() {
+        let mut settle = || async {
             events.push("settle".to_string());
-        }
+        };
         cog.settle_lottery = settle;
         async fn defer(kwargs: HashMap<String, Value>) {
             events.push("defer".to_string());
@@ -6944,7 +6944,7 @@ impl SlowCallbackRaceTest {
         cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
         let mut layout_view = PanelLayoutView::new(MinimalPanel::new());
         // UNIMPLEMENTED: function `slow_load` has unannotated parameter(s): self (tests/test_panel_ack_race.py:285:8)
-        async fn callback() {
+        let mut callback = || async {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_16: Option<()> = None;
@@ -6988,7 +6988,7 @@ impl SlowCallbackRaceTest {
                     return;
                 }
             }
-        }
+        };
         let mut recovery = crate::core::support::panel_recovery::cog::PanelRecoveryCog::new(__XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]));
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_ack_race.py:298:8)
         __xlate_assert_eq(__xlate_py_from_json(&(interaction.get_attr("response").get("sent").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![]), self.__base.long_message, None);

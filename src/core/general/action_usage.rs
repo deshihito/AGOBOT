@@ -1418,7 +1418,7 @@ pub fn __global__background_tasks() -> &'static std::sync::Mutex<HashSet<Task>> 
 pub fn record_safely_in_background(guild_id: Option<i64>, user_id: Option<i64>, action_id: String, store: &Value) -> Option<Task> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/general/action_usage.py:157:4)
     let mut task = r#loop.create_task(record_safely(guild_id, user_id, action_id, store));
-    { let __ga0 = task; let mut __g = __global__background_tasks().lock().unwrap(); __g.add(__ga0) };
+    { let __ga0 = task; let mut __g = __global__background_tasks().lock().unwrap(); { __g.insert(__ga0); } };
     task.add_done_callback(__global__background_tasks().lock().unwrap().clone().discard);
     task
 }

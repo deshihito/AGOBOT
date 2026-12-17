@@ -2544,7 +2544,7 @@ impl EarthquakeCog {
     pub async fn cog_unload(&self) {
         self.poll_loop.cancel();
         if (self._http.is_some() && !(self._http.closed)) {
-            (todo!("UNIMPLEMENTED: method `close` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `close` has no rule");
         }
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=POLL_SECONDS)` is unsupported by default (core/support/earthquake/cog.py:216:4)
@@ -2604,7 +2604,7 @@ impl EarthquakeCog {
     }
     // UNIMPLEMENTED: decorator `@poll_loop.before_loop` is unsupported by default (core/support/earthquake/cog.py:226:4)
     pub async fn _poll_before(&self) {
-        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported");
     }
     // UNIMPLEMENTED: decorator `@poll_loop.error` is unsupported by default (core/support/earthquake/cog.py:230:4)
     pub async fn _poll_error(&self, error: BaseException) {
@@ -2641,7 +2641,7 @@ impl EarthquakeCog {
             let mut __try_ret_6: Option<()> = None;
             let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
-                badge_png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                badge_png = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
                 None
             })()).await;
             match __try_res_5 {
@@ -2688,7 +2688,7 @@ impl EarthquakeCog {
                 continue;
             }
             let mut channel = guild.get_channel((settings).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone());
-            if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                 continue;
             }
             let mut me = guild.me;

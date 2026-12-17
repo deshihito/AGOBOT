@@ -1217,22 +1217,22 @@ impl UsageStatsCog {
         unreachable!();
     }
     pub async fn on_command_completion(&self, ctx: __XlateContext) {
-        if todo!("UNIMPLEMENTED: discord transport attribute .command is unsupported").is_none() {
+        if todo!("UNIMPLEMENTED: discord transport attribute .command is unsupported") {
             return;
         }
         crate::core::support::usage_stats::usage_stats::record_command_safely(format!("!{}", todo!("UNIMPLEMENTED: discord transport attribute .command is unsupported")));
     }
     // UNIMPLEMENTED: function `on_interaction` has unannotated parameter(s): interaction (core/support/usage_stats/cog.py:84:4)
     pub async fn usage_stats(&self, ctx: __XlateContext, action: String) {
-        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")) {
+        if todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported") {
             return;
         }
         if action.is_some() {
             if action.to_lowercase().as_str() == "reset" {
                 crate::core::support::usage_stats::usage_stats::reset_safely();
-                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             } else {
-                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             }
             return;
         }
@@ -1254,7 +1254,7 @@ impl UsageStatsCog {
         embed.add_field("コマンド使用率トップ10".to_string(), crate::core::support::usage_stats::usage_stats::format_top_lines(commands_count, 10, { let _ = (()); &serde_json::Value::Null }), false);
         embed.add_field("アクション使用率トップ10".to_string(), crate::core::support::usage_stats::usage_stats::format_top_lines(actions_count, 10, _action_label), false);
         embed.set_footer(Some("計数: プレフィックスは正常完了時、スラッシュは呼び出し時。アクションはパネル等の実行時。".to_string()), None);
-        (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
     }
 }
 

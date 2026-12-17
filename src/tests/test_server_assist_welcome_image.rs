@@ -9056,7 +9056,7 @@ impl WelcomeChannelSelectTest {
         let mut select = self._select(view, "welcome".to_string());
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_welcome_image.py:230:8)
         let mut interaction = self._interaction(guild);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::welcome::settings(1))), __XlatePyVal::Str(("welcome_channel_id").to_string())), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
         (((interaction).attr("response")).attr("send_message")).assert_not_awaited();
         ((interaction).attr("edit_original_response")).assert_awaited();
@@ -9066,7 +9066,7 @@ impl WelcomeChannelSelectTest {
         let mut view = self._view(guild);
         let mut select = self._select(view, "goodbye".to_string());
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_welcome_image.py:241:8)
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::welcome::settings(1))), __XlatePyVal::Str(("goodbye_channel_id").to_string())), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
     }
     pub async fn test_select_without_send_permission_is_rejected(&mut self) {
@@ -9078,7 +9078,7 @@ impl WelcomeChannelSelectTest {
         let mut select = self._select(view, "welcome".to_string());
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_welcome_image.py:252:8)
         let mut interaction = self._interaction(guild);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         { let __v = __xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::welcome::settings(1))), __XlatePyVal::Str(("welcome_channel_id").to_string())); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         (((interaction).attr("response")).attr("send_message")).assert_awaited_once();
         __xlate_assert_in(__XlatePyVal::Str(("送信できません").to_string()), __xlate_py_subscript(((((((interaction).attr("response")).attr("send_message")).await_args()).args_pyval())).clone(), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
@@ -9089,7 +9089,7 @@ impl WelcomeChannelSelectTest {
         let mut view = self._view(guild);
         let mut select = self._select(view, "welcome".to_string());
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_welcome_image.py:264:8)
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         { let __v = __xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::welcome::settings(1))), __XlatePyVal::Str(("welcome_channel_id").to_string())); if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
     }
 }

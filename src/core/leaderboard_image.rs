@@ -974,7 +974,7 @@ pub fn _has_ink(text: String) -> bool {
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut canvas = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL Image.getextrema is unsupported (no proven rule)")[((1) as i64) as usize] > 0
+    todo!("UNIMPLEMENTED: PIL Image.getextrema is unsupported (no proven rule)")
 }
 
 pub fn board_safe_name(name: Option<String>, fallback: String) -> String {

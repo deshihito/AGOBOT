@@ -3195,7 +3195,7 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
             let mut __try_ret_10: Option<()> = None;
             let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_9 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
                 None
             })()).await;
             match __try_res_9 {
@@ -3258,7 +3258,7 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
 }
 
 pub async fn _runner(cog: &Value) {
-    (todo!("UNIMPLEMENTED: method `wait_until_ready` has no rule")).await;
+    todo!("UNIMPLEMENTED: method `wait_until_ready` has no rule");
     while true {
         for guild in { let __v = &({ let __v = (cog.get("bot").cloned().unwrap_or(serde_json::Value::Null).get("guilds").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().cloned() {
             let mut current = settings((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());
@@ -3266,7 +3266,7 @@ pub async fn _runner(cog: &Value) {
                 (update_stats(&(guild), &(current), false)).await;
             }
         }
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
     }
 }
 

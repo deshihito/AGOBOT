@@ -3011,9 +3011,9 @@ impl _SessionPanel {
                     todo!("UNIMPLEMENTED: method `_sync` has no rule");
                     (edit_message_v2(_SessionPanel::__classvar_message(), container, files)).await;
                 } else if (files).as_ref().is_some_and(|__x| !__x.is_empty()) {
-                    (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
+                    todo!("UNIMPLEMENTED: method `edit` has no rule");
                 } else {
-                    (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
+                    todo!("UNIMPLEMENTED: method `edit` has no rule");
                 }
                 None
             })()).await;
@@ -3070,7 +3070,7 @@ impl _SessionPanel {
                         todo!("UNIMPLEMENTED: method `_sync` has no rule");
                         (edit_message_v2(_SessionPanel::__classvar_message(), container, ())).await;
                     } else {
-                        (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
+                        todo!("UNIMPLEMENTED: method `edit` has no rule");
                     }
                     None
                 })()).await;

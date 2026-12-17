@@ -6919,7 +6919,7 @@ pub fn _action_select(panel: crate::core::general::panel::GeneralPanel) -> __Xla
 pub async fn _drain_background_records() {
     let mut tasks = crate::core::general::action_usage::__global__background_tasks().lock().unwrap().clone().iter().cloned().collect::<Vec<_>>();
     if !(tasks).is_empty() {
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
     }
 }
 

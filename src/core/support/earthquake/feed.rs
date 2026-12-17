@@ -1823,7 +1823,7 @@ pub fn plan_posts(events: Vec<QuakeEvent>, state: &Value, now: __XlateDatetime, 
         let mut prev = { let __v = (__get(&new_state, &event.key)).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) } };
         let mut prev_level = if ({ let __v = &(__get(&prev, "level")); ((__v.is_boolean() || __v.is_i64() || __v.is_u64())) }) { (__get(&prev, "level")).clone() } else { serde_json::to_value(&(0)).unwrap() };
         let mut prev_posted = __truthy(&(__get(&prev, "posted")));
-        let mut fresh = (event.issue_time.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Option<__XlateDatetime>\")) is unsupported") <= fresh_window && event.issue_time <= ((now ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
+        let mut fresh = (event.issue_time.is_some() && todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), Some(\"Option<__XlateDatetime>\")) is unsupported") && event.issue_time <= ((now ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
         let mut should_post = (!(baseline) && !(prev_posted) && event.level() >= POST_LEVEL && __xlate_value_compare("<", &prev_level, &serde_json::to_value(&(POST_LEVEL)).unwrap()) && event.max_scale > 0 && fresh);
         if should_post {
             posts.push(event.clone());

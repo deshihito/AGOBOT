@@ -2751,14 +2751,14 @@ pub fn _panel_cog(events: Vec<String>) -> _PanelCog {
 }
 
 pub fn _panel_message(mid: i64, events: Option<Vec<String>>, fail: bool) -> __XlateNamespace {
-    async fn _delete() {
+    let mut _delete = || async {
         if events.is_some() {
             events.push("delete");
         }
         if fail {
             __xlate_raise("RuntimeError", format!("{}", "already gone"));
         }
-    }
+    };
     __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(mid)).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap())]))).unwrap()), ("delete".to_string(), serde_json::to_value(&(_delete)).unwrap())])
 }
 

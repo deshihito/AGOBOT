@@ -617,7 +617,7 @@ impl LibreTranslateClient {
             }
         }
         let mut translated = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { data.get("translatedText") } else { () };
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             __xlate_raise("LibreTranslateError|RuntimeError|Exception", format!("{}", format!("LibreTranslate returned an invalid response: {}", data)));
         }
         translated

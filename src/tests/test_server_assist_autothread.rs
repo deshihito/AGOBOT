@@ -8407,7 +8407,7 @@ impl AutoThreadTest {
         first.create_thread = __XlateMock::new("AsyncMock");
         let mut second = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), serde_json::Value::Null, serde_json::Value::Null, "質問です".to_string(), 2);
         (crate::core::support::server_assist::features::autothread::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(first)).unwrap()))).await;
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         (crate::core::support::server_assist::features::autothread::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(second)).unwrap()))).await;
         __xlate_assert_eq(__XlatePyVal::Int((((first.create_thread).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (second.create_thread).assert_not_awaited();
@@ -8427,7 +8427,7 @@ impl AutoThreadTest {
         let mut archive = view.clone().get_children().iter().cloned().filter(|item| (({ let __t = &(item); (__t.is_ui_kind("Select")) }) && __xlate_value_compare("==", &serde_json::to_value(&(item.clone().get_placeholder())).unwrap(), &serde_json::to_value(&("スレッドの自動アーカイブ")).unwrap()))).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_server_assist_autothread.py:213:8)
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(FakeUser::new(1, false))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::autothread::settings(1))), __XlatePyVal::Str(("archive_minutes").to_string())), __XlatePyVal::Int(((60)) as i128), self.__base.long_message, None);
     }
 }

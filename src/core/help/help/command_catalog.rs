@@ -2813,7 +2813,7 @@ pub fn _prefix_entry(command: Command) -> Value {
 pub fn registered_commands(bot: __XlateBot) -> Value {
     let mut found: Value = serde_json::Value::Object(vec![].into_iter().collect());
     for command in todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported") {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             found[command_key("slash".to_string(), command.qualified_name)] = serde_json::to_value(&(command)).unwrap();
         }
     }

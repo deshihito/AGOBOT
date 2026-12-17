@@ -458,7 +458,7 @@ impl SystemInfoCog {
     pub fn get_qualified_name(&self) -> String { "SystemInfoCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn check_api(&self, ctx: __XlateContext) {
-        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")) {
+        if todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported") {
             return;
         }
         let mut python_version = sys.version.split()[((0) as i64) as usize];
@@ -467,10 +467,10 @@ impl SystemInfoCog {
         let mut distributions = { let mut __v = importlib.metadata.distributions().into_iter().map(|d| format!("{}=={}", d.metadata["Name"], d.version)).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v };
         let mut package_list = distributions.join("\n");
         if ((base_message).chars().count() as i64) + ((package_list).chars().count() as i64) < 1900 {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         } else {
             let mut file = discord.File();
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         }
     }
 }

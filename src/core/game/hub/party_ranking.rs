@@ -1927,7 +1927,7 @@ pub fn __global_REGISTERED_GAMES() -> &'static std::sync::Mutex<HashSet<Value>> 
 }
 
 pub fn register(game: String) {
-    { let __ga0 = serde_json::to_value(&(game)).unwrap(); let mut __g = __global_REGISTERED_GAMES().lock().unwrap(); __g.add(__ga0) };
+    { let __ga0 = serde_json::to_value(&(game)).unwrap(); let mut __g = __global_REGISTERED_GAMES().lock().unwrap(); { __g.insert(__ga0); } };
 }
 
 pub fn is_ranked(game: String) -> bool {

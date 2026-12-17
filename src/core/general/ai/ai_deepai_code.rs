@@ -2778,7 +2778,7 @@ pub async fn chat_completion(model_id: String, messages: Vec<Value>, max_tokens:
     let mut timeout = if (timeout_seconds).as_ref().is_some_and(|__x| (*__x != 0.0)) { __XlateClientTimeout::new(Some(timeout_seconds.unwrap()), None, None, None, 5.0f64) } else { TIMEOUT };
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_deepai_code.py:391:4)
     _raise_for_status(status, data, headers);
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         __xlate_raise("DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI Codeの応答形式が不正です。"));
     }
     data

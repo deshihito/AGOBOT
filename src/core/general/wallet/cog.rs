@@ -2555,12 +2555,12 @@ impl WalletCog {
     pub fn get_qualified_name(&self) -> String { "WalletCog".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn set_coin(&self, ctx: __XlateContext, amount: i64) {
-        if todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported") != COIN_SETTER_USER_ID {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+        if todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported") {
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
         if amount < 0 {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
         let mut user_id = format!("{}", todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported"));
@@ -2581,7 +2581,7 @@ impl WalletCog {
                 }
                 let mut delta = amount - old_balance;
                 (config.db_api).as_ref().expect("NoneType has no attribute").table("transaction_history".to_string()).insert(&(serde_json::Value::Object(vec![(("sender_id").to_string(), serde_json::to_value(&("SYSTEM_ADMIN")).unwrap()), (("receiver_id").to_string(), serde_json::to_value(&(user_id)).unwrap()), (("amount").to_string(), serde_json::to_value(&((delta).abs())).unwrap()), (("reason").to_string(), serde_json::to_value(&(format!("admin_coin_set_to_{}", amount))).unwrap())].into_iter().collect())), HashMap::new()).execute();
-                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                 None
             })()).await;
             match __try_res_0 {
@@ -2597,7 +2597,7 @@ impl WalletCog {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
                                 __data_logger().exception(&format!("{}", "admin_coin_set failed"));
-                                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                                todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                                 None
                             })()).await;
                             match __h_res_3 {

@@ -2975,7 +2975,7 @@ pub async fn _fetch_activity_music_snapshot(guild_id: i64, channel_id: i64, user
     }
     let mut voice_client = getattr(guild, "voice_client", ());
     let mut voice_channel = { let _ = &{ let _ = &voice_client; () }; () };
-    if ({ let _ = (voice_client); true } || !(todo!("UNIMPLEMENTED: method `is_connected` has no rule")) || voice_channel != channel_id) {
+    if ({ let _ = (voice_client); true } || todo!("UNIMPLEMENTED: method `is_connected` has no rule") || voice_channel != channel_id) {
         return Some(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("idle")).unwrap()), (("serverTime").to_string(), serde_json::to_value(&(__xlate_round_f64(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(), Some(3)))).unwrap())].into_iter().collect()));
     }
     let mut cog = todo!("UNIMPLEMENTED: method `get_cog` has no rule");
@@ -3034,7 +3034,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
             let __lock_9 = { let __l = (_video_lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };
             { let __k = video_id; let __v = process; __global__hls_processes().lock().unwrap().insert(__k, __v); }
             drop(__lock_9);
-            fn read_ffmpeg_errors(proc: Popen) {
+            let mut read_ffmpeg_errors = |proc: Popen| {
                 if proc.stderr.is_none() {
                     return Some(());
                 }
@@ -3045,7 +3045,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                         __data_logger().error(&format!("[ActivityVideo][ffmpeg][{}] {}", video_id, line));
                     }
                 }
-            }
+            };
             Thread().start();
             let mut deadline = __xlate_monotonic() + ((_HLS_MANIFEST_WAIT_SECONDS) as f64);
             while (!(manifest.exists()) && process.poll().is_none() && __xlate_monotonic() < deadline) {
@@ -3080,7 +3080,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                             let e: String = __exc.msg.clone();
                             let mut detail = __xlate_slice_str(&format!("{}", e), None, Some(400 as i64), None);
                             __data_logger().error(&format!("[ActivityVideo] HLS background task failed video_id={} error={}", video_id, detail));
-                            if (process.is_some() && todo!("UNIMPLEMENTED: method `poll` has no rule").is_none()) {
+                            if (process.is_some() && todo!("UNIMPLEMENTED: method `poll` has no rule")) {
                                 todo!("UNIMPLEMENTED: method `terminate` has no rule");
                             }
                             let __lock_12 = { let __l = (_video_lock).clone(); __l.acquire(); __XlateLockGuard { lock: __l } };

@@ -4511,7 +4511,7 @@ impl ItemsView {
                 let mut __try_ret_25: Option<()> = None;
                 let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_24 = __xlate_catch_future((async || -> Option<()> {
-                    self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    self._png = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
                     None
                 })()).await;
                 match __try_res_24 {
@@ -4642,7 +4642,7 @@ impl ItemsCog {
     }
     // UNIMPLEMENTED: decorator `@flush_loop.before_loop` is unsupported by default (core/general/items/cog.py:392:4)
     pub async fn _before_flush_loop(&self) {
-        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported");
     }
     // UNIMPLEMENTED: function `show_items` has unannotated parameter(s): interaction (core/general/items/cog.py:396:4)
     // UNIMPLEMENTED: function `open_buy` has unannotated parameter(s): interaction (core/general/items/cog.py:406:4)
@@ -4678,7 +4678,7 @@ impl ItemsCog {
                 }
                 let mut total = __xlate_val_to_i64(&(definition).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone()) * count;
                 let mut wallet = self._wallet();
-                let mut debit = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+                let mut debit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
                 if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
                     return Some(item_action_failed(&(serde_json::Value::String(("コインが不足しています。").to_string()))));
                 }
@@ -4707,7 +4707,7 @@ impl ItemsCog {
                                 if __xlate_exc_matches(&__exc, "items_core.ItemError") {
                                     let __h_res_38 = __xlate_catch_future((async || -> Option<String> {
                                         let exc: String = __exc.msg.clone();
-                                        let mut refund = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+                                        let mut refund = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
                                         if (refund.is_none() || refund == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                                             __data_logger().critical(&format!("items: 購入失敗時の返金に失敗しました。手動で戻してください: user={} item={} count={} amount={}", uid, item_id, count, total));
                                             return Some(item_action_failed(&(serde_json::Value::String(("購入に失敗し、コインの返金もできませんでした。お手数ですが運営へ連絡してください（記録は残してあります）。").to_string()))));
@@ -4807,7 +4807,7 @@ impl ItemsCog {
                 let mut wallet = self._wallet();
                 (self.store).as_ref().expect("NoneType has no attribute").remove(uid, item_id, count, { None });
                 (self.store).as_ref().expect("NoneType has no attribute").flush();
-                let mut credit = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+                let mut credit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
                 if (credit.is_none() || credit == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                     (self.store).as_ref().expect("NoneType has no attribute").add(uid, item_id, count, { None }, { None });
                     return Some(item_action_failed(&(serde_json::Value::String(("コインの更新に失敗したため、売却を取り消しました。").to_string()))));
@@ -4940,7 +4940,7 @@ impl ItemsCog {
                 let mut balance = ();
                 if coins > 0 {
                     let mut wallet = self._wallet();
-                    balance = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+                    balance = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
                     if (balance.is_none() || balance == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
                         (self.store).as_ref().expect("NoneType has no attribute").rollback_open(uid, &(result), { None });
                         return Some(item_action_failed(&(serde_json::Value::String(("コインの更新に失敗したため、開封を取り消しました。").to_string()))));

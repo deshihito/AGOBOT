@@ -945,7 +945,7 @@ pub fn select_autoplay_candidate(mut histories: Option<HashMap<i64, Vec<Value>>>
     if user_ids {
         if user_ids.contains(&last_user_id) {
             let mut start = __pymod(user_ids.index(last_user_id) + 1, ((user_ids).len() as i64));
-            let mut order = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+            let mut order = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
         } else {
             let mut order = user_ids;
         }

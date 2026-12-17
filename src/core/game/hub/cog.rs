@@ -4110,9 +4110,9 @@ impl GameHub {
     pub fn get_qualified_name(&self) -> String { "GameHub".to_string() }
     pub fn get_description(&self) -> String { "".to_string() }
     pub async fn game(&self, interaction: __XlateInteraction) {
-        (todo!("UNIMPLEMENTED: method `defer` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `defer` has no rule");
         let mut history_specs = vec![];
-        if todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported").is_some() {
+        if todo!("UNIMPLEMENTED: discord transport attribute .guild_id is unsupported") {
             // project import `core.support` resolved via crate::
             // project import `core.general` resolved via crate::
             let mut store = crate::core::support::guild_settings::get_store();
@@ -4121,7 +4121,7 @@ impl GameHub {
         }
         let mut view = GameHubView::new(self, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported"), history_specs, 0);
         let mut panel = as_panel_v2(view);
-        let mut message = (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+        let mut message = todo!("UNIMPLEMENTED: method `send` has no rule");
         track_panel_message(panel, message);
     }
     // UNIMPLEMENTED: function `start_game` has unannotated parameter(s): interaction (core/game/hub/cog.py:804:4)

@@ -8,14 +8,6 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __len(v: &serde_json::Value) -> i64 {
-    match v {
-        serde_json::Value::Array(a) => a.len() as i64,
-        serde_json::Value::Object(o) => o.len() as i64,
-        serde_json::Value::String(s) => s.chars().count() as i64,
-        _ => 0,
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -7188,7 +7180,7 @@ impl StatsSettingsTest {
         (crate::core::support::server_assist::update_settings(1, crate::core::support::server_assist::features::stats::KEY, HashMap::from([("enabled".to_string(), serde_json::to_value(&(true)).unwrap()), ("member_channel_id".to_string(), serde_json::to_value(&(30)).unwrap())]))).await;
         let mut guild = FakeGuild::new();
         async fn hang(kwargs: HashMap<String, Value>) {
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         }
         guild.member.edit = __XlateMock::new("AsyncMock");
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_server_assist_stats.py:151:8)
@@ -7223,15 +7215,15 @@ impl StatsSettingsTest {
         (guild.member.edit).assert_not_awaited();
     }
     pub fn test_start_tasks_tracks_task(&mut self) {
-        async fn run() {
+        let mut run = || async {
             let mut cog = __XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("_feature_tasks".to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())]);
             crate::core::support::server_assist::features::stats::start_tasks(&(serde_json::to_value(&(cog)).unwrap()));
-            self.assertEqual(__len(&cog.get_attr("_feature_tasks")), 1);
+            __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(cog.get_attr("_feature_tasks")))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
             for task in { let __v = &(cog.get_attr("_feature_tasks")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
                 todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-        }
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
+        };
         __xlate_block_on(run());
     }
     pub fn test_settings_view_controls(&mut self) {

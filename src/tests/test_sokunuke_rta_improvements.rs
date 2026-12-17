@@ -6974,7 +6974,7 @@ impl AnnounceRecordTest {
     pub async fn test_record_announces_embed_with_ranks(&mut self) {
         let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
-        let mut records = todo!("UNIMPLEMENTED: method `section` has no rule")["records"];
+        let mut records = todo!("UNIMPLEMENTED: method `section` has no rule");
         __xlate_assert_eq(__XlatePyVal::Int(((((records).len() as i64))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
@@ -6992,7 +6992,7 @@ impl AnnounceRecordTest {
         self.member.get_attr("guild").system_channel = { let _ = (()); serde_json::Value::Null };
         let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
-        let mut records = todo!("UNIMPLEMENTED: method `section` has no rule")["records"];
+        let mut records = todo!("UNIMPLEMENTED: method `section` has no rule");
         __xlate_assert_eq(__XlatePyVal::Int(((((records).len() as i64))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
@@ -7000,7 +7000,7 @@ impl AnnounceRecordTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_sokunuke_rta_improvements.py:163:8)
         let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((((todo!("UNIMPLEMENTED: method `section` has no rule")["records"]).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((((todo!("UNIMPLEMENTED: method `section` has no rule")).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
     }
 }
@@ -7545,7 +7545,7 @@ impl SettingsPanelTest {
     pub async fn test_toggle_measurement_saves_and_refreshes(&mut self) {
         let mut view = self.make_view({ let _ = (()); &serde_json::Value::Null });
         let mut interaction = fake_panel_interaction();
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("計測: **オフ**").to_string()), match &(view.embed().description) { Some(__pyv_79) => __XlatePyVal::Str((__pyv_79).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_eq(match &(self.button(view, "計測をオンにする".to_string()).get_label()) { Some(__pyv_81) => __XlatePyVal::Str((__pyv_81).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("計測をオンにする").to_string()), self.__base.long_message, None);
@@ -7554,7 +7554,7 @@ impl SettingsPanelTest {
     pub async fn test_toggle_vc_saves(&mut self) {
         let mut view = self.make_view({ let _ = (()); &serde_json::Value::Null });
         let mut interaction = fake_panel_interaction();
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("VC自動参加: **オフ**").to_string()), match &(view.embed().description) { Some(__pyv_83) => __XlatePyVal::Str((__pyv_83).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }
@@ -7563,7 +7563,7 @@ impl SettingsPanelTest {
         let mut select = __xlate_index(&(view.clone().get_children()), 2 as i64);
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_sokunuke_rta_improvements.py:452:8)
         let mut interaction = fake_panel_interaction();
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("記録の送信先: <#777>").to_string()), match &(view.embed().description) { Some(__pyv_85) => __XlatePyVal::Str((__pyv_85).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((__xlate_index(&(view.clone().get_children()), 3 as i64).get_disabled())), self.__base.long_message, None);
@@ -7572,7 +7572,7 @@ impl SettingsPanelTest {
         let mut view = self.make_view(&(serde_json::Value::Object(vec![(("notify_channel_id").to_string(), serde_json::to_value(&(777)).unwrap())].into_iter().collect())));
         __xlate_assert_in(__XlatePyVal::Str(("記録の送信先: <#777>").to_string()), match &(view.embed().description) { Some(__pyv_87) => __XlatePyVal::Str((__pyv_87).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
         let mut interaction = fake_panel_interaction();
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(__XlatePyVal::Str(("記録の送信先: システムチャンネル").to_string()), match &(view.embed().description) { Some(__pyv_89) => __XlatePyVal::Str((__pyv_89).to_string()), None => __XlatePyVal::Null }, self.__base.long_message, None);
     }

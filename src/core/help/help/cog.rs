@@ -3729,7 +3729,7 @@ pub fn command_choices(catalog: &Value, current: String) -> Vec<__XlateChoice> {
             rank = 0;
         } else if name.contains(&bare) {
             rank = 1;
-        } else if todo!("UNIMPLEMENTED: method `lower` has no rule").contains(&query) {
+        } else if todo!("UNIMPLEMENTED: method `lower` has no rule") {
             rank = 2;
         } else {
             continue;
@@ -3993,17 +3993,17 @@ impl HelpCog {
         if (command).as_ref().is_some_and(|__x| !__x.is_empty()) {
             let mut entry = find_command(&(catalog), command.clone().unwrap(), false);
             if entry.is_none() {
-                (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `send_message` has no rule");
                 return;
             }
             let mut panel = wrap_panel_view(CommandView::new(&(catalog), &(entry.clone().unwrap()), todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported")));
-            (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `send_message` has no rule");
             (track_panel_from_interaction(panel, interaction)).await;
             return;
         }
         let mut view = HelpView::new(&(catalog), { None }, 0, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported"));
         let mut panel = as_panel_v2(view);
-        (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `send_message` has no rule");
         (track_panel_from_interaction(panel, interaction)).await;
     }
     // UNIMPLEMENTED: decorator `@help.autocomplete("command")` is unsupported by default (core/help/help/cog.py:530:4)
