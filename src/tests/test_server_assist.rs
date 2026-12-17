@@ -8180,7 +8180,7 @@ impl FakeGuild {
         __this.text_channels = Some(serde_json::to_value(&(vec![__this.channel])).unwrap());
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }
@@ -8408,7 +8408,7 @@ impl ServerAssistPanelTest {
         __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_18 = __xlate_py_set_of(__XlatePyVal::Dict(ASSIST_PRESET_ACTIONS.iter().map(|__pyv_16| (__XlatePyVal::Str((&__pyv_16.0).to_string()), { let __pyt_17 = (&__pyv_16.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_17.0).to_string()), __XlatePyVal::Str((&__pyt_17.1).to_string()), __XlatePyVal::Str((&__pyt_17.2).to_string())]) })).collect())); let __pyc_22 = __xlate_py_set_of(__XlatePyVal::List((assist_values).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect())); __xlate_py_compare("<=", &__pyc_18, &__pyc_22) }), self.__base.long_message, None);
         for value in feature_values.iter().cloned() {
             let mut feature = todo!("UNIMPLEMENTED: method `removeprefix` has no rule");
-            __xlate_assert_eq(__XlatePyVal::Str(((names).get(&value).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value))).clone()).to_string()), __XlatePyVal::Str((feature.label).to_string()), self.__base.long_message, Some(__str_of(&value)));
+            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub async fn test_support_dispatch_opens_assist_feature(&mut self) {

@@ -3877,7 +3877,7 @@ impl WelcomeView {
         items.push(__XlateActionRow::new(admin_row.clone().into_iter().map(|__i| __i.into_item()).collect::<Vec<__XlateUiItem>>(), None));
         let mut descriptions = (texts).get("locale_descriptions").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locale_descriptions"))).clone();
         let mut select = todo!("UNIMPLEMENTED: discord.ui.Select keyword 'placeholder' type is not provable");
-        items.push(__XlateActionRow::new(vec![select.clone().into_item()], None));
+        items.push(todo!("UNIMPLEMENTED: discord.ui.ActionRow argument types are not provable"));
         items.push(__XlateSeparator::new(true, 1i64, None));
         let mut dashboard_url = if (guild_id).as_ref().is_some_and(|__x| (*__x != 0)) { format!("{}/dashboard/{}", SITE_URL, guild_id.unwrap()) } else { format!("{}/dashboard", SITE_URL) };
         items.push(__XlateActionRow::new(vec![todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"), todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable"), todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable")], None));

@@ -546,7 +546,7 @@ pub const COOLDOWN_SECONDS: i64 = 30;
 // UNIMPLEMENTED: class OmikujiCog: inheritance from commands.Cog is not supported in v1 (core/general/omikuji/cog.py:40:0)
 
 pub async fn setup(bot: __XlateBot) {
-    { let __bot = bot.clone(); __bot.add_cog(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").__xlate_cog_meta()) };
+    todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
 }
 
 fn main() {}

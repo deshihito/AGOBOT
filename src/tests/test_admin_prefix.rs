@@ -4829,20 +4829,20 @@ impl AdminPrefixTest {
         }
         __errs
     }
-    pub fn run_cmd<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn run_cmd<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `run_cmd` has unannotated parameter `command`")
     }
     pub fn test_check_api(&mut self) {
         let mut cog = crate::core::support::stat::cog::SystemInfoCog::new(());
-        __xlate_assert_true(__xlate_py_from_json(&(self.run_cmd(crate::core::support::stat::cog::SystemInfoCog::check_api, cog, OWNER).get_attr("send").get("await_count").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
-        __xlate_assert_false(__xlate_py_from_json(&(self.run_cmd(crate::core::support::stat::cog::SystemInfoCog::check_api, cog, 1).get_attr("send").get("await_count").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_from_json(&(self.run_cmd(crate::core::support::stat::cog::SystemInfoCog::check_api, cog, OWNER))), self.__base.long_message, None);
+        __xlate_assert_false(__xlate_py_from_json(&(self.run_cmd(crate::core::support::stat::cog::SystemInfoCog::check_api, cog, 1))), self.__base.long_message, None);
     }
     pub fn test_d1ping(&mut self) {
         let mut cog = crate::core::general::d1_test::cog::D1TestCog::__xlate_placeholder();
         cog._test_response = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Tuple(vec![__XlatePyVal::Bool((true)), __XlatePyVal::Float((1.0))])); __mock };
-        __xlate_assert_in(__XlatePyVal::Str(("稼働中").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(self.run_cmd(crate::core::general::d1_test::cog::D1TestCog::d1ping, cog, OWNER).get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("稼働中").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(self.run_cmd(crate::core::general::d1_test::cog::D1TestCog::d1ping, cog, OWNER))), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         let mut other = self.run_cmd(crate::core::general::d1_test::cog::D1TestCog::d1ping, cog, 1);
-        __xlate_assert_false(__xlate_py_from_json(&(other.get_attr("send").get("await_count").cloned().unwrap_or(serde_json::Value::Null))), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
     }
 }
 

@@ -6894,7 +6894,7 @@ impl BabanukiFlowTest {
         self.m2 = FakeMember::new(serde_json::to_value(&(2)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         self.cog = crate::core::game::babanuki::cog::Babanuki::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+    pub async fn start<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_babanuki_flow.py:75:4)")
     }
     pub fn assert_no_emoji(&mut self) {

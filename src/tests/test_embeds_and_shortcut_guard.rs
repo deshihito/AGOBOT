@@ -4947,13 +4947,13 @@ impl ExecuteShortcutGuardTest {
     pub async fn test_execute_shortcut_refuses_blocked_action(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_embeds_and_shortcut_guard.py:66:8)
         let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        cog.bot = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(())).unwrap()), ("get_cog".to_string(), serde_json::Value::Null)]);
-        cog.dispatch_general = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Bool((true))); __mock };
+        let _ = match cog {};
+        let _ = match cog {};
         let mut message = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(9)).unwrap()), ("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("content".to_string(), serde_json::to_value(&("status")).unwrap())]);
         let mut item = serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(42)).unwrap()), (("action").to_string(), (serde_json::Value::Object(vec![(("root").to_string(), serde_json::to_value(&("general")).unwrap()), (("value").to_string(), serde_json::to_value(&("status")).unwrap())].into_iter().collect())).clone())].into_iter().collect());
-        let mut result = (cog.execute_shortcut(message, &(item), ())).await;
+        let mut result = match cog {};
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-        cog.dispatch_general.assert_not_awaited();
+        match cog {};
     }
 }
 

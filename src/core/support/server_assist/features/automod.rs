@@ -4313,7 +4313,7 @@ pub fn _log_embed(message: &Value, reason: String, timeout_minutes: i64) -> __Xl
     embed.add_field("ユーザー".to_string(), format!("{} / ID {}", __str_of(&message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("mention").cloned().unwrap_or(serde_json::to_value(&("")).unwrap())), __str_of(&message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&("")).unwrap()))), false);
     embed.add_field("チャンネル".to_string(), format!("<#{}>", __str_of(&message.get("channel").cloned().unwrap_or(serde_json::Value::Null).get("id").cloned().unwrap_or(serde_json::to_value(&(0)).unwrap()))), false);
     let mut content = todo!("UNIMPLEMENTED: method `strip` has no rule");
-    embed.add_field("内容".to_string(), __XlateOrStr::__xlate_or_str((todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).clone(), || ("*本文なし*").to_string()), false);
+    embed.add_field("内容".to_string(), __XlateOrStr::__xlate_or_str((match content {}).clone(), || ("*本文なし*").to_string()), false);
     if (timeout_minutes != 0) {
         embed.set_footer(Some(format!("{}分のタイムアウトも適用", timeout_minutes)), None);
     }

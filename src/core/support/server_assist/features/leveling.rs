@@ -3380,7 +3380,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
         return;
     }
     let mut role = todo!("UNIMPLEMENTED: method `get_role` has no rule");
-    if (role.is_none() || getattr(role, "managed", false)) {
+    if (match role {} || getattr(match role {}, "managed", false)) {
         return;
     }
     let mut top_role = guild.get("me").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()).get("top_role").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
@@ -3390,7 +3390,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
             let mut __try_ret_12: Option<()> = None;
             let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                if role >= top_role {
+                if match role {} {
                     return Some(());
                 }
                 None
@@ -3429,7 +3429,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
             }
         }
     }
-    if { let __v = (member.get("roles").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Array(vec![]) } }.get(&role).is_some() {
+    if match role {} {
         return;
     }
     {

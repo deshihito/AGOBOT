@@ -1482,7 +1482,7 @@ pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
                 let mut __try_jump_4: u8 = 0;
                 let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                     let mut perms = todo!("UNIMPLEMENTED: method `permissions_for` has no rule");
-                    if !((perms.view_channel && perms.send_messages)) {
+                    if (match perms {} && match perms {}) {
                         { __try_jump_4 = 2; return None; }
                     }
                     None
@@ -1614,22 +1614,24 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (package) escape into enclosing scope (core/support/server_assist/__init__.py:151:4)
     let mut found: Vec<Feature> = Vec::<Feature>::new();
-    for info in todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type") {
-        if info.name.startswith("_") {
+    {
+        let __never_14 = todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type");
+        let mut info = match __never_14 {};
+        if match info {} {
             continue;
         }
-        let mut module_name = format!("{}.{}", FEATURE_PACKAGE, info.name);
+        let mut module_name = format!("{}.{}", FEATURE_PACKAGE, match info {});
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_16: Option<Vec<Feature>> = None;
-            let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
-            let mut __try_jump_14: u8 = 0;
-            let __try_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Feature>> {
+            let mut __try_ret_17: Option<Vec<Feature>> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_15: u8 = 0;
+            let __try_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Feature>> {
                 let mut module = importlib.import_module(module_name);
                 let mut feature = getattr(module, "FEATURE", ());
                 if !(({ let _ = &feature; false })) {
                     __data_logger().warning(&format!("{} に Feature が定義されていません", module_name));
-                    { __try_jump_14 = 2; return None; }
+                    { __try_jump_15 = 2; return None; }
                 }
                 if !(feature.module_name) {
                     feature = replace(feature);
@@ -1637,10 +1639,10 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
                 found.push(feature.clone());
                 None
             }));
-            match __try_res_15 {
+            match __try_res_16 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_16 = __r;
+                        __try_ret_17 = __r;
                     } else {
                     }
                 }
@@ -1648,29 +1650,29 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_18 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Feature>> {
+                            let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Feature>> {
                                 __data_logger().exception(&format!("サーバーアシスト機能を読み込めませんでした: {}", module_name));
                                 None
                             }));
-                            match __h_res_18 {
-                                Ok(__hr) => { __try_ret_16 = __hr; }
-                                Err(__hp) => { __try_pend_17 = Some(__hp); }
+                            match __h_res_19 {
+                                Ok(__hr) => { __try_ret_17 = __hr; }
+                                Err(__hp) => { __try_pend_18 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_17 = Some(__payload);
+                            __try_pend_18 = Some(__payload);
                         }
                     } else {
-                        __try_pend_17 = Some(__payload);
+                        __try_pend_18 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_17 {
+            if let Some(__p) = __try_pend_18 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_16 {
+            if let Some(__v) = __try_ret_17 {
                 return __v;
             }
-            if __try_jump_14 == 1 { break; } else if __try_jump_14 == 2 { continue; }
+            if __try_jump_15 == 1 { break; } else if __try_jump_15 == 2 { continue; }
         }
     }
     *__global__features().lock().unwrap() = Some({ let __v = found.clone(); let __rev = false; let __kf = |__xlate_elem: Feature| { let item = __xlate_elem; (item.order, item.label) }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() });

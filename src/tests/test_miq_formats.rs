@@ -9971,7 +9971,7 @@ impl MiqRendererTest {
         self.avatar = _avatar_bytes((200, 80, 120));
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+    pub fn _check_png<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:61:4)")
     }
     pub fn test_manga_renderer(&mut self) {
@@ -9998,9 +9998,9 @@ impl MiqRendererTest {
     pub fn test_line_renderer_two_authors_has_green_bubble(&mut self) {
         let mut entries = vec![_entry("相手".to_string(), "質問のメッセージです".to_string(), 1, 39, ()), _entry("対象".to_string(), "返事のメッセージです".to_string(), 2, 40, ())];
         let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
-        let mut raw = img.convert("RGB").tobytes();
+        let mut raw = match img {};
         let mut green = { let __t = ((131, 226, 79)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|__x| { let __v = __x as i64; if !(0..256).contains(&__v) { __xlate_raise("ValueError", "bytes must be in range(0, 256)".to_string()); } __v as u8 }).collect::<Vec<u8>>();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).collect::<Vec<_>>()).iter().map(|__pyv_3| __XlatePyVal::Bool(*(__pyv_3))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __start = 0; let __stop = match raw {}; let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| match raw {})).collect::<Vec<_>>()).iter().map(|__pyv_3| __XlatePyVal::Bool(*(__pyv_3))).collect())]), self.__base.long_message, None);
     }
     pub fn test_line_renderer_four_entries(&mut self) {
         let mut entries = vec![_entry("A".to_string(), "1件目".to_string(), 1, 36, ()), _entry("B".to_string(), "2件目".to_string(), 2, 37, ()), _entry("A".to_string(), "3件目".to_string(), 1, 38, ()), _entry("B".to_string(), ("4件目 (対象)").to_string(), 2, 39, ())];
@@ -10214,15 +10214,15 @@ impl MiqNewRendererTest {
         self.avatar = _avatar_bytes((200, 80, 120));
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+    pub fn _check_png<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:245:4)")
     }
     pub fn test_news_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_news_png(Some(self.avatar), "大きなニュースが入りました".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
         let mut img = self._check_png(data);
-        let mut raw = img.convert("RGB").tobytes();
+        let mut raw = match img {};
         let mut red = { let __t = ((208, 28, 38)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|__x| { let __v = __x as i64; if !(0..256).contains(&__v) { __xlate_raise("ValueError", "bytes must be in range(0, 256)".to_string()); } __v as u8 }).collect::<Vec<u8>>();
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __start = 0; let __stop = ((raw).len() as i64); let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).collect::<Vec<_>>()).iter().map(|__pyv_42| __XlatePyVal::Bool(*(__pyv_42))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __start = 0; let __stop = match raw {}; let __step = 3; if __step == 0 { __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string()); } let mut __v = Vec::new(); let mut __i = __start; while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) { __v.push(__i); __i += __step; } __v }.iter().cloned().map(|i| match raw {})).collect::<Vec<_>>()).iter().map(|__pyv_42| __XlatePyVal::Bool(*(__pyv_42))).collect())]), self.__base.long_message, None);
     }
     pub fn test_news_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_news_png({ None }, "アバターなし速報".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
@@ -10295,13 +10295,13 @@ impl MiqExtraRendererTest {
         self.avatar = _avatar_bytes((200, 80, 120));
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+    pub fn _check_png<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:292:4)")
     }
     pub fn test_blueprint_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_blueprint_png(Some(self.avatar), "設計図風の本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))), Some("2026.11.05".to_string()));
         let mut img = self._check_png(data);
-        __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, (27, 90, 190)))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((_has_color(match img {}, (27, 90, 190)))), self.__base.long_message, None);
     }
     pub fn test_blueprint_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_blueprint_png({ None }, "アバターなし".to_string(), "名無し".to_string(), "noname".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))), { None }));
@@ -10331,7 +10331,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_pop_renderer(&mut self) {
         let mut img = self._check_png(crate::core::general::miq::miq_cards::render_miq_pop_png(Some(self.avatar), "ポップな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
-        __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, (255, 208, 40)))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((_has_color(match img {}, (255, 208, 40)))), self.__base.long_message, None);
     }
     pub fn test_pastel_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_pastel_png(Some(self.avatar), "パステルな本文です".to_string(), "サンプル".to_string(), "sample".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
@@ -10418,7 +10418,7 @@ impl MiqMoreFormatsTest {
         self.avatar = _avatar_bytes((200, 80, 120));
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+    pub fn _check_png<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:396:4)")
     }
     pub fn _pair_entry(&mut self, name: String, username: String, text: String, author_key: i64, minute: i64) -> Value {
@@ -10452,11 +10452,17 @@ impl MiqMoreFormatsTest {
     pub fn test_versus_renderer_two_entries(&mut self) {
         let mut entries = vec![self._pair_entry("StudioYebisu".to_string(), "studioyebisu_71733".to_string(), "モテる漢は辛いンゴねぇ…".to_string(), 1, 39), self._pair_entry("きのこの山".to_string(), "fafrotski_es".to_string(), ("しっし どっかいけ").to_string(), 2, 40)];
         let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_versus_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
-        let mut px = img.convert("RGB");
-        let (mut lr, mut _lg, mut lb) = px.getpixel((10, 660));
+        let mut px = match img {};
+        let __never_43 = match px {};
+        let mut lr = match __never_43 {};
+        let mut _lg = match __never_43 {};
+        let mut lb = match __never_43 {};
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
-        let (mut rr, mut _rg, mut rb) = px.getpixel((1190, 660));
+        let __never_45 = match px {};
+        let mut rr = match __never_45 {};
+        let mut _rg = match __never_45 {};
+        let mut rb = match __never_45 {};
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
     }
@@ -10481,7 +10487,7 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_luxury_renderer(&mut self) {
         let mut img = self._check_png(crate::core::general::miq::miq_styles::render_miq_luxury_png(Some(self.avatar), ("あっ イク あう").to_string(), "sahen".to_string(), "lln_hen".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
-        __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, (232, 201, 128)))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((_has_color(match img {}, (232, 201, 128)))), self.__base.long_message, None);
     }
     pub fn test_luxury_renderer_long_text(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_luxury_png(Some(self.avatar), ("長い文章も縦書きで収まるはずです。").repeat(((6)).max(0) as usize), "sahen".to_string(), "lln_hen".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x)))));
@@ -10514,8 +10520,8 @@ impl MiqMoreFormatsTest {
         let mut font = crate::core::general::miq::miq::_miq_load_font((self.font_path).clone().map(|__x| __str_of(&(__x))), 40);
         let mut text = "あいうえおかきくけこさしすせそたちつてと";
         let (mut columns, mut adv) = crate::core::general::miq::miq_styles::_miq_vertical_columns(text.to_string(), font, 200);
-        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((columns).iter().map(|__pyv_45| __xlate_py_from_json((__pyv_45))).collect())]), __XlatePyVal::Int(((2)) as i128), "greater_equal", self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_method(__XlatePyVal::Str(("").to_string()), "join", vec![__XlatePyVal::List(((columns.iter().cloned().map(|col| col.join(""))).collect::<Vec<_>>()).iter().map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string())).collect())]), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((columns).iter().map(|__pyv_48| __xlate_py_from_json((__pyv_48))).collect())]), __XlatePyVal::Int(((2)) as i128), "greater_equal", self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_method(__XlatePyVal::Str(("").to_string()), "join", vec![__XlatePyVal::List(((columns.iter().cloned().map(|col| col.join(""))).collect::<Vec<_>>()).iter().map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string())).collect())]), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
         for col in columns.iter().cloned() {
             __xlate_assert_cmp(__xlate_py_binop("*", __xlate_py_builtin("len", vec![__xlate_py_from_json(&(col))]), __XlatePyVal::Int(((adv)) as i128)), __XlatePyVal::Int(((200)) as i128), "less_equal", self.__base.long_message, None);
         }
@@ -10523,7 +10529,7 @@ impl MiqMoreFormatsTest {
     pub fn test_vertical_columns_newline_breaks_column(&mut self) {
         let mut font = crate::core::general::miq::miq::_miq_load_font((self.font_path).clone().map(|__x| __str_of(&(__x))), 40);
         let (mut columns, mut _adv) = crate::core::general::miq::miq_styles::_miq_vertical_columns("あっ\nイク\nあう".to_string(), font, 1000);
-        __xlate_assert_eq(__XlatePyVal::List((columns.iter().map(|col| (*col).join("")).collect::<Vec<_>>()).iter().map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("あっ").to_string()), __XlatePyVal::Str(("イク").to_string()), __XlatePyVal::Str(("あう").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((columns.iter().map(|col| (*col).join("")).collect::<Vec<_>>()).iter().map(|__pyv_53| __XlatePyVal::Str((__pyv_53).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("あっ").to_string()), __XlatePyVal::Str(("イク").to_string()), __XlatePyVal::Str(("あう").to_string())]), self.__base.long_message, None);
     }
     pub fn test_fit_vertical_fits_width(&mut self) {
         let (mut font, mut columns, mut adv_y, mut adv_x, mut _size) = crate::core::general::miq::miq_styles::_miq_fit_vertical(("長い文章を縦書きにすると列が増えていきます").repeat(((4)).max(0) as usize), (self.font_path).clone().map(|__x| __str_of(&(__x))), 300, 400, 50, 20);
@@ -10561,8 +10567,8 @@ impl MiqHiddenVariationTest {
     }
     pub fn test_ticket_palettes_are_weighted_with_standard_first(&mut self) {
         let mut weights = { let __t = (crate::core::general::miq::miq_cards::_MIQ_TICKET_PALETTES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() }.map(|p| (p).0).collect::<Vec<_>>();
-        __xlate_assert_cmp(__xlate_py_builtin("len", vec![{ let __pyt_113 = (crate::core::general::miq::miq_cards::_MIQ_TICKET_PALETTES).clone(); __XlatePyVal::Tuple(vec![{ let __pyt_114 = (&__pyt_113.0); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_114.0)) as i128), { let __pyt_115 = (&__pyt_114.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_115.0)) as i128), __XlatePyVal::Int((*(&__pyt_115.1)) as i128), __XlatePyVal::Int((*(&__pyt_115.2)) as i128)]) }, { let __pyt_116 = (&__pyt_114.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_116.0)) as i128), __XlatePyVal::Int((*(&__pyt_116.1)) as i128), __XlatePyVal::Int((*(&__pyt_116.2)) as i128)]) }, { let __pyt_117 = (&__pyt_114.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_117.0)) as i128), __XlatePyVal::Int((*(&__pyt_117.1)) as i128), __XlatePyVal::Int((*(&__pyt_117.2)) as i128)]) }, { let __pyt_118 = (&__pyt_114.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_118.0)) as i128), __XlatePyVal::Int((*(&__pyt_118.1)) as i128), __XlatePyVal::Int((*(&__pyt_118.2)) as i128)]) }]) }, { let __pyt_119 = (&__pyt_113.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_119.0)) as i128), { let __pyt_120 = (&__pyt_119.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_120.0)) as i128), __XlatePyVal::Int((*(&__pyt_120.1)) as i128), __XlatePyVal::Int((*(&__pyt_120.2)) as i128)]) }, { let __pyt_121 = (&__pyt_119.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_121.0)) as i128), __XlatePyVal::Int((*(&__pyt_121.1)) as i128), __XlatePyVal::Int((*(&__pyt_121.2)) as i128)]) }, { let __pyt_122 = (&__pyt_119.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_122.0)) as i128), __XlatePyVal::Int((*(&__pyt_122.1)) as i128), __XlatePyVal::Int((*(&__pyt_122.2)) as i128)]) }, { let __pyt_123 = (&__pyt_119.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_123.0)) as i128), __XlatePyVal::Int((*(&__pyt_123.1)) as i128), __XlatePyVal::Int((*(&__pyt_123.2)) as i128)]) }]) }, { let __pyt_124 = (&__pyt_113.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_124.0)) as i128), { let __pyt_125 = (&__pyt_124.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_125.0)) as i128), __XlatePyVal::Int((*(&__pyt_125.1)) as i128), __XlatePyVal::Int((*(&__pyt_125.2)) as i128)]) }, { let __pyt_126 = (&__pyt_124.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_126.0)) as i128), __XlatePyVal::Int((*(&__pyt_126.1)) as i128), __XlatePyVal::Int((*(&__pyt_126.2)) as i128)]) }, { let __pyt_127 = (&__pyt_124.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_127.0)) as i128), __XlatePyVal::Int((*(&__pyt_127.1)) as i128), __XlatePyVal::Int((*(&__pyt_127.2)) as i128)]) }, { let __pyt_128 = (&__pyt_124.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_128.0)) as i128), __XlatePyVal::Int((*(&__pyt_128.1)) as i128), __XlatePyVal::Int((*(&__pyt_128.2)) as i128)]) }]) }, { let __pyt_129 = (&__pyt_113.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_129.0)) as i128), { let __pyt_130 = (&__pyt_129.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_130.0)) as i128), __XlatePyVal::Int((*(&__pyt_130.1)) as i128), __XlatePyVal::Int((*(&__pyt_130.2)) as i128)]) }, { let __pyt_131 = (&__pyt_129.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_131.0)) as i128), __XlatePyVal::Int((*(&__pyt_131.1)) as i128), __XlatePyVal::Int((*(&__pyt_131.2)) as i128)]) }, { let __pyt_132 = (&__pyt_129.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_132.0)) as i128), __XlatePyVal::Int((*(&__pyt_132.1)) as i128), __XlatePyVal::Int((*(&__pyt_132.2)) as i128)]) }, { let __pyt_133 = (&__pyt_129.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_133.0)) as i128), __XlatePyVal::Int((*(&__pyt_133.1)) as i128), __XlatePyVal::Int((*(&__pyt_133.2)) as i128)]) }]) }, { let __pyt_134 = (&__pyt_113.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_134.0)) as i128), { let __pyt_135 = (&__pyt_134.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_135.0)) as i128), __XlatePyVal::Int((*(&__pyt_135.1)) as i128), __XlatePyVal::Int((*(&__pyt_135.2)) as i128)]) }, { let __pyt_136 = (&__pyt_134.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_136.0)) as i128), __XlatePyVal::Int((*(&__pyt_136.1)) as i128), __XlatePyVal::Int((*(&__pyt_136.2)) as i128)]) }, { let __pyt_137 = (&__pyt_134.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_137.0)) as i128), __XlatePyVal::Int((*(&__pyt_137.1)) as i128), __XlatePyVal::Int((*(&__pyt_137.2)) as i128)]) }, { let __pyt_138 = (&__pyt_134.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_138.0)) as i128), __XlatePyVal::Int((*(&__pyt_138.1)) as i128), __XlatePyVal::Int((*(&__pyt_138.2)) as i128)]) }]) }, { let __pyt_139 = (&__pyt_113.5); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_139.0)) as i128), { let __pyt_140 = (&__pyt_139.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_140.0)) as i128), __XlatePyVal::Int((*(&__pyt_140.1)) as i128), __XlatePyVal::Int((*(&__pyt_140.2)) as i128)]) }, { let __pyt_141 = (&__pyt_139.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_141.0)) as i128), __XlatePyVal::Int((*(&__pyt_141.1)) as i128), __XlatePyVal::Int((*(&__pyt_141.2)) as i128)]) }, { let __pyt_142 = (&__pyt_139.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_142.0)) as i128), __XlatePyVal::Int((*(&__pyt_142.1)) as i128), __XlatePyVal::Int((*(&__pyt_142.2)) as i128)]) }, { let __pyt_143 = (&__pyt_139.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_143.0)) as i128), __XlatePyVal::Int((*(&__pyt_143.1)) as i128), __XlatePyVal::Int((*(&__pyt_143.2)) as i128)]) }]) }]) }]), __XlatePyVal::Int(((5)) as i128), "greater_equal", self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((weights).iter().map(|__pyv_146| __XlatePyVal::Int((*(__pyv_146)) as i128)).collect()), __XlatePyVal::Int(((0)) as i128)), __xlate_py_builtin("max", vec![__XlatePyVal::List((weights).iter().map(|__pyv_149| __XlatePyVal::Int((*(__pyv_149)) as i128)).collect())]), self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_builtin("len", vec![{ let __pyt_116 = (crate::core::general::miq::miq_cards::_MIQ_TICKET_PALETTES).clone(); __XlatePyVal::Tuple(vec![{ let __pyt_117 = (&__pyt_116.0); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_117.0)) as i128), { let __pyt_118 = (&__pyt_117.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_118.0)) as i128), __XlatePyVal::Int((*(&__pyt_118.1)) as i128), __XlatePyVal::Int((*(&__pyt_118.2)) as i128)]) }, { let __pyt_119 = (&__pyt_117.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_119.0)) as i128), __XlatePyVal::Int((*(&__pyt_119.1)) as i128), __XlatePyVal::Int((*(&__pyt_119.2)) as i128)]) }, { let __pyt_120 = (&__pyt_117.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_120.0)) as i128), __XlatePyVal::Int((*(&__pyt_120.1)) as i128), __XlatePyVal::Int((*(&__pyt_120.2)) as i128)]) }, { let __pyt_121 = (&__pyt_117.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_121.0)) as i128), __XlatePyVal::Int((*(&__pyt_121.1)) as i128), __XlatePyVal::Int((*(&__pyt_121.2)) as i128)]) }]) }, { let __pyt_122 = (&__pyt_116.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_122.0)) as i128), { let __pyt_123 = (&__pyt_122.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_123.0)) as i128), __XlatePyVal::Int((*(&__pyt_123.1)) as i128), __XlatePyVal::Int((*(&__pyt_123.2)) as i128)]) }, { let __pyt_124 = (&__pyt_122.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_124.0)) as i128), __XlatePyVal::Int((*(&__pyt_124.1)) as i128), __XlatePyVal::Int((*(&__pyt_124.2)) as i128)]) }, { let __pyt_125 = (&__pyt_122.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_125.0)) as i128), __XlatePyVal::Int((*(&__pyt_125.1)) as i128), __XlatePyVal::Int((*(&__pyt_125.2)) as i128)]) }, { let __pyt_126 = (&__pyt_122.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_126.0)) as i128), __XlatePyVal::Int((*(&__pyt_126.1)) as i128), __XlatePyVal::Int((*(&__pyt_126.2)) as i128)]) }]) }, { let __pyt_127 = (&__pyt_116.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_127.0)) as i128), { let __pyt_128 = (&__pyt_127.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_128.0)) as i128), __XlatePyVal::Int((*(&__pyt_128.1)) as i128), __XlatePyVal::Int((*(&__pyt_128.2)) as i128)]) }, { let __pyt_129 = (&__pyt_127.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_129.0)) as i128), __XlatePyVal::Int((*(&__pyt_129.1)) as i128), __XlatePyVal::Int((*(&__pyt_129.2)) as i128)]) }, { let __pyt_130 = (&__pyt_127.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_130.0)) as i128), __XlatePyVal::Int((*(&__pyt_130.1)) as i128), __XlatePyVal::Int((*(&__pyt_130.2)) as i128)]) }, { let __pyt_131 = (&__pyt_127.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_131.0)) as i128), __XlatePyVal::Int((*(&__pyt_131.1)) as i128), __XlatePyVal::Int((*(&__pyt_131.2)) as i128)]) }]) }, { let __pyt_132 = (&__pyt_116.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_132.0)) as i128), { let __pyt_133 = (&__pyt_132.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_133.0)) as i128), __XlatePyVal::Int((*(&__pyt_133.1)) as i128), __XlatePyVal::Int((*(&__pyt_133.2)) as i128)]) }, { let __pyt_134 = (&__pyt_132.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_134.0)) as i128), __XlatePyVal::Int((*(&__pyt_134.1)) as i128), __XlatePyVal::Int((*(&__pyt_134.2)) as i128)]) }, { let __pyt_135 = (&__pyt_132.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_135.0)) as i128), __XlatePyVal::Int((*(&__pyt_135.1)) as i128), __XlatePyVal::Int((*(&__pyt_135.2)) as i128)]) }, { let __pyt_136 = (&__pyt_132.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_136.0)) as i128), __XlatePyVal::Int((*(&__pyt_136.1)) as i128), __XlatePyVal::Int((*(&__pyt_136.2)) as i128)]) }]) }, { let __pyt_137 = (&__pyt_116.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_137.0)) as i128), { let __pyt_138 = (&__pyt_137.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_138.0)) as i128), __XlatePyVal::Int((*(&__pyt_138.1)) as i128), __XlatePyVal::Int((*(&__pyt_138.2)) as i128)]) }, { let __pyt_139 = (&__pyt_137.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_139.0)) as i128), __XlatePyVal::Int((*(&__pyt_139.1)) as i128), __XlatePyVal::Int((*(&__pyt_139.2)) as i128)]) }, { let __pyt_140 = (&__pyt_137.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_140.0)) as i128), __XlatePyVal::Int((*(&__pyt_140.1)) as i128), __XlatePyVal::Int((*(&__pyt_140.2)) as i128)]) }, { let __pyt_141 = (&__pyt_137.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_141.0)) as i128), __XlatePyVal::Int((*(&__pyt_141.1)) as i128), __XlatePyVal::Int((*(&__pyt_141.2)) as i128)]) }]) }, { let __pyt_142 = (&__pyt_116.5); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_142.0)) as i128), { let __pyt_143 = (&__pyt_142.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_143.0)) as i128), __XlatePyVal::Int((*(&__pyt_143.1)) as i128), __XlatePyVal::Int((*(&__pyt_143.2)) as i128)]) }, { let __pyt_144 = (&__pyt_142.2); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_144.0)) as i128), __XlatePyVal::Int((*(&__pyt_144.1)) as i128), __XlatePyVal::Int((*(&__pyt_144.2)) as i128)]) }, { let __pyt_145 = (&__pyt_142.3); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_145.0)) as i128), __XlatePyVal::Int((*(&__pyt_145.1)) as i128), __XlatePyVal::Int((*(&__pyt_145.2)) as i128)]) }, { let __pyt_146 = (&__pyt_142.4); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_146.0)) as i128), __XlatePyVal::Int((*(&__pyt_146.1)) as i128), __XlatePyVal::Int((*(&__pyt_146.2)) as i128)]) }]) }]) }]), __XlatePyVal::Int(((5)) as i128), "greater_equal", self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((weights).iter().map(|__pyv_149| __XlatePyVal::Int((*(__pyv_149)) as i128)).collect()), __XlatePyVal::Int(((0)) as i128)), __xlate_py_builtin("max", vec![__XlatePyVal::List((weights).iter().map(|__pyv_152| __XlatePyVal::Int((*(__pyv_152)) as i128)).collect())]), self.__base.long_message, None);
         let mut rng = __XlateRandom::new_seeded(42);
         for _ in 0..50 {
             todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -10570,10 +10576,10 @@ impl MiqHiddenVariationTest {
     }
     pub fn test_card_rarities_are_weighted_descending(&mut self) {
         let mut weights = { let __t = (crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() }.map(|p| (p).0).collect::<Vec<_>>();
-        __xlate_assert_eq(__XlatePyVal::List((weights).iter().map(|__pyv_151| __XlatePyVal::Int((*(__pyv_151)) as i128)).collect()), __XlatePyVal::List(({ let mut __v = weights.clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }).iter().map(|__pyv_153| __XlatePyVal::Int((*(__pyv_153)) as i128)).collect()), self.__base.long_message, None);
-        __xlate_assert_cmp(__xlate_py_binop("/", __xlate_py_builtin("min", vec![__XlatePyVal::List((weights).iter().map(|__pyv_158| __XlatePyVal::Int((*(__pyv_158)) as i128)).collect())]), __xlate_py_builtin("sum", vec![__XlatePyVal::List((weights).iter().map(|__pyv_161| __XlatePyVal::Int((*(__pyv_161)) as i128)).collect())])), __XlatePyVal::Float((0.05)), "less_equal", self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((weights).iter().map(|__pyv_154| __XlatePyVal::Int((*(__pyv_154)) as i128)).collect()), __XlatePyVal::List(({ let mut __v = weights.clone(); let __rev = true; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }).iter().map(|__pyv_156| __XlatePyVal::Int((*(__pyv_156)) as i128)).collect()), self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_binop("/", __xlate_py_builtin("min", vec![__XlatePyVal::List((weights).iter().map(|__pyv_161| __XlatePyVal::Int((*(__pyv_161)) as i128)).collect())]), __xlate_py_builtin("sum", vec![__XlatePyVal::List((weights).iter().map(|__pyv_164| __XlatePyVal::Int((*(__pyv_164)) as i128)).collect())])), __XlatePyVal::Float((0.05)), "less_equal", self.__base.long_message, None);
         for (_w, (lo, hi), mult, key) in { let __t = (crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-            __xlate_assert_in(__XlatePyVal::Str((key).to_string()), __XlatePyVal::List(((crate::core::general::miq::miq_cards::_MIQ_CARD_FRAME_STOPS)).iter().map(|__pyv_166| { let __pyt_167 = (__pyv_166); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_167.0).to_string()), __XlatePyVal::List(((&__pyt_167.1)).iter().map(|__pyv_168| { let __pyt_169 = (__pyv_168); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_169.0)) as i128), __XlatePyVal::Int((*(&__pyt_169.1)) as i128), __XlatePyVal::Int((*(&__pyt_169.2)) as i128)]) }).collect())]) }).collect()), self.__base.long_message, None);
+            __xlate_assert_in(__XlatePyVal::Str((key).to_string()), __XlatePyVal::List(((crate::core::general::miq::miq_cards::_MIQ_CARD_FRAME_STOPS)).iter().map(|__pyv_169| { let __pyt_170 = (__pyv_169); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_170.0).to_string()), __XlatePyVal::List(((&__pyt_170.1)).iter().map(|__pyv_171| { let __pyt_172 = (__pyv_171); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_172.0)) as i128), __XlatePyVal::Int((*(&__pyt_172.1)) as i128), __XlatePyVal::Int((*(&__pyt_172.2)) as i128)]) }).collect())]) }).collect()), self.__base.long_message, None);
             __xlate_assert_cmp(__XlatePyVal::Int(((lo)) as i128), __XlatePyVal::Int(((hi)) as i128), "less_equal", self.__base.long_message, None);
             __xlate_assert_cmp(__XlatePyVal::Float((mult)), __XlatePyVal::Float((1.0)), "greater_equal", self.__base.long_message, None);
         }
@@ -10625,10 +10631,10 @@ impl MiqAgoOverlayTest {
         { let __v = None; *crate::core::general::miq::miq_line::__global__MIQ_AGO_CACHE().lock().unwrap() = __v; }
         self.base = crate::core::general::miq::miq_cards::render_miq_dark_png(Some(_avatar_bytes((200, 80, 120))), "テスト本文".to_string(), "名前".to_string(), "user".to_string(), (self.font_path).clone().map(|__x| __str_of(&(__x))));
     }
-    pub fn test_assets_are_five_transparent_pngs(&mut self) {
+    pub fn test_assets_are_five_transparent_pngs(&self) {
         todo!("UNIMPLEMENTED: decorator `@_needs_ago_assets` on method `test_assets_are_five_transparent_pngs` is unsupported (mock patching is not modelled)")
     }
-    pub fn test_force_overlay_changes_image(&mut self) {
+    pub fn test_force_overlay_changes_image(&self) {
         todo!("UNIMPLEMENTED: decorator `@_needs_ago_assets` on method `test_force_overlay_changes_image` is unsupported (mock patching is not modelled)")
     }
     pub fn test_no_hit_returns_input_unchanged(&mut self) {
@@ -10648,7 +10654,7 @@ impl MiqAgoOverlayTest {
     pub fn test_rare_rate_is_two_percent(&mut self) {
         __xlate_assert_eq(__XlatePyVal::Float((crate::core::general::miq::miq_line::MIQ_AGO_RARE_RATE)), __XlatePyVal::Float((0.02)), self.__base.long_message, None);
     }
-    pub fn test_hit_ratio_roughly_matches_rate(&mut self) {
+    pub fn test_hit_ratio_roughly_matches_rate(&self) {
         todo!("UNIMPLEMENTED: decorator `@_needs_ago_assets` on method `test_hit_ratio_roughly_matches_rate` is unsupported (mock patching is not modelled)")
     }
 }
@@ -10656,7 +10662,7 @@ impl MiqAgoOverlayTest {
 pub fn _solid_bytes(color: (i64, i64, i64), size: (i64, i64)) -> Vec<u8> {
     let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (color shape not proven)");
     let mut buf = __XlateBytesIO::new(Vec::new());
-    { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
+    match img {};
     buf.getvalue()
 }
 
@@ -10702,7 +10708,7 @@ impl MiqLineMediaTest {
     pub fn setUp(&mut self) {
         self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
-    pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
+    pub fn _check_png<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `_check_png` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:681:4)")
     }
     pub fn test_image_only_entry_renders(&mut self) {
@@ -10710,24 +10716,24 @@ impl MiqLineMediaTest {
         let mut entry = _entry("写真家".to_string(), "".to_string(), 1, 39, ());
         entry["images"] = serde_json::to_value(&(vec![_solid_bytes(color, (120, 90))])).unwrap();
         let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).clone().map(|__x| __str_of(&(__x)))));
-        __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, color))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((_has_color(match img {}, color))), self.__base.long_message, None);
     }
     pub fn test_custom_emoji_segment_renders_inline(&mut self) {
         let mut color = (10, 200, 90);
         let mut entry = _entry("絵文字".to_string(), "".to_string(), 1, 39, ());
         entry["segments"] = serde_json::to_value(&(vec![serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&("すごい")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("emoji")).unwrap()), (("name").to_string(), serde_json::to_value(&("party")).unwrap()), (("image").to_string(), serde_json::to_value(&(_solid_bytes(color, (64, 64)))).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("text")).unwrap()), (("text").to_string(), serde_json::to_value(&("！")).unwrap())].into_iter().collect())])).unwrap();
         let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).clone().map(|__x| __str_of(&(__x)))));
-        __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, color))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((_has_color(match img {}, color))), self.__base.long_message, None);
     }
     pub fn test_sticker_entry_renders_without_bubble(&mut self) {
         let mut color = (255, 140, 0);
         let mut entry = _entry("スタンプ".to_string(), "".to_string(), 1, 39, ());
         entry["stickers"] = serde_json::to_value(&(vec![_solid_bytes(color, (160, 160))])).unwrap();
         let mut img = self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(vec![entry], (self.font_path).clone().map(|__x| __str_of(&(__x)))));
-        __xlate_assert_true(__XlatePyVal::Bool((_has_color(img, color))), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((_has_color(match img {}, color))), self.__base.long_message, None);
     }
     pub fn test_mixed_conversation_with_media(&mut self) {
-        let mut entries = vec![_entry("相手".to_string(), "写真送るね".to_string(), 1, 36, ()), { let mut __dict_171 = serde_json::Map::new(); match &(_entry("相手".to_string(), "".to_string(), 1, 37, ())) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_171.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_171.insert(("images").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_solid_bytes((0, 128, 255), (120, 90)))).unwrap()]))).unwrap()); serde_json::Value::Object(__dict_171) }, { let mut __dict_172 = serde_json::Map::new(); match &(_entry("自分".to_string(), "".to_string(), 2, 38, ())) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_172.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_172.insert(("stickers").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_solid_bytes((255, 0, 0), (160, 160)))).unwrap()]))).unwrap()); serde_json::Value::Object(__dict_172) }, _entry("自分".to_string(), "ありがとう！".to_string(), 2, 39, ())];
+        let mut entries = vec![_entry("相手".to_string(), "写真送るね".to_string(), 1, 36, ()), { let mut __dict_174 = serde_json::Map::new(); match &(_entry("相手".to_string(), "".to_string(), 1, 37, ())) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_174.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_174.insert(("images").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_solid_bytes((0, 128, 255), (120, 90)))).unwrap()]))).unwrap()); serde_json::Value::Object(__dict_174) }, { let mut __dict_175 = serde_json::Map::new(); match &(_entry("自分".to_string(), "".to_string(), 2, 38, ())) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_175.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_175.insert(("stickers").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(_solid_bytes((255, 0, 0), (160, 160)))).unwrap()]))).unwrap()); serde_json::Value::Object(__dict_175) }, _entry("自分".to_string(), "ありがとう！".to_string(), 2, 39, ())];
         self._check_png(crate::core::general::miq::miq_line::render_miq_line_png(entries, (self.font_path).clone().map(|__x| __str_of(&(__x)))));
     }
     pub fn test_unicode_emoji_text_renders(&mut self) {
@@ -10737,11 +10743,11 @@ impl MiqLineMediaTest {
     pub fn test_split_segments_with_and_without_image(&mut self) {
         let mut raw = "前<:party:123>後<a:live:456>";
         let mut segs = crate::core::general::miq::miq_line::_miq_line_split_segments(raw.to_string(), &(serde_json::to_value(&(serde_json::Value::Object(vec![((123).to_string(), serde_json::to_value(&(vec![105u8, 109u8, 103u8, 98u8, 121u8, 116u8, 101u8, 115u8])).unwrap())].into_iter().collect()))).unwrap()));
-        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_175| __xlate_py_from_json((__pyv_175))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("type").to_string()), __XlatePyVal::Str(("text").to_string())), (__XlatePyVal::Str(("text").to_string()), __XlatePyVal::Str(("前").to_string()))]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_179| __xlate_py_from_json((__pyv_179))).collect()), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("type").to_string())), __XlatePyVal::Str(("emoji").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_183| __xlate_py_from_json((__pyv_183))).collect()), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("image").to_string())), __XlatePyVal::Bytes((vec![105u8, 109u8, 103u8, 98u8, 121u8, 116u8, 101u8, 115u8]).clone()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_186| __xlate_py_from_json((__pyv_186))).collect()), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("type").to_string()), __XlatePyVal::Str(("text").to_string())), (__XlatePyVal::Str(("text").to_string()), __XlatePyVal::Str(("後").to_string()))]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_189| __xlate_py_from_json((__pyv_189))).collect()), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("type").to_string()), __XlatePyVal::Str(("text").to_string())), (__XlatePyVal::Str(("text").to_string()), __XlatePyVal::Str((":live:").to_string()))]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_178| __xlate_py_from_json((__pyv_178))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("type").to_string()), __XlatePyVal::Str(("text").to_string())), (__XlatePyVal::Str(("text").to_string()), __XlatePyVal::Str(("前").to_string()))]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_182| __xlate_py_from_json((__pyv_182))).collect()), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("type").to_string())), __XlatePyVal::Str(("emoji").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_186| __xlate_py_from_json((__pyv_186))).collect()), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("image").to_string())), __XlatePyVal::Bytes((vec![105u8, 109u8, 103u8, 98u8, 121u8, 116u8, 101u8, 115u8]).clone()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_189| __xlate_py_from_json((__pyv_189))).collect()), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("type").to_string()), __XlatePyVal::Str(("text").to_string())), (__XlatePyVal::Str(("text").to_string()), __XlatePyVal::Str(("後").to_string()))]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__XlatePyVal::List((segs).iter().map(|__pyv_192| __xlate_py_from_json((__pyv_192))).collect()), __XlatePyVal::Int(((3)) as i128)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("type").to_string()), __XlatePyVal::Str(("text").to_string())), (__XlatePyVal::Str(("text").to_string()), __XlatePyVal::Str((":live:").to_string()))]), self.__base.long_message, None);
     }
     pub fn test_sticker_renderable(&mut self) {
         // UNIMPLEMENTED: class _S: field `format_type` has no usable type annotation (from the __init__ parameter) (tests/test_miq_formats.py:737:8)
@@ -10865,19 +10871,19 @@ impl MiqLineChainTest {
     pub fn test_chain_is_capped_at_four_and_chronological(&mut self) {
         let mut msgs = self._build_chain(6);
         let mut chain = __xlate_block_on(crate::core::general::miq::miq_line::miq_collect_line_chain(__xlate_index(&(msgs), -1 as i64), 4, ()));
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((chain).iter().map(|__pyv_192| __xlate_py_from_json((__pyv_192))).collect())]), __XlatePyVal::Int(((crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((chain).iter().map(|__pyv_195| __xlate_py_from_json((__pyv_195))).collect())]), __XlatePyVal::Int(((crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES)) as i128), __XlatePyVal::Int(((4)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((chain.iter().map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_194| __xlate_py_from_json((__pyv_194))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((6)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((chain.iter().map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_197| __xlate_py_from_json((__pyv_197))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((3)) as i128), __XlatePyVal::Int(((4)) as i128), __XlatePyVal::Int(((5)) as i128), __XlatePyVal::Int(((6)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_chain_single_message_without_reference(&mut self) {
         let mut msg = _FakeMessage::new(serde_json::to_value(&(1)).unwrap(), "msg".to_string(), serde_json::Value::Null);
         let mut chain = __xlate_block_on(crate::core::general::miq::miq_line::miq_collect_line_chain(msg, 4, ()));
-        __xlate_assert_eq(__XlatePyVal::List((chain.iter().map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_196| __xlate_py_from_json((__pyv_196))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((chain.iter().map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_199| __xlate_py_from_json((__pyv_199))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_chain_full_when_short(&mut self) {
         let mut msgs = self._build_chain(3);
         let mut chain = __xlate_block_on(crate::core::general::miq::miq_line::miq_collect_line_chain(__xlate_index(&(msgs), -1 as i64), 4, ()));
-        __xlate_assert_eq(__XlatePyVal::List((chain.iter().map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_198| __xlate_py_from_json((__pyv_198))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((chain.iter().map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_201| __xlate_py_from_json((__pyv_201))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_chain_cycle_does_not_loop(&mut self) {
         let mut a = _FakeMessage::new(serde_json::to_value(&(1)).unwrap(), "a".to_string(), serde_json::Value::Null);
@@ -10885,7 +10891,7 @@ impl MiqLineChainTest {
         a.reference = Some(serde_json::to_value(&(_FakeReference::new(serde_json::to_value(&(2)).unwrap(), serde_json::to_value(&(b)).unwrap(), serde_json::Value::Null))).unwrap());
         b.reference = Some(serde_json::to_value(&(_FakeReference::new(serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(a)).unwrap(), serde_json::Value::Null))).unwrap());
         let mut chain = __xlate_block_on(crate::core::general::miq::miq_line::miq_collect_line_chain(a, 4, ()));
-        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List(((chain.iter().cloned().map(|m| m.get("id").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>()).iter().map(|__pyv_201| __xlate_py_from_json((__pyv_201))).collect())), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List(((chain.iter().cloned().map(|m| m.get("id").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>()).iter().map(|__pyv_204| __xlate_py_from_json((__pyv_204))).collect())), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]), self.__base.long_message, None);
     }
     pub fn test_chain_unresolved_reference_stops_quietly(&mut self) {
         #[derive(Clone, Debug, serde::Serialize)]
@@ -10907,7 +10913,7 @@ impl MiqLineChainTest {
         msg.reference = Some(serde_json::to_value(&(_FakeReference::new(serde_json::to_value(&(4)).unwrap(), serde_json::Value::Null, serde_json::Value::Null))).unwrap());
         msg.channel = Some(serde_json::to_value(&(_Channel())).unwrap());
         let mut chain = __xlate_block_on(crate::core::general::miq::miq_line::miq_collect_line_chain(msg, 4, ()));
-        __xlate_assert_eq(__XlatePyVal::List((chain.iter().map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_203| __xlate_py_from_json((__pyv_203))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((5)) as i128)]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((chain.iter().map(|m| ((*m).get("id").cloned().unwrap_or(serde_json::Value::Null)).clone()).collect::<Vec<_>>()).iter().map(|__pyv_206| __xlate_py_from_json((__pyv_206))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((5)) as i128)]), self.__base.long_message, None);
     }
 }
 
@@ -10963,7 +10969,7 @@ impl MiqFontPathRegressionTest {
     }
     pub fn test_special_font_path_finds_bundled_dela(&mut self) {
         let mut found = crate::core::general::miq::miq_styles::_miq_special_font_path(vec!["DelaGothicOne".to_string()]);
-        { let __v = match &(found) { Some(__pyv_205) => __XlatePyVal::Str((__pyv_205).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(found) { Some(__pyv_208) => __XlatePyVal::Str((__pyv_208).to_string()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_true(__XlatePyVal::Bool((std::path::PathBuf::from(found).is_file())), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese((found).clone().unwrap()))), self.__base.long_message, None);
     }
@@ -10973,37 +10979,37 @@ impl MiqFontPathRegressionTest {
         let mut found: Option<String> = None;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_207: Option<()> = None;
-            let mut __try_pend_208: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_206 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_210: Option<()> = None;
+            let mut __try_pend_211: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_209 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 found = crate::core::general::miq::miq::_miq_emoji_font_path();
                 None
             }));
-            match __try_res_206 {
+            match __try_res_209 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_207 = __r;
+                        __try_ret_210 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_208 = Some(__payload);
+                    __try_pend_211 = Some(__payload);
                 }
             }
             { let __v = orig; *crate::core::general::miq::miq::__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap() = __v; }
-            if let Some(__p) = __try_pend_208 {
+            if let Some(__p) = __try_pend_211 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_207 {
+            if let Some(__v) = __try_ret_210 {
                 return;
             }
         }
-        __xlate_assert_eq(match &(found) { Some(__pyv_210) => __XlatePyVal::Str((__pyv_210).to_string()), None => __XlatePyVal::Null }, __xlate_py_builtin("str", vec![__xlate_py_binop("/", __xlate_py_binop("/", __xlate_py_binop("/", __XlatePyVal::Path((std::path::PathBuf::from(ROOT)).display().to_string()), __XlatePyVal::Str(("assets").to_string())), __XlatePyVal::Str(("fonts").to_string())), __XlatePyVal::Str(("NotoColorEmoji.ttf").to_string()))]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(found) { Some(__pyv_213) => __XlatePyVal::Str((__pyv_213).to_string()), None => __XlatePyVal::Null }, __xlate_py_builtin("str", vec![__xlate_py_binop("/", __xlate_py_binop("/", __xlate_py_binop("/", __XlatePyVal::Path((std::path::PathBuf::from(ROOT)).display().to_string()), __XlatePyVal::Str(("assets").to_string())), __XlatePyVal::Str(("fonts").to_string())), __XlatePyVal::Str(("NotoColorEmoji.ttf").to_string()))]), self.__base.long_message, None);
     }
     pub fn test_ago_dir_resolves_under_repo_assets(&mut self) {
         __xlate_assert_eq(__XlatePyVal::Path((crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR()).display().to_string()), __xlate_py_binop("/", __xlate_py_binop("/", __XlatePyVal::Path((std::path::PathBuf::from(ROOT)).display().to_string()), __XlatePyVal::Str(("assets").to_string())), __XlatePyVal::Str(("miq_ago").to_string())), self.__base.long_message, None);
         if crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR().is_dir() {
-            __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_list_of(__XlatePyVal::List((__xlate_glob(&crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR(), &"ago_*.png", false)).iter().map(|__pyv_214| __XlatePyVal::Path((__pyv_214).display().to_string())).collect()))]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
+            __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_list_of(__XlatePyVal::List((__xlate_glob(&crate::core::general::miq::miq_line::__data__MIQ_AGO_DIR(), &"ago_*.png", false)).iter().map(|__pyv_217| __XlatePyVal::Path((__pyv_217).display().to_string())).collect()))]), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
         }
     }
     pub fn test_miq_file_default_is_repo_data_dir(&mut self) {
@@ -11013,13 +11019,13 @@ impl MiqFontPathRegressionTest {
         __xlate_assert_eq(__XlatePyVal::Path((_miq_mod.MIQ_FILE).display().to_string()), __xlate_py_binop("/", __xlate_py_binop("/", __XlatePyVal::Path((std::path::PathBuf::from(ROOT)).display().to_string()), __XlatePyVal::Str(("data").to_string())), __XlatePyVal::Str(("miq.json").to_string())), self.__base.long_message, None);
     }
     pub fn test_read_file_falls_back_to_stray(&mut self) {
-        let __td_215 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_215.name();
+        let __td_218 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_218.name();
         let mut main = std::path::PathBuf::from(tmp).join("miq.json");
         let mut stray = std::path::PathBuf::from(tmp).join("stray.json");
         { let __s = &serde_json::to_string(&serde_json::Value::Object(vec![(("users").to_string(), (serde_json::Value::Object(vec![(("42").to_string(), (serde_json::Value::Object(vec![(("format").to_string(), serde_json::to_value(&("pop")).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect())).unwrap(); std::fs::write(&stray, __s).unwrap(); __s.chars().count() as i64 };
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_miq_formats.py:901:12)
-        __td_215.exit();
+        __td_218.exit();
     }
 }
 
@@ -11072,12 +11078,12 @@ impl MiqBundledOnlyRenderTest {
         _miq_mod._MIQ_SYMBOL_PATHS = self._orig_symbols;
         { let __v = None; *crate::core::general::miq::miq::__global__MIQ_FONTS_CACHE().lock().unwrap() = __v; }
     }
-    pub fn _dark_pixels<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _dark_pixels<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_dark_pixels` has unannotated parameter `img`")
     }
     pub fn test_available_fonts_are_bundled_and_cover_japanese(&mut self) {
         let mut fonts = crate::core::general::miq::miq::_miq_available_fonts();
-        __xlate_assert_true(__XlatePyVal::List((fonts).iter().map(|__pyv_219| { let __pyt_220 = (__pyv_219); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_220.0).to_string()), __XlatePyVal::Str((&__pyt_220.1).to_string()), match (&__pyt_220.2) { Some(__pyv_221) => __XlatePyVal::Str((__pyv_221).to_string()), None => __XlatePyVal::Null }]) }).collect()), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::List((fonts).iter().map(|__pyv_222| { let __pyt_223 = (__pyv_222); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_223.0).to_string()), __XlatePyVal::Str((&__pyt_223.1).to_string()), match (&__pyt_223.2) { Some(__pyv_224) => __XlatePyVal::Str((__pyv_224).to_string()), None => __XlatePyVal::Null }]) }).collect()), self.__base.long_message, None);
         for (_key, _label, path) in fonts.iter().cloned() {
             if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __xlate_assert_true(__XlatePyVal::Bool(((std::path::PathBuf::from(path.clone().unwrap())).starts_with(&std::path::PathBuf::from(ROOT)))), self.__base.long_message, None);
@@ -11099,8 +11105,8 @@ impl MiqBundledOnlyRenderTest {
         let mut data = crate::core::general::miq::miq_cards::render_miq_pop_png(Some(_avatar_bytes((200, 80, 120))), "アミノともうします".to_string(), "アミノ".to_string(), "amino".to_string(), font_path);
         let mut img = todo!("UNIMPLEMENTED: method `convert` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_cmp(__XlatePyVal::Int(((self._dark_pixels(img, (60, 110, 760, 590)))) as i128), __XlatePyVal::Int(((300)) as i128), "greater", self.__base.long_message, None);
-        __xlate_assert_cmp(__XlatePyVal::Int(((self._dark_pixels(img, (860, 428, 1128, 476)))) as i128), __XlatePyVal::Int(((50)) as i128), "greater", self.__base.long_message, None);
+        __xlate_assert_cmp(__XlatePyVal::Int(((self._dark_pixels(match img {}, (60, 110, 760, 590)))) as i128), __XlatePyVal::Int(((300)) as i128), "greater", self.__base.long_message, None);
+        __xlate_assert_cmp(__XlatePyVal::Int(((self._dark_pixels(match img {}, (860, 428, 1128, 476)))) as i128), __XlatePyVal::Int(((50)) as i128), "greater", self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese((font_path).clone().unwrap()))), self.__base.long_message, None);
     }
     pub fn test_quote_renders_japanese(&mut self) {
@@ -11194,36 +11200,51 @@ impl MiqRegenerateDispatchTest {
     pub fn _target(&mut self, author_id: i64, text: String) -> _FakeMessage {
         _FakeMessage::new(serde_json::to_value(&(author_id)).unwrap(), text, serde_json::Value::Null)
     }
-    pub fn _regen<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn _regen<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: return type of `_regen` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:1033:4)")
     }
     pub fn test_single_format_dispatches_to_build_file(&mut self) {
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "manga".to_string());
+        let __never_225 = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "manga".to_string());
+        let mut file = match __never_225 {};
+        let mut resolved = match __never_225 {};
+        let mut error = match __never_225 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_line_dispatches_to_chain_builder(&mut self) {
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "line".to_string());
+        let __never_226 = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "line".to_string());
+        let mut file = match __never_226 {};
+        let mut resolved = match __never_226 {};
+        let mut error = match __never_226 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_pair_dispatches_to_chain_builder(&mut self) {
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "pair".to_string());
+        let __never_227 = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "pair".to_string());
+        let mut file = match __never_227 {};
+        let mut resolved = match __never_227 {};
+        let mut error = match __never_227 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_versus_dispatches_to_chain_builder(&mut self) {
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "versus".to_string());
+        let __never_228 = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "versus".to_string());
+        let mut file = match __never_228 {};
+        let mut resolved = match __never_228 {};
+        let mut error = match __never_228 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_random_resolves_into_pool_each_time(&mut self) {
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "random".to_string());
+        let __never_229 = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "random".to_string());
+        let mut file = match __never_229 {};
+        let mut resolved = match __never_229 {};
+        let mut error = match __never_229 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
@@ -11233,40 +11254,55 @@ impl MiqRegenerateDispatchTest {
         let mut prefs = crate::core::general::miq::miq::miq_get_prefs(999);
         prefs["font"] = serde_json::to_value(&("gothic")).unwrap();
         __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(999, &(prefs)));
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "manga".to_string());
+        let __never_230 = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "manga".to_string());
+        let mut file = match __never_230 {};
+        let mut resolved = match __never_230 {};
+        let mut error = match __never_230 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.cog.calls).iter().map(|__pyv_226| __XlatePyVal::Str((__pyv_226).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("font").to_string())), __XlatePyVal::Str(("gothic").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.cog.calls).iter().map(|__pyv_231| __XlatePyVal::Str((__pyv_231).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("format").to_string())), __XlatePyVal::Str(("manga").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.cog.calls).iter().map(|__pyv_235| __XlatePyVal::Str((__pyv_235).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("font").to_string())), __XlatePyVal::Str(("gothic").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.cog.calls).iter().map(|__pyv_240| __XlatePyVal::Str((__pyv_240).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("format").to_string())), __XlatePyVal::Str(("manga").to_string()), self.__base.long_message, None);
     }
     pub fn test_refusing_author_blocks_regeneration(&mut self) {
         let mut prefs = crate::core::general::miq::miq::miq_get_prefs(42);
         prefs["refuse"] = serde_json::to_value(&(true)).unwrap();
         __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(42, &(prefs)));
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "manga".to_string());
+        let __never_241 = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "manga".to_string());
+        let mut file = match __never_241 {};
+        let mut resolved = match __never_241 {};
+        let mut error = match __never_241 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((self.cog.calls).iter().map(|__pyv_233| __XlatePyVal::Str((__pyv_233).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((self.cog.calls).iter().map(|__pyv_243| __XlatePyVal::Str((__pyv_243).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_own_message_allowed_even_when_refusing(&mut self) {
         let mut prefs = crate::core::general::miq::miq::miq_get_prefs(42);
         prefs["refuse"] = serde_json::to_value(&(true)).unwrap();
         __xlate_block_on(crate::core::general::miq::miq::miq_save_prefs(42, &(prefs)));
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 42, "manga".to_string());
+        let __never_244 = self._regen(self._target(42, "引用したい本文です".to_string()), 42, "manga".to_string());
+        let mut file = match __never_244 {};
+        let mut resolved = match __never_244 {};
+        let mut error = match __never_244 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_chain_refusal_blocks_regeneration(&mut self) {
         self.cog.line_refused = true;
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "line".to_string());
+        let __never_245 = self._regen(self._target(42, "引用したい本文です".to_string()), 999, "line".to_string());
+        let mut file = match __never_245 {};
+        let mut resolved = match __never_245 {};
+        let mut error = match __never_245 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_textless_target_rejected_for_single_format(&mut self) {
-        let (mut file, mut resolved, mut error) = self._regen(self._target(42, "".to_string()), 999, "manga".to_string());
+        let __never_246 = self._regen(self._target(42, "".to_string()), 999, "manga".to_string());
+        let mut file = match __never_246 {};
+        let mut resolved = match __never_246 {};
+        let mut error = match __never_246 {};
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((self.cog.calls).iter().map(|__pyv_235| __XlatePyVal::Str((__pyv_235).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((self.cog.calls).iter().map(|__pyv_248| __XlatePyVal::Str((__pyv_248).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
 }
 
@@ -11304,7 +11340,7 @@ impl _FakeInteractionResponse {
         __this.deferred = false;
         __this
     }
-    pub async fn send_message<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send_message<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send_message` has unannotated parameter `content`")
     }
     pub async fn defer(&mut self, kwargs: HashMap<String, Value>) {
@@ -11323,7 +11359,7 @@ impl _FakeInteractionFollowup {
         __this.messages = Vec::<serde_json::Value>::new();
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }
@@ -11343,7 +11379,7 @@ impl _FakeChannel {
         __this._error = Some(error);
         __this
     }
-    pub async fn fetch_message<__T0>(&mut self, __arg0: __T0) {
+    pub async fn fetch_message<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `fetch_message` has unannotated parameter `message_id`")
     }
 }
@@ -11359,7 +11395,7 @@ impl _FakeBotForOutput {
         __this._channel = Some(channel);
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }
@@ -11379,7 +11415,7 @@ impl _FakeCogForOutputView {
         __this.regen_calls = Vec::<serde_json::Value>::new();
         __this
     }
-    pub async fn _miq_regenerate_file<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _miq_regenerate_file<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_miq_regenerate_file` has unannotated parameter `target`")
     }
 }
@@ -11462,8 +11498,8 @@ impl MiqOutputViewTest {
         let mut inter = _FakeInteraction::new(300, msg);
         __xlate_block_on(view.handle_delete(inter));
         __xlate_assert_eq(__XlatePyVal::Int(((msg.delete_calls)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((inter.response.messages).iter().map(|__pyv_238| __xlate_py_from_json((__pyv_238))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_method(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((inter.response.messages).iter().map(|__pyv_243| __xlate_py_from_json((__pyv_243))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((inter.response.messages).iter().map(|__pyv_251| __xlate_py_from_json((__pyv_251))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_method(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((inter.response.messages).iter().map(|__pyv_256| __xlate_py_from_json((__pyv_256))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
     }
     pub fn test_format_change_edits_message_with_new_file(&mut self) {
         let mut sentinel = __XlateObject::new();
@@ -11471,10 +11507,10 @@ impl MiqOutputViewTest {
         let mut view = self._view(Some(cog), HashMap::new());
         let mut msg = _FakeViewMessage::new();
         __xlate_block_on(view.handle_format(_FakeInteraction::new(200, msg), "neon".to_string()));
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_246| __xlate_py_from_json((__pyv_246))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_250| __xlate_py_from_json((__pyv_250))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_254| __xlate_py_from_json((__pyv_254))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Str(("neon").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((msg.edits).iter().map(|__pyv_261| __XlatePyVal::Dict((__pyv_261).iter().map(|(__pyk_262, __pyv_263)| (__XlatePyVal::Str((__pyk_262).to_string()), __xlate_py_from_json((__pyv_263)))).collect())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_259| __xlate_py_from_json((__pyv_259))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_263| __xlate_py_from_json((__pyv_263))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Int(((100)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_267| __xlate_py_from_json((__pyv_267))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((2)) as i128)), __XlatePyVal::Str(("neon").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((msg.edits).iter().map(|__pyv_274| __XlatePyVal::Dict((__pyv_274).iter().map(|(__pyk_275, __pyv_276)| (__XlatePyVal::Str((__pyk_275).to_string()), __xlate_py_from_json((__pyv_276)))).collect())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((__xlate_index(&(msg.edits), 0 as i64)).get("attachments").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "attachments"))).clone())), __XlatePyVal::List(vec![__XlatePyVal::Repr(format!("{:?}", (sentinel)), "object".to_string())]), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::Str((view.current_format).to_string()), __XlatePyVal::Str(("neon").to_string()), self.__base.long_message, None);
@@ -11486,10 +11522,10 @@ impl MiqOutputViewTest {
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(100, msg);
         __xlate_block_on(view.handle_format(inter, "neon".to_string()));
-        __xlate_assert_eq(__XlatePyVal::List((msg.edits).iter().map(|__pyv_268| __XlatePyVal::Dict((__pyv_268).iter().map(|(__pyk_269, __pyv_270)| (__XlatePyVal::Str((__pyk_269).to_string()), __xlate_py_from_json((__pyv_270)))).collect())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((msg.edits).iter().map(|__pyv_281| __XlatePyVal::Dict((__pyv_281).iter().map(|(__pyk_282, __pyv_283)| (__XlatePyVal::Str((__pyk_282).to_string()), __xlate_py_from_json((__pyv_283)))).collect())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((view.current_format).to_string()), __XlatePyVal::Str(("quote").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((inter.followup.messages).iter().map(|__pyv_273| __xlate_py_from_json((__pyv_273))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_method(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((inter.followup.messages).iter().map(|__pyv_278| __xlate_py_from_json((__pyv_278))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((inter.followup.messages).iter().map(|__pyv_286| __xlate_py_from_json((__pyv_286))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_method(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((inter.followup.messages).iter().map(|__pyv_291| __xlate_py_from_json((__pyv_291))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
     }
     pub fn test_format_change_missing_target_keeps_message(&mut self) {
         #[derive(Clone, Debug, serde::Serialize)]
@@ -11506,9 +11542,9 @@ impl MiqOutputViewTest {
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(100, msg);
         __xlate_block_on(view.handle_format(inter, "neon".to_string()));
-        __xlate_assert_eq(__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_280| __xlate_py_from_json((__pyv_280))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((msg.edits).iter().map(|__pyv_284| __XlatePyVal::Dict((__pyv_284).iter().map(|(__pyk_285, __pyv_286)| (__XlatePyVal::Str((__pyk_285).to_string()), __xlate_py_from_json((__pyv_286)))).collect())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((inter.followup.messages).iter().map(|__pyv_289| __xlate_py_from_json((__pyv_289))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_293| __xlate_py_from_json((__pyv_293))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((msg.edits).iter().map(|__pyv_297| __XlatePyVal::Dict((__pyv_297).iter().map(|(__pyk_298, __pyv_299)| (__XlatePyVal::Str((__pyk_298).to_string()), __xlate_py_from_json((__pyv_299)))).collect())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((inter.followup.messages).iter().map(|__pyv_302| __xlate_py_from_json((__pyv_302))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn test_format_change_denied_for_third_party(&mut self) {
         let mut cog = _FakeCogForOutputView::new(serde_json::to_value(&(_FakeChannel::new(serde_json::to_value(&(_FakeMessage::new(serde_json::to_value(&(200)).unwrap(), "本文です".to_string(), serde_json::Value::Null))).unwrap(), serde_json::Value::Null))).unwrap(), serde_json::Value::Null);
@@ -11516,9 +11552,9 @@ impl MiqOutputViewTest {
         let mut msg = _FakeViewMessage::new();
         let mut inter = _FakeInteraction::new(300, msg);
         __xlate_block_on(view.handle_format(inter, "neon".to_string()));
-        __xlate_assert_eq(__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_291| __xlate_py_from_json((__pyv_291))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((msg.edits).iter().map(|__pyv_295| __XlatePyVal::Dict((__pyv_295).iter().map(|(__pyk_296, __pyv_297)| (__XlatePyVal::Str((__pyk_296).to_string()), __xlate_py_from_json((__pyv_297)))).collect())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_method(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((inter.response.messages).iter().map(|__pyv_302| __xlate_py_from_json((__pyv_302))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((cog.regen_calls).iter().map(|__pyv_304| __xlate_py_from_json((__pyv_304))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((msg.edits).iter().map(|__pyv_308| __XlatePyVal::Dict((__pyv_308).iter().map(|(__pyk_309, __pyv_310)| (__XlatePyVal::Str((__pyk_309).to_string()), __xlate_py_from_json((__pyv_310)))).collect())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_method(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((inter.response.messages).iter().map(|__pyv_315| __xlate_py_from_json((__pyv_315))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), "get", vec![__XlatePyVal::Str(("ephemeral").to_string())]), self.__base.long_message, None);
     }
 }
 

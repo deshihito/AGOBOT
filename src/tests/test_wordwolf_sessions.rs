@@ -2714,7 +2714,7 @@ impl WordWolfSessionsTest {
         for member in members.iter().cloned() {
             (press(view, "join", FakeInteraction::new(member, channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         }
-        (task).await;
+        match task {};
         (self.cog.sessions).get(&channel.id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", channel.id))).clone()
     }
     pub async fn test_two_channels_run_concurrently(&mut self) {

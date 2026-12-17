@@ -7558,7 +7558,7 @@ impl HistoryStoreTest {
     pub fn tearDown(&mut self) {
         self.tmp.cleanup();
     }
-    pub fn _play<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub fn _play<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_play` has unannotated parameter `title`")
     }
     pub fn test_record_play_aggregates(&mut self) {

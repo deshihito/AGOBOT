@@ -4900,13 +4900,13 @@ impl FakeGuild {
         __this.members = vec![__XlateNamespace::new(vec![("status".to_string(), serde_json::to_value(&("online".to_string())).unwrap()), ("bot".to_string(), serde_json::to_value(&(false)).unwrap())])];
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
-    pub fn get_role<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_role<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
     }
-    pub fn get_member<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_member<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
     }
 }
@@ -4978,7 +4978,7 @@ impl AssistPanelRefreshRegressionTest {
     pub fn interaction(&mut self) -> __XlateNamespace {
         __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(self.guild)).unwrap()), ("guild_id".to_string(), serde_json::to_value(&(1)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, false, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())])
     }
-    pub async fn invoke_toggle<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn invoke_toggle<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `invoke_toggle` has unannotated parameter `feature`")
     }
     pub async fn test_all_feature_toggles_survive_v2_wrapper(&mut self) {

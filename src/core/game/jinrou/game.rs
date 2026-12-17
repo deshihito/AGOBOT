@@ -875,7 +875,7 @@ impl JinrouGame {
             setattr(self, name, value);
         }
     }
-    pub fn is_dead_player<__T0>(&mut self, __arg0: __T0) -> bool {
+    pub fn is_dead_player<__T0>(&self, __arg0: __T0) -> bool {
         todo!("UNIMPLEMENTED: method `is_dead_player` has unannotated parameter `user_id`")
     }
 }

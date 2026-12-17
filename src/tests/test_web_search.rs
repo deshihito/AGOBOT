@@ -5313,7 +5313,7 @@ impl FakeSession {
         __this.requested = Vec::<serde_json::Value>::new();
         __this
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn get<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `url`")
     }
 }
@@ -5412,7 +5412,7 @@ impl RedirectTest {
         }
         __errs
     }
-    pub fn _resolver<__T0, __T1>(__arg0: __T0, __arg1: __T1) {
+    pub fn _resolver<__T0, __T1>(__arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: function `_resolver` has unannotated parameter(s): host (tests/test_web_search.py:105:4)")
     }
     pub async fn test_redirect_to_private_is_rejected_before_second_request(&mut self) {

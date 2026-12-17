@@ -4590,10 +4590,10 @@ pub fn _shogi_background() -> __XlateImage {
         // import math (mapped)
         for y in (0..__data_IMG_H()).step_by(3 as usize) {
             let mut alpha = ((5.0 + 4.0 * (__truediv(((y) as f64), 29.0) as f64).sin() + ((rng.randint(0, 3)) as f64)) as i64);
-            (draw).line(&vec![((0), (y)), ((__data_IMG_W()), (y))], __XlatePilColor::Tuple(vec![(150), (108), (48), (alpha)]));
+            match draw {};
         }
-        (draw).rectangle((MARGIN - 6), (MARGIN - 6), (MARGIN + __data_BOARD_SIZE() + 5), (MARGIN + __data_BOARD_SIZE() + 5), None, Some(__XlatePilColor::Tuple(vec![(101), (67), (33)])), (3));
-        *__global__SHOGI_BG_CACHE().lock().unwrap() = img;
+        match draw {};
+        *__global__SHOGI_BG_CACHE().lock().unwrap() = match img {};
     }
     todo!("UNIMPLEMENTED: method `copy` has no rule")
 }
@@ -4700,7 +4700,7 @@ impl ShogiRenderer {
         }
         { let __v = &(self.cache); let __i: i64 = (ck) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }
     }
-    pub fn render<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> BytesIO {
+    pub fn render<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> BytesIO {
         todo!("UNIMPLEMENTED: method `render` has unannotated parameter `labels`")
     }
     pub fn _hand(&mut self, draw: __XlateImageDraw, hand: HashMap<crate::core::game::shogi::shogi_engine::PieceType, i64>, x: i64, y: i64, title: String) {

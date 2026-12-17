@@ -2012,8 +2012,10 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
     for row in __xlate_slice_vec(&exp_rows.iter().cloned().collect::<Vec<_>>(), None, Some(TOP_N as i64), None).iter().cloned() {
         user_ids.push(_as_int(__get(&row, "user_id")));
     }
-    for row in coin_rows {
-        user_ids.push(_as_int(row.get("user_id")));
+    {
+        let __never_8 = match coin_rows {};
+        let mut row = match __never_8 {};
+        user_ids.push(_as_int(match row {}));
     }
     for boards in rta_boards.values().cloned().collect::<Vec<_>>().iter().cloned() {
         for rows in boards.values().cloned().collect::<Vec<_>>().iter().cloned() {
@@ -2023,7 +2025,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         }
     }
     let mut names = (resolve_display_names(bot, user_ids, ())).await;
-    build_snapshot(exp_rows, coin_rows, names, { None }, Vec::new(), Vec::new(), Some(rta_boards), server_boards, server_guild_info)
+    build_snapshot(exp_rows, match coin_rows {}, names, { None }, Vec::new(), Vec::new(), Some(rta_boards), server_boards, server_guild_info)
 }
 
 // UNIMPLEMENTED: return type of `_collect_server_boards` cannot be determined uniquely from its return statements (core/support/public_ranking/snapshot.py:353:0)

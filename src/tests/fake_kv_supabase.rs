@@ -1304,20 +1304,20 @@ impl _Query {
         self.op = "select".to_string();
         self.clone()
     }
-    pub fn upsert<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn upsert<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `upsert` has unannotated parameter `row`")
     }
     pub fn delete(&mut self) -> _Query {
         self.op = "delete".to_string();
         self.clone()
     }
-    pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn eq<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `column`")
     }
-    pub fn contains<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn contains<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `contains` has unannotated parameter `column`")
     }
-    pub fn range<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn range<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `range` has unannotated parameter `start`")
     }
     pub fn _match(&mut self, row: &Value) -> bool {
@@ -1410,7 +1410,7 @@ impl FakeKVSupabase {
             todo!("UNIMPLEMENTED: method `set` has no rule");
         }
     }
-    pub fn table<__T0>(&mut self, __arg0: __T0) {
+    pub fn table<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `table` has unannotated parameter `name`")
     }
     pub fn value(&mut self, namespace: String, key: String) -> Option<Value> {

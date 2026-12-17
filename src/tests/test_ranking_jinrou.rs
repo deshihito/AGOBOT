@@ -2678,7 +2678,7 @@ impl JinrouRankingTest {
     pub async fn asyncTearDown(&mut self) {
         { let __v = self.saved; *crate::core::game::hub::party_ranking::__global__shared().lock().unwrap() = __v; }
     }
-    pub async fn top(&mut self) {
+    pub async fn top(&self) -> ! {
         todo!("UNIMPLEMENTED: return type of `top` cannot be determined uniquely from its return statements (tests/test_ranking_jinrou.py:27:4)")
     }
     pub async fn test_village_win_whole_team(&mut self) {

@@ -6280,7 +6280,7 @@ impl WordWolfSession {
         }
         self.last_notice = Some({ let _ = (todo!("UNIMPLEMENTED: method `send` has no rule")); serde_json::Value::Null });
     }
-    pub async fn finish_recruitment<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn finish_recruitment<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `finish_recruitment` has unannotated parameter `lobby`")
     }
     pub async fn begin(&mut self) {
@@ -6313,7 +6313,7 @@ impl WordWolfSession {
             todo!("UNIMPLEMENTED: method `end_game` has no rule");
         }
     }
-    pub async fn execute_challenge<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn execute_challenge<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `execute_challenge` has unannotated parameter `challenger`")
     }
 }

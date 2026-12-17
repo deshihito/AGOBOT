@@ -3446,8 +3446,8 @@ impl ClanView {
         }
         for (index, (label, style, handler)) in buttons.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
             let mut button = todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable");
-            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/clan/cog.py:140:12)
-            self.clone().add_item(button.clone().into_item());
+            let _ = match button {};
+            todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
         }
     }
     // UNIMPLEMENTED: function `_refresh_panel` has unannotated parameter(s): interaction (core/game/clan/cog.py:143:4)
@@ -3813,10 +3813,10 @@ impl ClanCog {
             return "ウォレット機能が読み込まれていません。".to_string();
         }
         let mut debit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-        if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+        if match debit {} {
             return format!("コインが足りません（{} AGO 必要です）。", __xlate_pyformat_i64(crate::core::game::clan::clan::CREATE_COST, ","));
         }
-        if debit.is_none() {
+        if match debit {} {
             return COIN_UPDATE_FAILED_UNCHANGED;
         }
         let mut clan: Value = serde_json::Value::Null;
@@ -3842,7 +3842,7 @@ impl ClanCog {
                             let __h_res_36 = __xlate_catch_future((async || -> Option<String> {
                                 let exc: String = __exc.msg.clone();
                                 let mut refund = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                                if refund.is_none() {
+                                if match refund {} {
                                     __data_logger().critical(&format!("clan: クラン作成の返金に失敗しました。手動で戻してください user={} amount={}", uid, crate::core::game::clan::clan::CREATE_COST));
                                     return Some(format!("{}\n{}", exc, REFUND_FAILED_CONTACT));
                                 }
@@ -4037,10 +4037,10 @@ impl ClanCog {
             return "ウォレット機能が読み込まれていません。".to_string();
         }
         let mut debit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-        if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+        if match debit {} {
             return format!("コインが足りません（{} AGO 必要です）。", __xlate_pyformat_i64(crate::core::game::clan::clan::RENAME_COST, ","));
         }
-        if debit.is_none() {
+        if match debit {} {
             return COIN_UPDATE_FAILED_UNCHANGED;
         }
         let mut renamed: Value = serde_json::Value::Null;
@@ -4066,7 +4066,7 @@ impl ClanCog {
                             let __h_res_52 = __xlate_catch_future((async || -> Option<String> {
                                 let exc: String = __exc.msg.clone();
                                 let mut refund = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                                if refund.is_none() {
+                                if match refund {} {
                                     __data_logger().critical(&format!("clan: クラン改名の返金に失敗しました。手動で戻してください user={} amount={}", uid, crate::core::game::clan::clan::RENAME_COST));
                                     return Some(format!("{}\n{}", exc, REFUND_FAILED_CONTACT));
                                 }

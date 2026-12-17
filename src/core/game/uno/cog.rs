@@ -4084,7 +4084,7 @@ impl UnoGame {
         todo!("UNIMPLEMENTED: method `extend` has no rule");
         { let __src: Vec<Value> = (drawn); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<Vec<String>>() }
     }
-    pub fn get_playable_cards<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_playable_cards<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_playable_cards` has unannotated parameter `player_id`")
     }
     pub fn next_turn_idx(&mut self, steps: i64) -> Value {
@@ -4322,7 +4322,7 @@ impl Uno {
     // UNIMPLEMENTED: function `_restore_session` has unannotated parameter(s): channel_id, entry (core/game/uno/cog.py:850:4)
     pub async fn finish_game(&self, channel_id: i64, winner_id: i64) {
         let mut channel = todo!("UNIMPLEMENTED: discord transport method .get_channel() is unsupported");
-        let mut guild = getattr(channel, "guild", ());
+        let mut guild = getattr(match channel {}, "guild", ());
         if (__xlate_value_compare("in", &serde_json::to_value(&(channel_id)).unwrap(), &self.games) && { let _ = (guild); false }) {
             (crate::core::game::hub::party_ranking::shared().record_win(guild.id, winner_id, "uno".to_string())).await;
         }
@@ -4389,7 +4389,7 @@ impl Uno {
             __xlate_value_delete(&mut self.games, &serde_json::to_value(&(channel_id)).unwrap());
             self._clear_snapshot(Some(serde_json::to_value(&(channel_id)).unwrap()));
         }
-        (channel.send()).await;
+        match channel {};
     }
 }
 

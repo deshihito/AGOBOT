@@ -7477,15 +7477,15 @@ impl GeneralRankingVisibilityTest {
         }
         __errs
     }
-    pub fn followup_kwargs<__T0>(&mut self, __arg0: __T0) {
+    pub fn followup_kwargs<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `followup_kwargs` has unannotated parameter `interaction`")
     }
     pub async fn test_exp_ranking_dispatch_posts_publicly(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_visibility_public.py:132:8)
         let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        let _ = match cog {};
         let (mut interaction, mut _sent) = fake_interaction();
-        (cog.dispatch_general(interaction, "exp_ranking".to_string())).await;
+        match cog {};
         let mut kwargs = self.followup_kwargs(interaction);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
@@ -7493,9 +7493,9 @@ impl GeneralRankingVisibilityTest {
     pub async fn test_exp_status_dispatch_is_public(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_visibility_public.py:144:8)
         let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        let _ = match cog {};
         let (mut interaction, mut _sent) = fake_interaction();
-        (cog.dispatch_general(interaction, "exp_status".to_string())).await;
+        match cog {};
         let mut kwargs = self.followup_kwargs(interaction);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
@@ -7591,7 +7591,7 @@ impl Wave2PublicSourceTest {
         for rel in { let __t = (("core/game/hub/cog.py".to_string(), "core/vc/hub.py".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let mut src = self.read(rel);
             __xlate_assert_in(__XlatePyVal::Str(("await interaction.response.defer(thinking=True)").to_string()), __XlatePyVal::Str((src).to_string()), self.__base.long_message, Some(format!("{}", rel)));
-            __xlate_assert_true({ let __pyb_5 = __XlatePyVal::Bool({ let __pyc_3 = __XlatePyVal::Str(("await interaction.followup.send(view=as_panel_v2(view))").to_string()); let __pyc_4 = __XlatePyVal::Str((src).to_string()); __xlate_py_compare("in", &__pyc_3, &__pyc_4) }); if __xlate_py_truthy(&__pyb_5) { __pyb_5 } else { __XlatePyVal::Bool({ let __pyc_1 = __XlatePyVal::Str(("await interaction.followup.send(view=panel)").to_string()); let __pyc_2 = __XlatePyVal::Str((src).to_string()); __xlate_py_compare("in", &__pyc_1, &__pyc_2) }) } }, self.__base.long_message, Some(format!("{}", rel)));
+            __xlate_assert_true({ let __pyb_6 = __XlatePyVal::Bool({ let __pyc_4 = __XlatePyVal::Str(("await interaction.followup.send(view=as_panel_v2(view))").to_string()); let __pyc_5 = __XlatePyVal::Str((src).to_string()); __xlate_py_compare("in", &__pyc_4, &__pyc_5) }); if __xlate_py_truthy(&__pyb_6) { __pyb_6 } else { __XlatePyVal::Bool({ let __pyc_2 = __XlatePyVal::Str(("await interaction.followup.send(view=panel)").to_string()); let __pyc_3 = __XlatePyVal::Str((src).to_string()); __xlate_py_compare("in", &__pyc_2, &__pyc_3) }) } }, self.__base.long_message, Some(format!("{}", rel)));
         }
     }
     pub fn test_panels_have_owner_checks(&mut self) {

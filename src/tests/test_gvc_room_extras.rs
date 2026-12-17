@@ -3352,13 +3352,13 @@ impl FakeChannel {
         __this.webhook = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(777)).unwrap()), ("url".to_string(), serde_json::to_value(&("https://example.invalid/wh")).unwrap())]);
         __this
     }
-    pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
+    pub fn permissions_for<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `permissions_for` has unannotated parameter `me`")
     }
-    pub async fn create_webhook<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn create_webhook<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `create_webhook` has unannotated parameter `name`")
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }
@@ -3384,7 +3384,7 @@ impl FakeResponder {
     }
     pub async fn defer(&mut self) {
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }

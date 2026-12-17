@@ -2891,7 +2891,7 @@ pub fn _wood_base() -> __XlateImage {
     }
     img = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut draw = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
-    (draw).rectangle((4), (4), (IMG_SIZE - 5), (IMG_SIZE - 5), None, Some(__XlatePilColor::Tuple(vec![(96), (62), (20)])), (3));
+    match draw {};
     *__global__BASE_CACHE().lock().unwrap() = img;
     img.copy()
 }

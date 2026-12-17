@@ -7681,18 +7681,18 @@ impl TestAdaptiveEconomyLoop {
         impl Worker {
             pub fn __xlate_placeholder() -> Self { Self {  } }
             pub async fn poll_once(&self) -> i64 {
-                polled.set();
+                match polled {};
                 0
             }
         }
         let mut before = || async {
-            (ready.wait()).await;
+            match ready {};
         };
         let mut r#loop = crate::core::general::circulation::worldbox_economy::AdaptiveEconomyLoop::new(Worker(), before);
         r#loop.start();
         todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-        ready.set();
+        match ready {};
         todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         r#loop.cancel();
     }

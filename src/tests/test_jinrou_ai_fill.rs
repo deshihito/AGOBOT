@@ -6560,7 +6560,7 @@ impl FakeChannel {
         __this.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(777)).unwrap()), ("get_member".to_string(), serde_json::Value::Null)]);
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }
@@ -6673,7 +6673,7 @@ impl ContextIsolationTest {
         }
         __errs
     }
-    pub fn _all_keys<__T0>(&mut self, __arg0: __T0) {
+    pub fn _all_keys<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `_all_keys` has unannotated parameter `obj`")
     }
     pub fn test_context_has_no_role_map(&mut self) {

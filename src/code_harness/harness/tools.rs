@@ -2833,8 +2833,8 @@ impl ToolExecutor {
             let mut req = urllib.request.Request(url);
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (page) escape into enclosing scope (code-harness/harness/tools.py:252:12)
             let mut results = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-            if results {
-                return (results.into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, r) = __comp_item.clone(); Some(format!("{}. {}\n{}\n{}", i + 1, r["title"], r["url"], r["snippet"])) })).collect::<Vec<_>>().join("\n\n");
+            if match results {} {
+                return (match results {}.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, r) = __comp_item.clone(); Some(format!("{}. {}\n{}\n{}", i + 1, r["title"], r["url"], r["snippet"])) })).collect::<Vec<_>>().join("\n\n");
             }
         }
         let mut suffix = if !(last_error).is_empty() { format!(" (last error: {})", last_error) } else { "".to_string() };
@@ -2881,9 +2881,9 @@ pub fn _bing_unwrap(url: String) -> String {
         let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
             let mut q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query);
             let mut u = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
-            if (u.startswith("a1") && ((u).len() as i64) > 10) {
+            if (match u {} && match u {}) {
                 // import base64 (mapped)
-                let mut raw = __xlate_b64decode(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), true);
+                let mut raw = __xlate_b64decode(&match u {}, true);
                 let mut real = __xlate_bytes_decode_replace(&raw);
                 if real.starts_with(&"http") {
                     return Some(real);

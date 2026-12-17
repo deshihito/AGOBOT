@@ -6418,7 +6418,7 @@ impl _FakeStore {
         __this.raw = Some(raw);
         __this
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn get<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")
     }
 }
@@ -6853,7 +6853,7 @@ impl InteractionDispatchTests {
         cog.handle_advanced = __XlateMock::new("AsyncMock");
         cog
     }
-    pub fn _interaction<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _interaction<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_interaction` has unannotated parameter `itype`")
     }
     pub async fn test_create_dispatch(&mut self) {
@@ -6864,8 +6864,8 @@ impl InteractionDispatchTests {
     pub async fn test_room_action_dispatch(&mut self) {
         let mut cog = self._cog();
         let mut interaction = self._interaction("support_ticket:close:123");
-        (cog.on_interaction(interaction)).await;
-        cog.close_room.assert_awaited_once_with(interaction, 123);
+        (cog.on_interaction(match interaction {})).await;
+        cog.close_room.assert_awaited_once_with(match interaction {}, 123);
     }
     pub async fn test_malformed_room_id_ignored(&mut self) {
         let mut cog = self._cog();
@@ -6876,8 +6876,8 @@ impl InteractionDispatchTests {
     pub async fn test_advanced_dispatch(&mut self) {
         let mut cog = self._cog();
         let mut interaction = self._interaction("ticket_adv:back");
-        (cog.on_interaction(interaction)).await;
-        cog.handle_advanced.assert_awaited_once_with(interaction, "back");
+        (cog.on_interaction(match interaction {})).await;
+        cog.handle_advanced.assert_awaited_once_with(match interaction {}, "back");
     }
     pub async fn test_non_component_ignored(&mut self) {
         let mut cog = self._cog();

@@ -2392,7 +2392,7 @@ impl ChessGame {
         __this.ep_square = None;
         __this
     }
-    pub fn push_move<__T0>(&mut self, __arg0: __T0) {
+    pub fn push_move<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `push_move` has unannotated parameter `move`")
     }
     pub fn current_user(&mut self) -> Value {

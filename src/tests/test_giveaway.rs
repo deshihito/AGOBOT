@@ -7476,7 +7476,7 @@ impl FakeWallet {
         __this.fail = false;
         __this
     }
-    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_change_balance` has unannotated parameter `user_id`")
     }
 }
@@ -7680,7 +7680,7 @@ impl EntryTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
-    pub async fn start<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn start<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)")
     }
 }
@@ -7770,7 +7770,7 @@ impl DrawTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(first))]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         let mut new = todo!("UNIMPLEMENTED: method `reroll` has no rule");
-        __xlate_assert_eq(__XlatePyVal::Int(((((new).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((match new {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: method `assert_awaited` has no rule");
     }
@@ -7807,7 +7807,7 @@ impl DrawTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
-    pub async fn start<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn start<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)")
     }
 }
@@ -7916,7 +7916,7 @@ impl PersistenceTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
-    pub async fn start<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn start<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)")
     }
 }
@@ -8018,7 +8018,7 @@ impl UiTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         cog
     }
-    pub async fn start<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn start<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_giveaway.py:63:4)")
     }
 }

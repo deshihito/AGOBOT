@@ -2451,31 +2451,31 @@ impl DaifugoGame {
         __this.auto_ended = false;
         __this
     }
-    pub fn is_bot<__T0>(&mut self, __arg0: __T0) -> bool {
+    pub fn is_bot<__T0>(&self, __arg0: __T0) -> bool {
         todo!("UNIMPLEMENTED: method `is_bot` has unannotated parameter `uid`")
     }
-    pub fn name<__T0>(&mut self, __arg0: __T0) -> String {
+    pub fn name<__T0>(&self, __arg0: __T0) -> String {
         todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
     }
     pub fn active(&mut self) -> Vec<Value> {
         { let __v = &(self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|u| __truthy(&(__get(&self.hands, (u).as_str().unwrap_or(""))))).map(|u| u).collect::<Vec<_>>()
     }
-    pub fn next_active<__T0>(&mut self, __arg0: __T0) {
+    pub fn next_active<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `next_active` has unannotated parameter `uid`")
     }
-    pub fn start<__T0>(&mut self, __arg0: __T0) {
+    pub fn start<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `rng`")
     }
-    pub fn legal<__T0>(&mut self, __arg0: __T0) -> Vec<Value> {
+    pub fn legal<__T0>(&self, __arg0: __T0) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `legal` has unannotated parameter `uid`")
     }
-    pub fn can_play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
+    pub fn can_play<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> bool {
         todo!("UNIMPLEMENTED: method `can_play` has unannotated parameter `uid`")
     }
-    pub fn play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> String {
+    pub fn play<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> String {
         todo!("UNIMPLEMENTED: method `play` has unannotated parameter `uid`")
     }
-    pub fn pass_turn<__T0>(&mut self, __arg0: __T0) -> bool {
+    pub fn pass_turn<__T0>(&self, __arg0: __T0) -> bool {
         todo!("UNIMPLEMENTED: method `pass_turn` has unannotated parameter `uid`")
     }
     pub const AUTO_END_HUMAN_PASSES: i64 = 2;
@@ -2498,7 +2498,7 @@ impl DaifugoGame {
         self.phase = "done".to_string();
         self.turn = None;
     }
-    pub fn _advance<__T0>(&mut self, __arg0: __T0) {
+    pub fn _advance<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `_advance` has unannotated parameter `uid`")
     }
     pub fn results(&mut self) -> Vec<Value> {

@@ -5188,23 +5188,23 @@ impl FakeQuery {
         self.op = "select".to_string();
         self.clone()
     }
-    pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn eq<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `key`")
     }
-    pub fn order<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn order<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `order` has unannotated parameter `column`")
     }
-    pub fn limit<__T0>(&mut self, __arg0: __T0) {
+    pub fn limit<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `limit` has unannotated parameter `count`")
     }
-    pub fn insert<__T0>(&mut self, __arg0: __T0) {
+    pub fn insert<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `insert` has unannotated parameter `payload`")
     }
     pub fn delete(&mut self) -> FakeQuery {
         self.op = "delete".to_string();
         self.clone()
     }
-    pub fn upsert<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn upsert<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `upsert` has unannotated parameter `payload`")
     }
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_slowest.py:53:4)

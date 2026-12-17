@@ -6855,15 +6855,15 @@ impl StatusEmbedTests {
         }
         __errs
     }
-    pub async fn _embed_for_age_hours<__T0>(&mut self, __arg0: __T0) {
+    pub async fn _embed_for_age_hours<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `_embed_for_age_hours` has unannotated parameter `hours`")
     }
     pub async fn test_status_thresholds(&mut self) {
         let mut cases = vec![(1, "良好".to_string()), (24, "注意".to_string()), (100, "警戒".to_string()), (300, "霊体化".to_string()), (1000, "化石化".to_string())];
         for (hours, label) in cases.iter().cloned() {
             let mut embed = (self._embed_for_age_hours(hours)).await;
-            let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*f).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
-            __xlate_assert_eq(__xlate_py_from_json(&((fields).get(&serde_json::to_value(&("判定")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "判定"))).clone())), __XlatePyVal::Str((label).to_string()), self.__base.long_message, Some(format!("{}", format!("{}h", hours))));
+            let mut fields = match embed {};
+            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub async fn test_unregistered_returns_none(&mut self) {
@@ -7180,7 +7180,7 @@ impl HourlyProfileTests {
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::Int(((((profile.averages).len() as i64))) as i128), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((match profile {})) as i128), __XlatePyVal::Int(((24)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
@@ -7235,7 +7235,7 @@ impl HourlyProfileTests {
         let mut profile = todo!("UNIMPLEMENTED: method `average_hourly_profile` has no rule");
         let mut png = todo!("UNIMPLEMENTED: method `render_hourly_chart` has no rule");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __xlate_assert_cmp(__XlatePyVal::Int(((((png).len() as i64))) as i128), __XlatePyVal::Int(((1000)) as i128), "greater", self.__base.long_message, None);
+        __xlate_assert_cmp(__XlatePyVal::Int(((match png {})) as i128), __XlatePyVal::Int(((1000)) as i128), "greater", self.__base.long_message, None);
     }
 }
 
@@ -7309,7 +7309,7 @@ impl AnalysisActionTests {
             let mut ts = ((now ) - (__XlateTimedelta::from_parts(days_ago, 0, 0, 0, 0, 0, 0)));
             records.push(serde_json::Value::Object(vec![(("detected_at").to_string(), serde_json::to_value(&(ts.isoformat())).unwrap()), (("signal_type").to_string(), serde_json::to_value(&("MESSAGE")).unwrap())].into_iter().collect()));
         }
-        cog._activities_since = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::List((records).iter().map(|__pyv_74| __xlate_py_from_json((__pyv_74))).collect())); __mock };
+        cog._activities_since = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::List((records).iter().map(|__pyv_75| __xlate_py_from_json((__pyv_75))).collect())); __mock };
         let mut sent = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: function `fake_reply_view` has unannotated parameter(s): interaction, view, file (tests/test_seizon.py:489:8)
         cog._reply_view = fake_reply_view;
@@ -7350,9 +7350,9 @@ impl SimpleEmbedTests {
     }
     pub fn test_footer_and_color(&mut self) {
         let mut embed = crate::core::game::seizon::cog::FujoSurvival::create_simple_embed("題".to_string(), "文".to_string(), 1193046);
-        __xlate_assert_eq(match &(embed.title) { Some(__pyv_76) => __XlatePyVal::Str((__pyv_76).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("題").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(embed.title) { Some(__pyv_77) => __XlatePyVal::Str((__pyv_77).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("題").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((embed.footer).as_ref().and_then(|__v| __v.get("text")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str((crate::core::game::seizon::cog::FOOTER).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_attr(match &(embed.color) { Some(__pyv_79) => __XlatePyVal::Int((*(__pyv_79)) as i128), None => __XlatePyVal::Null }, "value"), __XlatePyVal::Int(((1193046)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_attr(match &(embed.color) { Some(__pyv_80) => __XlatePyVal::Int((*(__pyv_80)) as i128), None => __XlatePyVal::Null }, "value"), __XlatePyVal::Int(((1193046)) as i128), self.__base.long_message, None);
     }
 }
 

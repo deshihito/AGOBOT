@@ -1697,8 +1697,8 @@ pub async fn on_message(cog: &Value, message: &Value) {
         return;
     }
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-    { let __ga0 = task; let mut __g = __global__tasks().lock().unwrap(); { __g.insert(__ga0); } };
-    task.add_done_callback(__global__tasks().lock().unwrap().clone().discard);
+    { let __ga0 = match task {}; let mut __g = __global__tasks().lock().unwrap(); { __g.insert(__ga0); } };
+    match task {};
 }
 
 // UNIMPLEMENTED: class AutoThreadArchiveSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/autothread.py:149:0)

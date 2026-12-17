@@ -5271,7 +5271,7 @@ impl StoreTestCase {
         crate::core::game::hub::game_restore::flush_store();
         crate::core::game::hub::game_restore::reset_store(Some(self.store_path));
     }
-    pub async fn wait_until<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn wait_until<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `wait_until` has unannotated parameter `predicate`")
     }
 }
@@ -5337,7 +5337,7 @@ impl StoreBasicsTest {
         crate::core::game::hub::game_restore::flush_store();
         crate::core::game::hub::game_restore::reset_store(Some(self.store_path));
     }
-    pub async fn wait_until<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn wait_until<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `wait_until` has unannotated parameter `predicate`")
     }
 }

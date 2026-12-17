@@ -5841,7 +5841,7 @@ impl _FakeBot {
         __this._circulation = Some(circulation);
         __this
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
     }
 }

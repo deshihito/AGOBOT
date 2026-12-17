@@ -5460,10 +5460,10 @@ impl JankenFlowTest {
         self.members = { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|i| FakeMember::new(serde_json::to_value(&(i)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null })).collect::<Vec<_>>();
         self.cog = crate::core::game::janken::cog::Janken::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+    pub async fn start<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `joiners`")
     }
-    pub async fn hand_view<__T0>(&mut self, __arg0: __T0) {
+    pub async fn hand_view<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `hand_view` cannot be determined uniquely from its return statements (tests/test_janken_flow.py:48:4)")
     }
     pub async fn test_duplicate_recruit_refused(&mut self) {

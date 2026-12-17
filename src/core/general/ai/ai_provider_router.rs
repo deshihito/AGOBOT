@@ -2480,7 +2480,7 @@ pub async fn chat(messages: Vec<Value>, max_tokens: i64) -> Answer {
             let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_12 = __xlate_catch_future((async || -> Option<Answer> {
                 let mut text = todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
-                return Some(Answer::new(text, route.name, route.model));
+                return Some(Answer::new(match text {}, route.name, route.model));
                 None
             })()).await;
             match __try_res_12 {

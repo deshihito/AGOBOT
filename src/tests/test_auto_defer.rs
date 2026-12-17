@@ -6570,7 +6570,7 @@ impl AutoDeferDispatchTest {
     pub fn setUpClass() {
         install_auto_defer();
     }
-    pub async fn dispatch<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn dispatch<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `dispatch` has unannotated parameter `view`")
     }
     pub async fn test_slow_callback_is_deferred_and_edit_lands(&mut self) {
@@ -6579,26 +6579,26 @@ impl AutoDeferDispatchTest {
         let (mut view, mut button) = make_view(slow, HashMap::new());
         let mut errors = vec![];
         // UNIMPLEMENTED: assignment to discord UI .on_error attribute is unsupported (tests/test_auto_defer.py:137:8)
-        (self.dispatch(view, button, interaction, 0.05)).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(interaction.get_attr("response").get("defer_calls").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("response").get("defer_calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
-        { let __v = __xlate_py_from_json(&(interaction.get_attr("edited_original"))); if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        (self.dispatch(view, button, match interaction {}, 0.05)).await;
+        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         { let __v = &(errors); if !__v.is_empty() { __xlate_assert_fail(self.__base.long_message, "list is not empty".to_string(), None); } };
     }
     pub async fn test_fast_callback_is_not_deferred(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         // UNIMPLEMENTED: function `fast` has unannotated parameter(s): interaction (tests/test_auto_defer.py:149:8)
         let (mut view, mut button) = make_view(fast, HashMap::new());
-        (self.dispatch(view, button, interaction, 0.3)).await;
-        __xlate_assert_eq(__xlate_py_from_json(&(interaction.get_attr("response").get("defer_calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(interaction.get_attr("response").get("sent").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        (self.dispatch(view, button, match interaction {}, 0.3)).await;
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_already_responded_is_not_double_deferred(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         // UNIMPLEMENTED: function `respond_then_work` has unannotated parameter(s): interaction (tests/test_auto_defer.py:160:8)
         let (mut view, mut button) = make_view(respond_then_work, HashMap::new());
-        (self.dispatch(view, button, interaction, 0.05)).await;
-        __xlate_assert_eq(__xlate_py_from_json(&(interaction.get_attr("response").get("defer_calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        (self.dispatch(view, button, match interaction {}, 0.05)).await;
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_non_component_interaction_is_not_deferred(&mut self) {
         let mut interaction = fake_interaction(2i64);
@@ -6612,16 +6612,16 @@ impl AutoDeferDispatchTest {
         // UNIMPLEMENTED: function `slow` has unannotated parameter(s): interaction (tests/test_auto_defer.py:181:8)
         let (mut view, mut button) = make_view(slow, HashMap::new());
         // UNIMPLEMENTED: assignment to discord UI .auto_defer attribute is unsupported (tests/test_auto_defer.py:185:8)
-        (self.dispatch(view, button, interaction, 0.05)).await;
-        __xlate_assert_eq(__xlate_py_from_json(&(interaction.get_attr("response").get("defer_calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        (self.dispatch(view, button, match interaction {}, 0.05)).await;
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_callback_opt_out(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         // UNIMPLEMENTED: decorator `@auto_defer_exempt` is unsupported by default (tests/test_auto_defer.py:193:8)
         // UNIMPLEMENTED: function `slow_modal_opener` has unannotated parameter(s): interaction (tests/test_auto_defer.py:193:8)
         let (mut view, mut button) = make_view(slow_modal_opener, HashMap::new());
-        (self.dispatch(view, button, interaction, 0.05)).await;
-        __xlate_assert_eq(__xlate_py_from_json(&(interaction.get_attr("response").get("defer_calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        (self.dispatch(view, button, match interaction {}, 0.05)).await;
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_install_is_idempotent(&mut self) {
         __xlate_assert_false(__XlatePyVal::Bool((install_auto_defer())), self.__base.long_message, None);
@@ -6735,16 +6735,16 @@ impl HelperTest {
     }
     pub async fn test_defer_if_not_done(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        __xlate_assert_true(__XlatePyVal::Bool(((defer_if_not_done(interaction, serde_json::Value::Object(vec![].into_iter().collect()))).await)), self.__base.long_message, None);
-        __xlate_assert_false(__XlatePyVal::Bool(((defer_if_not_done(interaction, serde_json::Value::Object(vec![].into_iter().collect()))).await)), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(interaction.get_attr("response").get("defer_calls").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool(((defer_if_not_done(match interaction {}, serde_json::Value::Object(vec![].into_iter().collect()))).await)), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool(((defer_if_not_done(match interaction {}, serde_json::Value::Object(vec![].into_iter().collect()))).await)), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_send_or_followup_switches_after_response(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        (send_or_followup(interaction, vec!["first".to_string()], serde_json::Value::Object(vec![].into_iter().collect()))).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(interaction.get_attr("response").get("sent").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        (send_or_followup(interaction, vec!["second".to_string()], serde_json::Value::Object(vec![].into_iter().collect()))).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(interaction.get_attr("followup").get("sent").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        (send_or_followup(match interaction {}, vec!["first".to_string()], serde_json::Value::Object(vec![].into_iter().collect()))).await;
+        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        (send_or_followup(match interaction {}, vec!["second".to_string()], serde_json::Value::Object(vec![].into_iter().collect()))).await;
+        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
 }
 
@@ -6807,11 +6807,11 @@ impl GamePanelViewOnErrorTest {
             let __ut_label_4 = vec![format!("done={}", __xlate_py_repr(&__XlatePyVal::Bool((done))))].join(", ");
             let __ut_res_3 = __xlate_catch_future(async {
                 let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-                interaction.get_attr("response").done = serde_json::to_value(&(done)).unwrap();
-                let mut error = discord.InteractionResponded(interaction);
-                (view.on_error(interaction, error, ())).await;
-                __xlate_assert_eq(__xlate_py_from_json(&(interaction.get_attr("followup").get("sent").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-                __xlate_assert_eq(__xlate_py_from_json(&(interaction.get_attr("response").get("sent").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+                let _ = match interaction {};
+                let mut error = discord.InteractionResponded(match interaction {});
+                (view.on_error(match interaction {}, error, ())).await;
+                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             }).await;
             if let Err((__kind, __msg)) = __ut_res_3 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_4, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
@@ -6819,9 +6819,9 @@ impl GamePanelViewOnErrorTest {
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {
         let mut view = self.make_view();
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        interaction.get_attr("response").done = serde_json::to_value(&(true)).unwrap();
-        (view.on_error(interaction, RuntimeError("boom"), ())).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(interaction.get_attr("followup").get("sent").cloned().unwrap_or(serde_json::Value::Null)))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        let _ = match interaction {};
+        (view.on_error(match interaction {}, RuntimeError("boom"), ())).await;
+        __xlate_assert_eq(__XlatePyVal::Int(((match interaction {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
 }
 

@@ -4809,10 +4809,10 @@ impl FakeRPCClient {
         __this.calls = Vec::<serde_json::Value>::new();
         __this
     }
-    pub fn rpc<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn rpc<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `rpc` has unannotated parameter `name`")
     }
-    pub fn table<__T0>(&mut self, __arg0: __T0) {
+    pub fn table<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `table` has unannotated parameter `name`")
     }
 }

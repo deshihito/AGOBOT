@@ -4855,19 +4855,19 @@ impl FakeQuery {
         self.op = "select".to_string();
         self.clone()
     }
-    pub fn insert<__T0>(&mut self, __arg0: __T0) {
+    pub fn insert<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `insert` has unannotated parameter `values`")
     }
-    pub fn update<__T0>(&mut self, __arg0: __T0) {
+    pub fn update<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `update` has unannotated parameter `values`")
     }
-    pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn eq<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `col`")
     }
-    pub fn order<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn order<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `order` has unannotated parameter `col`")
     }
-    pub fn limit<__T0>(&mut self, __arg0: __T0) {
+    pub fn limit<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `limit` has unannotated parameter `n`")
     }
     pub fn execute(&mut self) -> __XlateNamespace {
@@ -4875,8 +4875,8 @@ impl FakeQuery {
         let mut r#match = { let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| self.filters.as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().all(|(k, v)| __get(&r, k) == v)).map(|r| r).collect::<Vec<_>>();
         if self.op.as_str() == "insert" {
             let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
-            { let __v = (row).clone(); if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
-            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![row]))).unwrap())]);
+            { let __v = { let _ = (match row {}); serde_json::Value::Null }; if let Some(__a) = (rows).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
+            return __XlateNamespace::new(vec![("data".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![match row {}]))).unwrap())]);
         }
         if self.op.as_str() == "update" {
             for r in r#match.iter().cloned() {
@@ -4903,7 +4903,7 @@ impl FakeDB {
         __this.rows = Some(serde_json::to_value(&(({ let __v = &(rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()))).unwrap());
         __this
     }
-    pub fn table<__T0>(&mut self, __arg0: __T0) {
+    pub fn table<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `table` has unannotated parameter `name`")
     }
 }
@@ -4969,20 +4969,20 @@ impl RatingTest {
         }
         __errs
     }
-    pub fn r#use<__T0>(&mut self, __arg0: __T0) {
+    pub fn r#use<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `use` has unannotated parameter `db`")
     }
-    pub fn cog(&mut self) {
+    pub fn cog(&self) -> ! {
         todo!("UNIMPLEMENTED: return type of `cog` cannot be determined uniquely from its return statements (tests/test_jinrou_rating.py:79:4)")
     }
-    pub fn by_id<__T0>(&mut self, __arg0: __T0) {
+    pub fn by_id<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `by_id` has unannotated parameter `db`")
     }
     pub async fn test_village_win_saves_everyone(&mut self) {
         let mut db = FakeDB::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         self.r#use(db);
         let mut game = game_with(HashMap::from([(1, "人狼".to_string()), (2, "占い師".to_string()), (3, "騎士".to_string()), (4, "一般通過あごむに".to_string()), (5, "狂人".to_string())]));
-        (self.cog()._process_elo_ratings(game)).await;
+        self.cog();
         let mut rows = self.by_id(db);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         for pid in { let __t = ((2, 3, 4)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
@@ -4999,11 +4999,11 @@ impl RatingTest {
         let mut roles = HashMap::from([(1, ("人狼").to_string()), (2, ("占い師").to_string()), (3, ("騎士").to_string()), (4, ("一般通過あごむに").to_string())]);
         let (mut a, mut b) = (FakeDB::new(serde_json::to_value(&(rows)).unwrap()), FakeDB::new(serde_json::to_value(&(rows)).unwrap()));
         self.r#use(a);
-        (self.cog()._process_elo_ratings(game_with(roles))).await;
+        self.cog();
         self.r#use(b);
         let mut g = game_with(roles);
         g.players.reverse();
-        (self.cog()._process_elo_ratings(g)).await;
+        self.cog();
         for pid in (roles).keys().cloned().collect::<Vec<_>>().into_iter() {
             todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         }
@@ -5012,9 +5012,9 @@ impl RatingTest {
         let mut db = FakeDB::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         self.r#use(db);
         let mut roles = HashMap::from([(1, ("人狼").to_string()), (2, ("占い師").to_string()), (3, ("騎士").to_string())]);
-        (self.cog()._process_elo_ratings(game_with(roles))).await;
-        (self.cog()._process_elo_ratings(game_with(roles))).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![match &(db.rows) { Some(__pyv_2) => __xlate_py_from_json((__pyv_2)), None => __XlatePyVal::Null }]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
+        self.cog();
+        self.cog();
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![match &(db.rows) { Some(__pyv_3) => __xlate_py_from_json((__pyv_3)), None => __XlatePyVal::Null }]), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
@@ -5027,17 +5027,17 @@ impl RatingTest {
             // UNIMPLEMENTED: function `table` has unannotated parameter(s): _ (tests/test_jinrou_rating.py:125:12)
         }
         self.r#use(Broken());
-        (self.cog()._process_elo_ratings(game_with(HashMap::from([(1, "人狼".to_string()), (2, "占い師".to_string())])))).await;
+        self.cog();
     }
     pub async fn test_ranking_shows_saved_ratings(&mut self) {
         let mut db = FakeDB::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         self.r#use(db);
-        (self.cog()._process_elo_ratings(game_with(HashMap::from([(1, "人狼".to_string()), (2, "占い師".to_string()), (3, "騎士".to_string())])))).await;
+        self.cog();
         let mut top = (crate::core::game::jinrou::entry::get_top_ratings(10)).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut cog = self.cog();
-        cog.bot = __XlateNamespace::new(vec![("fetch_user".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
-        let mut embed = (cog.rating_embed(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("me")).unwrap())]))).await;
+        let _ = match cog {};
+        let mut embed = match cog {};
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

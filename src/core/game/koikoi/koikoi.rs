@@ -1935,32 +1935,32 @@ impl KoikoiMatch {
         self.round_over = false;
         self.round_result = serde_json::Value::Null;
     }
-    pub fn opponent<__T0>(&mut self, __arg0: __T0) {
+    pub fn opponent<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `opponent` has unannotated parameter `player`")
     }
     pub fn _field_matches(&mut self, card_id: i64) -> Vec<Value> {
         let mut month = ((CARDS).get(&card_id).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", card_id))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone();
         { let __v = &((self.field).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|c| __xlate_value_compare("==", &((CARDS).get(&c).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))).clone()).get("month").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "month"))).clone(), &month)).map(|c| c).collect::<Vec<_>>()
     }
-    pub fn play_hand<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
+    pub fn play_hand<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `play_hand` has unannotated parameter `player`")
     }
-    pub fn choose_capture<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
+    pub fn choose_capture<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `choose_capture` has unannotated parameter `player`")
     }
-    pub fn _resolve_placement<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn _resolve_placement<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `_resolve_placement` has unannotated parameter `player`")
     }
-    pub fn _take<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn _take<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `_take` has unannotated parameter `player`")
     }
-    pub fn _draw_step<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
+    pub fn _draw_step<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `_draw_step` has unannotated parameter `player`")
     }
-    pub fn _after_draw<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
+    pub fn _after_draw<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `_after_draw` has unannotated parameter `player`")
     }
-    pub fn decide<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> Value {
+    pub fn decide<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> Value {
         todo!("UNIMPLEMENTED: method `decide` has unannotated parameter `player`")
     }
     pub fn _next_turn_or_finish(&mut self, event: &Value) {
@@ -1985,7 +1985,7 @@ impl KoikoiMatch {
         self.phase = "play".to_string();
         event["next"] = serde_json::to_value(&(self.current)).unwrap();
     }
-    pub fn _finish_round<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn _finish_round<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `_finish_round` has unannotated parameter `winner`")
     }
 }

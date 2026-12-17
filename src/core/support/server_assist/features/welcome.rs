@@ -4401,7 +4401,7 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut out = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)");
     let mut buf = __XlateBytesIO::new(Vec::new());
-    out.save(buf);
+    match out {};
     buf.getvalue()
 }
 
@@ -4618,7 +4618,7 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
         return false;
     }
     let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
-    if channel.is_none() {
+    if match channel {} {
         __data_logger().warning(&format!("参加・退出メッセージの送信先チャンネルが見つかりません: guild={} channel={} kind={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), __str_of(&(channel_id)), kind));
         return false;
     }
@@ -4629,7 +4629,7 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
             let mut __try_ret_38: Option<bool> = None;
             let mut __try_pend_39: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_37 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                if !(channel.permissions_for(me).send_messages) {
+                if match channel {} {
                     __data_logger().warning(&format!("参加・退出メッセージの送信権限がありません: guild={} channel={} kind={}", __str_of(&(guild.get("id").cloned().unwrap_or(serde_json::to_value(&(())).unwrap()))), __str_of(&(channel_id)), kind));
                     return Some(false);
                 }

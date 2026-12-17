@@ -2559,7 +2559,7 @@ impl _FakeCursor {
     pub fn __exit__(&mut self, _args: Vec<Value>) -> bool {
         false
     }
-    pub fn execute<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn execute<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `execute` has unannotated parameter `statement`")
     }
     pub fn fetchall(&mut self) -> Vec<Value> {

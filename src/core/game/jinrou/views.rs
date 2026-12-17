@@ -809,7 +809,7 @@ impl GlobalChannelProxy {
         __this.game = Some(game);
         __this
     }
-    pub fn __getattr__<__T0>(&mut self, __arg0: __T0) {
+    pub fn __getattr__<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `__getattr__` has unannotated parameter `name`")
     }
     // UNIMPLEMENTED: return type of `send` cannot be determined uniquely from its return statements (core/game/jinrou/views.py:408:4)

@@ -2930,11 +2930,11 @@ impl PanelMixin {
         if queue_items {
             let mut requesters = (state.get("queue_requesters") || !(vec![]).is_empty());
             // UNIMPLEMENTED: function `_queue_line` has unannotated parameter(s): i, item (core/vc/music/panel.py:277:12)
-            let mut q_desc = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>().into_iter().filter_map(|__comp_item| { let (i, item) = __comp_item.clone(); Some(_queue_line(i, item)) })).collect::<Vec<_>>().join("\n");
+            let mut q_desc = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").enumerate().map(|(__i, __x)| (__i as i64 + 0, __x.clone())).collect::<Vec<_>>();
             if ((queue_items).len() as i64) > 10 {
-                q_desc.push_str(&format!("\n…ほか {} 曲", ((queue_items).len() as i64) - 10));
+                let _ = match q_desc {};
             }
-            embed.add_field("待機中".to_string(), q_desc, false);
+            embed.add_field("待機中".to_string(), format!("{}", match q_desc {}), false);
         } else {
             embed.add_field("待機中".to_string(), "キューは空です".to_string(), false);
         }

@@ -4122,7 +4122,7 @@ impl GameHub {
         let mut view = GameHubView::new(self, false, { None }, todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported"), history_specs, 0);
         let mut panel = as_panel_v2(view);
         let mut message = todo!("UNIMPLEMENTED: method `send` has no rule");
-        track_panel_message(panel, message);
+        track_panel_message(panel, match message {});
     }
     // UNIMPLEMENTED: function `start_game` has unannotated parameter(s): interaction (core/game/hub/cog.py:804:4)
 }

@@ -7843,7 +7843,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 // project import `core.game.jinrou` resolved via crate::
 
 pub fn view_text(view: &Value) -> String {
-    (todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n")
+    todo!("UNIMPLEMENTED: method `walk_children` has no rule")
 }
 
 pub fn __data_SLUG() -> &'static __XlatePattern {
@@ -8162,7 +8162,7 @@ impl PhaseButtonTest {
         __xlate_assert_in(__XlatePyVal::Str(("？").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_35| { let _ = (__pyv_35); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         let mut night = crate::core::game::jinrou::views::NightActionView::new(game);
         night.add_help_button(crate::core::game::jinrou::jinrou_guide::PhaseHelpButton::new("night".to_string(), |_| (), { None }));
-        let mut button_labels = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule").into_iter().filter(|i| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|i| i.label).collect::<Vec<_>>();
+        let mut button_labels = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }
@@ -8237,8 +8237,8 @@ impl YandereTeamTest {
     pub fn setUp(&mut self) {
         // from unittest.mock import patch (mapped)
         let mut p = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
-        (p).start();
-        { let __cleanup_recv = (p).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        match p {};
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
     pub fn game(&mut self, roles: HashMap<i64, String>, alive: Option<HashSet<i64>>) -> crate::core::game::jinrou::game::JinrouGame {
         let mut game = crate::core::game::jinrou::game::JinrouGame::new();
@@ -8250,7 +8250,7 @@ impl YandereTeamTest {
         game.game_channel = Some(serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(5)).unwrap())]))).unwrap())]))).unwrap());
         game
     }
-    pub fn cog(&mut self) {
+    pub fn cog(&self) -> ! {
         todo!("UNIMPLEMENTED: return type of `cog` cannot be determined uniquely from its return statements (tests/test_jinrou_guide.py:201:4)")
     }
     pub fn test_yandere_is_wolf_side(&mut self) {
@@ -8264,7 +8264,7 @@ impl YandereTeamTest {
         let mut cog = self.cog();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         self.assert_victory_embed(game, "人狼が支配した。人狼陣営の勝利です。".to_string());
-        let mut winners = cog._record_wins.await_args.args[((1) as i64) as usize];
+        let mut winners = match cog {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_yandere_alone_does_not_keep_game_going(&mut self) {

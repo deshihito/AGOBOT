@@ -2658,7 +2658,7 @@ impl BettingRound {
     pub fn live(&mut self) -> Vec<Value> {
         { let __v = &((self.order).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|uid| !self.folded.contains(&uid)).map(|uid| uid).collect::<Vec<_>>()
     }
-    pub fn to_call<__T0>(&mut self, __arg0: __T0) {
+    pub fn to_call<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `to_call` has unannotated parameter `uid`")
     }
     pub fn _needs_action(&mut self, uid: &Value) -> bool {
@@ -2686,10 +2686,10 @@ impl BettingRound {
         }
         { None }
     }
-    pub fn can_raise<__T0>(&mut self, __arg0: __T0) {
+    pub fn can_raise<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `can_raise` has unannotated parameter `uid`")
     }
-    pub fn act<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn act<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `act` has unannotated parameter `uid`")
     }
 }
@@ -2820,7 +2820,7 @@ impl ChipCustodyStore {
             }
         }
     }
-    pub fn set<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn set<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `set` has unannotated parameter `channel_id`")
     }
     // UNIMPLEMENTED: return type of `entries` cannot be determined uniquely from its return statements (core/game/poker/cog.py:330:4)
@@ -2937,10 +2937,10 @@ impl Poker {
             return (false, Some("コイン機能が読み込まれていません。".to_string()));
         }
         let mut result = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-        if result == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+        if match result {} {
             return (false, Some(format!("残高が不足しています（{} AGO 必要です）。", __xlate_pyformat_i64(amount, ","))));
         }
-        if result.is_none() {
+        if match result {} {
             return (false, Some("バイインの処理に失敗しました。もう一度お試しください。".to_string()));
         }
         (self._record_history(__str_of(&user.get_attr("id")), POKER_HOUSE_ID, amount, "poker_buyin")).await;
@@ -2972,7 +2972,7 @@ impl Poker {
                     let mut __try_jump_16: u8 = 0;
                     let __try_res_17 = __xlate_catch_future((async || -> Option<()> {
                         let mut result = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                        if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
+                        if (match result {} || match result {}) {
                             __data_logger().critical(&format!("poker: 未精算チップの返金に失敗しました。手動対応が必要です user={} amount={}", uid, amount));
                             { __try_jump_16 = 2; return None; }
                         }

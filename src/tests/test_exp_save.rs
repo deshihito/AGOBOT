@@ -5466,7 +5466,7 @@ impl _FakeGuild {
         __this.stage_channels = Vec::<serde_json::Value>::new();
         __this
     }
-    pub fn get_member<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_member<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
     }
 }

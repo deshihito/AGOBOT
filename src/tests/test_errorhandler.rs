@@ -5882,45 +5882,45 @@ impl PrefixHandlerTest {
         todo!("UNIMPLEMENTED: method `add_cog` has no rule");
         self.handler = crate::core::support::errorhandler::cog::ErrorHandler::new(self.bot);
     }
-    pub fn ctx<__T0>(&mut self, __arg0: __T0) {
+    pub fn ctx<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `ctx` has unannotated parameter `command`")
     }
     pub async fn test_command_not_found_sends_nothing(&mut self) {
         let mut ctx = self.ctx(());
-        (self.handler.on_command_error(ctx, commands.CommandNotFound("Command \"w\" is not found"))).await;
-        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        (self.handler.on_command_error(match ctx {}, commands.CommandNotFound("Command \"w\" is not found"))).await;
+        match ctx {};
     }
     pub async fn test_usage_from_signature(&mut self) {
         let mut ctx = self.ctx(todo!("UNIMPLEMENTED: method `get_command` has no rule"));
-        (self.handler.on_command_error(ctx, commands.MissingRequiredArgument(fake_param("amount".to_string())))).await;
-        let mut text = { let __v = &(ctx.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
-        __xlate_assert_in(__XlatePyVal::Str(("!sample <amount>").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
+        (self.handler.on_command_error(match ctx {}, commands.MissingRequiredArgument(fake_param("amount".to_string())))).await;
+        let mut text = match ctx {};
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_usage_from_command_meta(&mut self) {
-        __xlate_assert_eq(match &(crate::core::support::errorhandler::cog::prefix_usage(__XlateNamespace::new(vec![("qualified_name".to_string(), serde_json::to_value(&("logs")).unwrap()), ("signature".to_string(), serde_json::to_value(&("x")).unwrap())]), "!".to_string())) { Some(__pyv_77) => __XlatePyVal::Str((__pyv_77).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("!logs [行数] [重要度]").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(crate::core::support::errorhandler::cog::prefix_usage(__XlateNamespace::new(vec![("qualified_name".to_string(), serde_json::to_value(&("logs")).unwrap()), ("signature".to_string(), serde_json::to_value(&("x")).unwrap())]), "!".to_string())) { Some(__pyv_78) => __XlatePyVal::Str((__pyv_78).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("!logs [行数] [重要度]").to_string()), self.__base.long_message, None);
     }
     pub async fn test_unexpected_hides_details_and_logs_traceback(&mut self) {
         let mut ctx = self.ctx(todo!("UNIMPLEMENTED: method `get_command` has no rule"));
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (error) escape into enclosing scope (tests/test_errorhandler.py:148:8)
         __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 40i64);
-        let __ut_res_78 = __xlate_catch_future(async {
-            (self.handler.on_command_error(ctx, error)).await;
+        let __ut_res_79 = __xlate_catch_future(async {
+            (self.handler.on_command_error(match ctx {}, error)).await;
         }).await;
-        let __ut_records_79 = __xlate_log_capture_end();
-        let logs = __xlate_check_logs(__ut_res_78, __ut_records_79, "cogs.errorhandler".to_string(), 40i64, false, self.__base.long_message);
-        let mut text = { let __v = &(ctx.get_attr("send").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
-        __xlate_assert_not_in(__XlatePyVal::Str(("secret-token-123").to_string()), __xlate_py_from_json(&(text)), self.__base.long_message, None);
-        let mut error_id = todo!("UNIMPLEMENTED: method `split` has no rule");
-        __xlate_assert_eq(__XlatePyVal::Int(((((error_id).len() as i64))) as i128), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
+        let __ut_records_80 = __xlate_log_capture_end();
+        let logs = __xlate_check_logs(__ut_res_79, __ut_records_80, "cogs.errorhandler".to_string(), 40i64, false, self.__base.long_message);
+        let mut text = match ctx {};
+        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        let mut error_id = match text {};
+        __xlate_assert_eq(__XlatePyVal::Int(((match error_id {})) as i128), __XlatePyVal::Int(((8)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("secret-token-123").to_string()), __xlate_py_subscript(__XlatePyVal::List((logs.output).iter().map(|__pyv_82| __XlatePyVal::Str((__pyv_82).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("Traceback").to_string()), __xlate_py_subscript(__XlatePyVal::List((logs.output).iter().map(|__pyv_85| __XlatePyVal::Str((__pyv_85).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("secret-token-123").to_string()), __xlate_py_subscript(__XlatePyVal::List((logs.output).iter().map(|__pyv_83| __XlatePyVal::Str((__pyv_83).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("Traceback").to_string()), __xlate_py_subscript(__XlatePyVal::List((logs.output).iter().map(|__pyv_86| __XlatePyVal::Str((__pyv_86).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_respects_command_and_cog_handlers(&mut self) {
         for name in { let __t = (("handled".to_string(), "own".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
             let mut ctx = self.ctx(todo!("UNIMPLEMENTED: method `get_command` has no rule"));
-            (self.handler.on_command_error(ctx, commands.CommandInvokeError(RuntimeError("x")))).await;
-            todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+            (self.handler.on_command_error(match ctx {}, commands.CommandInvokeError(RuntimeError("x")))).await;
+            match ctx {};
         }
     }
     pub async fn test_music_listener_is_gone(&mut self) {
@@ -5999,7 +5999,7 @@ impl AppHandlerTest {
         self.bot = Some(serde_json::to_value(&(make_bot())).unwrap());
         self.handler = crate::core::support::errorhandler::cog::ErrorHandler::new(self.bot);
     }
-    pub fn interaction<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn interaction<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `interaction` has unannotated parameter `command`")
     }
     pub async fn test_tree_on_error_installed_and_restored(&mut self) {
@@ -6009,22 +6009,26 @@ impl AppHandlerTest {
     }
     pub async fn test_friendly_message_ephemeral(&mut self) {
         let mut interaction = self.interaction((), false);
-        (self.handler.on_app_command_error(interaction, app_commands.MissingPermissions(vec!["manage_guild".to_string()]))).await;
-        let (mut args, mut kwargs) = { let __seq = &(interaction.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null)); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
-        __xlate_assert_in(__XlatePyVal::Str(("サーバー管理").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
+        (self.handler.on_app_command_error(match interaction {}, app_commands.MissingPermissions(vec!["manage_guild".to_string()]))).await;
+        let __never_87 = match interaction {};
+        let mut args = match __never_87 {};
+        let mut kwargs = match __never_87 {};
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_followup_when_already_responded(&mut self) {
         let mut interaction = self.interaction((), true);
         __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 40i64);
-        let __ut_res_86 = __xlate_catch_future(async {
-            (self.handler.on_app_command_error(interaction, app_commands.CommandInvokeError(__XlateMock::new("MagicMock"), RuntimeError("boom")))).await;
+        let __ut_res_88 = __xlate_catch_future(async {
+            (self.handler.on_app_command_error(match interaction {}, app_commands.CommandInvokeError(__XlateMock::new("MagicMock"), RuntimeError("boom")))).await;
         }).await;
-        let __ut_records_87 = __xlate_log_capture_end();
-        let _ = __xlate_check_logs(__ut_res_86, __ut_records_87, "cogs.errorhandler".to_string(), 40i64, false, self.__base.long_message);
-        let (mut args, mut kwargs) = { let __seq = &(interaction.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null)); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
-        __xlate_assert_in(__XlatePyVal::Str(("エラーID").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("boom").to_string()), __xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        let __ut_records_89 = __xlate_log_capture_end();
+        let _ = __xlate_check_logs(__ut_res_88, __ut_records_89, "cogs.errorhandler".to_string(), 40i64, false, self.__base.long_message);
+        let __never_90 = match interaction {};
+        let mut args = match __never_90 {};
+        let mut kwargs = match __never_90 {};
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_unknown_interaction_warns_and_sends_nothing(&mut self) {
         #[derive(Clone, Debug, serde::Serialize)]
@@ -6039,15 +6043,15 @@ impl AppHandlerTest {
         let mut error = app_commands.CommandInvokeError(__XlateMock::new("MagicMock"), original);
         let mut interaction = self.interaction((), false);
         __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 30i64);
-        let __ut_res_88 = __xlate_catch_future(async {
-            (self.handler.on_app_command_error(interaction, error)).await;
+        let __ut_res_91 = __xlate_catch_future(async {
+            (self.handler.on_app_command_error(match interaction {}, error)).await;
         }).await;
-        let __ut_records_89 = __xlate_log_capture_end();
-        let logs = __xlate_check_logs(__ut_res_88, __ut_records_89, "cogs.errorhandler".to_string(), 30i64, false, self.__base.long_message);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("応答期限切れ"))).collect::<Vec<_>>()).iter().map(|__pyv_92| __XlatePyVal::Bool(*(__pyv_92))).collect())]), self.__base.long_message, None);
-        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("Traceback"))).collect::<Vec<_>>()).iter().map(|__pyv_95| __XlatePyVal::Bool(*(__pyv_95))).collect())]), self.__base.long_message, None);
-        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
-        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        let __ut_records_92 = __xlate_log_capture_end();
+        let logs = __xlate_check_logs(__ut_res_91, __ut_records_92, "cogs.errorhandler".to_string(), 30i64, false, self.__base.long_message);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("応答期限切れ"))).collect::<Vec<_>>()).iter().map(|__pyv_95| __XlatePyVal::Bool(*(__pyv_95))).collect())]), self.__base.long_message, None);
+        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((logs.output.iter().cloned().map(|line| line.contains("Traceback"))).collect::<Vec<_>>()).iter().map(|__pyv_98| __XlatePyVal::Bool(*(__pyv_98))).collect())]), self.__base.long_message, None);
+        match interaction {};
+        match interaction {};
     }
     pub async fn test_respects_command_and_cog_handlers(&mut self) {
         // UNIMPLEMENTED: decorator `@app_commands.command(name="x", description="x")` is unsupported by default (tests/test_errorhandler.py:228:8)
@@ -6055,16 +6059,16 @@ impl AppHandlerTest {
         // UNIMPLEMENTED: decorator `@x.error` is unsupported by default (tests/test_errorhandler.py:232:8)
         // UNIMPLEMENTED: function `x_error` has unannotated parameter(s): interaction, error (tests/test_errorhandler.py:232:8)
         let mut interaction = self.interaction(x, false);
-        (self.handler.on_app_command_error(interaction, app_commands.CheckFailure())).await;
-        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        (self.handler.on_app_command_error(match interaction {}, app_commands.CheckFailure())).await;
+        match interaction {};
         let mut bound = __XlateNamespace::new(vec![("on_error".to_string(), serde_json::to_value(&(())).unwrap()), ("parent".to_string(), serde_json::to_value(&(())).unwrap()), ("binding".to_string(), serde_json::to_value(&(OwnHandlerCog::new())).unwrap())]);
-        interaction = self.interaction(bound, false);
-        (self.handler.on_app_command_error(interaction, app_commands.CheckFailure())).await;
-        todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
+        let _ = self.interaction(bound, false);
+        (self.handler.on_app_command_error(match interaction {}, app_commands.CheckFailure())).await;
+        match interaction {};
         let mut plain = __XlateNamespace::new(vec![("on_error".to_string(), serde_json::to_value(&(())).unwrap()), ("parent".to_string(), serde_json::to_value(&(())).unwrap()), ("binding".to_string(), serde_json::to_value(&(Sample::new())).unwrap())]);
-        interaction = self.interaction(plain, false);
-        (self.handler.on_app_command_error(interaction, app_commands.CheckFailure())).await;
-        todo!("UNIMPLEMENTED: method `assert_awaited` has no rule");
+        let _ = self.interaction(plain, false);
+        (self.handler.on_app_command_error(match interaction {}, app_commands.CheckFailure())).await;
+        match interaction {};
     }
 }
 

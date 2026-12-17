@@ -3962,8 +3962,8 @@ impl PlaceView {
         }
         let mut card_select = todo!("UNIMPLEMENTED: discord.ui.Select keyword 'options' type is not provable");
         // UNIMPLEMENTED: function `on_card` has unannotated parameter(s): inter (core/game/yotsuba/cog.py:76:8)
-        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/yotsuba/cog.py:80:8)
-        __this.clone().add_item(card_select.clone().into_item());
+        let _ = match card_select {};
+        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
         let mut rot_select = { let __ui_7 = Some("向き（回転）".to_string()); let __ui_8 = (0..4).collect::<Vec<i64>>().iter().map(|r| __XlateSelectOption::new({ let __tup = ROTATION_LABELS; match ((*r) as i64) { 0 => __tup.0.clone(), 1 => __tup.1.clone(), 2 => __tup.2.clone(), 3 => __tup.3.clone(), -4 => __tup.0.clone(), -3 => __tup.1.clone(), -2 => __tup.2.clone(), -1 => __tup.3.clone(), _ => __xlate_raise("IndexError", "tuple index out of range".to_string()) } }.to_string(), format!("{}", (*r)), None, None, false)).collect::<Vec<_>>(); __XlateSelect::new(3i64, None, __ui_7, 1i64, 1i64, false, true, __ui_8, Vec::new(), Vec::new(), None, None) };
         // UNIMPLEMENTED: function `on_rot` has unannotated parameter(s): inter (core/game/yotsuba/cog.py:86:8)
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/yotsuba/cog.py:90:8)

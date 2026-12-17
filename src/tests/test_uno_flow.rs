@@ -5270,9 +5270,9 @@ impl UnoFlowTest {
     }
     pub async fn select(&mut self, game: crate::core::game::uno::cog::UnoGame, member: crate::tests::game_fakes::FakeMember, value: String) -> crate::tests::game_fakes::FakeInteraction {
         let mut view = game.active_view;
-        let mut select = todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().filter(|s| (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && s.options.into_iter().any(|o| o.value == value))).map(|s| s).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut select = todo!("UNIMPLEMENTED: method `walk_children` has no rule").next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut inter = FakeInteraction::new(member, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        (choose(select, value, inter)).await;
+        (choose(match select {}, value, inter)).await;
         inter
     }
     pub fn current(&mut self, game: crate::core::game::uno::cog::UnoGame) -> Value {
@@ -5389,7 +5389,7 @@ impl UnoFlowTest {
     pub async fn test_duplicate_cards_are_merged(&mut self) {
         let mut game = self.new_game(vec![{ let __seq = (vec!["赤の1".to_string()]); let __n = ((30)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() }, vec!["赤の3".to_string()], vec!["青の1".to_string()]], "赤の5".to_string());
         (self.cog.send_game_panel(self.channel, game, "".to_string())).await;
-        let mut selects = todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
+        let mut selects = todo!("UNIMPLEMENTED: method `walk_children` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         (self.select(game, __xlate_index(&(self.players), 0 as i64), "赤の1".to_string())).await;
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(game.hands)), __XlatePyVal::Int(((1)) as i128))]), __XlatePyVal::Int(((29)) as i128), self.__base.long_message, None);

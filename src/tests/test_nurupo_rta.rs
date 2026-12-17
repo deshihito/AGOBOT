@@ -6856,16 +6856,16 @@ impl FakeStore {
     pub async fn ensure_loaded(&mut self) {
         let _ = ();
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn get<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")
     }
-    pub fn all_sections<__T0>(&mut self, __arg0: __T0) {
+    pub fn all_sections<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `all_sections` has unannotated parameter `section`")
     }
-    pub async fn update<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn update<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `update` has unannotated parameter `guild_id`")
     }
-    pub fn section<__T0>(&mut self, __arg0: __T0) {
+    pub fn section<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `section` has unannotated parameter `guild_id`")
     }
 }
@@ -7147,21 +7147,21 @@ impl OnMessageTest {
         self.store = Some(serde_json::to_value(&(use_store(self, FakeStore::new(serde_json::Value::Null)))).unwrap());
         self.channel = Some(serde_json::to_value(&(make_channel(10))).unwrap());
         let mut patcher = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
-        (patcher).start();
-        { let __cleanup_recv = (patcher).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        match patcher {};
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.cog = NurupoRta::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn say<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn say<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `say` has unannotated parameter `user_id`")
     }
-    pub fn records(&mut self) {
+    pub fn records(&self) -> ! {
         todo!("UNIMPLEMENTED: return type of `records` cannot be determined uniquely from its return statements (tests/test_nurupo_rta.py:232:4)")
     }
     pub async fn test_record_and_announce(&mut self) {
         (self.say(2, "ぬるぽ", 0, HashMap::new())).await;
         (self.say(3, "ｶﾞｯ", 1.5, HashMap::new())).await;
         let mut records = self.records();
-        __xlate_assert_eq(__XlatePyVal::Int(((((records).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((match records {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7181,7 +7181,7 @@ impl OnMessageTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
         (self.say(3, "ガッ", 2, HashMap::new())).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((((self.records()).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((self.records())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_expired_nurupo_does_not_record(&mut self) {
@@ -7194,7 +7194,7 @@ impl OnMessageTest {
         (self.say(3, "ガガガガガガ", 1, HashMap::new())).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         (self.say(3, "ガッ", 2, HashMap::new())).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((((self.records()).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((self.records())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_fifo_through_messages(&mut self) {
         (self.say(2, "ぬるぽ", 0, HashMap::new())).await;
@@ -7224,7 +7224,7 @@ impl OnMessageTest {
         (self.say(3, "ガッ", 21, HashMap::from([("channel".to_string(), serde_json::to_value(&(ch_c)).unwrap())]))).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         (self.say(3, "ガッ", 12, HashMap::from([("channel".to_string(), serde_json::to_value(&(ch_b)).unwrap())]))).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((((self.records()).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((self.records())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_dm_ignored(&mut self) {
@@ -7416,7 +7416,7 @@ impl BoardViewTest {
         let mut embed = __XlateEmbed::new(Some("ボード".to_string()), Some("x".to_string()), None, Some(16777215), None);
         let mut cog = __XlateNamespace::new(vec![("build_board".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Tuple(vec![{ let __pyo_45 = &((embed)); __XlatePyVal::Object(format!("{:?}", __pyo_45), "Embed".to_string(), vec![("title".to_string(), match (&__pyo_45.title) { Some(__pyv_46) => __XlatePyVal::Str((__pyv_46).to_string()), None => __XlatePyVal::Null }), ("description".to_string(), match (&__pyo_45.description) { Some(__pyv_47) => __XlatePyVal::Str((__pyv_47).to_string()), None => __XlatePyVal::Null }), ("url".to_string(), match (&__pyo_45.url) { Some(__pyv_48) => __XlatePyVal::Str((__pyv_48).to_string()), None => __XlatePyVal::Null }), ("timestamp".to_string(), match (&__pyo_45.timestamp) { Some(__pyv_49) => __XlatePyVal::Str((__pyv_49).to_string()), None => __XlatePyVal::Null }), ("color".to_string(), match __pyo_45.color { Some(__c) => __XlatePyVal::Object(format!("#{:06x}", __c), "Colour".to_string(), vec![("value".to_string(), __XlatePyVal::Int(__c as i128))], vec!["Colour".to_string(), "Color".to_string()]), None => __XlatePyVal::Null }), ("colour".to_string(), match __pyo_45.color { Some(__c) => __XlatePyVal::Object(format!("#{:06x}", __c), "Colour".to_string(), vec![("value".to_string(), __XlatePyVal::Int(__c as i128))], vec!["Colour".to_string(), "Color".to_string()]), None => __XlatePyVal::Null }), ("type".to_string(), __XlatePyVal::Str("rich".to_string())), ("footer".to_string(), __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("text".to_string(), match &__pyo_45.footer { Some(__m) => __xlate_py_from_json(__m.get("text").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null }), ("icon_url".to_string(), match &__pyo_45.footer { Some(__m) => __xlate_py_from_json(__m.get("icon_url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null })], vec!["EmbedProxy".to_string()])), ("author".to_string(), __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("name".to_string(), match &__pyo_45.author { Some(__m) => __xlate_py_from_json(__m.get("name").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null }), ("url".to_string(), match &__pyo_45.author { Some(__m) => __xlate_py_from_json(__m.get("url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null }), ("icon_url".to_string(), match &__pyo_45.author { Some(__m) => __xlate_py_from_json(__m.get("icon_url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null })], vec!["EmbedProxy".to_string()])), ("image".to_string(), __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("url".to_string(), match &__pyo_45.image { Some(__m) => __xlate_py_from_json(__m.get("url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null })], vec!["EmbedProxy".to_string()])), ("thumbnail".to_string(), __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("url".to_string(), match &__pyo_45.thumbnail { Some(__m) => __xlate_py_from_json(__m.get("url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null })], vec!["EmbedProxy".to_string()])), ("fields".to_string(), __XlatePyVal::List(__pyo_45.fields.iter().map(|__f| __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("name".to_string(), __xlate_py_from_json(__f.get("name").unwrap_or(&serde_json::Value::Null))), ("value".to_string(), __xlate_py_from_json(__f.get("value").unwrap_or(&serde_json::Value::Null))), ("inline".to_string(), __xlate_py_from_json(__f.get("inline").unwrap_or(&serde_json::Value::Bool(true))))], vec!["EmbedProxy".to_string()])).collect())), ("__xlate_dict".to_string(), __xlate_py_from_json(&__pyo_45.to_dict()))], vec!["Embed".to_string()]) }, __XlatePyVal::Null])); __mock })).unwrap())]);
         let mut view = todo!("UNIMPLEMENTED: keyword arguments are not supported");
-        (view, cog)
+        (match view {}, cog)
     }
     pub fn test_buttons_match_sokunuke_board_layout(&mut self) {
         let (mut view, mut _cog) = self.make_view(HashMap::new());
@@ -7541,7 +7541,7 @@ impl NurupoBoardDispatchTest {
         let mut embed = __XlateEmbed::new(Some("ぬるぽRTAランキング（このサーバー）".to_string()), None, None, Some(16777215), None);
         let mut nurupo = __XlateNamespace::new(vec![("build_board".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Tuple(vec![{ let __pyo_85 = &((embed)); __XlatePyVal::Object(format!("{:?}", __pyo_85), "Embed".to_string(), vec![("title".to_string(), match (&__pyo_85.title) { Some(__pyv_86) => __XlatePyVal::Str((__pyv_86).to_string()), None => __XlatePyVal::Null }), ("description".to_string(), match (&__pyo_85.description) { Some(__pyv_87) => __XlatePyVal::Str((__pyv_87).to_string()), None => __XlatePyVal::Null }), ("url".to_string(), match (&__pyo_85.url) { Some(__pyv_88) => __XlatePyVal::Str((__pyv_88).to_string()), None => __XlatePyVal::Null }), ("timestamp".to_string(), match (&__pyo_85.timestamp) { Some(__pyv_89) => __XlatePyVal::Str((__pyv_89).to_string()), None => __XlatePyVal::Null }), ("color".to_string(), match __pyo_85.color { Some(__c) => __XlatePyVal::Object(format!("#{:06x}", __c), "Colour".to_string(), vec![("value".to_string(), __XlatePyVal::Int(__c as i128))], vec!["Colour".to_string(), "Color".to_string()]), None => __XlatePyVal::Null }), ("colour".to_string(), match __pyo_85.color { Some(__c) => __XlatePyVal::Object(format!("#{:06x}", __c), "Colour".to_string(), vec![("value".to_string(), __XlatePyVal::Int(__c as i128))], vec!["Colour".to_string(), "Color".to_string()]), None => __XlatePyVal::Null }), ("type".to_string(), __XlatePyVal::Str("rich".to_string())), ("footer".to_string(), __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("text".to_string(), match &__pyo_85.footer { Some(__m) => __xlate_py_from_json(__m.get("text").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null }), ("icon_url".to_string(), match &__pyo_85.footer { Some(__m) => __xlate_py_from_json(__m.get("icon_url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null })], vec!["EmbedProxy".to_string()])), ("author".to_string(), __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("name".to_string(), match &__pyo_85.author { Some(__m) => __xlate_py_from_json(__m.get("name").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null }), ("url".to_string(), match &__pyo_85.author { Some(__m) => __xlate_py_from_json(__m.get("url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null }), ("icon_url".to_string(), match &__pyo_85.author { Some(__m) => __xlate_py_from_json(__m.get("icon_url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null })], vec!["EmbedProxy".to_string()])), ("image".to_string(), __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("url".to_string(), match &__pyo_85.image { Some(__m) => __xlate_py_from_json(__m.get("url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null })], vec!["EmbedProxy".to_string()])), ("thumbnail".to_string(), __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("url".to_string(), match &__pyo_85.thumbnail { Some(__m) => __xlate_py_from_json(__m.get("url").unwrap_or(&serde_json::Value::Null)), None => __XlatePyVal::Null })], vec!["EmbedProxy".to_string()])), ("fields".to_string(), __XlatePyVal::List(__pyo_85.fields.iter().map(|__f| __XlatePyVal::Object("EmbedProxy()".to_string(), "EmbedProxy".to_string(), vec![("name".to_string(), __xlate_py_from_json(__f.get("name").unwrap_or(&serde_json::Value::Null))), ("value".to_string(), __xlate_py_from_json(__f.get("value").unwrap_or(&serde_json::Value::Null))), ("inline".to_string(), __xlate_py_from_json(__f.get("inline").unwrap_or(&serde_json::Value::Bool(true))))], vec!["EmbedProxy".to_string()])).collect())), ("__xlate_dict".to_string(), __xlate_py_from_json(&__pyo_85.to_dict()))], vec!["Embed".to_string()]) }, __XlatePyVal::Null])); __mock })).unwrap())]);
         let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        let _ = match cog {};
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("自分")).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_nurupo_rta.py:488:8)
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");

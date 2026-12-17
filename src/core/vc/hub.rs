@@ -1219,10 +1219,10 @@ impl VoiceHub {
         let mut panel = as_panel_v2(view);
         if deferred {
             let mut message = todo!("UNIMPLEMENTED: method `send` has no rule");
-            track_panel_message(panel, message);
+            track_panel_message(panel, match message {});
         } else if todo!("UNIMPLEMENTED: discord transport attribute .channel is unsupported") {
             let mut message = todo!("UNIMPLEMENTED: method `send` has no rule");
-            track_panel_message(panel, message);
+            track_panel_message(panel, match message {});
         }
     }
     // UNIMPLEMENTED: function `_trigger_denied_reason` has unannotated parameter(s): interaction (core/vc/hub.py:293:4)

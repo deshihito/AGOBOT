@@ -4802,7 +4802,7 @@ impl FakeSettingsStore {
     pub async fn ensure_loaded(&mut self) {
         let _ = ();
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn get<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")
     }
 }
@@ -4838,10 +4838,10 @@ impl FakeGuild {
         __this.channel = FakeVoiceChannel::new();
         __this
     }
-    pub fn get_role<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_role<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }

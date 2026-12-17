@@ -3117,7 +3117,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
     let mut dark_bg = _miq_lum(bg) < 128.0;
     if (color_text && !(frames).is_empty()) {
         let mut avg = todo!("UNIMPLEMENTED: method `getpixel` has no rule");
-        fg = _miq_contrast(avg, dark_bg);
+        fg = _miq_contrast(match avg {}, dark_bg);
     }
     let mut sub = _miq_mix(fg, bg, 0.42);
     let mut layer = __XlateImage::new("RGBA", (W), (H), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
@@ -3188,7 +3188,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
         if __xlate_value_compare("in", &frame.get("mode").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(("RGBA".to_string(), "LA".to_string(), "P".to_string()))).unwrap()) {
             let mut rgba = todo!("UNIMPLEMENTED: method `convert` has no rule");
             let mut av = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
-            todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (argument shape not proven)");
+            match av {};
         } else {
             let mut av = todo!("UNIMPLEMENTED: method `convert` has no rule");
         }
@@ -3216,7 +3216,7 @@ pub fn render_miq_png(avatar_bytes: Option<Vec<u8>>, text: String, name: String,
     let mut frame = src.convert("RGBA");
     let mut img = todo!("UNIMPLEMENTED: keyword arguments are not supported");
     let mut buf = __XlateBytesIO::new(Vec::new());
-    todo!("UNIMPLEMENTED: method `save` has no rule");
+    match img {};
     buf.getvalue()
 }
 
@@ -3231,11 +3231,11 @@ pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
 
 pub fn _miq_is_image_attachment(att: &Value) -> bool {
     let mut ct = todo!("UNIMPLEMENTED: method `lower` has no rule");
-    if ct.startswith("image/") {
+    if match ct {} {
         return true;
     }
     let mut fname = todo!("UNIMPLEMENTED: method `lower` has no rule");
-    fname.endswith((".png".to_string(), ".jpg".to_string(), ".jpeg".to_string(), ".gif".to_string(), ".webp".to_string(), ".bmp".to_string()))
+    match fname {}
 }
 
 // UNIMPLEMENTED: function `_miq_line_message_has_media` has unannotated parameter(s): message (core/general/miq/miq.py:955:0)

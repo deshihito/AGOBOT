@@ -1598,7 +1598,7 @@ pub async fn prime(cog: &Value) {
 
 pub fn start_tasks(cog: &Value) {
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-    { let __v = serde_json::to_value(&(task)).unwrap(); if let Some(__a) = (cog.get("_feature_tasks").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
+    { let __v = { let _ = (match task {}); serde_json::Value::Null }; if let Some(__a) = (cog.get("_feature_tasks").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap())).as_array_mut() { __a.push(__v); } else { __xlate_raise("AttributeError", "'Value' object has no attribute 'append'".to_string()); } };
 }
 
 pub async fn on_invite_create(cog: &Value, invite: &Value) {
@@ -1663,7 +1663,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         { let __ga0 = (guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let mut __g = __global__primed().lock().unwrap(); { __g.insert(__ga0); } };
     }
     let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
-    if channel.is_none() {
+    if match channel {} {
         return;
     }
     {
@@ -1671,7 +1671,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         let mut __try_ret_2: Option<()> = None;
         let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
-            (channel.send()).await;
+            match channel {};
             None
         })()).await;
         match __try_res_1 {

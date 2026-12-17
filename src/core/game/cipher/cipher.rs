@@ -2050,7 +2050,7 @@ impl CipherGame {
             self._finish_by_score();
             return false;
         }
-        self.codes = Some(serde_json::to_value(&(({ let __t = ((0, 1)); vec![__t.0.clone(), __t.1.clone()].into_iter() }.map(|t| (t, todo!("UNIMPLEMENTED: method `sample` has no rule").into_iter().collect::<Vec<_>>())).collect::<std::collections::HashMap<_, _>>()))).unwrap());
+        self.codes = Some(serde_json::to_value(&(({ let __t = ((0, 1)); vec![__t.0.clone(), __t.1.clone()].into_iter() }.map(|t| (t, todo!("UNIMPLEMENTED: method `sample` has no rule").collect::<Vec<_>>())).collect::<std::collections::HashMap<_, _>>()))).unwrap());
         self.hints = HashMap::new();
         self.intercepts = serde_json::Value::Object(vec![].into_iter().collect());
         self.decodes = serde_json::Value::Object(vec![].into_iter().collect());
@@ -2077,7 +2077,7 @@ impl CipherGame {
     pub fn all_hints_in(&mut self) -> bool {
         ((self.hints).len() as i64) == 2
     }
-    pub fn submit_intercept<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> bool {
+    pub fn submit_intercept<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> bool {
         todo!("UNIMPLEMENTED: method `submit_intercept` has unannotated parameter `code`")
     }
     pub fn submit_decode(&mut self, team: i64, user_id: i64, mut code: Option<Value>) -> bool {

@@ -1635,7 +1635,7 @@ pub async fn refresh_partner_ads(force: bool) -> Vec<Creative> {
         let __try_res_0 = __xlate_catch_future((async || -> Option<Vec<Creative>> {
             let mut records = todo!("UNIMPLEMENTED: method `load_all` has no rule");
             let mut registry = todo!("UNIMPLEMENTED: method `load_all` has no rule");
-            creatives = partner_creatives_from_records(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { records } else { serde_json::Value::Object(vec![].into_iter().collect()) }, if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { registry.keys().into_iter().collect::<std::collections::HashSet<_>>() } else { std::collections::HashSet::new() });
+            creatives = partner_creatives_from_records(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { match records {} } else { &(serde_json::Value::Object(vec![].into_iter().collect())) }, if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { match registry {}.collect::<std::collections::HashSet<_>>() } else { std::collections::HashSet::new() });
             None
         })()).await;
         match __try_res_0 {

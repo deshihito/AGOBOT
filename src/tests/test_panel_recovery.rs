@@ -6881,7 +6881,7 @@ impl FakeBot {
         __this._cogs = Some(({ let __v = (cogs).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Object(vec![].into_iter().collect()) } }));
         __this
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
     }
 }
@@ -6973,7 +6973,7 @@ impl FallbackTest {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_recovery.py:208:8)
         interaction.get_attr("response").get("calls").cloned().unwrap_or(serde_json::Value::Null).clone()
     }
-    pub fn reopened_panel<__T0>(&mut self, __arg0: __T0) {
+    pub fn reopened_panel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `reopened_panel` cannot be determined uniquely from its return statements (tests/test_panel_recovery.py:212:4)")
     }
     pub async fn test_dead_panels_reopen(&mut self) {
@@ -7209,7 +7209,7 @@ impl RecoveryLivenessFlowTest {
         let mut started = __xlate_monotonic();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_panel_recovery.py:409:8)
         let mut elapsed = __xlate_monotonic() - started;
-        (flip).await;
+        match flip {};
         __xlate_assert_eq(__xlate_py_from_json(&(interaction.get_attr("response").get("calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_cmp(__XlatePyVal::Float((elapsed)), __XlatePyVal::Int(((2)) as i128), "less", self.__base.long_message, None);
     }

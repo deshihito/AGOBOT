@@ -5299,7 +5299,7 @@ impl FakeWebhook {
         __this.deleted = false;
         __this
     }
-    pub async fn delete<__T0>(&mut self, __arg0: __T0) {
+    pub async fn delete<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `reason`")
     }
 }

@@ -6643,7 +6643,7 @@ impl ShiritoriFlowTest {
         self.members = { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|i| FakeMember::new(serde_json::to_value(&(i)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null })).collect::<Vec<_>>();
         self.cog = crate::core::game::shiritori::cog::OdaiShiritori::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+    pub async fn start<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_shiritori_flow.py:81:4)")
     }
     pub async fn test_not_enough_players_cleans_state(&mut self) {

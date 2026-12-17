@@ -2535,7 +2535,9 @@ pub fn render_tiles(rows: Vec<Vec<(String, (i64, i64, i64))>>, tile: i64, title:
             todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
             if !(label).is_empty() {
                 let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-                let (mut tw, mut th) = (bbox[((2) as i64) as usize] - bbox[((0) as i64) as usize], bbox[((3) as i64) as usize] - bbox[((1) as i64) as usize]);
+                let __never_1 = (match bbox {}, match bbox {});
+                let mut tw = match __never_1 {};
+                let mut th = match __never_1 {};
                 todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             }
             x += tile + GAP;
@@ -2551,7 +2553,7 @@ pub fn render_gauge(center: Option<i64>, guess: Option<i64>, scale: i64, left: S
     let mut cell = 52;
     let mut width = PAD * 2 + (scale + 1) * cell;
     let mut height = 150;
-    let mut img = __XlateImage::new("RGB", (width), (height), { let __pilcol_1 = BG; __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2]) });
+    let mut img = __XlateImage::new("RGB", (width), (height), { let __pilcol_2 = BG; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut font = _font(18);
     let (mut y0, mut y1) = (44, 96);
@@ -2653,7 +2655,7 @@ pub fn render_wirecut_board(players: Vec<Value>, remaining: i64, fuse_left: i64,
     let mut title_h = 38;
     let mut width = PAD * 2 + max_tiles * tile + std::cmp::max(0, max_tiles - 1) * GAP;
     let mut height = PAD + title_h + ((players).len() as i64) * (label_h + tile) + std::cmp::max(0, ((players).len() as i64) - 1) * row_gap + PAD;
-    let mut img = __XlateImage::new("RGB", (std::cmp::max(width, 200)), (std::cmp::max(height, 120)), { let __pilcol_2 = BG; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2]) });
+    let mut img = __XlateImage::new("RGB", (std::cmp::max(width, 200)), (std::cmp::max(height, 120)), { let __pilcol_3 = BG; __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut title_font = _font(21);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2783,7 +2785,7 @@ pub fn render_card_pile(count: i64, label: Option<String>, card_w: i64) -> Vec<u
     let mut fan = 14;
     let mut width = w + fan * 2 + 190 + PAD * 2;
     let mut height = h + fan + PAD * 2;
-    let mut img = __XlateImage::new("RGB", (width), (std::cmp::max(height, 120)), { let __pilcol_3 = BG; __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2]) });
+    let mut img = __XlateImage::new("RGB", (width), (std::cmp::max(height, 120)), { let __pilcol_4 = BG; __XlatePilColor::Tuple(vec![__pilcol_4.0, __pilcol_4.1, __pilcol_4.2]) });
     for i in 0..3 {
         _paint_card(img, PAD + i * fan, PAD + (2 - i) * __floordiv(fan, 2), w, h, ());
     }
@@ -2874,7 +2876,7 @@ pub fn render_hanafuda(card_id: Option<i64>, card_w: i64) -> Vec<u8> {
         __xlate_raise("ValueError", format!("{}", format!("不正な花札 id: {}", format!("{:?}", card_id.unwrap()))));
     }
     let (mut w, mut h) = hanafuda_size(card_w);
-    let mut img = __XlateImage::new("RGB", (w + PAD * 2), (h + PAD * 2), { let __pilcol_4 = BG; __XlatePilColor::Tuple(vec![__pilcol_4.0, __pilcol_4.1, __pilcol_4.2]) });
+    let mut img = __XlateImage::new("RGB", (w + PAD * 2), (h + PAD * 2), { let __pilcol_5 = BG; __XlatePilColor::Tuple(vec![__pilcol_5.0, __pilcol_5.1, __pilcol_5.2]) });
     _paint_hanafuda(img, PAD, PAD, w, h, card_id);
     let mut buf = __XlateBytesIO::new(Vec::new());
     { let __pil_png = (img).png_bytes(); (buf).write(&__pil_png); };
@@ -2890,15 +2892,15 @@ pub fn render_hanafuda_rows(rows: Vec<Value>, title: Option<String>, card_w: i64
     let mut per_row = std::cmp::max(1, __floordiv(max_width - PAD * 2 + GAP, w + GAP));
     let mut chunks = vec![];
     let mut height = PAD + title_h + PAD;
-    for __row_5 in rows.iter().cloned() {
-        let (label, cards) = (__row_5.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_5.get(1).cloned().unwrap_or(serde_json::Value::Null));
+    for __row_6 in rows.iter().cloned() {
+        let (label, cards) = (__row_6.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_6.get(1).cloned().unwrap_or(serde_json::Value::Null));
         cards = serde_json::to_value(&({ let __v = &(cards); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>())).unwrap();
         let mut n_chunks = std::cmp::max(1, -(__floordiv(-__len(&cards), per_row)));
         chunks.push((label, cards, n_chunks));
         height += label_h + n_chunks * h + (n_chunks - 1) * GAP + GAP;
     }
     height -= GAP;
-    let mut img = __XlateImage::new("RGB", (std::cmp::max(max_width, 200)), (std::cmp::max(height, 100)), { let __pilcol_6 = BG; __XlatePilColor::Tuple(vec![__pilcol_6.0, __pilcol_6.1, __pilcol_6.2]) });
+    let mut img = __XlateImage::new("RGB", (std::cmp::max(max_width, 200)), (std::cmp::max(height, 100)), { let __pilcol_7 = BG; __XlatePilColor::Tuple(vec![__pilcol_7.0, __pilcol_7.1, __pilcol_7.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2910,8 +2912,10 @@ pub fn render_hanafuda_rows(rows: Vec<Value>, title: Option<String>, card_w: i64
         y += label_h;
         for ci in 0..n_chunks {
             let mut x = PAD;
-            for cid in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
-                _paint_hanafuda(img, x, y, w, h, cid);
+            {
+                let __never_8 = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+                let mut cid = match __never_8 {};
+                _paint_hanafuda(img, x, y, w, h, match cid {});
                 x += w + GAP;
             }
             y += h + GAP;
@@ -2948,7 +2952,7 @@ pub fn render_bingo_board(drawn: &Value, cell: i64) -> Vec<u8> {
     let mut header_h = 34;
     let mut width = PAD * 2 + 5 * cell + 4 * GAP;
     let mut height = PAD * 2 + header_h + 15 * cell + 14 * GAP;
-    let mut img = __XlateImage::new("RGB", (width), (height), { let __pilcol_7 = BG; __XlatePilColor::Tuple(vec![__pilcol_7.0, __pilcol_7.1, __pilcol_7.2]) });
+    let mut img = __XlateImage::new("RGB", (width), (height), { let __pilcol_9 = BG; __XlatePilColor::Tuple(vec![__pilcol_9.0, __pilcol_9.1, __pilcol_9.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut head_font = _font(24);
     let mut num_font = _font(21);
@@ -2996,7 +3000,7 @@ pub fn render_mendou_rows(mut rows: Vec<Value>, title: Option<String>, max_width
     let mut per_row = std::cmp::max(1, __floordiv(max_width - PAD * 2 + GAP, MENDOU_TILE_W + GAP));
     let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) { 34 } else { 0 };
     let mut height = _mendou_tiles_height(rows, per_row) + title_h;
-    let mut img = __XlateImage::new("RGB", (max_width), (std::cmp::max(height, 80)), { let __pilcol_8 = BG; __XlatePilColor::Tuple(vec![__pilcol_8.0, __pilcol_8.1, __pilcol_8.2]) });
+    let mut img = __XlateImage::new("RGB", (max_width), (std::cmp::max(height, 80)), { let __pilcol_10 = BG; __XlatePilColor::Tuple(vec![__pilcol_10.0, __pilcol_10.1, __pilcol_10.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut y = PAD;
     if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -3005,14 +3009,14 @@ pub fn render_mendou_rows(mut rows: Vec<Value>, title: Option<String>, max_width
     }
     let mut label_font = _font(19);
     let mut tile_font = _font(20);
-    for __row_9 in rows.iter().cloned() {
-        let (label, kinds) = (__row_9.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_9.get(1).cloned().unwrap_or(serde_json::Value::Null));
+    for __row_11 in rows.iter().cloned() {
+        let (label, kinds) = (__row_11.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_11.get(1).cloned().unwrap_or(serde_json::Value::Null));
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         y += 26;
         let mut x = PAD;
         let mut col = 0;
-        for __row_10 in { let __v = &(kinds); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
-            let (kind, count) = (__row_10.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_10.get(1).cloned().unwrap_or(serde_json::Value::Null));
+        for __row_12 in { let __v = &(kinds); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            let (kind, count) = (__row_12.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_12.get(1).cloned().unwrap_or(serde_json::Value::Null));
             for _ in 0..count {
                 if col >= per_row {
                     col = 0;
@@ -3044,7 +3048,7 @@ pub fn render_loveletter_cards(mut cards: Vec<(Value, String)>, title: Option<St
     let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) { 34 } else { 0 };
     let mut width = PAD * 2 + ((cards).len() as i64) * LOVELETTER_W + std::cmp::max(0, ((cards).len() as i64) - 1) * GAP;
     let mut height = PAD * 2 + title_h + LOVELETTER_H;
-    let mut img = __XlateImage::new("RGB", (std::cmp::max(width, 120)), (height), { let __pilcol_11 = BG; __XlatePilColor::Tuple(vec![__pilcol_11.0, __pilcol_11.1, __pilcol_11.2]) });
+    let mut img = __XlateImage::new("RGB", (std::cmp::max(width, 120)), (height), { let __pilcol_13 = BG; __XlatePilColor::Tuple(vec![__pilcol_13.0, __pilcol_13.1, __pilcol_13.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut y = PAD;
     if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
@@ -3057,7 +3061,7 @@ pub fn render_loveletter_cards(mut cards: Vec<(Value, String)>, title: Option<St
         let mut color = LOVELETTER_COLORS.iter().find(|(__k, _)| *__k == rank).map(|(_, __v)| *__v).unwrap_or((100, 104, 118));
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-        (draw).rectangle((x), (y + 30), (x + LOVELETTER_W), (y + 44), Some({ let __pilcol_12 = color; __XlatePilColor::Tuple(vec![__pilcol_12.0, __pilcol_12.1, __pilcol_12.2]) }), None, 1);
+        (draw).rectangle((x), (y + 30), (x + LOVELETTER_W), (y + 44), Some({ let __pilcol_14 = color; __XlatePilColor::Tuple(vec![__pilcol_14.0, __pilcol_14.1, __pilcol_14.2]) }), None, 1);
         _centered(draw, x + __floordiv(LOVELETTER_W, 2), y + 22, format!("{}", rank), _font(26), (255, 255, 255));
         _centered(draw, x + __floordiv(LOVELETTER_W, 2), y + 96, format!("{}", rank), rank_font, color);
         let mut font = _fit_font(draw, name, LOVELETTER_W - 12, 24, 10);
@@ -3076,7 +3080,7 @@ pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
     let mut max_discs = rows.iter().cloned().map(|r| __xlate_val_to_i64(&__get_or(&r, "stack", serde_json::to_value(&(0)).unwrap())) + __len(&__get_or(&r, "flipped", serde_json::Value::Array(vec![])))).reduce(|__a: i64, __b: i64| if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).unwrap_or_else(|| 0);
     let mut width = PAD * 2 + label_w + std::cmp::max(1, max_discs) * (disc + GAP);
     let mut height = PAD * 2 + title_h + std::cmp::max(1, ((rows).len() as i64)) * row_h;
-    let mut img = __XlateImage::new("RGB", (std::cmp::min(width, 1024)), (std::cmp::max(height, 80)), { let __pilcol_13 = BG; __XlatePilColor::Tuple(vec![__pilcol_13.0, __pilcol_13.1, __pilcol_13.2]) });
+    let mut img = __XlateImage::new("RGB", (std::cmp::min(width, 1024)), (std::cmp::max(height, 80)), { let __pilcol_15 = BG; __XlatePilColor::Tuple(vec![__pilcol_15.0, __pilcol_15.1, __pilcol_15.2]) });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut y = PAD;
     if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {

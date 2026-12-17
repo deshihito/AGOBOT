@@ -5423,7 +5423,7 @@ impl NGWordTest {
         self.members = { let __t = ((1, 2, 3)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.map(|i| FakeMember::new(serde_json::to_value(&(i)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null })).collect::<Vec<_>>();
         self.cog = crate::core::support::ngword::cog::NGWord::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+    pub async fn start<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_ngword_flow.py:24:4)")
     }
     pub fn test_contains_ng_case_insensitive(&mut self) {

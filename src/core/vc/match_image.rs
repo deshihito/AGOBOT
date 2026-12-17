@@ -950,7 +950,7 @@ pub fn render_match_card(name_a: String, name_b: String, icon_a: Option<Vec<u8>>
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut sub_font = _font("MPLUSRounded1c-Regular.ttf".to_string(), 22);
     let mut sub = "通話を開始しました";
-    bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+    let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut icon_size = 168;
     let mut centers = vec![(215, 215), (705, 215)];
@@ -962,12 +962,12 @@ pub fn render_match_card(name_a: String, name_b: String, icon_a: Option<Vec<u8>>
         let mut icon_img = _circle_icon(icon, if name { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") } else { "?" }, icon_size, color);
         todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (box shape not proven)");
         let mut name_font = _fit_font(draw, __XlateOrStr::__xlate_or_str((name).clone(), || ("サーバー").to_string()), "MPLUSRounded1c-Regular.ttf".to_string(), 30, 16, 360);
-        bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+        let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         if count.is_some() {
             let mut count_text = format!("{}人が参加中", count);
             let mut count_font = _font("MPLUSRounded1c-Regular.ttf".to_string(), 20);
-            bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+            let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         }
     }

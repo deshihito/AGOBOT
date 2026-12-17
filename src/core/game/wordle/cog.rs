@@ -4401,7 +4401,7 @@ impl WordleGame {
         __this.started_at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
         __this
     }
-    pub fn can_guess<__T0>(&mut self, __arg0: __T0) -> bool {
+    pub fn can_guess<__T0>(&self, __arg0: __T0) -> bool {
         todo!("UNIMPLEMENTED: method `can_guess` has unannotated parameter `user_id`")
     }
     pub fn over(&mut self) -> bool {

@@ -2315,9 +2315,9 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
         let mut nfont = _levelup_display_font(n_size);
         let mut p_w = todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         let mut n_w = todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-        let mut group_w = p_w + gap_before + arrow_w + gap_after + n_w;
+        let mut group_w = match p_w {};
         let mut group_x = TX + up_w + px(56.0);
-        if (group_x + group_w <= right || n_size <= px(40.0)) {
+        if (match group_w {} || n_size <= px(40.0)) {
             break;
         }
         p_size -= px(2.0);
@@ -2382,7 +2382,7 @@ pub fn render_levelup_card(avatar_bytes: Option<Vec<u8>>, name: String, before: 
     }
     let mut out = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)");
     let mut buf = __XlateBytesIO::new(Vec::new());
-    out.save(buf);
+    match out {};
     buf.getvalue()
 }
 

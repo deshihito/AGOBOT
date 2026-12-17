@@ -5884,10 +5884,10 @@ impl FakeSession {
     pub async fn __aenter__(&mut self) -> FakeSession {
         self.clone()
     }
-    pub async fn __aexit__<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn __aexit__<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `__aexit__` has unannotated parameter `exc_type`")
     }
-    pub fn post<__T0, __T1, __T2, __T3, __T4>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3, __arg4: __T4) {
+    pub fn post<__T0, __T1, __T2, __T3, __T4>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3, __arg4: __T4) -> ! {
         todo!("UNIMPLEMENTED: method `post` has unannotated parameter `url`")
     }
 }

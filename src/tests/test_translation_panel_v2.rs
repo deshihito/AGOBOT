@@ -3168,10 +3168,10 @@ impl TranslationPanelV2Test {
         self.settings = serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("source_locale").to_string(), serde_json::to_value(&("auto")).unwrap()), (("target_locale").to_string(), serde_json::to_value(&("ja")).unwrap())].into_iter().collect());
         let mut settings_patch = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
         let mut update_patch = todo!("UNIMPLEMENTED: unittest.mock.patch is unsupported (patching a module attribute or statically-dispatched method cannot be redirected)");
-        { let __cleanup_recv = (settings_patch).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
-        { let __cleanup_recv = (update_patch).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
-        self.settings_mock = (settings_patch).start();
-        self.update_mock = (update_patch).start();
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.settings_mock = match settings_patch {};
+        self.update_mock = match update_patch {};
         self.view = TranslationView(42, 999);
         self.wrapper = as_panel_v2(self.view);
         let mut items = walk(self.wrapper);
@@ -3179,7 +3179,7 @@ impl TranslationPanelV2Test {
         self.target_select = Some(serde_json::to_value(&(items.iter().cloned().filter(|i| (({ let _ = &i; false }) && !(i.source))).map(|i| i).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new())))).unwrap());
         self.toggle = Some(serde_json::to_value(&(items.iter().cloned().filter(|i| ({ let _ = &i; false })).map(|i| i).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new())))).unwrap());
     }
-    pub fn assert_edit_is_v2_clean<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn assert_edit_is_v2_clean<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `assert_edit_is_v2_clean` has unannotated parameter `message_flags`")
     }
     pub async fn test_panel_is_sent_as_components_v2(&mut self) {
@@ -3193,10 +3193,10 @@ impl TranslationPanelV2Test {
         todo!("UNIMPLEMENTED: method `callback` has no rule");
         (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("target_locale".to_string(), __XlatePyVal::Str(("en").to_string()))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
-        let mut edited = kwargs["view"];
+        let mut edited = match kwargs {};
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("翻訳後: **English**").to_string()), __XlatePyVal::Str((rendered_text(edited)).to_string()), self.__base.long_message, None);
-        let mut select = walk(edited).iter().cloned().filter(|i| (({ let _ = &i; false }) && !(i.source))).map(|i| i).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        __xlate_assert_in(__XlatePyVal::Str(("翻訳後: **English**").to_string()), __XlatePyVal::Str((rendered_text(match edited {})).to_string()), self.__base.long_message, None);
+        let mut select = walk(match edited {}).iter().cloned().filter(|i| (({ let _ = &i; false }) && !(i.source))).map(|i| i).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut default = select.options.into_iter().filter(|o| o.default).map(|o| o).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
@@ -3207,7 +3207,7 @@ impl TranslationPanelV2Test {
         todo!("UNIMPLEMENTED: method `callback` has no rule");
         (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("source_locale".to_string(), __XlatePyVal::Str(("ja").to_string()))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
-        __xlate_assert_in(__XlatePyVal::Str(("翻訳前: **日本語**").to_string()), __XlatePyVal::Str((rendered_text(kwargs["view"])).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("翻訳前: **日本語**").to_string()), __XlatePyVal::Str((rendered_text(match kwargs {})).to_string()), self.__base.long_message, None);
     }
     pub async fn test_toggle_edit_is_v2_clean(&mut self) {
         let mut send_flags = payload_data(HashMap::from([("view".to_string(), self.wrapper)]))["flags"];
@@ -3215,7 +3215,7 @@ impl TranslationPanelV2Test {
         todo!("UNIMPLEMENTED: method `callback` has no rule");
         (self.update_mock).assert_awaited_once_with(vec![__XlatePyVal::Int(((42)) as i128)], vec![("enabled".to_string(), __XlatePyVal::Bool((true)))]);
         let mut kwargs = self.assert_edit_is_v2_clean(interaction, send_flags);
-        __xlate_assert_in(__XlatePyVal::Str(("状態: **オン**").to_string()), __XlatePyVal::Str((rendered_text(kwargs["view"])).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("状態: **オン**").to_string()), __XlatePyVal::Str((rendered_text(match kwargs {})).to_string()), self.__base.long_message, None);
     }
 }
 

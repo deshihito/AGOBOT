@@ -2517,9 +2517,11 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
 pub fn build_snapshot(store: &Value, mut now: Option<__XlateDatetime>) -> Value {
     now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(__data_JST())) } });
     let mut state = todo!("UNIMPLEMENTED: method `snapshot` has no rule");
-    let (mut halted, mut reason) = todo!("UNIMPLEMENTED: method `halt_status` has no rule");
-    let mut history = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|entry| serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(format!("{}", __XlateOrStr::__xlate_or_str((entry.get("t")).clone(), || ("").to_string())))).unwrap()), (("rate").to_string(), serde_json::to_value(&((((entry.get("rate") || (0 != 0))) as f64))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
-    serde_json::Value::Object(vec![(("rate").to_string(), serde_json::to_value(&((((state.get("rate") || (0 != 0))) as f64))).unwrap()), (("history").to_string(), serde_json::to_value(&(history)).unwrap()), (("halted").to_string(), serde_json::to_value(&(halted)).unwrap()), (("haltReason").to_string(), serde_json::to_value(&(if halted { reason } else { "" })).unwrap()), (("tradeCapAga").to_string(), { let _ = (todo!("UNIMPLEMENTED: method `trade_cap_aga` has no rule")); serde_json::Value::Null }), (("balances").to_string(), serde_json::to_value(&((state.get("balances") || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))).items().into_iter().filter_map(|__comp_item| { let (user_id, amount) = __comp_item.clone(); Some((format!("{}", user_id), ((amount) as f64))) }).collect::<std::collections::HashMap<_, _>>())).unwrap()), (("updatedAt").to_string(), serde_json::to_value(&(now.clone().unwrap().astimezone(__data_JST()).isoformat())).unwrap())].into_iter().collect())
+    let __never_0 = todo!("UNIMPLEMENTED: method `halt_status` has no rule");
+    let mut halted = match __never_0 {};
+    let mut reason = match __never_0 {};
+    let mut history = match state {};
+    serde_json::Value::Object(vec![(("rate").to_string(), serde_json::to_value(&((((match state {} || (0 != 0))) as f64))).unwrap()), (("history").to_string(), { let _ = (match history {}); serde_json::Value::Null }), (("halted").to_string(), { let _ = (match halted {}); serde_json::Value::Null }), (("haltReason").to_string(), serde_json::to_value(&(if match halted {} { match reason {} } else { serde_json::Value::String(("").to_string()) })).unwrap()), (("tradeCapAga").to_string(), { let _ = (todo!("UNIMPLEMENTED: method `trade_cap_aga` has no rule")); serde_json::Value::Null }), (("balances").to_string(), serde_json::to_value(&((match state {} || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))).items().into_iter().filter_map(|__comp_item| { let (user_id, amount) = __comp_item.clone(); Some((format!("{}", user_id), ((amount) as f64))) }).collect::<std::collections::HashMap<_, _>>())).unwrap()), (("updatedAt").to_string(), serde_json::to_value(&(now.clone().unwrap().astimezone(__data_JST()).isoformat())).unwrap())].into_iter().collect())
 }
 
 pub struct WorldBoxMarketBridge {
@@ -2542,21 +2544,24 @@ impl WorldBoxMarketBridge {
             return 0;
         }
         let mut handled = 0;
-        for (key, raw) in records.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
+        {
+            let __never_1 = match records {}.iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>();
+            let mut key = match __never_1 {};
+            let mut raw = match __never_1 {};
             if handled >= limit {
                 break;
             }
-            if (key == SNAPSHOT_KEY || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+            if (match key {} || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
                 continue;
             }
-            let mut status = raw.get("status");
-            if status == "pending" {
-                if (self._process_one(key, raw)).await {
+            let mut status = match raw {};
+            if match status {} {
+                if (self._process_one(match key {}, match raw {})).await {
                     handled += 1;
                 }
-            } else if status == "processing" {
-                let mut started = raw.get("processingAt");
-                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && _now_ms() - ((started) as i64) > PROCESSING_STALE_MS) {
+            } else if match status {} {
+                let mut started = match raw {};
+                if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && _now_ms() - ((match started {}) as i64) > PROCESSING_STALE_MS) {
                     todo!("UNIMPLEMENTED: method `set` has no rule");
                     handled += 1;
                 }
@@ -2565,16 +2570,16 @@ impl WorldBoxMarketBridge {
         if (handled != 0) {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_1: Option<i64> = None;
-                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_0 = __xlate_catch_future((async || -> Option<i64> {
+                let mut __try_ret_3: Option<i64> = None;
+                let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_2 = __xlate_catch_future((async || -> Option<i64> {
                     (self.publish_snapshot()).await;
                     None
                 })()).await;
-                match __try_res_0 {
+                match __try_res_2 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_1 = __r;
+                            __try_ret_3 = __r;
                         } else {
                         }
                     }
@@ -2582,26 +2587,26 @@ impl WorldBoxMarketBridge {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                                     __data_logger().exception(&format!("{}", "worldbox market: スナップショットの公開に失敗しました"));
                                     None
                                 }));
-                                match __h_res_3 {
-                                    Ok(__hr) => { __try_ret_1 = __hr; }
-                                    Err(__hp) => { __try_pend_2 = Some(__hp); }
+                                match __h_res_5 {
+                                    Ok(__hr) => { __try_ret_3 = __hr; }
+                                    Err(__hp) => { __try_pend_4 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_2 = Some(__payload);
+                                __try_pend_4 = Some(__payload);
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_4 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_2 {
+                if let Some(__p) = __try_pend_4 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_1 {
+                if let Some(__v) = __try_ret_3 {
                     return __v;
                 }
             }
@@ -2617,16 +2622,16 @@ impl WorldBoxMarketBridge {
         let mut claim = __xlate_random_bytes(8 as usize).iter().map(|__b| format!("{:02x}", __b)).collect::<String>();
         todo!("UNIMPLEMENTED: method `set` has no rule");
         let mut current = todo!("UNIMPLEMENTED: method `load_one` has no rule");
-        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || current.get("claim") != claim) {
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || match current {}) {
             return false;
         }
         let mut user_id = __xlate_val_to_i64(&(op.clone().unwrap()).get("userId").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "userId"))).clone());
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (core/general/market/worldbox_bridge.py:201:8)
         let mut record: Value = serde_json::Value::Null;
         if result.get("ok") {
-            record = { let mut __dict_6 = serde_json::Map::new(); match &(raw) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_6.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_6.insert(("status").to_string(), serde_json::to_value(&("done")).unwrap()); __dict_6.insert(("result").to_string(), serde_json::to_value(&(result)).unwrap()); __dict_6.insert(("appliedAt").to_string(), serde_json::to_value(&(_now_ms())).unwrap()); serde_json::Value::Object(__dict_6) };
+            record = { let mut __dict_8 = serde_json::Map::new(); match &(raw) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_8.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_8.insert(("status").to_string(), serde_json::to_value(&("done")).unwrap()); __dict_8.insert(("result").to_string(), serde_json::to_value(&(result)).unwrap()); __dict_8.insert(("appliedAt").to_string(), serde_json::to_value(&(_now_ms())).unwrap()); serde_json::Value::Object(__dict_8) };
         } else {
-            record = { let mut __dict_7 = serde_json::Map::new(); match &(raw) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_7.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_7.insert(("status").to_string(), serde_json::to_value(&("failed")).unwrap()); __dict_7.insert(("error").to_string(), serde_json::to_value(&(format!("{}", __XlateOrStr::__xlate_or_str((result.get("error")).clone(), || ("取引できませんでした。").to_string())))).unwrap()); __dict_7.insert(("appliedAt").to_string(), serde_json::to_value(&(_now_ms())).unwrap()); serde_json::Value::Object(__dict_7) };
+            record = { let mut __dict_9 = serde_json::Map::new(); match &(raw) { serde_json::Value::Object(__dm) => { for (__dk, __dv) in __dm { __dict_9.insert(__dk.clone(), __dv.clone()); } } __other => { __xlate_raise("TypeError", format!("'{}' object is not a mapping", match __other { serde_json::Value::Null => "NoneType", serde_json::Value::Bool(_) => "bool", serde_json::Value::Number(__n) => if __n.is_i64() || __n.is_u64() { "int" } else { "float" }, serde_json::Value::String(_) => "str", serde_json::Value::Array(_) => "list", serde_json::Value::Object(_) => "dict" })); } } __dict_9.insert(("status").to_string(), serde_json::to_value(&("failed")).unwrap()); __dict_9.insert(("error").to_string(), serde_json::to_value(&(format!("{}", __XlateOrStr::__xlate_or_str((result.get("error")).clone(), || ("取引できませんでした。").to_string())))).unwrap()); __dict_9.insert(("appliedAt").to_string(), serde_json::to_value(&(_now_ms())).unwrap()); serde_json::Value::Object(__dict_9) };
         }
         todo!("UNIMPLEMENTED: method `set` has no rule");
         true

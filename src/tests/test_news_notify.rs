@@ -8545,10 +8545,10 @@ impl FakeBot {
         __this._channel = Some(channel);
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
-    pub async fn fetch_channel<__T0>(&mut self, __arg0: __T0) {
+    pub async fn fetch_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `fetch_channel` has unannotated parameter `channel_id`")
     }
 }
@@ -8740,19 +8740,21 @@ impl OpenPanelTest {
         use_temp_settings(self);
         self.cog = NewsCog::new(FakeBot::new(serde_json::to_value(&(FakeChannel::new())).unwrap()), (), ());
     }
-    pub fn _interaction<__T0>(&mut self, __arg0: __T0) {
+    pub fn _interaction<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:209:4)")
     }
     pub async fn test_admin_gets_settings_view(&mut self) {
         let mut interaction = self._interaction(true);
-        (self.cog.open_panel(interaction)).await;
-        let mut kwargs = interaction.response.send_message.call_args.kwargs;
+        (self.cog.open_panel(match interaction {})).await;
+        let mut kwargs = match interaction {};
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_non_admin_gets_summary_only(&mut self) {
         let mut interaction = self._interaction(false);
-        (self.cog.open_panel(interaction)).await;
-        let (mut args, mut kwargs) = interaction.response.send_message.call_args;
+        (self.cog.open_panel(match interaction {})).await;
+        let __never_45 = match interaction {};
+        let mut args = match __never_45 {};
+        let mut kwargs = match __never_45 {};
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
@@ -8798,7 +8800,7 @@ impl FakeSession {
         __this._response = Some(response);
         __this
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn get<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `url`")
     }
 }
@@ -8850,10 +8852,10 @@ impl FetchRateLimitTest {
     }
     pub async fn test_429_raises_rate_limited_with_retry_after(&mut self) {
         let mut session = FakeSession::new(serde_json::to_value(&(FakeResponse::new(serde_json::to_value(&(429)).unwrap(), serde_json::Value::Object(vec![(("Retry-After").to_string(), serde_json::to_value(&("120")).unwrap())].into_iter().collect()), "".to_string()))).unwrap());
-        let __ut_res_44 = __xlate_catch_future(async {
+        let __ut_res_46 = __xlate_catch_future(async {
             (crate::core::general::news::feeds::fetch_feed(session, "top".to_string())).await;
         }).await;
-        let ctx = __xlate_check_raises(__ut_res_44, "RateLimited", "RateLimited", None, self.__base.long_message, None);
+        let ctx = __xlate_check_raises(__ut_res_46, "RateLimited", "RateLimited", None, self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }
@@ -8962,17 +8964,17 @@ impl CustomFeedParseTest {
     }
     pub fn test_rss_items_newest_first(&mut self) {
         let mut items = crate::core::general::news::feeds::parse_feed_xml(RSS_SAMPLE.to_string(), 25);
-        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).link).clone()).collect::<Vec<_>>()).iter().map(|__pyv_46| __XlatePyVal::Str((__pyv_46).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://example.com/a2").to_string()), __XlatePyVal::Str(("https://example.com/a1").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).link).clone()).collect::<Vec<_>>()).iter().map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://example.com/a2").to_string()), __XlatePyVal::Str(("https://example.com/a1").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(items), 0 as i64).feed_key).to_string()), __XlatePyVal::Str(("custom").to_string()), self.__base.long_message, None);
     }
     pub fn test_atom_items(&mut self) {
         let mut items = crate::core::general::news::feeds::parse_feed_xml(ATOM_SAMPLE.to_string(), 25);
-        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).link).clone()).collect::<Vec<_>>()).iter().map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://example.com/e1").to_string()), __XlatePyVal::Str(("https://example.com/e2").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((items.iter().map(|i| ((*i).link).clone()).collect::<Vec<_>>()).iter().map(|__pyv_50| __XlatePyVal::Str((__pyv_50).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://example.com/e1").to_string()), __XlatePyVal::Str(("https://example.com/e2").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(items), 0 as i64).title).to_string()), __XlatePyVal::Str(("Atom記事1").to_string()), self.__base.long_message, None);
     }
     pub fn test_garbage_returns_empty(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::news::feeds::parse_feed_xml(("not xml at all").to_string(), 25)).iter().map(|__pyv_53| { let __pyo_54 = (__pyv_53); __XlatePyVal::Object(format!("{:?}", __pyo_54), "NewsItem".to_string(), vec![("feed_key".to_string(), __XlatePyVal::Str((&__pyo_54.feed_key).to_string())), ("title".to_string(), __XlatePyVal::Str((&__pyo_54.title).to_string())), ("link".to_string(), __XlatePyVal::Str((&__pyo_54.link).to_string())), ("published".to_string(), match (&__pyo_54.published) { Some(__pyv_55) => { let __pyo_56 = (__pyv_55); __XlatePyVal::Object(format!("{:?}", __pyo_56), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_56.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_56.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_56.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_56.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_56.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_56.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_56.microsecond as i128)), ("tzinfo".to_string(), match __pyo_56.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null })], vec!["NewsItem".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::news::feeds::parse_feed_xml("<html></html>".to_string(), 25)).iter().map(|__pyv_61| { let __pyo_62 = (__pyv_61); __XlatePyVal::Object(format!("{:?}", __pyo_62), "NewsItem".to_string(), vec![("feed_key".to_string(), __XlatePyVal::Str((&__pyo_62.feed_key).to_string())), ("title".to_string(), __XlatePyVal::Str((&__pyo_62.title).to_string())), ("link".to_string(), __XlatePyVal::Str((&__pyo_62.link).to_string())), ("published".to_string(), match (&__pyo_62.published) { Some(__pyv_63) => { let __pyo_64 = (__pyv_63); __XlatePyVal::Object(format!("{:?}", __pyo_64), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_64.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_64.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_64.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_64.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_64.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_64.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_64.microsecond as i128)), ("tzinfo".to_string(), match __pyo_64.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null })], vec!["NewsItem".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::news::feeds::parse_feed_xml(("not xml at all").to_string(), 25)).iter().map(|__pyv_55| { let __pyo_56 = (__pyv_55); __XlatePyVal::Object(format!("{:?}", __pyo_56), "NewsItem".to_string(), vec![("feed_key".to_string(), __XlatePyVal::Str((&__pyo_56.feed_key).to_string())), ("title".to_string(), __XlatePyVal::Str((&__pyo_56.title).to_string())), ("link".to_string(), __XlatePyVal::Str((&__pyo_56.link).to_string())), ("published".to_string(), match (&__pyo_56.published) { Some(__pyv_57) => { let __pyo_58 = (__pyv_57); __XlatePyVal::Object(format!("{:?}", __pyo_58), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_58.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_58.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_58.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_58.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_58.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_58.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_58.microsecond as i128)), ("tzinfo".to_string(), match __pyo_58.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null })], vec!["NewsItem".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((crate::core::general::news::feeds::parse_feed_xml("<html></html>".to_string(), 25)).iter().map(|__pyv_63| { let __pyo_64 = (__pyv_63); __XlatePyVal::Object(format!("{:?}", __pyo_64), "NewsItem".to_string(), vec![("feed_key".to_string(), __XlatePyVal::Str((&__pyo_64.feed_key).to_string())), ("title".to_string(), __XlatePyVal::Str((&__pyo_64.title).to_string())), ("link".to_string(), __XlatePyVal::Str((&__pyo_64.link).to_string())), ("published".to_string(), match (&__pyo_64.published) { Some(__pyv_65) => { let __pyo_66 = (__pyv_65); __XlatePyVal::Object(format!("{:?}", __pyo_66), "datetime".to_string(), vec![("year".to_string(), __XlatePyVal::Int(__pyo_66.date.year as i128)), ("month".to_string(), __XlatePyVal::Int(__pyo_66.date.month as i128)), ("day".to_string(), __XlatePyVal::Int(__pyo_66.date.day as i128)), ("hour".to_string(), __XlatePyVal::Int(__pyo_66.hour as i128)), ("minute".to_string(), __XlatePyVal::Int(__pyo_66.minute as i128)), ("second".to_string(), __XlatePyVal::Int(__pyo_66.second as i128)), ("microsecond".to_string(), __XlatePyVal::Int(__pyo_66.microsecond as i128)), ("tzinfo".to_string(), match __pyo_66.offset_min { Some(__m) => __XlatePyVal::Object(format!("datetime.timezone(datetime.timedelta(minutes={}))", __m), "timezone".to_string(), vec![], vec!["timezone".to_string(), "tzinfo".to_string()]), None => __XlatePyVal::Null })], vec!["datetime".to_string(), "date".to_string()]) }, None => __XlatePyVal::Null })], vec!["NewsItem".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
 }
 
@@ -9095,7 +9097,7 @@ impl CustomFeedSettingsAsyncTest {
         let mut store = crate::core::support::guild_settings::get_store();
         (store.update(888, crate::core::support::guild_settings::NEWS_SECTION, false, HashMap::from([("custom_feeds".to_string(), serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("A")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://a.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://b.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("C")).unwrap()), (("url").to_string(), serde_json::to_value(&("ftp://c.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("D")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://d.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("E")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://e.example/feed")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("F")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://f.example/feed")).unwrap())].into_iter().collect())]))]))).await;
         let mut settings = crate::core::support::guild_settings::news_settings(888);
-        __xlate_assert_eq(__XlatePyVal::List(({ let __v = &((settings).get("custom_feeds").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_feeds"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|f| (f).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_66| __xlate_py_from_json((__pyv_66))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("A").to_string()), __XlatePyVal::Str(("D").to_string()), __XlatePyVal::Str(("E").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List(({ let __v = &((settings).get("custom_feeds").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom_feeds"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|f| (f).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()).collect::<Vec<_>>()).iter().map(|__pyv_68| __xlate_py_from_json((__pyv_68))).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("A").to_string()), __XlatePyVal::Str(("D").to_string()), __XlatePyVal::Str(("E").to_string())]), self.__base.long_message, None);
     }
 }
 
@@ -9176,7 +9178,7 @@ impl PollCustomFeedTest {
         (self._enable()).await;
         let mut posted = (self.cog.poll_once()).await;
         __xlate_assert_eq(__XlatePyVal::Int(((posted)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_68| __XlatePyVal::Str((__pyv_68).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_70| __XlatePyVal::Str((__pyv_70).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         let mut settings = crate::core::support::guild_settings::news_settings(777);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("custom_seeded").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Str(("https://blog.example/feed").to_string())]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("custom_seen").to_string()))]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
@@ -9187,12 +9189,12 @@ impl PollCustomFeedTest {
         { let __i = 0; let __len = self.feed_items.len() as i64; let __pos = if __i < 0 { (__len + __i).max(0) } else { __i.min(__len) }; self.feed_items.insert(__pos as usize, make_item("https://blog.example/3".to_string(), 12, "custom".to_string())); };
         let mut posted = (self.cog.poll_once()).await;
         __xlate_assert_eq(__XlatePyVal::Int(((posted)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("📡 **公式ブログ**").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_74| __XlatePyVal::Str((__pyv_74).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("https://blog.example/3").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_77| __XlatePyVal::Str((__pyv_77).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_73| __XlatePyVal::Str((__pyv_73).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("📡 **公式ブログ**").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_76| __XlatePyVal::Str((__pyv_76).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("https://blog.example/3").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_79| __XlatePyVal::Str((__pyv_79).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         posted = (self.cog.poll_once()).await;
         __xlate_assert_eq(__XlatePyVal::Int(((posted)) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_80| __XlatePyVal::Str((__pyv_80).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((self.channel.sent).iter().map(|__pyv_82| __XlatePyVal::Str((__pyv_82).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
 }
 
@@ -9257,16 +9259,16 @@ impl CustomFeedPanelTest {
         self.view_cls = Some(serde_json::to_value(&(NewsSettingsView)).unwrap());
         self.cog = NewsCog::new(FakeBot::new(serde_json::to_value(&(FakeChannel::new())).unwrap()), (), ());
     }
-    pub fn _view<__T0>(&mut self, __arg0: __T0) {
+    pub fn _view<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `_view` cannot be determined uniquely from its return statements (tests/test_news_notify.py:441:4)")
     }
-    pub fn _edit_interaction(&mut self) {
+    pub fn _edit_interaction(&self) -> ! {
         todo!("UNIMPLEMENTED: return type of `_edit_interaction` cannot be determined uniquely from its return statements (tests/test_news_notify.py:447:4)")
     }
     pub async fn test_modal_adds_feed(&mut self) {
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedModal (tests/test_news_notify.py:455:8)
         let mut view = self._view({ let _ = (()); &serde_json::Value::Null });
-        let mut modal = _CustomFeedModal(view);
+        let mut modal = _CustomFeedModal(match view {});
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_news_notify.py:458:8)
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_news_notify.py:459:8)
         (modal.on_submit(self._edit_interaction())).await;
@@ -9275,7 +9277,7 @@ impl CustomFeedPanelTest {
     pub async fn test_modal_rejects_bad_url(&mut self) {
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedModal (tests/test_news_notify.py:466:8)
         let mut view = self._view({ let _ = (()); &serde_json::Value::Null });
-        let mut modal = _CustomFeedModal(view);
+        let mut modal = _CustomFeedModal(match view {});
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_news_notify.py:469:8)
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_news_notify.py:470:8)
         (modal.on_submit(self._edit_interaction())).await;
@@ -9284,7 +9286,7 @@ impl CustomFeedPanelTest {
     }
     pub async fn test_save_persists_custom_feeds(&mut self) {
         let mut view = self._view(&(serde_json::Value::Object(vec![(("custom_feeds").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("A")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://a.example/f")).unwrap())].into_iter().collect())]))).unwrap())].into_iter().collect())));
-        (view._on_save(self._edit_interaction())).await;
+        match view {};
         let mut settings = crate::core::support::guild_settings::news_settings(777);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("custom_feeds").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![(__XlatePyVal::Str(("name").to_string()), __XlatePyVal::Str(("A").to_string())), (__XlatePyVal::Str(("url").to_string()), __XlatePyVal::Str(("https://a.example/f").to_string()))])]), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("enabled").to_string())), self.__base.long_message, None);
@@ -9292,7 +9294,7 @@ impl CustomFeedPanelTest {
     pub async fn test_remove_select_drops_feed(&mut self) {
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedRemoveSelect (tests/test_news_notify.py:485:8)
         let mut view = self._view(&(serde_json::Value::Object(vec![(("custom_feeds").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("A")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://a.example/f")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("B")).unwrap()), (("url").to_string(), serde_json::to_value(&("https://b.example/f")).unwrap())].into_iter().collect())]))).unwrap())].into_iter().collect())));
-        let mut select = _CustomFeedRemoveSelect(view);
+        let mut select = _CustomFeedRemoveSelect(match view {});
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_news_notify.py:490:8)
         (select.callback(self._edit_interaction())).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

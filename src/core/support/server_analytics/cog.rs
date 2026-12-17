@@ -4285,17 +4285,17 @@ impl ServerAnalyticsView {
         let mut row = 0;
         if self.enabled {
             let mut overview_button = todo!("UNIMPLEMENTED: discord.ui.Button keyword 'style' type is not provable");
-            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/server_analytics/cog.py:196:12)
-            self.clone().add_item(overview_button.clone().into_item());
+            let _ = match overview_button {};
+            todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
             let mut heatmap_button = todo!("UNIMPLEMENTED: discord.ui.Button keyword 'style' type is not provable");
-            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/server_analytics/cog.py:206:12)
-            self.clone().add_item(heatmap_button.clone().into_item());
+            let _ = match heatmap_button {};
+            todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
             row = 1;
         }
         if self.is_admin {
             let mut toggle = todo!("UNIMPLEMENTED: discord.ui.Button keyword 'style' type is not provable");
-            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/server_analytics/cog.py:217:12)
-            self.clone().add_item(toggle.clone().into_item());
+            let _ = match toggle {};
+            todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
             let mut ranking_toggle = { let __ui_9 = Some(if self.ranking_optout { "ランキングに参加する" } else { "ランキングから外れる" }.to_string()); let __ui_10 = 2i64; let __ui_11 = Some("server_analytics:ranking_toggle".to_string()); let __ui_12 = Some(row); __XlateButton::new(__ui_10, __ui_9, false, __ui_11, None, None, __ui_12, None, None) };
             // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/server_analytics/cog.py:226:12)
             self.clone().add_item(ranking_toggle.clone().into_item());

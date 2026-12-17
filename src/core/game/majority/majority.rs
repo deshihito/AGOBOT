@@ -1407,7 +1407,7 @@ impl MajoritySession {
         __this.finished = false;
         __this
     }
-    pub fn add_player<__T0>(&mut self, __arg0: __T0) -> bool {
+    pub fn add_player<__T0>(&self, __arg0: __T0) -> bool {
         todo!("UNIMPLEMENTED: method `add_player` has unannotated parameter `user_id`")
     }
     pub fn current_topic(&mut self) -> Option<Value> {
@@ -1425,7 +1425,7 @@ impl MajoritySession {
         }
         self.current_topic().clone()
     }
-    pub fn submit<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
+    pub fn submit<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> bool {
         todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
     }
     pub fn all_answered(&mut self) -> bool {

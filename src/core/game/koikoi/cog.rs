@@ -2897,8 +2897,8 @@ impl Koikoi {
             }
             let mut board = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
             let mut panel_kwargs = serde_json::Value::Object(vec![].into_iter().collect());
-            if board.is_some() {
-                panel_kwargs["file"] = serde_json::to_value(&(board)).unwrap();
+            if match board {} {
+                panel_kwargs["file"] = { let _ = (match board {}); serde_json::Value::Null };
             }
             todo!("UNIMPLEMENTED: keyword arguments are not supported");
             {

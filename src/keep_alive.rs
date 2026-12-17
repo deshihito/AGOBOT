@@ -2964,25 +2964,25 @@ pub async fn _fetch_activity_music_snapshot(guild_id: i64, channel_id: i64, user
         return { None };
     }
     let mut guild = todo!("UNIMPLEMENTED: method `get_guild` has no rule");
-    if guild.is_none() {
+    if match guild {} {
         return { None };
     }
-    let mut member = guild.get_member(user_id);
-    let mut voice = if member.is_some() { getattr(member, "voice", ()) } else { () };
+    let mut member = match guild {};
+    let mut voice = if match member {} { getattr(match member {}, "voice", ()) } else { () };
     let mut member_channel = { let _ = &{ let _ = &voice; () }; () };
     if member_channel != channel_id {
         return { None };
     }
-    let mut voice_client = getattr(guild, "voice_client", ());
+    let mut voice_client = getattr(match guild {}, "voice_client", ());
     let mut voice_channel = { let _ = &{ let _ = &voice_client; () }; () };
     if ({ let _ = (voice_client); true } || todo!("UNIMPLEMENTED: method `is_connected` has no rule") || voice_channel != channel_id) {
         return Some(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("idle")).unwrap()), (("serverTime").to_string(), serde_json::to_value(&(__xlate_round_f64(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(), Some(3)))).unwrap())].into_iter().collect()));
     }
     let mut cog = todo!("UNIMPLEMENTED: method `get_cog` has no rule");
-    if cog.is_none() {
+    if match cog {} {
         return Some(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("idle")).unwrap()), (("serverTime").to_string(), serde_json::to_value(&(__xlate_round_f64(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64(), Some(3)))).unwrap())].into_iter().collect()));
     }
-    cog.activity_snapshot(guild_id)
+    match cog {}
 }
 
 #[derive(Clone, Debug, serde::Serialize)]

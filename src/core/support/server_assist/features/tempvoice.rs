@@ -3337,7 +3337,7 @@ pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &
         let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_25 = __xlate_catch_future((async || -> Option<()> {
             let mut panel = todo!("UNIMPLEMENTED: method `fetch_message` has no rule");
-            (panel.edit()).await;
+            match panel {};
             None
         })()).await;
         match __try_res_25 {
@@ -3439,7 +3439,7 @@ pub async fn _create_temp(cog: &Value, guild: &Value, member: &Value, join_chann
     let mut existing = (_find_owned((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(), (member.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap())).await;
     if existing.is_some() {
         let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
-        if channel.is_some() {
+        if match channel {} {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_35: Option<()> = None;
@@ -3560,13 +3560,13 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
         }
     }
     let mut join_channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
-    if join_channel.is_none() {
+    if match join_channel {} {
         return;
     }
     let mut after_channel = after.get("channel").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
-    if (__xlate_value_compare("is-not", &after_channel, &{ let _ = (()); serde_json::Value::Null }) && after_channel.get("id").cloned().unwrap_or(serde_json::Value::Null) == join_channel.id) {
-        if (__xlate_value_compare("is", &before_channel, &{ let _ = (()); serde_json::Value::Null }) || before_channel.get("id").cloned().unwrap_or(serde_json::Value::Null) != join_channel.id) {
-            (_create_temp(cog, &(guild), member, join_channel, &(current))).await;
+    if (__xlate_value_compare("is-not", &after_channel, &{ let _ = (()); serde_json::Value::Null }) && match join_channel {}) {
+        if (__xlate_value_compare("is", &before_channel, &{ let _ = (()); serde_json::Value::Null }) || match join_channel {}) {
+            (_create_temp(cog, &(guild), member, match join_channel {}, &(current))).await;
         }
     }
 }
@@ -3584,7 +3584,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
         { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
-    if channel.is_none() {
+    if match channel {} {
         (_pop_entry((interaction.get_attr("channel_id")).as_i64().unwrap())).await;
         { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
@@ -3604,14 +3604,14 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
             let mut __try_ret_43: Option<()> = None;
             let mut __try_pend_44: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_42 = __xlate_catch_future((async || -> Option<()> {
-                let mut overwrite = channel.overwrites_for(default_role);
+                let mut overwrite = match channel {};
                 if action.as_str() == "lock" {
-                    (entry).as_object_mut().unwrap().entry(("lock_connect").to_string()).or_insert(serde_json::to_value(&(overwrite.connect)).unwrap()).clone();
-                    overwrite.connect = false;
+                    (entry).as_object_mut().unwrap().entry(("lock_connect").to_string()).or_insert({ let _ = (match overwrite {}); serde_json::Value::Null }).clone();
+                    let _ = match overwrite {};
                 } else {
-                    overwrite.connect = __get(&entry, "lock_connect");
+                    let _ = match overwrite {};
                 }
-                (channel.set_permissions(default_role)).await;
+                match channel {};
                 if action.as_str() == "unlock" {
                     (entry).as_object_mut().unwrap().shift_remove(&("lock_connect").to_string()).unwrap_or(serde_json::to_value(&(())).unwrap());
                 }
@@ -3652,7 +3652,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
                 return;
             }
         }
-        (_update_panel(&(interaction.get_attr("guild")), channel, &(entry), cog)).await;
+        (_update_panel(&(interaction.get_attr("guild")), match channel {}, &(entry), cog)).await;
         { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     if action.as_str() == "delete" {
@@ -3661,7 +3661,7 @@ pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: S
             let mut __try_ret_47: Option<()> = None;
             let mut __try_pend_48: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_46 = __xlate_catch_future((async || -> Option<()> {
-                (channel.delete()).await;
+                match channel {};
                 None
             })()).await;
             match __try_res_46 {

@@ -4269,13 +4269,13 @@ impl TrpgCog {
                 let __try_res_56 = __xlate_catch_future((async || -> Option<()> {
                     if __xlate_value_compare("==", &(__get(&state, "phase")).clone(), &serde_json::to_value(&("playing")).unwrap()) {
                         let mut channel = todo!("UNIMPLEMENTED: discord transport method .get_channel() is unsupported");
-                        if channel.is_none() {
-                            channel = todo!("UNIMPLEMENTED: discord transport method .fetch_channel() is unsupported");
+                        if match channel {} {
+                            let _ = todo!("UNIMPLEMENTED: discord transport method .fetch_channel() is unsupported");
                         }
                         let mut session = crate::core::game::trpg::session::TrpgSession::from_dict(&(state), &(get_pack(__get_str(&state, "pack_id", ""))));
                         self.sessions.insert(key, session);
-                        (channel.send()).await;
-                        (channel.send()).await;
+                        match channel {};
+                        match channel {};
                         restored = true;
                     }
                     None

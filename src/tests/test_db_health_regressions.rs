@@ -6696,10 +6696,10 @@ impl _MonthlyClient {
         __this.error = APIError::new(serde_json::Value::String(("Table is not available through this API").to_string()), serde_json::Value::String(("TABLE_NOT_ALLOWED").to_string()));
         __this
     }
-    pub fn rpc<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn rpc<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `rpc` has unannotated parameter `name`")
     }
-    pub fn table<__T0>(&mut self, __arg0: __T0) {
+    pub fn table<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `table` has unannotated parameter `name`")
     }
 }

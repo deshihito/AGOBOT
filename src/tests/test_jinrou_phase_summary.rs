@@ -7626,7 +7626,7 @@ impl FakeChannel {
         __this.guild = __XlateNamespace::new(vec![("get_member".to_string(), serde_json::Value::Null)]);
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub fn embeds(&mut self) -> Vec<Value> {
@@ -7638,7 +7638,7 @@ impl FakeChannel {
             let (_c, kwargs) = (__row_0.get(0).cloned().unwrap_or(serde_json::Value::Null), __row_0.get(1).cloned().unwrap_or(serde_json::Value::Null));
             let mut view = (__get(&kwargs, "view")).clone();
             if __xlate_value_compare("is-not", &view, &{ let _ = (()); serde_json::Value::Null }) {
-                texts.push((todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n"));
+                texts.push(todo!("UNIMPLEMENTED: method `walk_children` has no rule"));
             }
         }
         texts
@@ -7679,9 +7679,9 @@ impl PhaseSummaryViewTest {
     pub fn test_builder_joins_lines(&mut self) {
         let mut view = phase_summary_view("追放結果".to_string(), vec!["1行目".to_string(), "2行目".to_string()], { None });
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        let mut text = (todo!("UNIMPLEMENTED: discord UI method walk_children has no rule").into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n");
-        __xlate_assert_in(__XlatePyVal::Str(("追放結果").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("1行目\n2行目").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
+        let mut text = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }
 
@@ -7747,12 +7747,12 @@ impl ExileSummaryTest {
     }
     pub async fn test_simple_exile_is_one_summary_panel(&mut self) {
         let (mut game, mut channel) = (self.run_exile(HashMap::from([(1, "一般通過あごむに".to_string()), (2, "一般通過あごむに".to_string()), (3, "人狼".to_string())]), 2)).await;
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.sent).iter().map(|__pyv_4| __xlate_py_from_json((__pyv_4))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((channel.embeds()).iter().map(|__pyv_6| __xlate_py_from_json((__pyv_6))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.sent).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((channel.embeds()).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         let mut text = __xlate_index(&(channel.panel_texts()), 0 as i64);
         __xlate_assert_in(__XlatePyVal::Str(("追放結果").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("P2 さんが追放されました。").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
-        __xlate_assert_not_in({ let __pyb_7 = __xlate_py_from_json(&(game.get_attr("alive_players"))); if __xlate_py_truthy(&__pyb_7) { __XlatePyVal::Int(((2)) as i128) } else { __pyb_7 } }, __XlatePyVal::List(({ let __v = &(game.get_attr("alive_players")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p| p.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in({ let __pyb_8 = __xlate_py_from_json(&(game.get_attr("alive_players"))); if __xlate_py_truthy(&__pyb_8) { __XlatePyVal::Int(((2)) as i128) } else { __pyb_8 } }, __XlatePyVal::List(({ let __v = &(game.get_attr("alive_players")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|p| p.get("id").cloned().unwrap_or(serde_json::Value::Null)).collect::<Vec<_>>()).iter().map(|__pyv_10| __xlate_py_from_json((__pyv_10))).collect()), self.__base.long_message, None);
     }
     pub async fn test_slave_substitution_and_partner_are_aggregated(&mut self) {
         let mut players = vec![member(1, "貴族さん".to_string()), member(2, "奴隷さん".to_string()), member(3, "相方さん".to_string())];
@@ -7765,7 +7765,7 @@ impl ExileSummaryTest {
         mixin._check_mokumoku_reveal = __XlateMock::new("AsyncMock");
         mixin._record_wins = __XlateMock::new("AsyncMock");
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_jinrou_phase_summary.py:104:8)
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.panel_texts()).iter().map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.panel_texts()).iter().map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut description = __xlate_index(&(channel.panel_texts()), 0 as i64);
         __xlate_assert_in(__XlatePyVal::Str(("肩代わりされました").to_string()), __XlatePyVal::Str((description).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("奴隷さん さんが追放されました。").to_string()), __XlatePyVal::Str((description).to_string()), self.__base.long_message, None);
@@ -7829,7 +7829,7 @@ impl VictorySummaryTest {
         mixin._process_elo_ratings = __XlateMock::new("AsyncMock");
         let mut result = (mixin.check_victory(game)).await;
         __xlate_assert_true(__XlatePyVal::Bool((result)), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.panel_texts()).iter().map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((channel.panel_texts()).iter().map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut text = __xlate_index(&(channel.panel_texts()), 0 as i64);
         __xlate_assert_in(__XlatePyVal::Str(("勝敗確定").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("村人陣営の勝利").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);

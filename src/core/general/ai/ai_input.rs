@@ -1770,8 +1770,8 @@ impl std::fmt::Display for AttachmentInputError {
 
 pub fn attachment_mime(attachment: &Value) -> String {
     let mut content_type = todo!("UNIMPLEMENTED: method `lower` has no rule");
-    if content_type {
-        return content_type;
+    if match content_type {} {
+        return match content_type {};
     }
     __XlateOrStr::__xlate_or_str((mimetypes.guess_type(attachment.get("filename").cloned().unwrap_or(serde_json::to_value(&("")).unwrap()))[((0) as i64) as usize]).clone(), || ("application/octet-stream").to_string())
 }
@@ -1801,14 +1801,14 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
         }
         if __data_IMAGE_TYPES().contains((mime).as_str()) {
             let mut data = todo!("UNIMPLEMENTED: method `read` has no rule");
-            if ((data).len() as i64) > __data_MAX_ATTACHMENT_BYTES() {
+            if match data {} {
                 __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
             }
-            total_bytes += ((data).len() as i64);
+            total_bytes += match data {};
             if total_bytes > __data_MAX_TOTAL_BYTES() {
                 __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", "添付ファイルの合計サイズは12MBまでです。"));
             }
-            let mut encoded = { let __b = &__xlate_b64encode(&data, false); if !__b.is_ascii() { __xlate_raise("UnicodeDecodeError", "'ascii' codec can't decode byte".to_string()); } String::from_utf8(__b.to_vec()).unwrap() };
+            let mut encoded = { let __b = &__xlate_b64encode(&match data {}, false); if !__b.is_ascii() { __xlate_raise("UnicodeDecodeError", "'ascii' codec can't decode byte".to_string()); } String::from_utf8(__b.to_vec()).unwrap() };
             image_parts.push(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("image_url")).unwrap()), (("image_url").to_string(), (serde_json::Value::Object(vec![(("url").to_string(), serde_json::to_value(&(format!("data:{};base64,{}", mime, encoded))).unwrap())].into_iter().collect())).clone())].into_iter().collect()));
             continue;
         }
@@ -1819,10 +1819,10 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 対応形式はJPG/PNG/WEBP画像、PDF、DOCX、テキスト系ファイルです。", __str_of(&filename))));
         }
         let mut data = todo!("UNIMPLEMENTED: method `read` has no rule");
-        if ((data).len() as i64) > __data_MAX_ATTACHMENT_BYTES() {
+        if match data {} {
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: 添付サイズは8MBまでです。", __str_of(&filename))));
         }
-        total_bytes += ((data).len() as i64);
+        total_bytes += match data {};
         if total_bytes > __data_MAX_TOTAL_BYTES() {
             __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", "添付ファイルの合計サイズは12MBまでです。"));
         }
@@ -1834,7 +1834,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
                 let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                     // UNIMPLEMENTED: import `pypdf` has no Rust mapping (core/general/ai/ai_input.py:90:16)
-                    text = (PdfReader(BytesIO(data)).pages.into_iter().map(|page| __XlateOrStr::__xlate_or_str((page.extract_text()).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n");
+                    text = (PdfReader(BytesIO(match data {})).pages.into_iter().map(|page| __XlateOrStr::__xlate_or_str((page.extract_text()).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n");
                     None
                 }));
                 match __try_res_0 {
@@ -1882,7 +1882,7 @@ pub async fn build_user_content(prompt: String, attachments: Vec<Value>, images_
                 let mut __try_ret_5: Option<Value> = None;
                 let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    let mut archive = zip::ZipArchive::new(std::fs::File::open(BytesIO(data)).unwrap()).unwrap();
+                    let mut archive = zip::ZipArchive::new(std::fs::File::open(BytesIO(match data {})).unwrap()).unwrap();
                     if archive.getinfo("word/document.xml").file_size > MAX_TEXT_CHARS * 4 {
                         __xlate_raise("AttachmentInputError|ValueError|Exception", format!("{}", format!("{}: DOCX本文のサイズが大きすぎます。", __str_of(&filename))));
                     }

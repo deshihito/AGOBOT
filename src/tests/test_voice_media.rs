@@ -4772,7 +4772,7 @@ impl FakeVoiceClient {
     pub fn is_playing(&mut self) -> bool {
         self.playing
     }
-    pub fn play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn play<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `play` has unannotated parameter `source`")
     }
 }
@@ -4793,7 +4793,7 @@ impl FakeReceiveSink {
     pub fn wants_opus(&mut self) -> bool {
         true
     }
-    pub fn write<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn write<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `write` has unannotated parameter `user`")
     }
     pub fn cleanup(&mut self) {

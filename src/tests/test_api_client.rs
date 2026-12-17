@@ -2566,19 +2566,19 @@ impl APIClientTest {
         self.response = { let __mock = __XlateMock::new("Mock"); __mock.set_attr_py("ok", __XlatePyVal::Bool((true))); __mock.set_attr_py("status_code", __XlatePyVal::Int(((200)) as i128)); __mock };
         { let __mock = ((self.response).attr("json")).clone(); __mock.set_return_py(__XlatePyVal::Dict(vec![(__XlatePyVal::Str(("data").to_string()), __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![(__XlatePyVal::Str(("balance").to_string()), __XlatePyVal::Int(((10)) as i128))])]))])); }
     }
-    pub fn test_select_filters_and_range<__T0>(&mut self, __arg0: __T0) {
+    pub fn test_select_filters_and_range<__T0>(&self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: decorator `@patch('core.support.api_client.requests.post')` on method `test_select_filters_and_range` is unsupported (mock patching is not modelled)")
     }
-    pub fn test_select_after_mutation_preserves_mutation_action<__T0>(&mut self, __arg0: __T0) {
+    pub fn test_select_after_mutation_preserves_mutation_action<__T0>(&self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: decorator `@patch('core.support.api_client.requests.post')` on method `test_select_after_mutation_preserves_mutation_action` is unsupported (mock patching is not modelled)")
     }
-    pub fn test_upsert_and_rpc<__T0>(&mut self, __arg0: __T0) {
+    pub fn test_upsert_and_rpc<__T0>(&self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: decorator `@patch('core.support.api_client.requests.post')` on method `test_upsert_and_rpc` is unsupported (mock patching is not modelled)")
     }
-    pub fn test_rpc_scalar_is_preserved<__T0>(&mut self, __arg0: __T0) {
+    pub fn test_rpc_scalar_is_preserved<__T0>(&self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: decorator `@patch('core.support.api_client.requests.post')` on method `test_rpc_scalar_is_preserved` is unsupported (mock patching is not modelled)")
     }
-    pub fn test_server_error_becomes_api_error_without_leaking_key<__T0>(&mut self, __arg0: __T0) {
+    pub fn test_server_error_becomes_api_error_without_leaking_key<__T0>(&self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: decorator `@patch('core.support.api_client.requests.post')` on method `test_server_error_becomes_api_error_without_leaking_key` is unsupported (mock patching is not modelled)")
     }
     pub fn test_missing_or_complete_environment(&mut self) {

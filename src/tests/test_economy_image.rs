@@ -7966,8 +7966,8 @@ pub const BG: (i64, i64, i64) = (246, 247, 250);
 
 pub fn _open(png: Vec<u8>) -> __XlateImage {
     let mut image = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
-    image.load();
-    image
+    match image {};
+    match image {}
 }
 
 pub struct RendererBasicsTest {
@@ -8216,8 +8216,11 @@ impl WorkshopImageTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut tier_rows = (by_title).get(&serde_json::to_value(&("加工機（購入）")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "加工機（購入）"))).clone();
         let mut legacy_tiers = todo!("UNIMPLEMENTED: method `split` has no rule");
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(tier_rows))]), __XlatePyVal::Int(((((legacy_tiers).len() as i64))) as i128), self.__base.long_message, None);
-        for (row, line) in { let __v = &(tier_rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.zip(legacy_tiers.into_iter()).map(|(__a, __b)| (__a.clone(), __b.clone())).collect::<Vec<_>>() {
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(tier_rows))]), __XlatePyVal::Int(((match legacy_tiers {})) as i128), self.__base.long_message, None);
+        {
+            let __never_51 = match legacy_tiers {};
+            let mut row = match __never_51 {};
+            let mut line = match __never_51 {};
             todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         }
@@ -8226,12 +8229,12 @@ impl WorkshopImageTest {
         __td_49.exit();
     }
     pub fn test_no_machines_renders(&mut self) {
-        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_50.name();
+        let __td_52 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_52.name();
         let (mut cog, mut _store) = self._cog(tmp);
         let mut png = crate::core::general::workshop::cog::workshop_panel_png(cog, 7);
         __xlate_assert_true(__xlate_py_method(__XlatePyVal::Bytes((png).clone()), "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())]), self.__base.long_message, None);
-        __td_50.exit();
+        __td_52.exit();
     }
 }
 
@@ -8270,8 +8273,8 @@ impl LotteryImageTest {
         (__XlateNamespace::new(vec![("lottery_store".to_string(), serde_json::to_value(&(store)).unwrap()), ("bot".to_string(), serde_json::to_value(&(())).unwrap())]), store)
     }
     pub fn test_hero_and_rows_match_legacy_embed(&mut self) {
-        let __td_51 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_51.name();
+        let __td_53 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_53.name();
         let (mut cog, mut store) = self._cog(tmp);
         let mut embed = crate::core::general::circulation::cog::_lottery_embed(cog, 1, false);
         let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), todo!("UNIMPLEMENTED: method `replace` has no rule"))).collect::<std::collections::HashMap<_, _>>();
@@ -8284,11 +8287,11 @@ impl LotteryImageTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut png = crate::core::general::circulation::cog::lottery_panel_png(cog, 1);
         __xlate_assert_true(__xlate_py_method(__XlatePyVal::Bytes((png).clone()), "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())]), self.__base.long_message, None);
-        __td_51.exit();
+        __td_53.exit();
     }
     pub fn test_winners_rows_match_legacy_embed(&mut self) {
-        let __td_52 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_52.name();
+        let __td_54 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_54.name();
         let (mut cog, mut store) = self._cog(tmp);
         store.last_result = || serde_json::Value::Object(vec![(("round_id").to_string(), serde_json::to_value(&(7)).unwrap()), (("winners").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(42)).unwrap()), (("prize").to_string(), serde_json::to_value(&(5000)).unwrap()), (("tickets").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())]))).unwrap()), (("boost").to_string(), serde_json::to_value(&(0)).unwrap())].into_iter().collect());
         let mut embed = crate::core::general::circulation::cog::_lottery_embed(cog, 1, false);
@@ -8299,7 +8302,7 @@ impl LotteryImageTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_from_json(&({ let __v = &(result); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("value").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("5,000 AGO").to_string()), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_52.exit();
+        __td_54.exit();
     }
 }
 
@@ -8340,7 +8343,7 @@ impl RoleShopImageTest {
         let mut embed = crate::core::general::role_shop::cog::shop_embed(&(snapshot), false);
         let mut fields = embed.fields.iter().map(|f| (((*f).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*f).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
         let mut rows = crate::core::general::role_shop::cog::role_shop_rows(&(snapshot));
-        __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r).label).clone()).collect::<Vec<_>>()).iter().map(|__pyv_54| __XlatePyVal::Str((__pyv_54).to_string())).collect()), __xlate_py_list_of(__XlatePyVal::Dict((fields).iter().map(|(__pyk_59, __pyv_60)| (__xlate_py_from_json((__pyk_59)), __xlate_py_from_json((__pyv_60)))).collect())), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((rows.iter().map(|r| ((*r).label).clone()).collect::<Vec<_>>()).iter().map(|__pyv_56| __XlatePyVal::Str((__pyv_56).to_string())).collect()), __xlate_py_list_of(__XlatePyVal::Dict((fields).iter().map(|(__pyk_61, __pyv_62)| (__xlate_py_from_json((__pyk_61)), __xlate_py_from_json((__pyv_62)))).collect())), self.__base.long_message, None);
         for row in rows.iter().cloned() {
             let mut legacy = (fields).get(&serde_json::to_value(&(row.label)).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", row.label))).clone();
             __xlate_assert_true(__xlate_py_method(__xlate_py_from_json(&(legacy)), "startswith", vec![__XlatePyVal::Str((row.value).to_string())]), self.__base.long_message, None);
@@ -8349,14 +8352,14 @@ impl RoleShopImageTest {
             }
         }
         let mut png = crate::core::general::role_shop::cog::role_shop_panel_png(&(snapshot));
-        { let __v = match &(png) { Some(__pyv_62) => __XlatePyVal::Bytes((__pyv_62).clone()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
-        __xlate_assert_true(__xlate_py_method(match &(png) { Some(__pyv_65) => __XlatePyVal::Bytes((__pyv_65).clone()), None => __XlatePyVal::Null }, "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())]), self.__base.long_message, None);
+        { let __v = match &(png) { Some(__pyv_64) => __XlatePyVal::Bytes((__pyv_64).clone()), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        __xlate_assert_true(__xlate_py_method(match &(png) { Some(__pyv_67) => __XlatePyVal::Bytes((__pyv_67).clone()), None => __XlatePyVal::Null }, "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())]), self.__base.long_message, None);
     }
     pub fn test_empty_products_no_image(&mut self) {
         let mut snapshot = serde_json::Value::Object(vec![(("products").to_string(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()), (("grants").to_string(), (serde_json::Value::Object(vec![].into_iter().collect())).clone())].into_iter().collect());
-        { let __v = match &(crate::core::general::role_shop::cog::role_shop_panel_png(&(snapshot))) { Some(__pyv_67) => __XlatePyVal::Bytes((__pyv_67).clone()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(crate::core::general::role_shop::cog::role_shop_panel_png(&(snapshot))) { Some(__pyv_69) => __XlatePyVal::Bytes((__pyv_69).clone()), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         let mut embed = crate::core::general::role_shop::cog::shop_embed(&(snapshot), true);
-        __xlate_assert_eq(match &(embed.description) { Some(__pyv_69) => __XlatePyVal::Str((__pyv_69).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("まだ商品が登録されていません。").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(match &(embed.description) { Some(__pyv_71) => __XlatePyVal::Str((__pyv_71).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("まだ商品が登録されていません。").to_string()), self.__base.long_message, None);
     }
 }
 

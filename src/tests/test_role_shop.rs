@@ -5698,7 +5698,7 @@ impl _Wallet {
         __this.balances = Some(serde_json::to_value(&(balances)).unwrap_or(serde_json::Value::Null));
         __this
     }
-    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_change_balance` has unannotated parameter `user_id`")
     }
 }
@@ -5716,10 +5716,10 @@ impl _Bot {
         __this._guild = Some(guild);
         __this
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
     }
-    pub fn get_guild<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_guild<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_guild` has unannotated parameter `guild_id`")
     }
 }

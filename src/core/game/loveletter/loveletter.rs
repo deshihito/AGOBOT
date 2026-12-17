@@ -1965,7 +1965,7 @@ impl LoveLetterGame {
         }
         Some(((self.players).as_ref().expect("NoneType is not subscriptable")).get((__xlate_value_binop("%", &(self.turn_index).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", __xlate_value_binop("%", &(self.turn_index).clone().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))).unwrap())))).clone())
     }
-    pub fn current_cards<__T0>(&mut self, __arg0: __T0) -> Vec<Value> {
+    pub fn current_cards<__T0>(&self, __arg0: __T0) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `current_cards` has unannotated parameter `player`")
     }
     pub fn begin_turn(&mut self) -> Option<Value> {
@@ -1996,10 +1996,10 @@ impl LoveLetterGame {
         }
         targets
     }
-    pub fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Value {
+    pub fn play<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Value {
         todo!("UNIMPLEMENTED: method `play` has unannotated parameter `target`")
     }
-    pub fn _eliminate<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn _eliminate<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `_eliminate` has unannotated parameter `player`")
     }
     pub fn _after_play(&mut self, event: &Value) {
@@ -2020,7 +2020,7 @@ impl LoveLetterGame {
         }
         let mut idx = todo!("UNIMPLEMENTED: method `index` has no rule");
         for step in 1..__len((self.players).as_ref().expect("object of type 'NoneType' has no len()")) + 1 {
-            let mut nxt = { let __v = &((self.players).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (__pymod(idx + step, __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
+            let mut nxt = { let __v = &((self.players).as_ref().expect("NoneType is not subscriptable")); let __i: i64 = (__pymod(match idx {}, __len((self.players).as_ref().expect("object of type 'NoneType' has no len()")))) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
             if __xlate_value_compare("in", &nxt, &(self.alive).clone().unwrap_or(serde_json::Value::Null)) {
                 self.turn_index = Some({ let _ = (todo!("UNIMPLEMENTED: method `index` has no rule")); serde_json::Value::Null });
                 break;

@@ -2213,43 +2213,43 @@ pub fn board_height(player_count: i64) -> i64 {
 
 pub fn render_board(top_card: String, active_color: Option<String>, players: Vec<Value>, current_idx: i64, direction: i64, deck_count: i64, pending_draw: i64) -> Vec<u8> {
     let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (color shape not proven)");
-    let mut d = __XlateImageDraw { img: (img).clone() };
-    todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    _draw_direction(d, _s(196.0), _s(33.0), _s(19.0), direction);
+    let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+    match d {};
+    match d {};
+    _draw_direction(match d {}, _s(196.0), _s(33.0), _s(19.0), direction);
     let (mut top_color, _) = parse_card(top_card);
     let mut shown_color = { let __v = (active_color).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { Some(__v.unwrap()) } else { top_color } };
     if __xlate_value_compare("in", &serde_json::to_value(&(shown_color)).unwrap(), &serde_json::to_value(&(CARD_COLORS)).unwrap()) {
         let mut chip_w = _s(196.0);
-        todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-        _centered(d, ((_s(((BOARD_W - 36) as f64))) as f64) - __truediv(((chip_w) as f64), 2.0), ((_s(32.0)) as f64), format!("現在の色: {}", shown_color), _font(_s(21.0), false), (255, 255, 255));
+        match d {};
+        _centered(match d {}, ((_s(((BOARD_W - 36) as f64))) as f64) - __truediv(((chip_w) as f64), 2.0), ((_s(32.0)) as f64), format!("現在の色: {}", shown_color), _font(_s(21.0), false), (255, 255, 255));
     }
     if pending_draw > 0 {
         let mut label = format!("ドロー累積 +{}", pending_draw);
         let mut font = _font(_s(22.0), false);
-        let mut tw = todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-        let mut bx = __truediv(((_s(((BOARD_W) as f64)) - tw) as f64), 2.0) - _s(16.0);
-        todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-        _centered(d, __truediv(((_s(((BOARD_W) as f64))) as f64), 2.0), ((_s(96.0)) as f64), label, font, (255, 255, 255));
+        let mut tw = match d {};
+        let mut bx = __truediv(((match tw {}) as f64), 2.0) - _s(16.0);
+        match d {};
+        _centered(match d {}, __truediv(((_s(((BOARD_W) as f64))) as f64), 2.0), ((_s(96.0)) as f64), label, font, (255, 255, 255));
     }
     let (mut card_w, mut card_h) = (168, 235);
     let (mut deck_x, mut pile_x) = (316, 516);
     let mut card_y = if pending_draw <= 0 { 130 } else { 150 };
-    draw_card(img, deck_x, card_y, card_w, card_h, "Wild".to_string(), true, false);
-    d = __XlateImageDraw { img: (img).clone() };
-    _centered(d, ((_s(((deck_x) as f64) + __truediv(((card_w) as f64), 2.0))) as f64), ((_s(((card_y + card_h + 24) as f64))) as f64), format!("山札 残り{}枚", deck_count), _font(_s(20.0), false), FG);
+    draw_card(match img {}, deck_x, card_y, card_w, card_h, "Wild".to_string(), true, false);
+    let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+    _centered(match d {}, ((_s(((deck_x) as f64) + __truediv(((card_w) as f64), 2.0))) as f64), ((_s(((card_y + card_h + 24) as f64))) as f64), format!("山札 残り{}枚", deck_count), _font(_s(20.0), false), FG);
     if __xlate_value_compare("in", &serde_json::to_value(&(shown_color)).unwrap(), &serde_json::to_value(&(CARD_COLORS)).unwrap()) {
-        let mut ring = __XlateImage::new("RGBA", { let __pilpt_2 = (img).size(); __pilpt_2.0 }, { let __pilpt_2 = (img).size(); __pilpt_2.1 }, __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
+        let mut ring = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-        todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
+        match img {};
     }
-    draw_card(img, pile_x, card_y, card_w, card_h, top_card, false, false);
-    d = __XlateImageDraw { img: (img).clone() };
-    _centered(d, ((_s(((pile_x) as f64) + __truediv(((card_w) as f64), 2.0))) as f64), ((_s(((card_y + card_h + 24) as f64))) as f64), "場のカード".to_string(), _font(_s(20.0), false), FG);
-    _draw_players(d, img, players, current_idx);
-    let mut out = todo!("UNIMPLEMENTED: method `convert` has no rule");
+    draw_card(match img {}, pile_x, card_y, card_w, card_h, top_card, false, false);
+    let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+    _centered(match d {}, ((_s(((pile_x) as f64) + __truediv(((card_w) as f64), 2.0))) as f64), ((_s(((card_y + card_h + 24) as f64))) as f64), "場のカード".to_string(), _font(_s(20.0), false), FG);
+    _draw_players(match d {}, match img {}, players, current_idx);
+    let mut out = match img {};
     let mut buf = __XlateBytesIO::new(Vec::new());
-    out.save(buf);
+    match out {};
     buf.getvalue()
 }
 
@@ -2313,17 +2313,17 @@ pub fn render_hand(cards: Vec<String>, mut playable: Option<HashSet<String>>) ->
     let mut width = pad * 2 + per_row * card_w + (per_row - 1) * gap;
     let mut height = pad * 2 + title_h + rows * card_h + (rows - 1) * gap;
     let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (color shape not proven)");
-    let mut d = __XlateImageDraw { img: (img).clone() };
-    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+    let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+    match d {};
     for (i, card) in cards.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         let (mut row, mut col) = __xlate_divmod_i64(i, per_row);
         let mut x = pad + col * (card_w + gap);
         let mut y = pad + title_h + row * (card_h + gap);
-        draw_card(img, x, y, card_w, card_h, card, false, !playable.contains(&card));
+        draw_card(match img {}, x, y, card_w, card_h, card, false, !playable.contains(&card));
     }
-    let mut out = todo!("UNIMPLEMENTED: method `convert` has no rule");
+    let mut out = match img {};
     let mut buf = __XlateBytesIO::new(Vec::new());
-    out.save(buf);
+    match out {};
     buf.getvalue()
 }
 

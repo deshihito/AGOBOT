@@ -4792,7 +4792,7 @@ impl FakeChannel {
         __this.messages = Some(messages);
         __this
     }
-    pub async fn history<__T0>(&mut self, __arg0: __T0) {
+    pub async fn history<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `history` has unannotated parameter `limit`")
     }
 }
@@ -4870,7 +4870,7 @@ impl ImakitaSummaryTest {
         }
         __errs
     }
-    pub fn make_client<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn make_client<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `make_client` has unannotated parameter `error`")
     }
     pub fn completion(&mut self, text: String) -> __XlateNamespace {
@@ -4883,32 +4883,35 @@ impl ImakitaSummaryTest {
         let mut bot_message = FakeMessage::new(4, ("bot output").to_string(), "bot".to_string(), true);
         let mut channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(newest)).unwrap(), serde_json::to_value(&(oldest)).unwrap(), serde_json::to_value(&(bot_message)).unwrap()]))).unwrap());
         trigger.channel = channel.clone();
-        let (mut client, mut create) = self.make_client(Some(self.completion("・話題は最初の話題から新しい話題へ移行。\n・決定事項なし。".to_string())), ());
-        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), client, || 100);
+        let __never_0 = self.make_client(Some(self.completion("・話題は最初の話題から新しい話題へ移行。\n・決定事項なし。".to_string())), ());
+        let mut client = match __never_0 {};
+        let mut create = match __never_0 {};
+        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), match client {}, || 100);
         (cog.on_message(trigger)).await;
-        (create).assert_awaited_once();
-        let mut kwargs = ((create).await_args()).kwargs_pyval();
-        __xlate_assert_eq(__xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("model").to_string())), __XlatePyVal::Str((MODEL).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("max_completion_tokens").to_string())), __XlatePyVal::Int(((220)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(((kwargs)).clone(), __XlatePyVal::Str(("reasoning_effort").to_string())), __XlatePyVal::Str(("low").to_string()), self.__base.long_message, None);
-        let mut prompt = __xlate_py_subscript((__xlate_py_subscript((__xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("messages").to_string()))).clone(), __XlatePyVal::Int(((1)) as i128))).clone(), __XlatePyVal::Str(("content").to_string()));
-        __xlate_assert_cmp(__xlate_py_method(((prompt)).clone(), "index", vec![__XlatePyVal::Str(("bob: 最初の話題").to_string())]), __xlate_py_method(((prompt)).clone(), "index", vec![__XlatePyVal::Str(("alice: 新しい話題").to_string())]), "less", self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("今北産業").to_string()), ((prompt)).clone(), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("bot output").to_string()), ((prompt)).clone(), self.__base.long_message, None);
+        match create {};
+        let mut kwargs = match create {};
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        let mut prompt = match kwargs {};
+        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         (trigger.reply).assert_awaited_once();
         __xlate_assert_in(__XlatePyVal::Str(("・話題は最初").to_string()), __xlate_py_subscript(((((trigger.reply).await_args()).args_pyval())).clone(), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_api_error_details_are_not_sent_to_the_channel(&mut self) {
         let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
         trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, "最近の会話".to_string(), "user".to_string(), false))).unwrap()]))).unwrap());
-        let (mut client, _) = self.make_client({ None }, RuntimeError("HTTP 429 rate limit details"));
-        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), client, || 100);
+        let __never_2 = self.make_client({ None }, RuntimeError("HTTP 429 rate limit details"));
+        let mut client = match __never_2 {};
+        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), match client {}, || 100);
         __xlate_log_capture_begin(Some("cogs.imakita".to_string()), 40i64);
-        let __ut_res_0 = __xlate_catch_future(async {
+        let __ut_res_3 = __xlate_catch_future(async {
             (cog.on_message(trigger)).await;
         }).await;
-        let __ut_records_1 = __xlate_log_capture_end();
-        let _ = __xlate_check_logs(__ut_res_0, __ut_records_1, "cogs.imakita".to_string(), 40i64, false, self.__base.long_message);
+        let __ut_records_4 = __xlate_log_capture_end();
+        let _ = __xlate_check_logs(__ut_res_3, __ut_records_4, "cogs.imakita".to_string(), 40i64, false, self.__base.long_message);
         (trigger.reply).assert_awaited_once_with(vec![__XlatePyVal::Str((FAILURE_MESSAGE).to_string())], vec![("mention_author".to_string(), __XlatePyVal::Bool((false)))]);
         __xlate_assert_not_in(__XlatePyVal::Str(("429").to_string()), __xlate_py_subscript(((((trigger.reply).await_args()).args_pyval())).clone(), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
@@ -4920,10 +4923,12 @@ impl ImakitaSummaryTest {
     pub async fn test_messages_without_trigger_are_ignored(&mut self) {
         let mut message = FakeMessage::new(5, "普通のメッセージ".to_string(), "user".to_string(), false);
         message.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
-        let (mut client, mut create) = self.make_client(Some(self.completion("unused".to_string())), ());
-        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), client, || 100);
+        let __never_6 = self.make_client(Some(self.completion("unused".to_string())), ());
+        let mut client = match __never_6 {};
+        let mut create = match __never_6 {};
+        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), match client {}, || 100);
         (cog.on_message(message)).await;
-        (create).assert_not_awaited();
+        match create {};
         (message.reply).assert_not_awaited();
     }
     pub async fn test_missing_api_key_uses_generic_message(&mut self) {
@@ -4938,22 +4943,26 @@ impl ImakitaSummaryTest {
         let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
         trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, ("recent English chat").to_string(), "user".to_string(), false))).unwrap()]))).unwrap());
         trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]);
-        let (mut client, mut create) = self.make_client(Some(self.completion(("should not be used").to_string())), ());
-        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), client, || 100);
+        let __never_7 = self.make_client(Some(self.completion(("should not be used").to_string())), ());
+        let mut client = match __never_7 {};
+        let mut create = match __never_7 {};
+        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), match client {}, || 100);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_imakita.py:125:8)
-        (create).assert_not_awaited();
+        match create {};
         (trigger.reply).assert_not_awaited();
     }
     pub async fn test_bot_fixer_blocked_guild_does_not_summarize(&mut self) {
         let mut trigger = FakeMessage::new(3, "今北産業".to_string(), "user".to_string(), false);
         trigger.channel = FakeChannel::new(serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(trigger)).unwrap(), serde_json::to_value(&(FakeMessage::new(1, "最近の会話".to_string(), "user".to_string(), false))).unwrap()]))).unwrap());
         trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(99)).unwrap())]);
-        let (mut client, mut create) = self.make_client(Some(self.completion("要約".to_string())), ());
-        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), client, || 100);
+        let __never_8 = self.make_client(Some(self.completion("要約".to_string())), ());
+        let mut client = match __never_8 {};
+        let mut create = match __never_8 {};
+        let mut cog = ImakitaSummaryCog::new(__XlateNamespace::new(vec![("command_prefix".to_string(), serde_json::to_value(&("!")).unwrap())]), match client {}, || 100);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_imakita.py:138:8)
         guard.assert_awaited_once();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        (create).assert_not_awaited();
+        match create {};
         (trigger.reply).assert_not_awaited();
     }
 }

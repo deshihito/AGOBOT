@@ -3848,8 +3848,8 @@ impl GardenView {
         self.clone().clear_items();
         for index in 0..crate::core::general::garden::garden::POT_COUNT {
             let mut button = todo!("UNIMPLEMENTED: discord.ui.Button keyword 'style' type is not provable");
-            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/general/garden/cog.py:126:12)
-            self.clone().add_item(button.clone().into_item());
+            let _ = match button {};
+            todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
         }
         self._add_action_buttons();
     }

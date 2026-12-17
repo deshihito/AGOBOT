@@ -8649,7 +8649,7 @@ impl _FakeWallet {
         __this.balances = Some(serde_json::to_value(&({ let __v = (balances).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Object(vec![].into_iter().collect()) } })).unwrap_or(serde_json::Value::Null));
         __this
     }
-    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_change_balance` has unannotated parameter `user_id`")
     }
 }
@@ -8667,10 +8667,10 @@ impl _FakeBot {
         __this._users = Some(serde_json::to_value(&({ let __v = (users).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Object(vec![].into_iter().collect()) } })).unwrap_or(serde_json::Value::Null));
         __this
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
     }
-    pub async fn fetch_user<__T0>(&mut self, __arg0: __T0) {
+    pub async fn fetch_user<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `fetch_user` has unannotated parameter `user_id`")
     }
 }
@@ -8701,7 +8701,7 @@ impl _FakeResponse {
     pub async fn defer(&mut self, kwargs: HashMap<String, Value>) {
         self.deferred = true;
     }
-    pub async fn send_modal<__T0>(&mut self, __arg0: __T0) {
+    pub async fn send_modal<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `send_modal` has unannotated parameter `modal`")
     }
 }
@@ -9005,7 +9005,7 @@ impl _RecordingWalletCog {
         __this.pay_calls = Vec::<serde_json::Value>::new();
         __this
     }
-    pub async fn pay<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn pay<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `pay` has unannotated parameter `interaction`")
     }
 }
@@ -9071,7 +9071,7 @@ impl PayConfirmFlowTest {
         __xlate_assert_false(__XlatePyVal::Bool((__xlate_block_on(view.__base.interaction_check(other)))), self.__base.long_message, None);
         let mut interaction = _FakeInteraction::new(1);
         __xlate_assert_true(__XlatePyVal::Bool((__xlate_block_on(view.__base.interaction_check(interaction)))), self.__base.long_message, None);
-        __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((wallet.pay_calls).iter().map(|__pyv_140| __xlate_py_from_json((__pyv_140))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let (mut _inter, mut got_receiver, mut got_amount) = { let __seq = &(__xlate_index(&(wallet.pay_calls), 0 as i64)); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null), __seq.get(2).cloned().unwrap_or(serde_json::Value::Null)) };
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -9081,7 +9081,7 @@ impl PayConfirmFlowTest {
         let (mut wallet, mut receiver, mut general) = self._setup();
         let mut view = PayConfirmView(general, 1, receiver, 500);
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__XlatePyVal::List((wallet.pay_calls).iter().map(|__pyv_142| __xlate_py_from_json((__pyv_142))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.response.edited).iter().map(|__pyv_153| { let __pyt_154 = (__pyv_153); __XlatePyVal::Tuple(vec![__XlatePyVal::List((&__pyt_154.0).iter().map(|__pyv_155| __xlate_py_from_json((__pyv_155))).collect()), __XlatePyVal::Dict((&__pyt_154.1).iter().map(|(__pyk_156, __pyv_157)| (__XlatePyVal::Str((__pyk_156).to_string()), __xlate_py_from_json((__pyv_157)))).collect())]) }).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("キャンセル").to_string()), __xlate_py_method(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((interaction.response.edited).iter().map(|__pyv_243| { let __pyt_244 = (__pyv_243); __XlatePyVal::Tuple(vec![__XlatePyVal::List((&__pyt_244.0).iter().map(|__pyv_245| __xlate_py_from_json((__pyv_245))).collect()), __XlatePyVal::Dict((&__pyt_244.1).iter().map(|(__pyk_246, __pyv_247)| (__XlatePyVal::Str((__pyk_246).to_string()), __xlate_py_from_json((__pyv_247)))).collect())]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), "get", vec![__XlatePyVal::Str(("content").to_string()), if __xlate_py_truthy(&(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((interaction.response.edited).iter().map(|__pyv_198| { let __pyt_199 = (__pyv_198); __XlatePyVal::Tuple(vec![__XlatePyVal::List((&__pyt_199.0).iter().map(|__pyv_200| __xlate_py_from_json((__pyv_200))).collect()), __XlatePyVal::Dict((&__pyt_199.1).iter().map(|(__pyk_201, __pyv_202)| (__XlatePyVal::Str((__pyk_201).to_string()), __xlate_py_from_json((__pyv_202)))).collect())]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)))) { __xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((interaction.response.edited).iter().map(|__pyv_223| { let __pyt_224 = (__pyv_223); __XlatePyVal::Tuple(vec![__XlatePyVal::List((&__pyt_224.0).iter().map(|__pyv_225| __xlate_py_from_json((__pyv_225))).collect()), __XlatePyVal::Dict((&__pyt_224.1).iter().map(|(__pyk_226, __pyv_227)| (__XlatePyVal::Str((__pyk_226).to_string()), __xlate_py_from_json((__pyv_227)))).collect())]) }).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)) } else { __XlatePyVal::Str(("").to_string()) }]), self.__base.long_message, None);

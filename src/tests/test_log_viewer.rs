@@ -4884,37 +4884,52 @@ impl LogsCommandTests {
         __xlate_assert_in(__XlatePyVal::Str(("取得できるログはありません").to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((sent).iter().map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_nonpositive_line_count_rejected(&mut self) {
-        let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        (cog.logs.callback(cog, ctx, 0)).await;
-        __xlate_assert_in(__XlatePyVal::Str(("1 以上").to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((sent).iter().map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        let __never_10 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut cog = match __never_10 {};
+        let mut ctx = match __never_10 {};
+        let mut sent = match __never_10 {};
+        match cog {};
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_invalid_level_rejected(&mut self) {
-        let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        (cog.logs.callback(cog, ctx, 30, "BOGUS")).await;
-        __xlate_assert_in(__XlatePyVal::Str(("無効な重要度").to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((sent).iter().map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        let __never_11 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut cog = match __never_11 {};
+        let mut ctx = match __never_11 {};
+        let mut sent = match __never_11 {};
+        match cog {};
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_latest_lines_selected(&mut self) {
-        let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        (cog.logs.callback(cog, ctx, 2)).await;
-        let mut content = __xlate_str_index(&__xlate_str_index(&__xlate_index(&(sent), 0 as i64), 0 as i64), 0 as i64);
-        __xlate_assert_in(__XlatePyVal::Str(("最新 2 件 / 保持 5 件").to_string()), __XlatePyVal::Str((content).to_string()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("[WARNING] 注意").to_string()), __XlatePyVal::Str((content).to_string()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("[ERROR] また壊れた").to_string()), __XlatePyVal::Str((content).to_string()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("起動しました").to_string()), __XlatePyVal::Str((content).to_string()), self.__base.long_message, None);
+        let __never_12 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut cog = match __never_12 {};
+        let mut ctx = match __never_12 {};
+        let mut sent = match __never_12 {};
+        match cog {};
+        let mut content = match sent {};
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_level_filter_is_case_insensitive(&mut self) {
-        let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        (cog.logs.callback(cog, ctx, 30, "error")).await;
-        let mut content = __xlate_str_index(&__xlate_str_index(&__xlate_index(&(sent), 0 as i64), 0 as i64), 0 as i64);
-        __xlate_assert_in(__XlatePyVal::Str(("重要度: ERROR").to_string()), __XlatePyVal::Str((content).to_string()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("保持 2 件").to_string()), __XlatePyVal::Str((content).to_string()), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("何か壊れた").to_string()), __XlatePyVal::Str((content).to_string()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("[INFO]").to_string()), __XlatePyVal::Str((content).to_string()), self.__base.long_message, None);
+        let __never_14 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut cog = match __never_14 {};
+        let mut ctx = match __never_14 {};
+        let mut sent = match __never_14 {};
+        match cog {};
+        let mut content = match sent {};
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_level_with_no_matches(&mut self) {
-        let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        (cog.logs.callback(cog, ctx, 30, "CRITICAL")).await;
-        __xlate_assert_in(__XlatePyVal::Str(("見つかりませんでした").to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((sent).iter().map(|__pyv_24| __XlatePyVal::Str((__pyv_24).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        let __never_15 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut cog = match __never_15 {};
+        let mut ctx = match __never_15 {};
+        let mut sent = match __never_15 {};
+        match cog {};
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_code_fence_is_escaped(&mut self) {
         let (mut cog, mut ctx, mut sent) = _make_cog(vec![("[INFO] ``` 埋め込み").to_string()], true);
@@ -4924,10 +4939,13 @@ impl LogsCommandTests {
         __xlate_assert_eq(__xlate_py_method(__XlatePyVal::Str((content).to_string()), "count", vec![__XlatePyVal::Str(("```").to_string())]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub async fn test_all_logs_file_attached(&mut self) {
-        let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        (cog.logs.callback(cog, ctx, 2)).await;
-        let mut kwargs = __xlate_str_index(&__xlate_index(&(sent), 0 as i64), 1 as i64);
-        let mut attached = todo!("UNIMPLEMENTED: method `get` has no rule");
+        let __never_16 = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut cog = match __never_16 {};
+        let mut ctx = match __never_16 {};
+        let mut sent = match __never_16 {};
+        match cog {};
+        let mut kwargs = match sent {};
+        let mut attached = match kwargs {};
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }

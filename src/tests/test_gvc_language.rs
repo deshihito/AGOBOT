@@ -4756,7 +4756,7 @@ impl FakeBot {
         __this._admin_ids = Some(serde_json::to_value(&(({ let __v = &(admin_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>()))).unwrap());
         __this
     }
-    pub async fn is_owner<__T0>(&mut self, __arg0: __T0) {
+    pub async fn is_owner<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `is_owner` has unannotated parameter `user`")
     }
 }
@@ -4780,7 +4780,7 @@ impl FakeResponder {
     }
     pub async fn defer(&mut self) {
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }
@@ -4934,10 +4934,10 @@ impl FakeGuildStore {
         __this.updates = Vec::<serde_json::Value>::new();
         __this
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn get<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")
     }
-    pub async fn update<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn update<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `update` has unannotated parameter `guild_id`")
     }
 }

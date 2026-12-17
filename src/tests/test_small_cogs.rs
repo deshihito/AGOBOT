@@ -5649,7 +5649,7 @@ impl PyFileTreeTests {
         }
         __errs
     }
-    pub fn _tree<__T0>(&mut self, __arg0: __T0) {
+    pub fn _tree<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `_tree` has unannotated parameter `root`")
     }
     pub fn test_tree_lists_py_files_and_dirs_with_py(&mut self) {
@@ -5673,11 +5673,11 @@ impl PyFileTreeTests {
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_no_py_files(&mut self) {
-        let __td_1 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_1.name();
+        let __td_2 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_2.name();
         { let __s = &"x"; std::fs::write(&std::path::PathBuf::from(tmp).join("a.txt"), __s).unwrap(); __s.chars().count() as i64 };
         let mut tree = self._tree(tmp);
-        __td_1.exit();
+        __td_2.exit();
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }

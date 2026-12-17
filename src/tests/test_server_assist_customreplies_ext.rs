@@ -5390,7 +5390,7 @@ impl FakeRole {
         __this.position = position;
         __this
     }
-    pub fn __lt__<__T0>(&mut self, __arg0: __T0) {
+    pub fn __lt__<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `__lt__` has unannotated parameter `other`")
     }
 }
@@ -5420,7 +5420,7 @@ impl FakeAuthor {
         __this.add_roles = __XlateMock::new("AsyncMock");
         __this
     }
-    pub async fn _add<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn _add<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_add` has unannotated parameter `role`")
     }
 }
@@ -5444,7 +5444,7 @@ impl FakeGuild {
         __this.me = __XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(serde_json::to_value(&(999)).unwrap(), 10))).unwrap())]);
         __this
     }
-    pub fn get_role<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_role<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
     }
 }
@@ -5539,7 +5539,7 @@ impl CustomReplyExtTest {
         { let __cleanup_arg_0 = { None }; self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { crate::core::support::guild_settings::set_store(__cleanup_arg_0); }))); };
         crate::core::support::server_assist::features::customreplies::reset_cache();
     }
-    pub async fn _setup<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn _setup<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_setup` has unannotated parameter `replies`")
     }
     pub async fn test_variables_are_expanded(&mut self) {

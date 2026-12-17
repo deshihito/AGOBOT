@@ -6548,7 +6548,7 @@ impl _FixedRoll {
         __this.roll = Some(roll);
         __this
     }
-    pub fn randint<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn randint<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `randint` has unannotated parameter `a`")
     }
 }
@@ -6898,7 +6898,7 @@ impl RenderTest {
         let mut fortune = crate::core::general::omikuji::fortunes::Fortune::new(23, "大凶".to_string(), __xlate_index(&((crate::core::general::omikuji::fortunes::__data_WAKA()).get("大凶").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶"))).clone()), 0 as i64), __xlate_index(&((crate::core::general::omikuji::fortunes::__data_SUMMARIES()).get("大凶").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "大凶"))).clone()), 0 as i64), crate::core::general::omikuji::fortunes::__data_ITEMS().iter().cloned().map(|name| (name.clone(), { let __kf = |__xlate_elem: String| ((__xlate_elem).chars().count() as i64); (pools).get((name).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", name))).clone().iter().cloned().map(|__x| (__kf(__x.clone()), __x)).reduce(|__a, __b| if __b.0.partial_cmp(&__a.0) == Some(std::cmp::Ordering::Greater) { __b } else { __a }).map(|__p| __p.1).unwrap_or_else(|| __xlate_raise("ValueError", "max() iterable argument is empty".to_string())) })).collect::<Vec<_>>(), "normal".to_string());
         let mut img = todo!("UNIMPLEMENTED: method `convert` has no rule");
         // UNIMPLEMENTED: function `is_ink` has unannotated parameter(s): px (tests/test_omikuji.py:229:8)
-        let mut invaded = { let mut __out: Vec<_> = Vec::new(); for y in (1898..1932).collect::<Vec<i64>>().iter() { for x in (50..130).collect::<Vec<i64>>().iter() { if is_ink(img.getpixel(((*x), (*y)))) { __out.push(((*x), (*y))); }}} __out };
+        let mut invaded = { let mut __out: Vec<_> = Vec::new(); for y in (1898..1932).collect::<Vec<i64>>().iter() { for x in (50..130).collect::<Vec<i64>>().iter() { if is_ink(match img {}) { __out.push(((*x), (*y))); }}} __out };
         __xlate_assert_eq(__XlatePyVal::List((invaded).iter().map(|__pyv_152| { let __pyt_153 = (__pyv_152); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_153.0)) as i128), __XlatePyVal::Int((*(&__pyt_153.1)) as i128)]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
 }
@@ -6989,7 +6989,7 @@ impl TriggerTest {
     pub fn tearDown(&mut self) {
         self._tmp.cleanup();
     }
-    pub async fn _dispatch<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn _dispatch<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_dispatch` has unannotated parameter `message`")
     }
     pub async fn test_ja_guild_trigger_posts_result(&mut self) {
@@ -7473,10 +7473,10 @@ impl RenderGamingTest {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        img.seek(0);
-        let mut first = img.convert("RGB").getpixel((29, 990));
-        img.seek(__floordiv(crate::core::general::omikuji::render::GAMING_FRAMES, 2));
-        let mut middle = img.convert("RGB").getpixel((29, 990));
+        match img {};
+        let mut first = match img {};
+        match img {};
+        let mut middle = match img {};
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
@@ -7484,12 +7484,12 @@ impl RenderGamingTest {
     pub fn test_other_formats_stay_png(&mut self) {
         for fmt in { let __t = (("normal".to_string(), "luxury".to_string(), "spicy".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let (mut data, mut filename) = crate::core::general::omikuji::render::render_omikuji_image(self._fortune(fmt, "大吉".to_string()));
-            let __ut_label_268 = vec![format!("format={}", __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string())))].join(", ");
-            let __ut_res_267 = __xlate_catch(|| {
+            let __ut_label_269 = vec![format!("format={}", __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string())))].join(", ");
+            let __ut_res_268 = __xlate_catch(|| {
                 __xlate_assert_eq(__XlatePyVal::Str((filename).to_string()), __XlatePyVal::Str(("omikuji.png").to_string()), self.__base.long_message, None);
                 __xlate_assert_true(__xlate_py_method(__XlatePyVal::Bytes((data).clone()), "startswith", vec![__XlatePyVal::Bytes((vec![137u8, 80u8, 78u8, 71u8]).clone())]), self.__base.long_message, None);
             });
-            if let Err((__kind, __msg)) = __ut_res_267 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_268, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
+            if let Err((__kind, __msg)) = __ut_res_268 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_269, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
     }
 }
@@ -7525,9 +7525,9 @@ impl RegistryTest {
     pub fn test_omikuji_is_registered_in_fortune_genre(&mut self) {
         // project import `core.general` resolved via crate::
         use crate::core::general::common::GENERAL_GENRES;
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::Dict(GENERAL_GENRES.iter().map(|__pyv_271| (__XlatePyVal::Str((&__pyv_271.0).to_string()), { let __pyt_272 = (&__pyv_271.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_272.0).to_string()), __XlatePyVal::Str((&__pyt_272.1).to_string())]) })).collect()), __XlatePyVal::Str(("fortune").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("占い").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::Dict(GENERAL_GENRES.iter().map(|__pyv_272| (__XlatePyVal::Str((&__pyv_272.0).to_string()), { let __pyt_273 = (&__pyv_272.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_273.0).to_string()), __XlatePyVal::Str((&__pyt_273.1).to_string())]) })).collect()), __XlatePyVal::Str(("fortune").to_string())), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("占い").to_string()), self.__base.long_message, None);
         let mut spec = crate::core::general::action_registry::default_registry().get("general:omikuji".to_string(), { None });
-        { let __v = match &(spec) { Some(__pyv_281) => { let __pyo_282 = (__pyv_281); __XlatePyVal::Object(format!("{:?}", __pyo_282), "ActionSpec".to_string(), vec![("id".to_string(), __XlatePyVal::Str((&__pyo_282.id).to_string())), ("root".to_string(), __XlatePyVal::Str((&__pyo_282.root).to_string())), ("value".to_string(), __XlatePyVal::Str((&__pyo_282.value).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_282.label).to_string())), ("genre".to_string(), __XlatePyVal::Str((&__pyo_282.genre).to_string())), ("genre_label".to_string(), __XlatePyVal::Str((&__pyo_282.genre_label).to_string())), ("description".to_string(), __XlatePyVal::Str((&__pyo_282.description).to_string())), ("params".to_string(), __XlatePyVal::List((&__pyo_282.params).iter().map(|__pyv_283| { let __pyo_284 = (__pyv_283); __XlatePyVal::Object(format!("{:?}", __pyo_284), "ParamSpec".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_284.name).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_284.label).to_string())), ("type".to_string(), __XlatePyVal::Str((&__pyo_284.r#type).to_string())), ("required".to_string(), __XlatePyVal::Bool(*(&__pyo_284.required))), ("default".to_string(), __xlate_py_from_json((&__pyo_284.default))), ("min_value".to_string(), match (&__pyo_284.min_value) { Some(__pyv_285) => __XlatePyVal::Float(*(__pyv_285)), None => __XlatePyVal::Null }), ("max_value".to_string(), match (&__pyo_284.max_value) { Some(__pyv_286) => __XlatePyVal::Float(*(__pyv_286)), None => __XlatePyVal::Null }), ("help".to_string(), __XlatePyVal::Str((&__pyo_284.help).to_string()))], vec!["ParamSpec".to_string()]) }).collect())), ("permission".to_string(), match (&__pyo_282.permission) { Some(__pyv_287) => __XlatePyVal::Str((__pyv_287).to_string()), None => __XlatePyVal::Null }), ("risk".to_string(), __XlatePyVal::Str((&__pyo_282.risk).to_string())), ("surfaces".to_string(), __XlatePyVal::Set((&__pyo_282.surfaces).iter().map(|__pyv_288| __XlatePyVal::Str((__pyv_288).to_string())).collect())), ("executor".to_string(), __XlatePyVal::Str((&__pyo_282.executor).to_string()))], vec!["ActionSpec".to_string()]) }, None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
+        { let __v = match &(spec) { Some(__pyv_282) => { let __pyo_283 = (__pyv_282); __XlatePyVal::Object(format!("{:?}", __pyo_283), "ActionSpec".to_string(), vec![("id".to_string(), __XlatePyVal::Str((&__pyo_283.id).to_string())), ("root".to_string(), __XlatePyVal::Str((&__pyo_283.root).to_string())), ("value".to_string(), __XlatePyVal::Str((&__pyo_283.value).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_283.label).to_string())), ("genre".to_string(), __XlatePyVal::Str((&__pyo_283.genre).to_string())), ("genre_label".to_string(), __XlatePyVal::Str((&__pyo_283.genre_label).to_string())), ("description".to_string(), __XlatePyVal::Str((&__pyo_283.description).to_string())), ("params".to_string(), __XlatePyVal::List((&__pyo_283.params).iter().map(|__pyv_284| { let __pyo_285 = (__pyv_284); __XlatePyVal::Object(format!("{:?}", __pyo_285), "ParamSpec".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_285.name).to_string())), ("label".to_string(), __XlatePyVal::Str((&__pyo_285.label).to_string())), ("type".to_string(), __XlatePyVal::Str((&__pyo_285.r#type).to_string())), ("required".to_string(), __XlatePyVal::Bool(*(&__pyo_285.required))), ("default".to_string(), __xlate_py_from_json((&__pyo_285.default))), ("min_value".to_string(), match (&__pyo_285.min_value) { Some(__pyv_286) => __XlatePyVal::Float(*(__pyv_286)), None => __XlatePyVal::Null }), ("max_value".to_string(), match (&__pyo_285.max_value) { Some(__pyv_287) => __XlatePyVal::Float(*(__pyv_287)), None => __XlatePyVal::Null }), ("help".to_string(), __XlatePyVal::Str((&__pyo_285.help).to_string()))], vec!["ParamSpec".to_string()]) }).collect())), ("permission".to_string(), match (&__pyo_283.permission) { Some(__pyv_288) => __XlatePyVal::Str((__pyv_288).to_string()), None => __XlatePyVal::Null }), ("risk".to_string(), __XlatePyVal::Str((&__pyo_283.risk).to_string())), ("surfaces".to_string(), __XlatePyVal::Set((&__pyo_283.surfaces).iter().map(|__pyv_289| __XlatePyVal::Str((__pyv_289).to_string())).collect())), ("executor".to_string(), __XlatePyVal::Str((&__pyo_283.executor).to_string()))], vec!["ActionSpec".to_string()]) }, None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_eq(__XlatePyVal::Str(((spec).as_ref().expect("NoneType has no attribute").genre.clone()).to_string()), __XlatePyVal::Str(("fortune").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str(((spec).as_ref().expect("NoneType has no attribute").label.clone()).to_string()), __XlatePyVal::Str(("おみくじ").to_string()), self.__base.long_message, None);
     }

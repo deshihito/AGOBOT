@@ -6954,13 +6954,13 @@ impl AdsFakeStore {
     pub async fn ensure_loaded(&mut self) {
         let _ = ();
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn get<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")
     }
-    pub async fn update<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn update<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `update` has unannotated parameter `guild_id`")
     }
-    pub fn section<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn section<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `section` has unannotated parameter `guild_id`")
     }
 }

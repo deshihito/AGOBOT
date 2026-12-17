@@ -3987,7 +3987,7 @@ pub fn build_view(message_id: i64, g: &Value) -> __XlateView {
 // UNIMPLEMENTED: class GiveawayCog: inheritance from commands.Cog is not supported in v1 (core/game/giveaway/cog.py:128:0)
 
 pub async fn setup(bot: __XlateBot) {
-    { let __bot = bot.clone(); __bot.add_cog(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").__xlate_cog_meta()) };
+    todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
 }
 
 fn main() {}

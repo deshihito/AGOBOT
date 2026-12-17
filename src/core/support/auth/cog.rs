@@ -2560,24 +2560,24 @@ impl QuestionModal {
         let mut ans2 = todo!("UNIMPLEMENTED: method `strip` has no rule");
         let mut ans3 = todo!("UNIMPLEMENTED: method `strip` has no rule");
         let mut ans4 = todo!("UNIMPLEMENTED: method `strip` has no rule").to_uppercase();
-        if (((ans1).chars().count() as i64) > 5 || ((ans1).chars().count() as i64) == 0) {
+        if (match ans1 {} || match ans1 {}) {
             todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
-        if !vec!["堅実型".to_string(), "発想型".to_string()].contains(&(ans3)) {
+        if match ans3 {} {
             todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
-        if !vec!["Y".to_string(), "N".to_string(), "Ｙ".to_string(), "Ｎ".to_string()].contains(&(ans4)) {
+        if match ans4 {} {
             todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
         let mut role = todo!("UNIMPLEMENTED: method `get_role` has no rule");
-        if role.is_none() {
+        if match role {} {
             todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
-        if interaction.get_attr("user").get("roles").cloned().unwrap_or(serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap()).get(&role).is_some() {
+        if match role {} {
             todo!("UNIMPLEMENTED: method `send_message` has no rule");
             return;
         }
@@ -2638,7 +2638,7 @@ impl QuestionModal {
         }
         let mut intro_channel = if (self.intro_channel_id).as_ref().is_some_and(|__x| (*__x != 0)) { todo!("UNIMPLEMENTED: method `get_channel` has no rule") } else { () };
         if intro_channel {
-            let mut content = format!("【あだ名】\n{}\n\n【一番のウリ】\n{}\n\n【タイプ】\n{}\n\n【自分への寛容さ】\n{}", ans1, ans2, ans3, ans4);
+            let mut content = format!("【あだ名】\n{}\n\n【一番のウリ】\n{}\n\n【タイプ】\n{}\n\n【自分への寛容さ】\n{}", match ans1 {}, match ans2 {}, match ans3 {}, match ans4 {});
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_22: Option<()> = None;

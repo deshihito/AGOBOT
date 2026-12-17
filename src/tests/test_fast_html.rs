@@ -8324,7 +8324,7 @@ impl FlowTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((harness.spawned).iter().map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (__xlate_index(&(harness.spawned), 0 as i64)).await;
     }
-    pub fn _bot_returning<__T0>(&mut self, __arg0: __T0) {
+    pub fn _bot_returning<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `_bot_returning` cannot be determined uniquely from its return statements (tests/test_fast_html.py:218:4)")
     }
     pub async fn test_success_posts_result_with_view(&mut self) {

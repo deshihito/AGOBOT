@@ -4813,10 +4813,10 @@ impl WorkshopCog {
                 let mut price = __xlate_val_to_i64(&(tier).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone());
                 let mut wallet = self._wallet();
                 let mut debit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                if match debit {} {
                     return Some(workshop_action_failed(&(serde_json::Value::String(("コインが不足しています。").to_string()))));
                 }
-                if debit.is_none() {
+                if match debit {} {
                     return Some(workshop_action_failed(&(serde_json::to_value(&(COIN_UPDATE_FAILED_RETRY)).unwrap())));
                 }
                 {
@@ -4841,7 +4841,7 @@ impl WorkshopCog {
                                     let __h_res_49 = __xlate_catch_future((async || -> Option<String> {
                                         let exc: String = __exc.msg.clone();
                                         let mut refund = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                                        if refund.is_none() {
+                                        if match refund {} {
                                             __data_logger().critical(&format!("workshop: 加工機購入の返金に失敗しました。手動で戻してください user={} amount={}", uid, price));
                                             return Some(workshop_action_failed(&(serde_json::to_value(&(format!("{}\n{}", exc, REFUND_FAILED_CONTACT))).unwrap())));
                                         }

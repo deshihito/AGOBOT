@@ -3518,7 +3518,7 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
         let mut hc = hrng.choice(&vec![(244, 114, 182, 110), (249, 168, 212, 130), (236, 72, 153, 80), (255, 255, 255, 120)]);
         _miq_heart(hd, serde_json::to_value(&(hx)).unwrap(), hy, hs, hc);
     }
-    img = todo!("UNIMPLEMENTED: method `convert` has no rule");
+    let _ = todo!("UNIMPLEMENTED: method `convert` has no rule");
     let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut pink = (219, 39, 119);
     let mut ink = (74, 34, 54);
@@ -3530,18 +3530,18 @@ pub fn render_miq_pair_png(entries: Vec<Value>, font_path: Option<String>) -> Ve
         let (mut left, mut right) = (__xlate_index(&(items), 0 as i64), __xlate_index(&(items), 1 as i64));
         draw_person(300, 196, 190, left);
         draw_person(900, 196, 190, right);
-        img = draw_heart(600, 208, 235);
-        d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+        let _ = draw_heart(600, 208, 235);
+        let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
         draw_bubble(vec![56, 452, 566, 586], left);
         draw_bubble(vec![634, 452, 1144, 586], right);
     } else if !(items).is_empty() {
         let mut entry = __xlate_index(&(items), 0 as i64);
         draw_person(600, 190, 200, entry);
-        img = draw_heart(806, 118, 118);
-        d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+        let _ = draw_heart(806, 118, 118);
+        let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
         draw_bubble(vec![250, 452, 950, 586], entry);
     }
-    _miq_save_png(img)
+    _miq_save_png(match img {})
 }
 
 pub fn render_miq_versus_png(entries: Vec<Value>, font_path: Option<String>) -> Vec<u8> {

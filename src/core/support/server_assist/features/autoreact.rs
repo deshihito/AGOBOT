@@ -3393,10 +3393,10 @@ pub async fn on_message(cog: &Value, message: &Value) {
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut permissions = todo!("UNIMPLEMENTED: method `permissions_for` has no rule");
-                if !(getattr(permissions, "read_message_history", false)) {
+                if !(getattr(match permissions {}, "read_message_history", false)) {
                     return Some(());
                 }
-                if !(getattr(permissions, "add_reactions", false)) {
+                if !(getattr(match permissions {}, "add_reactions", false)) {
                     return Some(());
                 }
                 None
@@ -3448,8 +3448,8 @@ pub async fn on_message(cog: &Value, message: &Value) {
         return;
     }
     let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
-    { let __ga0 = task; let mut __g = __global__tasks().lock().unwrap(); { __g.insert(__ga0); } };
-    task.add_done_callback(__global__tasks().lock().unwrap().clone().discard);
+    { let __ga0 = match task {}; let mut __g = __global__tasks().lock().unwrap(); { __g.insert(__ga0); } };
+    match task {};
 }
 
 #[derive(Clone)]

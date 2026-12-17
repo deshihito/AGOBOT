@@ -168,8 +168,8 @@ impl SpeechDetector {
             return false;
         }
         let mut stereo = todo!("UNIMPLEMENTED: method `astype` has no rule");
-        let mut mono = stereo.mean();
-        let mut mono_16k = np.clip(resample_poly(mono, 1, 3), -32768, 32767).astype(np.int16);
+        let mut mono = match stereo {};
+        let mut mono_16k = np.clip(resample_poly(match mono {}, 1, 3), -32768, 32767).astype(np.int16);
         self._pending.extend(mono_16k.tobytes());
         let mut detected = false;
         while ((self._pending).len() as i64) >= __data_FRAME_BYTES() {

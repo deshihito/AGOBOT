@@ -8949,7 +8949,7 @@ impl WelcomeCardFontTest {
         // PIL import (subset mapped)
         fn name_band(png: Vec<u8>) -> Vec<u8> {
             let mut img = todo!("UNIMPLEMENTED: method `convert` has no rule");
-            img.crop((300, 140, 990, 225)).tobytes()
+            match img {}
         }
         let mut card_a = crate::core::support::server_assist::features::welcome::render_welcome_card({ None }, "でし".to_string(), "テストサーバー".to_string(), Some(157), "white".to_string());
         let mut card_b = crate::core::support::server_assist::features::welcome::render_welcome_card({ None }, "あい".to_string(), "テストサーバー".to_string(), Some(157), "white".to_string());

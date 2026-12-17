@@ -4843,10 +4843,10 @@ impl FakeKV {
         }
         serde_json::Value::Object((self.remote).as_ref().expect("NoneType has no attribute 'items'").as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (key, value) = __comp_item.clone(); Some((key, (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone())) }).collect::<serde_json::Map<_, _>>())
     }
-    pub async fn set<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn set<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
     }
-    pub async fn delete<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn delete<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `key`")
     }
 }

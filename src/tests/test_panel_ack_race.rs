@@ -6748,7 +6748,7 @@ impl ExpAckOrderTest {
     pub fn make_cog_and_interaction(&mut self, events: Vec<String>) -> (crate::cogs::general::GeneralCog, __XlateNamespace) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_panel_ack_race.py:152:8)
         let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        let _ = match cog {};
         async fn defer(kwargs: HashMap<String, Value>) {
             events.push("defer".to_string());
         }
@@ -6756,7 +6756,7 @@ impl ExpAckOrderTest {
             events.push("followup".to_string());
         }
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (cog, interaction)
+        (match cog {}, interaction)
     }
     pub async fn run_dispatch(&mut self, value: String, view_class_name: String) {
         // project import `cogs.general` resolved via crate::
@@ -6941,7 +6941,7 @@ impl SlowCallbackRaceTest {
         interaction.set_attr("response", serde_json::to_value(&(FakeResponse::new(serde_json::Value::Null))).unwrap());
         interaction.set_attr("followup", serde_json::to_value(&(FakeFollowup::new())).unwrap());
         let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        let _ = match cog {};
         let mut layout_view = PanelLayoutView::new(MinimalPanel::new());
         // UNIMPLEMENTED: function `slow_load` has unannotated parameter(s): self (tests/test_panel_ack_race.py:285:8)
         let mut callback = || async {
@@ -6950,7 +6950,7 @@ impl SlowCallbackRaceTest {
                 let mut __try_ret_16: Option<()> = None;
                 let mut __try_pend_17: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_15 = __xlate_catch_future((async || -> Option<()> {
-                    (cog.dispatch_general(interaction, "exp_ranking".to_string())).await;
+                    match cog {};
                     None
                 })()).await;
                 match __try_res_15 {

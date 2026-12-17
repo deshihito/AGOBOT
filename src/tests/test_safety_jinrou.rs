@@ -8932,13 +8932,15 @@ impl SetupRolesTest {
     }
     pub fn test_all_roles_reachable_in_exclude_selects(&mut self) {
         let mut view = SetupView::new(self.game, (), self.channel);
-        let mut selects = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule").into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
-        for sel in selects {
-            __xlate_assert_cmp(__XlatePyVal::Int(((((sel.options).len() as i64))) as i128), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
+        let mut selects = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule");
+        {
+            let __never_36 = match selects {};
+            let mut sel = match __never_36 {};
+            __xlate_assert_cmp(__XlatePyVal::Int(((match sel {})) as i128), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
         }
-        let mut exc_selects = selects.into_iter().filter(|s| __XlateOrStr::__xlate_or_str((s.placeholder).clone(), || ("").to_string()).contains("除外")).map(|s| s).collect::<Vec<_>>();
-        __xlate_assert_eq(__XlatePyVal::Int(((((exc_selects).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        let mut values = { let mut __out: Vec<_> = Vec::new(); for s in exc_selects.into_iter() { for opt in s.options.into_iter() { __out.push(opt.value); }} __out };
+        let mut exc_selects = match selects {};
+        __xlate_assert_eq(__XlatePyVal::Int(((match exc_selects {})) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        let mut values = { let mut __out: Vec<_> = Vec::new(); for s in match exc_selects {} { for opt in match s {} { __out.push(match opt {}); }} __out };
         __xlate_assert_eq(__XlatePyVal::Int(((((crate::core::game::jinrou::views::SetupView::__classvar_ALL_ROLES()).len() as i64))) as i128), __XlatePyVal::Int(((26)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::Int(((((values).len() as i64))) as i128), __XlatePyVal::Int(((((values.into_iter().collect::<std::collections::HashSet<_>>()).len() as i64))) as i128), self.__base.long_message, None);
@@ -8948,15 +8950,15 @@ impl SetupRolesTest {
         let mut view = SetupView::new(self.game, (), self.channel);
         let mut inter = __XlateNamespace::new(vec![("data".to_string(), serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::Value::String(("ヤンデレ").to_string())]))).unwrap())].into_iter().collect())), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
         (view._exc_callback_b(inter)).await;
-        __xlate_assert_in(__XlatePyVal::Str(("ヤンデレ").to_string()), __XlatePyVal::List((self.game.excluded_roles).iter().map(|__pyv_37| __xlate_py_from_json((__pyv_37))).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("ヤンデレ").to_string()), __XlatePyVal::List((self.game.excluded_roles).iter().map(|__pyv_38| __xlate_py_from_json((__pyv_38))).collect()), self.__base.long_message, None);
     }
     pub fn test_adv_roles_include_netmin_and_fit_select(&mut self) {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(__XlatePyVal::Int(((((crate::core::game::jinrou::views::AdvancedSetupView::__classvar_ADV_ROLES()).len() as i64))) as i128), __XlatePyVal::Int(((25)) as i128), "less_equal", self.__base.long_message, None);
         self.game.required_roles = { let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() };
         let mut view = AdvancedSetupView::new(self.game, (), self.channel);
-        let mut selects = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule").into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| c).collect::<Vec<_>>();
-        __xlate_assert_eq(__XlatePyVal::Int(((((selects).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        let mut selects = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule");
+        __xlate_assert_eq(__XlatePyVal::Int(((match selects {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }
@@ -9058,21 +9060,21 @@ impl NightActionGuardTest {
         let mut view = self.make_view(game, 1);
         let mut inter = (self.act(game, view, __xlate_index(&(self.players), 0 as i64), "2".to_string())).await;
         __xlate_assert_eq(__xlate_py_method(__xlate_py_from_json(&(game.night_actions)), "get", vec![__XlatePyVal::Int(((1)) as i128)]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("占い結果").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_40| __XlatePyVal::Str((__pyv_40).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("占い結果").to_string()), __xlate_py_subscript(__XlatePyVal::List((inter.texts()).iter().map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_dead_player_is_rejected(&mut self) {
         let mut game = self.make_game();
         let mut view = self.make_view(game, 5);
         let mut inter = (self.act(game, view, __xlate_index(&(self.players), 4 as i64), "2".to_string())).await;
         __xlate_assert_not_in(__XlatePyVal::Int(((5)) as i128), __xlate_py_from_json(&(game.night_actions)), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("占い結果").to_string()), __xlate_py_method(__XlatePyVal::Str((" ").to_string()), "join", vec![__XlatePyVal::List((inter.texts()).iter().map(|__pyv_43| __XlatePyVal::Str((__pyv_43).to_string())).collect())]), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("占い結果").to_string()), __xlate_py_method(__XlatePyVal::Str((" ").to_string()), "join", vec![__XlatePyVal::List((inter.texts()).iter().map(|__pyv_44| __XlatePyVal::Str((__pyv_44).to_string())).collect())]), self.__base.long_message, None);
     }
     pub async fn test_wrong_role_is_rejected_and_no_divine_leak(&mut self) {
         let mut game = self.make_game();
         let mut view = self.make_view(game, 2);
         let mut inter = (self.act(game, view, __xlate_index(&(self.players), 1 as i64), "3".to_string())).await;
         __xlate_assert_not_in(__XlatePyVal::Int(((2)) as i128), __xlate_py_from_json(&(game.night_actions)), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("占い結果").to_string()), __xlate_py_method(__XlatePyVal::Str((" ").to_string()), "join", vec![__XlatePyVal::List((inter.texts()).iter().map(|__pyv_46| __XlatePyVal::Str((__pyv_46).to_string())).collect())]), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("占い結果").to_string()), __xlate_py_method(__XlatePyVal::Str((" ").to_string()), "join", vec![__XlatePyVal::List((inter.texts()).iter().map(|__pyv_47| __XlatePyVal::Str((__pyv_47).to_string())).collect())]), self.__base.long_message, None);
     }
     pub async fn test_other_users_view_is_rejected(&mut self) {
         let mut game = self.make_game();
@@ -9139,10 +9141,10 @@ impl AssignRolesSystemRandomTest {
         game.players = self.players.iter().cloned().collect::<Vec<_>>();
         game.game_mode = "プロ".to_string();
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_safety_jinrou.py:322:8)
-        __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(game.roles))), __XlatePyVal::Set((self.players.iter().map(|p| ((*p).id).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_49| match (__pyv_49) { Some(__pyv_50) => __xlate_py_from_json((__pyv_50)), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_set_of(__xlate_py_from_json(&(game.roles))), __XlatePyVal::Set((self.players.iter().map(|p| ((*p).id).clone()).collect::<std::collections::HashSet<_>>()).iter().map(|__pyv_50| match (__pyv_50) { Some(__pyv_51) => __xlate_py_from_json((__pyv_51)), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         __xlate_assert_true(__xlate_py_builtin("all", vec![__xlate_py_method(__xlate_py_from_json(&(game.roles)), "values", vec![])]), self.__base.long_message, None);
         let mut wolves = game.roles.as_object().unwrap().values().filter(|r| __xlate_value_compare("in", &((**r)).clone(), &serde_json::to_value(&(("人狼".to_string(), "デカ狼".to_string()))).unwrap())).map(|r| ((*r)).clone()).collect::<Vec<_>>();
-        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((wolves).iter().map(|__pyv_53| __xlate_py_from_json((__pyv_53))).collect())]), __XlatePyVal::Int(((1)) as i128), "greater_equal", self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((wolves).iter().map(|__pyv_54| __xlate_py_from_json((__pyv_54))).collect())]), __XlatePyVal::Int(((1)) as i128), "greater_equal", self.__base.long_message, None);
     }
 }
 

@@ -2812,13 +2812,17 @@ pub fn _prefix_entry(command: Command) -> Value {
 
 pub fn registered_commands(bot: __XlateBot) -> Value {
     let mut found: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    for command in todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported") {
+    {
+        let __never_0 = todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported");
+        let mut command = match __never_0 {};
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            found[command_key("slash".to_string(), command.qualified_name)] = serde_json::to_value(&(command)).unwrap();
+            found[command_key("slash".to_string(), match command {})] = { let _ = (match command {}); serde_json::Value::Null };
         }
     }
-    for command in todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported") {
-        found[command_key("prefix".to_string(), command.qualified_name)] = serde_json::to_value(&(command)).unwrap();
+    {
+        let __never_1 = todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported");
+        let mut command = match __never_1 {};
+        found[command_key("prefix".to_string(), match command {})] = { let _ = (match command {}); serde_json::Value::Null };
     }
     found
 }
@@ -2914,16 +2918,16 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
     expect({ let __v = &(catalog); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() == std::collections::HashSet::from(["generated_at".to_string(), "categories".to_string(), "commands".to_string()]), format!("最上位のキーが違います: {}", { let mut __v = catalog.clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }));
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<Vec<String>> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+        let mut __try_ret_3: Option<Vec<String>> = None;
+        let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_2 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
             __XlateDatetime::fromisoformat(&__get_str(&catalog, "generated_at", ""));
             None
         }));
-        match __try_res_0 {
+        match __try_res_2 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_3 = __r;
                 } else {
                 }
             }
@@ -2931,26 +2935,26 @@ pub fn validate_catalog(catalog: &Value) -> Vec<String> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                        let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
                             problems.push("generated_at が ISO 8601 ではありません".to_string());
                             None
                         }));
-                        match __h_res_3 {
-                            Ok(__hr) => { __try_ret_1 = __hr; }
-                            Err(__hp) => { __try_pend_2 = Some(__hp); }
+                        match __h_res_5 {
+                            Ok(__hr) => { __try_ret_3 = __hr; }
+                            Err(__hp) => { __try_pend_4 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_4 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_4 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_4 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_3 {
             return __v;
         }
     }

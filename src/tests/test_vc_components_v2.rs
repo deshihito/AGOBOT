@@ -6503,7 +6503,7 @@ impl PanelWrapTest {
         use crate::core::vc::music::search::SearchMixin;
         let mut embed = __XlateEmbed::new(Some("検索結果".to_string()), None, None, None, None);
         let mut view = todo!("UNIMPLEMENTED: attribute `SearchView` of class `SearchMixin` is not a proven associated item (nested classes are not emitted as Rust types)");
-        let mut wrapper = wrap_panel_view(view);
+        let mut wrapper = wrap_panel_view(match view {});
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");

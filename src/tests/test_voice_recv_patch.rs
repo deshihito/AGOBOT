@@ -4752,7 +4752,7 @@ impl FakeSession {
         __this.ready = true;
         __this
     }
-    pub fn decrypt<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn decrypt<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `decrypt` has unannotated parameter `user_id`")
     }
 }

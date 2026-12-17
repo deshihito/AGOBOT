@@ -4372,9 +4372,11 @@ pub fn _view_texts(view: Option<Value>) -> Vec<String> {
         let mut __try_ret_1: Option<Vec<String>> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
-            for item in todo!("UNIMPLEMENTED: method `walk_children` has no rule") {
+            {
+                let __never_3 = todo!("UNIMPLEMENTED: method `walk_children` has no rule");
+                let mut item = match __never_3 {};
                 if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                    texts.push(__XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()));
+                    texts.push(__XlateOrStr::__xlate_or_str((match item {}).clone(), || ("").to_string()));
                 }
             }
             None
@@ -4390,11 +4392,11 @@ pub fn _view_texts(view: Option<Value>) -> Vec<String> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
                             return Some(Vec::<String>::new());
                             None
                         }));
-                        match __h_res_3 {
+                        match __h_res_4 {
                             Ok(__hr) => { __try_ret_1 = __hr; }
                             Err(__hp) => { __try_pend_2 = Some(__hp); }
                         }
@@ -4455,13 +4457,13 @@ impl FakeGuild {
     pub fn members(&mut self) -> Vec<Value> {
         self._members.as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>()
     }
-    pub fn get_member<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_member<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
     }
-    pub fn get_role<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_role<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
     }
-    pub async fn create_role<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn create_role<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `create_role` has unannotated parameter `name`")
     }
 }
@@ -4481,22 +4483,22 @@ impl FakeMember {
     pub fn new(user_id: Value, guild: Value, name: Value) -> Self {
         let mut __this = Self { id: None, mention: String::new(), bot: false, guild: None, roles: None, dms: Vec::new(), guild_permissions: __XlatePermissions::new(0) };
         __this.id = Some(user_id);
-        let __chain_4 = { let __v = (name).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(format!("P{}", __str_of(&user_id)))).unwrap() } };
-        let __chain_5 = __chain_4.clone();
-        __this.name = __str_of(&(__chain_5.clone()));
-        let __chain_6 = __chain_4.clone();
-        __this.display_name = __str_of(&(__chain_6.clone()));
-        __this.global_name = __str_of(&(__chain_4.clone()));
+        let __chain_5 = { let __v = (name).clone(); if __truthy(&(__v)) { __v } else { serde_json::to_value(&(format!("P{}", __str_of(&user_id)))).unwrap() } };
+        let __chain_6 = __chain_5.clone();
+        __this.name = __str_of(&(__chain_6.clone()));
+        let __chain_7 = __chain_5.clone();
+        __this.display_name = __str_of(&(__chain_7.clone()));
+        __this.global_name = __str_of(&(__chain_5.clone()));
         __this.mention = format!("<@{}>", __str_of(&user_id));
         __this.bot = false;
         __this.guild = Some(guild);
         __this.roles = Some(serde_json::Value::Array(vec![]));
         __this.dms = Vec::<FakeMessage>::new();
         __this.guild_permissions = __XlatePermissions::none();
-        { let __vk_7 = user_id; let __vv_8 = serde_json::to_value(&(__this)).unwrap(); match &__vk_7 { serde_json::Value::String(__ks) => guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__ks.as_str()] = __vv_8, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__ki as usize] = __vv_8; } else { guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__kn.to_string().as_str()] = __vv_8; }, __other => { guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__other.to_string().as_str()] = __vv_8; } } }
+        { let __vk_8 = user_id; let __vv_9 = serde_json::to_value(&(__this)).unwrap(); match &__vk_8 { serde_json::Value::String(__ks) => guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__ks.as_str()] = __vv_9, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__ki as usize] = __vv_9; } else { guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__kn.to_string().as_str()] = __vv_9; }, __other => { guild.get("_members").cloned().unwrap_or(serde_json::Value::Null)[__other.to_string().as_str()] = __vv_9; } } }
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub async fn add_roles(&mut self, roles: Vec<Value>, kwargs: HashMap<String, Value>) {
@@ -4505,7 +4507,7 @@ impl FakeMember {
     pub async fn remove_roles(&mut self, roles: Vec<Value>, kwargs: HashMap<String, Value>) {
         self.roles = Some(serde_json::to_value(&(({ let __v = &((self.roles).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| __xlate_value_compare("not-in", &r, &serde_json::to_value(&(roles)).unwrap())).map(|r| r).collect::<Vec<_>>()))).unwrap());
     }
-    pub fn __eq__<__T0>(&mut self, __arg0: __T0) {
+    pub fn __eq__<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `__eq__` has unannotated parameter `other`")
     }
     pub fn __hash__(&mut self) -> i64 {
@@ -4534,10 +4536,10 @@ impl FakeChannel {
         __this.overwrites = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
-    pub async fn set_permissions<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn set_permissions<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `set_permissions` has unannotated parameter `target`")
     }
     pub fn texts(&mut self) -> Vec<String> {
@@ -4567,7 +4569,7 @@ impl FakeResponse {
         }
         self._done = true;
     }
-    pub async fn send_message<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send_message<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send_message` has unannotated parameter `content`")
     }
     pub async fn edit_message(&mut self, kwargs: HashMap<String, Value>) {
@@ -4579,7 +4581,7 @@ impl FakeResponse {
     pub async fn defer(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
         self._mark();
     }
-    pub async fn send_modal<__T0>(&mut self, __arg0: __T0) {
+    pub async fn send_modal<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `send_modal` has unannotated parameter `modal`")
     }
     pub fn is_done(&mut self) -> bool {
@@ -4600,7 +4602,7 @@ impl FakeFollowup {
         __this.sent = Vec::<FakeMessage>::new();
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }

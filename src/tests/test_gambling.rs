@@ -9314,7 +9314,7 @@ impl _FakeWallet {
         __this.balances = balances.clone();
         __this
     }
-    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_change_balance` has unannotated parameter `user_id`")
     }
 }
@@ -9565,7 +9565,7 @@ impl _FakeResponse {
     pub async fn defer(&mut self, kwargs: HashMap<String, Value>) {
         self.deferred = true;
     }
-    pub async fn send_modal<__T0>(&mut self, __arg0: __T0) {
+    pub async fn send_modal<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `send_modal` has unannotated parameter `modal`")
     }
     pub async fn send_message(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {

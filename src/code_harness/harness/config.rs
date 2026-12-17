@@ -1359,8 +1359,8 @@ impl HarnessConfig {
     }
     pub fn defaults() -> HarnessConfig {
         let mut cfg = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        cfg.subagents = vec![AgentProfile::new("researcher".to_string(), ("research / investigation").to_string(), "mimo-2.6-flash".to_string(), true, 15, { let __src: Vec<&str> = ((READONLY_TOOLS).iter().cloned().collect::<Vec<_>>()); __src.into_iter().map(|__x| __x.to_string()).collect::<Vec<String>>() }, ("Investigate only. Do not edit files. Report concrete findings with file paths.").to_string()), AgentProfile::new("implementer".to_string(), "implementation".to_string(), "glm-5.3-flash".to_string(), true, 40, { let __src: Vec<&str> = ((ALL_TOOLS).iter().cloned().collect::<Vec<_>>()); __src.into_iter().map(|__x| __x.to_string()).collect::<Vec<String>>() }, "".to_string()), AgentProfile::new("reviewer".to_string(), ("diff review and test verification").to_string(), "qwen-3.8-flash".to_string(), true, 30, vec!["list_files".to_string(), "read_file".to_string(), "search_code".to_string(), "run_command".to_string()], __data_REVIEWER_EXTRA().clone())];
-        cfg
+        let _ = match cfg {};
+        match cfg {}
     }
     pub fn from_dict(d: &Value) -> HarnessConfig {
         let mut cfg = { let _ = &HarnessConfig; HarnessConfig::defaults() };
@@ -1371,7 +1371,7 @@ impl HarnessConfig {
             cfg.subagents = { let __v = &((d).get("subagents").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "subagents"))).clone()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|s| AgentProfile::from_dict(&(s))).collect::<Vec<_>>();
         }
         if __xlate_value_compare("in", &serde_json::to_value(&("settings")).unwrap(), &(d).clone()) {
-            let mut known = todo!("UNIMPLEMENTED: attribute `__dataclass_fields__` of class `GlobalSettings` is not a proven associated item (nested classes are not emitted as Rust types)").into_iter().map(|f| f).collect::<std::collections::HashSet<_>>();
+            let mut known = todo!("UNIMPLEMENTED: attribute `__dataclass_fields__` of class `GlobalSettings` is not a proven associated item (nested classes are not emitted as Rust types)");
             cfg.settings = todo!("UNIMPLEMENTED: keyword arguments are not supported");
         }
         for prof in { let mut __star_0: Vec<AgentProfile> = Vec::new(); __star_0.push(cfg.main); __star_0.extend(cfg.subagents.iter().cloned()); __star_0 }.iter().cloned() {

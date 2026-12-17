@@ -1291,7 +1291,7 @@ impl QuizSession {
         __this.finished = false;
         __this
     }
-    pub fn add_player<__T0>(&mut self, __arg0: __T0) -> bool {
+    pub fn add_player<__T0>(&self, __arg0: __T0) -> bool {
         todo!("UNIMPLEMENTED: method `add_player` has unannotated parameter `user_id`")
     }
     pub fn current(&mut self) -> Option<Value> {
@@ -1309,7 +1309,7 @@ impl QuizSession {
         }
         self.current().clone()
     }
-    pub fn submit<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> bool {
+    pub fn submit<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> bool {
         todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
     }
     pub fn all_answered(&mut self) -> bool {
