@@ -4951,13 +4951,13 @@ impl _FakeResponse {
     pub fn is_done(&mut self) -> bool {
         self.done
     }
-    pub async fn _send_modal<__T0>(&mut self, __arg0: __T0) {
+    pub async fn _send_modal<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `_send_modal` has unannotated parameter `modal`")
     }
     pub async fn defer(&mut self, kwargs: HashMap<String, Value>) {
         self.done = true;
     }
-    pub async fn send_message<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send_message<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send_message` has unannotated parameter `content`")
     }
 }
@@ -5046,7 +5046,7 @@ impl DispatchTest {
         }
         __errs
     }
-    pub async fn _dispatch<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _dispatch<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_dispatch` has unannotated parameter `hub`")
     }
     pub async fn test_music_entries_route_to_music_cog(&mut self) {
@@ -5111,7 +5111,7 @@ impl _FakeResponder {
     }
     pub async fn defer(&mut self) {
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }

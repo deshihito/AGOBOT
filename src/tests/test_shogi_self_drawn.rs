@@ -3139,12 +3139,17 @@ pub use crate::core::game::shogi::shogi_engine::ShogiGame;
 
 pub fn _opaque_count(img: __XlateImage) -> i64 {
     let mut alpha = todo!("UNIMPLEMENTED: PIL Image.getchannel is unsupported (no proven rule)");
-    alpha.getdata().into_iter().filter(|v| v > 0).count() as i64
+    match alpha {}.filter(|v| match v {}).count() as i64
 }
 
 pub fn _has_red(img: __XlateImage) -> bool {
-    for (r, g, b, a) in todo!("UNIMPLEMENTED: PIL Image.getdata is unsupported (no proven rule)") {
-        if (a > 128 && r > 120 && g < 80 && r - g > 100) {
+    {
+        let __never_0 = todo!("UNIMPLEMENTED: PIL Image.getdata is unsupported (no proven rule)");
+        let mut r = match __never_0 {};
+        let mut g = match __never_0 {};
+        let mut b = match __never_0 {};
+        let mut a = match __never_0 {};
+        if (match a {} && match r {} && match g {} && match r {}) {
             return true;
         }
     }
@@ -3202,7 +3207,7 @@ impl SelfDrawnPieceTest {
     pub fn test_king_faces_differ_by_color(&mut self) {
         let mut sente = self.renderer._piece_img(Piece::new(PieceType::KING, Color::SENTE, false));
         let mut gote = self.renderer._piece_img(Piece::new(PieceType::KING, Color::GOTE, false));
-        __xlate_assert_eq({ let __pyt_1 = ((sente).size()).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_1.0)) as i128), __XlatePyVal::Int((*(&__pyt_1.1)) as i128)]) }, { let __pyt_3 = ((gote).size()).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_3.0)) as i128), __XlatePyVal::Int((*(&__pyt_3.1)) as i128)]) }, self.__base.long_message, None);
+        __xlate_assert_eq({ let __pyt_2 = ((sente).size()).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_2.0)) as i128), __XlatePyVal::Int((*(&__pyt_2.1)) as i128)]) }, { let __pyt_4 = ((gote).size()).clone(); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_4.0)) as i128), __XlatePyVal::Int((*(&__pyt_4.1)) as i128)]) }, self.__base.long_message, None);
         __xlate_assert_ne(__XlatePyVal::Bytes(((sente).tobytes()).clone()), __XlatePyVal::Bytes(((gote).tobytes()).clone()), self.__base.long_message, None);
     }
     pub fn test_gote_promoted_is_red_sente_is_not(&mut self) {

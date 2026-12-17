@@ -974,7 +974,7 @@ pub fn _has_ink(text: String) -> bool {
     let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut canvas = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL Image.getextrema is unsupported (no proven rule)")
+    match canvas {}
 }
 
 pub fn board_safe_name(name: Option<String>, fallback: String) -> String {
@@ -1010,10 +1010,10 @@ pub fn circle_avatar(user_id: Option<i64>, name: String, avatar_bytes: Option<Ve
             let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_1 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<__XlateImage> {
                 let mut src = todo!("UNIMPLEMENTED: method `convert` has no rule");
-                src.thumbnail((size * 2, size * 2), Image.LANCZOS);
+                match src {};
                 let mut canvas = __XlateImage::new("RGBA", (size), (size), __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]));
-                let mut scale = std::cmp::max(__truediv(((size) as f64), ((src.width) as f64)), __truediv(((size) as f64), ((src.height) as f64)));
-                let mut resized = src.resize((std::cmp::max(1, ((src.width * scale) as i64)), std::cmp::max(1, ((src.height * scale) as i64))), Image.LANCZOS);
+                let mut scale = std::cmp::max(__truediv(((size) as f64), ((match src {}) as f64)), __truediv(((size) as f64), ((match src {}) as f64)));
+                let mut resized = match src {};
                 todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
                 img = Some(canvas);
                 None

@@ -7438,7 +7438,7 @@ impl FakeGuild {
         __this.invites = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::List(vec![{ let __pyo_9 = &((__this.invite)); __XlatePyVal::Object(format!("{:?}", __pyo_9), "FakeInvite".to_string(), vec![("guild".to_string(), match (&__pyo_9.guild) { Some(__pyv_10) => __xlate_py_from_json((__pyv_10)), None => __XlatePyVal::Null }), ("code".to_string(), __XlatePyVal::Str((&__pyo_9.code).to_string())), ("uses".to_string(), __XlatePyVal::Int((*(&__pyo_9.uses)) as i128)), ("inviter".to_string(), match (&__pyo_9.inviter) { Some(__pyv_11) => __xlate_py_from_json((__pyv_11)), None => __XlatePyVal::Null })], vec!["FakeInvite".to_string()]) }])); __mock };
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }

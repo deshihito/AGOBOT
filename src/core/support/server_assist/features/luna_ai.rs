@@ -5923,7 +5923,7 @@ pub fn validate_custom(name: &Value, persona: &Value, icon_url: &Value) -> (Opti
         return ({ None }, Some(format!("名前は{}文字以内にしてください。", CUSTOM_NAME_MAX_CHARS)));
     }
     let mut lowered = todo!("UNIMPLEMENTED: method `lower` has no rule");
-    if { let __t = (FORBIDDEN_NAME_WORDS); vec![__t.0.clone(), __t.1.clone()].into_iter() }.any(|word| lowered.contains(&word)) {
+    if { let __t = (FORBIDDEN_NAME_WORDS); vec![__t.0.clone(), __t.1.clone()].into_iter() }.any(|word| match lowered {}) {
         return ({ None }, Some("名前に「discord」「clyde」は使用できません（Discordの制限）。".to_string()));
     }
     if !(__truthy(&(persona))) {
@@ -6376,8 +6376,8 @@ pub fn _log_db_error(action: String, exc: BaseException) {
 
 pub fn _load_memory_sync(client: &Value, guild_id: i64, key: String) -> String {
     let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    if rows {
-        return format!("{}", __XlateOrStr::__xlate_or_str((rows[((0) as i64) as usize].get("memory_text")).clone(), || ("").to_string()));
+    if match rows {} {
+        return format!("{}", __XlateOrStr::__xlate_or_str((match rows {}).clone(), || ("").to_string()));
     }
     "".to_string()
 }
@@ -6397,23 +6397,23 @@ pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &
 
 pub fn _load_recent_turns_sync(client: &Value, channel_id: i64, limit: i64) -> Vec<Value> {
     let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    { let mut __v = (rows || !(vec![]).is_empty()).clone(); __v.reverse(); __v }.into_iter().collect::<Vec<_>>()
+    { let mut __v = { let __v = (match rows {}).clone(); if { let _ = &(__v); true } { __v } else { vec![] } }.clone(); __v.reverse(); __v }.into_iter().collect::<Vec<_>>()
 }
 
 pub fn _load_unintegrated_sync(client: &Value, channel_id: i64, limit: i64) -> Vec<Value> {
     let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    (rows || !(vec![]).is_empty()).into_iter().collect::<Vec<_>>()
+    { let __v = (match rows {}).clone(); if { let _ = &(__v); true } { __v } else { vec![] } }.into_iter().collect::<Vec<_>>()
 }
 
 pub fn _count_unintegrated_sync(client: &Value, channel_id: i64) -> i64 {
     let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    (((rows || !(vec![]).is_empty())).len() as i64)
+    (({ let __v = (match rows {}).clone(); if { let _ = &(__v); true } { __v } else { vec![] } }).len() as i64)
 }
 
 pub fn _mark_integrated_and_prune_sync(client: &Value, channel_id: i64, up_to_id: i64) {
     todo!("UNIMPLEMENTED: method `execute` has no rule");
     let mut recent = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    let mut keep_from = prune_keep_from_id((recent || !(vec![]).is_empty()).into_iter().map(|row| row.get("id")).collect::<Vec<_>>());
+    let mut keep_from = prune_keep_from_id({ let __v = (match recent {}).clone(); if { let _ = &(__v); true } { __v } else { vec![] } }.into_iter().map(|row| row.get("id")).collect::<Vec<_>>());
     if keep_from.is_some() {
         todo!("UNIMPLEMENTED: method `execute` has no rule");
     }
@@ -6421,7 +6421,7 @@ pub fn _mark_integrated_and_prune_sync(client: &Value, channel_id: i64, up_to_id
 
 pub fn _has_any_turns_sync(client: &Value, channel_id: i64) -> bool {
     let mut rows = todo!("UNIMPLEMENTED: method `execute` has no rule");
-    rows
+    match rows {}
 }
 
 pub fn _clear_turns_sync(client: &Value, channel_id: i64) {

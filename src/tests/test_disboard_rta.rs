@@ -3071,7 +3071,7 @@ impl BumpRtaDetectionTest {
         }
         __errs
     }
-    pub fn make_message<__T0, __T1, __T2, __T3, __T4, __T5, __T6, __T7, __T8>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3, __arg4: __T4, __arg5: __T5, __arg6: __T6, __arg7: __T7, __arg8: __T8) {
+    pub fn make_message<__T0, __T1, __T2, __T3, __T4, __T5, __T6, __T7, __T8>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3, __arg4: __T4, __arg5: __T5, __arg6: __T6, __arg7: __T7, __arg8: __T8) -> ! {
         todo!("UNIMPLEMENTED: method `make_message` has unannotated parameter `author_id`")
     }
     pub fn make_disoku_message(&mut self, kwargs: HashMap<String, Value>) -> __XlateNamespace {
@@ -3083,7 +3083,7 @@ impl BumpRtaDetectionTest {
     }
     pub fn test_disboard_japanese_embed_is_bump(&mut self) {
         let mut message = self.make_message(DISBOARD_BOT_ID, "表示順をアップしたよ 👍");
-        let mut event = detect_event(message);
+        let mut event = detect_event(match message {});
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
@@ -3187,12 +3187,12 @@ impl BumpRtaCogTest {
         cog._start_rta_timer = __XlateMock::new("AsyncMock");
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_disboard_rta.py:138:8)
     }
-    pub fn make_event_message<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn make_event_message<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `make_event_message` has unannotated parameter `message_id`")
     }
     pub fn test_support_is_the_single_app_command(&mut self) {
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut names = todo!("UNIMPLEMENTED: attribute `__cog_app_commands__` of class `SupportCog` is not a proven associated item (nested classes are not emitted as Rust types)").into_iter().map(|command| command.name).collect::<Vec<_>>();
+        let mut names = todo!("UNIMPLEMENTED: attribute `__cog_app_commands__` of class `SupportCog` is not a proven associated item (nested classes are not emitted as Rust types)");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }

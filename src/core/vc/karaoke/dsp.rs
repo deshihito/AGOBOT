@@ -452,7 +452,7 @@ pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     let mut audio_stereo = audio_16bit.reshape(-1, CHANNELS);
     let mut audio_mono = audio_stereo.mean();
     let mut audio_16k = todo!("UNIMPLEMENTED: method `astype` has no rule");
-    audio_16k.tobytes()
+    match audio_16k {}
 }
 
 pub fn clean_text(text: String) -> String {

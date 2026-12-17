@@ -2889,10 +2889,10 @@ impl TTSCog {
             if !{ let __in_lhs = (engine.clone().unwrap()).as_str(); let __in_t = &(__data_TTS_ENGINES()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs } {
                 __xlate_raise("ValueError", format!("{}", "エンジンは voicevox か sarashina で指定してください。"));
             }
-            cfg.engine = engine.clone().unwrap().clone();
+            let _ = match cfg {};
         }
         if sarashina_voice.is_some() {
-            cfg.sarashina_voice = resolve_sarashina_voice(sarashina_voice.clone().unwrap());
+            let _ = match cfg {};
         }
         if speaker.is_some() {
             let mut speakers = (self._load_speakers()).await;
@@ -2902,26 +2902,26 @@ impl TTSCog {
             if speaker.unwrap() < 0 {
                 __xlate_raise("ValueError", format!("{}", "話者IDは0以上で指定してください。"));
             }
-            cfg.speaker = speaker.unwrap();
+            let _ = match cfg {};
         }
         if pitch.is_some() {
             if !({ let __cmp_11 = pitch.unwrap(); ((__data_TTS_PITCH_RANGE()).0 <= __cmp_11) && (__cmp_11 <= (__data_TTS_PITCH_RANGE()).1) }) {
                 __xlate_raise("ValueError", format!("{}", format!("ピッチは {}〜{}（半音）で指定してください。", __xlate_pyformat_f64((__data_TTS_PITCH_RANGE()).0, "g"), __xlate_pyformat_f64((__data_TTS_PITCH_RANGE()).1, "g"))));
             }
-            cfg.pitch = pitch.unwrap();
+            let _ = match cfg {};
         }
         if speed.is_some() {
             if !({ let __cmp_12 = speed.unwrap(); ((TTS_SPEED_RANGE).0 <= __cmp_12) && (__cmp_12 <= (TTS_SPEED_RANGE).1) }) {
                 __xlate_raise("ValueError", format!("{}", format!("話速は {}〜{} で指定してください。", __xlate_pyformat_f64((TTS_SPEED_RANGE).0, "g"), __xlate_pyformat_f64((TTS_SPEED_RANGE).1, "g"))));
             }
-            cfg.speed = speed.unwrap();
+            let _ = match cfg {};
         }
-        self.settings.insert(user_id, cfg);
+        self.settings.insert(user_id, match cfg {});
         self._save_settings();
-        if cfg.engine.as_str() == TTS_ENGINE_SARASHINA {
-            return format!("🗣️ 読み上げ設定\nエンジン: **Sarashina**\n声: **{}**\nピッチ: **{}** 半音 / 話速: **{}** 倍", cfg.sarashina_voice, __xlate_pyformat_f64(cfg.pitch, "+g"), __xlate_pyformat_f64(cfg.speed, "g"));
+        if match cfg {} {
+            return format!("🗣️ 読み上げ設定\nエンジン: **Sarashina**\n声: **{}**\nピッチ: **{}** 半音 / 話速: **{}** 倍", match cfg {}, todo!("UNIMPLEMENTED: f-string format spec `+g` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `g` on a value whose type is not statically known is unsupported"));
         }
-        format!("🗣️ 読み上げ設定\n話者: **{}**（ID {}）\nピッチ: **{}** 半音 / 話速: **{}** 倍", (self._speaker_name(cfg.speaker)).await, cfg.speaker, __xlate_pyformat_f64(cfg.pitch, "+g"), __xlate_pyformat_f64(cfg.speed, "g"))
+        format!("🗣️ 読み上げ設定\n話者: **{}**（ID {}）\nピッチ: **{}** 半音 / 話速: **{}** 倍", (self._speaker_name(match cfg {})).await, match cfg {}, todo!("UNIMPLEMENTED: f-string format spec `+g` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `g` on a value whose type is not statically known is unsupported"))
     }
     pub async fn _get_session(&mut self) -> ClientSession {
         if (self._session.is_none() || self._session.closed) {
@@ -3063,30 +3063,32 @@ impl TTSCog {
         }
         let mut chunks = split_tts_text(text, 100);
         let mut results = todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
-        let mut errors = results.into_iter().filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|r| r).collect::<Vec<_>>();
-        if errors {
-            for r in results {
+        let mut errors = match results {};
+        if match errors {} {
+            {
+                let __never_21 = match results {};
+                let mut r = match __never_21 {};
                 if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                    { let _ = &self; TTSCog::_remove(r) };
+                    { let _ = &self; TTSCog::_remove(match r {}) };
                 }
             }
-            __xlate_raise("Exception", format!("{}", errors[((0) as i64) as usize]));
+            __xlate_raise("Exception", format!("{}", match errors {}));
         }
-        results.into_iter().collect::<Vec<_>>()
+        match results {}.collect::<Vec<_>>()
     }
     pub fn _remove(path: String) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_22: Option<()> = None;
-            let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+            let mut __try_ret_23: Option<()> = None;
+            let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_22 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 std::fs::remove_file(&path).unwrap();
                 None
             }));
-            match __try_res_21 {
+            match __try_res_22 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_22 = __r;
+                        __try_ret_23 = __r;
                     } else {
                     }
                 }
@@ -3094,26 +3096,26 @@ impl TTSCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError") {
-                            let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                 __data_logger().debug(&format!("読み上げ: 一時ファイルの削除に失敗しました: {}", path));
                                 None
                             }));
-                            match __h_res_24 {
-                                Ok(__hr) => { __try_ret_22 = __hr; }
-                                Err(__hp) => { __try_pend_23 = Some(__hp); }
+                            match __h_res_25 {
+                                Ok(__hr) => { __try_ret_23 = __hr; }
+                                Err(__hp) => { __try_pend_24 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_23 = Some(__payload);
+                            __try_pend_24 = Some(__payload);
                         }
                     } else {
-                        __try_pend_23 = Some(__payload);
+                        __try_pend_24 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_23 {
+            if let Some(__p) = __try_pend_24 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_22 {
+            if let Some(__v) = __try_ret_23 {
                 return;
             }
         }
@@ -3138,16 +3140,16 @@ impl TTSCog {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_26: Option<Option<String>> = None;
-            let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_25 = __xlate_catch_future((async || -> Option<Option<String>> {
+            let mut __try_ret_27: Option<Option<String>> = None;
+            let mut __try_pend_28: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_26 = __xlate_catch_future((async || -> Option<Option<String>> {
                 (self.voice_sessions.acquire(guild, channel.clone().unwrap(), "tts".to_string(), r.user(), self._cleanup_tts((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap()), r.channel(), false, 30.0, false, true)).await;
                 None
             })()).await;
-            match __try_res_25 {
+            match __try_res_26 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_26 = __r;
+                        __try_ret_27 = __r;
                     } else {
                     }
                 }
@@ -3155,38 +3157,38 @@ impl TTSCog {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "VoiceBusy") {
-                            let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                            let __h_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                                 let busy: String = __exc.msg.clone();
                                 return Some(Some(format!("{}", busy)));
                                 None
                             }));
-                            match __h_res_28 {
-                                Ok(__hr) => { __try_ret_26 = __hr; }
-                                Err(__hp) => { __try_pend_27 = Some(__hp); }
+                            match __h_res_29 {
+                                Ok(__hr) => { __try_ret_27 = __hr; }
+                                Err(__hp) => { __try_pend_28 = Some(__hp); }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_29 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                            let __h_res_30 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                                 let exc: String = __exc.msg.clone();
                                 __data_logger().exception(&format!("{}", "TTS voice-session acquisition failed"));
                                 return Some(Some(format!("ボイスチャンネルへ接続できませんでした: {}", exc)));
                                 None
                             }));
-                            match __h_res_29 {
-                                Ok(__hr) => { __try_ret_26 = __hr; }
-                                Err(__hp) => { __try_pend_27 = Some(__hp); }
+                            match __h_res_30 {
+                                Ok(__hr) => { __try_ret_27 = __hr; }
+                                Err(__hp) => { __try_pend_28 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_27 = Some(__payload);
+                            __try_pend_28 = Some(__payload);
                         }
                     } else {
-                        __try_pend_27 = Some(__payload);
+                        __try_pend_28 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_27 {
+            if let Some(__p) = __try_pend_28 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_26 {
+            if let Some(__v) = __try_ret_27 {
                 return __v;
             }
         }

@@ -7874,7 +7874,7 @@ impl XNotifyMessageTest {
         }
         __errs
     }
-    pub fn _texts<__T0>(&mut self, __arg0: __T0) {
+    pub fn _texts<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `_texts` cannot be determined uniquely from its return statements (tests/test_sns_fxtwitter.py:259:4)")
     }
     pub fn _gallery_urls(&mut self, view: crate::core::support::sns::SnsNotifyMessage) -> Vec<String> {
@@ -7891,8 +7891,8 @@ impl XNotifyMessageTest {
         let mut view = SnsNotifyMessage::new(XNotifyMessageTest::__classvar_SUB(), item, { None });
         __xlate_assert_eq(__XlatePyVal::List((self._gallery_urls(view)).iter().map(|__pyv_51| __XlatePyVal::Str((__pyv_51).to_string())).collect()), __XlatePyVal::List(vec![__xlate_py_subscript(__xlate_py_from_json(&(__data_FX_PHOTO1())), __XlatePyVal::Str(("url").to_string())), __xlate_py_subscript(__xlate_py_from_json(&(__data_FX_PHOTO2())), __XlatePyVal::Str(("url").to_string()))]), self.__base.long_message, None);
         let mut texts = self._texts(view);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| (t.contains(&"👁 131,668") && t.contains(&"❤️ 333") && t.contains(&"🔁 32")))).collect::<Vec<_>>()).iter().map(|__pyv_54| __XlatePyVal::Bool(*(__pyv_54))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"with photos"))).collect::<Vec<_>>()).iter().map(|__pyv_57| __XlatePyVal::Bool(*(__pyv_57))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((match texts {}).collect::<Vec<_>>()).iter().map(|__pyv_54| __XlatePyVal::Bool(*(__pyv_54))).collect())]), self.__base.long_message, Some(format!("{}", match texts {})));
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((match texts {}).collect::<Vec<_>>()).iter().map(|__pyv_57| __XlatePyVal::Bool(*(__pyv_57))).collect())]), self.__base.long_message, Some(format!("{}", match texts {})));
     }
     pub fn test_message_with_video_uses_playable_url(&mut self) {
         let mut item = SnsItem::new("3002".to_string(), ("with video").to_string(), "https://x.com/jack/status/3002".to_string(), "".to_string(), { None }, { None }, false, Some(5), Some(0), Some(0), vec![SnsMedia::new("video".to_string(), __str_of(&((__data_FX_VIDEO()).get("url").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "url"))).clone())), Some(__str_of(&((__data_FX_VIDEO()).get("thumbnail_url").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "thumbnail_url"))).clone()))))]);
@@ -7904,8 +7904,8 @@ impl XNotifyMessageTest {
         let mut view = SnsNotifyMessage::new(XNotifyMessageTest::__classvar_SUB(), item, { None });
         __xlate_assert_eq(__XlatePyVal::List((self._gallery_urls(view)).iter().map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
         let mut texts = self._texts(view);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"plain post"))).collect::<Vec<_>>()).iter().map(|__pyv_64| __XlatePyVal::Bool(*(__pyv_64))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
-        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((texts.into_iter().map(|t| t.contains(&"👁"))).collect::<Vec<_>>()).iter().map(|__pyv_67| __XlatePyVal::Bool(*(__pyv_67))).collect())]), self.__base.long_message, Some(format!("{}", texts)));
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((match texts {}).collect::<Vec<_>>()).iter().map(|__pyv_64| __XlatePyVal::Bool(*(__pyv_64))).collect())]), self.__base.long_message, Some(format!("{}", match texts {})));
+        __xlate_assert_false(__xlate_py_builtin("any", vec![__XlatePyVal::List(((match texts {}).collect::<Vec<_>>()).iter().map(|__pyv_67| __XlatePyVal::Bool(*(__pyv_67))).collect())]), self.__base.long_message, Some(format!("{}", match texts {})));
     }
     pub fn __classvar_SUB() -> Value {
         static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
@@ -8001,7 +8001,7 @@ impl _FakeSession {
         __this.routes = Some(routes);
         __this
     }
-    pub fn get<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn get<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `url`")
     }
 }

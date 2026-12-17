@@ -2820,7 +2820,7 @@ impl RadioSupervisorSurvivalTest {
     pub fn setUp(&mut self) {
         use_temp_settings(self);
     }
-    pub fn make_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn make_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `make_cog` has unannotated parameter `guilds`")
     }
     pub async fn test_supervisor_survives_settings_load_failure(&mut self) {
@@ -2833,12 +2833,12 @@ impl RadioSupervisorSurvivalTest {
             (save_radio_settings(guild.id, HashMap::from([("always_on".to_string(), serde_json::to_value(&(true)).unwrap()), ("playing".to_string(), serde_json::to_value(&(true)).unwrap()), ("channel_id".to_string(), guild.channel.id)]))).await;
         }
         let mut cog = self.make_cog(vec![guild1, guild2]);
-        cog.start_radio = __XlateMock::new("AsyncMock");
+        let _ = match cog {};
         // UNIMPLEMENTED: function `_has_radio` has unannotated parameter(s): gid (tests/test_loop_silent_death.py:117:8)
-        cog.session_has_radio = __XlateMock::new("Mock");
-        (crate::core::vc::radio::RadioCog::_supervisor.coro(cog)).await;
+        let _ = match cog {};
+        (crate::core::vc::radio::RadioCog::_supervisor.coro(match cog {})).await;
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut called_guild = cog.start_radio.await_args.args[((0) as i64) as usize];
+        let mut called_guild = match cog {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }
@@ -2890,7 +2890,7 @@ impl WorldBoxDiscordLoopSurvivalTest {
         }
         __errs
     }
-    pub fn make_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn make_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `make_cog` has unannotated parameter `publish`")
     }
     pub async fn test_loop_survives_publish_failure(&mut self) {
@@ -2899,7 +2899,7 @@ impl WorldBoxDiscordLoopSurvivalTest {
         }
         // project import `core.general.circulation` resolved via crate::
         let mut obj = self.make_cog(boom);
-        (circulation_cog.CirculationCog.worldbox_discord_loop.coro(obj)).await;
+        (circulation_cog.CirculationCog.worldbox_discord_loop.coro(match obj {})).await;
     }
     pub async fn test_loop_runs_publish_once(&mut self) {
         let mut calls: Vec<i64> = Vec::new();
@@ -2909,7 +2909,7 @@ impl WorldBoxDiscordLoopSurvivalTest {
         }
         // project import `core.general.circulation` resolved via crate::
         let mut obj = self.make_cog(ok);
-        (circulation_cog.CirculationCog.worldbox_discord_loop.coro(obj)).await;
+        (circulation_cog.CirculationCog.worldbox_discord_loop.coro(match obj {})).await;
         __xlate_assert_eq(__XlatePyVal::List((calls).iter().map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128)).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
     }
 }

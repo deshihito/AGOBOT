@@ -4285,15 +4285,15 @@ impl RecordFilterTest {
         }
         __errs
     }
-    pub fn select<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn select<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `select` has unannotated parameter `registry`")
     }
     pub fn test_approved_in_registry_is_selected(&mut self) {
         let mut picked = self.select(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::new())).clone())].into_iter().collect()));
-        __xlate_assert_eq(__XlatePyVal::Int(((((picked).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(picked), 0 as i64).text).to_string()), __XlatePyVal::Str(("みんなでゲームする鯖です").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(picked), 0 as i64).url).to_string()), __XlatePyVal::Str(("https://discord.gg/example").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(picked), 0 as i64).name).to_string()), __XlatePyVal::Str(("対象鯖").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((match picked {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_non_approved_statuses_are_excluded(&mut self) {
         for status in { let __t = (("pending".to_string(), "rejected".to_string(), "expired".to_string(), "revoked".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
@@ -4301,12 +4301,12 @@ impl RecordFilterTest {
         }
     }
     pub fn test_expires_at_is_ignored(&mut self) {
-        __xlate_assert_eq(__XlatePyVal::Int(((((self.select(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::from([("expires_at".to_string(), serde_json::to_value(&(__data_PAST())).unwrap())]))).clone())].into_iter().collect()))).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((((self.select(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::from([("expires_at".to_string(), serde_json::to_value(&(__data_FUTURE())).unwrap())]))).clone())].into_iter().collect()))).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((((self.select(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::from([("expires_at".to_string(), serde_json::Value::String(("not-a-date").to_string()))]))).clone())].into_iter().collect()))).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((self.select(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::from([("expires_at".to_string(), serde_json::to_value(&(__data_PAST())).unwrap())]))).clone())].into_iter().collect())))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((self.select(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::from([("expires_at".to_string(), serde_json::to_value(&(__data_FUTURE())).unwrap())]))).clone())].into_iter().collect())))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((self.select(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::from([("expires_at".to_string(), serde_json::Value::String(("not-a-date").to_string()))]))).clone())].into_iter().collect())))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut without_key = record(HashMap::new());
         __xlate_value_delete(&mut without_key, &serde_json::to_value(&("expires_at")).unwrap());
-        __xlate_assert_eq(__XlatePyVal::Int(((((self.select(serde_json::Value::Object(vec![(("a1").to_string(), (without_key).clone())].into_iter().collect()))).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((self.select(serde_json::Value::Object(vec![(("a1").to_string(), (without_key).clone())].into_iter().collect())))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub fn test_guild_removed_from_registry_is_excluded(&mut self) {
         __xlate_assert_eq(__XlatePyVal::List((self.select(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::from([("guild_id".to_string(), serde_json::Value::String(("999").to_string()))]))).clone())].into_iter().collect()))).iter().map(|__pyv_7| { let __pyo_8 = (__pyv_7); __XlatePyVal::Object(format!("{:?}", __pyo_8), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_8.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_8.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_8.url).to_string()))], vec!["Creative".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
@@ -4315,13 +4315,13 @@ impl RecordFilterTest {
     pub fn test_broken_records_are_skipped_not_fatal(&mut self) {
         let mut records = serde_json::Value::Object(vec![(("a1").to_string(), serde_json::to_value(&("not-a-dict")).unwrap()), (("a2").to_string(), (record(HashMap::from([("text".to_string(), serde_json::Value::String(("").to_string()))]))).clone()), (("a3").to_string(), (record(HashMap::from([("url".to_string(), serde_json::Value::String(("http://insecure.example").to_string()))]))).clone()), (("a4").to_string(), (record(HashMap::from([("url".to_string(), { let _ = (()); serde_json::Value::Null })]))).clone()), (("a5").to_string(), (record(HashMap::new())).clone())].into_iter().collect());
         let mut picked = self.select(records);
-        __xlate_assert_eq(__XlatePyVal::Int(((((picked).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Str((__xlate_index(&(picked), 0 as i64).text).to_string()), __XlatePyVal::Str(("みんなでゲームする鯖です").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((match picked {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_order_is_stable_by_key(&mut self) {
         let mut records = serde_json::Value::Object(vec![(("b2").to_string(), (record(HashMap::from([("guild_id".to_string(), serde_json::Value::String(("222").to_string())), ("guild_name".to_string(), serde_json::Value::String(("別鯖").to_string())), ("text".to_string(), serde_json::Value::String(("二番目").to_string()))]))).clone()), (("a1").to_string(), (record(HashMap::from([("text".to_string(), serde_json::Value::String(("一番目").to_string()))]))).clone())].into_iter().collect());
         let mut picked = self.select(records);
-        __xlate_assert_eq(__XlatePyVal::List((picked.iter().map(|c| ((*c).text).clone()).collect::<Vec<_>>()).iter().map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("一番目").to_string()), __XlatePyVal::Str(("二番目").to_string())]), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }
 
@@ -4363,7 +4363,7 @@ impl DistributionTest {
     }
     pub fn test_no_partners_means_house_rotation_as_before(&mut self) {
         let mut picks = (0..((crate::core::ads::__data_CREATIVES()).len() as i64)).collect::<Vec<i64>>().iter().map(|_| crate::core::ads::pick_creative()).collect::<Vec<_>>();
-        __xlate_assert_eq(__XlatePyVal::List((picks).iter().map(|__pyv_18| match (__pyv_18) { Some(__pyv_19) => { let __pyo_20 = (__pyv_19); __XlatePyVal::Object(format!("{:?}", __pyo_20), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_20.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_20.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_20.url).to_string()))], vec!["Creative".to_string()]) }, None => __XlatePyVal::Null }).collect()), __xlate_py_list_of(__XlatePyVal::List((crate::core::ads::__data_CREATIVES()).iter().map(|__pyv_25| { let __pyo_26 = (__pyv_25); __XlatePyVal::Object(format!("{:?}", __pyo_26), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_26.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_26.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_26.url).to_string()))], vec!["Creative".to_string()]) }).collect())), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((picks).iter().map(|__pyv_16| match (__pyv_16) { Some(__pyv_17) => { let __pyo_18 = (__pyv_17); __XlatePyVal::Object(format!("{:?}", __pyo_18), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_18.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_18.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_18.url).to_string()))], vec!["Creative".to_string()]) }, None => __XlatePyVal::Null }).collect()), __xlate_py_list_of(__XlatePyVal::List((crate::core::ads::__data_CREATIVES()).iter().map(|__pyv_23| { let __pyo_24 = (__pyv_23); __XlatePyVal::Object(format!("{:?}", __pyo_24), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_24.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_24.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_24.url).to_string()))], vec!["Creative".to_string()]) }).collect())), self.__base.long_message, None);
     }
     pub fn test_house_share_is_one_in_four_with_partners(&mut self) {
         self.set_partners(vec![serde_json::Value::String(("p1").to_string()), serde_json::Value::String(("p2").to_string())]);
@@ -4372,12 +4372,12 @@ impl DistributionTest {
         let mut partner = picks.iter().filter(|p| !crate::core::ads::__data_CREATIVES().contains(&(((**p)).clone().unwrap()))).map(|p| ((*p)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((house).len() as i64))) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((((partner).len() as i64))) as i128), __XlatePyVal::Int(((6)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((partner.iter().map(|p| (((*p)).as_ref().expect("NoneType has no attribute").text.clone()).clone()).collect::<Vec<_>>()).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("p1").to_string()), __XlatePyVal::Str(("p2").to_string()), __XlatePyVal::Str(("p1").to_string()), __XlatePyVal::Str(("p2").to_string()), __XlatePyVal::Str(("p1").to_string()), __XlatePyVal::Str(("p2").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((partner.iter().map(|p| (((*p)).as_ref().expect("NoneType has no attribute").text.clone()).clone()).collect::<Vec<_>>()).iter().map(|__pyv_26| __XlatePyVal::Str((__pyv_26).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("p1").to_string()), __XlatePyVal::Str(("p2").to_string()), __XlatePyVal::Str(("p1").to_string()), __XlatePyVal::Str(("p2").to_string()), __XlatePyVal::Str(("p1").to_string()), __XlatePyVal::Str(("p2").to_string())]), self.__base.long_message, None);
     }
     pub fn test_single_partner_gets_all_partner_slots(&mut self) {
         self.set_partners(vec![serde_json::Value::String(("only").to_string())]);
         let mut picks = (0..4).collect::<Vec<i64>>().iter().map(|_| crate::core::ads::pick_creative()).collect::<Vec<_>>();
-        __xlate_assert_eq(__XlatePyVal::List((picks.iter().filter(|p| ((**p)).as_ref().expect("NoneType has no attribute").text.clone().as_str() != "x").map(|p| (((*p)).as_ref().expect("NoneType has no attribute").text.clone()).clone()).collect::<Vec<_>>()).iter().map(|__pyv_30| __XlatePyVal::Str((__pyv_30).to_string())).collect()), __XlatePyVal::List((picks.iter().map(|p| (((*p)).as_ref().expect("NoneType has no attribute").text.clone()).clone()).collect::<Vec<_>>()).iter().map(|__pyv_32| __XlatePyVal::Str((__pyv_32).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((picks.iter().filter(|p| ((**p)).as_ref().expect("NoneType has no attribute").text.clone().as_str() != "x").map(|p| (((*p)).as_ref().expect("NoneType has no attribute").text.clone()).clone()).collect::<Vec<_>>()).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect()), __XlatePyVal::List((picks.iter().map(|p| (((*p)).as_ref().expect("NoneType has no attribute").text.clone()).clone()).collect::<Vec<_>>()).iter().map(|__pyv_30| __XlatePyVal::Str((__pyv_30).to_string())).collect()), self.__base.long_message, None);
         let mut partner = picks.iter().filter(|p| ((**p)).as_ref().expect("NoneType has no attribute").text.clone().as_str() == "only").map(|p| ((*p)).clone()).collect::<Vec<_>>();
         __xlate_assert_eq(__XlatePyVal::Int(((((partner).len() as i64))) as i128), __XlatePyVal::Int(((3)) as i128), self.__base.long_message, None);
     }
@@ -4391,13 +4391,13 @@ impl DistributionTest {
         self.__base.cleanups.push(__XlateCleanup::Named("_restore".to_string()));
     }
     pub fn _restore(&mut self) {
-        let __unpack_33 = self._old;
-        ads._slot_counter = __unpack_33.0;
-        ads._house_counter = __unpack_33.1;
-        ads._partner_counter = __unpack_33.2;
-        ads._partner_creatives = __unpack_33.3;
-        ads._partner_loaded_at = __unpack_33.4;
-        ads._kv_factory = __unpack_33.5;
+        let __unpack_31 = self._old;
+        ads._slot_counter = __unpack_31.0;
+        ads._house_counter = __unpack_31.1;
+        ads._partner_counter = __unpack_31.2;
+        ads._partner_creatives = __unpack_31.3;
+        ads._partner_loaded_at = __unpack_31.4;
+        ads._kv_factory = __unpack_31.5;
     }
 }
 
@@ -4459,7 +4459,7 @@ impl RefreshTest {
         }
         __errs
     }
-    pub fn install_kv<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub fn install_kv<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `install_kv` has unannotated parameter `partner_error`")
     }
     pub async fn test_refresh_loads_filtered_partners(&mut self) {
@@ -4474,23 +4474,23 @@ impl RefreshTest {
         { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         (crate::core::ads::refresh_partner_ads(false)).await;
         (crate::core::ads::refresh_partner_ads(false)).await;
-        __xlate_assert_eq(__XlatePyVal::Int((((stores).get((crate::core::ads::PARTNER_NAMESPACE).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", crate::core::ads::PARTNER_NAMESPACE))).clone().calls)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         (crate::core::ads::refresh_partner_ads(true)).await;
-        __xlate_assert_eq(__XlatePyVal::Int((((stores).get((crate::core::ads::PARTNER_NAMESPACE).as_str()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", crate::core::ads::PARTNER_NAMESPACE))).clone().calls)) as i128), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_refresh_failure_keeps_previous_cache(&mut self) {
         self.install_kv({ let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null }, RuntimeError("api down"), ());
         { let __v = vec![crate::core::ads::Creative::new("keep".to_string(), "keep".to_string(), "https://discord.gg/keep".to_string())]; *crate::core::ads::__global__partner_creatives().lock().unwrap() = __v; }
         { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         let mut loaded = (crate::core::ads::refresh_partner_ads(false)).await;
-        __xlate_assert_eq(__XlatePyVal::List((loaded.iter().map(|c| ((*c).text).clone()).collect::<Vec<_>>()).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("keep").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((loaded.iter().map(|c| ((*c).text).clone()).collect::<Vec<_>>()).iter().map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("keep").to_string())]), self.__base.long_message, None);
     }
     pub async fn test_refresh_failure_from_empty_cache_means_house_only(&mut self) {
         self.install_kv({ let _ = (()); &serde_json::Value::Null }, { let _ = (()); &serde_json::Value::Null }, (), RuntimeError("api down"));
         { let __v = None; *crate::core::ads::__global__partner_loaded_at().lock().unwrap() = __v; }
         let mut loaded = (crate::core::ads::refresh_partner_ads(false)).await;
-        __xlate_assert_eq(__XlatePyVal::List((loaded).iter().map(|__pyv_38| { let __pyo_39 = (__pyv_38); __XlatePyVal::Object(format!("{:?}", __pyo_39), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_39.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_39.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_39.url).to_string()))], vec!["Creative".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __xlate_assert_in(match &(crate::core::ads::pick_creative()) { Some(__pyv_42) => { let __pyo_43 = (__pyv_42); __XlatePyVal::Object(format!("{:?}", __pyo_43), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_43.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_43.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_43.url).to_string()))], vec!["Creative".to_string()]) }, None => __XlatePyVal::Null }, __XlatePyVal::List((crate::core::ads::__data_CREATIVES()).iter().map(|__pyv_46| { let __pyo_47 = (__pyv_46); __XlatePyVal::Object(format!("{:?}", __pyo_47), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_47.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_47.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_47.url).to_string()))], vec!["Creative".to_string()]) }).collect()), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((loaded).iter().map(|__pyv_36| { let __pyo_37 = (__pyv_36); __XlatePyVal::Object(format!("{:?}", __pyo_37), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_37.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_37.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_37.url).to_string()))], vec!["Creative".to_string()]) }).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_in(match &(crate::core::ads::pick_creative()) { Some(__pyv_40) => { let __pyo_41 = (__pyv_40); __XlatePyVal::Object(format!("{:?}", __pyo_41), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_41.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_41.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_41.url).to_string()))], vec!["Creative".to_string()]) }, None => __XlatePyVal::Null }, __XlatePyVal::List((crate::core::ads::__data_CREATIVES()).iter().map(|__pyv_44| { let __pyo_45 = (__pyv_44); __XlatePyVal::Object(format!("{:?}", __pyo_45), "Creative".to_string(), vec![("name".to_string(), __XlatePyVal::Str((&__pyo_45.name).to_string())), ("text".to_string(), __XlatePyVal::Str((&__pyo_45.text).to_string())), ("url".to_string(), __XlatePyVal::Str((&__pyo_45.url).to_string()))], vec!["Creative".to_string()]) }).collect()), self.__base.long_message, None);
     }
     pub async fn test_pick_schedules_background_refresh_when_stale(&mut self) {
         self.install_kv(&(serde_json::Value::Object(vec![(("a1").to_string(), (record(HashMap::new())).clone())].into_iter().collect())), &(serde_json::Value::Object(vec![(("111").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("対象鯖")).unwrap())].into_iter().collect())).clone())].into_iter().collect())), (), ());
@@ -4509,13 +4509,13 @@ impl RefreshTest {
         self.__base.cleanups.push(__XlateCleanup::Named("_restore".to_string()));
     }
     pub fn _restore(&mut self) {
-        let __unpack_48 = self._old;
-        ads._slot_counter = __unpack_48.0;
-        ads._house_counter = __unpack_48.1;
-        ads._partner_counter = __unpack_48.2;
-        ads._partner_creatives = __unpack_48.3;
-        ads._partner_loaded_at = __unpack_48.4;
-        ads._kv_factory = __unpack_48.5;
+        let __unpack_46 = self._old;
+        ads._slot_counter = __unpack_46.0;
+        ads._house_counter = __unpack_46.1;
+        ads._partner_counter = __unpack_46.2;
+        ads._partner_creatives = __unpack_46.3;
+        ads._partner_loaded_at = __unpack_46.4;
+        ads._kv_factory = __unpack_46.5;
     }
 }
 

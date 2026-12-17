@@ -4844,7 +4844,7 @@ impl FakeVC {
     pub fn is_playing(&mut self) -> bool {
         self._playing
     }
-    pub fn play<__T0>(&mut self, __arg0: __T0) {
+    pub fn play<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `play` has unannotated parameter `source`")
     }
     pub fn stop(&mut self) {

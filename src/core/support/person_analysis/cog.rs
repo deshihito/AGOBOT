@@ -4343,15 +4343,17 @@ impl PersonAnalysisView {
         self._started_at = __str_of(&((snapshot).get("started_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at"))).clone()));
         let mut edges = (snapshot).get("edges").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "edges"))).clone();
         let mut hours = __get_or(&(snapshot).get("hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hours"))).clone(), &(self.center_id).to_string(), serde_json::to_value(&({ let __seq = (vec![0]); let __n = ((24)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() })).unwrap());
-        let (mut result, mut peaks) = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
-        self._has_center_data = (result.sent || result.received || { let __v = &(hours); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|__x| __x));
+        let __never_12 = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
+        let mut result = match __never_12 {};
+        let mut peaks = match __never_12 {};
+        self._has_center_data = (match result {} || match result {} || { let __v = &(hours); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|__x| __x));
         let (mut display_name, mut username) = (self._resolve_center()).await;
         self._center_name = display_name.clone();
-        let mut partner_ids = result.partners.into_iter().filter_map(|__comp_item| { let (uid, _s, _r) = __comp_item.clone(); Some(uid) }).collect::<Vec<_>>();
-        let mut names = (resolve_display_names(self.cog.bot, partner_ids, ())).await;
+        let mut partner_ids = match result {};
+        let mut names = (resolve_display_names(self.cog.bot, match partner_ids {}, ())).await;
         let mut avatar_ids = vec![self.center_id, todo!("UNIMPLEMENTED: starred unpacking expression is unsupported")];
         let mut avatars = (fetch_avatar_bytes(self.cog.bot, avatar_ids)).await;
-        let mut card = crate::core::support::person_analysis::render::PersonCard::new(display_name, username, Some(self.center_id), result.cluster_label, result.cluster_size, result.received, result.sent, result.pagerank, result.betweenness, hours, peaks, result.partners.into_iter().filter_map(|__comp_item| { let (uid, sent, received) = __comp_item.clone(); Some(crate::core::support::person_analysis::render::PartnerRow::new(__str_of(&(__get_or(&names, uid, serde_json::to_value(&(crate::core::general::user_names::fallback_name(uid))).unwrap()))), uid, sent, received)) }).collect::<Vec<_>>());
+        let mut card = crate::core::support::person_analysis::render::PersonCard::new(display_name, username, Some(self.center_id), match result {}, match result {}, match result {}, match result {}, match result {}, match result {}, hours, match peaks {}, match result {});
         self._partner_options = { let __src: Vec<(String, Option<i64>, i64, i64)> = (card.partners.iter().map(|partner| ((*partner).name, (*partner).user_id, (*partner).sent, (*partner).received)).collect::<Vec<_>>()); __src.into_iter().map(|__x| { let __t = (__x); (__t.0, (__t.1).clone().unwrap(), __t.2, __t.3) }).collect::<Vec<(String, i64, i64, i64)>>() };
         self._png = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         self._sync_controls();
@@ -4368,16 +4370,16 @@ impl PersonAnalysisView {
         if (user_obj.is_none() && bot.is_some() && hasattr(bot, "fetch_user")) {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_13: Option<(String, String)> = None;
-                let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_12 = __xlate_catch_future((async || -> Option<(String, String)> {
+                let mut __try_ret_14: Option<(String, String)> = None;
+                let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_13 = __xlate_catch_future((async || -> Option<(String, String)> {
                     user_obj = todo!("UNIMPLEMENTED: discord transport method .fetch_user() is unsupported");
                     None
                 })()).await;
-                match __try_res_12 {
+                match __try_res_13 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_13 = __r;
+                            __try_ret_14 = __r;
                         } else {
                         }
                     }
@@ -4385,26 +4387,26 @@ impl PersonAnalysisView {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(String, String)> {
+                                let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(String, String)> {
                                     user_obj = ();
                                     None
                                 }));
-                                match __h_res_15 {
-                                    Ok(__hr) => { __try_ret_13 = __hr; }
-                                    Err(__hp) => { __try_pend_14 = Some(__hp); }
+                                match __h_res_16 {
+                                    Ok(__hr) => { __try_ret_14 = __hr; }
+                                    Err(__hp) => { __try_pend_15 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_14 = Some(__payload);
+                                __try_pend_15 = Some(__payload);
                             }
                         } else {
-                            __try_pend_14 = Some(__payload);
+                            __try_pend_15 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_14 {
+                if let Some(__p) = __try_pend_15 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_13 {
+                if let Some(__v) = __try_ret_14 {
                     return __v;
                 }
             }
@@ -4454,16 +4456,16 @@ impl PersonAnalysisView {
             if !(self._partner_options).is_empty() {
                 self.clone().add_item(_PartnerSelect::new(self, self._partner_options).into_item());
             }
-            let mut center_button = { let __ui_16 = Some("この人を中心に".to_string()); let __ui_17 = 1i64; let __ui_18 = Some("person_analysis:center".to_string()); let __ui_19 = Some(2); let __ui_20 = self.selected_partner_id.is_none(); __XlateButton::new(__ui_17, __ui_16, __ui_20, __ui_18, None, None, __ui_19, None, None) };
+            let mut center_button = { let __ui_17 = Some("この人を中心に".to_string()); let __ui_18 = 1i64; let __ui_19 = Some("person_analysis:center".to_string()); let __ui_20 = Some(2); let __ui_21 = self.selected_partner_id.is_none(); __XlateButton::new(__ui_18, __ui_17, __ui_21, __ui_19, None, None, __ui_20, None, None) };
             // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/person_analysis/cog.py:279:12)
             self.clone().add_item(center_button.clone().into_item());
         }
         if self.is_admin {
             let mut toggle = todo!("UNIMPLEMENTED: discord.ui.Button keyword 'style' type is not provable");
-            // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/person_analysis/cog.py:289:12)
-            self.clone().add_item(toggle.clone().into_item());
+            let _ = match toggle {};
+            todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
         }
-        let mut close = { let __ui_22 = Some("閉じる".to_string()); let __ui_23 = 2i64; let __ui_24 = Some("person_analysis:close".to_string()); let __ui_25 = Some(if self.enabled { 2 } else { 0 }); __XlateButton::new(__ui_23, __ui_22, false, __ui_24, None, None, __ui_25, None, None) };
+        let mut close = { let __ui_23 = Some("閉じる".to_string()); let __ui_24 = 2i64; let __ui_25 = Some("person_analysis:close".to_string()); let __ui_26 = Some(if self.enabled { 2 } else { 0 }); __XlateButton::new(__ui_24, __ui_23, false, __ui_25, None, None, __ui_26, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/person_analysis/cog.py:297:8)
         self.clone().add_item(close.clone().into_item());
     }

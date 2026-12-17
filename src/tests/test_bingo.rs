@@ -8229,7 +8229,7 @@ impl FakeChannel {
         __this.guild = None;
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }
@@ -8305,8 +8305,8 @@ impl DrawCycleTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(attachments))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&({ let __v = &(attachments); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }.get("filename").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("bingo_board.png").to_string()), self.__base.long_message, None);
         let mut view = (edit).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view"))).clone();
-        let mut labels = todo!("UNIMPLEMENTED: method `walk_children` has no rule").into_iter().map(|child| getattr(child, "label", ())).collect::<Vec<_>>();
-        __xlate_assert_in(__XlatePyVal::Str(("手札を確認").to_string()), __XlatePyVal::List((labels).iter().map(|__pyv_34| { let _ = (__pyv_34); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        let mut labels = todo!("UNIMPLEMENTED: method `walk_children` has no rule");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_card_check_sends_png_ephemerally(&mut self) {
         // UNIMPLEMENTED: project import `core.game.bingo.cog` has unresolved symbol(s): CardCheckView (tests/test_bingo.py:158:8)
@@ -8327,7 +8327,7 @@ impl DrawCycleTest {
                 gallery_urls.push({ let _ = &{ let _ = &item; () }; () });
             }
         }
-        __xlate_assert_in(__XlatePyVal::Str(("attachment://bingo_card.png").to_string()), __XlatePyVal::List((gallery_urls).iter().map(|__pyv_36| { let _ = (__pyv_36); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("attachment://bingo_card.png").to_string()), __XlatePyVal::List((gallery_urls).iter().map(|__pyv_35| { let _ = (__pyv_35); __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("あと").to_string()), ((__xlate_py_attr((__xlate_py_subscript((kwargs).clone(), __XlatePyVal::Str(("view").to_string()))).clone(), "_body"))).clone(), self.__base.long_message, None);
     }
 }

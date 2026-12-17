@@ -2239,7 +2239,7 @@ impl GatewayClient {
                             let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                                 let exc: String = __exc.msg.clone();
                                 let mut raw = todo!("UNIMPLEMENTED: method `decode` has no rule");
-                                __xlate_raise("DeepAIError|RuntimeError|Exception", format!("{}", format!("model gateway HTTP {}: {}", exc.code, raw)));
+                                __xlate_raise("DeepAIError|RuntimeError|Exception", format!("{}", format!("model gateway HTTP {}: {}", exc.code, match raw {})));
                                 None
                             }));
                             match __h_res_24 {

@@ -884,9 +884,6 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
-fn __str_of(v: &serde_json::Value) -> String {
-    __xlate_value_str(v)
-}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer division or modulo by zero".to_string());
@@ -1964,33 +1961,35 @@ impl RuinsGame {
             return self._end_round("山札が尽きました".to_string());
         }
         let mut card = todo!("UNIMPLEMENTED: method `pop` has no rule");
-        self.path.push(card.clone());
-        let (mut kind, mut value) = { let __seq = &(card); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
-        if __xlate_value_compare("==", &kind, &serde_json::to_value(&("treasure")).unwrap()) {
-            let (mut share, mut rest) = __xlate_divmod_i64(value, ((self.in_ruin).len() as i64));
+        self.path.push(match card {});
+        let __never_0 = match card {};
+        let mut kind = match __never_0 {};
+        let mut value = match __never_0 {};
+        if match kind {} {
+            let (mut share, mut rest) = __xlate_divmod_i64(match value {}, ((self.in_ruin).len() as i64));
             for uid in self.in_ruin.iter().cloned() {
                 { let __v = share; let __slot = self.carrying.get_mut(&uid).unwrap_or_else(|| __xlate_raise("KeyError", "key not found".to_string())); *__slot += __v; }
             }
             // UNIMPLEMENTED: augmented assignment to dynamically typed field `path_gems` is unsupported (core/game/ruins/ruins.py:91:12)
-            self.last_event = Some(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("treasure")).unwrap()), (("value").to_string(), (value).clone()), (("share").to_string(), serde_json::to_value(&(share)).unwrap()), (("path_gems").to_string(), serde_json::to_value(&(self.path_gems)).unwrap())].into_iter().collect()));
-        } else if __xlate_value_compare("==", &kind, &serde_json::to_value(&("artifact")).unwrap()) {
-            self.path_artifacts.push((value.clone()).as_i64().unwrap());
-            self.last_event = Some(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("artifact")).unwrap()), (("value").to_string(), (value).clone())].into_iter().collect()));
+            self.last_event = Some(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("treasure")).unwrap()), (("value").to_string(), { let _ = (match value {}); serde_json::Value::Null }), (("share").to_string(), serde_json::to_value(&(share)).unwrap()), (("path_gems").to_string(), serde_json::to_value(&(self.path_gems)).unwrap())].into_iter().collect()));
+        } else if match kind {} {
+            self.path_artifacts.push(match value {});
+            self.last_event = Some(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("artifact")).unwrap()), (("value").to_string(), { let _ = (match value {}); serde_json::Value::Null })].into_iter().collect()));
         } else {
-            self.seen_hazards.insert(__str_of(&(value)), self.seen_hazards.get(&value).cloned().unwrap_or(0) + 1);
-            if (self.seen_hazards).get((value).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value))).clone() >= 2 {
+            self.seen_hazards.insert(match value {}, self.seen_hazards.get(&match value {}).cloned().unwrap_or(0) + 1);
+            if match value {} {
                 let mut lost = self.in_ruin.iter().map(|uid| ((*uid), (self.carrying).get(&(*uid)).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (*uid)))).clone())).collect::<std::collections::HashMap<_, _>>();
                 for uid in self.in_ruin.iter().cloned() {
                     self.carrying.insert(uid, 0);
                 }
-                { self.removed_hazards.insert(__str_of(&(value))); };
-                let mut event = self._end_round(format!("危険「{}」が2枚目！ バーストしました", __str_of(&value)));
+                { self.removed_hazards.insert(match value {}); };
+                let mut event = self._end_round(format!("危険「{}」が2枚目！ バーストしました", match value {}));
                 event["lost"] = serde_json::to_value(&(lost)).unwrap();
-                event["hazard"] = serde_json::to_value(&(value)).unwrap();
+                event["hazard"] = { let _ = (match value {}); serde_json::Value::Null };
                 self.last_event = Some(event);
                 return event;
             }
-            self.last_event = Some(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("hazard")).unwrap()), (("value").to_string(), (value).clone()), (("count").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect()));
+            self.last_event = Some(serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("hazard")).unwrap()), (("value").to_string(), { let _ = (match value {}); serde_json::Value::Null }), (("count").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect()));
         }
         self.decisions = HashMap::new();
         self.phase = "decide".to_string();

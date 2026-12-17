@@ -2134,7 +2134,7 @@ impl NyokkiSession {
     pub fn remaining(&mut self) -> Vec<Value> {
         self.active.iter().filter(|uid| (!self.escaped.contains(&(**uid)) && !self.round_out.contains(&(**uid)))).map(|uid| ((*uid)).clone()).collect::<Vec<_>>()
     }
-    pub fn is_cpu<__T0>(&mut self, __arg0: __T0) -> bool {
+    pub fn is_cpu<__T0>(&self, __arg0: __T0) -> bool {
         todo!("UNIMPLEMENTED: method `is_cpu` has unannotated parameter `user_id`")
     }
     pub fn result_rows(&mut self) -> Vec<Value> {
@@ -2155,10 +2155,10 @@ impl NyokkiSession {
         self.round_over = false;
         self._plan_cpu(now);
     }
-    pub fn declare<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
+    pub fn declare<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `declare` has unannotated parameter `user_id`")
     }
-    pub fn _wrong_number<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
+    pub fn _wrong_number<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `_wrong_number` has unannotated parameter `user_id`")
     }
     pub fn _last_one_check(&mut self) -> Vec<Value> {
@@ -2260,7 +2260,7 @@ impl NyokkiSession {
         }
         { let __src: Vec<String> = (due.iter().filter(|uid| self.remaining().contains(&(serde_json::to_value(&((**uid))).unwrap()))).map(|uid| ((*uid)).clone()).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }
     }
-    pub fn cpu_number<__T0>(&mut self, __arg0: __T0) -> i64 {
+    pub fn cpu_number<__T0>(&self, __arg0: __T0) -> i64 {
         todo!("UNIMPLEMENTED: method `cpu_number` has unannotated parameter `user_id`")
     }
 }

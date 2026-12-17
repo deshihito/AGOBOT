@@ -4978,7 +4978,7 @@ impl FakeMember {
         let __chain_27 = __chain_26.clone();
         self.name = __chain_27;
         self.display_name = __chain_26;
-        Self { id: user_id, bot, voice: (), name: String::new(), display_name: String::new() }
+        Self { id: user_id, bot, voice: (), display_name: String::new(), name: String::new() }
     }
 }
 
@@ -5027,7 +5027,7 @@ impl FakeTextChannel {
         __this.plain_contents = Vec::<serde_json::Value>::new();
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub fn text(&mut self) -> String {
@@ -5052,7 +5052,7 @@ impl FakeGuild {
         __this.text_channel = FakeTextChannel::new(serde_json::to_value(&(__this)).unwrap(), 500);
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }
@@ -5132,7 +5132,7 @@ impl FakeGlobalCog {
         __this.calls = Vec::<serde_json::Value>::new();
         __this
     }
-    pub async fn _global_impl<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _global_impl<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_global_impl` has unannotated parameter `r`")
     }
 }
@@ -5148,7 +5148,7 @@ impl FakeManager {
         __this._session = Some(session);
         __this
     }
-    pub fn get<__T0>(&mut self, __arg0: __T0) {
+    pub fn get<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")
     }
 }
@@ -5166,7 +5166,7 @@ impl FakeBot {
         __this.voice_sessions = Some(manager);
         __this
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
     }
 }

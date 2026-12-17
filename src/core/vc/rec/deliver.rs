@@ -2203,8 +2203,8 @@ impl DeliverMixin {
             return (Some(mp3.clone().unwrap()), "mp3".to_string());
         }
         let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
-        let mut wav = (r#loop.run_in_executor((), _pcm_to_wav, pcm)).await;
-        (wav, "wav".to_string())
+        let mut wav = match r#loop {};
+        (match wav {}, "wav".to_string())
     }
     pub async fn to_mp3(&mut self, pcm: Vec<u8>) -> Option<Vec<u8>> {
         if self._ffmpeg_available == false {

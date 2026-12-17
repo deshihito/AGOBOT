@@ -6371,7 +6371,7 @@ impl _Connection {
     pub fn transaction(&mut self) -> _Transaction {
         _Transaction::new()
     }
-    pub fn execute<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn execute<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `execute` has unannotated parameter `statement`")
     }
 }

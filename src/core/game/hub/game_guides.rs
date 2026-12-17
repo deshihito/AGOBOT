@@ -146,14 +146,16 @@ pub fn preview_notice_line(game_id: String) -> Option<String> {
 pub fn guide_for_discord(game_id: String, limit: i64) -> String {
     let mut skip = std::collections::HashSet::from(["人数".to_string(), "所要時間".to_string(), "コマンド".to_string()]);
     let (mut sections, mut current, mut title) = (vec![], vec![], ());
-    for line in todo!("UNIMPLEMENTED: method `splitlines` has no rule") {
-        if line.startswith("## ") {
+    {
+        let __never_0 = todo!("UNIMPLEMENTED: method `splitlines` has no rule");
+        let mut line = match __never_0 {};
+        if match line {} {
             if ({ let _ = (title); false } || !(current).is_empty()) {
                 sections.push((title, current));
             }
-            let (mut title, mut current) = (todo!("UNIMPLEMENTED: method `strip` has no rule"), vec![]);
+            let (mut title, mut current) = (match line {}, vec![]);
         } else {
-            current.push(line);
+            current.push(match line {});
         }
     }
     sections.push((title, current));

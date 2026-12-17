@@ -1305,10 +1305,10 @@ impl FakeKV {
         __this.records = Some(serde_json::to_value(&({ let __v = (records).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Object(vec![].into_iter().collect()) } })).unwrap_or(serde_json::Value::Null));
         __this
     }
-    pub async fn load_one<__T0>(&mut self, __arg0: __T0) {
+    pub async fn load_one<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `load_one` has unannotated parameter `key`")
     }
-    pub async fn set<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn set<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
     }
 }

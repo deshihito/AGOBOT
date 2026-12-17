@@ -8877,10 +8877,10 @@ impl FakeRole {
         __this.mention = format!("<@&{}>", __str_of(&role_id));
         __this
     }
-    pub fn __ge__<__T0>(&mut self, __arg0: __T0) {
+    pub fn __ge__<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `__ge__` has unannotated parameter `other`")
     }
-    pub fn __lt__<__T0>(&mut self, __arg0: __T0) {
+    pub fn __lt__<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `__lt__` has unannotated parameter `other`")
     }
 }
@@ -8910,13 +8910,13 @@ impl FakeChannel {
         __this.created = Vec::<FakeWebhook>::new();
         __this
     }
-    pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
+    pub fn permissions_for<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `permissions_for` has unannotated parameter `member`")
     }
     pub async fn webhooks(&mut self) -> Vec<Value> {
         self.hooks.iter().cloned().collect::<Vec<_>>()
     }
-    pub async fn create_webhook<__T0>(&mut self, __arg0: __T0) {
+    pub async fn create_webhook<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `create_webhook` has unannotated parameter `name`")
     }
 }
@@ -8972,10 +8972,10 @@ impl FakeGuild {
     pub fn text_channels(&mut self) -> Vec<Value> {
         (self.channels).as_ref().expect("NoneType has no attribute 'values'").as_object().unwrap().values().cloned().collect::<Vec<serde_json::Value>>().iter().cloned().collect::<Vec<_>>()
     }
-    pub fn get_role<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_role<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }
@@ -9073,7 +9073,7 @@ impl Base {
     pub fn reload(&mut self, section: String) -> Value {
         __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
     }
-    pub fn labels() {
+    pub fn labels() -> ! {
         todo!("UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)")
     }
 }
@@ -9174,7 +9174,7 @@ impl SettingsStorageTest {
     pub fn reload(&mut self, section: String) -> Value {
         __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
     }
-    pub fn labels() {
+    pub fn labels() -> ! {
         todo!("UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)")
     }
 }
@@ -9347,7 +9347,7 @@ impl WelcomeTest {
     pub fn reload(&mut self, section: String) -> Value {
         __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
     }
-    pub fn labels() {
+    pub fn labels() -> ! {
         todo!("UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)")
     }
 }
@@ -9533,7 +9533,7 @@ impl AuthTest {
     pub fn reload(&mut self, section: String) -> Value {
         __get_or(&{ let __v = (self.db.value("guild_settings".to_string(), format!("{}", self.guild.id))).clone(); if (__v).as_ref().is_some_and(|__x| __truthy(__x)) { __v.unwrap() } else { serde_json::Value::Object(vec![].into_iter().collect()) } }, &section, serde_json::Value::Object(vec![].into_iter().collect()))
     }
-    pub fn labels() {
+    pub fn labels() -> ! {
         todo!("UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)")
     }
 }

@@ -6923,7 +6923,7 @@ impl FakeTextChannel {
     pub fn mention(&mut self) -> String {
         format!("<#{}>", self.id)
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub async fn webhooks(&mut self) -> Vec<__XlateNamespace> {
@@ -6956,13 +6956,13 @@ impl FakeVC {
     pub fn is_listening(&mut self) -> bool {
         self.listening_sink.is_some()
     }
-    pub fn listen<__T0>(&mut self, __arg0: __T0) {
+    pub fn listen<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `listen` has unannotated parameter `sink`")
     }
     pub fn stop_listening(&mut self) {
         self.listening_sink = None;
     }
-    pub fn play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn play<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `play` has unannotated parameter `source`")
     }
     pub fn stop(&mut self) {
@@ -6973,7 +6973,7 @@ impl FakeVC {
             self.guild.voice_client = { let _ = (()); serde_json::Value::Null };
         }
     }
-    pub async fn move_to<__T0>(&mut self, __arg0: __T0) {
+    pub async fn move_to<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `move_to` has unannotated parameter `channel`")
     }
 }
@@ -7024,10 +7024,10 @@ impl FakeGuild {
         __this.members = serde_json::Value::Object(vec![].into_iter().collect());
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
-    pub fn get_member<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_member<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
     }
 }

@@ -6770,13 +6770,13 @@ impl CogSettingsGateTest {
         }
         __errs
     }
-    pub fn make_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn make_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `make_cog` has unannotated parameter `clock`")
     }
     pub async fn run_with(&mut self, settings: &Value, message: FakeMessage) -> crate::core::general::commentgacha::cog::CommentGachaCog {
         let mut cog = self.make_cog(|| 1000.0);
         // UNIMPLEMENTED: unittest.mock.patch `with` is unsupported (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_commentgacha_settings.py:213:8)
-        cog
+        match cog {}
     }
     pub async fn test_disabled_guild_does_not_repost(&mut self) {
         let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言".to_string(), ())], 100, "general".to_string());

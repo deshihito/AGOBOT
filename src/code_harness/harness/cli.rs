@@ -865,16 +865,6 @@ fn __xlate_value_repr(__v: &serde_json::Value) -> String {
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
     v.get(k).and_then(|x| x.as_str()).map(|s| s.to_string()).unwrap_or_else(|| default.to_string())
 }
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __str_of(v: &serde_json::Value) -> String {
     __xlate_value_str(v)
 }
@@ -4299,60 +4289,16 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
         println!("resuming session {}", session_id.clone().unwrap());
     }
     let mut runner = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-    let mut result: Value = serde_json::Value::Null;
-    {
-        __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<i64> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-            result = runner.run(args.clone().get_string("task"), profile.clone().unwrap(), args.clone().get_string("mode"), session_id, args.clone().get_bool("resume"), !(args.clone().get_bool("no_branch")), true, 0);
-            None
-        }));
-        match __try_res_4 {
-            Ok(__r) => {
-                if __r.is_some() {
-                    __try_ret_5 = __r;
-                } else {
-                }
-            }
-            Err(__payload) => {
-                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
-                    let __exc = __exc.clone();
-                    if __xlate_exc_matches(&__exc, "DeepAIError") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                            let exc: String = __exc.msg.clone();
-                            eprintln!("error: {}", exc);
-                            return Some(1);
-                            None
-                        }));
-                        match __h_res_7 {
-                            Ok(__hr) => { __try_ret_5 = __hr; }
-                            Err(__hp) => { __try_pend_6 = Some(__hp); }
-                        }
-                    } else {
-                        __try_pend_6 = Some(__payload);
-                    }
-                } else {
-                    __try_pend_6 = Some(__payload);
-                }
-            }
-        }
-        if let Some(__p) = __try_pend_6 {
-            std::panic::resume_unwind(__p);
-        }
-        if let Some(__v) = __try_ret_5 {
-            return __v;
-        }
-    }
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (result) escape into enclosing scope (code-harness/harness/cli.py:47:4)
     println!("{}", "\n=== RESULT ===");
-    println!("status: {}  steps: {}  seconds: {}", __str_of(&(result).get("status").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status"))).clone()), __str_of(&(result).get("steps").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "steps"))).clone()), __str_of(&(result).get("seconds").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "seconds"))).clone()));
-    println!("tokens: {}", __str_of(&(result).get("usage").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "usage"))).clone()));
-    println!("artifacts: {}", __str_of(&(result).get("run_dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "run_dir"))).clone()));
-    if __truthy(&((result).get("diff_stat").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "diff_stat"))).clone())) {
-        println!("diff stat:\n{}", __str_of(&(result).get("diff_stat").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "diff_stat"))).clone()));
+    println!("status: {}  steps: {}  seconds: {}", result["status"], result["steps"], result["seconds"]);
+    println!("tokens: {}", result["usage"]);
+    println!("artifacts: {}", result["run_dir"]);
+    if result["diff_stat"] {
+        println!("diff stat:\n{}", result["diff_stat"]);
     }
-    println!("{}", __str_of(&__xlate_value_binop("+", &serde_json::to_value(&("\n")).unwrap(), &(result).get("final_text").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "final_text"))).clone())));
-    if __xlate_value_compare("==", &(result).get("status").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status"))).clone(), &serde_json::to_value(&("completed")).unwrap()) { 0 } else { 3 }
+    println!("{}", format!("{}{}", "\n", result["final_text"]));
+    if result["status"] == "completed" { 0 } else { 3 }
 }
 
 pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
@@ -4365,17 +4311,17 @@ pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
         let mut d: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_10: Option<i64> = None;
-            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-            let mut __try_jump_8: u8 = 0;
-            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+            let mut __try_ret_6: Option<i64> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let mut __try_jump_4: u8 = 0;
+            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                 d = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&f).unwrap()).unwrap();
                 None
             }));
-            match __try_res_9 {
+            match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_10 = __r;
+                        __try_ret_6 = __r;
                     } else {
                     }
                 }
@@ -4383,29 +4329,29 @@ pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "json.JSONDecodeError") {
-                            let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                                { __try_jump_8 = 2; return None; }
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                { __try_jump_4 = 2; return None; }
                                 None
                             }));
-                            match __h_res_12 {
-                                Ok(__hr) => { __try_ret_10 = __hr; }
-                                Err(__hp) => { __try_pend_11 = Some(__hp); }
+                            match __h_res_8 {
+                                Ok(__hr) => { __try_ret_6 = __hr; }
+                                Err(__hp) => { __try_pend_7 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_11 = Some(__payload);
+                            __try_pend_7 = Some(__payload);
                         }
                     } else {
-                        __try_pend_11 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_11 {
+            if let Some(__p) = __try_pend_7 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_10 {
+            if let Some(__v) = __try_ret_6 {
                 return __v;
             }
-            if __try_jump_8 == 1 { break; } else if __try_jump_8 == 2 { continue; }
+            if __try_jump_4 == 1 { break; } else if __try_jump_4 == 2 { continue; }
         }
         println!("{}  {}  [{}]  {}/{}  {}", __str_of(&(d).get("id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id"))).clone()), __get_str(&d, "updated", ""), __str_of(&__get(&d, "status")), __str_of(&__get(&d, "profile")), __str_of(&__get(&d, "model")), __xlate_slice_str(&__str_of(&__get(&d, "task")), None, Some(70 as i64), None));
     }

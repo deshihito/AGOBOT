@@ -7034,7 +7034,7 @@ impl FakeVoiceClient {
     pub fn is_playing(&mut self) -> bool {
         self._playing
     }
-    pub fn play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn play<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `play` has unannotated parameter `source`")
     }
     pub fn stop(&mut self) {
@@ -7044,7 +7044,7 @@ impl FakeVoiceClient {
         self._connected = false;
         self.guild.voice_client = { let _ = (()); serde_json::Value::Null };
     }
-    pub async fn move_to<__T0>(&mut self, __arg0: __T0) {
+    pub async fn move_to<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `move_to` has unannotated parameter `channel`")
     }
 }
@@ -7064,7 +7064,7 @@ impl FakeGuild {
         __this.channel = FakeChannel::new(serde_json::to_value(&(__this)).unwrap(), 10);
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }

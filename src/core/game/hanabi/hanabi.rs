@@ -1952,7 +1952,7 @@ impl HanabiGame {
         self._after_action(user_id);
         serde_json::Value::Object(vec![(("ok").to_string(), serde_json::to_value(&(true)).unwrap()), (("card").to_string(), serde_json::to_value(&(card)).unwrap())].into_iter().collect())
     }
-    pub fn hint<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> Value {
+    pub fn hint<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> Value {
         todo!("UNIMPLEMENTED: method `hint` has unannotated parameter `value`")
     }
 }

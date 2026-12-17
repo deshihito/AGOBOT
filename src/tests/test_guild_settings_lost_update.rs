@@ -6457,13 +6457,13 @@ impl FakeKV {
     pub async fn load_all(&mut self) -> Option<Value> {
         self.remote.clone()
     }
-    pub async fn load_one<__T0>(&mut self, __arg0: __T0) {
+    pub async fn load_one<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `load_one` has unannotated parameter `key`")
     }
-    pub async fn set<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn set<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
     }
-    pub async fn delete<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn delete<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `key`")
     }
 }

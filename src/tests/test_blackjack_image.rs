@@ -5366,7 +5366,7 @@ impl _FakeStore {
         __this._session = Some(session);
         __this
     }
-    pub fn session<__T0>(&mut self, __arg0: __T0) {
+    pub fn session<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `session` has unannotated parameter `user_id`")
     }
 }
@@ -5388,7 +5388,7 @@ impl _FakeCog {
         static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
         DATA.get_or_init(|| ()).clone()
     }
-    pub fn blackjack_final_state<__T0>(&mut self, __arg0: __T0) {
+    pub fn blackjack_final_state<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `blackjack_final_state` has unannotated parameter `user_id`")
     }
 }

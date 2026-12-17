@@ -317,9 +317,9 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
     }
     let mut audio_data = np.frombuffer(pcm_bytes).astype(np.float32);
     let mut mono = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-    let mut windowed = mono * np.hamming(((mono).len() as i64));
-    let mut fft_spectrum = np.abs(np.fft.rfft(windowed));
-    let mut freqs = np.fft.rfftfreq(((mono).len() as i64));
+    let mut windowed = match mono {};
+    let mut fft_spectrum = np.abs(np.fft.rfft(match windowed {}));
+    let mut freqs = np.fft.rfftfreq(match mono {});
     let mut max_val = np.max(fft_spectrum);
     if max_val < 500 {
         return Vec::<(String, String, i64)>::new();
@@ -330,8 +330,10 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
     }
     let mut sorted_peaks = todo!("UNIMPLEMENTED: sorted() key function cannot be proven callable over the element type");
     let (mut results, mut seen_midi) = (vec![], std::collections::HashSet::new());
-    for p in sorted_peaks {
-        let mut res = freq_to_notes(freqs[p]);
+    {
+        let __never_0 = match sorted_peaks {};
+        let mut p = match __never_0 {};
+        let mut res = freq_to_notes(match p {});
         if ((res).as_ref().is_some_and(|__x| true) && !seen_midi.contains(&(res.clone().unwrap()).2)) {
             { seen_midi.insert(serde_json::to_value(&((res.clone().unwrap()).2)).unwrap()); };
             results.push(res.clone().unwrap().clone());

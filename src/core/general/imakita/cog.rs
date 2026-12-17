@@ -544,7 +544,7 @@ pub const FAILURE_MESSAGE: &str = "今北産業の要約を作れませんでし
 // UNIMPLEMENTED: class ImakitaSummaryCog: inheritance from commands.Cog is not supported in v1 (core/general/imakita/cog.py:30:0)
 
 pub async fn setup(bot: __XlateBot) {
-    { let __bot = bot.clone(); __bot.add_cog(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").__xlate_cog_meta()) };
+    todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
 }
 
 fn main() {}

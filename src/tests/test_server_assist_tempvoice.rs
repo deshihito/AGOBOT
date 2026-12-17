@@ -7493,7 +7493,7 @@ impl FakeGuild {
         __this.create_voice_channel = __XlateMock::new("AsyncMock");
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }

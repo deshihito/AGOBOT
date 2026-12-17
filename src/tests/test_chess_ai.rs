@@ -6606,7 +6606,7 @@ impl ChessBoardSetupTest {
     }
     pub fn test_white_sprite_mapping_uses_measured_rows(&mut self) {
         let mut sheet = todo!("UNIMPLEMENTED: method `convert` has no rule");
-        let mut sprites = build_sprites(sheet);
+        let mut sprites = build_sprites(match sheet {});
         // UNIMPLEMENTED: function `crop` has unannotated parameter(s): x, y (tests/test_chess_ai.py:59:8)
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

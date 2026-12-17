@@ -251,14 +251,14 @@ pub fn _frame_features(pcm_data: Vec<u8>) -> (f64, f64) {
         return (0.0, 0.0);
     }
     let mut mono = todo!("UNIMPLEMENTED: method `mean` has no rule");
-    let mut rms = ((np.sqrt(np.mean(mono * mono))) as f64);
-    let (mut window, mut full_mask, mut band_mask) = _spectrum_masks(((mono).len() as i64));
+    let mut rms = ((np.sqrt(np.mean(match mono {}))) as f64);
+    let (mut window, mut full_mask, mut band_mask) = _spectrum_masks(match mono {});
     let mut power = todo!("UNIMPLEMENTED: `**` with untyped operands is unsupported in Rust");
-    let mut total = ((power[full_mask].sum()) as f64);
+    let mut total = ((match power {}) as f64);
     if total <= 0.0 {
         return (rms, 0.0);
     }
-    (rms, __truediv(((power[band_mask].sum()) as f64), total))
+    (rms, __truediv(((match power {}) as f64), total))
 }
 
 // UNIMPLEMENTED: function `_highpass` has unannotated parameter(s): x (core/vc/transcription/dsp.py:77:0)
@@ -271,7 +271,7 @@ pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     }
     let mut mono = todo!("UNIMPLEMENTED: method `mean` has no rule");
     if resample_poly.is_some() {
-        let mut audio_16k = resample_poly(mono, 1, 3).astype(np.float32);
+        let mut audio_16k = resample_poly(match mono {}, 1, 3).astype(np.float32);
     } else {
         let mut audio_16k = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
     }

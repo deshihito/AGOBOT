@@ -2778,9 +2778,10 @@ impl ConnectionMixin {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
                 let mut proc = todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported");
-                let (mut stdout, _) = (proc.communicate()).await;
-                if stdout {
-                    let mut first_line = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
+                let __never_3 = match proc {};
+                let mut stdout = match __never_3 {};
+                if match stdout {} {
+                    let mut first_line = match stdout {};
                     todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                 } else {
                     todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
@@ -2798,22 +2799,22 @@ impl ConnectionMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "FileNotFoundError") {
-                            let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
+                            let __h_res_4 = __xlate_catch_future((async || -> Option<()> {
                                 todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                                 None
                             })()).await;
-                            match __h_res_3 {
+                            match __h_res_4 {
                                 Ok(__hr) => { __try_ret_1 = __hr; }
                                 Err(__hp) => { __try_pend_2 = Some(__hp); }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_4 = __xlate_catch_future((async || -> Option<()> {
+                            let __h_res_5 = __xlate_catch_future((async || -> Option<()> {
                                 let e: String = __exc.msg.clone();
                                 __data_logger().exception(&format!("{}", "ffversion command failed"));
                                 todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                                 None
                             })()).await;
-                            match __h_res_4 {
+                            match __h_res_5 {
                                 Ok(__hr) => { __try_ret_1 = __hr; }
                                 Err(__hp) => { __try_pend_2 = Some(__hp); }
                             }
@@ -2847,16 +2848,16 @@ impl ConnectionMixin {
             if (session.is_some() && session.feature != "music" && !session.shared_leases.contains(&"music")) {
                 {
                     __xlate_install_exc_hook();
-                    let mut __try_ret_6: Option<Option<String>> = None;
-                    let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
-                    let __try_res_5 = __xlate_catch_future((async || -> Option<Option<String>> {
+                    let mut __try_ret_7: Option<Option<String>> = None;
+                    let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_6 = __xlate_catch_future((async || -> Option<Option<String>> {
                         (self._acquire_music(guild, vc.get("channel").cloned().unwrap_or(serde_json::Value::Null), r.user(), r.channel())).await;
                         None
                     })()).await;
-                    match __try_res_5 {
+                    match __try_res_6 {
                         Ok(__r) => {
                             if __r.is_some() {
-                                __try_ret_6 = __r;
+                                __try_ret_7 = __r;
                             } else {
                             }
                         }
@@ -2864,38 +2865,38 @@ impl ConnectionMixin {
                             if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "VoiceBusy") {
-                                    let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                                         let busy: String = __exc.msg.clone();
                                         return Some(Some(format!("{}", busy)));
                                         None
                                     }));
-                                    match __h_res_8 {
-                                        Ok(__hr) => { __try_ret_6 = __hr; }
-                                        Err(__hp) => { __try_pend_7 = Some(__hp); }
+                                    match __h_res_9 {
+                                        Ok(__hr) => { __try_ret_7 = __hr; }
+                                        Err(__hp) => { __try_pend_8 = Some(__hp); }
                                     }
                                 } else if __xlate_exc_matches(&__exc, "Exception") {
-                                    let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                                    let __h_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                                         let exc: String = __exc.msg.clone();
                                         __data_logger().exception(&format!("{}", "Failed to join shared music session"));
                                         return Some(Some(format!("共有ボイスセッションに参加できませんでした: {}", exc)));
                                         None
                                     }));
-                                    match __h_res_9 {
-                                        Ok(__hr) => { __try_ret_6 = __hr; }
-                                        Err(__hp) => { __try_pend_7 = Some(__hp); }
+                                    match __h_res_10 {
+                                        Ok(__hr) => { __try_ret_7 = __hr; }
+                                        Err(__hp) => { __try_pend_8 = Some(__hp); }
                                     }
                                 } else {
-                                    __try_pend_7 = Some(__payload);
+                                    __try_pend_8 = Some(__payload);
                                 }
                             } else {
-                                __try_pend_7 = Some(__payload);
+                                __try_pend_8 = Some(__payload);
                             }
                         }
                     }
-                    if let Some(__p) = __try_pend_7 {
+                    if let Some(__p) = __try_pend_8 {
                         std::panic::resume_unwind(__p);
                     }
-                    if let Some(__v) = __try_ret_6 {
+                    if let Some(__v) = __try_ret_7 {
                         return __v;
                     }
                 }
@@ -2909,16 +2910,16 @@ impl ConnectionMixin {
         }
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_11: Option<Option<String>> = None;
-            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_10 = __xlate_catch_future((async || -> Option<Option<String>> {
+            let mut __try_ret_12: Option<Option<String>> = None;
+            let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_11 = __xlate_catch_future((async || -> Option<Option<String>> {
                 todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
                 None
             })()).await;
-            match __try_res_10 {
+            match __try_res_11 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_11 = __r;
+                        __try_ret_12 = __r;
                     } else {
                     }
                 }
@@ -2926,47 +2927,47 @@ impl ConnectionMixin {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "VoiceBusy") {
-                            let __h_res_13 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                            let __h_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                                 let busy: String = __exc.msg.clone();
                                 return Some(Some(format!("{}", busy)));
                                 None
                             }));
-                            match __h_res_13 {
-                                Ok(__hr) => { __try_ret_11 = __hr; }
-                                Err(__hp) => { __try_pend_12 = Some(__hp); }
+                            match __h_res_14 {
+                                Ok(__hr) => { __try_ret_12 = __hr; }
+                                Err(__hp) => { __try_pend_13 = Some(__hp); }
                             }
                         } else if __xlate_exc_matches(&__exc, "asyncio.TimeoutError") {
-                            let __h_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                            let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                                 return Some(Some(format!("{} タイムアウト: ボイスチャンネルへの接続応答時間が超過しました。Botの権限やネットワーク状態をご確認ください。", CLOCK)));
                                 None
                             }));
-                            match __h_res_14 {
-                                Ok(__hr) => { __try_ret_11 = __hr; }
-                                Err(__hp) => { __try_pend_12 = Some(__hp); }
+                            match __h_res_15 {
+                                Ok(__hr) => { __try_ret_12 = __hr; }
+                                Err(__hp) => { __try_pend_13 = Some(__hp); }
                             }
                         } else if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                            let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                                 let exc: String = __exc.msg.clone();
                                 __data_logger().exception(&format!("{}", "Failed to connect for music"));
                                 return Some(Some(format!("ボイスチャンネルへ接続できませんでした: {}", exc)));
                                 None
                             }));
-                            match __h_res_15 {
-                                Ok(__hr) => { __try_ret_11 = __hr; }
-                                Err(__hp) => { __try_pend_12 = Some(__hp); }
+                            match __h_res_16 {
+                                Ok(__hr) => { __try_ret_12 = __hr; }
+                                Err(__hp) => { __try_pend_13 = Some(__hp); }
                             }
                         } else {
-                            __try_pend_12 = Some(__payload);
+                            __try_pend_13 = Some(__payload);
                         }
                     } else {
-                        __try_pend_12 = Some(__payload);
+                        __try_pend_13 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_12 {
+            if let Some(__p) = __try_pend_13 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_11 {
+            if let Some(__v) = __try_ret_12 {
                 return __v;
             }
         }

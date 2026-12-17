@@ -4923,44 +4923,54 @@ impl UnifiedBoardDispatchTest {
     pub fn make_cog_and_interaction(&mut self, rta: __XlateNamespace) -> (crate::cogs::general::GeneralCog, __XlateNamespace) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralCog (tests/test_bump_global_ranking.py:101:8)
         let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GeneralCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        cog.bot = __XlateNamespace::new(vec![("get_cog".to_string(), serde_json::Value::Null)]);
+        let _ = match cog {};
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("自分")).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (cog, interaction)
+        (match cog {}, interaction)
     }
-    pub async fn dispatch<__T0>(&mut self, __arg0: __T0) {
+    pub async fn dispatch<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `dispatch` has unannotated parameter `value`")
     }
-    pub fn board_view<__T0>(&mut self, __arg0: __T0) {
+    pub fn board_view<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `board_view` has unannotated parameter `interaction`")
     }
     pub async fn test_rta_board_opens_with_defaults(&mut self) {
-        let (mut rta, mut interaction) = (self.dispatch("rta_board")).await;
-        let mut view = self.board_view(interaction);
+        let __never_45 = (self.dispatch("rta_board")).await;
+        let mut rta = match __never_45 {};
+        let mut interaction = match __never_45 {};
+        let mut view = self.board_view(match interaction {});
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-        let (mut args, mut kwargs) = { let __seq = &(rta.get_attr("build_rta_board").get("await_args").cloned().unwrap_or(serde_json::Value::Null)); (__seq.get(0).cloned().unwrap_or(serde_json::Value::Null), __seq.get(1).cloned().unwrap_or(serde_json::Value::Null)) };
-        __xlate_assert_eq(__xlate_py_from_json(&(args)), __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("local").to_string()), __XlatePyVal::Bool((false))]), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Str(("guild_id").to_string())), __XlatePyVal::Int(((123)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Str(("user_id").to_string())), __XlatePyVal::Int(((456)) as i128), self.__base.long_message, None);
+        let __never_46 = match rta {};
+        let mut args = match __never_46 {};
+        let mut kwargs = match __never_46 {};
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_legacy_local_fastest_presets(&mut self) {
         for value in { let __t = (("bump_leaderboard".to_string(), "up_leaderboard".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            let (mut _rta, mut interaction) = (self.dispatch(value)).await;
-            let mut view = self.board_view(interaction);
+            let __never_48 = (self.dispatch(value)).await;
+            let mut _rta = match __never_48 {};
+            let mut interaction = match __never_48 {};
+            let mut view = self.board_view(match interaction {});
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub async fn test_legacy_global_fastest_presets(&mut self) {
         for value in { let __t = (("bump_global_leaderboard".to_string(), "up_global_leaderboard".to_string())); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            let (mut _rta, mut interaction) = (self.dispatch(value)).await;
-            let mut view = self.board_view(interaction);
+            let __never_49 = (self.dispatch(value)).await;
+            let mut _rta = match __never_49 {};
+            let mut interaction = match __never_49 {};
+            let mut view = self.board_view(match interaction {});
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub async fn test_legacy_slowest_presets(&mut self) {
         for (value, scope) in { let __t = ((("bump_slowest".to_string(), "local".to_string()), ("up_slowest".to_string(), "local".to_string()), ("bump_global_slowest".to_string(), "global".to_string()), ("up_global_slowest".to_string(), "global".to_string()))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-            let (mut _rta, mut interaction) = (self.dispatch(value)).await;
-            let mut view = self.board_view(interaction);
+            let __never_50 = (self.dispatch(value)).await;
+            let mut _rta = match __never_50 {};
+            let mut interaction = match __never_50 {};
+            let mut view = self.board_view(match interaction {});
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }

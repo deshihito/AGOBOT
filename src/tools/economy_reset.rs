@@ -4592,7 +4592,7 @@ impl DbApiUsersIO {
         let mut offset = 0;
         while true {
             let mut response = todo!("UNIMPLEMENTED: method `execute` has no rule");
-            let mut page = (response.data || !(vec![]).is_empty());
+            let mut page = (match response {} || !(vec![]).is_empty());
             for row in page {
                 rows.push(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(format!("{}", row.get("user_id")))).unwrap()), (("balance").to_string(), serde_json::to_value(&((((row.get("balance") || (0 != 0))) as i64))).unwrap()), (("debt").to_string(), serde_json::to_value(&((((row.get("debt") || (0 != 0))) as i64))).unwrap())].into_iter().collect()));
             }

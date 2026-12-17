@@ -6814,10 +6814,10 @@ impl FakeMember {
         __this.on_remove = None;
         __this
     }
-    pub async fn add_roles<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn add_roles<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `add_roles` has unannotated parameter `role`")
     }
-    pub async fn remove_roles<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn remove_roles<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `remove_roles` has unannotated parameter `role`")
     }
 }
@@ -6847,7 +6847,7 @@ impl FakeGuild {
         m.roles.push(serde_json::to_value(&(self.role)).unwrap());
         m
     }
-    pub fn get_member<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_member<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
     }
 }
@@ -6867,7 +6867,7 @@ impl FakeBot {
         __this._never = Some({ let _ = (todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported")); serde_json::Value::Null });
         __this
     }
-    pub fn get_guild<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_guild<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_guild` has unannotated parameter `guild_id`")
     }
     pub fn is_ready(&mut self) -> bool {
@@ -7182,7 +7182,7 @@ impl PersistenceTest {
         }
         __errs
     }
-    pub fn interaction<__T0>(&mut self, __arg0: __T0) {
+    pub fn interaction<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `interaction` has unannotated parameter `user_perms`")
     }
     pub async fn mute_via_command(&mut self, cog: crate::core::support::muted::cog::Muted, user_id: i64, minutes: i64) -> FakeMember {

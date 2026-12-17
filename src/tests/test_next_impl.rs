@@ -7433,19 +7433,19 @@ impl _StubRng {
         __this._uniform_value = Some(uniform_value);
         __this
     }
-    pub fn randint<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn randint<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `randint` has unannotated parameter `a`")
     }
     pub fn random(&mut self) -> Value {
         if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) { todo!("UNIMPLEMENTED: method `pop` has no rule") } else { serde_json::to_value(&(0.99)).unwrap() }
     }
-    pub fn uniform<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn uniform<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `uniform` has unannotated parameter `a`")
     }
-    pub fn choice<__T0>(&mut self, __arg0: __T0) {
+    pub fn choice<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `choice` has unannotated parameter `seq`")
     }
-    pub fn choices<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub fn choices<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `choices` has unannotated parameter `population`")
     }
 }
@@ -7463,7 +7463,7 @@ impl _FakeWallet {
         __this.fail_credit = fail_credit;
         __this
     }
-    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_change_balance` has unannotated parameter `user_id`")
     }
 }
@@ -7479,7 +7479,7 @@ impl _FakeBot {
         __this._cogs = Some(serde_json::to_value(&({ let __v = (cogs).clone(); if __truthy(&(__v)) { __v } else { serde_json::Value::Object(vec![].into_iter().collect()) } })).unwrap_or(serde_json::Value::Null));
         __this
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
     }
 }

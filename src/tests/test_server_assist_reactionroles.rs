@@ -4886,7 +4886,7 @@ impl FakeChannel {
         __this.fetch_message = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_4 = &((__this.message)); __XlatePyVal::Object(format!("{:?}", __pyo_4), "FakeMessage".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_4.id)) as i128)), ("reactions".to_string(), __XlatePyVal::List((&__pyo_4.reactions).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect())), ("add_reaction".to_string(), ((&__pyo_4.add_reaction)).pyval())], vec!["FakeMessage".to_string()]) }); __mock };
         __this
     }
-    pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
+    pub fn permissions_for<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `permissions_for` has unannotated parameter `member`")
     }
 }
@@ -4914,10 +4914,10 @@ impl FakeGuild {
         __this.channels = serde_json::to_value(&(serde_json::Value::Object(vec![((__this.channel.id).to_string(), serde_json::to_value(&(__this.channel)).unwrap())].into_iter().collect()))).unwrap();
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
-    pub fn get_role<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_role<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
     }
     pub fn get_member(&mut self, user_id: i64) -> FakeMember {

@@ -3826,9 +3826,9 @@ impl Mendou {
         let mut panel = GamePanelView::new(("📨 めんどうパス").to_string(), status_text(game), Some(((600) as f64)), { None });
         let mut fronts = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut board: Option<__XlateDiscordFile> = None;
-        if fronts.is_some() {
+        if match fronts {} {
             panel.add_extra((__XlateMediaGallery::new(vec![__XlateMediaGalleryItem::new("attachment://mendou_fronts.png".to_string(), None, false)], None)).into_item());
-            board = Some(__XlateDiscordFile::from_bytesio(io.BytesIO(fronts), Some("mendou_fronts.png".to_string()), None, None));
+            board = Some(__XlateDiscordFile::from_bytesio(io.BytesIO(match fronts {}), Some("mendou_fronts.png".to_string()), None, None));
         }
         // UNIMPLEMENTED: function `on_hand` has unannotated parameter(s): inter (core/game/mendou/cog.py:232:8)
         // UNIMPLEMENTED: function `on_pass` has unannotated parameter(s): inter (core/game/mendou/cog.py:245:8)

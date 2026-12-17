@@ -6,8 +6,6 @@
 
 use std::collections::HashMap;
 
-use std::collections::HashSet;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -527,12 +525,12 @@ impl Store {
         __this.conn = Some(serde_json::to_value(&(sqlite3.connect(__this.db_path.to_string_lossy().into_owned()))).unwrap());
         __this.conn.row_factory = sqlite3.Row;
         todo!("UNIMPLEMENTED: method `executescript` has no rule");
-        let mut proj_cols = todo!("UNIMPLEMENTED: method `execute` has no rule").into_iter().map(|r| r[((1) as i64) as usize]).collect::<std::collections::HashSet<_>>();
-        if !proj_cols.contains(&"github_repos") {
+        let mut proj_cols = todo!("UNIMPLEMENTED: method `execute` has no rule");
+        if match proj_cols {} {
             todo!("UNIMPLEMENTED: method `execute` has no rule");
         }
-        let mut job_cols = todo!("UNIMPLEMENTED: method `execute` has no rule").into_iter().map(|r| r[((1) as i64) as usize]).collect::<std::collections::HashSet<_>>();
-        if !job_cols.contains(&"pr_urls") {
+        let mut job_cols = todo!("UNIMPLEMENTED: method `execute` has no rule");
+        if match job_cols {} {
             todo!("UNIMPLEMENTED: method `execute` has no rule");
         }
         todo!("UNIMPLEMENTED: method `commit` has no rule");
@@ -579,10 +577,10 @@ impl Store {
         }
         __this
     }
-    pub fn _exec<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _exec<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_exec` has unannotated parameter `params`")
     }
-    pub fn _one<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _one<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_one` has unannotated parameter `params`")
     }
     // UNIMPLEMENTED: return type of `_all` cannot be determined uniquely from its return statements (code-harness/harness/web/store.py:95:4)

@@ -6770,10 +6770,10 @@ impl _TableQuery {
     pub fn select(&mut self, _args: Vec<Value>, _kwargs: HashMap<String, Value>) -> _TableQuery {
         self.clone()
     }
-    pub fn update<__T0>(&mut self, __arg0: __T0) {
+    pub fn update<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `update` has unannotated parameter `values`")
     }
-    pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn eq<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `column`")
     }
     pub fn execute(&mut self) -> _Response {

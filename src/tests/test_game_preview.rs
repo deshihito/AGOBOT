@@ -8516,7 +8516,7 @@ impl _RecordingFollowup {
         __this.calls = Vec::<serde_json::Value>::new();
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }
@@ -8544,7 +8544,7 @@ impl _StubBot {
         __this._cogs = Some(cogs);
         __this
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
     }
 }

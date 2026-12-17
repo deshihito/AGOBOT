@@ -5549,7 +5549,7 @@ impl _FakeKv {
         __this
     }
     // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_bg_cutout.py:249:4)
-    pub async fn delete<__T0>(&mut self, __arg0: __T0) {
+    pub async fn delete<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `key`")
     }
 }
@@ -5607,10 +5607,10 @@ impl _FakeBot {
         __this._channel = Some(channel);
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
-    pub async fn fetch_channel<__T0>(&mut self, __arg0: __T0) {
+    pub async fn fetch_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `fetch_channel` has unannotated parameter `channel_id`")
     }
 }

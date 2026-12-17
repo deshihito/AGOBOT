@@ -5201,7 +5201,7 @@ impl ListenerWiringTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         let mut names = getattr(crate::core::support::bot_fixer::BotFixerSupportMixin::on_message_bot_control, "__cog_listener_names__", vec![]);
-        __xlate_assert_eq(__XlatePyVal::List((names).iter().map(|__pyv_27| __XlatePyVal::Str((__pyv_27).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("on_message").to_string())]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((names).iter().map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string())).collect()), __XlatePyVal::List(vec![__XlatePyVal::Str(("on_message").to_string())]), self.__base.long_message, None);
     }
 }
 

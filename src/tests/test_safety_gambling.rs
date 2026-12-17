@@ -5785,7 +5785,7 @@ impl _CardRng {
         __this._cards = Some(serde_json::to_value(&(({ let __v = &(cards); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>()))).unwrap());
         __this
     }
-    pub fn choice<__T0>(&mut self, __arg0: __T0) {
+    pub fn choice<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `choice` has unannotated parameter `seq`")
     }
     pub fn random(&mut self) -> f64 {
@@ -5804,7 +5804,7 @@ impl _FakeWallet {
         __this.balances = balances.clone();
         __this
     }
-    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_change_balance` has unannotated parameter `user_id`")
     }
 }

@@ -7083,7 +7083,7 @@ impl FakeGuild {
         __this.text_channels = Some(serde_json::to_value(&(vec![__this.source, __this.board])).unwrap());
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }
@@ -7099,10 +7099,10 @@ impl FakeBot {
         __this.guild = Some(guild);
         __this
     }
-    pub fn get_guild<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_guild<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_guild` has unannotated parameter `guild_id`")
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }

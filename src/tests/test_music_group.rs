@@ -2687,10 +2687,10 @@ impl FakeResponse {
     pub async fn defer(&mut self, kwargs: HashMap<String, Value>) {
         self.done = true;
     }
-    pub async fn send_message<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send_message<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send_message` has unannotated parameter `content`")
     }
-    pub async fn send_modal<__T0>(&mut self, __arg0: __T0) {
+    pub async fn send_modal<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `send_modal` has unannotated parameter `modal`")
     }
 }
@@ -2724,7 +2724,7 @@ impl FakeInteraction {
         __this.followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__this._followup)).unwrap())]);
         __this
     }
-    pub async fn _followup<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn _followup<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_followup` has unannotated parameter `content`")
     }
     pub async fn original_response(&mut self) -> __XlateNamespace {
@@ -2759,7 +2759,7 @@ impl FakeCtx {
     pub fn voice_client(&mut self) -> Value {
         (self.guild).as_ref().and_then(|__v| __v.get("voice_client")).cloned().unwrap_or(serde_json::Value::Null).clone()
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub fn texts(&mut self) -> String {

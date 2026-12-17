@@ -5517,55 +5517,61 @@ impl WordleFlowTest {
         self.m2 = FakeMember::new(serde_json::to_value(&(2)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         self.cog = crate::core::game::wordle::cog::Wordle::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+    pub async fn start<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_wordle_flow.py:60:4)")
     }
-    pub async fn guess<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn guess<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `g`")
     }
     pub async fn test_shared_win_records_ranking(&mut self) {
         let mut before = __get_or(&__get_or(&crate::core::game::hub::party_ranking::shared().memory, (88, "wordle".to_string()), serde_json::Value::Object(vec![].into_iter().collect())), &(2).to_string(), serde_json::to_value(&(0)).unwrap());
-        let (mut g, mut task) = (self.start("shared".to_string())).await;
+        let __never_63 = (self.start("shared".to_string())).await;
+        let mut g = match __never_63 {};
+        let mut task = match __never_63 {};
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        (self.guess(self.m1, "react".to_string(), g)).await;
+        (self.guess(self.m1, "react".to_string(), match g {})).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        (self.guess(self.m2, "crane".to_string(), g)).await;
+        (self.guess(self.m2, "crane".to_string(), match g {})).await;
         todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
-        __xlate_assert_in(__XlatePyVal::Str(("<@2>").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_65| __XlatePyVal::Str((__pyv_65).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("2/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_68| __XlatePyVal::Str((__pyv_68).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("<@2>").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_66| __XlatePyVal::Str((__pyv_66).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("2/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_69| __XlatePyVal::Str((__pyv_69).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::game::hub::party_ranking::shared().memory)), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((88)) as i128), __XlatePyVal::Str(("wordle").to_string())])), __XlatePyVal::Int(((2)) as i128)), __xlate_py_binop("+", __xlate_py_from_json(&(before)), __XlatePyVal::Int(((1)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.cog.games)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
     pub async fn test_solo_only_host_and_six_misses(&mut self) {
-        let (mut g, mut task) = (self.start("solo".to_string())).await;
+        let __never_70 = (self.start("solo".to_string())).await;
+        let mut g = match __never_70 {};
+        let mut task = match __never_70 {};
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut btn = FakeInteraction::new(self.m2, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        (press(g.message.view, "guess", btn)).await;
+        (press(match g {}, "guess", btn)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         for word in { let __t = (("react".to_string(), "stone".to_string(), "pious".to_string(), "lumpy".to_string(), "width".to_string(), "fjord".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() } {
-            (self.guess(self.m1, word, g)).await;
+            (self.guess(self.m1, word, match g {})).await;
         }
         todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
-        __xlate_assert_in(__XlatePyVal::Str(("正解できませんでした").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("正解できませんでした").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_73| __XlatePyVal::Str((__pyv_73).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_give_up_and_duplicate(&mut self) {
-        let (mut g, mut task) = (self.start("shared".to_string())).await;
+        let __never_74 = (self.start("shared".to_string())).await;
+        let mut g = match __never_74 {};
+        let mut task = match __never_74 {};
         let mut again = FakeInteraction::new(self.m2, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (self.cog.start_recruit(again)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut not_host = FakeInteraction::new(self.m2, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
-        (press(g.message.view, "give_up", not_host)).await;
+        (press(match g {}, "give_up", not_host)).await;
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-        (press(g.message.view, "give_up", FakeInteraction::new(self.m1, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
+        (press(match g {}, "give_up", FakeInteraction::new(self.m1, self.channel, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }))).await;
         todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
-        __xlate_assert_in(__XlatePyVal::Str(("CRANE").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_74| __XlatePyVal::Str((__pyv_74).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("CRANE").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_77| __XlatePyVal::Str((__pyv_77).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
     }
     pub async fn test_timeout_ends(&mut self) {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_wordle_flow.py:114:8)
-        __xlate_assert_in(__XlatePyVal::Str(("正解できませんでした").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_77| __XlatePyVal::Str((__pyv_77).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("正解できませんでした").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_80| __XlatePyVal::Str((__pyv_80).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
     }
     pub fn test_letter_status(&mut self) {
         let mut g = crate::core::game::wordle::cog::WordleGame::new(1, 1, self.m1, "crane".to_string(), "shared".to_string());
@@ -5677,52 +5683,64 @@ impl WordleRealMessageTest {
         self.m2 = FakeMember::new(serde_json::to_value(&(2)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         self.cog = crate::core::game::wordle::cog::Wordle::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start_real(&mut self) {
+    pub async fn start_real(&self) -> ! {
         todo!("UNIMPLEMENTED: return type of `start_real` cannot be determined uniquely from its return statements (tests/test_wordle_flow.py:180:4)")
     }
-    pub async fn guess<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn guess<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `guess` has unannotated parameter `g`")
     }
     pub async fn test_board_is_edited_in_place(&mut self) {
-        let (mut g, mut task, mut real) = (self.start_real()).await;
-        (self.guess(self.cog, self.m1, "react".to_string(), g)).await;
-        __xlate_assert_eq(__XlatePyVal::Int(((((real.edits).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        let __never_81 = (self.start_real()).await;
+        let mut g = match __never_81 {};
+        let mut task = match __never_81 {};
+        let mut real = match __never_81 {};
+        (self.guess(self.cog, self.m1, "react".to_string(), match g {})).await;
+        __xlate_assert_eq(__XlatePyVal::Int(((match real {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__XlatePyVal::Int(((((self.channel.sent).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        (self.guess(self.cog, self.m2, "crane".to_string(), g)).await;
+        (self.guess(self.cog, self.m2, "crane".to_string(), match g {})).await;
         todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("<@2>").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_80| __XlatePyVal::Str((__pyv_80).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("2/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_83| __XlatePyVal::Str((__pyv_83).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("<@2>").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_84| __XlatePyVal::Str((__pyv_84).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("2/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_87| __XlatePyVal::Str((__pyv_87).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.cog.games)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
     }
     pub async fn test_win_on_sixth_guess_ends_game(&mut self) {
-        let (mut g, mut task, mut real) = (self.start_real()).await;
+        let __never_88 = (self.start_real()).await;
+        let mut g = match __never_88 {};
+        let mut task = match __never_88 {};
+        let mut real = match __never_88 {};
         for word in { let __t = (("react".to_string(), "stone".to_string(), "pious".to_string(), "lumpy".to_string(), "width".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone()].into_iter() } {
-            (self.guess(self.cog, self.m1, word, g)).await;
+            (self.guess(self.cog, self.m1, word, match g {})).await;
         }
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-        (self.guess(self.cog, self.m1, "crane".to_string(), g)).await;
+        (self.guess(self.cog, self.m1, "crane".to_string(), match g {})).await;
         todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("6/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_86| __XlatePyVal::Str((__pyv_86).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("6/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((self.channel.texts()).iter().map(|__pyv_91| __XlatePyVal::Str((__pyv_91).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
     }
     pub async fn test_guess_after_over_is_rejected(&mut self) {
-        let (mut g, mut task, mut real) = (self.start_real()).await;
-        (self.guess(self.cog, self.m1, "crane".to_string(), g)).await;
+        let __never_92 = (self.start_real()).await;
+        let mut g = match __never_92 {};
+        let mut task = match __never_92 {};
+        let mut real = match __never_92 {};
+        (self.guess(self.cog, self.m1, "crane".to_string(), match g {})).await;
         todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
-        let mut edits = ((real.edits).len() as i64);
-        let mut inter = (self.guess(self.cog, self.m1, "react".to_string(), g)).await;
+        let mut edits = match real {};
+        let mut inter = (self.guess(self.cog, self.m1, "react".to_string(), match g {})).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::Int(((((g.guesses).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((((real.edits).len() as i64))) as i128), __XlatePyVal::Int(((edits)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((match g {})) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_restored_panel_keeps_editing(&mut self) {
-        let (mut g, mut task, mut real) = (self.start_real()).await;
-        (self.guess(self.cog, self.m1, "react".to_string(), g)).await;
+        let __never_94 = (self.start_real()).await;
+        let mut g = match __never_94 {};
+        let mut task = match __never_94 {};
+        let mut real = match __never_94 {};
+        (self.guess(self.cog, self.m1, "react".to_string(), match g {})).await;
         let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_wordle_flow.py:233:8)
-        task.cancel();
+        match task {};
         // UNIMPLEMENTED: `await` inside `try`/`except` with a cancellation-catching handler, a `finally`, or outside an async function is unsupported (Rust cancellation drops the future instead of raising CancelledError) (tests/test_wordle_flow.py:237:8)
         let mut guild2 = FakeGuild::new(88);
         let mut member1 = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild2, { let _ = (()); serde_json::Value::Null });
@@ -5738,7 +5756,7 @@ impl WordleRealMessageTest {
         let mut edits = ((panel.edits).len() as i64);
         let mut inter = FakeInteraction::new(member1, channel2, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         (cog2.submit_guess(inter, g2, "crane".to_string())).await;
-        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel.edits).iter().map(|__pyv_93| __XlatePyVal::Dict((__pyv_93).iter().map(|(__pyk_94, __pyv_95)| (__XlatePyVal::Str((__pyk_94).to_string()), __xlate_py_from_json((__pyv_95)))).collect())).collect())]), __XlatePyVal::Int(((edits)) as i128), "greater", self.__base.long_message, None);
+        __xlate_assert_cmp(__xlate_py_builtin("len", vec![__XlatePyVal::List((panel.edits).iter().map(|__pyv_101| __XlatePyVal::Dict((__pyv_101).iter().map(|(__pyk_102, __pyv_103)| (__XlatePyVal::Str((__pyk_102).to_string()), __xlate_py_from_json((__pyv_103)))).collect())).collect())]), __XlatePyVal::Int(((edits)) as i128), "greater", self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((((channel2.__base.sent).len() as i64))) as i128), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
         for _ in 0..100 {
             if !(__truthy(&(cog2.games))) {
@@ -5747,8 +5765,8 @@ impl WordleRealMessageTest {
             (real_sleep(0.02)).await;
         }
         __xlate_assert_eq(__xlate_py_from_json(&(cog2.games)), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("<@1>").to_string()), __xlate_py_subscript(__XlatePyVal::List((channel2.__base.texts()).iter().map(|__pyv_98| __XlatePyVal::Str((__pyv_98).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("2/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((channel2.__base.texts()).iter().map(|__pyv_101| __XlatePyVal::Str((__pyv_101).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("<@1>").to_string()), __xlate_py_subscript(__XlatePyVal::List((channel2.__base.texts()).iter().map(|__pyv_106| __XlatePyVal::Str((__pyv_106).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("2/6").to_string()), __xlate_py_subscript(__XlatePyVal::List((channel2.__base.texts()).iter().map(|__pyv_109| __XlatePyVal::Str((__pyv_109).to_string())).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), self.__base.long_message, None);
     }
 }
 

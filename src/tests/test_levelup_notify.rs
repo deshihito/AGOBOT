@@ -6446,10 +6446,10 @@ impl FakeStore {
     pub async fn ensure_loaded(&mut self) {
         let _ = ();
     }
-    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn get<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `get` has unannotated parameter `guild_id`")
     }
-    pub async fn update<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn update<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `update` has unannotated parameter `guild_id`")
     }
 }
@@ -6733,7 +6733,7 @@ impl LevelUpPanelTests {
         }
         __errs
     }
-    pub fn _panel<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _panel<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_panel` has unannotated parameter `settings`")
     }
     pub fn _patched_store(&mut self, store: FakeStore) -> __XlateMockPatcher {
@@ -6743,14 +6743,14 @@ impl LevelUpPanelTests {
         let mut panel = self._panel(FakeStore::new(serde_json::Value::Null), ());
         let mut denied = fake_panel_interaction();
         denied.get_attr("user").guild_permissions = serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap();
-        __xlate_assert_false(__XlatePyVal::Bool(((panel.interaction_check(denied)).await)), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(denied.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
         let mut allowed = fake_panel_interaction();
-        __xlate_assert_true(__XlatePyVal::Bool(((panel.interaction_check(allowed)).await)), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut admin = fake_panel_interaction();
         admin.get_attr("user").guild_permissions = serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap();
-        __xlate_assert_true(__XlatePyVal::Bool(((panel.interaction_check(admin)).await)), self.__base.long_message, None);
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_save_channel_and_read_back(&mut self) {
         let mut store = FakeStore::new(serde_json::Value::Null);
@@ -6759,12 +6759,12 @@ impl LevelUpPanelTests {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:239:8)
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(match &(store.sections) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }, __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((GUILD_ID)) as i128), __XlatePyVal::Str((LEVELUP_SECTION).to_string())])), __XlatePyVal::Str(("channel_id").to_string())), __XlatePyVal::Int(((555)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(get_levelup_settings(store, GUILD_ID))), __XlatePyVal::Str(("channel_id").to_string())), __XlatePyVal::Int(((555)) as i128), self.__base.long_message, None);
-        panel.refresh.assert_awaited_once();
+        match panel {};
     }
     pub async fn test_channel_select_callback_saves_channel(&mut self) {
         let mut store = FakeStore::new(serde_json::Value::Null);
         let mut panel = self._panel(store, ());
-        let mut select = LevelUpChannelSelect(panel);
+        let mut select = LevelUpChannelSelect(match panel {});
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_levelup_notify.py:251:8)
         let mut interaction = fake_panel_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:253:8)
@@ -6773,13 +6773,13 @@ impl LevelUpPanelTests {
     pub async fn test_toggle_button_switches_enabled(&mut self) {
         let mut store = FakeStore::new(serde_json::Value::Null);
         let mut panel = self._panel(store, ());
-        let mut button = LevelUpToggleButton(panel);
+        let mut button = LevelUpToggleButton(match panel {});
         __xlate_assert_eq(match &(button.clone().get_label()) { Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("通知をオフにする").to_string()), self.__base.long_message, None);
         let mut interaction = fake_panel_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:263:8)
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(get_levelup_settings(store, GUILD_ID))), __XlatePyVal::Str(("enabled").to_string())), self.__base.long_message, None);
         let mut panel2 = self._panel(store, ());
-        let mut button2 = LevelUpToggleButton(panel2);
+        let mut button2 = LevelUpToggleButton(match panel2 {});
         __xlate_assert_eq(match &(button2.clone().get_label()) { Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()), None => __XlatePyVal::Null }, __XlatePyVal::Str(("通知をオンにする").to_string()), self.__base.long_message, None);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:270:8)
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(get_levelup_settings(store, GUILD_ID))), __XlatePyVal::Str(("enabled").to_string())), self.__base.long_message, None);
@@ -6787,7 +6787,7 @@ impl LevelUpPanelTests {
     pub async fn test_reset_button_clears_channel(&mut self) {
         let mut store = store_with(&(serde_json::Value::Object(vec![(("channel_id").to_string(), serde_json::to_value(&(555)).unwrap())].into_iter().collect())));
         let mut panel = self._panel(store, ());
-        let mut button = LevelUpResetChannelButton(panel);
+        let mut button = LevelUpResetChannelButton(match panel {});
         __xlate_assert_false(__XlatePyVal::Bool((button.clone().get_disabled())), self.__base.long_message, None);
         let mut interaction = fake_panel_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:280:8)
@@ -6795,7 +6795,7 @@ impl LevelUpPanelTests {
     }
     pub async fn test_reset_button_disabled_without_channel(&mut self) {
         let mut panel = self._panel(FakeStore::new(serde_json::Value::Null), ());
-        __xlate_assert_true(__XlatePyVal::Bool((LevelUpResetChannelButton(panel).get_disabled())), self.__base.long_message, None);
+        __xlate_assert_true(__XlatePyVal::Bool((LevelUpResetChannelButton(match panel {}).get_disabled())), self.__base.long_message, None);
     }
 }
 

@@ -4020,7 +4020,7 @@ impl ShinkeiGame {
     pub fn hidden(&mut self) -> Vec<Value> {
         { let __src: Vec<i64> = ((0..__len((self.cards).as_ref().expect("object of type 'NoneType' has no len()"))).collect::<Vec<i64>>().iter().filter(|i| (__xlate_value_compare("not-in", &serde_json::to_value(&((**i))).unwrap(), &self.matched) && !self.face_up.contains(&(serde_json::to_value(&((**i))).unwrap())))).map(|i| (*i)).collect::<Vec<_>>()); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() }
     }
-    pub fn flip<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> String {
+    pub fn flip<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> String {
         todo!("UNIMPLEMENTED: method `flip` has unannotated parameter `uid`")
     }
     pub fn next_turn(&mut self) {

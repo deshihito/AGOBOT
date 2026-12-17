@@ -2434,20 +2434,20 @@ impl RoleShopCog {
         let mut processed = 0;
         for (guild_id, user_id, role_id) in (self.store).as_ref().expect("NoneType has no attribute").expired(Some(now.clone().unwrap())).iter().cloned() {
             let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
-            if guild.is_none() {
+            if match guild {} {
                 (self.store).as_ref().expect("NoneType has no attribute").remove(guild_id, user_id, role_id);
                 processed += 1;
                 continue;
             }
-            let mut role = guild.get_role(role_id);
-            let mut member = guild.get_member(user_id);
-            if member.is_none() {
+            let mut role = match guild {};
+            let mut member = match guild {};
+            if match member {} {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_9: Option<i64> = None;
                     let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_8 = __xlate_catch_future((async || -> Option<i64> {
-                        member = (guild.fetch_member(user_id)).await;
+                        let _ = match guild {};
                         None
                     })()).await;
                     match __try_res_8 {
@@ -2462,7 +2462,7 @@ impl RoleShopCog {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "Exception") {
                                     let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                                        member = ();
+                                        let _ = ();
                                         None
                                     }));
                                     match __h_res_11 {
@@ -2485,14 +2485,14 @@ impl RoleShopCog {
                     }
                 }
             }
-            if (member.is_some() && role.is_some() && member.roles.contains(&role)) {
+            if (match member {} && match role {} && match role {}) {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_14: Option<i64> = None;
                     let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
                     let mut __try_jump_12: u8 = 0;
                     let __try_res_13 = __xlate_catch_future((async || -> Option<i64> {
-                        (member.remove_roles(role)).await;
+                        match member {};
                         None
                     })()).await;
                     match __try_res_13 {

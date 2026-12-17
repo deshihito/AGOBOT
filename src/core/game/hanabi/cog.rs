@@ -3359,8 +3359,8 @@ impl ActionSelectView {
         }
         let mut select = todo!("UNIMPLEMENTED: discord.ui.Select keyword 'options' type is not provable");
         // UNIMPLEMENTED: function `on_pick` has unannotated parameter(s): inter (core/game/hanabi/cog.py:67:8)
-        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/hanabi/cog.py:72:8)
-        __this.clone().add_item(select.clone().into_item());
+        let _ = match select {};
+        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self { self.__base.add_item(__item); self.clone() }

@@ -520,8 +520,8 @@ impl D1TestCog {
     }
     pub async fn _start_service(&self) -> bool {
         let mut proc = todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported");
-        (proc.communicate()).await;
-        proc.returncode == 0
+        match proc {};
+        match proc {}
     }
     pub async fn d1ping(&self, ctx: __XlateContext) {
         if todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported") {

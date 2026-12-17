@@ -1026,49 +1026,6 @@ fn __xlate_slice_value(__v: &serde_json::Value, __lo: Option<i64>, __hi: Option<
         _ => __xlate_raise("TypeError", "value is not subscriptable with a slice".to_string()),
     }
 }
-trait __XlateOrStr {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String;
-}
-impl __XlateOrStr for String {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &String {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self.clone() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &str {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { self.to_string() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for &&str {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        if !self.is_empty() { (*self).to_string() } else { __fallback() }
-    }
-}
-impl __XlateOrStr for Option<String> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s, _ => __fallback() }
-    }
-}
-impl __XlateOrStr for &Option<String> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s.clone(), _ => __fallback() }
-    }
-}
-impl __XlateOrStr for Option<&str> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => __s.to_string(), _ => __fallback() }
-    }
-}
-impl __XlateOrStr for &Option<&str> {
-    fn __xlate_or_str<__F: FnOnce() -> String>(self, __fallback: __F) -> String {
-        match self { Some(__s) if !__s.is_empty() => (*__s).to_string(), _ => __fallback() }
-    }
-}
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
         return "nan".to_string();
@@ -2816,7 +2773,7 @@ pub fn _http_json(url: String, method: String, token: Option<String>, data: Opti
                                 let mut __try_ret_13: Option<(i64, Value)> = None;
                                 let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
                                 let __try_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                                    return Some((exc.code, serde_json::from_str::<serde_json::Value>(&__XlateOrStr::__xlate_or_str((raw).clone(), || ("{}").to_string())).unwrap()));
+                                    return Some((exc.code, serde_json::from_str::<serde_json::Value>(&{ let __v = (match raw {}).clone(); if { let _ = &(__v); true } { __v } else { "{}" } }).unwrap()));
                                     None
                                 }));
                                 match __try_res_12 {
@@ -2831,7 +2788,7 @@ pub fn _http_json(url: String, method: String, token: Option<String>, data: Opti
                                             let __exc = __exc.clone();
                                             if __xlate_exc_matches(&__exc, "json.JSONDecodeError") {
                                                 let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, Value)> {
-                                                    return Some((exc.code, serde_json::Value::Object(vec![(("raw").to_string(), { let _ = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")); serde_json::Value::Null })].into_iter().collect())));
+                                                    return Some((exc.code, serde_json::Value::Object(vec![(("raw").to_string(), { let _ = (match raw {}); serde_json::Value::Null })].into_iter().collect())));
                                                     None
                                                 }));
                                                 match __h_res_15 {

@@ -2752,14 +2752,16 @@ impl SourcesMixin {
             }
         }
         let mut tracks: Vec<Value> = Vec::new();
-        for playlist_track in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
-            let mut track = playlist_track.track;
-            if !(track.name) {
+        {
+            let __never_5 = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+            let mut playlist_track = match __never_5 {};
+            let mut track = match playlist_track {};
+            if match track {} {
                 continue;
             }
-            let mut artists = (track.artists.into_iter().filter(|artist| artist.name).map(|artist| artist.name)).collect::<Vec<_>>().join(", ");
-            let mut query = format!("{} {}", track.name, artists).trim().to_string();
-            tracks.push(serde_json::Value::Object(vec![(("input").to_string(), serde_json::to_value(&(format!("ytsearch1:{}", query))).unwrap()), (("title").to_string(), serde_json::to_value(&(if !(artists).is_empty() { format!("{} — {}", track.name, artists) } else { track.name })).unwrap()), (("is_youtube").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect()));
+            let mut artists = match track {};
+            let mut query = format!("{} {}", match track {}, match artists {}).trim().to_string();
+            tracks.push(serde_json::Value::Object(vec![(("input").to_string(), serde_json::to_value(&(format!("ytsearch1:{}", query))).unwrap()), (("title").to_string(), serde_json::to_value(&(if match artists {} { format!("{} — {}", match track {}, match artists {}) } else { match track {} })).unwrap()), (("is_youtube").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect()));
         }
         (__XlateOrStr::__xlate_or_str((playlist.name).clone(), || ("Spotifyプレイリスト").to_string()), { let __src: Vec<Value> = (tracks); __src.into_iter().map(|__x| __str_of(&(__x))).collect::<Vec<String>>() })
     }

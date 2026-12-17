@@ -3906,7 +3906,7 @@ impl NGGame {
     pub fn alive(&mut self) -> Vec<Value> {
         { let __v = &(self.players); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|uid| __xlate_value_compare("not-in", &uid, &serde_json::to_value(&(self.out)).unwrap())).map(|uid| uid).collect::<Vec<_>>()
     }
-    pub fn hits<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
+    pub fn hits<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> bool {
         todo!("UNIMPLEMENTED: method `hits` has unannotated parameter `uid`")
     }
     pub fn deal(&mut self, rng: __XlateRandom) {

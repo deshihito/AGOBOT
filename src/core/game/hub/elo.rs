@@ -1480,13 +1480,13 @@ impl EloStore {
         return if __xlate_value_compare("is-not", &entry, &{ let _ = (()); serde_json::Value::Null }) { serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null) } else { _clean_entry({ let _ = (()); &serde_json::Value::Null }) };
         drop(__lock_0);
     }
-    pub fn record_match<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> Value {
+    pub fn record_match<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> Value {
         todo!("UNIMPLEMENTED: method `record_match` has unannotated parameter `guild_id`")
     }
-    pub fn record_draw<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> Value {
+    pub fn record_draw<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> Value {
         todo!("UNIMPLEMENTED: method `record_draw` has unannotated parameter `guild_id`")
     }
-    pub fn top<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
+    pub fn top<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `top` has unannotated parameter `guild_id`")
     }
 }

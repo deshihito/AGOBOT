@@ -4004,7 +4004,7 @@ impl BabanukiGame {
         __this.last_notice = None;
         __this
     }
-    pub fn name<__T0>(&mut self, __arg0: __T0) -> String {
+    pub fn name<__T0>(&self, __arg0: __T0) -> String {
         todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
     }
     pub fn active(&mut self) -> Vec<Value> {
@@ -4020,13 +4020,13 @@ impl BabanukiGame {
         }
         { None }
     }
-    pub fn target_of<__T0>(&mut self, __arg0: __T0) {
+    pub fn target_of<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `target_of` has unannotated parameter `uid`")
     }
-    pub fn start<__T0>(&mut self, __arg0: __T0) {
+    pub fn start<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `start` has unannotated parameter `rng`")
     }
-    pub fn draw<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn draw<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `draw` has unannotated parameter `uid`")
     }
     pub fn _check_done(&mut self) {

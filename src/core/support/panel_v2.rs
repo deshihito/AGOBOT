@@ -3257,17 +3257,17 @@ impl PanelLayoutView {
         self.clone().clear_items();
         let mut rows = build_rows(self.panel.clone().get_children().iter().cloned().collect::<Vec<_>>());
         let mut source_embed = todo!("UNIMPLEMENTED: discord UI method embed has no rule");
-        if source_embed.is_none() {
-            source_embed = __XlateEmbed::new(None, None, None, None, None);
+        if match source_embed {} {
+            let _ = __XlateEmbed::new(None, None, None, None, None);
         }
-        let mut items: Vec<__XlateUiItem> = vec![(__XlateTextDisplay::new(embed_text(source_embed), None)).into_item()];
-        let mut gallery = embed_media_gallery(source_embed);
+        let mut items: Vec<__XlateUiItem> = vec![(__XlateTextDisplay::new(embed_text(match source_embed {}), None)).into_item()];
+        let mut gallery = embed_media_gallery(match source_embed {});
         if gallery.is_some() {
             items.push((gallery.clone().unwrap().clone()).into_item());
         }
         items.extend(rows.iter().cloned().map(|row| __XlateActionRow::new(row.clone(), None)));
         let mut container = todo!("UNIMPLEMENTED: discord.ui.Container argument types are not provable");
-        self.clone().add_item(container.clone().into_item());
+        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
     }
     pub async fn interaction_check(&mut self, interaction: __XlateNamespace) -> bool {
         let mut message = interaction.attrs.iter().find(|(k, _)| k == "message").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());

@@ -4869,7 +4869,7 @@ impl DoubtButtonTest {
         self.cog.games[self.channel.id] = serde_json::to_value(&(game)).unwrap();
         game
     }
-    pub async fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn play<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_doubt_buttons.py:30:4)")
     }
     pub async fn test_doubt_button_catches_lie(&mut self) {
@@ -4904,7 +4904,7 @@ impl DoubtButtonTest {
     pub async fn test_prefix_start_records_usage(&mut self) {
         // UNIMPLEMENTED: unittest.mock.patch.object `with` is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected) (tests/test_doubt_buttons.py:74:8)
     }
-    pub async fn _fake_record<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn _fake_record<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `_fake_record` has unannotated parameter `guild_id`")
     }
 }

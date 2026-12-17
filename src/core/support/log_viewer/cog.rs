@@ -1391,20 +1391,20 @@ impl LogViewer {
             return;
         }
         let mut requested_lines = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-        let mut requested_text = requested_lines.join("\n");
+        let mut requested_text = match requested_lines {};
         let mut all_text = filtered_lines.join("\n");
         let mut timestamp = __XlateDatetime::now(None).strftime(&"%Y%m%d_%H%M%S");
         let mut prefix = if (filter_level).as_ref().is_some_and(|__x| !__x.is_empty()) { format!("{}_", filter_level.clone().unwrap()) } else { "".to_string() };
         let mut all_file = __XlateDiscordFile::from_bytesio(__XlateBytesIO::new(all_text.as_bytes().to_vec()), Some(format!("{}all_logs_{}.txt", prefix, timestamp)), None, None);
-        let mut safe_requested_text = requested_text.replace("```", "｀｀｀");
+        let mut safe_requested_text = match requested_text {};
         let mut level_info = if (filter_level).as_ref().is_some_and(|__x| !__x.is_empty()) { format!(" (重要度: {})", filter_level.clone().unwrap()) } else { "".to_string() };
-        let mut content = format!("📜 ログ{}（最新 {} 件 / 保持 {} 件）\n```log\n{}\n```", level_info, ((requested_lines).len() as i64), ((filtered_lines).len() as i64), safe_requested_text);
+        let mut content = format!("📜 ログ{}（最新 {} 件 / 保持 {} 件）\n```log\n{}\n```", level_info, match requested_lines {}, ((filtered_lines).len() as i64), match safe_requested_text {});
         if ((content).chars().count() as i64) <= 2000 {
             todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
-        } else if requested_text == all_text {
+        } else if match requested_text {} {
             todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         } else {
-            let mut requested_file = __XlateDiscordFile::from_bytesio(__XlateBytesIO::new(requested_text.as_bytes().to_vec()), Some(format!("{}requested_logs_{}.txt", prefix, timestamp)), None, None);
+            let mut requested_file = __XlateDiscordFile::from_bytesio(io.BytesIO(match requested_text {}), Some(format!("{}requested_logs_{}.txt", prefix, timestamp)), None, None);
             todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         }
     }

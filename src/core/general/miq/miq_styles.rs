@@ -2533,12 +2533,15 @@ pub fn render_miq_gif(avatar_bytes: Option<Vec<u8>>, text: String, name: String,
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut raw: Vec<Value> = Vec::<serde_json::Value>::new();
     let mut durs: Vec<i64> = Vec::<i64>::new();
-    for (i, fr) in todo!("UNIMPLEMENTED: PIL ImageSequence.Iterator is unsupported (no proven rule)").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-        if i >= 120 {
+    {
+        let __never_0 = todo!("UNIMPLEMENTED: PIL ImageSequence.Iterator is unsupported (no proven rule)").enumerate().map(|(__i, __x)| (__i as i64 + 0, __x));
+        let mut i = match __never_0 {};
+        let mut fr = match __never_0 {};
+        if match i {} {
             break;
         }
-        raw.push(fr.convert("RGBA").copy());
-        durs.push((((fr.info.get("duration", 80) || (80 != 0))) as i64));
+        raw.push(match fr {});
+        durs.push((((match fr {} || (80 != 0))) as i64));
     }
     if !(!(raw).is_empty()) {
         let (mut raw, mut durs) = (vec![src.convert("RGBA")], vec![100]);
@@ -2550,12 +2553,12 @@ pub fn render_miq_gif(avatar_bytes: Option<Vec<u8>>, text: String, name: String,
     let mut data = Vec::<u8>::new();
     for width in { let __t = ((800, 600, 420)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
         let mut height = ((__xlate_round_f64(__truediv(((width * MIQ_H) as f64), ((MIQ_W) as f64)), None) as i64) as i64);
-        let mut small = frames.iter().map(|f| todo!("UNIMPLEMENTED: method `resize` has no rule")).collect::<Vec<_>>();
+        let mut small = match frames {};
         let mut buf = __XlateBytesIO::new(Vec::new());
-        if ((small).len() as i64) == 1 {
-            small[((0) as i64) as usize].save(buf, "GIF");
+        if match small {} {
+            match small {};
         } else {
-            small[((0) as i64) as usize].save(buf, "GIF");
+            match small {};
         }
         data = buf.getvalue();
         if ((data).len() as i64) <= max_bytes {
@@ -2572,10 +2575,10 @@ pub fn render_miq_manga_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut left_w = ((((W) as f64) * 0.38) as i64);
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut av = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
-    av = todo!("UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)");
-    av = todo!("UNIMPLEMENTED: PIL ImageOps.autocontrast is unsupported (operation is not proven pixel-identical)");
-    av = todo!("UNIMPLEMENTED: method `enhance` has no rule");
-    av = todo!("UNIMPLEMENTED: method `convert` has no rule");
+    let _ = todo!("UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)");
+    let _ = todo!("UNIMPLEMENTED: PIL ImageOps.autocontrast is unsupported (operation is not proven pixel-identical)");
+    let _ = todo!("UNIMPLEMENTED: method `enhance` has no rule");
+    let _ = todo!("UNIMPLEMENTED: method `convert` has no rule");
     todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
     let (mut cx, mut cy) = (__floordiv(left_w + W, 2), __floordiv(H, 2));
     let mut lines_layer = __XlateImage::new("RGB", (W), (H), __XlatePilColor::Tuple(vec![(255), (255), (255)]));
@@ -2609,7 +2612,7 @@ pub fn render_miq_manga_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut name_font = _miq_load_font(font_path, 26);
     let mut name_w = _miq_units_width(d, shown_name, font_path, 26);
     let mut tag = vec![left_w + 26, 24, left_w + 26 + ((name_w) as i64) + 24, 24 + 44];
-    (d).rectangle({ let __pilbox_0 = tag; __pilbox_0[0] }, { let __pilbox_0 = tag; __pilbox_0[1] }, { let __pilbox_0 = tag; __pilbox_0[2] }, { let __pilbox_0 = tag; __pilbox_0[3] }, Some(__XlatePilColor::Tuple(vec![(255), (255), (255)])), Some(__XlatePilColor::Tuple(vec![(0), (0), (0)])), (3));
+    (d).rectangle({ let __pilbox_1 = tag; __pilbox_1[0] }, { let __pilbox_1 = tag; __pilbox_1[1] }, { let __pilbox_1 = tag; __pilbox_1[2] }, { let __pilbox_1 = tag; __pilbox_1[3] }, Some(__XlatePilColor::Tuple(vec![(255), (255), (255)])), Some(__XlatePilColor::Tuple(vec![(0), (0), (0)])), (3));
     _miq_draw_name_units(img, d, __xlate_index(&(tag), 0 as i64) + 12, __xlate_index(&(tag), 1 as i64) + 8, shown_name, 26, font_path, (0, 0, 0), "la", 0);
     (d).rectangle((5), (5), (W - 6), (H - 6), None, Some(__XlatePilColor::Tuple(vec![(0), (0), (0)])), (10));
     todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
@@ -2623,39 +2626,39 @@ pub fn render_miq_music_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut art_src = src.convert("RGB");
     let mut avg = art_src.resize((1, 1), Image.BILINEAR).getpixel((0, 0));
     let mut bg = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
-    bg = bg.filter(todo!("UNIMPLEMENTED: PIL ImageFilter.GaussianBlur is unsupported (filter kernel is not proven pixel-identical)"));
-    bg = todo!("UNIMPLEMENTED: method `enhance` has no rule");
-    bg = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
-    let mut img = bg;
-    let mut d = __XlateImageDraw { img: (img).clone() };
+    let _ = match bg {};
+    let _ = todo!("UNIMPLEMENTED: method `enhance` has no rule");
+    let _ = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
+    let mut img = match bg {};
+    let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut art_size = 360;
     let mut art = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
     let mut mask = __XlateImage::new("L", (art_size), (art_size), __XlatePilColor::Int(0));
     todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
     let (mut art_x, mut art_y) = (70, __floordiv(H - art_size, 2));
-    todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
-    d = __XlateImageDraw { img: (img).clone() };
+    match img {};
+    let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut rx = 500;
     let mut right_edge = W - 60;
-    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+    match d {};
     let mut shown_name = { let __v = (_miq_display_text(Some(name))).clone(); if !(__v).is_empty() { __v } else { { let __v = (_miq_display_text(Some(username))).clone(); if !(__v).is_empty() { __v } else { "unknown".to_string() } } } };
     let mut name_size = 46;
     let mut name_font = _miq_load_font(font_path, name_size);
-    while (name_size > 22 && _miq_units_width(d, shown_name, font_path, name_size) > ((right_edge - rx) as f64)) {
+    while (name_size > 22 && _miq_units_width(match d {}, shown_name, font_path, name_size) > ((right_edge - rx) as f64)) {
         name_size -= 2;
         name_font = _miq_load_font(font_path, name_size);
     }
-    _miq_draw_name_units(img, d, rx, 98, shown_name, name_size, font_path, (255, 255, 255, 255), "la", 0);
+    _miq_draw_name_units(match img {}, match d {}, rx, 98, shown_name, name_size, font_path, (255, 255, 255, 255), "la", 0);
     let mut shown_user = _miq_display_text(Some(username));
     if !(shown_user).is_empty() {
-        _miq_draw_name_units(img, d, rx, 158, format!("@{}", shown_user), 26, font_path, (235, 235, 235, 170), "la", 0);
+        _miq_draw_name_units(match img {}, match d {}, rx, 158, format!("@{}", shown_user), 26, font_path, (235, 235, 235, 170), "la", 0);
     }
     let mut shown_text = { let __v = (_miq_display_text(Some(text))).clone(); if !(__v).is_empty() { __v } else { text } };
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, right_edge - rx, 210, 54, 20, 1.34);
+    let (mut lines, mut lh, mut _size) = _miq_fit_units(match d {}, shown_text, font_path, right_edge - rx, 210, 54, 20, 1.34);
     let mut ty = 248;
     for line in lines.iter().cloned() {
         if !(line).is_empty() {
-            d = _miq_draw_units_line(img, d, rx, ty, line, _size, font_path, (255, 255, 255, 255), 0);
+            let _ = _miq_draw_units_line(match img {}, match d {}, rx, ty, line, _size, font_path, (255, 255, 255, 255), 0);
         }
         ty += lh;
     }
@@ -2666,23 +2669,23 @@ pub fn render_miq_music_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
         format!("{}:{}", __floordiv(sec, 60), __xlate_pyformat_i64(__pymod(sec, 60), "02d"))
     }
     let mut bar_y = 528;
-    todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+    match d {};
     let mut prog_x = if (total != 0) { rx + (((((right_edge - rx) as f64)) * __truediv(((elapsed) as f64), ((total) as f64))) as i64) } else { rx };
-    todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+    match d {};
     let mut time_font = _miq_load_font(font_path, 20);
-    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+    match d {};
+    match d {};
     let mut ctrl_y = 624;
     let mut ccx = __floordiv(rx + right_edge, 2);
     let mut dark = _miq_mix(avg, (0, 0, 0), 0.55);
-    (d).rectangle((ccx - 168), (ctrl_y - 16), (ccx - 162), (ctrl_y + 16), Some(__XlatePilColor::Tuple(vec![(255), (255), (255), (255)])), None, 1);
-    todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
-    (d).rectangle((ccx + 162), (ctrl_y - 16), (ccx + 168), (ctrl_y + 16), Some(__XlatePilColor::Tuple(vec![(255), (255), (255), (255)])), None, 1);
-    todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.rectangle is unsupported (fill shape not proven)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.rectangle is unsupported (fill shape not proven)");
-    _miq_save_png(img)
+    match d {};
+    match d {};
+    match d {};
+    match d {};
+    match d {};
+    match d {};
+    match d {};
+    _miq_save_png(match img {})
 }
 
 pub fn render_miq_news_png(avatar_bytes: Option<Vec<u8>>, text: String, name: String, username: String, font_path: Option<String>) -> Vec<u8> {
@@ -2691,40 +2694,40 @@ pub fn render_miq_news_png(avatar_bytes: Option<Vec<u8>>, text: String, name: St
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut art_src = src.convert("RGB");
     let mut bg = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
-    bg = bg.filter(todo!("UNIMPLEMENTED: PIL ImageFilter.GaussianBlur is unsupported (filter kernel is not proven pixel-identical)"));
-    bg = todo!("UNIMPLEMENTED: method `enhance` has no rule");
-    bg = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
-    let mut img = bg;
-    let mut d = __XlateImageDraw { img: (img).clone() };
+    let _ = match bg {};
+    let _ = todo!("UNIMPLEMENTED: method `enhance` has no rule");
+    let _ = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
+    let mut img = match bg {};
+    let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut shown_name = { let __v = (_miq_display_text(Some(name))).clone(); if !(__v).is_empty() { __v } else { { let __v = (_miq_display_text(Some(username))).clone(); if !(__v).is_empty() { __v } else { "unknown".to_string() } } } };
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = { let __v = (_miq_display_text(Some(text))).clone(); if !(__v).is_empty() { __v } else { text } };
     let mut badge_font = _miq_load_font(font_path, 36);
-    todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+    match d {};
+    match d {};
     let mut sub_font = _miq_load_font(font_path, 24);
-    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+    match d {};
     let mut ticker_h = 42;
     let (mut band_top, mut band_bottom) = (452, H - ticker_h);
     let mut blue_top = band_top - 44;
-    (d).rectangle((0), (blue_top), (W), (band_top), Some(__XlatePilColor::Tuple(vec![(18), (56), (132), (255)])), None, 1);
+    match d {};
     let mut who = format!("{}{}", shown_name, if (!(shown_user).is_empty() && shown_user != shown_name) { format!("  @{}", shown_user) } else { "".to_string() });
-    who = _miq_truncate_units(d, who, font_path, 25, W - 72, false);
-    _miq_draw_name_units(img, d, 36, blue_top + 22, who, 25, font_path, (255, 255, 255, 255), "lm", 0);
-    (d).rectangle((0), (band_top), (W), (band_bottom), Some(__XlatePilColor::Tuple(vec![(255), (255), (255), (255)])), None, 1);
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, W - 72, band_bottom - band_top - 28, 58, 20, 1.34);
+    who = _miq_truncate_units(match d {}, who, font_path, 25, W - 72, false);
+    _miq_draw_name_units(match img {}, match d {}, 36, blue_top + 22, who, 25, font_path, (255, 255, 255, 255), "lm", 0);
+    match d {};
+    let (mut lines, mut lh, mut _size) = _miq_fit_units(match d {}, shown_text, font_path, W - 72, band_bottom - band_top - 28, 58, 20, 1.34);
     let mut ty = band_top + __floordiv(band_bottom - band_top - ((lines).len() as i64) * lh, 2);
     for line in lines.iter().cloned() {
         if !(line).is_empty() {
-            d = _miq_draw_units_line(img, d, 36, ty, line, _size, font_path, (16, 20, 28, 255), 0);
+            let _ = _miq_draw_units_line(match img {}, match d {}, 36, ty, line, _size, font_path, (16, 20, 28, 255), 0);
         }
         ty += lh;
     }
-    (d).rectangle((0), (band_bottom), (W), (H), Some(__XlatePilColor::Tuple(vec![(6), (10), (24), (255)])), None, 1);
+    match d {};
     let mut ticker = format!("◆ {} さんの投稿を速報でお伝えしています ◆ MIQ NEWS", shown_name);
-    ticker = _miq_truncate_units(d, ticker, font_path, 21, W - 72, false);
-    _miq_draw_name_units(img, d, 36, band_bottom + __floordiv(ticker_h, 2), ticker, 21, font_path, (210, 222, 245, 255), "lm", 0);
-    _miq_save_png(img)
+    ticker = _miq_truncate_units(match d {}, ticker, font_path, 21, W - 72, false);
+    _miq_draw_name_units(match img {}, match d {}, 36, band_bottom + __floordiv(ticker_h, 2), ticker, 21, font_path, (210, 222, 245, 255), "lm", 0);
+    _miq_save_png(match img {})
 }
 
 pub fn render_miq_xpost_png(avatar_bytes: Option<Vec<u8>>, text: String, name: String, username: String, font_path: Option<String>) -> Vec<u8> {
@@ -2738,7 +2741,7 @@ pub fn render_miq_xpost_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut shown_name = { let __v = (_miq_display_text(Some(name))).clone(); if !(__v).is_empty() { __v } else { { let __v = (_miq_display_text(Some(username))).clone(); if !(__v).is_empty() { __v } else { "unknown".to_string() } } } };
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = { let __v = (_miq_display_text(Some(text))).clone(); if !(__v).is_empty() { __v } else { text } };
-    (d).rectangle((0), (0), (W - 1), (H - 1), None, Some({ let __pilcol_1 = line_color; __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2]) }), (2));
+    (d).rectangle((0), (0), (W - 1), (H - 1), None, Some({ let __pilcol_2 = line_color; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2]) }), (2));
     let mut av_size = 96;
     let mut av = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
     let mut circle = __XlateImage::new("L", (av_size), (av_size), __XlatePilColor::Int(0));
@@ -2783,7 +2786,7 @@ pub fn render_miq_xpost_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
             todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
         } else {
             for (j, bh) in { let __t = ((10, 17, 24)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-                (d).rectangle((cx0 + j * 10), (cy + 12 - bh), (cx0 + j * 10 + 6), (cy + 12), Some({ let __pilcol_2 = sub; __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2]) }), None, 1);
+                (d).rectangle((cx0 + j * 10), (cy + 12 - bh), (cx0 + j * 10 + 6), (cy + 12), Some({ let __pilcol_3 = sub; __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2]) }), None, 1);
             }
         }
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -2796,10 +2799,10 @@ pub fn render_miq_rpg_png(avatar_bytes: Option<Vec<u8>>, text: String, name: Str
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut bg = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
-    bg = todo!("UNIMPLEMENTED: method `enhance` has no rule");
-    bg = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
-    let mut img = bg;
-    let mut d = __XlateImageDraw { img: (img).clone() };
+    let _ = todo!("UNIMPLEMENTED: method `enhance` has no rule");
+    let _ = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
+    let mut img = match bg {};
+    let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut shown_name = { let __v = (_miq_display_text(Some(name))).clone(); if !(__v).is_empty() { __v } else { { let __v = (_miq_display_text(Some(username))).clone(); if !(__v).is_empty() { __v } else { "unknown".to_string() } } } };
     let mut shown_text = { let __v = (_miq_display_text(Some(text))).clone(); if !(__v).is_empty() { __v } else { text } };
     let (mut wx0, mut wy0, mut wx1, mut wy1) = (28, 392, W - 28, H - 28);
@@ -2809,27 +2812,27 @@ pub fn render_miq_rpg_png(avatar_bytes: Option<Vec<u8>>, text: String, name: Str
     for yy in 0..wy1 - wy0 {
         (wd).line(&vec![((0), (yy)), ((wx1 - wx0), (yy))], __XlatePilColor::Tuple(_miq_mix(top_c, bot_c, __truediv(((yy) as f64), ((std::cmp::max(1, wy1 - wy0 - 1)) as f64)))));
     }
-    (img).paste(&(win), (wx0), (wy0), None);
-    d = __XlateImageDraw { img: (img).clone() };
-    todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+    match img {};
+    let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+    match d {};
+    match d {};
     let mut name_font = _miq_load_font(font_path, 28);
-    let mut nm = _miq_truncate_units(d, shown_name, font_path, 28, 380, false);
-    let mut plate_w = ((_miq_units_width(d, nm, font_path, 28)) as i64) + 40;
+    let mut nm = _miq_truncate_units(match d {}, shown_name, font_path, 28, 380, false);
+    let mut plate_w = ((_miq_units_width(match d {}, nm, font_path, 28)) as i64) + 40;
     let (mut px0, mut py0) = (wx0 + 24, wy0 - 24);
-    todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
-    _miq_draw_name_units(img, d, px0 + __floordiv(plate_w, 2), py0 + 24, nm, 28, font_path, (255, 255, 255, 255), "mm", 0);
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, wx1 - wx0 - 72, wy1 - wy0 - 84, 42, 20, 1.34);
+    match d {};
+    _miq_draw_name_units(match img {}, match d {}, px0 + __floordiv(plate_w, 2), py0 + 24, nm, 28, font_path, (255, 255, 255, 255), "mm", 0);
+    let (mut lines, mut lh, mut _size) = _miq_fit_units(match d {}, shown_text, font_path, wx1 - wx0 - 72, wy1 - wy0 - 84, 42, 20, 1.34);
     let mut ty = wy0 + 40;
     for line in lines.iter().cloned() {
         if !(line).is_empty() {
-            d = _miq_draw_units_line(img, d, wx0 + 36, ty, line, _size, font_path, (255, 255, 255, 255), 0);
+            let _ = _miq_draw_units_line(match img {}, match d {}, wx0 + 36, ty, line, _size, font_path, (255, 255, 255, 255), 0);
         }
         ty += lh;
     }
     let (mut tx, mut ty2) = (wx1 - 58, wy1 - 44);
-    todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
-    _miq_save_png(img)
+    match d {};
+    _miq_save_png(match img {})
 }
 
 pub fn _miq_date_str(created_at: Option<__XlateDatetime>) -> String {
@@ -2855,16 +2858,16 @@ pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
     let mut entries: Vec<PathBuf> = Vec::new();
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_4: Option<Option<String>> = None;
-        let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+        let mut __try_ret_5: Option<Option<String>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
             entries = { let __v = std::fs::read_dir(&crate::core::general::miq::miq::__data__MIQ_ASSET_FONTS()).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string())).filter_map(|__e| __e.ok().map(|__e| __e.path())).collect::<Vec<std::path::PathBuf>>().clone(); let __rev = false; let __kf = |__xlate_elem: PathBuf| { let p = __xlate_elem; p.file_name().map(|__s| __s.to_string_lossy().into_owned()).unwrap_or_default().to_lowercase() }; let mut __d: Vec<_> = __v.into_iter().map(|__x| (__kf(__x.clone()), __x)).collect(); __d.sort_by(|__a, __b| { let __o = __a.0.partial_cmp(&__b.0).unwrap_or(std::cmp::Ordering::Equal); if __rev { __o.reverse() } else { __o } }); __d.into_iter().map(|__p| __p.1).collect::<Vec<_>>() };
             None
         }));
-        match __try_res_3 {
+        match __try_res_4 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_4 = __r;
+                    __try_ret_5 = __r;
                 } else {
                 }
             }
@@ -2872,27 +2875,27 @@ pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<String>> {
                             crate::core::general::common::__data_logger().debug(&format!("{}", "MIQ: フォント探索に失敗しました"));
                             return Some({ None });
                             None
                         }));
-                        match __h_res_6 {
-                            Ok(__hr) => { __try_ret_4 = __hr; }
-                            Err(__hp) => { __try_pend_5 = Some(__hp); }
+                        match __h_res_7 {
+                            Ok(__hr) => { __try_ret_5 = __hr; }
+                            Err(__hp) => { __try_pend_6 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_5 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 } else {
-                    __try_pend_5 = Some(__payload);
+                    __try_pend_6 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_5 {
+        if let Some(__p) = __try_pend_6 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_4 {
+        if let Some(__v) = __try_ret_5 {
             return __v;
         }
     }
@@ -2952,39 +2955,39 @@ pub fn render_miq_blueprint_png(avatar_bytes: Option<Vec<u8>>, text: String, nam
     let (mut bx, mut by) = (W - 70 - r#box, 52);
     let mut gray = todo!("UNIMPLEMENTED: PIL ImageOps.grayscale is unsupported (image type not proven)");
     let mut faint_mask = __XlateImage::new("L", (r#box), (r#box), __XlatePilColor::Int(44));
-    img.paste((__pil_invert(&(gray))).convert("RGB"), (bx, by), faint_mask);
+    img.paste((todo!("UNIMPLEMENTED: PIL ImageOps.invert is unsupported (image type not proven)")).convert("RGB"), (bx, by), faint_mask);
     let mut edges = todo!("UNIMPLEMENTED: PIL ImageOps.autocontrast is unsupported (operation is not proven pixel-identical)");
-    let mut edge_mask = edges.point(|v| std::cmp::min(255, ((v * 1.9) as i64)));
-    img.paste(__XlateImage::new("RGB", (r#box), (r#box), __XlatePilColor::Tuple(vec![(255), (255), (255)])), (bx, by), edge_mask);
-    d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
-    (d).rectangle((bx), (by), (bx + r#box), (by + r#box), None, Some(__XlatePilColor::Tuple(vec![(255), (255), (255)])), (3));
+    let mut edge_mask = match edges {};
+    img.paste(__XlateImage::new("RGB", (r#box), (r#box), __XlatePilColor::Tuple(vec![(255), (255), (255)])), (bx, by), match edge_mask {});
+    let _ = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
+    match d {};
     let mut dim_y = by + r#box + 24;
-    todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
-    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+    match d {};
+    match d {};
+    match d {};
+    match d {};
     let (mut tx0, mut tx1) = (bx, bx + r#box);
     let mut ty0 = dim_y + 48;
     let mut row_h = 46;
     let mut rows = vec![("NAME".to_string(), shown_name), ("ID".to_string(), if !(shown_user).is_empty() { format!("@{}", shown_user) } else { "-".to_string() }), ("DATE".to_string(), { let __v = (date_str).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { _miq_date_str({ None }) } })];
     let mut label_font = _miq_load_font(font_path, 15);
     let mut value_font = _miq_load_font(font_path, 21);
-    (d).rectangle((tx0), (ty0), (tx1), (ty0 + row_h * 3), None, Some(__XlatePilColor::Tuple(vec![(255), (255), (255)])), (2));
+    match d {};
     for (i, (label, value)) in rows.iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         let mut ry = ty0 + i * row_h;
         if (i != 0) {
-            (d).line(&vec![((tx0), (ry)), ((tx1), (ry))], __XlatePilColor::Tuple(vec![(255), (255), (255)]));
+            match d {};
         }
-        todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-        value = _miq_truncate_units(d, value, font_path, 21, tx1 - tx0 - 84, true);
-        _miq_draw_name_units(img, d, tx0 + 72, ry + __floordiv(row_h, 2), value, 21, font_path, (255, 255, 255), "lm", 0);
+        match d {};
+        value = _miq_truncate_units(match d {}, value, font_path, 21, tx1 - tx0 - 84, true);
+        _miq_draw_name_units(img, match d {}, tx0 + 72, ry + __floordiv(row_h, 2), value, 21, font_path, (255, 255, 255), "lm", 0);
     }
-    (d).line(&vec![((tx0 + 62), (ty0)), ((tx0 + 62), (ty0 + row_h * 3))], __XlatePilColor::Tuple(vec![(255), (255), (255)]));
-    let (mut lines, mut lh, mut _size) = _miq_fit_units(d, shown_text, font_path, 620, 440, 58, 22, 1.34);
+    match d {};
+    let (mut lines, mut lh, mut _size) = _miq_fit_units(match d {}, shown_text, font_path, 620, 440, 58, 22, 1.34);
     let mut ty = __floordiv(H - ((lines).len() as i64) * lh, 2);
     for line in lines.iter().cloned() {
         if !(line).is_empty() {
-            d = _miq_draw_units_line(img, d, 56, ty, line, _size, font_path, (255, 255, 255), 1);
+            let _ = _miq_draw_units_line(img, match d {}, 56, ty, line, _size, font_path, (255, 255, 255), 1);
         }
         ty += lh;
     }
@@ -3003,7 +3006,7 @@ pub fn render_miq_pixel_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
         let (mut sx, mut sy) = (rng.randrange(0, W, 1), rng.randrange(0, 430, 1));
         let mut s = rng.choice(&vec![2, 2, 3]);
         let mut shade = rng.choice(&vec![(255, 255, 255, 235), (205, 208, 230, 200), (150, 155, 190, 170)]);
-        (d).rectangle((sx), (sy), (sx + s), (sy + s), Some({ let __pilcol_7 = shade; __XlatePilColor::Tuple(vec![__pilcol_7.0, __pilcol_7.1, __pilcol_7.2, __pilcol_7.3]) }), None, 1);
+        (d).rectangle((sx), (sy), (sx + s), (sy + s), Some({ let __pilcol_8 = shade; __XlatePilColor::Tuple(vec![__pilcol_8.0, __pilcol_8.1, __pilcol_8.2, __pilcol_8.3]) }), None, 1);
     }
     for (salt, base_y, span, color) in { let __t = ((("pixel-mtn-far".to_string(), 320, 110, (21, 21, 50, 255)), ("pixel-mtn-near".to_string(), 396, 84, (15, 15, 40, 255)))); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
         let mut mrng = _miq_rng(shown_text, salt);
@@ -3027,12 +3030,12 @@ pub fn render_miq_pixel_png(avatar_bytes: Option<Vec<u8>>, text: String, name: S
     let mut tab_name = _miq_truncate_units(d, shown_name, font_path, 22, 320, true);
     let mut tab_w = ((_miq_units_width(d, tab_name, font_path, 22)) as i64) + 28;
     let mut tab = vec![wx0 + 14, wy0 - 38, wx0 + 14 + tab_w, wy0 + 4];
-    (d).rectangle({ let __pilbox_8 = tab; __pilbox_8[0] }, { let __pilbox_8 = tab; __pilbox_8[1] }, { let __pilbox_8 = tab; __pilbox_8[2] }, { let __pilbox_8 = tab; __pilbox_8[3] }, Some(__XlatePilColor::Tuple(vec![(8), (10), (36)])), Some(__XlatePilColor::Tuple(vec![(255), (255), (255)])), (3));
+    (d).rectangle({ let __pilbox_9 = tab; __pilbox_9[0] }, { let __pilbox_9 = tab; __pilbox_9[1] }, { let __pilbox_9 = tab; __pilbox_9[2] }, { let __pilbox_9 = tab; __pilbox_9[3] }, Some(__XlatePilColor::Tuple(vec![(8), (10), (36)])), Some(__XlatePilColor::Tuple(vec![(255), (255), (255)])), (3));
     _miq_draw_name_units(img, d, __floordiv(__xlate_index(&(tab), 0 as i64) + __xlate_index(&(tab), 2 as i64), 2), __floordiv(__xlate_index(&(tab), 1 as i64) + __xlate_index(&(tab), 3 as i64), 2), tab_name, 22, font_path, (255, 255, 255), "mm", 0);
     let mut p_size = 148;
     let (mut px, mut py) = (wx0 + 26, wy0 + 24);
     let mut av = todo!("UNIMPLEMENTED: PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)");
-    av = av.resize((30, 30), Image.BILINEAR).resize((p_size, p_size), Image.NEAREST);
+    let _ = match av {};
     todo!("UNIMPLEMENTED: PIL Image.paste is unsupported (source type not proven)");
     d = __XlateImageDraw { img: (img).clone() };
     (d).rectangle((px), (py), (px + p_size), (py + p_size), None, Some(__XlatePilColor::Tuple(vec![(255), (255), (255)])), (3));
@@ -3070,8 +3073,8 @@ pub fn render_miq_luxury_png(avatar_bytes: Option<Vec<u8>>, text: String, name: 
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     img = todo!("UNIMPLEMENTED: PIL Image.blend is unsupported (image type not proven)");
     let mut d = __XlateImageDraw { img: (img).clone() };
-    (d).rectangle((26), (26), (W - 26), (H - 26), None, Some({ let __pilcol_9 = gold; __XlatePilColor::Tuple(vec![__pilcol_9.0, __pilcol_9.1, __pilcol_9.2]) }), (3));
-    (d).rectangle((38), (38), (W - 38), (H - 38), None, Some({ let __pilcol_10 = gold; __XlatePilColor::Tuple(vec![__pilcol_10.0, __pilcol_10.1, __pilcol_10.2]) }), (1));
+    (d).rectangle((26), (26), (W - 26), (H - 26), None, Some({ let __pilcol_10 = gold; __XlatePilColor::Tuple(vec![__pilcol_10.0, __pilcol_10.1, __pilcol_10.2]) }), (3));
+    (d).rectangle((38), (38), (W - 38), (H - 38), None, Some({ let __pilcol_11 = gold; __XlatePilColor::Tuple(vec![__pilcol_11.0, __pilcol_11.1, __pilcol_11.2]) }), (1));
     for (cx, cy) in { let __t = (((26, 26), (W - 26, 26), (26, H - 26), (W - 26, H - 26))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
         let mut r = 9;
         todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");

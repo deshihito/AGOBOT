@@ -2149,32 +2149,34 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
     if cached.is_some() {
         return cached.clone().unwrap();
     }
-    for webhook in todo!("UNIMPLEMENTED: method `webhooks` has no rule") {
-        let mut owner = getattr(webhook, "user", ());
-        if (getattr(webhook, "name", ()) == WEBHOOK_NAME && ((bot_user_id.is_none() || (({ let _ = (owner); false } && owner.id == bot_user_id.unwrap())))) && { let _ = (getattr(webhook, "token", ())); false }) {
-            { let __k = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __v = webhook; __global__webhook_cache().lock().unwrap().insert(__k, __v); }
-            return webhook;
+    {
+        let __never_0 = todo!("UNIMPLEMENTED: method `webhooks` has no rule");
+        let mut webhook = match __never_0 {};
+        let mut owner = getattr(match webhook {}, "user", ());
+        if (getattr(match webhook {}, "name", ()) == WEBHOOK_NAME && ((bot_user_id.is_none() || (({ let _ = (owner); false } && owner.id == bot_user_id.unwrap())))) && { let _ = (getattr(match webhook {}, "token", ())); false }) {
+            { let __k = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __v = match webhook {}; __global__webhook_cache().lock().unwrap().insert(__k, __v); }
+            return match webhook {};
         }
     }
     let mut webhook = todo!("UNIMPLEMENTED: method `create_webhook` has no rule");
-    { let __k = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __v = webhook; __global__webhook_cache().lock().unwrap().insert(__k, __v); }
-    webhook
+    { let __k = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __v = match webhook {}; __global__webhook_cache().lock().unwrap().insert(__k, __v); }
+    match webhook {}
 }
 
 pub async fn post_via_webhook(channel: &Value, bot_user_id: Option<i64>, content: String, username: Option<String>, avatar_url: Option<String>) {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<()> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
+        let mut __try_ret_2: Option<()> = None;
+        let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_1 = __xlate_catch_future((async || -> Option<()> {
             let mut webhook = (get_or_create_webhook(channel, bot_user_id)).await;
             todo!("UNIMPLEMENTED: method `send` has no rule");
             None
         })()).await;
-        match __try_res_0 {
+        match __try_res_1 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_2 = __r;
                 } else {
                 }
             }
@@ -2182,28 +2184,28 @@ pub async fn post_via_webhook(channel: &Value, bot_user_id: Option<i64>, content
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "discord.NotFound") {
-                        let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
+                        let __h_res_4 = __xlate_catch_future((async || -> Option<()> {
                             { let __ga0 = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __ga1 = { let _ = (()); serde_json::Value::Null }; let mut __g = __global__webhook_cache().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
                             let mut webhook = (get_or_create_webhook(channel, bot_user_id)).await;
                             todo!("UNIMPLEMENTED: method `send` has no rule");
                             None
                         })()).await;
-                        match __h_res_3 {
-                            Ok(__hr) => { __try_ret_1 = __hr; }
-                            Err(__hp) => { __try_pend_2 = Some(__hp); }
+                        match __h_res_4 {
+                            Ok(__hr) => { __try_ret_2 = __hr; }
+                            Err(__hp) => { __try_pend_3 = Some(__hp); }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_3 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_3 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_2 {
             return;
         }
     }
@@ -2218,7 +2220,7 @@ impl WebhookPostButton {
     pub fn new() -> Self {
         let __base: __XlateButton = __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
-        __this.__base = { let __ui_4 = Some("Webhookで投稿".to_string()); let __ui_5 = 3i64; let __ui_6 = Some(1); __XlateButton::new(__ui_5, __ui_4, false, None, None, None, __ui_6, None, None) };
+        __this.__base = { let __ui_5 = Some("Webhookで投稿".to_string()); let __ui_6 = 3i64; let __ui_7 = Some(1); __XlateButton::new(__ui_6, __ui_5, false, None, None, None, __ui_7, None, None) };
         __this
     }
     pub fn to_component_dict(&self) -> serde_json::Value { self.__base.to_component_dict() }

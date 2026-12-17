@@ -5367,7 +5367,7 @@ impl _FakeChannel {
         __this._messages = Some(messages);
         __this
     }
-    pub async fn history<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn history<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `history` has unannotated parameter `limit`")
     }
 }

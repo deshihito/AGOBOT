@@ -7098,10 +7098,10 @@ impl FakeGuild {
         __this.channels = serde_json::to_value(&(serde_json::Value::Object(vec![((__this.panel.id).to_string(), serde_json::to_value(&(__this.panel)).unwrap()), ((__this.log.id).to_string(), serde_json::to_value(&(__this.log)).unwrap())].into_iter().collect()))).unwrap();
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
-    pub fn get_member<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_member<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
     }
 }

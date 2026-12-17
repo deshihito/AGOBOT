@@ -2810,22 +2810,22 @@ impl Guess {
     // UNIMPLEMENTED: function `play` has unannotated parameter(s): interaction (core/game/guess/cog.py:72:4)
     pub async fn _get_profile(&self, user_id: String) -> Value {
         let mut result = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
-        if result.data {
-            return result.data[((0) as i64) as usize];
+        if match result {} {
+            return match result {};
         }
         let mut inserted = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
-        inserted.data[((0) as i64) as usize]
+        match inserted {}
     }
     pub async fn _apply_delta(&self, user_id: String, delta: i64, won: bool) -> Option<(i64, i64)> {
         for _ in 0..UPDATE_ATTEMPTS {
             let mut current = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
-            if !(current.data) {
+            if match current {} {
                 return { None };
             }
-            let mut old_balance = (((current.data[((0) as i64) as usize].get("balance") || (0 != 0))) as i64);
+            let mut old_balance = (((match current {} || (0 != 0))) as i64);
             let mut new_balance = std::cmp::max(0, old_balance + delta);
             let mut result = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
-            if !(result.data) {
+            if match result {} {
                 continue;
             }
             let mut actual_delta = new_balance - old_balance;

@@ -3563,8 +3563,8 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
 
 pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
     let mut member = todo!("UNIMPLEMENTED: method `get_member` has no rule");
-    if member.is_some() {
-        return member;
+    if match member {} {
+        return match member {};
     }
     {
         __xlate_install_exc_hook();

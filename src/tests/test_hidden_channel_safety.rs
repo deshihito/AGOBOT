@@ -6555,10 +6555,10 @@ impl FakeChannel {
         __this.send = __XlateMock::new("AsyncMock");
         __this
     }
-    pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
+    pub fn permissions_for<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `permissions_for` has unannotated parameter `member`")
     }
-    pub fn overwrites_for<__T0>(&mut self, __arg0: __T0) {
+    pub fn overwrites_for<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `overwrites_for` has unannotated parameter `role`")
     }
 }
@@ -6886,7 +6886,7 @@ impl MutedHideToggleTest {
         let mut guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(hidden)).unwrap(), serde_json::to_value(&(visible)).unwrap()]))).unwrap()), ("channels".to_string(), serde_json::to_value(&(serde_json::Value::Array(vec![serde_json::to_value(&(hidden)).unwrap(), serde_json::to_value(&(visible)).unwrap()]))).unwrap())]);
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         let mut view = todo!("UNIMPLEMENTED: attribute `MuteSettingView` of class `Muted` is not a proven associated item (nested classes are not emitted as Rust types)");
-        let mut select = view.children.into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut select = match view {}.next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         select._values = vec!["hide_toggle".to_string()];
         (select.callback(interaction)).await;
         (visible.set_permissions).assert_awaited();

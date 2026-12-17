@@ -2043,7 +2043,7 @@ impl RadioCog {
             return;
         }
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
-        let mut vc = if guild.is_some() { getattr(guild, "voice_client", ()) } else { () };
+        let mut vc = if match guild {} { getattr(match guild {}, "voice_client", ()) } else { () };
         if (!(self.session_has_radio(guild_id)) || { let _ = (vc); true } || todo!("UNIMPLEMENTED: method `is_connected` has no rule")) {
             return;
         }
@@ -2066,7 +2066,7 @@ impl RadioCog {
     }
     pub fn _on_session_cleanup(&self, guild_id: i64, reason: String) {
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
-        let mut vc = if guild.is_some() { getattr(guild, "voice_client", ()) } else { () };
+        let mut vc = if match guild {} { getattr(match guild {}, "voice_client", ()) } else { () };
         if { let _ = (vc); false } {
             {
                 __xlate_install_exc_hook();
@@ -2261,18 +2261,18 @@ impl RadioCog {
             }
         }
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
-        if (guild.is_none() || __xlate_value_compare("is", &(cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone(), &{ let _ = (()); serde_json::Value::Null })) {
+        if (match guild {} || __xlate_value_compare("is", &(cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone(), &{ let _ = (()); serde_json::Value::Null })) {
             return;
         }
-        let mut vc = getattr(guild, "voice_client", ());
+        let mut vc = getattr(match guild {}, "voice_client", ());
         if (self.session_has_radio(guild_id) && { let _ = (vc); false } && todo!("UNIMPLEMENTED: method `is_connected` has no rule")) {
             if !(has_audio_source(vc, SOURCE_KEY)) {
                 self._play(guild_id, vc, (__data_STATION_BY_ID()).get(((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", (cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone()))).clone());
             }
             return;
         }
-        let mut channel = guild.get_channel((cfg).get("channel_id").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id"))).clone());
-        if channel.is_none() {
+        let mut channel = match guild {};
+        if match channel {} {
             return;
         }
         {
@@ -2280,7 +2280,7 @@ impl RadioCog {
             let mut __try_ret_17: Option<()> = None;
             let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_16 = __xlate_catch_future((async || -> Option<()> {
-                (self.start_radio(guild, channel, self.bot.user, __str_of(&((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone())), ())).await;
+                (self.start_radio(match guild {}, match channel {}, self.bot.user, __str_of(&((cfg).get("station").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "station"))).clone())), ())).await;
                 None
             })()).await;
             match __try_res_16 {

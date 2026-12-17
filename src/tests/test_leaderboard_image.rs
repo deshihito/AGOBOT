@@ -6885,8 +6885,8 @@ impl RenderTest {
         let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut corner = img.getpixel((2, 2));
-        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((corner.into_iter().map(|c| c >= 240)).collect::<Vec<_>>()).iter().map(|__pyv_2| __XlatePyVal::Bool(*(__pyv_2))).collect())]), self.__base.long_message, Some(format!("{}", corner)));
+        let mut corner = match img {};
+        __xlate_assert_true(__xlate_py_builtin("all", vec![__XlatePyVal::List(((match corner {}).collect::<Vec<_>>()).iter().map(|__pyv_2| __XlatePyVal::Bool(*(__pyv_2))).collect())]), self.__base.long_message, Some(format!("{}", match corner {})));
     }
     pub fn test_height_formula_single_section(&mut self) {
         let mut rows = make_rows(12);

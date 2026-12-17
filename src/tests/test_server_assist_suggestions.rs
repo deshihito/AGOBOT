@@ -7045,7 +7045,7 @@ impl FakeChannel {
         __this.send = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py({ let __pyo_2 = &((__this.message)); __XlatePyVal::Object(format!("{:?}", __pyo_2), "FakeMessage".to_string(), vec![("id".to_string(), __XlatePyVal::Int((*(&__pyo_2.id)) as i128)), ("edit".to_string(), ((&__pyo_2.edit)).pyval())], vec!["FakeMessage".to_string()]) }); __mock };
         __this
     }
-    pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
+    pub fn permissions_for<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `permissions_for` has unannotated parameter `member`")
     }
 }
@@ -7069,7 +7069,7 @@ impl FakeGuild {
         __this.text_channels = Some(serde_json::to_value(&(vec![__this.channel])).unwrap());
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }

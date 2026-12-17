@@ -7054,7 +7054,7 @@ impl FakeGuild {
         __this.roles = Some(serde_json::to_value(&(vec![__this.role, __this.high_role, __this.too_high])).unwrap());
         __this
     }
-    pub fn get_role<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_role<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
     }
 }

@@ -6888,13 +6888,13 @@ impl ShinkeiFlowTest {
         self.m2 = FakeMember::new(serde_json::to_value(&(2)).unwrap(), self.guild, { let _ = (()); serde_json::Value::Null });
         self.cog = crate::core::game::shinkei::cog::Shinkei::new(__XlateNamespace::new(vec![]));
     }
-    pub async fn start<__T0>(&mut self, __arg0: __T0) {
+    pub async fn start<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: return type of `start` cannot be determined uniquely from its return statements (tests/test_shinkei_flow.py:77:4)")
     }
-    pub async fn flip<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn flip<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `flip` has unannotated parameter `g`")
     }
-    pub async fn wait_current<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn wait_current<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `wait_current` has unannotated parameter `g`")
     }
     pub async fn test_two_player_game_records_winner(&mut self) {

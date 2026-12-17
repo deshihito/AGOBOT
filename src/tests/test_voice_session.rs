@@ -6439,7 +6439,7 @@ impl FakeTextChannel {
         __this.plain_contents = Vec::<serde_json::Value>::new();
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
     pub async fn _edit(&mut self, kwargs: HashMap<String, Value>) {
@@ -6487,10 +6487,10 @@ impl FakeVC {
             self.channel.members = serde_json::to_value(&({ let __v = &((self.channel).as_ref().and_then(|__v| __v.get("members")).cloned().unwrap_or(serde_json::Value::Null)); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|m| __xlate_value_compare("!=", &m.get("id").cloned().unwrap_or(serde_json::Value::Null), &serde_json::to_value(&(BOT_ID)).unwrap())).map(|m| m).collect::<Vec<_>>())).unwrap();
         }
     }
-    pub async fn move_to<__T0>(&mut self, __arg0: __T0) {
+    pub async fn move_to<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `move_to` has unannotated parameter `channel`")
     }
-    pub fn listen<__T0>(&mut self, __arg0: __T0) {
+    pub fn listen<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `listen` has unannotated parameter `sink`")
     }
     pub fn is_listening(&mut self) -> bool {
@@ -6499,7 +6499,7 @@ impl FakeVC {
     pub fn stop_listening(&mut self) {
         self.listening = false;
     }
-    pub fn play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn play<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `play` has unannotated parameter `source`")
     }
     pub fn stop(&mut self) {
@@ -6532,7 +6532,7 @@ impl FakeVoiceChannel {
         __this.connect_calls = 0;
         __this
     }
-    pub async fn connect<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn connect<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `connect` has unannotated parameter `cls`")
     }
 }
@@ -6556,7 +6556,7 @@ impl FakeGuild {
         __this.filesize_limit = 8 * 1024 * 1024;
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }
@@ -6588,7 +6588,7 @@ impl Recorder {
         __this.reasons = Vec::<serde_json::Value>::new();
         __this
     }
-    pub fn __call__<__T0>(&mut self, __arg0: __T0) {
+    pub fn __call__<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `__call__` has unannotated parameter `reason`")
     }
 }
@@ -6867,7 +6867,7 @@ impl ManagerTest {
     pub async fn test_external_disconnect_cleans_up(&mut self) {
         let (mut w, mut cleanup) = (self.w, Recorder::new());
         let mut vc = todo!("UNIMPLEMENTED: method `acquire` has no rule");
-        vc.connected = false;
+        let _ = match vc {};
         (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null).voice_client = { let _ = (()); serde_json::Value::Null };
         let mut me = FakeMember::new(BOT_ID, "bot".to_string(), false, true);
         me.guild = (w).as_ref().and_then(|__v| __v.get("guild")).cloned().unwrap_or(serde_json::Value::Null);

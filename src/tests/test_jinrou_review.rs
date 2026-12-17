@@ -4200,7 +4200,7 @@ pub use crate::tests::game_fakes::FakeMember;
 // project import `core.game.jinrou` resolved via crate::
 
 pub fn view_text(view: crate::core::game::hub::game_v2::GamePanelView) -> String {
-    (todo!("UNIMPLEMENTED: discord UI method walk_children has no rule").into_iter().filter(|item| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|item| __XlateOrStr::__xlate_or_str((item.content).clone(), || ("").to_string()))).collect::<Vec<_>>().join("\n")
+    todo!("UNIMPLEMENTED: discord UI method walk_children has no rule")
 }
 
 // UNIMPLEMENTED: class JinrouReviewTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_jinrou_review.py:17:0)

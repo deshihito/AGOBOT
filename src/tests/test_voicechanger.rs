@@ -5115,7 +5115,7 @@ impl _FakeResponder {
         __this.sent = Vec::<serde_json::Value>::new();
         __this
     }
-    pub async fn send<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn send<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `embed`")
     }
     pub async fn defer(&mut self) {

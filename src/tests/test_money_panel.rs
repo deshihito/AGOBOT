@@ -7750,7 +7750,7 @@ impl _FakeWallet {
         __this.balances = balances.clone();
         __this
     }
-    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_change_balance` has unannotated parameter `user_id`")
     }
 }
@@ -7766,7 +7766,7 @@ impl _FakeBot {
         __this._cogs = serde_json::to_value(&(cogs)).unwrap_or(serde_json::Value::Null);
         __this
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
     }
 }
@@ -7800,7 +7800,7 @@ impl _FakeResponse {
         __this.deferred = false;
         __this
     }
-    pub async fn send_modal<__T0>(&mut self, __arg0: __T0) {
+    pub async fn send_modal<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `send_modal` has unannotated parameter `modal`")
     }
     pub async fn send_message(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
@@ -7933,7 +7933,7 @@ impl StatusAggregationTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 12345)]));
         let mut env = _build(tmp, wallet);
         _seed(env);
-        let mut status = __xlate_block_on(todo!("UNIMPLEMENTED: method `collect_status` has no rule"));
+        let mut status = todo!("UNIMPLEMENTED: method `collect_status` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -7958,8 +7958,8 @@ impl StatusAggregationTest {
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 12345)]));
         let mut env = _build(tmp, wallet);
         _seed(env);
-        let mut status = __xlate_block_on(todo!("UNIMPLEMENTED: method `collect_status` has no rule"));
-        let mut embed = status_embed(status, false);
+        let mut status = todo!("UNIMPLEMENTED: method `collect_status` has no rule");
+        let mut embed = status_embed(match status {}, false);
         let mut fields = embed.fields.iter().map(|field| (((*field).get("name").cloned().unwrap_or(serde_json::Value::Null)).clone(), ((*field).get("value").cloned().unwrap_or(serde_json::Value::Null)).clone())).collect::<std::collections::HashMap<_, _>>();
         __xlate_assert_in(__XlatePyVal::Str(("12,345").to_string()), __xlate_py_from_json(&((fields).get(&serde_json::to_value(&("AGOコイン")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "AGOコイン"))).clone())), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str((format!("{}", todo!("UNIMPLEMENTED: f-string format spec `,.2f` on a value whose type is not statically known is unsupported"))).to_string()), __xlate_py_from_json(&((fields).get(&serde_json::to_value(&("アゴトークン")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "アゴトークン"))).clone())), self.__base.long_message, None);
@@ -8089,8 +8089,8 @@ impl DispatchTest {
         let tmp = __td_18.name();
         let (mut env, mut view) = self._view(tmp, "market".to_string());
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
-        __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_from_json(&(env.get_attr("general").get("calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![__XlatePyVal::Str(("token_buy").to_string()), __XlatePyVal::Str(("token_sell").to_string())]), self.__base.long_message, None);
         __td_18.exit();
     }
@@ -8100,7 +8100,7 @@ impl DispatchTest {
         let (mut env, mut view) = self._view(tmp, "play".to_string());
         let mut interaction = _FakeInteraction::new(1);
         for label in { let __t = (("スロット".to_string(), "ダブルアップ".to_string(), "ブラックジャック".to_string(), "ダイスベット".to_string(), "宝くじを買う".to_string(), "盗む".to_string())); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone(), __t.4.clone(), __t.5.clone()].into_iter() } {
-            __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
+            todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         }
         __xlate_assert_eq(__xlate_py_from_json(&(env.get_attr("general").get("calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![__XlatePyVal::Str(("slot").to_string()), __XlatePyVal::Str(("double").to_string()), __XlatePyVal::Str(("blackjack").to_string()), __XlatePyVal::Str(("dice").to_string()), __XlatePyVal::Str(("lottery_buy").to_string()), __XlatePyVal::Str(("steal").to_string())]), self.__base.long_message, None);
         __td_19.exit();
@@ -8110,8 +8110,8 @@ impl DispatchTest {
         let tmp = __td_20.name();
         let (mut env, mut view) = self._view(tmp, "more".to_string());
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
-        __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_from_json(&(env.get_attr("general").get("calls").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::List(vec![__XlatePyVal::Str(("pay").to_string()), __XlatePyVal::Str(("status").to_string())]), self.__base.long_message, None);
         __td_20.exit();
     }
@@ -8120,7 +8120,7 @@ impl DispatchTest {
         let tmp = __td_21.name();
         let (mut env, mut view) = self._view(tmp, "items".to_string());
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         let mut modal = interaction.response.modal;
         { let __v = match &(modal) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_eq(__XlatePyVal::Str((r#type(modal).__name__).to_string()), __XlatePyVal::Str(("ItemAmountModal").to_string()), self.__base.long_message, None);
@@ -8166,14 +8166,14 @@ impl DirectExecutionTest {
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         view.message = _FakeMessage::new();
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_true(__XlatePyVal::Bool((interaction.response.deferred)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_27| __xlate_py_from_json((__pyv_27))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut sent_text = { let __v = &({ let __v = &(__xlate_index(&(interaction.followup.sent), 0 as i64)); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } }); let __i: i64 = (0) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
         __xlate_assert_in(__XlatePyVal::Str(("採掘").to_string()), __xlate_py_from_json(&(sent_text)), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_attr({ let _ = (view.message); __XlatePyVal::Null }, "edits")]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        let mut status = __xlate_block_on(todo!("UNIMPLEMENTED: method `collect_status` has no rule"));
+        let mut status = todo!("UNIMPLEMENTED: method `collect_status` has no rule");
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         __td_24.exit();
     }
@@ -8184,7 +8184,7 @@ impl DirectExecutionTest {
         let mut view = MoneyPanelView::new(env.get_attr("panel_cog"), 1, "home");
         view.message = _FakeMessage::new();
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(todo!("UNIMPLEMENTED: discord UI method callback has no rule"));
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.followup.sent).iter().map(|__pyv_31| __xlate_py_from_json((__pyv_31))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_attr({ let _ = (view.message); __XlatePyVal::Null }, "edits")]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __td_28.exit();

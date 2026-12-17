@@ -7338,13 +7338,13 @@ impl _MiningRng {
         __this._uniform_value = Some(uniform_value);
         __this
     }
-    pub fn randint<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn randint<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `randint` has unannotated parameter `a`")
     }
     pub fn random(&mut self) -> Value {
         if (self._floats).as_ref().is_some_and(|__x| __truthy(__x)) { todo!("UNIMPLEMENTED: method `pop` has no rule") } else { serde_json::to_value(&(0.99)).unwrap() }
     }
-    pub fn uniform<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn uniform<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `uniform` has unannotated parameter `a`")
     }
 }
@@ -7360,7 +7360,7 @@ impl _FakeWallet {
         __this.balances = balances.clone();
         __this
     }
-    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) {
+    pub async fn _change_balance<__T0, __T1, __T2, __T3>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3) -> ! {
         todo!("UNIMPLEMENTED: method `_change_balance` has unannotated parameter `user_id`")
     }
 }

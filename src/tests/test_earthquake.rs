@@ -8700,11 +8700,11 @@ impl SettingsStoreTest {
     }
     pub fn test_invalid_values_normalized(&mut self) {
         let mut store = todo!("UNIMPLEMENTED: TestCase method `FakeStore` is unsupported");
-        let mut settings = crate::core::support::earthquake::store::get_earthquake_settings(store, 7);
+        let mut settings = crate::core::support::earthquake::store::get_earthquake_settings(match store {}, 7);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("min_scale").to_string())), __XlatePyVal::Int(((30)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(settings)), __XlatePyVal::Str(("channel_id").to_string())), __XlatePyVal::Int(((555)) as i128), self.__base.long_message, None);
         let mut store2 = todo!("UNIMPLEMENTED: TestCase method `FakeStore` is unsupported");
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::earthquake::store::get_earthquake_settings(store2, 7))), __XlatePyVal::Str(("min_scale").to_string())), __XlatePyVal::Int(((45)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::earthquake::store::get_earthquake_settings(match store2 {}, 7))), __XlatePyVal::Str(("min_scale").to_string())), __XlatePyVal::Int(((45)) as i128), self.__base.long_message, None);
     }
     pub fn test_posted_events_roundtrip(&mut self) {
         let __td_289 = __XlateTempDir::new(None, None, None, false, true);

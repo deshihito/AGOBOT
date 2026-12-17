@@ -5847,7 +5847,7 @@ impl FakeBot {
         __this._admin_ids = Some(serde_json::to_value(&(({ let __v = &(admin_ids); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>()))).unwrap());
         __this
     }
-    pub async fn is_owner<__T0>(&mut self, __arg0: __T0) {
+    pub async fn is_owner<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `is_owner` has unannotated parameter `user`")
     }
 }
@@ -5871,7 +5871,7 @@ impl FakeResponder {
     }
     pub async fn defer(&mut self) {
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }
@@ -6080,8 +6080,8 @@ impl AdminDeleteTest {
     pub fn make_cog(&mut self) -> crate::core::vc::globalvc::entry::GlobalVCCog {
         // UNIMPLEMENTED: project import `core.vc.globalvc.entry` has unresolved symbol(s): GlobalVCCog (tests/test_gvc_room_themes.py:242:8)
         let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GlobalVCCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        cog.bot = FakeBot::new(serde_json::to_value(&(std::collections::HashSet::from([ADMIN_ID]))).unwrap());
-        cog
+        let _ = match cog {};
+        match cog {}
     }
     pub async fn delete(&mut self, user_id: i64, room_name: String) -> FakeResponder {
         let mut cog = self.make_cog();
@@ -6233,9 +6233,9 @@ impl GvcPermCommandTest {
     pub async fn run_command(&mut self, user_id: i64, room_name: String, theme: String) -> __XlateNamespace {
         // UNIMPLEMENTED: project import `core.vc.globalvc.entry` has unresolved symbol(s): GlobalVCCog (tests/test_gvc_room_themes.py:317:8)
         let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `GlobalVCCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-        cog.bot = FakeBot::new(serde_json::to_value(&(std::collections::HashSet::from([ADMIN_ID]))).unwrap());
+        let _ = match cog {};
         let mut ctx = self.make_ctx(user_id);
-        (crate::core::vc::globalvc::entry::GlobalVCCog::gvcperm.callback(cog, ctx, room_name)).await;
+        (crate::core::vc::globalvc::entry::GlobalVCCog::gvcperm.callback(match cog {}, ctx, room_name)).await;
         ctx
     }
     pub async fn test_admin_creates_permanent_room_via_command(&mut self) {

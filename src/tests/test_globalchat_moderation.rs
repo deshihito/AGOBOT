@@ -5440,7 +5440,7 @@ impl FakeChannel {
         __this.hook = __XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("GlobalChat-Webhook")).unwrap()), ("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]);
         __this
     }
-    pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
+    pub fn permissions_for<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `permissions_for` has unannotated parameter `member`")
     }
     pub async fn webhooks(&mut self) -> Vec<__XlateNamespace> {

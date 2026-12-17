@@ -6642,7 +6642,7 @@ impl FakeSession {
         __this.calls = Vec::<serde_json::Value>::new();
         __this
     }
-    pub fn request<__T0, __T1, __T2, __T3, __T4>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3, __arg4: __T4) {
+    pub fn request<__T0, __T1, __T2, __T3, __T4>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2, __arg3: __T3, __arg4: __T4) -> ! {
         todo!("UNIMPLEMENTED: method `request` has unannotated parameter `method`")
     }
 }
@@ -6689,8 +6689,8 @@ impl DeepAICodeUnitTest {
         { let __cleanup_recv = (env).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         { let __k = "DEEPAI_CODE_API_KEY".to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         let mut raw = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
-        (raw).start();
-        { let __cleanup_recv = (raw).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        match raw {};
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
     pub fn test_api_key_prefers_code_specific_env(&mut self) {
         let __patcher_0 = __XlateMockPatcher::for_env(vec![("DEEPAI_CODE_API_KEY".to_string(), "code-key".to_string()), ("DEEPAI_API_KEY".to_string(), "plain-key".to_string())], false);
@@ -6857,8 +6857,8 @@ impl DeepAICodeAsyncTest {
         { let __cleanup_recv = (env).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
         { let __k = "DEEPAI_CODE_API_KEY".to_string(); match std::env::var(&__k) { Ok(__v) => { std::env::remove_var(&__k); Some(__v) } Err(_) => None } };
         let mut raw = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported except on a mock target (patching a module attribute or statically-dispatched method cannot be redirected)");
-        (raw).start();
-        { let __cleanup_recv = (raw).clone(); self.__base.cleanups.push(__XlateCleanup::Closure(Box::new(move || { __cleanup_recv.stop(); }))); };
+        match raw {};
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
     pub async fn test_no_key_returns_empty_everywhere(&mut self) {
         let __patcher_41 = __XlateMockPatcher::for_env(vec![], true);

@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 #[derive(Debug, Clone)]
@@ -5004,7 +5006,7 @@ impl ShogiMoveFlowTest {
         session.phase = "playing".to_string();
         let mut source = todo!("UNIMPLEMENTED: method `get_selectable_pieces` has no rule");
         let mut destination = todo!("UNIMPLEMENTED: method `_generate_moves` has no rule");
-        let mut labels = vec![("A".to_string(), source), ("B".to_string(), destination)];
+        let mut labels = vec![("A".to_string(), match source {}), ("B".to_string(), match destination {})];
         #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {
         }
@@ -5016,8 +5018,8 @@ impl ShogiMoveFlowTest {
         }
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(Response())).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(channel)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(channel)).unwrap())]);
-        (cog.handle_select(interaction, session, dict(labels), "A", 0)).await;
-        (cog.handle_select(interaction, session, dict(labels), "B", 0)).await;
+        (cog.handle_select(interaction, session, labels.into_iter().collect::<std::collections::HashMap<_, _>>(), "A", 0)).await;
+        (cog.handle_select(interaction, session, labels.into_iter().collect::<std::collections::HashMap<_, _>>(), "B", 0)).await;
         __xlate_assert_true(__XlatePyVal::Bool((session.acted)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((session.game).as_ref().and_then(|__v| __v.get("turn")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Repr(format!("{:?}", (Color::GOTE)), "Color".to_string()), self.__base.long_message, None);
     }
@@ -5233,7 +5235,7 @@ impl ShogiPageTurnTest {
         session.state = "select_drop_dest".to_string();
         session.selected_drop = Some(serde_json::to_value(&(PieceType::ROOK)).unwrap());
         let mut drops = todo!("UNIMPLEMENTED: method `get_drop_squares` has no rule");
-        let mut labels = make_labels(drops);
+        let mut labels = make_labels(match drops {});
         #[derive(Clone, Debug, serde::Serialize)]
         pub struct Response {
         }

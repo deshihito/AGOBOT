@@ -5370,7 +5370,7 @@ impl RemoteTest {
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         db.release();
-        (task).await;
+        match task {};
         __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_5) => __xlate_py_from_json((__pyv_5)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("new").to_string()), self.__base.long_message, None);
     }
     pub async fn test_delete_after_background_set_is_not_resurrected(&mut self) {
@@ -5382,7 +5382,7 @@ impl RemoteTest {
         let mut task = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         db.release();
-        (task).await;
+        match task {};
         { let __v = match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_7) => __xlate_py_from_json((__pyv_7)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_not_in(__XlatePyVal::Str(("ns").to_string()), __xlate_py_from_json(&(self.local())), self.__base.long_message, None);
     }
@@ -5402,11 +5402,11 @@ impl RemoteTest {
         db.error = Some(serde_json::to_value(&(APIError::new(serde_json::Value::String(("temporary unavailable").to_string()), { let _ = (()); serde_json::Value::Null }))).unwrap());
         let mut store = self.store(Some(db), "ns".to_string());
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
-        let __ut_res_8 = __xlate_catch_future(async {
+        let __ut_res_9 = __xlate_catch_future(async {
             (store.set("k".to_string(), &(serde_json::to_value(&(true)).unwrap()), true)).await;
         }).await;
-        let __ut_records_9 = __xlate_log_capture_end();
-        let _ = __xlate_check_logs(__ut_res_8, __ut_records_9, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
+        let __ut_records_10 = __xlate_log_capture_end();
+        let _ = __xlate_check_logs(__ut_res_9, __ut_records_10, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(self.local())), __XlatePyVal::Str(("ns").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("k").to_string()), __XlatePyVal::Bool((true)))]), self.__base.long_message, None);
         db.error = { let _ = (()); None };
         let mut restarted = self.store(Some(db), "ns".to_string());
@@ -5414,7 +5414,7 @@ impl RemoteTest {
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(self.local())), __XlatePyVal::Str(("ns").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("k").to_string()), __XlatePyVal::Bool((true)))]), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((restarted.has_pending())), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool(((restarted.flush(2.0)).await)), self.__base.long_message, None);
-        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_11) => __xlate_py_from_json((__pyv_11)), None => __XlatePyVal::Null }, __XlatePyVal::Bool((true)), self.__base.long_message, None);
+        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_12) => __xlate_py_from_json((__pyv_12)), None => __XlatePyVal::Null }, __XlatePyVal::Bool((true)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((restarted.has_pending())), self.__base.long_message, None);
     }
     pub async fn test_failed_write_is_retried_without_another_edit(&mut self) {
@@ -5422,15 +5422,15 @@ impl RemoteTest {
         db.error = Some(serde_json::to_value(&(APIError::new(serde_json::Value::String(("temporary unavailable").to_string()), { let _ = (()); serde_json::Value::Null }))).unwrap());
         let mut store = self.store(Some(db), "ns".to_string());
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
-        let __ut_res_12 = __xlate_catch_future(async {
+        let __ut_res_13 = __xlate_catch_future(async {
             (store.set("k".to_string(), &(serde_json::to_value(&(1)).unwrap()), true)).await;
         }).await;
-        let __ut_records_13 = __xlate_log_capture_end();
-        let _ = __xlate_check_logs(__ut_res_12, __ut_records_13, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
+        let __ut_records_14 = __xlate_log_capture_end();
+        let _ = __xlate_check_logs(__ut_res_13, __ut_records_14, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
         __xlate_assert_true(__XlatePyVal::Bool((store.has_pending())), self.__base.long_message, None);
         db.error = { let _ = (()); None };
         __xlate_assert_true(__XlatePyVal::Bool(((store.flush(2.0)).await)), self.__base.long_message, None);
-        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_15) => __xlate_py_from_json((__pyv_15)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_background_failure_schedules_retry(&mut self) {
         let mut db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
@@ -5439,16 +5439,16 @@ impl RemoteTest {
         store.retry_delay = 0.05;
         store.max_retry_delay = 0.05;
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
-        let __ut_res_16 = __xlate_catch_future(async {
+        let __ut_res_17 = __xlate_catch_future(async {
             (store.set("k".to_string(), &(serde_json::to_value(&(1)).unwrap()), false)).await;
             todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         }).await;
-        let __ut_records_17 = __xlate_log_capture_end();
-        let _ = __xlate_check_logs(__ut_res_16, __ut_records_17, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
+        let __ut_records_18 = __xlate_log_capture_end();
+        let _ = __xlate_check_logs(__ut_res_17, __ut_records_18, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
         __xlate_assert_true(__XlatePyVal::Bool((store.has_pending())), self.__base.long_message, None);
         db.error = { let _ = (()); None };
         todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
-        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_19) => __xlate_py_from_json((__pyv_19)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_20) => __xlate_py_from_json((__pyv_20)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((store.has_pending())), self.__base.long_message, None);
     }
     pub async fn test_cancel_during_timeout_drain_keeps_order(&mut self) {
@@ -5466,9 +5466,9 @@ impl RemoteTest {
         };
         let mut release = todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
         (store.aclose()).await;
-        (release).await;
-        (newest).await;
-        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_21) => __xlate_py_from_json((__pyv_21)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("new").to_string()), self.__base.long_message, None);
+        match release {};
+        match newest {};
+        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_22) => __xlate_py_from_json((__pyv_22)), None => __XlatePyVal::Null }, __XlatePyVal::Str(("new").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(self.local())), __XlatePyVal::Str(("ns").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("k").to_string()), __XlatePyVal::Str(("new").to_string()))]), self.__base.long_message, None);
     }
     pub async fn test_set_load_delete_in_supabase_and_local_copy(&mut self) {
@@ -5476,12 +5476,12 @@ impl RemoteTest {
         let mut store = self.store(Some(db), "ns".to_string());
         (store.set("1".to_string(), &(serde_json::Value::Object(vec![(("a").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())), true)).await;
         (store.set(2, &(serde_json::to_value(&(vec![serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(2)).unwrap()])).unwrap()), true)).await;
-        __xlate_assert_eq(match &(db.value("ns".to_string(), "1".to_string())) { Some(__pyv_23) => __xlate_py_from_json((__pyv_23)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("updated_at").to_string()), __xlate_py_subscript(match &(db.rows) { Some(__pyv_26) => __xlate_py_from_json((__pyv_26)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(match &(db.value("ns".to_string(), "1".to_string())) { Some(__pyv_24) => __xlate_py_from_json((__pyv_24)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("updated_at").to_string()), __xlate_py_subscript(match &(db.rows) { Some(__pyv_27) => __xlate_py_from_json((__pyv_27)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((self.store(Some(db), "ns".to_string()).load_all()).await)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("1").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))])), (__XlatePyVal::Str(("2").to_string()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&(self.local())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("ns").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("1").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))])), (__XlatePyVal::Str(("2").to_string()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]))]))]), self.__base.long_message, None);
         (store.delete("1".to_string(), true)).await;
-        { let __v = match &(db.value("ns".to_string(), "1".to_string())) { Some(__pyv_28) => __xlate_py_from_json((__pyv_28)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
+        { let __v = match &(db.value("ns".to_string(), "1".to_string())) { Some(__pyv_29) => __xlate_py_from_json((__pyv_29)), None => __XlatePyVal::Null }; if !matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, format!("{} is not None", __xlate_py_repr(&__v)), None); } };
         __xlate_assert_eq(__xlate_py_from_json(&((self.store(Some(db), "ns".to_string()).load_all()).await)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("2").to_string()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((2)) as i128)]))]), self.__base.long_message, None);
     }
     pub async fn test_namespaces_are_separate(&mut self) {
@@ -5594,31 +5594,31 @@ impl FallbackTest {
         __xlate_assert_eq(__XlatePyVal::Int(((((warnings).len() as i64))) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_false(__XlatePyVal::Bool((store.remote_enabled())), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((db.calls).iter().map(|__pyv_31| __xlate_py_from_json((__pyv_31))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((db.calls).iter().map(|__pyv_32| __xlate_py_from_json((__pyv_32))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_other_errors_fall_back_but_keep_trying(&mut self) {
         let mut db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, serde_json::to_value(&(APIError::new(serde_json::Value::String(("connection reset").to_string()), { let _ = (()); serde_json::Value::Null }))).unwrap());
         let mut store = self.store(Some(db), "ns".to_string());
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
-        let __ut_res_32 = __xlate_catch_future(async {
+        let __ut_res_33 = __xlate_catch_future(async {
             (store.set("k".to_string(), &(serde_json::to_value(&(1)).unwrap()), true)).await;
         }).await;
-        let __ut_records_33 = __xlate_log_capture_end();
-        let _ = __xlate_check_logs(__ut_res_32, __ut_records_33, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
+        let __ut_records_34 = __xlate_log_capture_end();
+        let _ = __xlate_check_logs(__ut_res_33, __ut_records_34, "core.support.storage".to_string(), 30i64, false, self.__base.long_message);
         __xlate_assert_true(__XlatePyVal::Bool((store.remote_enabled())), self.__base.long_message, None);
         db.error = { let _ = (()); None };
         (store.set("k".to_string(), &(serde_json::to_value(&(2)).unwrap()), true)).await;
-        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_35) => __xlate_py_from_json((__pyv_35)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_36) => __xlate_py_from_json((__pyv_36)), None => __XlatePyVal::Null }, __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
     }
     pub async fn test_broken_local_file_is_ignored(&mut self) {
         let mut f = std::fs::File::create(&self.path).unwrap();
         { use std::io::Write; write!(f, "{}", "{oops").unwrap(); };
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 40i64);
-        let __ut_res_36 = __xlate_catch(|| {
+        let __ut_res_37 = __xlate_catch(|| {
             __xlate_assert_eq(__xlate_py_from_json(&(self.store({ None }, "ns".to_string()).load_local())), __XlatePyVal::Dict(vec![]), self.__base.long_message, None);
         });
-        let __ut_records_37 = __xlate_log_capture_end();
-        let _ = __xlate_check_logs(__ut_res_36, __ut_records_37, "core.support.storage".to_string(), 40i64, false, self.__base.long_message);
+        let __ut_records_38 = __xlate_log_capture_end();
+        let _ = __xlate_check_logs(__ut_res_37, __ut_records_38, "core.support.storage".to_string(), 40i64, false, self.__base.long_message);
     }
     pub fn test_is_missing_table(&mut self) {
         __xlate_assert_true(__XlatePyVal::Bool((is_missing_table(missing_table_error()))), self.__base.long_message, None);
@@ -5711,7 +5711,7 @@ impl RemoteOnlyTest {
         let mut db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         let mut store = self.store(db, "ns".to_string());
         (store.set("k".to_string(), &(serde_json::Value::Object(vec![(("a").to_string(), serde_json::to_value(&(1)).unwrap())].into_iter().collect())), true)).await;
-        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_39) => __xlate_py_from_json((__pyv_39)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
+        __xlate_assert_eq(match &(db.value("ns".to_string(), "k".to_string())) { Some(__pyv_40) => __xlate_py_from_json((__pyv_40)), None => __XlatePyVal::Null }, __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((store.load_one("k".to_string())).await)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((store.load_all()).await)), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("k").to_string()), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("a").to_string()), __XlatePyVal::Int(((1)) as i128))]))]), self.__base.long_message, None);
         (store.delete("k".to_string(), true)).await;
@@ -5733,18 +5733,18 @@ impl RemoteOnlyTest {
         let mut db = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         db.error = Some(serde_json::to_value(&(APIError::new(serde_json::Value::String(("temporary unavailable").to_string()), { let _ = (()); serde_json::Value::Null }))).unwrap());
         let mut store = self.store(db, "ns".to_string());
-        let __ut_res_40 = __xlate_catch_future(async {
-            (store.set("k".to_string(), &(serde_json::to_value(&(1)).unwrap()), true)).await;
-        }).await;
-        let _ = __xlate_check_raises(__ut_res_40, "APIError", "APIError", None, self.__base.long_message, None);
         let __ut_res_41 = __xlate_catch_future(async {
-            (store.load_all()).await;
+            (store.set("k".to_string(), &(serde_json::to_value(&(1)).unwrap()), true)).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_41, "APIError", "APIError", None, self.__base.long_message, None);
         let __ut_res_42 = __xlate_catch_future(async {
-            (store.load_matching(&(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("pending")).unwrap())].into_iter().collect())))).await;
+            (store.load_all()).await;
         }).await;
         let _ = __xlate_check_raises(__ut_res_42, "APIError", "APIError", None, self.__base.long_message, None);
+        let __ut_res_43 = __xlate_catch_future(async {
+            (store.load_matching(&(serde_json::Value::Object(vec![(("status").to_string(), serde_json::to_value(&("pending")).unwrap())].into_iter().collect())))).await;
+        }).await;
+        let _ = __xlate_check_raises(__ut_res_43, "APIError", "APIError", None, self.__base.long_message, None);
     }
     pub async fn asyncSetUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);

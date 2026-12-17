@@ -1270,20 +1270,20 @@ impl Muted {
     }
     pub async fn _unmute(&self, guild_id: i64, user_id: i64) -> bool {
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
-        if guild.is_none() {
+        if match guild {} {
             let mut is_ready = getattr(self.bot, "is_ready", ());
             return ({ let _ = (is_ready); false } && is_ready());
         }
-        let mut member = guild.get_member(user_id);
-        if member.is_none() {
-            let mut fetch_member = getattr(guild, "fetch_member", ());
+        let mut member = match guild {};
+        if match member {} {
+            let mut fetch_member = getattr(match guild {}, "fetch_member", ());
             if { let _ = &fetch_member; false } {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_23: Option<bool> = None;
                     let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_22 = __xlate_catch_future((async || -> Option<bool> {
-                        member = (fetch_member(user_id)).await;
+                        let _ = (fetch_member(user_id)).await;
                         None
                     })()).await;
                     match __try_res_22 {
@@ -1298,7 +1298,7 @@ impl Muted {
                                 let __exc = __exc.clone();
                                 if __xlate_exc_matches(&__exc, "discord.NotFound") {
                                     let __h_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                                        member = ();
+                                        let _ = ();
                                         None
                                     }));
                                     match __h_res_25 {
@@ -1332,8 +1332,8 @@ impl Muted {
                 }
             }
         }
-        let mut role = discord.utils.get(guild.roles);
-        if (member.is_none() || role.is_none()) {
+        let mut role = discord.utils.get(match guild {});
+        if (match member {} || role.is_none()) {
             return true;
         }
         {
@@ -1341,7 +1341,7 @@ impl Muted {
             let mut __try_ret_28: Option<bool> = None;
             let mut __try_pend_29: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_27 = __xlate_catch_future((async || -> Option<bool> {
-                (member.remove_roles(role)).await;
+                match member {};
                 None
             })()).await;
             match __try_res_27 {

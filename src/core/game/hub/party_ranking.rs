@@ -1904,19 +1904,19 @@ impl PartyRanking {
         }
         true
     }
-    pub fn _failed<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _failed<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_failed` has unannotated parameter `action`")
     }
-    pub async fn _run<__T0>(&mut self, __arg0: __T0) {
+    pub async fn _run<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `_run` has unannotated parameter `fn`")
     }
-    pub async fn record_win<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn record_win<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `record_win` has unannotated parameter `guild_id`")
     }
-    pub async fn top<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
+    pub async fn top<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `top` has unannotated parameter `guild_id`")
     }
-    pub async fn monthly_top<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
+    pub async fn monthly_top<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> Vec<Value> {
         todo!("UNIMPLEMENTED: method `monthly_top` has unannotated parameter `guild_id`")
     }
 }

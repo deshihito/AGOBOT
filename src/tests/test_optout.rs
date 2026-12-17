@@ -6439,10 +6439,10 @@ impl FakeStore {
     pub fn load_local(&mut self) -> Value {
         self.data.clone()
     }
-    pub async fn set<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn set<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
     }
-    pub async fn delete<__T0>(&mut self, __arg0: __T0) {
+    pub async fn delete<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `key`")
     }
 }

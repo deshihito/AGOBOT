@@ -3010,10 +3010,10 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
     }
     if (__xlate_value_compare("==", &serde_json::to_value(&(status)).unwrap(), &serde_json::to_value(&("ready")).unwrap()) && process.is_some() && manifest.exists()) {
         let mut code = todo!("UNIMPLEMENTED: method `poll` has no rule");
-        if code.is_none() {
+        if match code {} {
             return Some(directory);
         }
-        if (code == 0 && std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - manifest.stat().st_mtime < 60) {
+        if (match code {} && std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() - manifest.stat().st_mtime < 60) {
             return Some(directory);
         }
     }

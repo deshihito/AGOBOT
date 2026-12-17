@@ -6027,7 +6027,7 @@ impl DoubtFlowTest {
         self.cog.games[self.channel.id] = serde_json::to_value(&(game)).unwrap();
         game
     }
-    pub async fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn play<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_doubt_flow.py:29:4)")
     }
     pub async fn test_join_after_start_is_rejected(&mut self) {

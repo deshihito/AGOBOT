@@ -6117,7 +6117,7 @@ impl _FakeResponder {
         __this.sent = Vec::<serde_json::Value>::new();
         __this
     }
-    pub async fn send<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn send<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `embed`")
     }
     pub async fn defer(&mut self) {
@@ -6126,11 +6126,11 @@ impl _FakeResponder {
 
 pub fn _cog(sessions: &Value) -> crate::cogs::vc::KaraokeCog {
     let mut cog = todo!("UNIMPLEMENTED: attribute `__new__` of class `KaraokeCog` is not a proven associated item (nested classes are not emitted as Rust types)");
-    cog.bot = __XlateNamespace::new(vec![]);
-    cog.sessions = if __xlate_value_compare("is-not", &(sessions).clone(), &{ let _ = (()); serde_json::Value::Null }) { (sessions).clone() } else { serde_json::Value::Object(vec![].into_iter().collect()) };
-    cog.voice_sessions = __XlateNamespace::new(vec![("release".to_string(), serde_json::to_value(&({ let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Bool((true))); __mock })).unwrap())]);
-    cog.vosk_model = ();
-    cog
+    let _ = match cog {};
+    let _ = match cog {};
+    let _ = match cog {};
+    let _ = match cog {};
+    match cog {}
 }
 
 pub fn _fake_sink(user_buffers: &Value) -> __XlateNamespace {

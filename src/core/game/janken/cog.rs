@@ -4160,7 +4160,7 @@ impl EscrowLedger {
         }
         self._save();
     }
-    pub fn remove_user<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn remove_user<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `remove_user` has unannotated parameter `channel_id`")
     }
     pub fn clear_channel(&mut self, channel_id: i64) {
@@ -4209,7 +4209,7 @@ impl JankenGame {
     pub fn vs_bot(&mut self) -> bool {
         __xlate_value_compare("in", &serde_json::to_value(&(BOT_ID)).unwrap(), &self.players)
     }
-    pub fn name<__T0>(&mut self, __arg0: __T0) -> String {
+    pub fn name<__T0>(&self, __arg0: __T0) -> String {
         todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
     }
 }
@@ -4328,10 +4328,10 @@ impl Janken {
                 continue;
             }
             let mut result = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-            if (result == crate::core::general::wallet::cog::__data_INSUFFICIENT() || result.is_none()) {
+            if (match result {} || match result {}) {
                 for paid_uid in debited.iter().cloned() {
                     let mut refunded = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                    if (refunded == crate::core::general::wallet::cog::__data_INSUFFICIENT() || refunded.is_none()) {
+                    if (match refunded {} || match refunded {}) {
                         __data_logger().critical(&format!("janken: 徴収の巻き戻し返金に失敗しました。台帳に残し再起動時に返金します user={} amount={}", __str_of(&(paid_uid)), g.wager));
                         continue;
                     }
@@ -4431,7 +4431,7 @@ impl Janken {
                     let mut __try_jump_19: u8 = 0;
                     let __try_res_20 = __xlate_catch_future((async || -> Option<()> {
                         let mut result = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                        if (result.is_none() || result == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
+                        if (match result {} || match result {}) {
                             __data_logger().critical(&format!("janken: 未精算の預かり金の返金に失敗しました。手動対応が必要です user={} amount={}", __str_of(&(uid)), __str_of(&((entry).get("wager").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "wager"))).clone()))));
                             { __try_jump_19 = 2; return None; }
                         }

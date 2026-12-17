@@ -5719,13 +5719,13 @@ impl _FakeBot {
         __this._users = Some(users);
         __this
     }
-    pub fn get_cog<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_cog<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_cog` has unannotated parameter `name`")
     }
-    pub fn get_user<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_user<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_user` has unannotated parameter `user_id`")
     }
-    pub async fn fetch_user<__T0>(&mut self, __arg0: __T0) {
+    pub async fn fetch_user<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `fetch_user` has unannotated parameter `user_id`")
     }
 }
@@ -5759,45 +5759,51 @@ impl SendTest {
         }
         __errs
     }
-    pub fn _cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _cog<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `users`")
     }
     pub fn test_sends_only_to_opted_in(&mut self) {
         let __td_15 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_15.name();
         let (mut user1, mut user2) = (_FakeUser::new(1, false), _FakeUser::new(2, false));
-        let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user1), (2, user2)]));
-        store.set_opt_in("1".to_string(), true);
-        let mut sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2100())));
+        let __never_16 = self._cog(tmp, HashMap::from([(1, user1), (2, user2)]));
+        let mut cog = match __never_16 {};
+        let mut store = match __never_16 {};
+        match store {};
+        let mut sent = match cog {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((user1.sent).iter().map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        __xlate_assert_in(__XlatePyVal::Str(("777 AGO").to_string()), __xlate_py_subscript(__XlatePyVal::List((user1.sent).iter().map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::List((user2.sent).iter().map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2100())));
+        __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((user1.sent).iter().map(|__pyv_20| __XlatePyVal::Str((__pyv_20).to_string())).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("777 AGO").to_string()), __xlate_py_subscript(__XlatePyVal::List((user1.sent).iter().map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string())).collect()), __XlatePyVal::Int(((0)) as i128)), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((user2.sent).iter().map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        let _ = match cog {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         __td_15.exit();
     }
     pub fn test_forbidden_dm_skipped_quietly_and_marked(&mut self) {
-        let __td_24 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_24.name();
+        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_26.name();
         let mut user = _FakeUser::new(1, true);
-        let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user)]));
-        store.set_opt_in("1".to_string(), true);
-        let mut sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2100())));
+        let __never_27 = self._cog(tmp, HashMap::from([(1, user)]));
+        let mut cog = match __never_27 {};
+        let mut store = match __never_27 {};
+        match store {};
+        let mut sent = match cog {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((store.due_users(Some(__data_T_2100()))).iter().map(|__pyv_26| __XlatePyVal::Str((__pyv_26).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __td_24.exit();
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+        __td_26.exit();
     }
     pub fn test_before_send_hour_nothing_sent(&mut self) {
-        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_27.name();
+        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_28.name();
         let mut user = _FakeUser::new(1, false);
-        let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user)]));
-        store.set_opt_in("1".to_string(), true);
-        let mut sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2059())));
+        let __never_29 = self._cog(tmp, HashMap::from([(1, user)]));
+        let mut cog = match __never_29 {};
+        let mut store = match __never_29 {};
+        match store {};
+        let mut sent = match cog {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((user.sent).iter().map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
-        __td_27.exit();
+        __xlate_assert_eq(__XlatePyVal::List((user.sent).iter().map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string())).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __td_28.exit();
     }
 }
 
@@ -5833,8 +5839,8 @@ impl RegistryTest {
         let mut spec = default_registry().by_id("general:daily_report".to_string());
         __xlate_assert_eq(__XlatePyVal::Str((spec.genre).to_string()), __XlatePyVal::Str(("money").to_string()), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Str((spec.risk).to_string()), __XlatePyVal::Str(("blocked").to_string()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string())).collect()), self.__base.long_message, None);
-        __xlate_assert_not_in(__XlatePyVal::Str(("shortcut").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("aitools").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string())).collect()), self.__base.long_message, None);
+        __xlate_assert_not_in(__XlatePyVal::Str(("shortcut").to_string()), __XlatePyVal::Set((spec.surfaces).iter().map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string())).collect()), self.__base.long_message, None);
     }
 }
 

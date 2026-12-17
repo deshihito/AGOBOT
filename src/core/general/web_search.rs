@@ -1357,7 +1357,7 @@ pub fn _unwrap_result_url(href: String, base_url: String) -> String {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 let mut padded = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-                let mut decoded = __xlate_bytes_decode(&__xlate_b64decode(&padded, true));
+                let mut decoded = __xlate_bytes_decode(&__xlate_b64decode(&match padded {}, true));
                 if { let __s: &str = AsRef::<str>::as_ref(&(decoded)); __s.starts_with(AsRef::<str>::as_ref(&("http://"))) || __s.starts_with(AsRef::<str>::as_ref(&("https://"))) } {
                     return Some(decoded);
                 }

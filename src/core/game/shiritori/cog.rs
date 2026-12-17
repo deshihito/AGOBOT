@@ -4157,8 +4157,10 @@ pub fn is_kana_word(text: String) -> bool {
 
 pub fn normalize(text: String) -> String {
     let mut out = vec![];
-    for c in todo!("UNIMPLEMENTED: method `translate` has no rule") {
-        if c == "ー" {
+    {
+        let __never_2 = todo!("UNIMPLEMENTED: method `translate` has no rule");
+        let mut c = match __never_2 {};
+        if match c {} {
             if (!(out).is_empty() && __global_VOWELS().lock().unwrap().clone().get(&__xlate_index(&(out), -1 as i64)).is_some()) {
                 out.push({ let __v = &(__global_VOWELS().lock().unwrap().clone()); let __i: i64 = (__xlate_index(&(out), -1 as i64)) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } });
             } else if !(out).is_empty() {
@@ -4166,7 +4168,7 @@ pub fn normalize(text: String) -> String {
             }
             continue;
         }
-        out.push(c);
+        out.push(match c {});
     }
     out.join("")
 }
@@ -4303,9 +4305,9 @@ impl VoteView {
         __this.game = game.clone();
         __this.answerer = answerer;
         __this.votes = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.vote_ok = { let __ui_2 = Some("OK".to_string()); let __ui_3 = 3i64; __XlateButton::new(__ui_3, __ui_2, false, None, None, None, None, None, None) };
+        __this.vote_ok = { let __ui_3 = Some("OK".to_string()); let __ui_4 = 3i64; __XlateButton::new(__ui_4, __ui_3, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/shiritori/cog.py:199:8)
-        __this.vote_ng = { let __ui_4 = Some("NG（お題に合わない）".to_string()); let __ui_5 = 4i64; __XlateButton::new(__ui_5, __ui_4, false, None, None, None, None, None, None) };
+        __this.vote_ng = { let __ui_5 = Some("NG（お題に合わない）".to_string()); let __ui_6 = 4i64; __XlateButton::new(__ui_6, __ui_5, false, None, None, None, None, None, None) };
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/shiritori/cog.py:201:8)
         __this.__base.add_row(vec![(__this.vote_ok).into_item(), (__this.vote_ng).into_item()]);
         __this
@@ -4371,16 +4373,16 @@ impl OdaiShiritori {
             let mut restored: bool = false;
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_7: Option<()> = None;
-                let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_6 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_8: Option<()> = None;
+                let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_7 = __xlate_catch_future((async || -> Option<()> {
                     restored = (self._restore_session(channel_id, entry)).await;
                     None
                 })()).await;
-                match __try_res_6 {
+                match __try_res_7 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_7 = __r;
+                            __try_ret_8 = __r;
                         } else {
                         }
                     }
@@ -4388,27 +4390,27 @@ impl OdaiShiritori {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().exception(&format!("channel {}: お題しりとりの復旧に失敗しました", channel_id));
                                     restored = false;
                                     None
                                 }));
-                                match __h_res_9 {
-                                    Ok(__hr) => { __try_ret_7 = __hr; }
-                                    Err(__hp) => { __try_pend_8 = Some(__hp); }
+                                match __h_res_10 {
+                                    Ok(__hr) => { __try_ret_8 = __hr; }
+                                    Err(__hp) => { __try_pend_9 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_8 = Some(__payload);
+                                __try_pend_9 = Some(__payload);
                             }
                         } else {
-                            __try_pend_8 = Some(__payload);
+                            __try_pend_9 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_8 {
+                if let Some(__p) = __try_pend_9 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_7 {
+                if let Some(__v) = __try_ret_8 {
                     return;
                 }
             }

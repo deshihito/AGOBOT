@@ -8401,7 +8401,7 @@ impl AutoThreadTest {
         let mut guild = FakeGuild::new();
         let mut gate = todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported");
         async fn slow(kwargs: HashMap<String, Value>) {
-            (gate.wait()).await;
+            match gate {};
         }
         let mut first = FakeMessage::new(serde_json::to_value(&(guild)).unwrap(), serde_json::Value::Null, serde_json::Value::Null, "質問です".to_string(), 1);
         first.create_thread = __XlateMock::new("AsyncMock");

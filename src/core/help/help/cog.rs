@@ -3725,9 +3725,9 @@ pub fn command_choices(catalog: &Value, current: String) -> Vec<__XlateChoice> {
         let mut rank: i64 = 0i64;
         if !(!(query).is_empty()) {
             rank = 0;
-        } else if (key.to_lowercase().starts_with(&query) || name.startswith(bare)) {
+        } else if (key.to_lowercase().starts_with(&query) || match name {}) {
             rank = 0;
-        } else if name.contains(&bare) {
+        } else if match name {} {
             rank = 1;
         } else if todo!("UNIMPLEMENTED: method `lower` has no rule") {
             rank = 2;

@@ -7789,7 +7789,7 @@ impl QuickCommandFlowTest {
     pub fn make_cog(&mut self, cogs: HashMap<String, Value>) -> crate::core::general::quick::cog::QuickCog {
         crate::core::general::quick::cog::QuickCog::new(todo!("UNIMPLEMENTED: keyword arguments are not supported"))
     }
-    pub async fn run_quick<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub async fn run_quick<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: return type of `run_quick` cannot be determined uniquely from its return statements (tests/test_quick_palette.py:134:4)")
     }
     pub async fn test_unknown_action_replies_error(&mut self) {

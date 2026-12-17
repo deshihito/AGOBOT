@@ -1866,7 +1866,9 @@ impl InteractionCooldown {
 
 pub fn count_buttons(view: GamePanelView) -> i64 {
     let mut total = 0;
-    for item in todo!("UNIMPLEMENTED: discord UI method walk_children has no rule") {
+    {
+        let __never_0 = todo!("UNIMPLEMENTED: discord UI method walk_children has no rule");
+        let mut item = match __never_0 {};
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             total += 1;
         }
@@ -1891,7 +1893,7 @@ impl GamePanelView {
     pub fn new(title: String, body: String, timeout: Option<f64>, notice: Option<String>) -> Self {
         let __base: __XlateView = __XlateView::new_layout(Some(180.0f64));
         let mut __this = Self { __base, _title: String::new(), _body: String::new(), _notice: None, _rows: Vec::new(), _extra: Vec::new(), _cooldown: InteractionCooldown::__xlate_placeholder() };
-        __this.__base = { let __ui_0 = timeout.clone(); __XlateView::new_layout(__ui_0) };
+        __this.__base = { let __ui_1 = timeout.clone(); __XlateView::new_layout(__ui_1) };
         __this._title = title.clone();
         __this._body = body.clone();
         __this._notice = notice.clone();

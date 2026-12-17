@@ -3242,10 +3242,10 @@ pub fn _author_icon(message: &Value) -> Option<String> {
 
 pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateEmbed {
     let mut content = todo!("UNIMPLEMENTED: method `strip` has no rule");
-    if !(content) {
-        content = "*本文なし（添付ファイルのみ）*";
+    if match content {} {
+        let _ = "*本文なし（添付ファイルのみ）*";
     }
-    let mut embed = __XlateEmbed::new(None, Some(format!("{}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))), None, Some(16777215), None);
+    let mut embed = __XlateEmbed::new(None, Some(format!("{}", match content {})), None, Some(16777215), None);
     let mut author = message.get("author").cloned().unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut name = { let __v = (author.get("display_name").cloned().unwrap_or(serde_json::to_value(&(())).unwrap())).clone(); if __truthy(&(__v)) { __v } else { author.get("name").cloned().unwrap_or(serde_json::to_value(&("メンバー")).unwrap()) } };
     let mut icon = _author_icon(message);
@@ -3318,7 +3318,7 @@ impl StarboardSelfButton {
 pub async fn _delete_board(guild: &Value, entry: &Value) {
     let mut channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
     let mut board_id = (__get(&entry, "board_id")).clone();
-    if (channel.is_none() || !(__truthy(&(board_id)))) {
+    if (match channel {} || !(__truthy(&(board_id)))) {
         return;
     }
     {
@@ -3326,8 +3326,8 @@ pub async fn _delete_board(guild: &Value, entry: &Value) {
         let mut __try_ret_12: Option<()> = None;
         let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_11 = __xlate_catch_future((async || -> Option<()> {
-            let mut message = (channel.fetch_message(__xlate_val_to_i64(&board_id))).await;
-            (message.delete()).await;
+            let mut message = match channel {};
+            match message {};
             None
         })()).await;
         match __try_res_11 {
@@ -3412,7 +3412,7 @@ pub async fn _handle_locked(guild: &Value, payload: &Value, current: &Value, sou
         return;
     }
     let mut board_channel = todo!("UNIMPLEMENTED: method `get_channel` has no rule");
-    if board_channel.is_none() {
+    if match board_channel {} {
         return;
     }
     let mut embed = build_board_embed(message, count, __str_of(&((current).get("emoji").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji"))).clone())));

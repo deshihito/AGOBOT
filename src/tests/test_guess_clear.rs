@@ -5704,72 +5704,86 @@ impl GuessTest {
     pub fn set_balance(&mut self, balance: i64) {
         self.db.table("users".to_string()).insert(serde_json::Value::Object(vec![(("user_id").to_string(), serde_json::to_value(&(format!("{}", USER_ID))).unwrap()), (("balance").to_string(), serde_json::to_value(&(balance)).unwrap())].into_iter().collect())).execute();
     }
-    pub fn balance(&mut self) {
+    pub fn balance(&self) -> ! {
         todo!("UNIMPLEMENTED: return type of `balance` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:72:4)")
     }
     pub fn history(&mut self) -> Vec<Value> {
         self.db.tables.get("transaction_history").cloned().unwrap_or({ let __src: Vec<String> = (vec![]); __src.into_iter().map(|__x| serde_json::to_value(&(__x)).unwrap()).collect::<Vec<Value>>() })
     }
-    pub fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn play<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: return type of `play` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:78:4)")
     }
     pub fn test_zero_balance_cannot_bet_even_if_it_would_win(&mut self) {
         self.set_balance(0);
-        let (mut sent, mut played) = self.play(1000000, 1, 1);
+        let __never_0 = self.play(1000000, 1, 1);
+        let mut sent = match __never_0 {};
+        let mut played = match __never_0 {};
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_eq(__XlatePyVal::List((self.history()).iter().map(|__pyv_1| __xlate_py_from_json((__pyv_1))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::List((self.history()).iter().map(|__pyv_3| __xlate_py_from_json((__pyv_3))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub fn test_new_user_without_row_cannot_bet(&mut self) {
-        let (mut sent, mut played) = self.play(10, 1, 1);
+        let __never_4 = self.play(10, 1, 1);
+        let mut sent = match __never_4 {};
+        let mut played = match __never_4 {};
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_loss_deducts_one_and_a_half_times(&mut self) {
         self.set_balance(100);
-        let (mut sent, mut played) = self.play(10, 1, 2);
+        let __never_5 = self.play(10, 1, 2);
+        let mut sent = match __never_5 {};
+        let mut played = match __never_5 {};
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("-15").to_string()), __XlatePyVal::Str((sent_text(sent[((0) as i64) as usize])).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.history()).iter().map(|__pyv_5| __xlate_py_from_json((__pyv_5))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("reason").to_string())), __XlatePyVal::Str(("guess_loss").to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.history()).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("amount").to_string())), __XlatePyVal::Int(((15)) as i128), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("-15").to_string()), __XlatePyVal::Str((sent_text(match sent {})).to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.history()).iter().map(|__pyv_9| __xlate_py_from_json((__pyv_9))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("reason").to_string())), __XlatePyVal::Str(("guess_loss").to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.history()).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("amount").to_string())), __XlatePyVal::Int(((15)) as i128), self.__base.long_message, None);
     }
     pub fn test_win_adds_two_point_eight_times(&mut self) {
         self.set_balance(100);
-        let (mut sent, mut played) = self.play(10, 3, 3);
+        let __never_14 = self.play(10, 3, 3);
+        let mut sent = match __never_14 {};
+        let mut played = match __never_14 {};
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("+28").to_string()), __XlatePyVal::Str((sent_text(sent[((0) as i64) as usize])).to_string()), self.__base.long_message, None);
-        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.history()).iter().map(|__pyv_13| __xlate_py_from_json((__pyv_13))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("reason").to_string())), __XlatePyVal::Str(("guess_win").to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("+28").to_string()), __XlatePyVal::Str((sent_text(match sent {})).to_string()), self.__base.long_message, None);
+        __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((self.history()).iter().map(|__pyv_18| __xlate_py_from_json((__pyv_18))).collect()), __xlate_py_unary("-", __XlatePyVal::Int(((1)) as i128))), __XlatePyVal::Str(("reason").to_string())), __XlatePyVal::Str(("guess_win").to_string()), self.__base.long_message, None);
     }
     pub fn test_bet_above_balance_is_rejected(&mut self) {
         self.set_balance(50);
-        let (mut sent, mut played) = self.play(51, 1, 1);
+        let __never_19 = self.play(51, 1, 1);
+        let mut sent = match __never_19 {};
+        let mut played = match __never_19 {};
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_bet_whose_loss_exceeds_balance_is_rejected(&mut self) {
         self.set_balance(100);
-        let (mut sent, mut played) = self.play(68, 1, 1);
+        let __never_20 = self.play(68, 1, 1);
+        let mut sent = match __never_20 {};
+        let mut played = match __never_20 {};
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let (mut sent, mut played) = self.play(67, 1, 2);
+        let __never_21 = self.play(67, 1, 2);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_non_positive_bet_is_rejected(&mut self) {
         self.set_balance(100);
         for bet in { let __t = ((0, -5)); vec![__t.0.clone(), __t.1.clone()].into_iter() } {
-            let __ut_label_15 = vec![format!("bet={}", __xlate_py_repr(&__XlatePyVal::Int(((bet)) as i128)))].join(", ");
-            let __ut_res_14 = __xlate_catch(|| {
-                let (mut sent, mut played) = self.play(bet, 1, 1);
+            let __ut_label_23 = vec![format!("bet={}", __xlate_py_repr(&__XlatePyVal::Int(((bet)) as i128)))].join(", ");
+            let __ut_res_22 = __xlate_catch(|| {
+                let __never_24 = self.play(bet, 1, 1);
+                let mut sent = match __never_24 {};
+                let mut played = match __never_24 {};
                 todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
             });
-            if let Err((__kind, __msg)) = __ut_res_14 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_15, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
+            if let Err((__kind, __msg)) = __ut_res_22 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_23, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
@@ -5778,14 +5792,18 @@ impl GuessTest {
         let mut original = self.cog._apply_delta;
         // UNIMPLEMENTED: function `spend_first` has unannotated parameter(s): user_id, delta, won (tests/test_guess_clear.py:145:8)
         self.cog._apply_delta = spend_first;
-        let (mut sent, mut played) = self.play(60, 1, 2);
+        let __never_25 = self.play(60, 1, 2);
+        let mut sent = match __never_25 {};
+        let mut played = match __never_25 {};
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(__XlatePyVal::Str(("-5").to_string()), __XlatePyVal::Str((sent_text(sent[((0) as i64) as usize])).to_string()), self.__base.long_message, None);
+        __xlate_assert_in(__XlatePyVal::Str(("-5").to_string()), __XlatePyVal::Str((sent_text(match sent {})).to_string()), self.__base.long_message, None);
     }
     pub fn test_update_failure_is_reported_not_silent(&mut self) {
         self.set_balance(100);
         self.cog._apply_delta = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_return_py(__XlatePyVal::Null); __mock };
-        let (mut sent, mut played) = self.play(10, 1, 2);
+        let __never_26 = self.play(10, 1, 2);
+        let mut sent = match __never_26 {};
+        let mut played = match __never_26 {};
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -5862,13 +5880,13 @@ impl ClearTest {
     }
     pub fn test_amount_is_capped(&mut self) {
         for amount in { let __t = ((0, -1, MAX_CLEAR + 1, 10000)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter() } {
-            let __ut_label_17 = vec![format!("amount={}", __xlate_py_repr(&__XlatePyVal::Int(((amount)) as i128)))].join(", ");
-            let __ut_res_16 = __xlate_catch(|| {
+            let __ut_label_28 = vec![format!("amount={}", __xlate_py_repr(&__XlatePyVal::Int(((amount)) as i128)))].join(", ");
+            let __ut_res_27 = __xlate_catch(|| {
                 let mut interaction = self.invoke(amount, __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]), { None }, { None });
                 todo!("UNIMPLEMENTED: method `assert_not_awaited` has no rule");
                 __xlate_assert_in(__XlatePyVal::Str((format!("1〜{}", MAX_CLEAR)).to_string()), __xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("_sent"))), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Str(("content").to_string())), self.__base.long_message, None);
             });
-            if let Err((__kind, __msg)) = __ut_res_16 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_17, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
+            if let Err((__kind, __msg)) = __ut_res_27 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_28, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
         let mut interaction = self.invoke(MAX_CLEAR, __XlatePermissions::new(0i64).with_flags(vec![("manage_messages", true)]), { None }, { None });
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(interaction.get_attr("channel").get("purge").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("limit").to_string())), __XlatePyVal::Int(((MAX_CLEAR)) as i128), self.__base.long_message, None);

@@ -950,11 +950,11 @@ pub fn select_autoplay_candidate(mut histories: Option<HashMap<i64, Vec<Value>>>
             let mut order = user_ids;
         }
         for user_id in order {
-            let mut eligible = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().filter(|track| (!exclude.contains(&track.get("key")) && track.get("input"))).map(|track| track).collect::<Vec<_>>();
-            if !(eligible) {
+            let mut eligible = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+            if match eligible {} {
                 continue;
             }
-            let mut picked = _weighted_pick(eligible, rng.clone().unwrap());
+            let mut picked = _weighted_pick(match eligible {}, rng.clone().unwrap());
             if picked.is_some() {
                 return Some((_as_candidate(&(picked.clone().unwrap()), user_id), "history".to_string()));
             }

@@ -4730,10 +4730,10 @@ impl FakeBot {
         __this.fetch_calls = Vec::<serde_json::Value>::new();
         __this
     }
-    pub fn get_user<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_user<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_user` has unannotated parameter `uid`")
     }
-    pub async fn fetch_user<__T0>(&mut self, __arg0: __T0) {
+    pub async fn fetch_user<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `fetch_user` has unannotated parameter `uid`")
     }
 }

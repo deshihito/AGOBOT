@@ -3046,10 +3046,10 @@ impl _MessageResponse {
     pub async fn defer(&mut self, kwargs: HashMap<String, Value>) {
         self.done = true;
     }
-    pub async fn send_message<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send_message<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send_message` has unannotated parameter `content`")
     }
-    pub async fn send_modal<__T0>(&mut self, __arg0: __T0) {
+    pub async fn send_modal<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `send_modal` has unannotated parameter `modal`")
     }
 }
@@ -3065,7 +3065,7 @@ impl _MessageFollowup {
         __this.source = Some(source);
         __this
     }
-    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub async fn send<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
     }
 }

@@ -7011,7 +7011,7 @@ impl FakeVoiceChannel {
         __this.edit = __XlateMock::new("AsyncMock");
         __this
     }
-    pub fn permissions_for<__T0>(&mut self, __arg0: __T0) {
+    pub fn permissions_for<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `permissions_for` has unannotated parameter `member`")
     }
 }
@@ -7045,7 +7045,7 @@ impl FakeGuild {
         __this.channels = Some(serde_json::to_value(&(({ let __v = &((__this.voice_channels).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|channel| (channel.get("id").cloned().unwrap_or(serde_json::Value::Null), channel)).collect::<std::collections::HashMap<_, _>>()))).unwrap());
         __this
     }
-    pub fn get_channel<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_channel<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_channel` has unannotated parameter `channel_id`")
     }
 }

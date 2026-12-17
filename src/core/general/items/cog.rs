@@ -4679,10 +4679,10 @@ impl ItemsCog {
                 let mut total = __xlate_val_to_i64(&(definition).get("price").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "price"))).clone()) * count;
                 let mut wallet = self._wallet();
                 let mut debit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
+                if match debit {} {
                     return Some(item_action_failed(&(serde_json::Value::String(("コインが不足しています。").to_string()))));
                 }
-                if debit.is_none() {
+                if match debit {} {
                     return Some(item_action_failed(&(serde_json::to_value(&(COIN_UPDATE_FAILED_RETRY)).unwrap())));
                 }
                 let mut held: i64 = 0i64;
@@ -4708,7 +4708,7 @@ impl ItemsCog {
                                     let __h_res_38 = __xlate_catch_future((async || -> Option<String> {
                                         let exc: String = __exc.msg.clone();
                                         let mut refund = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                                        if (refund.is_none() || refund == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
+                                        if (match refund {} || match refund {}) {
                                             __data_logger().critical(&format!("items: 購入失敗時の返金に失敗しました。手動で戻してください: user={} item={} count={} amount={}", uid, item_id, count, total));
                                             return Some(item_action_failed(&(serde_json::Value::String(("購入に失敗し、コインの返金もできませんでした。お手数ですが運営へ連絡してください（記録は残してあります）。").to_string()))));
                                         }
@@ -4808,7 +4808,7 @@ impl ItemsCog {
                 (self.store).as_ref().expect("NoneType has no attribute").remove(uid, item_id, count, { None });
                 (self.store).as_ref().expect("NoneType has no attribute").flush();
                 let mut credit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
-                if (credit.is_none() || credit == crate::core::general::wallet::cog::__data_INSUFFICIENT()) {
+                if (match credit {} || match credit {}) {
                     (self.store).as_ref().expect("NoneType has no attribute").add(uid, item_id, count, { None }, { None });
                     return Some(item_action_failed(&(serde_json::Value::String(("コインの更新に失敗したため、売却を取り消しました。").to_string()))));
                 }

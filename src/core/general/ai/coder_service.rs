@@ -745,9 +745,9 @@ pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (stderr_bytes, stdout_bytes) escape into enclosing scope (core/general/ai/coder_service.py:108:4)
     let mut stdout = stdout_bytes.decode("utf-8");
     let (mut status, mut final_text) = _extract_result(stdout);
-    if (process.returncode != 0 || status.as_str() != "completed") {
-        let mut detail = (stderr_bytes.decode("utf-8").strip() || !(final_text).is_empty() || !(format!("exit code {}", process.returncode)).is_empty());
-        __data_logger().warning(&format!("AGO Coder harness failed: status={} returncode={} detail={}", { let __v = (status).clone(); if !(__v).is_empty() { __v } else { "-".to_string() } }, process.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+    if (match process {} || status.as_str() != "completed") {
+        let mut detail = (stderr_bytes.decode("utf-8").strip() || !(final_text).is_empty() || !(format!("exit code {}", match process {})).is_empty());
+        __data_logger().warning(&format!("AGO Coder harness failed: status={} returncode={} detail={}", { let __v = (status).clone(); if !(__v).is_empty() { __v } else { "-".to_string() } }, match process {}, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
         __xlate_raise("RuntimeError", format!("{}", "AGO CODE harness did not complete"));
     }
     if !(!(final_text).is_empty()) {

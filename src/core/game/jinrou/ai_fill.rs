@@ -2476,9 +2476,9 @@ pub fn __global__semaphore_loop() -> &'static std::sync::Mutex<()> {
 
 pub fn _global_semaphore() -> Semaphore {
     let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");
-    if (__global__semaphore().lock().unwrap().clone().is_none() || __global__semaphore_loop().lock().unwrap().clone() != r#loop) {
+    if (__global__semaphore().lock().unwrap().clone().is_none() || match r#loop {}) {
         *__global__semaphore().lock().unwrap() = Some(todo!("UNIMPLEMENTED: `asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"));
-        *__global__semaphore_loop().lock().unwrap() = r#loop;
+        *__global__semaphore_loop().lock().unwrap() = match r#loop {};
     }
     (__global__semaphore().lock().unwrap().clone()).clone().unwrap()
 }

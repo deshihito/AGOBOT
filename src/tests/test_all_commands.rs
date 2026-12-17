@@ -7707,47 +7707,47 @@ impl FakeQuery {
         self.action = if self.action.as_str() == "select" { "select".to_string() } else { self.action };
         self.clone()
     }
-    pub fn insert<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn insert<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `insert` has unannotated parameter `payload`")
     }
-    pub fn upsert<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn upsert<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `upsert` has unannotated parameter `payload`")
     }
-    pub fn update<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn update<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `update` has unannotated parameter `payload`")
     }
     pub fn delete(&mut self, kwargs: HashMap<String, Value>) -> FakeQuery {
         self.action = "delete".to_string();
         self.clone()
     }
-    pub fn _add<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn _add<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_add` has unannotated parameter `column`")
     }
-    pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn eq<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `c`")
     }
-    pub fn neq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn neq<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `neq` has unannotated parameter `c`")
     }
-    pub fn gt<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn gt<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `gt` has unannotated parameter `c`")
     }
-    pub fn gte<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn gte<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `gte` has unannotated parameter `c`")
     }
-    pub fn lt<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn lt<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `lt` has unannotated parameter `c`")
     }
-    pub fn lte<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn lte<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `lte` has unannotated parameter `c`")
     }
-    pub fn in_<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn in_<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `in_` has unannotated parameter `c`")
     }
-    pub fn is_<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn is_<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `is_` has unannotated parameter `c`")
     }
-    pub fn like<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn like<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `like` has unannotated parameter `c`")
     }
     // UNIMPLEMENTED: class variable `ilike` has no determinable type (tests/test_all_commands.py:137:4)
@@ -7755,13 +7755,13 @@ impl FakeQuery {
         self.negate = true;
         self.clone()
     }
-    pub fn order<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn order<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `order` has unannotated parameter `column`")
     }
-    pub fn limit<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn limit<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `limit` has unannotated parameter `n`")
     }
-    pub fn range<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+    pub fn range<__T0, __T1, __T2>(&self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> ! {
         todo!("UNIMPLEMENTED: method `range` has unannotated parameter `start`")
     }
     pub fn single(&mut self) -> FakeQuery {
@@ -8132,21 +8132,23 @@ impl AllCommandsTest {
     }
     pub fn tearDownClass() {
         if ((AllCommandsTest::__classvar_loop().lock().unwrap().clone()).as_ref().is_some_and(|__x| __truthy(__x)) && todo!("UNIMPLEMENTED: method `is_closed` has no rule")) {
-            for task in todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported") {
-                task.cancel();
+            {
+                let __never_20 = todo!("UNIMPLEMENTED: `asyncio.all_tasks()` requires an async runtime (tokio/async-std) and is unsupported");
+                let mut task = match __never_20 {};
+                match task {};
             }
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_21: Option<()> = None;
-                let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut __try_ret_22: Option<()> = None;
+                let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     todo!("UNIMPLEMENTED: method `run_until_complete` has no rule");
                     None
                 }));
-                match __try_res_20 {
+                match __try_res_21 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_21 = __r;
+                            __try_ret_22 = __r;
                         } else {
                         }
                     }
@@ -8154,25 +8156,25 @@ impl AllCommandsTest {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "Exception") {
-                                let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     None
                                 }));
-                                match __h_res_23 {
-                                    Ok(__hr) => { __try_ret_21 = __hr; }
-                                    Err(__hp) => { __try_pend_22 = Some(__hp); }
+                                match __h_res_24 {
+                                    Ok(__hr) => { __try_ret_22 = __hr; }
+                                    Err(__hp) => { __try_pend_23 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_22 = Some(__payload);
+                                __try_pend_23 = Some(__payload);
                             }
                         } else {
-                            __try_pend_22 = Some(__payload);
+                            __try_pend_23 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_22 {
+                if let Some(__p) = __try_pend_23 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_21 {
+                if let Some(__v) = __try_ret_22 {
                     return;
                 }
             }
@@ -8181,16 +8183,16 @@ impl AllCommandsTest {
         for item in { let mut __v = AllCommandsTest.patches.clone(); __v.reverse(); __v }.iter().cloned() {
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_25: Option<()> = None;
-                let mut __try_pend_26: Option<Box<dyn std::any::Any + Send>> = None;
-                let __try_res_24 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut __try_ret_26: Option<()> = None;
+                let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_25 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     todo!("UNIMPLEMENTED: method `stop` has no rule");
                     None
                 }));
-                match __try_res_24 {
+                match __try_res_25 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_25 = __r;
+                            __try_ret_26 = __r;
                         } else {
                         }
                     }
@@ -8198,25 +8200,25 @@ impl AllCommandsTest {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "RuntimeError") {
-                                let __h_res_27 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_28 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     None
                                 }));
-                                match __h_res_27 {
-                                    Ok(__hr) => { __try_ret_25 = __hr; }
-                                    Err(__hp) => { __try_pend_26 = Some(__hp); }
+                                match __h_res_28 {
+                                    Ok(__hr) => { __try_ret_26 = __hr; }
+                                    Err(__hp) => { __try_pend_27 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_26 = Some(__payload);
+                                __try_pend_27 = Some(__payload);
                             }
                         } else {
-                            __try_pend_26 = Some(__payload);
+                            __try_pend_27 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_26 {
+                if let Some(__p) = __try_pend_27 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_25 {
+                if let Some(__v) = __try_ret_26 {
                     return;
                 }
             }
@@ -8238,17 +8240,17 @@ impl AllCommandsTest {
             let mut module = __xlate_slice_str(&name, None, Some(-3 as i64), None);
             {
                 __xlate_install_exc_hook();
-                let mut __try_ret_30: Option<()> = None;
-                let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
-                let mut __try_jump_28: u8 = 0;
-                let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
+                let mut __try_ret_31: Option<()> = None;
+                let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
+                let mut __try_jump_29: u8 = 0;
+                let __try_res_30 = __xlate_catch_future((async || -> Option<()> {
                     todo!("UNIMPLEMENTED: discord transport method .load_extension() is unsupported");
                     None
                 })()).await;
-                match __try_res_29 {
+                match __try_res_30 {
                     Ok(__r) => {
                         if __r.is_some() {
-                            __try_ret_30 = __r;
+                            __try_ret_31 = __r;
                         } else {
                         }
                     }
@@ -8256,39 +8258,39 @@ impl AllCommandsTest {
                         if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "commands.ExtensionFailed") {
-                                let __h_res_32 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                let __h_res_33 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     let error: String = __exc.msg.clone();
                                     let mut optional = OPTIONAL_COGS.iter().find(|(__k, _)| *__k == module).map(|(_, __v)| *__v);
                                     if (!(optional).is_empty() && todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && format!("{}", error.original).contains(optional)) {
                                         AllCommandsTest::__classvar_skipped().lock().unwrap().clone()[module] = serde_json::to_value(&(optional)).unwrap();
-                                        { __try_jump_28 = 2; return None; }
+                                        { __try_jump_29 = 2; return None; }
                                     }
                                     __xlate_raise(&__exc.kind, __exc.msg.clone());
                                     None
                                 }));
-                                match __h_res_32 {
-                                    Ok(__hr) => { __try_ret_30 = __hr; }
-                                    Err(__hp) => { __try_pend_31 = Some(__hp); }
+                                match __h_res_33 {
+                                    Ok(__hr) => { __try_ret_31 = __hr; }
+                                    Err(__hp) => { __try_pend_32 = Some(__hp); }
                                 }
                             } else {
-                                __try_pend_31 = Some(__payload);
+                                __try_pend_32 = Some(__payload);
                             }
                         } else {
-                            __try_pend_31 = Some(__payload);
+                            __try_pend_32 = Some(__payload);
                         }
                     }
                 }
-                if let Some(__p) = __try_pend_31 {
+                if let Some(__p) = __try_pend_32 {
                     std::panic::resume_unwind(__p);
                 }
-                if let Some(__v) = __try_ret_30 {
+                if let Some(__v) = __try_ret_31 {
                     return;
                 }
-                if __try_jump_28 == 1 { break; } else if __try_jump_28 == 2 { continue; }
+                if __try_jump_29 == 1 { break; } else if __try_jump_29 == 2 { continue; }
             }
         }
-        *AllCommandsTest::__classvar_slash().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported").into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| (c.qualified_name, c)).collect::<std::collections::HashMap<_, _>>()); serde_json::Value::Null });
-        *AllCommandsTest::__classvar_prefix().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported").into_iter().filter(|c| !__data_BUILTIN_PREFIX().contains(&c.qualified_name)).map(|c| (c.qualified_name, c)).collect::<std::collections::HashMap<_, _>>()); serde_json::Value::Null });
+        *AllCommandsTest::__classvar_slash().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported")); serde_json::Value::Null });
+        *AllCommandsTest::__classvar_prefix().lock().unwrap() = Some({ let _ = (todo!("UNIMPLEMENTED: discord transport method .walk_commands() is unsupported")); serde_json::Value::Null });
         for (name, command) in { let mut __v = (AllCommandsTest::__classvar_slash().lock().unwrap().clone()).as_ref().expect("NoneType has no attribute 'items'").as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.0.cmp(&__b.0); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_all_commands.py:484:12)
         }
@@ -8296,16 +8298,16 @@ impl AllCommandsTest {
             // UNIMPLEMENTED: assignment target is unsupported (tests/test_all_commands.py:486:12)
         }
     }
-    pub fn _resolve<__T0>(__arg0: __T0) {
+    pub fn _resolve<__T0>(__arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `_resolve` has unannotated parameter `objects`")
     }
-    pub async fn _run<__T0, __T1>(__arg0: __T0, __arg1: __T1) {
+    pub async fn _run<__T0, __T1>(__arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_run` has unannotated parameter `coro`")
     }
-    pub async fn _invoke_slash<__T0, __T1>(__arg0: __T0, __arg1: __T1) {
+    pub async fn _invoke_slash<__T0, __T1>(__arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_invoke_slash` has unannotated parameter `name`")
     }
-    pub async fn _invoke_prefix<__T0, __T1>(__arg0: __T0, __arg1: __T1) {
+    pub async fn _invoke_prefix<__T0, __T1>(__arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `_invoke_prefix` has unannotated parameter `name`")
     }
     pub fn runs(&mut self) {
@@ -8318,11 +8320,11 @@ impl AllCommandsTest {
     }
     pub fn test_every_command_has_arguments(&mut self) {
         let mut known_slash = __data_SLASH_ARGUMENTS().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if __xlate_value_compare("is-not", &v, &{ let _ = (()); serde_json::Value::Null }) { Some(k) } else { None } }).collect::<std::collections::HashSet<_>>();
-        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_slash().lock().unwrap().clone()) { Some(__pyv_39) => __xlate_py_from_json((__pyv_39)), None => __XlatePyVal::Null }), __XlatePyVal::Set((known_slash).iter().map(|__pyv_41| __XlatePyVal::Str((__pyv_41).to_string())).collect()))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "SLASH_ARGUMENTS に追加してください")));
-        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_46) => __xlate_py_from_json((__pyv_46)), None => __XlatePyVal::Null }), __xlate_py_set_of(__xlate_py_from_json(&(__data_PREFIX_ARGUMENTS()))))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "PREFIX_ARGUMENTS に追加してください")));
+        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_slash().lock().unwrap().clone()) { Some(__pyv_40) => __xlate_py_from_json((__pyv_40)), None => __XlatePyVal::Null }), __XlatePyVal::Set((known_slash).iter().map(|__pyv_42| __XlatePyVal::Str((__pyv_42).to_string())).collect()))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "SLASH_ARGUMENTS に追加してください")));
+        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_47) => __xlate_py_from_json((__pyv_47)), None => __XlatePyVal::Null }), __xlate_py_set_of(__xlate_py_from_json(&(__data_PREFIX_ARGUMENTS()))))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "PREFIX_ARGUMENTS に追加してください")));
         let mut loaded_or_optional = ({ let __v = &((AllCommandsTest::__classvar_slash().lock().unwrap().clone()).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>()).union(&(__data_SLASH_ARGUMENTS().as_object().unwrap().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<(String, serde_json::Value)>>().iter().filter_map(|__comp_item| { let (k, v) = __comp_item.clone(); if __xlate_value_compare("is", &v, &{ let _ = (()); serde_json::Value::Null }) { Some(k) } else { None } }).collect::<std::collections::HashSet<_>>())).cloned().collect::<std::collections::HashSet<_>>();
-        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::Set(({ let __v = &(__data_SLASH_ARGUMENTS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() - loaded_or_optional).iter().map(|__pyv_49| __xlate_py_from_json((__pyv_49))).collect())), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないスラッシュコマンドが残っています")));
-        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(__xlate_py_from_json(&(__data_PREFIX_ARGUMENTS()))), __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_54) => __xlate_py_from_json((__pyv_54)), None => __XlatePyVal::Null }))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないプレフィックスコマンドが残っています")));
+        __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::Set(({ let __v = &(__data_SLASH_ARGUMENTS()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<std::collections::HashSet<_>>() - loaded_or_optional).iter().map(|__pyv_50| __xlate_py_from_json((__pyv_50))).collect())), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないスラッシュコマンドが残っています")));
+        __xlate_assert_eq(__xlate_py_sorted_of(__xlate_py_binop("-", __xlate_py_set_of(__xlate_py_from_json(&(__data_PREFIX_ARGUMENTS()))), __xlate_py_set_of(match &(AllCommandsTest::__classvar_prefix().lock().unwrap().clone()) { Some(__pyv_55) => __xlate_py_from_json((__pyv_55)), None => __XlatePyVal::Null }))), __XlatePyVal::List(vec![]), self.__base.long_message, Some(format!("{}", "存在しないプレフィックスコマンドが残っています")));
     }
     pub fn test_commands_do_not_raise(&mut self) {
         for (label, name, result) in self.runs() {
@@ -8343,12 +8345,12 @@ impl AllCommandsTest {
     pub fn test_known_issues_are_still_present(&mut self) {
         let mut results = self.runs().into_iter().filter_map(|__comp_item| { let (label, _, result) = __comp_item.clone(); Some((label, result)) }).collect::<std::collections::HashMap<_, _>>();
         for (label, reason) in { let mut __v = __data_KNOWN_ISSUES().iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>().clone(); let __rev = false; __v.sort_by(|__a, __b| { let __o = __a.cmp(__b); if __rev { __o.reverse() } else { __o } }); __v }.iter().cloned() {
-            let __ut_label_58 = vec![format!("command={}", __xlate_py_repr(&__XlatePyVal::Str((label).to_string()))), format!("reason={}", __xlate_py_repr(&__XlatePyVal::Str((reason).to_string())))].join(", ");
-            let __ut_res_57 = __xlate_catch(|| {
+            let __ut_label_59 = vec![format!("command={}", __xlate_py_repr(&__XlatePyVal::Str((label).to_string()))), format!("reason={}", __xlate_py_repr(&__XlatePyVal::Str((reason).to_string())))].join(", ");
+            let __ut_res_58 = __xlate_catch(|| {
                 let mut result = results[label];
                 todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             });
-            if let Err((__kind, __msg)) = __ut_res_57 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_58, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
+            if let Err((__kind, __msg)) = __ut_res_58 { if __kind == "AssertionError" { self.__base.sub_failures.push((__ut_label_59, __kind, __msg)); } else { __xlate_raise(&__kind, __msg); } }
         }
     }
     pub fn test_nothing_is_written_into_the_repository(&mut self) {

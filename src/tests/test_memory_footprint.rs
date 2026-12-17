@@ -6963,7 +6963,7 @@ impl BotClientKwargsTest {
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                let mut state = bot._connection;
+                let mut state = match bot {};
                 todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -6982,7 +6982,7 @@ impl BotClientKwargsTest {
                     __try_pend_2 = Some(__payload);
                 }
             }
-            todo!("UNIMPLEMENTED: discord transport method .close() is unsupported");
+            match bot {};
             if let Some(__p) = __try_pend_2 {
                 std::panic::resume_unwind(__p);
             }
@@ -7024,13 +7024,13 @@ impl _FakeGuild {
         __this._by_id = Some(serde_json::to_value(&(({ let __v = &((__this.members).as_ref().expect("NoneType is not iterable")); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|m| (m.get("id").cloned().unwrap_or(serde_json::Value::Null), m)).collect::<std::collections::HashMap<_, _>>()))).unwrap());
         __this
     }
-    pub async fn fetch_members<__T0>(&mut self, __arg0: __T0) {
+    pub async fn fetch_members<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `fetch_members` has unannotated parameter `limit`")
     }
-    pub fn get_member<__T0>(&mut self, __arg0: __T0) {
+    pub fn get_member<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
     }
-    pub async fn fetch_member<__T0>(&mut self, __arg0: __T0) {
+    pub async fn fetch_member<__T0>(&self, __arg0: __T0) -> ! {
         todo!("UNIMPLEMENTED: method `fetch_member` has unannotated parameter `user_id`")
     }
 }

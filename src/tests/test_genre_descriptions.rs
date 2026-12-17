@@ -5896,7 +5896,7 @@ impl PanelEmbedTest {
         }
         __errs
     }
-    pub fn assert_title_only<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn assert_title_only<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `assert_title_only` has unannotated parameter `panel`")
     }
     pub fn test_general_panel(&mut self) {

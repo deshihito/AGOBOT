@@ -4741,7 +4741,7 @@ impl _FakeCursor {
     pub fn __exit__(&mut self, _args: Vec<Value>) -> bool {
         false
     }
-    pub fn execute<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+    pub fn execute<__T0, __T1>(&self, __arg0: __T0, __arg1: __T1) -> ! {
         todo!("UNIMPLEMENTED: method `execute` has unannotated parameter `statement`")
     }
     pub fn fetchall(&mut self) -> Vec<Value> {
@@ -4848,8 +4848,8 @@ impl FastHtmlEndpointsRemovedTest {
         let mut token = format!("{}{}", format!("{}{}", format!("{}{}", "v1.", ("a").repeat(((40)).max(0) as usize)), "."), ("b").repeat(((43)).max(0) as usize));
         let mut created = todo!("UNIMPLEMENTED: method `post` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-        let mut got = (todo!("UNIMPLEMENTED: method `get` has no rule")).clone();
-        __xlate_assert_eq(__xlate_py_from_json(&(got.get("status_code").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Int(((404)) as i128), self.__base.long_message, None);
+        let mut got = todo!("UNIMPLEMENTED: method `get` has no rule");
+        todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         let mut deleted = todo!("UNIMPLEMENTED: method `request` has no rule");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }

@@ -2721,7 +2721,7 @@ impl ContextResult {
         for link in self.links.iter().cloned() {
             let mut host = urlsplit({ let __v = (link.final_url).clone(); if !(__v).is_empty() { __v } else { link.url } }).netloc;
             let mut label = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-            lines.push(if !((link.error).as_ref().is_some_and(|__x| !__x.is_empty())) { format!("{} {}（{}）", SUCCESS, label, host) } else { format!("⚠️ {}: {}", host, link.error) });
+            lines.push(if !((link.error).as_ref().is_some_and(|__x| !__x.is_empty())) { format!("{} {}（{}）", SUCCESS, match label {}, host) } else { format!("⚠️ {}: {}", host, link.error) });
         }
         if (self.history_count != 0) {
             lines.push(format!("💬 直近{}件の会話", self.history_count));
@@ -3153,7 +3153,7 @@ pub fn _message_text(message: &Value) -> String {
 pub fn _line(message: &Value) -> String {
     let mut stamp = todo!("UNIMPLEMENTED: method `strftime` has no rule");
     let mut name = format!("{}{}", _sanitize(__str_of(&(message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("display_name").cloned().unwrap_or(serde_json::Value::Null)))), if __truthy(&(message.get("author").cloned().unwrap_or(serde_json::Value::Null).get("bot").cloned().unwrap_or(serde_json::Value::Null))) { "(bot)" } else { "" });
-    format!("[{}] {}: {}", stamp, name, _clip(_message_text(message), MAX_MESSAGE_CHARS))
+    format!("[{}] {}: {}", match stamp {}, name, _clip(_message_text(message), MAX_MESSAGE_CHARS))
 }
 
 pub fn _check_history_permission(ctx: &Value) {

@@ -2310,7 +2310,7 @@ impl LoveLetter {
                 (self._run_turn(session)).await;
             }
             let mut winners = (game.round_winners.iter().cloned().map(|pid| (members).get((pid).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", pid))).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null))).collect::<Vec<_>>().join("、");
-            (safe_delete(round_msg)).await;
+            (safe_delete(match round_msg {})).await;
             todo!("UNIMPLEMENTED: method `send` has no rule");
             if game.game_winner.is_none() {
                 game.start_round(false);
