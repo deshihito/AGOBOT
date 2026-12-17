@@ -2739,7 +2739,7 @@ impl KVStore {
         if (!(__truthy(&(self._pending))) || !(self.remote_enabled())) {
             return;
         }
-        if (self._retry_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+        if (self._retry_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
             return;
         }
         self._retry_task = Some(self._spawn({ let _ = (self._retry_loop()); None }));
@@ -2747,7 +2747,7 @@ impl KVStore {
     pub async fn _retry_loop(&self) {
         let mut delay = self.retry_delay;
         while (__truthy(&(self._pending)) && self.remote_enabled()) {
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             delay = f64::min(((delay * 2.0) as f64), ((self.max_retry_delay) as f64));
             for key in { let __v = &(self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().cloned() {
                 if !(self.remote_enabled()) {
@@ -2767,7 +2767,7 @@ impl KVStore {
             return false;
         }
         let mut tasks = { let __v = &(self._pending); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>().iter().map(|key| self._spawn(Some(self._write_key(__str_of(&((*key))))))).collect::<Vec<_>>();
-        let (mut done, mut pending) = (todo!("UNIMPLEMENTED: `asyncio.wait()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let (mut done, mut pending) = todo!("UNIMPLEMENTED: `asyncio.wait()` requires an async runtime (tokio/async-std) and is unsupported");
         if pending {
             return false;
         }
@@ -2779,7 +2779,7 @@ impl KVStore {
             task.cancel();
         }
         if !(tasks).is_empty() {
-            (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         }
     }
     pub fn _read_file(&self) -> Value {
@@ -2942,7 +2942,7 @@ impl KVStore {
         true
     }
     pub async fn _persist_pending_async(&self) {
-        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
     }
     // UNIMPLEMENTED: function `_update_local_async` has unannotated parameter(s): change (core/support/storage.py:409:4)
     // UNIMPLEMENTED: function `_write_local_state` has unannotated parameter(s): change (core/support/storage.py:412:4)
@@ -2961,7 +2961,7 @@ impl KVStore {
         if __truthy(&(self._pending)) {
             self._schedule_retry();
         }
-        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await
+        todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")
     }
     pub async fn load_matching(&self, r#match: &Value) -> Value {
         if self._remote_only {
@@ -2989,7 +2989,7 @@ impl KVStore {
         if __truthy(&(self._pending)) {
             self._schedule_retry();
         }
-        let mut local = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let mut local = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         local.get(key)
     }
     pub async fn set(&self, mut key: String, value: &Value, wait: bool) {
@@ -3047,7 +3047,7 @@ impl KVStore {
         }
         self._bump(key);
         let mut recorded = self._record_pending(key, &(serde_json::Value::Object(vec![(("value").to_string(), (value).clone())].into_iter().collect())));
-        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         if !(self.remote_enabled()) {
             return;
         }
@@ -3114,7 +3114,7 @@ impl KVStore {
         }
         self._bump(key);
         let mut recorded = self._record_pending(key, &(serde_json::Value::Object(vec![(("deleted").to_string(), serde_json::to_value(&(true)).unwrap())].into_iter().collect())));
-        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         if !(self.remote_enabled()) {
             return;
         }
@@ -3133,7 +3133,7 @@ pub async fn flush_all(timeout: f64) -> bool {
     if !(stores) {
         return true;
     }
-    let mut results = (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    let mut results = todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
     results.into_iter().all(|result| result == true)
 }
 

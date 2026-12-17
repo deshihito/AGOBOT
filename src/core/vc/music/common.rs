@@ -2886,7 +2886,7 @@ pub fn decode_full_id(b62_id: String) -> (i64, i64, i64) {
     let mut base = ((BASE62).len() as i64);
     let mut combined = 0;
     for (idx, char) in __xlate_slice_str(&b62_id, None, None, Some(-1 as i64)).chars().map(|__c| __c.to_string()).enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-        combined += BASE62.index(char) * todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)");
+        combined += todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)");
     }
     let mut guild_id = combined >> 128;
     let mut channel_id = combined >> 64 & (1 << 64) - 1;

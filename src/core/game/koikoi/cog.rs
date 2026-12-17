@@ -2834,8 +2834,8 @@ impl Koikoi {
                 } else {
                     text = format!("第{}局: {} が {}点×{}＝{}点を取りました。", r#match.round_no, __str_of(&(members).get(((result).get("winner").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner"))).clone()).as_str().unwrap_or("")).unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", (result).get("winner").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner"))).clone()))).clone().get("mention").cloned().unwrap_or(serde_json::Value::Null)), __str_of(&(result).get("base_points").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "base_points"))).clone()), __str_of(&(result).get("multiplier").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "multiplier"))).clone()), __str_of(&(result).get("gained").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gained"))).clone()));
                 }
-                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
-                (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                todo!("UNIMPLEMENTED: method `send` has no rule");
+                todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
                 r#match.start_round();
                 continue;
             }
@@ -2859,7 +2859,7 @@ impl Koikoi {
         if __xlate_value_compare("==", &(session).get("mode").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode"))).clone(), &serde_json::to_value(&("cpu")).unwrap()) {
             text.push_str("\n（CPU戦はランキングに記録されません）");
         }
-        (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `send` has no rule");
     }
     pub async fn _run_turn(&self, session: &Value) {
         let mut session = session.clone();
@@ -2876,7 +2876,7 @@ impl Koikoi {
                 break;
             }
             if is_cpu_turn {
-                (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
                 self._auto_action(&(session));
                 if !{ let __in_lhs = (r#match.phase).as_str(); let __in_t = (("choose_hand_capture".to_string()).clone(), ("choose_draw_capture".to_string()).clone(), ("decision".to_string()).clone()); __in_t.0.as_str() == __in_lhs || __in_t.1.as_str() == __in_lhs || __in_t.2.as_str() == __in_lhs } {
                     break;
@@ -2895,18 +2895,18 @@ impl Koikoi {
             if __xlate_value_compare("is-not", &old_notice, &{ let _ = (()); serde_json::Value::Null }) {
                 (safe_delete(old_notice)).await;
             }
-            let mut board = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            let mut board = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
             let mut panel_kwargs = serde_json::Value::Object(vec![].into_iter().collect());
             if board.is_some() {
                 panel_kwargs["file"] = serde_json::to_value(&(board)).unwrap();
             }
-            (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+            todo!("UNIMPLEMENTED: keyword arguments are not supported");
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_1: Option<()> = None;
                 let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                    (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
                     None
                 })()).await;
                 match __try_res_0 {
@@ -2921,7 +2921,7 @@ impl Koikoi {
                             let __exc = __exc.clone();
                             if __xlate_exc_matches(&__exc, "asyncio.TimeoutError") {
                                 let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
-                                    session["last_notice"] = serde_json::to_value(&((todo!("UNIMPLEMENTED: method `send` has no rule")).await)).unwrap();
+                                    session["last_notice"] = { let _ = (todo!("UNIMPLEMENTED: method `send` has no rule")); serde_json::Value::Null };
                                     self._auto_action(&(session));
                                     None
                                 })()).await;
@@ -2991,7 +2991,7 @@ impl Koikoi {
             }
         }
         if !(parts).is_empty() {
-            (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `send` has no rule");
         }
     }
 }

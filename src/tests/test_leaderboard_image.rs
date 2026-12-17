@@ -6996,8 +6996,8 @@ impl GameBoardTest {
     }
     pub async fn test_monthly_board_with_rows(&mut self) {
         // project import `core.game.hub.cog` resolved via crate::
-        (todo!("UNIMPLEMENTED: method `record_win` has no rule")).await;
-        (todo!("UNIMPLEMENTED: method `record_win` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `record_win` has no rule");
+        todo!("UNIMPLEMENTED: method `record_win` has no rule");
         let (mut embed, mut png) = (crate::core::game::hub::cog::monthly_board(1, ())).await;
         { let __v = { let _ = (png); __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_eq(__xlate_py_from_json(&((embed.image).as_ref().and_then(|__v| __v.get("url")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("attachment://game_king.png").to_string()), self.__base.long_message, None);
@@ -7127,7 +7127,7 @@ impl PublicShareFileTest {
         }
         let mut view = PublicShareView::new(1, __XlateEmbed::new(Some("x".to_string()), None, None, None, None), 300, || __XlateDiscordFile::from_bytesio(__XlateBytesIO::new(vec![112u8, 110u8, 103u8]), Some("b.png".to_string()), None, None));
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(FakeChannel())).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         __xlate_assert_in(__XlatePyVal::Str(("file").to_string()), __xlate_py_from_json(&(sent)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((sent).get("file").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "file"))).clone().get("filename").cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("b.png").to_string()), self.__base.long_message, None);
     }

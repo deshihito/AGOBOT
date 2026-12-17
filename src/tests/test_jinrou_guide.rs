@@ -8061,7 +8061,7 @@ impl RoleNoticeTest {
         { let __mock = ((cog).attr("get_wolves_names")).clone(); __mock.set_return_py(__XlatePyVal::Str(("なし").to_string())); }
         let mut it = interaction(1);
         let mut view = crate::core::game::jinrou::views::RoleCheckView::new(game, cog);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut kwargs = it.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_from_json(&(kwargs)), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
@@ -8075,7 +8075,7 @@ impl RoleNoticeTest {
         let mut cog = __XlateMock::new("MagicMock");
         { let __mock = ((cog).attr("get_wolves_names")).clone(); __mock.set_return_py(__XlatePyVal::Str(("なし").to_string())); }
         let mut it = interaction(1);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         let mut text = view_text(&((it.get_attr("response").get("send_message").cloned().unwrap_or(serde_json::Value::Null).get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("kwargs").cloned().unwrap_or(serde_json::Value::Null)).get("view").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "view"))).clone()));
         __xlate_assert_not_in(__XlatePyVal::Str(("入狼").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);
         __xlate_assert_not_in(__XlatePyVal::Str(("nyurou").to_string()), __XlatePyVal::Str((text).to_string()), self.__base.long_message, None);

@@ -4141,7 +4141,7 @@ impl QuestFetcher {
     }
     pub fn _fail(&mut self, message: String, retry_after: Option<f64>) -> QuestError {
         self._failures += 1;
-        let mut delay = if (retry_after).as_ref().is_some_and(|__x| (*__x != 0.0)) { retry_after.unwrap() } else { std::cmp::min(3600, QUEST_POLL_SECONDS * todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)")) };
+        let mut delay = if (retry_after).as_ref().is_some_and(|__x| (*__x != 0.0)) { retry_after.unwrap() } else { std::cmp::min(3600, todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)")) };
         self._defer(std::cmp::max(delay, QUEST_POLL_SECONDS));
         self.last_error = Some(message.clone());
         QuestError::new(message)
@@ -4229,7 +4229,7 @@ impl QuestFetcher {
                 let mut __try_ret_15: Option<Vec<QuestItem>> = None;
                 let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_14 = __xlate_catch_future((async || -> Option<Vec<QuestItem>> {
-                    self._items = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                    self._items = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
                     None
                 })()).await;
                 match __try_res_14 {
@@ -4287,7 +4287,7 @@ impl QuestFetcher {
             let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_18 = __xlate_catch_future((async || -> Option<()> {
                 // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/quest.py:348:12)
-                self.regions = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                self.regions = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
                 self._regions_etag = etag;
                 None
             })()).await;
@@ -4495,7 +4495,7 @@ impl QuestSupportMixin {
         if !(!(targets).is_empty()) {
             return;
         }
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (items) escape into enclosing scope (core/support/quest.py:837:8)
         for (guild, settings) in targets.iter().cloned() {
             {

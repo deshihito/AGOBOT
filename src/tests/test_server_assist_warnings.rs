@@ -7252,7 +7252,7 @@ impl WarningTest {
         let mut second = crate::core::support::server_assist::features::warnings::WarningReasonModal::new({ let _ = (()); &serde_json::Value::Null }, Some(1), 2, "対象".to_string());
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_server_assist_warnings.py:194:8)
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): user_id (tests/test_server_assist_warnings.py:196:8)
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut entry = ((crate::core::support::server_assist::features::warnings::_cache_data()).await).get("1:2").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "1:2"))).clone();
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("total").to_string())), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("warnings").to_string()))]), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
@@ -7269,7 +7269,7 @@ impl WarningTest {
         __xlate_assert_in(__XlatePyVal::Str(("パネルを送信").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_29| match (__pyv_29) { Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         let mut panel = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "パネルを送信").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         (guild.panel.send).assert_awaited_once();
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");

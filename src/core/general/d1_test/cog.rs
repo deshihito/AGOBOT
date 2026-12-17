@@ -519,24 +519,24 @@ impl D1TestCog {
         unreachable!();
     }
     pub async fn _start_service(&self) -> bool {
-        let mut proc = (todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let mut proc = todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported");
         (proc.communicate()).await;
         proc.returncode == 0
     }
     pub async fn d1ping(&self, ctx: __XlateContext) {
-        if !crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")) {
+        if todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported") {
             return;
         }
         let (mut is_running, mut elapsed_ms) = (self._test_response()).await;
         if is_running {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
-        (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         if (self._start_service()).await {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         } else {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         }
     }
 }

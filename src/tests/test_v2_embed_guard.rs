@@ -4841,11 +4841,11 @@ pub fn __data_SEND_EDIT_ATTRS() -> &'static HashSet<String> {
 pub fn _violations_in_source(src: String, label: String) -> Vec<String> {
     let mut found: Vec<String> = Vec::new();
     for node in ast.walk(ast.parse(src)) {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             continue;
         }
         let mut func = node.func;
-        if (!(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) || !__data_SEND_EDIT_ATTRS().contains(&func.attr)) {
+        if (todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || !__data_SEND_EDIT_ATTRS().contains(&func.attr)) {
             continue;
         }
         let mut kwargs = node.keywords.into_iter().filter(|kw| kw.arg).map(|kw| (kw.arg, kw.value)).collect::<std::collections::HashMap<_, _>>();

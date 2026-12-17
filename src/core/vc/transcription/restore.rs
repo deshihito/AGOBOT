@@ -1501,7 +1501,7 @@ impl RestoreMixin {
             let mut __try_ret_5: Option<bool> = None;
             let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_4 = __xlate_catch_future((async || -> Option<bool> {
-                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `send` has no rule");
                 None
             })()).await;
             match __try_res_4 {

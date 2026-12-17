@@ -2325,9 +2325,9 @@ pub fn _global_worst_records(all_settings: &Value) -> Vec<Value> {
 
 pub fn _rank_of(elapsed: f64, rows: Vec<Value>, slowest: bool) -> i64 {
     if slowest {
-        return 1 + rows.iter().filter(|row| (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some() && value > elapsed)).count() as i64;
+        return 1 + rows.iter().filter(|row| (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1") && value > elapsed)).count() as i64;
     }
-    1 + rows.iter().filter(|row| (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1").is_some() && value < elapsed)).count() as i64
+    1 + rows.iter().filter(|row| (todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1") && value < elapsed)).count() as i64
 }
 
 // UNIMPLEMENTED: function `_human_voice_states` has unannotated parameter(s): guild (core/game/sokunuke_rta/cog.py:157:0)
@@ -2357,7 +2357,7 @@ impl SokuNukeRta {
         _settings(store, guild_id)
     }
     pub async fn _save(&self, guild_id: i64, values: HashMap<String, Value>) -> Value {
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
+        todo!("UNIMPLEMENTED: keyword arguments are not supported")
     }
     // UNIMPLEMENTED: function `on_member_join` has unannotated parameter(s): member (core/game/sokunuke_rta/cog.py:195:4)
     // UNIMPLEMENTED: function `on_member_remove` has unannotated parameter(s): member (core/game/sokunuke_rta/cog.py:207:4)

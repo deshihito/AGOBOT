@@ -6874,7 +6874,7 @@ impl FakeBot {
         self.ready
     }
     pub async fn wait_until_ready(&mut self) {
-        (todo!("UNIMPLEMENTED: method `wait` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `wait` has no rule");
     }
 }
 
@@ -7033,9 +7033,9 @@ impl LoopTest {
         let (mut a, mut b) = (self.guild.member(10), self.guild.member(11));
         cog.mute_tasks.insert((1, 10), ((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
         cog.mute_tasks.insert((1, 11), ((__data_NOW() ) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 1, 0, 0))));
-        async fn mute_someone_else() {
+        let mut mute_someone_else = || async {
             cog.mute_tasks.insert((1, 99), ((__data_NOW() ) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 5, 0, 0))));
-        }
+        };
         a.on_remove = Some(serde_json::to_value(&(mute_someone_else)).unwrap());
         let mut done = (cog.unmute_expired(Some(__data_NOW()))).await;
         __xlate_assert_eq(__xlate_py_sorted_of(__XlatePyVal::List((done).iter().map(|__pyv_6| { let __pyt_7 = (__pyv_6); __XlatePyVal::Tuple(vec![__XlatePyVal::Int((*(&__pyt_7.0)) as i128), __XlatePyVal::Int((*(&__pyt_7.1)) as i128)]) }).collect())), __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((10)) as i128)]), __XlatePyVal::Tuple(vec![__XlatePyVal::Int(((1)) as i128), __XlatePyVal::Int(((11)) as i128)])]), self.__base.long_message, None);

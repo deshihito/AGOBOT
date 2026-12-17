@@ -1340,7 +1340,7 @@ pub fn __data_VALID_LEVELS() -> &'static HashSet<String> {
 }
 
 pub async fn is_log_allowed(ctx: __XlateContext) -> bool {
-    crate::core::support::terminal::cog::__data_ALLOWED_USER_IDS().contains(&todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported"))
+    todo!("UNIMPLEMENTED: discord transport attribute .author is unsupported")
 }
 
 #[derive(Clone)]
@@ -1362,23 +1362,23 @@ impl LogViewer {
     pub async fn logs(&self, ctx: __XlateContext, line_count: i64, level: String) {
         let mut buffer = getattr(self.bot, "log_buffer", ());
         if { let _ = (buffer); true } {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
         let mut all_lines = buffer.logs.into_iter().collect::<Vec<_>>();
         if !(all_lines) {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
         if line_count <= 0 {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
         let mut filter_level: Option<String> = None;
         if !(level).is_empty() {
             filter_level = Some(level.to_uppercase());
             if !__data_VALID_LEVELS().contains((filter_level.clone().unwrap()).as_str()) {
-                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                 return;
             }
             let mut search_tag = format!("[{}]", filter_level.clone().unwrap());
@@ -1387,7 +1387,7 @@ impl LogViewer {
             let mut filtered_lines = all_lines;
         }
         if !(filtered_lines) {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
         let mut requested_lines = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
@@ -1400,12 +1400,12 @@ impl LogViewer {
         let mut level_info = if (filter_level).as_ref().is_some_and(|__x| !__x.is_empty()) { format!(" (重要度: {})", filter_level.clone().unwrap()) } else { "".to_string() };
         let mut content = format!("📜 ログ{}（最新 {} 件 / 保持 {} 件）\n```log\n{}\n```", level_info, ((requested_lines).len() as i64), ((filtered_lines).len() as i64), safe_requested_text);
         if ((content).chars().count() as i64) <= 2000 {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         } else if requested_text == all_text {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         } else {
             let mut requested_file = __XlateDiscordFile::from_bytesio(__XlateBytesIO::new(requested_text.as_bytes().to_vec()), Some(format!("{}requested_logs_{}.txt", prefix, timestamp)), None, None);
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
         }
     }
     // UNIMPLEMENTED: decorator `@logs.error` is unsupported by default (core/support/log_viewer/cog.py:128:4)
@@ -1416,7 +1416,7 @@ impl LogViewer {
                 let mut __try_ret_1: Option<()> = None;
                 let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                    (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                    todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                     None
                 })()).await;
                 match __try_res_0 {
@@ -1461,7 +1461,7 @@ impl LogViewer {
                 let mut __try_ret_5: Option<()> = None;
                 let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_4 = __xlate_catch_future((async || -> Option<()> {
-                    (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                    todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                     None
                 })()).await;
                 match __try_res_4 {
@@ -1505,7 +1505,7 @@ impl LogViewer {
             let mut __try_ret_9: Option<()> = None;
             let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_8 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                 None
             })()).await;
             match __try_res_8 {

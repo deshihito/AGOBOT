@@ -8211,7 +8211,7 @@ impl WorkshopImageTest {
         let mut by_title = sections.iter().filter_map(|__comp_item| { let __arr = __comp_item.as_array(); let t = __arr.and_then(|__a| __a.get(0)).cloned().unwrap_or(serde_json::Value::Null); let rs = __arr.and_then(|__a| __a.get(1)).cloned().unwrap_or(serde_json::Value::Null); Some((t, rs)) }).collect::<std::collections::HashMap<_, _>>();
         let mut machine_rows = (by_title).get(&serde_json::to_value(&("所有加工機")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "所有加工機"))).clone();
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__xlate_py_from_json(&(machine_rows))]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
-        let mut legacy_line = todo!("UNIMPLEMENTED: method `split` has no rule")[((0) as i64) as usize];
+        let mut legacy_line = todo!("UNIMPLEMENTED: method `split` has no rule");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut tier_rows = (by_title).get(&serde_json::to_value(&("加工機（購入）")).unwrap()).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "加工機（購入）"))).clone();

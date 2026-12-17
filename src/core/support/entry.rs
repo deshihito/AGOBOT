@@ -692,7 +692,7 @@ pub async fn edit_auth_panel_message(interaction: __XlateNamespace, panel: __Xla
         let mut __try_ret_1: Option<()> = None;
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: method `edit_message` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `edit_message` has no rule");
             None
         })()).await;
         match __try_res_0 {
@@ -709,9 +709,9 @@ pub async fn edit_auth_panel_message(interaction: __XlateNamespace, panel: __Xla
                         let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
                             __data_logger().debug(&format!("{}", "認証パネルの編集に失敗しました（再送信で代替します）"));
                             if todo!("UNIMPLEMENTED: method `is_done` has no rule") {
-                                (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+                                todo!("UNIMPLEMENTED: method `send` has no rule");
                             } else {
-                                (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await;
+                                todo!("UNIMPLEMENTED: method `send_message` has no rule");
                             }
                             None
                         })()).await;

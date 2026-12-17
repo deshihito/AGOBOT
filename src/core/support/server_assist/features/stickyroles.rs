@@ -3171,7 +3171,7 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_5 = __xlate_catch_future((async || -> Option<()> {
             if !(roles).is_empty() {
-                (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
+                todo!("UNIMPLEMENTED: method `add_roles` has no rule");
             }
             None
         })()).await;

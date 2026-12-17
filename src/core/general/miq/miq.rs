@@ -3214,7 +3214,7 @@ pub fn render_miq_frames(frames: Vec<Value>, text: String, name: String, usernam
 pub fn render_miq_png(avatar_bytes: Option<Vec<u8>>, text: String, name: String, username: String, opts: HashMap<String, Value>) -> Vec<u8> {
     let mut src = _miq_open_avatar(avatar_bytes);
     let mut frame = src.convert("RGBA");
-    let mut img = __xlate_index(&(todo!("UNIMPLEMENTED: keyword arguments are not supported")), 0 as i64);
+    let mut img = todo!("UNIMPLEMENTED: keyword arguments are not supported");
     let mut buf = __XlateBytesIO::new(Vec::new());
     todo!("UNIMPLEMENTED: method `save` has no rule");
     buf.getvalue()

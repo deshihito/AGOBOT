@@ -7212,7 +7212,7 @@ impl LevelingRewardsTest {
         let mut view = crate::core::support::server_assist::features::leveling::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);
         let mut button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "レベル報酬").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(999, "user".to_string(), 999, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::leveling::settings(1))), __XlatePyVal::Str(("enabled").to_string())), self.__base.long_message, None);
     }
@@ -7223,7 +7223,7 @@ impl LevelingRewardsTest {
         let mut view = crate::core::support::server_assist::features::leveling::build_view(&(serde_json::to_value(&(cog)).unwrap()), 1);
         let mut button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "レベル報酬").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(false)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_roles".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap()), ("top_role".to_string(), serde_json::to_value(&(FakeRole::new(5, "user".to_string(), 5, false))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         __xlate_assert_false(__xlate_py_subscript(__xlate_py_from_json(&(crate::core::support::server_assist::features::leveling::settings(1))), __XlatePyVal::Str(("enabled").to_string())), self.__base.long_message, None);
     }

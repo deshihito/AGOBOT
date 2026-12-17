@@ -4353,7 +4353,7 @@ pub fn score(mut guess: String, mut answer: String) -> Vec<Value> {
 
 pub fn check_guess(word: String) -> (String, Option<String>) {
     let mut w = { let __v = (word).clone(); if !(__v).is_empty() { __v } else { "".to_string() } }.trim().to_string().to_lowercase();
-    if (((w).chars().count() as i64) != WORD_LEN || !(todo!("UNIMPLEMENTED: method `isascii` has no rule")) || !((!w.is_empty() && w.chars().all(|__c| __c.is_alphabetic())))) {
+    if (((w).chars().count() as i64) != WORD_LEN || todo!("UNIMPLEMENTED: method `isascii` has no rule") || !((!w.is_empty() && w.chars().all(|__c| __c.is_alphabetic())))) {
         return (w, Some(format!("英字{}文字で入力してください。", WORD_LEN)));
     }
     if !VALID.contains(&w) {

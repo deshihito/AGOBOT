@@ -1709,7 +1709,7 @@ impl ThirtyOne {
         let mut game: ThirtyOneGame = (session).get("game").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "game"))).clone();
         while !(game.finished) {
             let mut marker = (session).get("turn_marker").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_marker"))).clone();
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
             if (game.finished || __xlate_value_compare("!=", &(session).get("turn_marker").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "turn_marker"))).clone(), &marker)) {
                 continue;
             }

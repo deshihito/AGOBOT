@@ -3354,7 +3354,7 @@ impl WorldBoxStateCog {
     pub async fn wbstate(&self, ctx: __XlateContext, user_id: String) {
         let mut uid = { let __chars = "<@!>"; user_id.trim().to_string().trim_matches(|__c: char| __chars.contains(__c)).to_string() };
         if !((!uid.is_empty() && uid.chars().all(|__c| __c.is_numeric()))) {
-            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
             return;
         }
         let mut owner_key = format!("discord:{}", uid);
@@ -3375,7 +3375,7 @@ impl WorldBoxStateCog {
             }
         }
         let mut lines = build_state_lines(uid, balance, profile, presence, save, nation_name, nation_role);
-        (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
     }
 }
 

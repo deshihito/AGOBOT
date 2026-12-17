@@ -4313,7 +4313,7 @@ impl HighLowTieFlowTest {
         let mut message = FakeMessage::new(serde_json::to_value(&(self.channel)).unwrap(), { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null }, { let _ = (()); serde_json::Value::Null });
         panel.message = message.clone();
         let mut inter = FakeInteraction::new(serde_json::to_value(&(self.owner)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null });
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         let mut tie_panel = message.view;
         { let __v = match &(tie_panel) { Some(__pyv_1) => __xlate_py_from_json((__pyv_1)), None => __XlatePyVal::Null }; if matches!(__v, __XlatePyVal::Null) { __xlate_assert_fail(self.__base.long_message, "unexpectedly None".to_string(), None); } };
         __xlate_assert_eq(__xlate_py_from_json(&((tie_panel).as_ref().and_then(|__v| __v.get("mode")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("tie").to_string()), self.__base.long_message, None);
@@ -4330,23 +4330,23 @@ impl HighLowTieFlowTest {
     pub async fn test_tie_continue_resumes_play(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
         let mut inter = FakeInteraction::new(serde_json::to_value(&(self.owner)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null });
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         __xlate_assert_eq(__xlate_py_from_json(&((message.view).as_ref().and_then(|__v| __v.get("mode")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("play").to_string()), self.__base.long_message, None);
         let mut inter2 = FakeInteraction::new(serde_json::to_value(&(self.owner)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null });
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         __xlate_assert_eq(__XlatePyVal::Int(((game.streak)) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
     }
     pub async fn test_tie_stop_here_finishes(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
         let mut inter = FakeInteraction::new(serde_json::to_value(&(self.owner)).unwrap(), serde_json::to_value(&(self.channel)).unwrap(), serde_json::to_value(&(message)).unwrap(), { let _ = (()); serde_json::Value::Null });
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         __xlate_assert_eq(__xlate_py_from_json(&((message.view).as_ref().and_then(|__v| __v.get("mode")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("done").to_string()), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((game.finished)), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("ここでやめました").to_string()), __XlatePyVal::Str((message.text()).to_string()), self.__base.long_message, None);
     }
     pub async fn test_tie_timeout_finishes_as_stop(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
-        (todo!("UNIMPLEMENTED: method `on_timeout` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `on_timeout` has no rule");
         __xlate_assert_true(__XlatePyVal::Bool((game.finished)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_from_json(&((message.view).as_ref().and_then(|__v| __v.get("mode")).cloned().unwrap_or(serde_json::Value::Null))), __XlatePyVal::Str(("done").to_string()), self.__base.long_message, None);
         __xlate_assert_in(__XlatePyVal::Str(("時間切れ").to_string()), __XlatePyVal::Str((message.text()).to_string()), self.__base.long_message, None);

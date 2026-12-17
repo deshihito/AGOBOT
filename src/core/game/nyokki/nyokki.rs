@@ -2245,8 +2245,8 @@ impl NyokkiSession {
             if __xlate_value_compare("not-in", &uid, &(self.cpu_ids).clone().unwrap_or(serde_json::Value::Null)) {
                 continue;
             }
-            if todo!("UNIMPLEMENTED: method `random` has no rule") < CPU_DECLARE_CHANCE {
-                { let __vk_0 = uid; let __vv_1 = serde_json::to_value(&(((now) as f64) + todo!("UNIMPLEMENTED: method `uniform` has no rule"))).unwrap(); match &__vk_0 { serde_json::Value::String(__ks) => self._cpu_plans[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { self._cpu_plans[__ki as usize] = __vv_1; } else { self._cpu_plans[__kn.to_string().as_str()] = __vv_1; }, __other => { self._cpu_plans[__other.to_string().as_str()] = __vv_1; } } }
+            if todo!("UNIMPLEMENTED: method `random` has no rule") {
+                { let __vk_0 = uid; let __vv_1 = { let _ = (todo!("UNIMPLEMENTED: method `uniform` has no rule")); serde_json::Value::Null }; match &__vk_0 { serde_json::Value::String(__ks) => self._cpu_plans[__ks.as_str()] = __vv_1, serde_json::Value::Number(__kn) => if let Some(__ki) = __kn.as_u64() { self._cpu_plans[__ki as usize] = __vv_1; } else { self._cpu_plans[__kn.to_string().as_str()] = __vv_1; }, __other => { self._cpu_plans[__other.to_string().as_str()] = __vv_1; } } }
             }
         }
     }

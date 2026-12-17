@@ -3257,11 +3257,11 @@ impl SuggestionCreateModal {
 pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: String) {
     let mut message = interaction.attrs.iter().find(|(k, _)| k == "message").map(|(_, v)| v.clone()).unwrap_or(serde_json::to_value(&(())).unwrap());
     if __xlate_value_compare("is", &message, &{ let _ = (()); serde_json::Value::Null }) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     let mut entry = (__get(&(_entries_cache()).await, &__str_of(&message.get("id").cloned().unwrap_or(serde_json::Value::Null)))).clone();
     if __xlate_value_compare("is", &entry, &{ let _ = (()); serde_json::Value::Null }) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     let mut user_id = interaction.get_attr("user").get("id").cloned().unwrap_or(serde_json::Value::Null);
     let mut up = { let __v = &({ let __v = (__get(&entry, "up")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } }); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|value| __xlate_value_compare("!=", &value, &user_id)).map(|value| value).collect::<Vec<_>>();
@@ -3269,10 +3269,10 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
     let mut was_up = __xlate_value_compare("in", &user_id, &{ let __v = (__get(&entry, "up")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } });
     let mut was_down = __xlate_value_compare("in", &user_id, &{ let __v = (__get(&entry, "down")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::Array(vec![]) } });
     if (action.as_str() == "up" && !(was_up) && ((up).len() as i64) >= 500) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     if (action.as_str() == "down" && !(was_down) && ((down).len() as i64) >= 500) {
-        { let _ = (todo!("UNIMPLEMENTED: method `send_message` has no rule")).await; return; }
+        { let _ = todo!("UNIMPLEMENTED: method `send_message` has no rule"); return; }
     }
     if (action.as_str() == "up" && !(was_up)) {
         up.push(user_id.clone());
@@ -3282,7 +3282,7 @@ pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: Str
     entry["up"] = serde_json::to_value(&(__xlate_slice_vec(&up, None, Some(500 as i64), None))).unwrap();
     entry["down"] = serde_json::to_value(&(__xlate_slice_vec(&down, None, Some(500 as i64), None))).unwrap();
     (_put_entry((message.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(), &(entry))).await;
-    let _ = (todo!("UNIMPLEMENTED: method `edit_message` has no rule")).await;
+    let _ = todo!("UNIMPLEMENTED: method `edit_message` has no rule");
 }
 
 #[derive(Clone)]

@@ -3911,7 +3911,7 @@ pub fn _welcomed_recently(onboarding: &Value, now: Option<__XlateDatetime>) -> b
     if welcomed_at.tzinfo.is_none() {
         let mut welcomed_at = welcomed_at.replace();
     }
-    todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), None) is unsupported") < __data_WELCOME_RESEND_GUARD()
+    todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"__XlateDatetime\"), None) is unsupported")
 }
 
 // UNIMPLEMENTED: function `_missing` has unannotated parameter(s): perms (core/support/server_setup/cog.py:292:0)

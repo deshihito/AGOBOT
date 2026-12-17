@@ -1464,10 +1464,10 @@ pub fn _identifier(name: String, columns: HashMap<String, String>) -> Identifier
 }
 
 pub fn _adapt(value: &Value, column: String, types: HashMap<String, String>) -> Value {
-    if __xlate_value_compare("==", &{ let _ = (todo!("UNIMPLEMENTED: `types.get()` has no Rust equivalent")); serde_json::Value::Null }, &serde_json::to_value(&("jsonb")).unwrap()) {
+    if todo!("UNIMPLEMENTED: `types.get()` has no Rust equivalent") {
         return Jsonb(value);
     }
-    if __xlate_value_compare("==", &{ let _ = (todo!("UNIMPLEMENTED: `types.get()` has no Rust equivalent")); serde_json::Value::Null }, &serde_json::to_value(&("json")).unwrap()) {
+    if todo!("UNIMPLEMENTED: `types.get()` has no Rust equivalent") {
         return Json(value);
     }
     (value).clone()

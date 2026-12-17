@@ -5150,7 +5150,7 @@ impl GuardTest {
         __xlate_assert_eq(__XlatePyVal::List((interaction.response.sent).iter().map(|__pyv_7| __xlate_py_from_json((__pyv_7))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
     }
     pub async fn test_deny_blocks_with_message(&mut self) {
-        (todo!("UNIMPLEMENTED: method `update` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `update` has no rule");
         let mut interaction = FakeInteraction::new(42, serde_json::Value::Null);
         __xlate_assert_false(__XlatePyVal::Bool(((guard(interaction, "general:pay")).await)), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((interaction.response.sent).iter().map(|__pyv_10| __xlate_py_from_json((__pyv_10))).collect())]), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
@@ -5158,7 +5158,7 @@ impl GuardTest {
         __xlate_assert_true(__xlate_py_subscript(__xlate_py_subscript(__XlatePyVal::List((interaction.response.sent).iter().map(|__pyv_18| __xlate_py_from_json((__pyv_18))).collect()), __XlatePyVal::Int(((0)) as i128)), __XlatePyVal::Int(((1)) as i128)), self.__base.long_message, None);
     }
     pub async fn test_manager_not_blocked(&mut self) {
-        (todo!("UNIMPLEMENTED: method `update` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `update` has no rule");
         let mut interaction = FakeInteraction::new(42, serde_json::to_value(&(fake_user(7, false, true))).unwrap());
         __xlate_assert_true(__XlatePyVal::Bool(((guard(interaction, "general:pay")).await)), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::List((interaction.response.sent).iter().map(|__pyv_20| __xlate_py_from_json((__pyv_20))).collect()), __XlatePyVal::List(vec![]), self.__base.long_message, None);
@@ -5244,7 +5244,7 @@ impl GuardMessageTest {
         __xlate_assert_true(__XlatePyVal::Bool(((guard_message(fake_message(Some(42), { None }), IMAKITA_ACTION_ID)).await)), self.__base.long_message, None);
     }
     pub async fn test_deny_blocks_each_message_trigger(&mut self) {
-        (todo!("UNIMPLEMENTED: method `update` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `update` has no rule");
         for action_id in { let __t = ((IMAKITA_ACTION_ID, COMMENTGACHA_ACTION_ID, OMIKUJI_ACTION_ID)); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() } {
             let __ut_label_22 = vec![format!("action_id={}", __xlate_py_repr(&__XlatePyVal::Str((action_id).to_string())))].join(", ");
             let __ut_res_21 = __xlate_catch_future(async {
@@ -5254,21 +5254,21 @@ impl GuardMessageTest {
         }
     }
     pub async fn test_allow_mode_blocks_unlisted_message_trigger(&mut self) {
-        (todo!("UNIMPLEMENTED: method `update` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `update` has no rule");
         __xlate_assert_true(__XlatePyVal::Bool(((guard_message(fake_message(Some(42), { None }), IMAKITA_ACTION_ID)).await)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool(((guard_message(fake_message(Some(42), { None }), COMMENTGACHA_ACTION_ID)).await)), self.__base.long_message, None);
     }
     pub async fn test_manager_not_blocked(&mut self) {
-        (todo!("UNIMPLEMENTED: method `update` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `update` has no rule");
         let mut message = fake_message(Some(42), Some(fake_user(7, false, true)));
         __xlate_assert_true(__XlatePyVal::Bool(((guard_message(message, IMAKITA_ACTION_ID)).await)), self.__base.long_message, None);
     }
     pub async fn test_dm_allows(&mut self) {
-        (todo!("UNIMPLEMENTED: method `update` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `update` has no rule");
         __xlate_assert_true(__XlatePyVal::Bool(((guard_message(fake_message({ None }, { None }), IMAKITA_ACTION_ID)).await)), self.__base.long_message, None);
     }
     pub async fn test_rate_blocks_second_trigger(&mut self) {
-        (todo!("UNIMPLEMENTED: method `update` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `update` has no rule");
         let mut message = fake_message(Some(4242), Some(fake_user(777, false, false)));
         __xlate_assert_true(__XlatePyVal::Bool(((guard_message(message, IMAKITA_ACTION_ID)).await)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool(((guard_message(message, IMAKITA_ACTION_ID)).await)), self.__base.long_message, None);

@@ -1601,7 +1601,7 @@ pub async fn _process(answer: String) -> LatexResult {
     }
     let mut images: Vec<MathImage> = Vec::<MathImage>::new();
     for part in parts {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             continue;
         }
         part.text = (_resolve(part, images)).await;
@@ -1670,7 +1670,7 @@ pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
         let mut __try_ret_14: Option<Option<(Vec<u8>, String)>> = None;
         let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_13 = __xlate_catch_future((async || -> Option<Option<(Vec<u8>, String)>> {
-            return Some((todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await);
+            return Some(todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"));
             None
         })()).await;
         match __try_res_13 {

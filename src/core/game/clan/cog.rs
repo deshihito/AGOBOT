@@ -3743,7 +3743,7 @@ impl ClanCog {
     }
     // UNIMPLEMENTED: decorator `@flush_loop.before_loop` is unsupported by default (core/game/clan/cog.py:388:4)
     pub async fn _before_flush_loop(&self) {
-        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported");
     }
     pub fn _wallet(&self) -> Option<Value> {
         self.bot.get_cog_meta("WalletCog")
@@ -3754,7 +3754,7 @@ impl ClanCog {
             let mut __try_ret_30: Option<()> = None;
             let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_29 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
                 None
             })()).await;
             match __try_res_29 {
@@ -3812,7 +3812,7 @@ impl ClanCog {
         if wallet.is_none() {
             return "ウォレット機能が読み込まれていません。".to_string();
         }
-        let mut debit = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+        let mut debit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
         if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
             return format!("コインが足りません（{} AGO 必要です）。", __xlate_pyformat_i64(crate::core::game::clan::clan::CREATE_COST, ","));
         }
@@ -3841,7 +3841,7 @@ impl ClanCog {
                         if __xlate_exc_matches(&__exc, "clan_core.ClanError") {
                             let __h_res_36 = __xlate_catch_future((async || -> Option<String> {
                                 let exc: String = __exc.msg.clone();
-                                let mut refund = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+                                let mut refund = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
                                 if refund.is_none() {
                                     __data_logger().critical(&format!("clan: クラン作成の返金に失敗しました。手動で戻してください user={} amount={}", uid, crate::core::game::clan::clan::CREATE_COST));
                                     return Some(format!("{}\n{}", exc, REFUND_FAILED_CONTACT));
@@ -4036,7 +4036,7 @@ impl ClanCog {
         if wallet.is_none() {
             return "ウォレット機能が読み込まれていません。".to_string();
         }
-        let mut debit = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+        let mut debit = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
         if debit == crate::core::general::wallet::cog::__data_INSUFFICIENT() {
             return format!("コインが足りません（{} AGO 必要です）。", __xlate_pyformat_i64(crate::core::game::clan::clan::RENAME_COST, ","));
         }
@@ -4065,7 +4065,7 @@ impl ClanCog {
                         if __xlate_exc_matches(&__exc, "clan_core.ClanError") {
                             let __h_res_52 = __xlate_catch_future((async || -> Option<String> {
                                 let exc: String = __exc.msg.clone();
-                                let mut refund = (todo!("UNIMPLEMENTED: method `_change_balance` has no rule")).await;
+                                let mut refund = todo!("UNIMPLEMENTED: method `_change_balance` has no rule");
                                 if refund.is_none() {
                                     __data_logger().critical(&format!("clan: クラン改名の返金に失敗しました。手動で戻してください user={} amount={}", uid, crate::core::game::clan::clan::RENAME_COST));
                                     return Some(format!("{}\n{}", exc, REFUND_FAILED_CONTACT));

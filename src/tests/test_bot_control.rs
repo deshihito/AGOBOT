@@ -4893,7 +4893,7 @@ impl SettingsTest {
     }
     pub async fn test_save_and_load_roundtrip(&mut self) {
         let mut store = make_store();
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
         let mut loaded = get_settings(store, 42);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(loaded)), __xlate_py_builtin("str", vec![__XlatePyVal::Int(((TARGET_ID)) as i128)])), __XlatePyVal::Str(("allowed_channel_ids").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((10)) as i128), __XlatePyVal::Int(((20)) as i128)]), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&(loaded)), __xlate_py_builtin("str", vec![__XlatePyVal::Int(((TARGET_ID)) as i128)])), __XlatePyVal::Str(("rate").to_string())), __XlatePyVal::Dict(vec![(__XlatePyVal::Str(("count").to_string()), __XlatePyVal::Int(((3)) as i128)), (__XlatePyVal::Str(("window_seconds").to_string()), __XlatePyVal::Int(((600)) as i128))]), self.__base.long_message, None);
@@ -5083,7 +5083,7 @@ impl EnforceTest {
     }
     pub async fn asyncSetUp(&mut self) {
         self.store = Some(serde_json::to_value(&(make_store())).unwrap());
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
     }
     pub async fn test_deletes_outside_allowed_channel(&mut self) {
         let mut message = FakeMessage::new(42, 99, 2222, true, (), (), false);
@@ -5096,7 +5096,7 @@ impl EnforceTest {
         __xlate_assert_false(__XlatePyVal::Bool((message.deleted)), self.__base.long_message, None);
     }
     pub async fn test_self_bot_never_targeted(&mut self) {
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
         let mut message = FakeMessage::new(42, 99, SELF_ID, true, (), (), false);
         __xlate_assert_false(__XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((message.deleted)), self.__base.long_message, None);
@@ -5116,7 +5116,7 @@ impl EnforceTest {
         __xlate_assert_false(__XlatePyVal::Bool((message.deleted)), self.__base.long_message, None);
     }
     pub async fn test_slash_response_rate_limit_one_per_minute(&mut self) {
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
         crate::core::support::bot_control::__data__counter().reset();
         let mut first = FakeMessage::new(42, 10, 2222, true, TARGET_ID, TARGET_ID, false);
         __xlate_assert_false(__XlatePyVal::Bool(((enforce_message(SELF_ID, first, self.store)).await)), self.__base.long_message, None);
@@ -5127,13 +5127,13 @@ impl EnforceTest {
     }
     pub async fn test_webhook_nominee_not_matching_application_excluded(&mut self) {
         let mut hook_id = 5555;
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
         let mut message = FakeMessage::new(42, 99, hook_id, true, hook_id, (), false);
         __xlate_assert_false(__XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((message.deleted)), self.__base.long_message, None);
     }
     pub async fn test_self_slash_response_never_targeted(&mut self) {
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
         let mut message = FakeMessage::new(42, 99, SELF_ID, true, SELF_ID, SELF_ID, false);
         __xlate_assert_false(__XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)), self.__base.long_message, None);
         __xlate_assert_false(__XlatePyVal::Bool((message.deleted)), self.__base.long_message, None);
@@ -5147,7 +5147,7 @@ impl EnforceTest {
         __xlate_assert_false(__XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)), self.__base.long_message, None);
     }
     pub async fn test_rate_limit_one_per_minute_deletes_second(&mut self) {
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
         crate::core::support::bot_control::__data__counter().reset();
         let mut first = FakeMessage::new(42, 10, 2222, true, (), (), false);
         __xlate_assert_false(__XlatePyVal::Bool(((enforce_message(SELF_ID, first, self.store)).await)), self.__base.long_message, None);

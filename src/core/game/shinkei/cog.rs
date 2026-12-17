@@ -4143,7 +4143,7 @@ impl Shinkei {
     }
     pub async fn refresh(&self, g: ShinkeiGame, note: String) {
         if g.message.is_some() {
-            (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `edit` has no rule");
         }
     }
     // UNIMPLEMENTED: function `_notice` has unannotated parameter(s): channel (core/game/shinkei/cog.py:221:4)

@@ -4270,7 +4270,7 @@ impl TrpgCog {
                     if __xlate_value_compare("==", &(__get(&state, "phase")).clone(), &serde_json::to_value(&("playing")).unwrap()) {
                         let mut channel = todo!("UNIMPLEMENTED: discord transport method .get_channel() is unsupported");
                         if channel.is_none() {
-                            channel = (todo!("UNIMPLEMENTED: discord transport method .fetch_channel() is unsupported")).await;
+                            channel = todo!("UNIMPLEMENTED: discord transport method .fetch_channel() is unsupported");
                         }
                         let mut session = crate::core::game::trpg::session::TrpgSession::from_dict(&(state), &(get_pack(__get_str(&state, "pack_id", ""))));
                         self.sessions.insert(key, session);

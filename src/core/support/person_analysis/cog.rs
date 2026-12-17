@@ -4343,7 +4343,7 @@ impl PersonAnalysisView {
         self._started_at = __str_of(&((snapshot).get("started_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at"))).clone()));
         let mut edges = (snapshot).get("edges").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "edges"))).clone();
         let mut hours = __get_or(&(snapshot).get("hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hours"))).clone(), &(self.center_id).to_string(), serde_json::to_value(&({ let __seq = (vec![0]); let __n = ((24)).max(0) as usize; __seq.iter().cloned().cycle().take(__seq.len() * __n).collect::<Vec<_>>() })).unwrap());
-        let (mut result, mut peaks) = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        let (mut result, mut peaks) = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         self._has_center_data = (result.sent || result.received || { let __v = &(hours); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.any(|__x| __x));
         let (mut display_name, mut username) = (self._resolve_center()).await;
         self._center_name = display_name.clone();
@@ -4353,7 +4353,7 @@ impl PersonAnalysisView {
         let mut avatars = (fetch_avatar_bytes(self.cog.bot, avatar_ids)).await;
         let mut card = crate::core::support::person_analysis::render::PersonCard::new(display_name, username, Some(self.center_id), result.cluster_label, result.cluster_size, result.received, result.sent, result.pagerank, result.betweenness, hours, peaks, result.partners.into_iter().filter_map(|__comp_item| { let (uid, sent, received) = __comp_item.clone(); Some(crate::core::support::person_analysis::render::PartnerRow::new(__str_of(&(__get_or(&names, uid, serde_json::to_value(&(crate::core::general::user_names::fallback_name(uid))).unwrap()))), uid, sent, received)) }).collect::<Vec<_>>());
         self._partner_options = { let __src: Vec<(String, Option<i64>, i64, i64)> = (card.partners.iter().map(|partner| ((*partner).name, (*partner).user_id, (*partner).sent, (*partner).received)).collect::<Vec<_>>()); __src.into_iter().map(|__x| { let __t = (__x); (__t.0, (__t.1).clone().unwrap(), __t.2, __t.3) }).collect::<Vec<(String, i64, i64, i64)>>() };
-        self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        self._png = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
         self._sync_controls();
     }
     // UNIMPLEMENTED: function `_compute` has unannotated parameter(s): edges, hours, center_id (core/support/person_analysis/cog.py:202:4)
@@ -4371,7 +4371,7 @@ impl PersonAnalysisView {
                 let mut __try_ret_13: Option<(String, String)> = None;
                 let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
                 let __try_res_12 = __xlate_catch_future((async || -> Option<(String, String)> {
-                    user_obj = (todo!("UNIMPLEMENTED: discord transport method .fetch_user() is unsupported")).await;
+                    user_obj = todo!("UNIMPLEMENTED: discord transport method .fetch_user() is unsupported");
                     None
                 })()).await;
                 match __try_res_12 {

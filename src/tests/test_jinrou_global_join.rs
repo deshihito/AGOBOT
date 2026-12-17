@@ -6491,10 +6491,10 @@ impl GlobalJoinTest {
     }
     pub fn press(&mut self, uid: i64, chan: Chan) -> Vec<String> {
         let (mut it, mut replies) = interaction(uid, chan);
-        async fn go() {
+        let mut go = || async {
             let mut view = crate::core::game::jinrou::views::GlobalJoinView::new(self.cog, self.game);
-            (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
-        }
+            todo!("UNIMPLEMENTED: discord UI method callback has no rule");
+        };
         __xlate_block_on(go());
         replies
     }
@@ -6558,9 +6558,9 @@ impl GlobalRelayLookupTest {
         cog.games = serde_json::Value::Object(vec![((1).to_string(), serde_json::to_value(&(stale)).unwrap()), (("global").to_string(), serde_json::to_value(&(g)).unwrap())].into_iter().collect());
         g.is_dead_player = |uid| true;
         let mut deleted: Vec<i64> = Vec::new();
-        async fn delete() {
+        let mut delete = || async {
             deleted.push(1);
-        }
+        };
         let mut msg = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap()), ("id".to_string(), serde_json::to_value(&(5)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(origin)).unwrap()), ("delete".to_string(), serde_json::to_value(&(delete)).unwrap())]);
         __xlate_block_on(J.JinrouCog.on_message(cog, msg));
         __xlate_assert_eq(__XlatePyVal::List((deleted).iter().map(|__pyv_22| __XlatePyVal::Int((*(__pyv_22)) as i128)).collect()), __XlatePyVal::List(vec![__XlatePyVal::Int(((1)) as i128)]), self.__base.long_message, None);
@@ -6615,9 +6615,9 @@ impl GlobalNightSilenceTest {
         g.last_speak_time = serde_json::Value::Object(vec![].into_iter().collect());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_jinrou_global_join.py:101:8)
         let mut deleted: Vec<i64> = Vec::new();
-        async fn delete() {
+        let mut delete = || async {
             deleted.push(1);
-        }
+        };
         let mut msg = __XlateNamespace::new(vec![("author".to_string(), serde_json::to_value(&(user)).unwrap()), ("channel".to_string(), __xlate_index(&(g.channels), 1 as i64)), ("delete".to_string(), serde_json::to_value(&(delete)).unwrap()), ("content".to_string(), serde_json::to_value(&("やあ")).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("s")).unwrap())]))).unwrap())]);
         cog.webhook_cache = serde_json::Value::Object(vec![].into_iter().collect());
         __xlate_block_on(J.JinrouCog.on_message(cog, msg));

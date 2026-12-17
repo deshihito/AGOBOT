@@ -588,7 +588,7 @@ impl GoogleSearch {
         let mut encoded_keyword = urllib.parse.quote(keyword);
         let mut google_url = format!("https://www.google.com/search?q={}", encoded_keyword);
         let mut embed = __XlateEmbed::new(None, Some(format!("**ggrksを使用しました**\n[次からは自分でggrks]({})", google_url)), None, Some(16777215), None);
-        (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
     }
 }
 

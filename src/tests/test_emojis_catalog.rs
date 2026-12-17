@@ -2812,7 +2812,7 @@ impl EmojisCatalogTest {
     pub fn test_constant_format(&mut self) {
         let mut pat = __XlatePattern::new(&"^<a?:[A-Za-z0-9_]+:[0-9]+>$");
         for (name, value) in vars(emojis).iter().map(|(__k, __v)| (__k.clone(), __v.clone())).collect::<Vec<_>>() {
-            if (name.startswith("_") || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))) {
+            if (name.startswith("_") || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
                 continue;
             }
             todo!("UNIMPLEMENTED: assertRegex: argument type cannot be proven for assertion comparison");

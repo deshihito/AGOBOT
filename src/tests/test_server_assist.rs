@@ -8407,7 +8407,7 @@ impl ServerAssistPanelTest {
         __xlate_assert_eq(__xlate_py_builtin("len", vec![__XlatePyVal::List((feature_values).iter().map(|__pyv_12| __xlate_py_from_json((__pyv_12))).collect())]), __XlatePyVal::Int(((((features).len() as i64))) as i128), self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool({ let __pyc_18 = __xlate_py_set_of(__XlatePyVal::Dict(ASSIST_PRESET_ACTIONS.iter().map(|__pyv_16| (__XlatePyVal::Str((&__pyv_16.0).to_string()), { let __pyt_17 = (&__pyv_16.1); __XlatePyVal::Tuple(vec![__XlatePyVal::Str((&__pyt_17.0).to_string()), __XlatePyVal::Str((&__pyt_17.1).to_string()), __XlatePyVal::Str((&__pyt_17.2).to_string())]) })).collect())); let __pyc_22 = __xlate_py_set_of(__XlatePyVal::List((assist_values).iter().map(|__pyv_21| __xlate_py_from_json((__pyv_21))).collect())); __xlate_py_compare("<=", &__pyc_18, &__pyc_22) }), self.__base.long_message, None);
         for value in feature_values.iter().cloned() {
-            let mut feature = (features).get(&todo!("UNIMPLEMENTED: method `removeprefix` has no rule")).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", todo!("UNIMPLEMENTED: method `removeprefix` has no rule")))).clone();
+            let mut feature = todo!("UNIMPLEMENTED: method `removeprefix` has no rule");
             __xlate_assert_eq(__XlatePyVal::Str(((names).get(&value).unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", value))).clone()).to_string()), __XlatePyVal::Str((feature.label).to_string()), self.__base.long_message, Some(__str_of(&value)));
         }
     }
@@ -8449,7 +8449,7 @@ impl ServerAssistPanelTest {
         let mut view = crate::core::support::server_assist::features::welcome::build_view(&(serde_json::to_value(&(cog)).unwrap()), guild.id);
         let mut button = view.clone().get_children().iter().cloned().filter(|item| (({ let __t = &(item); (__t.is_ui_kind("Button")) }) && __xlate_value_compare("==", &serde_json::to_value(&(item.clone().get_label())).unwrap(), &serde_json::to_value(&("サポートへ戻る")).unwrap()))).map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once_with` has no rule");
     }
     pub async fn test_show_panel_edit_opens_feature_genre(&mut self) {
@@ -8489,7 +8489,7 @@ impl ServerAssistPanelTest {
         let mut wrapped = as_panel_v2(panel);
         let mut button = { let mut __next = None; '__xlate_gen_39: { for row in __xlate_index(&(wrapped.clone().get_children()), 0 as i64).children.into_iter() { for item in getattr(row, "children", vec![]).iter() { if { let _ = &(*item); () } == "参加メッセージ" { __next = Some(((*item)).clone()); break '__xlate_gen_39; }}} } __next }.unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::Value::Null), ("edit_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: method `callback` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `callback` has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
     }
 }

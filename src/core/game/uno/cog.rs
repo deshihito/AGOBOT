@@ -4349,7 +4349,7 @@ impl Uno {
                     let mut __try_ret_12: Option<()> = None;
                     let mut __try_pend_13: Option<Box<dyn std::any::Any + Send>> = None;
                     let __try_res_11 = __xlate_catch_future((async || -> Option<()> {
-                        (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
+                        todo!("UNIMPLEMENTED: method `delete` has no rule");
                         None
                     })()).await;
                     match __try_res_11 {

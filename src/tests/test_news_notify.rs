@@ -9030,7 +9030,7 @@ impl CustomFeedSettingsTest {
     }
     pub async fn _settings(&mut self, section: HashMap<String, Value>) -> Value {
         let mut store = crate::core::support::guild_settings::get_store();
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
         crate::core::support::guild_settings::news_settings(888)
     }
     pub fn test_defaults_have_custom_fields(&mut self) {

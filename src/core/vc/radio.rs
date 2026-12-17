@@ -1947,7 +1947,7 @@ pub fn radio_settings(guild_id: i64) -> Value {
 }
 
 pub async fn save_radio_settings(guild_id: i64, values: HashMap<String, Value>) -> Value {
-    (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
+    todo!("UNIMPLEMENTED: keyword arguments are not supported")
 }
 
 // UNIMPLEMENTED: function make_stream_source: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:95:0)
@@ -2009,7 +2009,7 @@ impl RadioCog {
     pub async fn cog_unload(&self) {
         self._supervisor.cancel();
         for state in self._states.values().cloned().collect::<Vec<_>>().iter().cloned() {
-            if (state.restart_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+            if (state.restart_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
                 todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
         }
@@ -2029,7 +2029,7 @@ impl RadioCog {
     // UNIMPLEMENTED: function `_play` has unannotated parameter(s): vc (core/vc/radio.py:168:4)
     pub fn _schedule_restart(&self, guild_id: i64) {
         let mut state = self._state(guild_id);
-        if (state.restart_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+        if (state.restart_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
             return;
         }
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/vc/radio.py:185:8)
@@ -2044,7 +2044,7 @@ impl RadioCog {
         }
         let mut guild = todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
         let mut vc = if guild.is_some() { getattr(guild, "voice_client", ()) } else { () };
-        if (!(self.session_has_radio(guild_id)) || { let _ = (vc); true } || !(todo!("UNIMPLEMENTED: method `is_connected` has no rule"))) {
+        if (!(self.session_has_radio(guild_id)) || { let _ = (vc); true } || todo!("UNIMPLEMENTED: method `is_connected` has no rule")) {
             return;
         }
         if has_audio_source(vc, SOURCE_KEY) {
@@ -2056,7 +2056,7 @@ impl RadioCog {
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
             state.desired = false;
-            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
                 todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
         }
@@ -2113,7 +2113,7 @@ impl RadioCog {
         }
         let mut state = self._states.get(&guild_id).cloned();
         if state.is_some() {
-            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+            if ((state).as_ref().expect("NoneType has no attribute").restart_task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
                 todo!("UNIMPLEMENTED: method `cancel` has no rule");
             }
             if !(__truthy(&((radio_settings(guild_id)).get("always_on").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "always_on"))).clone()))) {
@@ -2329,7 +2329,7 @@ impl RadioCog {
     }
     // UNIMPLEMENTED: decorator `@_supervisor.before_loop` is unsupported by default (core/vc/radio.py:287:4)
     pub async fn _supervisor_before(&self) {
-        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported");
     }
     pub fn build_panel_embed(&self, guild: &Value, cfg: &Value) -> __XlateEmbed {
         let mut playing = self.session_has_radio((guild.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap());

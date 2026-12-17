@@ -4573,7 +4573,7 @@ impl FakeResponse {
     pub async fn edit_message(&mut self, kwargs: HashMap<String, Value>) {
         self._mark();
         if __xlate_value_compare("is-not", &(self.interaction).as_ref().and_then(|__v| __v.get("message")).cloned().unwrap_or(serde_json::Value::Null), &{ let _ = (()); serde_json::Value::Null }) {
-            (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+            todo!("UNIMPLEMENTED: keyword arguments are not supported");
         }
     }
     pub async fn defer(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {

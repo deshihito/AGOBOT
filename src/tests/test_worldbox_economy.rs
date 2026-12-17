@@ -7663,13 +7663,13 @@ impl TestAdaptiveEconomyLoop {
             if __xlate_value_compare(">=", &(calls).get("n").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "n"))).clone(), &serde_json::to_value(&(3)).unwrap()) {
                 break;
             }
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         }
         __xlate_assert_cmp(__xlate_py_subscript(__xlate_py_from_json(&(calls)), __XlatePyVal::Str(("n").to_string())), __XlatePyVal::Int(((3)) as i128), "greater_equal", self.__base.long_message, None);
         __xlate_assert_true(__XlatePyVal::Bool((r#loop.is_running())), self.__base.long_message, None);
         r#loop.cancel();
         __xlate_assert_false(__XlatePyVal::Bool((r#loop.is_running())), self.__base.long_message, None);
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
     }
     pub async fn test_loop_waits_for_before_callback(&mut self) {
         // import asyncio (mapped)
@@ -7685,15 +7685,15 @@ impl TestAdaptiveEconomyLoop {
                 0
             }
         }
-        async fn before() {
+        let mut before = || async {
             (ready.wait()).await;
-        }
+        };
         let mut r#loop = crate::core::general::circulation::worldbox_economy::AdaptiveEconomyLoop::new(Worker(), before);
         r#loop.start();
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         ready.set();
-        (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
         r#loop.cancel();
     }
 }

@@ -7218,7 +7218,7 @@ impl EventTest {
             let mut interaction = __XlateNamespace::new(vec![("message".to_string(), serde_json::to_value(&(FakeMessage::new(500))).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(user_id, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
             tasks.push(crate::core::support::server_assist::features::events::handle_rsvp({ let _ = (()); &serde_json::Value::Null }, interaction, "yes".to_string()));
         }
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_subscript(__xlate_py_from_json(&((crate::core::support::server_assist::features::events::_cache_data()).await)), __XlatePyVal::Str(("500").to_string())), __XlatePyVal::Str(("yes").to_string())), __XlatePyVal::List(vec![__XlatePyVal::Int(((2)) as i128), __XlatePyVal::Int(((3)) as i128)]), self.__base.long_message, None);
     }
     pub async fn test_closed_event_rejects_rsvp(&mut self) {
@@ -7262,7 +7262,7 @@ impl EventTest {
         __xlate_assert_in(__XlatePyVal::Str(("パネルを送信").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_15| match (__pyv_15) { Some(__pyv_16) => __XlatePyVal::Str((__pyv_16).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         let mut panel = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "パネルを送信").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         (guild.channel.send).assert_awaited_once();
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");

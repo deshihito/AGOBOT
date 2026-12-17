@@ -6728,7 +6728,7 @@ impl StreakUpdateTests {
         let (mut user, mut updates) = (self._run(&(serde_json::Value::Object(vec![(("streak_count").to_string(), serde_json::to_value(&(2)).unwrap()), (("is_frozen").to_string(), serde_json::to_value(&(false)).unwrap()), (("last_streak_date").to_string(), serde_json::to_value(&(today.isoformat())).unwrap()), (("last_pester_level").to_string(), serde_json::to_value(&(2)).unwrap())].into_iter().collect())))).await;
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(user)), __XlatePyVal::Str(("streak_count").to_string())), __XlatePyVal::Int(((2)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(user)), __XlatePyVal::Str(("last_pester_level").to_string())), __XlatePyVal::Int(((0)) as i128), self.__base.long_message, None);
-        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((updates.iter().cloned().map(|u| todo!("UNIMPLEMENTED: method `get` has no rule") == 0)).collect::<Vec<_>>()).iter().map(|__pyv_7| __XlatePyVal::Bool(*(__pyv_7))).collect())]), self.__base.long_message, None);
+        __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List(((updates.iter().cloned().map(|u| todo!("UNIMPLEMENTED: method `get` has no rule"))).collect::<Vec<_>>()).iter().map(|__pyv_7| __XlatePyVal::Bool(*(__pyv_7))).collect())]), self.__base.long_message, None);
     }
 }
 

@@ -2314,7 +2314,7 @@ impl RoleShopCog {
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+                todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported");
                 (self.sweep_expired({ None })).await;
                 None
             })()).await;
@@ -2427,7 +2427,7 @@ impl RoleShopCog {
     }
     // UNIMPLEMENTED: decorator `@sweep_loop.before_loop` is unsupported by default (core/general/role_shop/cog.py:557:4)
     pub async fn _before_sweep_loop(&self) {
-        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported");
     }
     pub async fn sweep_expired(&mut self, mut now: Option<__XlateDatetime>) -> i64 {
         now = Some({ let __v = (now).clone(); if (__v).as_ref().is_some_and(|__x| true) { __v.unwrap() } else { __XlateDatetime::now(Some(crate::config::__data_JST())) } });

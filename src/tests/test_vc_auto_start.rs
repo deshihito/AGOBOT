@@ -4978,7 +4978,7 @@ impl FakeMember {
         let __chain_27 = __chain_26.clone();
         self.name = __chain_27;
         self.display_name = __chain_26;
-        Self { id: user_id, bot, voice: (), display_name: String::new(), name: String::new() }
+        Self { id: user_id, bot, voice: (), name: String::new(), display_name: String::new() }
     }
 }
 
@@ -5272,7 +5272,7 @@ impl RunnerTest {
         crate::core::support::guild_settings::set_store({ None });
     }
     pub async fn enable(&mut self, values: HashMap<String, Value>) {
-        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+        todo!("UNIMPLEMENTED: keyword arguments are not supported");
     }
     pub async fn run_hook(&mut self) {
         (crate::core::vc::auto_start::on_fresh_session(self.bot, self.session, self.user, self.guild.text_channel)).await;
@@ -5413,10 +5413,10 @@ impl AcquireHookTest {
         let mut manager = VoiceSessionManager::new(__XlateNamespace::new(vec![]), 180, 5.0, 0);
         manager.fresh_session_hook = hook;
         (manager.acquire(guild, guild.vc_channel, "music".to_string(), human, { None }, guild.text_channel, false, 30.0, false, true)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         (manager.acquire(guild, guild.vc_channel, "tts".to_string(), human, { None }, guild.text_channel, false, 30.0, false, true)).await;
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
     }
 }

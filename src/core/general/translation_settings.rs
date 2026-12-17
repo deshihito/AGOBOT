@@ -1294,7 +1294,7 @@ pub fn translation_settings(user_id: i64, guild_id: Option<i64>, mut store: Opti
     } else {
         let mut raw = store.load_local().get(format!("{}", user_id), serde_json::Value::Object(vec![].into_iter().collect()));
     }
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         let mut raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
     let mut target = (raw.get("target_locale") || raw.get("locale"));

@@ -5931,7 +5931,7 @@ impl AiProviderRouterTest {
         app.router.add_get("/numes/api/v1/models", numes_models);
         app.router.add_post("/numes/api/v1/chat/completions", second);
         self.runner = Some(serde_json::to_value(&(web.AppRunner(app))).unwrap());
-        (todo!("UNIMPLEMENTED: method `setup` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `setup` has no rule");
         let mut site = web.TCPSite(self.runner, "127.0.0.1", 0);
         (site.start()).await;
         let mut port = site._server.sockets[((0) as i64) as usize].getsockname()[((1) as i64) as usize];
@@ -5943,7 +5943,7 @@ impl AiProviderRouterTest {
     pub async fn asyncTearDown(&mut self) {
         (self.env).stop();
         crate::core::general::ai::ai_provider_router::__data__cooldown_until().clear();
-        (todo!("UNIMPLEMENTED: method `cleanup` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `cleanup` has no rule");
     }
     pub async fn test_rate_limit_switches_to_same_model_and_cools_down(&mut self) {
         let mut messages = vec![serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("user")).unwrap()), (("content").to_string(), serde_json::to_value(&("質問")).unwrap())].into_iter().collect())];

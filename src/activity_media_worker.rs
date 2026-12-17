@@ -2914,7 +2914,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
             let __lock_9 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
             { let __k = video_id; let __v = process; __global__processes().lock().unwrap().insert(__k, __v); }
             drop(__lock_9);
-            fn drain_errors(proc: Popen) {
+            let mut drain_errors = |proc: Popen| {
                 if proc.stderr.is_none() {
                     return Some(());
                 }
@@ -2925,7 +2925,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                         __data_logger().error(&format!("[Activity HLS][{}] {}", video_id, line));
                     }
                 }
-            }
+            };
             threading.Thread().start();
             let mut deadline = __xlate_monotonic() + ((MANIFEST_WAIT_SECONDS) as f64);
             while (!(manifest.exists()) && process.poll().is_none() && __xlate_monotonic() < deadline) {
@@ -2960,7 +2960,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                             let exc: String = __exc.msg.clone();
                             let mut detail = __xlate_slice_str(&format!("{}", exc), None, Some(400 as i64), None);
                             __data_logger().error(&format!("Activity HLS worker failed for {}: {}", video_id, detail));
-                            if ((process).as_ref().is_some_and(|__x| true) && todo!("UNIMPLEMENTED: method `poll` has no rule").is_none()) {
+                            if ((process).as_ref().is_some_and(|__x| true) && todo!("UNIMPLEMENTED: method `poll` has no rule")) {
                                 todo!("UNIMPLEMENTED: method `terminate` has no rule");
                             }
                             let __lock_12 = { let __l = (__data__state_lock()).clone(); __l.acquire(); __XlateRLockGuard { lock: __l } };
@@ -3018,7 +3018,7 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
         }
     }
     if __xlate_value_compare("==", &serde_json::to_value(&(status)).unwrap(), &serde_json::to_value(&("ready")).unwrap()) {
-        if (process.is_some() && todo!("UNIMPLEMENTED: method `poll` has no rule").is_none()) {
+        if (process.is_some() && todo!("UNIMPLEMENTED: method `poll` has no rule")) {
             todo!("UNIMPLEMENTED: method `terminate` has no rule");
         }
         { let __ga0 = video_id; let __ga1 = (); let mut __g = __global__status().lock().unwrap(); __g.remove(&__ga0) };

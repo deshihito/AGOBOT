@@ -3826,7 +3826,7 @@ impl GardenView {
         let mut now = _now();
         self.cog.store.settle_user(&(serde_json::to_value(&(self.user_id)).unwrap()), now);
         self.snapshot = self.cog.store.snapshot(&(serde_json::to_value(&(self.user_id)).unwrap()));
-        self._png = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        self._png = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
     }
     pub fn embed(&self) -> __XlateEmbed {
         let mut now = _now();

@@ -656,7 +656,7 @@ impl PublicRankingCog {
     }
     // UNIMPLEMENTED: decorator `@publish_loop.before_loop` is unsupported by default (core/support/public_ranking/cog.py:76:4)
     pub async fn _before_publish_loop(&self) {
-        (todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported")).await;
+        todo!("UNIMPLEMENTED: discord transport method .wait_until_ready() is unsupported");
     }
 }
 

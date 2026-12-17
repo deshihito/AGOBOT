@@ -2652,7 +2652,7 @@ pub async fn fetch_forecast(office_code: String, mut session: Option<ClientSessi
             }
         }
         if (owns_session && session.is_some()) {
-            (todo!("UNIMPLEMENTED: method `close` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `close` has no rule");
         }
         if let Some(__p) = __try_pend_10 {
             std::panic::resume_unwind(__p);

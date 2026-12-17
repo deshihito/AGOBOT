@@ -8498,7 +8498,7 @@ impl ResultViewDeleteTest {
         let mut source = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         let mut view = self._view(source);
         let mut interaction = _ButtonInteraction::new(serde_json::to_value(&(42)).unwrap());
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         ((interaction.response).attr("edit_message")).assert_awaited_once();
         let mut content = __xlate_py_subscript(((((interaction.response).attr("edit_message")).call_args()).kwargs_pyval()).clone(), __XlatePyVal::Str(("content").to_string()));
         __xlate_assert_in(__XlatePyVal::Str(("このリンクは無効化されました").to_string()), ((content)).clone(), self.__base.long_message, None);
@@ -8509,7 +8509,7 @@ impl ResultViewDeleteTest {
         source.delete = { let __mock = __XlateMock::new("AsyncMock"); __mock.set_side_exc("Exception", __xlate_py_str(&__XlatePyVal::Str(("Missing Permissions").to_string()))); __mock };
         let mut view = self._view(source);
         let mut interaction = _ButtonInteraction::new(serde_json::to_value(&(42)).unwrap());
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         ((interaction.response).attr("edit_message")).assert_awaited_once();
         (source.delete).assert_awaited_once();
     }
@@ -8517,7 +8517,7 @@ impl ResultViewDeleteTest {
         let mut source = _FakeMessage::new(serde_json::to_value(&(42)).unwrap(), serde_json::to_value(&(7)).unwrap(), serde_json::to_value(&(serde_json::Value::Array(Vec::new()))).unwrap());
         let mut view = self._view(source);
         let mut interaction = _ButtonInteraction::new(serde_json::to_value(&(999)).unwrap());
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         ((interaction.response).attr("send_message")).assert_awaited_once();
         __xlate_assert_true(__xlate_py_subscript((((((interaction.response).attr("send_message")).call_args()).kwargs_pyval())).clone(), __XlatePyVal::Str(("ephemeral").to_string())), self.__base.long_message, None);
         ((interaction.response).attr("edit_message")).assert_not_awaited();

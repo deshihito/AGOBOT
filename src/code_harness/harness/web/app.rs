@@ -3306,7 +3306,7 @@ impl WebApp {
         let mut units = self._job_units(&(serde_json::to_value(&(job)).unwrap()), &(project.clone().unwrap())).iter().filter(|u| __truthy(&(((**u)).get("full").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "full"))).clone()))).map(|u| ((*u)).clone()).collect::<Vec<_>>();
         let mut want = (__get(&payload, "repo")).clone();
         if __truthy(&(want)) {
-            units = units.iter().filter(|u| (__xlate_value_compare("==", &((**u)).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone().get("name").cloned().unwrap_or(serde_json::Value::Null), &want) || todo!("UNIMPLEMENTED: method `split` has no rule")[((-1) as i64) as usize] == want)).map(|u| ((*u)).clone()).collect::<Vec<_>>();
+            units = units.iter().filter(|u| (__xlate_value_compare("==", &((**u)).get("dir").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir"))).clone().get("name").cloned().unwrap_or(serde_json::Value::Null), &want) || todo!("UNIMPLEMENTED: method `split` has no rule"))).map(|u| ((*u)).clone()).collect::<Vec<_>>();
             if !(!(units).is_empty()) {
                 return (400, serde_json::Value::Object(vec![(("error").to_string(), serde_json::to_value(&(format!("repository not in this project: {}", __str_of(&want)))).unwrap())].into_iter().collect()));
             }

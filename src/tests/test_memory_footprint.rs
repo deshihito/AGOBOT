@@ -6982,7 +6982,7 @@ impl BotClientKwargsTest {
                     __try_pend_2 = Some(__payload);
                 }
             }
-            (todo!("UNIMPLEMENTED: discord transport method .close() is unsupported")).await;
+            todo!("UNIMPLEMENTED: discord transport method .close() is unsupported");
             if let Some(__p) = __try_pend_2 {
                 std::panic::resume_unwind(__p);
             }

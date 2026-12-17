@@ -8363,7 +8363,7 @@ impl ApplicationSettingsTest {
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): action (tests/test_server_assist_applications.py:183:8)
         let mut accept = interaction("accept");
         let mut deny = interaction("deny");
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut entry = ((crate::core::support::server_assist::features::applications::_cache_data()).await).get("500").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "500"))).clone();
         __xlate_assert_in(__xlate_py_subscript(__xlate_py_from_json(&(entry)), __XlatePyVal::Str(("status").to_string())), __XlatePyVal::Set(vec![__XlatePyVal::Str(("accepted").to_string()), __XlatePyVal::Str(("denied").to_string())]), self.__base.long_message, None);
         __xlate_assert_cmp(__XlatePyVal::Int((((message.edit).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), "greater_equal", self.__base.long_message, None);
@@ -8417,7 +8417,7 @@ impl ApplicationSettingsTest {
         };
         let mut first = interaction();
         let mut second = interaction();
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         __xlate_assert_eq(__XlatePyVal::Int((((guild.review.send).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         let mut rejected = __xlate_value_binop("+", &first.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args_list").cloned().unwrap_or(serde_json::Value::Null), &second.get_attr("followup").get("send").cloned().unwrap_or(serde_json::Value::Null).get("await_args_list").cloned().unwrap_or(serde_json::Value::Null));
         __xlate_assert_true(__xlate_py_builtin("any", vec![__XlatePyVal::List((({ let __v = &(rejected); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.map(|call| __str_of(&call).contains("審査中"))).collect::<Vec<_>>()).iter().map(|__pyv_25| __XlatePyVal::Bool(*(__pyv_25))).collect())]), self.__base.long_message, None);
@@ -8462,7 +8462,7 @@ impl ApplicationSettingsTest {
         __xlate_assert_in(__XlatePyVal::Str(("パネルを送信").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_32| match (__pyv_32) { Some(__pyv_33) => __XlatePyVal::Str((__pyv_33).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         let mut panel_button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "パネルを送信").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(FakeUser::new(1, "あおい".to_string()))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         (guild.panel.send).assert_awaited_once();
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");

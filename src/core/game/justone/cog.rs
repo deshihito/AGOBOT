@@ -4011,7 +4011,7 @@ impl JustOne {
         // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/justone/cog.py:218:8)
         panel.add_row(vec![(guess_btn).into_item()]);
         let mut msg = { let __v = &(self.messages); let __i: i64 = (channel_id) as i64; let __arr = __v.as_array().unwrap_or_else(|| __xlate_raise("TypeError", "object is not subscriptable".to_string())); let __u = if __i < 0 { (__arr.len() as i64 + __i) } else { __i }; if __u < 0 { __xlate_raise("IndexError", "list index out of range".to_string()) } else { __arr.get(__u as usize).unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string())).clone() } };
-        (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `edit` has no rule");
     }
     // UNIMPLEMENTED: function `apply_guess` has unannotated parameter(s): interaction (core/game/justone/cog.py:223:4)
     // UNIMPLEMENTED: function `_announce_result` has unannotated parameter(s): channel (core/game/justone/cog.py:230:4)

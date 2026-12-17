@@ -4381,12 +4381,12 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
     let mut guild_shown = _card_safe_name(guild_name);
     let mut head_font = _card_font(px(54.0));
     let mut head = "WELCOME";
-    while (head_font.size > px(28.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > (((right - TX) as f64)) * 0.62) {
+    while (head_font.size > px(28.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)")) {
         head_font = _card_font(head_font.size - px(2.0));
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut name_font = _card_font(px(64.0));
-    while (name_font.size > px(30.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX) {
+    while (name_font.size > px(30.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)")) {
         name_font = _card_font(name_font.size - px(2.0));
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -4395,7 +4395,7 @@ pub fn render_welcome_card(avatar_bytes: Option<Vec<u8>>, name: String, guild_na
         sub.push_str(&format!(" • メンバー {}人", member_count.unwrap()));
     }
     let mut sub_font = _card_font(px(30.0));
-    while (sub_font.size > px(20.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX) {
+    while (sub_font.size > px(20.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)")) {
         sub_font = _card_font(sub_font.size - px(2.0));
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
@@ -4563,7 +4563,7 @@ pub async fn _welcome_image_file(member: &Value, guild: &Value, settings_value: 
             let mut __try_ret_34: Option<Option<__XlateDiscordFile>> = None;
             let mut __try_pend_35: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_33 = __xlate_catch_future((async || -> Option<Option<__XlateDiscordFile>> {
-                avatar_bytes = (todo!("UNIMPLEMENTED: method `read` has no rule")).await;
+                avatar_bytes = todo!("UNIMPLEMENTED: method `read` has no rule");
                 None
             })()).await;
             match __try_res_33 {
@@ -4686,7 +4686,7 @@ pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: 
         let mut __try_ret_42: Option<bool> = None;
         let mut __try_pend_43: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_41 = __xlate_catch_future((async || -> Option<bool> {
-            (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+            todo!("UNIMPLEMENTED: keyword arguments are not supported");
             None
         })()).await;
         match __try_res_41 {

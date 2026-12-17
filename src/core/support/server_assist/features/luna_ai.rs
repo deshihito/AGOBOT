@@ -5933,7 +5933,7 @@ pub fn validate_custom(name: &Value, persona: &Value, icon_url: &Value) -> (Opti
         return ({ None }, Some(format!("人格テキストは{}文字以内にしてください。", CUSTOM_PERSONA_MAX_CHARS)));
     }
     if __truthy(&(icon_url)) {
-        if (__len(&icon_url) > CUSTOM_ICON_URL_MAX_CHARS || !(todo!("UNIMPLEMENTED: method `startswith` has no rule"))) {
+        if (__len(&icon_url) > CUSTOM_ICON_URL_MAX_CHARS || todo!("UNIMPLEMENTED: method `startswith` has no rule")) {
             return ({ None }, Some(("アイコンURLは http(s):// から始まるURLにしてください（空欄なら既定アイコン）。").to_string()));
         }
     }
@@ -6434,7 +6434,7 @@ pub async fn _db_call(action: String, r#fn: &Value) -> (bool, Value) {
         let mut __try_ret_30: Option<(bool, Value)> = None;
         let mut __try_pend_31: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_29 = __xlate_catch_future((async || -> Option<(bool, Value)> {
-            return Some((true, (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await));
+            return Some((true, todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")));
             None
         })()).await;
         match __try_res_29 {
@@ -6897,7 +6897,7 @@ pub fn __global__runtimes() -> &'static std::sync::Mutex<HashMap<i64, _Runtime>>
 }
 
 pub fn _cancel(task: Option<Task>) {
-    if (task.is_some() && !(todo!("UNIMPLEMENTED: method `done` has no rule"))) {
+    if (task.is_some() && todo!("UNIMPLEMENTED: method `done` has no rule")) {
         todo!("UNIMPLEMENTED: method `cancel` has no rule");
     }
 }
@@ -6966,7 +6966,7 @@ pub async fn _record_turn(runtime: _Runtime, message: &Value) {
 
 pub async fn _flush_appends(mut runtime: _Runtime) {
     if !(runtime.append_tasks).is_empty() {
-        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported");
         runtime.append_tasks.clear();
     }
 }
@@ -7228,7 +7228,7 @@ pub async fn _send_loading(channel: &Value) -> Option<Value> {
         let mut __try_ret_56: Option<Option<Value>> = None;
         let mut __try_pend_57: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_55 = __xlate_catch_future((async || -> Option<Option<Value>> {
-            return Some((todo!("UNIMPLEMENTED: method `send` has no rule")).await);
+            return Some(todo!("UNIMPLEMENTED: method `send` has no rule"));
             None
         })()).await;
         match __try_res_55 {
@@ -7277,7 +7277,7 @@ pub async fn _delete_loading(message: Option<Value>) {
         let mut __try_ret_60: Option<()> = None;
         let mut __try_pend_61: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_59 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: method `delete` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `delete` has no rule");
             None
         })()).await;
         match __try_res_59 {
@@ -7345,7 +7345,7 @@ pub async fn _ensure_webhook_avatar(webhook: &Value, avatar: Option<Vec<u8>>) {
         let mut __try_ret_64: Option<()> = None;
         let mut __try_pend_65: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_63 = __xlate_catch_future((async || -> Option<()> {
-            (todo!("UNIMPLEMENTED: method `edit` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `edit` has no rule");
             None
         })()).await;
         match __try_res_63 {
@@ -7486,14 +7486,14 @@ pub async fn _send_reply(channel: &Value, text: String, persona_name: String, pe
     }
     for (index, part) in split_response(&(serde_json::to_value(&(sanitize_output(&(serde_json::to_value(&(text)).unwrap())))).unwrap()), 3, 2000).iter().cloned().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
         if (index != 0) {
-            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         }
         {
             __xlate_install_exc_hook();
             let mut __try_ret_72: Option<()> = None;
             let mut __try_pend_73: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_71 = __xlate_catch_future((async || -> Option<()> {
-                (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+                todo!("UNIMPLEMENTED: keyword arguments are not supported");
                 None
             })()).await;
             match __try_res_71 {
@@ -7510,7 +7510,7 @@ pub async fn _send_reply(channel: &Value, text: String, persona_name: String, pe
                             let __h_res_74 = __xlate_catch_future((async || -> Option<()> {
                                 _evict_webhook(channel);
                                 webhook = (_get_or_create_webhook(channel, avatar)).await;
-                                (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
+                                todo!("UNIMPLEMENTED: keyword arguments are not supported");
                                 None
                             })()).await;
                             match __h_res_74 {

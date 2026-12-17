@@ -3101,7 +3101,7 @@ pub async fn apply_roles(guild: &Value, member: &Value, role_ids: Vec<i64>, reas
         let mut __try_ret_6: Option<i64> = None;
         let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_5 = __xlate_catch_future((async || -> Option<i64> {
-            (todo!("UNIMPLEMENTED: method `add_roles` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `add_roles` has no rule");
             None
         })()).await;
         match __try_res_5 {

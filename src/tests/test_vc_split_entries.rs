@@ -5079,7 +5079,7 @@ impl DispatchTest {
         __xlate_assert_is_instance(match &(modal) { Some(__pyv_16) => __xlate_py_from_json((__pyv_16)), None => __XlatePyVal::Null }, &["MusicSearchModal"], false, self.__base.long_message, None);
         (modal).as_ref().and_then(|__v| __v.get("keyword")).cloned().unwrap_or(serde_json::Value::Null)._value = serde_json::Value::String(("テスト曲").to_string());
         let mut submit_interaction = _FakeInteraction::new(1, 10);
-        (todo!("UNIMPLEMENTED: method `on_submit` has no rule")).await;
+        todo!("UNIMPLEMENTED: method `on_submit` has no rule");
         todo!("UNIMPLEMENTED: method `assert_awaited_once` has no rule");
         let mut args = music.get_attr("_search_impl").get("await_args").cloned().unwrap_or(serde_json::Value::Null).get("args").cloned().unwrap_or(serde_json::Value::Null);
         __xlate_assert_eq(__xlate_py_subscript(__xlate_py_from_json(&(args)), __XlatePyVal::Int(((1)) as i128)), __XlatePyVal::Str(("テスト曲").to_string()), self.__base.long_message, None);

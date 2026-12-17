@@ -2149,14 +2149,14 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
     if cached.is_some() {
         return cached.clone().unwrap();
     }
-    for webhook in (todo!("UNIMPLEMENTED: method `webhooks` has no rule")).await {
+    for webhook in todo!("UNIMPLEMENTED: method `webhooks` has no rule") {
         let mut owner = getattr(webhook, "user", ());
         if (getattr(webhook, "name", ()) == WEBHOOK_NAME && ((bot_user_id.is_none() || (({ let _ = (owner); false } && owner.id == bot_user_id.unwrap())))) && { let _ = (getattr(webhook, "token", ())); false }) {
             { let __k = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __v = webhook; __global__webhook_cache().lock().unwrap().insert(__k, __v); }
             return webhook;
         }
     }
-    let mut webhook = (todo!("UNIMPLEMENTED: method `create_webhook` has no rule")).await;
+    let mut webhook = todo!("UNIMPLEMENTED: method `create_webhook` has no rule");
     { let __k = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __v = webhook; __global__webhook_cache().lock().unwrap().insert(__k, __v); }
     webhook
 }
@@ -2168,7 +2168,7 @@ pub async fn post_via_webhook(channel: &Value, bot_user_id: Option<i64>, content
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
             let mut webhook = (get_or_create_webhook(channel, bot_user_id)).await;
-            (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+            todo!("UNIMPLEMENTED: method `send` has no rule");
             None
         })()).await;
         match __try_res_0 {
@@ -2185,7 +2185,7 @@ pub async fn post_via_webhook(channel: &Value, bot_user_id: Option<i64>, content
                         let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
                             { let __ga0 = (channel.get("id").cloned().unwrap_or(serde_json::Value::Null)).as_i64().unwrap(); let __ga1 = { let _ = (()); serde_json::Value::Null }; let mut __g = __global__webhook_cache().lock().unwrap(); __g.remove(&__ga0).unwrap_or(__ga1) };
                             let mut webhook = (get_or_create_webhook(channel, bot_user_id)).await;
-                            (todo!("UNIMPLEMENTED: method `send` has no rule")).await;
+                            todo!("UNIMPLEMENTED: method `send` has no rule");
                             None
                         })()).await;
                         match __h_res_3 {

@@ -2986,7 +2986,7 @@ pub async fn _read_link(session: ClientSession, url: String) -> LinkResult {
                 if truncated {
                     __xlate_raise("LinkFetchError|Exception|Exception", format!("{}", "PDFが大きすぎます（2MBまで）。"));
                 }
-                result.text = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                result.text = todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported");
             } else if (ctype.starts_with(&"text/html") || ctype.as_str() == "application/xhtml+xml" || !(!(ctype).is_empty())) {
                 let __unpack_16 = _html_to_text(_decode(body, charset));
                 result.title = __unpack_16.0;
@@ -3161,10 +3161,10 @@ pub fn _check_history_permission(ctx: &Value) {
         return;
     }
     let mut channel = ctx.get("channel").cloned().unwrap_or(serde_json::Value::Null);
-    if !(todo!("UNIMPLEMENTED: method `permissions_for` has no rule")) {
+    if todo!("UNIMPLEMENTED: method `permissions_for` has no rule") {
         __xlate_raise("ContextError|ValueError|Exception", format!("{}", "このチャンネルの履歴を閲覧する権限がないため、会話履歴は参照できません。"));
     }
-    if !(todo!("UNIMPLEMENTED: method `permissions_for` has no rule")) {
+    if todo!("UNIMPLEMENTED: method `permissions_for` has no rule") {
         __xlate_raise("ContextError|ValueError|Exception", format!("{}", "Botにこのチャンネルの「メッセージ履歴を読む」権限がありません。"));
     }
 }
@@ -3193,7 +3193,7 @@ pub async fn _referenced_message(ctx: &Value) -> Option<Value> {
             let mut __try_ret_26: Option<Option<Value>> = None;
             let mut __try_pend_27: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_25 = __xlate_catch_future((async || -> Option<Option<Value>> {
-                return Some((todo!("UNIMPLEMENTED: method `fetch_message` has no rule")).await);
+                return Some(todo!("UNIMPLEMENTED: method `fetch_message` has no rule"));
                 None
             })()).await;
             match __try_res_25 {

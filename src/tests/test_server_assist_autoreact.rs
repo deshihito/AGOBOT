@@ -7263,7 +7263,7 @@ impl AutoReactTest {
         first.add_reaction = __XlateMock::new("AsyncMock");
         let mut second = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::Value::Null, 2);
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(first)).unwrap()))).await;
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(second)).unwrap()))).await;
         __xlate_assert_eq(__XlatePyVal::Int((((first.add_reaction).await_count())) as i128), __XlatePyVal::Int(((1)) as i128), self.__base.long_message, None);
         (second.add_reaction).assert_not_awaited();
@@ -7277,7 +7277,7 @@ impl AutoReactTest {
         let mut message = FakeMessage::new(serde_json::to_value(&(FakeGuild::new())).unwrap(), serde_json::Value::Null, serde_json::Value::Null, 500);
         message.add_reaction = __XlateMock::new("AsyncMock");
         (crate::core::support::server_assist::features::autoreact::on_message({ let _ = (()); &serde_json::Value::Null }, &(serde_json::to_value(&(message)).unwrap()))).await;
-        (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported");
         { let __v = &(crate::core::support::server_assist::features::autoreact::__global__tasks().lock().unwrap().clone()); if __v.is_empty() { __xlate_assert_fail(self.__base.long_message, "set() is not true".to_string(), None); } };
         let mut cog = ServerAssistCog(__XlateNamespace::new(vec![]));
         cog.modules = serde_json::Value::Object(vec![(("autoreact").to_string(), serde_json::to_value(&(autoreact)).unwrap())].into_iter().collect());

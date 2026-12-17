@@ -7210,7 +7210,7 @@ impl SuggestionSettingsTest {
         __xlate_assert_in(__XlatePyVal::Str(("サポートへ戻る").to_string()), __XlatePyVal::Set((labels).iter().map(|__pyv_17| match (__pyv_17) { Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()), None => __XlatePyVal::Null }).collect()), self.__base.long_message, None);
         let mut panel_button = view.clone().get_children().iter().cloned().filter(|item| (item).get_label() == "パネルを送信").map(|item| item).next().unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(1)).unwrap()), ("guild_permissions".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::to_value(&(true)).unwrap()), ("manage_guild".to_string(), serde_json::to_value(&(true)).unwrap())]))).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(__XlateMock::new("AsyncMock"))).unwrap())]))).unwrap())]);
-        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
+        todo!("UNIMPLEMENTED: discord UI method callback has no rule");
         (guild.channel.send).assert_awaited_once();
     }
     pub fn test_register_views(&mut self) {

@@ -2777,13 +2777,13 @@ impl ConnectionMixin {
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = __xlate_catch_future((async || -> Option<()> {
-                let mut proc = (todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                let mut proc = todo!("UNIMPLEMENTED: `asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported");
                 let (mut stdout, _) = (proc.communicate()).await;
                 if stdout {
                     let mut first_line = todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type");
-                    (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                    todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                 } else {
-                    (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                    todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                 }
                 None
             })()).await;
@@ -2799,7 +2799,7 @@ impl ConnectionMixin {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "FileNotFoundError") {
                             let __h_res_3 = __xlate_catch_future((async || -> Option<()> {
-                                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                                todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                                 None
                             })()).await;
                             match __h_res_3 {
@@ -2810,7 +2810,7 @@ impl ConnectionMixin {
                             let __h_res_4 = __xlate_catch_future((async || -> Option<()> {
                                 let e: String = __exc.msg.clone();
                                 __data_logger().exception(&format!("{}", "ffversion command failed"));
-                                (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+                                todo!("UNIMPLEMENTED: discord transport method .send() is unsupported");
                                 None
                             })()).await;
                             match __h_res_4 {
@@ -2912,7 +2912,7 @@ impl ConnectionMixin {
             let mut __try_ret_11: Option<Option<String>> = None;
             let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_10 = __xlate_catch_future((async || -> Option<Option<String>> {
-                (todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+                todo!("UNIMPLEMENTED: `asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported");
                 None
             })()).await;
             match __try_res_10 {
